@@ -18,9 +18,6 @@ const recoveryCard = document.querySelector('#recoveryCard');
 const recoveryForm = document.querySelector('#recoveryForm');
 const recoveryStatus = document.querySelector('#recoveryStatus');
 const accessCard = document.querySelector('#accessGate');
-const promoForm = document.querySelector('#promoForm');
-const promoCodeInput = document.querySelector('#promoCodeInput');
-const promoStatus = document.querySelector('#promoStatus');
 const form = document.querySelector('#authForm');
 const status = document.querySelector('#authStatus');
 const submit = document.querySelector('#authSubmit');
@@ -59,26 +56,20 @@ document.querySelector('.topbar-actions').prepend(syncIndicator);
 function syncStatus(text) { syncIndicator.textContent = text; }
 let recoveryMode = callback.recovery;
 const pendingEmailKey = 'prepago_pending_confirmation_email';
-// An activation code typed at sign-up is stored with the account, so it is applied at the
-// first login even when the confirmation e-mail is opened on another device.
-const activationCodePattern = /^[A-Z0-9_-]{3,64}$/;
-const activationTried = new Set();
-const codeField = document.querySelector('#authCodeField');
-function pendingActivationCode(user) {
-  const code = String(user?.user_metadata?.activation_code || '').trim().toUpperCase();
-  return activationCodePattern.test(code) ? code : null;
-}
-async function redeemActivationCode(code) {
+// Prepago is free: an account without access (new, or an old promo that ended) asks the
+// server to open free access. Only an account an admin closed ('cancelled') stays closed.
+const accessFields = 'full_name,filiere,trial_started_at,trial_ends_at,subscription_status,subscription_ends_at,subscription_plan';
+async function reopenFreeAccess(userId, profile) {
+  if (!profile || profile.subscription_status === 'cancelled') return false;
   try {
-    const { data, error } = await supabase.rpc('redeem_promo_code', { input_code: code });
-    if (error) return { success: false, message: friendlyError(error) };
-    const result = Array.isArray(data) ? data[0] : data;
-    return { success: Boolean(result?.success), message: promoMessage(result?.message) };
-  } catch (error) {
-    return { success: false, message: friendlyError(error) };
-  } finally {
-    // One attempt only: the stored code is cleared whether or not it worked.
-    void supabase.auth.updateUser({ data: { activation_code: null } }).catch(() => {});
+    const { data, error } = await supabase.rpc('claim_free_access');
+    if (error || data === false) return false;
+    const refreshed = await supabase.from('profiles').select(accessFields).eq('id', userId).single();
+    if (refreshed.error) return false;
+    Object.assign(profile, refreshed.data);
+    return profileHasAccess(profile);
+  } catch (_) {
+    return false;
   }
 }
 
@@ -91,7 +82,6 @@ function friendlyError(error) {
   const code = error?.code || '';
   if (code === 'missing_prepa') return 'Choisis ta prépa dans la liste ou écris son nom.';
   if (code === 'invalid_track') return 'Choisis une filière CPGE : MPSI/MP, PCSI/PSI, TSI, ECS ou ECT.';
-  if (code === 'invalid_activation_code') return 'Ce code d’activation n’a pas le bon format. Vérifie-le, ou laisse le champ vide pour l’ajouter plus tard.';
   if (code === 'invalid_credentials') return 'E-mail ou mot de passe incorrect.';
   if (code === 'email_not_confirmed') return 'Confirme d’abord ton adresse e-mail.';
   if (code === 'user_already_exists') return 'Un compte existe déjà avec cette adresse.';
@@ -129,7 +119,6 @@ function setMode(nextMode) {
   signupFields.querySelector('[name="filiere"]').required = signingUp;
   const prepaPicker = signupFields.querySelector('[data-prepa-picker]')?.__prepa;
   if (prepaPicker) prepaPicker.required = false; // optional at sign-up
-  if (codeField) codeField.hidden = !signingUp;
   form.elements.password.autocomplete = signingUp ? 'new-password' : 'current-password';
   form.elements.password.minLength = signingUp ? 8 : 1;
   document.querySelector('#authKicker').textContent = signingUp ? 'TON COMPTE ÉTUDIANT' : 'BON RETOUR';
@@ -155,7 +144,7 @@ function profileHasAccess(profile) {
 
 function updateTrialBadge(profile) {
   if (profile.subscription_status === 'active') {
-    trialBadge.textContent = 'Abonnement actif';
+    trialBadge.textContent = profile.subscription_plan === 'ai_plus' ? 'Prepago AI+' : 'Accès gratuit';
   } else if (profile.subscription_status === 'promo') {
     const remaining = Math.max(1, Math.ceil((new Date(profile.subscription_ends_at).getTime() - Date.now()) / 86400000));
     trialBadge.textContent = `Accès promo · ${remaining} j`;
@@ -217,14 +206,9 @@ function showAccess() {
   confirmCard.hidden = true;
   recoveryCard.hidden = true;
   accessCard.hidden = false;
-  const accessLabel = window.PrepagoAccount?.statusLabel(currentProfile) || 'Inactif';
-  document.querySelector('#accessStatus').textContent = accessLabel === 'Expiré'
-    ? 'Ton accès a expiré. Saisis un nouveau code pour retrouver ton espace.'
-    : accessLabel === 'Résilié'
-      ? 'Ton accès est arrêté. Saisis un code pour le rouvrir.'
-      : 'Ton compte est prêt. Il reste à saisir ton code pour ouvrir ton espace.';
-  promoStatus.textContent = '';
-  promoStatus.classList.remove('success');
+  document.querySelector('#accessStatus').textContent = currentProfile?.subscription_status === 'cancelled'
+    ? 'Ton accès a été fermé par l’équipe Prepago. Écris-nous pour le rouvrir.'
+    : 'Ton espace n’a pas pu s’ouvrir. Recharge la page ou écris-nous si le problème continue.';
   trialBadge.hidden = true;
   document.querySelector('#signOutBtn').hidden = true;
 }
@@ -301,7 +285,7 @@ async function refreshCloudState(manual=false) {
     if (currentUser?.id!==userId || generation!==sessionGeneration || syncRevision!==revision || pendingState || syncConflict || workspaceIsBusy()) return false;
     const previousTrack=currentProfile.filiere,previousName=currentProfile.full_name,previousPlan=currentProfile.subscription_plan;
     Object.assign(currentProfile,profileResult.data);
-    if(!profileHasAccess(currentProfile)){accessAllowed=false;appState.onSave(null);showAccess();return false;}
+    if(!profileHasAccess(currentProfile)&&!(await reopenFreeAccess(userId,currentProfile))){accessAllowed=false;appState.onSave(null);showAccess();return false;}
     if(previousPlan!==currentProfile.subscription_plan)void window.PrepagoAILive?.connect(supabase,userId);
     if (data?.data && (data.updated_at!==syncRevision || previousTrack!==currentProfile.filiere || previousName!==currentProfile.full_name)) {
       syncRevision=data.updated_at;
@@ -406,35 +390,12 @@ async function loadUserData(session) {
   window.PrepagoColle?.connect(supabase,userId,roleResult.data?.role === 'admin');
   window.PrepagoEpreuve?.connect(supabase,userId,roleResult.data?.role === 'admin');
   void window.PrepagoAILive?.connect(supabase,userId);
-  accessAllowed = profileHasAccess(profile);
-  let activationNotice = null;
-  const pendingCode = accessAllowed ? null : pendingActivationCode(currentUser);
-  if (pendingCode && !activationTried.has(userId)) {
-    activationTried.add(userId);
-    const outcome = await redeemActivationCode(pendingCode);
-    if (generation !== sessionGeneration || currentUser?.id !== userId) return;
-    if (outcome.success) {
-      const refreshed = await supabase
-        .from('profiles')
-        .select('full_name,filiere,trial_started_at,trial_ends_at,subscription_status,subscription_ends_at,subscription_plan')
-        .eq('id', userId)
-        .single();
-      if (generation !== sessionGeneration || currentUser?.id !== userId) return;
-      if (refreshed.error) throw refreshed.error;
-      Object.assign(profile, refreshed.data);
-      accessAllowed = profileHasAccess(profile);
-    } else {
-      activationNotice = { code: pendingCode, message: outcome.message };
-    }
-  }
+  accessAllowed = profileHasAccess(profile) || await reopenFreeAccess(userId, profile);
+  if (generation !== sessionGeneration || currentUser?.id !== userId) return;
   if (!accessAllowed) {
     loadedUserId = userId;
     appState.onSave(null);
     showAccess();
-    if (activationNotice) {
-      promoCodeInput.value = activationNotice.code;
-      promoStatus.textContent = activationNotice.message;
-    }
     return;
   }
 
@@ -542,13 +503,11 @@ form.addEventListener('submit', async event => {
       const prepaPicker = signupFields.querySelector('[data-prepa-picker]')?.__prepa;
       if (prepaPicker && !prepaPicker.validate()) throw {code:'missing_prepa'};
       const prepa = window.PrepagoPrepa?.clean(values.prepa) || '';
-      const activationCode = String(values.activation_code || '').trim().toUpperCase();
-      if (activationCode && !activationCodePattern.test(activationCode)) throw {code:'invalid_activation_code'};
       const { data, error } = await supabase.auth.signUp({
         email,
         password: values.password,
         options: {
-          data: { full_name: values.full_name.trim(), filiere: window.PrepagoCurriculum.normalizeTrack(values.filiere), ...(prepa ? { prepa } : {}), ...(activationCode ? { activation_code: activationCode } : {}) },
+          data: { full_name: values.full_name.trim(), filiere: window.PrepagoCurriculum.normalizeTrack(values.filiere), ...(prepa ? { prepa } : {}) },
           emailRedirectTo: 'https://prepago.site/verification/'
         }
       });
@@ -605,32 +564,6 @@ backToLogin.addEventListener('click', () => {
   setMode('login');
   form.elements.email.value = confirmEmail.textContent;
   form.elements.password.focus();
-});
-
-promoForm.addEventListener('submit', async event => {
-  event.preventDefault();
-  const code = promoCodeInput.value.trim().toUpperCase();
-  if (!code) return;
-  const button = promoForm.querySelector('button[type="submit"]');
-  if (button.disabled) return;
-  button.disabled = true;
-  promoStatus.textContent = 'Vérification du code…';
-  promoStatus.classList.remove('success');
-  try {
-  const { data, error } = await supabase.rpc('redeem_promo_code', { input_code: code });
-  const result = Array.isArray(data) ? data[0] : data;
-  if (error || !result?.success) {
-    promoStatus.textContent = error ? friendlyError(error) : promoMessage(result?.message);
-    return;
-  }
-  promoStatus.textContent = 'Code activé. Ton accès est débloqué.';
-  promoStatus.classList.add('success');
-  promoCodeInput.value = '';
-  loadedUserId = null;
-  const { data: { session } } = await supabase.auth.getSession();
-  await loadUser(session);
-  } catch (error) { promoStatus.textContent = friendlyError(error); }
-  finally { button.disabled = false; }
 });
 
 forgot.addEventListener('click', async () => {
@@ -758,6 +691,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) flush
 setInterval(()=>void refreshCloudState(),45000);
 setInterval(async () => {
   if (currentProfile && accessAllowed && !profileHasAccess(currentProfile)) {
+    if (currentUser && await reopenFreeAccess(currentUser.id, currentProfile)) return;
     await window.PrepagoFocus?.pauseForSignOut();
     window.dispatchEvent(new Event('prepago:pause-timers'));
     accessAllowed = false; appState.onSave(null); showAccess();
@@ -767,9 +701,6 @@ setInterval(async () => {
 function statusLabel(profile) {
   if (profile && ['active','promo','trial'].includes(profile.subscription_status) && !profileHasAccess(profile)) return 'Expiré';
   return {inactive:'Inactif',trial:'Essai',promo:'Accès promo',active:'Actif',expired:'Expiré',cancelled:'Résilié'}[profile?.subscription_status] || 'Inactif';
-}
-function promoMessage(message) {
-  return {'Authentication required':'Connecte-toi pour utiliser un code.', 'Enter a promo code':'Saisis un code promo.', 'A promo code has already been used on this account':'Un code promo a déjà été utilisé sur ce compte.', 'Invalid promo code':'Ce code promo est invalide.', 'This promo code is inactive':'Ce code promo est désactivé.', 'This promo code has expired':'Ce code promo a expiré.', 'This promo code has reached its usage limit':'Ce code a atteint sa limite d’utilisation.'}[message] || String(message || 'Code indisponible. Réessaie.').replace(/code promo/g, 'code');
 }
 
 supabase.auth.onAuthStateChange((event, session) => {

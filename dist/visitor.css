@@ -1,0 +1,63 @@
+/* Public pages and account access share the Atlas palette. */
+@font-face{font-family:AtlasLora;src:url('/fonts/atlas-lora.woff') format('woff');font-display:swap}
+.public-page .public-nav {background:#fffffff5;border-bottom:1px solid #e6ecf4;backdrop-filter:blur(14px)}
+.public-page .public-links a[aria-current=page] {color:#2451c6;font-weight:700}
+.public-page :is(.public-page-hero,.legal-heading) {
+  background:linear-gradient(90deg,#f3f8ffec,#f9fbffb8),url(/media/atlas-sunrise.webp) center 57% / cover;
+  margin:24px 0 44px;padding:clamp(36px,5.6vw,82px) clamp(22px,5vw,72px);
+  border-radius:24px;border:1px solid #e4ebf4;text-align:center;
+}
+.public-page .public-page-hero .public-lead {margin:18px auto 0;max-width:60ch;color:#394f70;line-height:1.65;text-wrap:balance}
+.public-page :is(.public-page-hero,.legal-heading) h1,
+.public-page .section-head h2,.public-page .feature-copy h2,#prepagoLanding .section-head h2 {
+  font-family:AtlasLora,Georgia,serif!important;font-weight:400!important;letter-spacing:-.04em!important;
+  line-height:1.12!important;text-wrap:balance;color:#112348;
+}
+.public-page .public-page-hero h1 {font-size:clamp(37px,5vw,74px)!important;margin:16px auto;max-width:100%;overflow-wrap:anywhere}
+.public-page .legal-heading h1 {font-size:clamp(32px,4vw,54px)!important;overflow-wrap:anywhere}
+.public-page .public-page-hero h1 span {color:#224fbb}
+.public-page .public-kicker {letter-spacing:.085em}
+.public-page .feature-section {scroll-margin-top:96px;padding-block:clamp(36px,5vw,76px);gap:clamp(24px,5vw,70px)}
+.public-page .feature-section .feature-copy h2 {font-size:clamp(30px,3.2vw,46px)!important}
+.public-page .feature-copy p {line-height:1.65;max-width:50ch}
+.public-page .feature-section .feature-ui,.public-page .how-card,.public-page .bento-tile,
+.public-page .price-card {border-radius:20px;box-shadow:0 6px 22px #0c284407}
+.public-page .feature-section .feature-ui:not(.ui-timer) {border:1px solid #dee6f0;background:#f6f9fd}
+.public-page .feature-ui.ui-timer,#prepagoLanding .bento-focus .bento-timer-ui {
+  background:linear-gradient(105deg,#071a3ee0,#09133378),url(/media/agenda-coast.webp) center/cover;
+  color:white;border-radius:17px;
+}
+.public-page .feature-ui.ui-timer :is(strong,small,p),#prepagoLanding .bento-focus .bento-timer-ui :is(strong,small,span):not(.demo-control) {color:white}
+.public-page .atlas-links {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:0 auto 8px}
+.public-page .atlas-links a {display:inline-flex;align-items:center;padding:10px 16px;min-height:42px;font:600 14px/1.4 Inter,sans-serif;background:#f2f6fd;color:#204693;border-radius:30px;text-decoration:none}
+.public-page .atlas-links a:hover {background:#e2ebff}
+.public-page .atlas-shot {display:block;width:100%;height:auto;border-radius:16px;border:1px solid #d9e3f3;box-shadow:0 12px 32px #1024490d}
+.public-page .pricing-stage .price-card.primary {border:1px solid #bacff7;box-shadow:0 9px 40px #14347009}
+.public-page .faq-list details {border-color:#dee6f0}
+.public-page .faq-list summary {padding-block:18px;line-height:1.45}
+.public-page .legal-toc {background:#f4f7fc;border:1px solid #e1e8f3;border-radius:14px;padding:20px}
+.public-page .legal-page :is(p,li){line-height:1.75;overflow-wrap:anywhere}
+.public-page .legal-page section {scroll-margin-top:100px}
+.public-page .public-footer {border-top:1px solid #e0e8f2}
+.public-page :is(a,button,summary):focus-visible {outline:3px solid #527cf3;outline-offset:4px}
+@media(min-width:960px) {
+  .public-page .public-nav-inner{max-width:1344px}
+  #authGate .auth-brand-panel {
+    padding:clamp(32px,5vw,80px);
+    background:linear-gradient(#f3f8ffb8 0%,#ffffff70 44%,transparent 58%,#071d46b0 90%),url(/media/atlas-sunrise.webp) 80% center/cover;
+  }
+  #authGate .auth-paper-foot h1 {font:400 clamp(32px,3vw,52px)/1.1 AtlasLora,Georgia,serif;color:white}
+  #authGate .auth-paper-foot p {color:white}
+  #authGate .auth-paper-foot {text-shadow:0 1px 6px #08193977}
+  #authGate .auth-countdown {align-self:flex-start;background:#ffffffed;padding:22px 26px;border-radius:18px;max-width:100%}
+}
+@media(max-width:660px) {
+  .public-page :is(.public-page-hero,.legal-heading){margin:16px 0 28px;border-radius:18px;padding:34px 15px}
+  .public-page .atlas-links {justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding:6px}
+  .public-page .atlas-links a {flex:none;font-size:13px}
+  .public-page .feature-section {gap:24px;padding-block:32px}
+  .public-page .feature-section > * {min-width:0}
+  .public-page .section-head h2,#prepagoLanding .section-head h2 {font-size:32px!important}
+}
+
+.public-page .feature-ui.ui-timer :is(.public-kicker,strong span){color:#e5ecff}

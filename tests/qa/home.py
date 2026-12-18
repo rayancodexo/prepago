@@ -42,35 +42,54 @@ def live_session():
 
 
 with Site() as site:
-    # 1. The page is made of the greeting, the hero, three cards, progress and the CNC countdown.
+    # 1. "Mon planning": header, week strip, day timeline, focus card, progress and countdown.
     page, problems = site.workspace('desktop')
     page.wait_for_timeout(500)
-    parts = page.evaluate("['.home-title', '.home-hero', '.home-today', '.home-next', '.home-hours', '.home-progress', '.home-cnc'].filter(s => !document.querySelector(s))")
+    parts = page.evaluate("['.home-title', '.plan-week', '.plan-day-card', '.home-hero', '.home-progress', '.home-cnc'].filter(s => !document.querySelector(s))")
     check('every block of the dashboard is present', not parts, parts)
-    check('greeting uses the first name', text(page, '.home-title') == 'Bonjour, Yasmine', text(page, '.home-title'))
-    check('the header is the greeting alone, in a small size', page.evaluate("!document.querySelector('.home-date, .home-summary, .home-onboarding, .studio-onboarding') && getComputedStyle(document.querySelector('.home-title')).fontSize === '22px'"))
-    check('hero proposes the next chapter', text(page, '.home-hero-label') == 'À FAIRE MAINTENANT' and ' · ' in (text(page, '#homeHeroTitle') or ''), text(page, '#homeHeroTitle'))
+    check('title is "Mon planning" with month and week', text(page, '.home-title') == 'Mon planning' and 'Semaine ' in (text(page, '.plan-sub') or ''), text(page, '.plan-sub'))
+    check('hero proposes the next chapter', text(page, '.home-hero-label') == 'À FAIRE MAINTENANT' and ' · ' in (text(page, '.home-hero-line') or ''), text(page, '.home-hero-line'))
     check('ring shows the planned duration', text(page, '.home-ring strong') == '25:00', text(page, '.home-ring strong'))
-    check('old dashboard blocks are gone', page.evaluate("!document.querySelector('.dashboard-metrics, .dashboard-date-pager, .next-action, .dashboard-study-chart')"))
+    check('old dashboard blocks are gone', page.evaluate("!document.querySelector('.dashboard-metrics, .dashboard-date-pager, .next-action, .dashboard-study-chart, .home-today, .home-hours')"))
     check('weekly ranking sits under the dashboard', page.evaluate("!!document.querySelector('.home-extra > .weekly-xp-card')"))
+    check('header actions: search, notifications, Nouveau', page.is_visible('#topSearch') and page.is_visible('#notificationBtn') and page.is_visible('#topbarCreate'))
     check('no errors on the dashboard', not problems, '; '.join(problems[:3]))
 
-    # 2. Ticking a task updates the card and the summary.
-    check('today card counts done tasks', text(page, '.home-count') == '1 / 3', text(page, '.home-count'))
-    page.click('.home-task:not(.is-done) .home-check')
+    # 2. Week strip: seven days, today selected; the timeline lists today's tasks and events by time.
+    check('seven days, today selected in blue', page.evaluate("document.querySelectorAll('.plan-day').length === 7 && document.querySelector('.plan-day.is-selected')?.dataset.planDay === todayISO() && getComputedStyle(document.querySelector('.plan-day.is-selected')).backgroundColor === 'rgb(36, 81, 198)'"))
+    titles = page.evaluate("[...document.querySelectorAll('.plan-item strong')].map(n => n.textContent)")
+    check('timeline: 3 tasks + 1 event of today, by time, untimed last', titles == ['Revoir les intégrales généralisées', 'Exercices de mécanique du point', 'Colle de physique', 'Fiche de synthèse : thermodynamique'], titles)
+    check('timeline shows time, subject and duration', text(page, '.plan-item:nth-child(2) .plan-time') == '14:00' and ' '.join((text(page, '.plan-item:nth-child(2) .plan-meta') or '').split()) == 'Physique / 45 min', text(page, '.plan-item:nth-child(2) .plan-meta'))
+    tones = page.evaluate("[...document.querySelectorAll('.plan-item')].map(n => [...n.classList].find(c => c.startsWith('tone-')))")
+    check('each subject has its own pastel colour', tones[0] != tones[1] and tones[1] == tones[3], tones)
+    check('done task is shown done', page.evaluate("document.querySelector('.plan-item').classList.contains('is-done') && document.querySelector('.plan-item [data-task]').checked"))
+    page.check('.plan-item:nth-child(2) [data-task]')
     page.wait_for_timeout(400)
-    check('ticking a task updates the count', text(page, '.home-count') == '2 / 3', text(page, '.home-count'))
+    check('ticking a task completes it', page.evaluate("state.tasks.find(t => t.id === 't2').done === true") and page.evaluate("document.querySelector('.plan-item:nth-child(2)').classList.contains('is-done')"))
+    page.click('.plan-item:nth-child(3) .plan-body')
+    page.wait_for_timeout(300)
+    check('clicking a session opens its form', page.evaluate("!document.querySelector('#modalBackdrop').hidden"))
+    page.evaluate('closeModal()')
+    page.click('.plan-day:nth-child(1)' if page.evaluate("document.querySelector('.plan-day.is-selected') !== document.querySelector('.plan-day:nth-child(1)')") else '.plan-day:nth-child(2)')
+    page.wait_for_timeout(300)
+    check('picking another day changes the timeline', page.evaluate("document.querySelector('.plan-day.is-selected')?.dataset.planDay !== todayISO() && !!document.querySelector('.plan-day-card h2')"))
+    page.click('[data-plan-shift="7"]')
+    page.wait_for_timeout(300)
+    check('next week moves the strip by seven days', page.evaluate("(() => { const d = new Date(document.querySelector('.plan-day').dataset.planDay + 'T12:00:00'); const t = new Date(todayISO() + 'T12:00:00'); return Math.round((d - t) / 86400000) >= 1; })()"))
+    page.click('.plan-today')
+    page.wait_for_timeout(300)
 
-    # 3. Next event and study hours come from the workspace.
-    check('next event is one of the planned ones', text(page, '.home-event strong') in ('Colle de physique', 'DS de mathématiques'), text(page, '.home-event strong'))
-    week = page.evaluate("studyHours(dashboardPeriodDates('week').reduce((sum, d) => sum + focusMinutesOn(d), 0) * 60)")
-    check('study hours match the recorded sessions', (text(page, '.home-hours-total strong') or '').replace(' ', ' ') == week and week != '0 h 00', f"{text(page, '.home-hours-total strong')} vs {week}")
-    check('seven day bars, today highlighted', page.evaluate("document.querySelectorAll('.home-day').length === 7 && document.querySelectorAll('.home-day.is-today').length === 1"))
-    check('progress lists at most four subjects', 1 <= page.evaluate("document.querySelectorAll('.home-progress-row').length") <= 4)
+    # 3. Progress: at most three subjects; AI entries in the sidebar say "Bientôt" and do nothing.
+    check('progress lists at most three subjects', 1 <= page.evaluate("document.querySelectorAll('.home-progress-row').length") <= 3)
+    check('sidebar is compact', page.evaluate("Math.round(document.querySelector('#sidebar').getBoundingClientRect().width)") == 112)
+    page.click('#mainNav [data-page=ai]', force=True)
+    page.wait_for_timeout(300)
+    check('Prepago AI is marked Bientôt and does not open', page.evaluate("currentPage") == 'overview' and 'Bientôt' in (text(page, '#mainNav [data-page=ai]') or ''))
+    check('timeline and sidebar: no errors', not problems, '; '.join(problems[:3]))
 
     # 4. Concours countdown: CNC by default, up to four concours, names and days left only.
     days = expected_cnc_days()
-    card_text = lambda: ' '.join((text(page, '.home-cnc') or '').split())
+    card_text = lambda: ' '.join((text(page, '.home-exams') or '').split())
     check('countdown uses the mid-May estimate by default', card_text() == f'CNC J-{days}', card_text())
     size = page.evaluate("(() => { const r = document.querySelector('.home-cnc').getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; })()")
     page.click('.home-exam-settings')
@@ -107,7 +126,7 @@ with Site() as site:
     check('start button starts one session', len(starts) == 1, f'{len(starts)} start(s)')
     payload = starts[0]['args'].get('p_payload', {}) if starts else {}
     subject = page.evaluate('id => state.subjects.find(s => s.id === id)?.name', payload.get('subjectId'))
-    check('the session is on the proposed chapter', bool(subject) and title.startswith(subject) and bool(payload.get('chapterId')), f'{subject} / {title}')
+    check('the session is on the proposed chapter', bool(subject) and title == subject and bool(payload.get('chapterId')), f'{subject} / {title}')
     check('no errors when starting', not problems, '; '.join(problems[:3]))
     page.context.close()
 
@@ -115,7 +134,7 @@ with Site() as site:
     page, problems = site.workspace('desktop', sessions=qa.sample_sessions() + [live_session()])
     page.wait_for_timeout(600)
     check('running session is announced', text(page, '.home-hero-label') == 'SESSION EN COURS', text(page, '.home-hero-label'))
-    check('running session shows subject and chapter', text(page, '#homeHeroTitle') == 'Mathématiques · Espaces vectoriels', text(page, '#homeHeroTitle'))
+    check('running session shows subject and chapter', text(page, '#homeHeroTitle') == 'Mathématiques' and (text(page, '.home-hero-line') or '').startswith('Espaces vectoriels'), text(page, '.home-hero-line'))
     first = text(page, '.home-ring strong')
     page.wait_for_timeout(2200)
     second = text(page, '.home-ring strong')
@@ -127,39 +146,40 @@ with Site() as site:
     check('no errors with a running session', not problems, '; '.join(problems[:3]))
     page.context.close()
 
-    # 7. First visit: nothing planned yet, the cards say what to add.
+    # 7. First visit: nothing planned yet, the day says what to add.
     page, problems = site.workspace('desktop', state={'tasks': [], 'events': [], 'focusSessions': [], 'xp': 0, 'profileName': 'Yasmine'}, sessions=[])
     page.wait_for_timeout(500)
-    check('first visit offers to add a task and an event', page.is_visible('.home-today [data-task-new]') and page.is_visible('.home-next [data-dashboard-new-event]'))
+    check('first visit offers to plan a session and an event', page.is_visible('.plan-empty [data-task-new]') and page.is_visible('.plan-empty [data-new-event]'))
     check('first visit still proposes something to study', text(page, '.home-hero-label') == 'À FAIRE MAINTENANT' and page.is_visible('.home-hero-button'))
-    page.click('.home-next [data-dashboard-new-event]')
+    page.click('.plan-empty [data-task-new]')
     page.wait_for_timeout(300)
-    check('"Planifier un rendez-vous" opens the event form', page.evaluate("!document.querySelector('#modalBackdrop').hidden"))
+    check('"Planifier une séance" opens the task form on that day', page.evaluate("!document.querySelector('#modalBackdrop').hidden"))
     check('no errors on a first visit', not problems, '; '.join(problems[:3]))
     page.context.close()
 
-    # 8. Phone and tablet: same blocks, no sideways scrolling.
+    # 8. Phone and tablet: same blocks, no sideways scrolling; phone keeps the bottom navigation.
     for viewport in ('phone', 'tablet'):
         page, problems = site.workspace(viewport)
         page.wait_for_timeout(500)
         overflow = page.evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth')
         check(f'{viewport}: no sideways scrolling', overflow <= 0, overflow)
-        check(f'{viewport}: hero and CNC countdown are shown', page.is_visible('.home-hero-button') and page.evaluate("!!document.querySelector('.home-exam-count')?.offsetParent"))
+        check(f'{viewport}: planning, hero and CNC countdown are shown', page.is_visible('.plan-day-card') and page.is_visible('.home-hero-button') and page.evaluate("!!document.querySelector('.home-exam-count')?.offsetParent"))
+        small = page.evaluate("[...document.querySelectorAll('.plan-action, .plan-day')].filter(b => b.offsetWidth && (b.getBoundingClientRect().height < 40 || b.getBoundingClientRect().width < 36)).length")
+        check(f'{viewport}: touch targets are large enough', small == 0, small)
+        if viewport == 'phone':
+            check('phone: bottom navigation, planning above widgets', page.is_visible('.studio-bottom-nav') and page.evaluate("document.querySelector('.plan-day-card').getBoundingClientRect().bottom <= document.querySelector('.home-hero').getBoundingClientRect().top"))
         check(f'{viewport}: no errors', not problems, '; '.join(problems[:3]))
         page.context.close()
 
-    # 9. On a laptop window the whole dashboard fits one screen; the ranking starts below it.
-    for name, size in (('1536x730', (1536, 730)), ('1366x650', (1366, 650)), ('1440x900', (1440, 900))):
-        qa.VIEWPORTS[name] = {'width': size[0], 'height': size[1]}
-        for label, extra in (('', {}), (' (first visit)', {'state': {'tasks': [], 'events': [], 'focusSessions': [], 'xp': 0, 'profileName': 'Yasmine'}, 'sessions': []})):
-            page, problems = site.workspace(name, **extra)
-            page.wait_for_timeout(600)
-            fit = page.evaluate('''() => { const box = s => document.querySelector(s)?.getBoundingClientRect();
-              return { bottom: Math.round(box('.home-screen').bottom), height: innerHeight, ranking: Math.round(box('.home-extra')?.top ?? 1e6),
-                clipped: [...document.querySelectorAll('.home-card')].filter(c => c.scrollHeight > c.clientHeight + 1 || c.scrollWidth > c.clientWidth + 1).length }; }''')
-            check(f'{name}{label}: dashboard fits one screen', fit['bottom'] <= fit['height'] and not fit['clipped'], fit)
-            check(f'{name}{label}: ranking starts below the screen', fit['ranking'] >= fit['height'], fit)
-            page.context.close()
+    # 9. Desktop: planning about 65 %, widgets about 35 %; the ranking starts below the planning.
+    qa.VIEWPORTS['1440x900'] = {'width': 1440, 'height': 900}
+    page, problems = site.workspace('1440x900')
+    page.wait_for_timeout(600)
+    split = page.evaluate("(() => { const a = document.querySelector('.plan-main').getBoundingClientRect().width, b = document.querySelector('.plan-side').getBoundingClientRect().width; return Math.round(a / (a + b) * 100); })()")
+    check('1440x900: planning takes about 65 % of the width', 60 <= split <= 68, split)
+    check('1440x900: ranking starts below the planning', page.evaluate("document.querySelector('.home-extra').getBoundingClientRect().top >= document.querySelector('.plan-grid').getBoundingClientRect().bottom"))
+    check('1440x900: no errors', not problems, '; '.join(problems[:3]))
+    page.context.close()
 
 failed = [r for r in results if not r[1]]
 for name, ok, detail in results:

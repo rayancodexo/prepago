@@ -27,12 +27,6 @@
   };
   const dateFromISO = iso => new Date(`${iso}T12:00:00`);
 
-  function firstName() {
-    const profile = window.PrepagoAccount?.profile;
-    const raw = cleanDisplayName(profile?.first_name || profile?.full_name || state.profileName || '');
-    return raw === 'Préparationnaire' ? '' : raw.split(/\s+/)[0];
-  }
-
   function workMinutes() {
     const minutes = Number(state.focusSettings?.work) || Math.round((Number(focusRun?.duration) || 0) / 60);
     return Math.min(180, Math.max(1, minutes || 25));
@@ -47,8 +41,8 @@
       const place = [active.subject_name, active.chapter_name].filter(Boolean).join(' · ');
       return {
         label: active.kind === 'break' ? 'Pause en cours' : paused ? 'Session en pause' : 'Session en cours',
-        title: place || active.session_goal || 'Étude libre',
-        line: [place ? active.session_goal : '', `${Math.round(duration / 60)} min`].filter(Boolean).join(' · '),
+        title: active.subject_name || 'Étude libre',
+        line: [active.chapter_name, active.session_goal].filter(Boolean).join(' · ') || `${Math.round(duration / 60)} min`,
         button: 'Reprendre la session',
         start: 'resume',
         live: true,
@@ -61,8 +55,8 @@
       const step = next.c.nextExercise || LEARNING_STEPS.find(item => !next.c.steps?.[item.key])?.label || 'Valider le chapitre';
       return {
         label: 'À faire maintenant',
-        title: `${next.s.name} · ${next.c.name}`,
-        line: `${step} · ${minutes} min`,
+        title: next.s.name,
+        line: `${next.c.name} · ${step}`,
         button: 'Démarrer la session',
         start: 'chapter',
         subject: next.s.id,
@@ -77,8 +71,8 @@
       const length = Math.min(180, Math.max(1, Number(task.minutes) || minutes));
       return {
         label: 'À faire maintenant',
-        title: [task.subject, task.title].filter(Boolean).join(' · '),
-        line: `${length} min`,
+        title: task.subject || 'Étude libre',
+        line: task.title,
         button: 'Démarrer la session',
         start: 'task',
         task: task.id,
@@ -88,7 +82,7 @@
     return {
       label: 'À faire maintenant',
       title: 'Session libre',
-      line: `Choisis ton objectif · ${minutes} min`,
+      line: 'Choisis ta matière et ton objectif',
       button: 'Préparer une session',
       start: 'free',
       duration: minutes * 60
@@ -100,6 +94,46 @@
     return focusRun?.running ? left - (Date.now() - mirroredAt) / 1000 : left;
   }
 
+
+  /* ---- Icons (Lucide, outline) -------------------------------------------------------- */
+  const PATHS = {
+    sigma: '<path d="M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2"/>',
+    atom: '<circle cx="12" cy="12" r="1"/><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5"/><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5"/>',
+    book: '<path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/>',
+    flask: '<path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/>',
+    cpu: '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M7 2v2M17 2v2M7 20v2M17 20v2M2 7h2M2 17h2M20 7h2M20 17h2"/>',
+    cog: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M11 10.27 7 3.34M11 13.73l-4 6.93M14 12h8M17 20.66l-1-1.73M17 3.34l-1 1.73M20.66 17l-1.73-1M20.66 7l-1.73 1M3.34 17l1.73-1M3.34 7l1.73 1"/>',
+    languages: '<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>',
+    pen: '<path d="M13 21h8"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>',
+    calendar: '<path d="M8 2v3M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/>',
+    check: '<path d="M20 6 9 17l-5-5"/>',
+    play: '<path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/>',
+    arrow: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+    left: '<path d="m15 18-6-6 6-6"/>',
+    right: '<path d="m9 18 6-6-6-6"/>',
+    plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
+    trophy: '<path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2"/><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2"/><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3"/>'
+  };
+  const svg = (name, size = 20, fill = false) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="${fill ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PATHS[name]}</svg>`;
+
+  /* ---- Subject colours: one pastel family per subject, same everywhere on the page ---- */
+  const TONES = ['blue', 'orange', 'violet', 'green', 'rose', 'teal', 'amber', 'slate'];
+  const KNOWN = [
+    [/math/i, 'blue', 'sigma'], [/physi/i, 'violet', 'atom'], [/chimi/i, 'teal', 'flask'],
+    [/anglais|english|langue|arabe|espagnol|allemand/i, 'orange', 'languages'], [/fran[cç]ais|philo|lettres|culture/i, 'rose', 'book'],
+    [/informatique|info\b/i, 'slate', 'cpu'], [/ing[ée]nieur|industrielle|\bSI\b/i, 'amber', 'cog'], [/tipe/i, 'green', 'flask'],
+    [/bio|svt|g[ée]o/i, 'green', 'book'], [/[ée]co|gestion/i, 'amber', 'book']
+  ];
+  function subjectStyle(name) {
+    const text = String(name || '');
+    const hit = KNOWN.find(([pattern]) => pattern.test(text));
+    if (hit) return { tone: hit[1], icon: hit[2] };
+    if (!text) return { tone: 'slate', icon: 'pen' };
+    let hash = 0;
+    for (const char of text) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
+    return { tone: TONES[hash % TONES.length], icon: 'book' };
+  }
+
   function hero() {
     const model = heroModel();
     const left = model.live ? Math.max(0, liveSecondsLeft()) : model.duration;
@@ -107,95 +141,124 @@
     const attrs = [`data-home-start="${model.start}"`];
     if (model.subject) attrs.push(`data-subject="${esc(model.subject)}"`, `data-chapter="${esc(model.chapter)}"`, `data-goal="${esc(model.goal)}"`);
     if (model.task) attrs.push(`data-task-id="${esc(model.task)}"`);
-    return `<section class="home-card home-hero" aria-labelledby="homeHeroTitle">
+    return `<section class="home-hero" aria-labelledby="homeHeroTitle">
       <div class="home-hero-copy">
         <p class="home-hero-label">${esc(model.label)}</p>
         <h2 id="homeHeroTitle">${esc(model.title)}</h2>
         <p class="home-hero-line">${esc(model.line)}</p>
       </div>
-      <button type="button" class="home-hero-button" ${attrs.join(' ')}>
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.8v14.4L19 12z"/></svg>
-        <span>${esc(model.button)}</span>
-      </button>
       <div class="home-ring" ${model.live ? `data-home-live="${model.duration}"` : ''} role="img" aria-label="${model.live ? 'Temps restant' : 'Durée prévue'} : ${clock(left)}">
         <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="home-ring-track" cx="60" cy="60" r="58"/><circle class="home-ring-value" cx="60" cy="60" r="58" stroke-dasharray="${RING.toFixed(2)}" stroke-dashoffset="${(RING * (1 - fraction)).toFixed(2)}"/></svg>
         <strong>${clock(left)}</strong>
       </div>
+      <button type="button" class="home-hero-button" ${attrs.join(' ')}>${svg('play', 16, true)}<span>${esc(model.button)}</span></button>
     </section>`;
   }
 
-  /* ---- Today's tasks ------------------------------------------------------------------ */
-  function todayCard() {
-    const tasks = state.tasks.filter(task => task.date === todayISO()).sort((a, b) => (a.time || '99').localeCompare(b.time || '99'));
-    const done = tasks.filter(task => task.done).length;
-    const rows = tasks.slice(0, 3).map(task => {
-      const subject = task.subject ? `<span class="home-chip">${esc(SHORT_SUBJECTS[task.subject] || task.subject)}</span>` : '';
-      return `<label class="home-task ${task.done ? 'is-done' : ''}"><input type="checkbox" class="home-check" data-task="${esc(task.id)}" ${task.done ? 'checked' : ''} aria-label="Terminer : ${esc(task.title)}"><span class="home-task-title">${esc(task.title)}</span>${subject}</label>`;
+  /* ---- Planning: week strip + timeline of the selected day ---------------------------- */
+  const WEEKDAYS = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+  let selectedDay = null;
+  const isoOf = date => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+  const shiftISO = (iso, days) => { const d = dateFromISO(iso); d.setDate(d.getDate() + days); return isoOf(d); };
+  const mondayOf = iso => { const d = dateFromISO(iso); return shiftISO(iso, -((d.getDay() + 6) % 7)); };
+  function weekNumber(iso) {
+    const d = dateFromISO(iso); d.setDate(d.getDate() + 3 - ((d.getDay() + 6) % 7));
+    const first = new Date(d.getFullYear(), 0, 4);
+    return 1 + Math.round(((d - first) / 86400000 - 3 + ((first.getDay() + 6) % 7)) / 7);
+  }
+  const toMinutes = time => /^\d{1,2}:\d{2}/.test(time || '') ? Number(time.split(':')[0]) * 60 + Number(time.split(':')[1].slice(0, 2)) : null;
+  const eventsOn = day => (state.events || []).filter(event => event.date && event.date <= day && day <= (event.endDate || event.date));
+  function itemsOn(day) {
+    const tasks = (state.tasks || []).filter(task => task.date === day).map(task => ({
+      kind: 'task', id: task.id, title: task.title || 'Tâche', subject: task.subject || '', time: task.time || '',
+      minutes: Number(task.minutes) || 0, done: !!task.done
+    }));
+    const events = eventsOn(day).map(event => {
+      const start = toMinutes(event.time), end = toMinutes(event.end);
+      return {
+        kind: 'event', id: event.id, title: event.title || 'Événement', subject: event.subject || '', time: event.allDay ? '' : event.time || '',
+        minutes: start != null && end != null && end > start ? end - start : 0, location: event.location || '', allDay: !!event.allDay
+      };
+    });
+    return [...tasks, ...events].sort((x, y) => (x.time || '99:99').localeCompare(y.time || '99:99') || x.title.localeCompare(y.title));
+  }
+  const lengthText = minutes => !minutes ? '' : minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)} h${minutes % 60 ? ` ${String(minutes % 60).padStart(2, '0')}` : ''}`;
+
+  function weekStrip(day) {
+    const monday = mondayOf(day), today = todayISO();
+    const days = WEEKDAYS.map((name, index) => {
+      const iso = shiftISO(monday, index), count = itemsOn(iso).length;
+      const label = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).format(dateFromISO(iso));
+      return `<button type="button" class="plan-day${iso === day ? ' is-selected' : ''}${iso === today ? ' is-today' : ''}" data-plan-day="${iso}" aria-pressed="${iso === day}" aria-label="${esc(label)}${count ? ` · ${plural(count, 'séance')}` : ''}"><span>${name}</span><strong>${dateFromISO(iso).getDate()}</strong><i class="${count ? 'has-items' : ''}" aria-hidden="true"></i></button>`;
     }).join('');
-    const body = tasks.length
-      ? `<div class="home-tasks">${rows}</div>
-         <div class="home-card-foot"><span class="home-bar" role="progressbar" aria-label="Tâches terminées aujourd’hui" aria-valuemin="0" aria-valuemax="${tasks.length}" aria-valuenow="${done}"><i style="width:${done / tasks.length * 100}%"></i></span><span class="home-count">${done} / ${tasks.length}</span></div>`
-      : `<p class="home-empty">Aucune tâche prévue aujourd’hui.</p><button type="button" class="home-link" data-task-new>+ Ajouter une tâche</button>`;
-    return `<section class="home-card home-today" aria-labelledby="homeTodayTitle">
-      <div class="home-card-head"><h2 id="homeTodayTitle"><button type="button" class="home-card-title" data-go="tasks">Aujourd’hui</button></h2>${tasks.length > 3 ? `<button type="button" class="home-link" data-go="tasks">Voir les ${tasks.length} tâches</button>` : ''}</div>
-      ${body}
+    return `<section class="plan-card plan-week" aria-label="Semaine">
+      <button type="button" class="plan-shift" data-plan-shift="-7" aria-label="Semaine précédente">${svg('left', 18)}</button>
+      <div class="plan-days">${days}</div>
+      <button type="button" class="plan-shift" data-plan-shift="7" aria-label="Semaine suivante">${svg('right', 18)}</button>
     </section>`;
   }
 
-  /* ---- Next event --------------------------------------------------------------------- */
-  function nextCard() {
-    const event = dashboardUpcomingEvents(todayISO())[0];
-    let body = `<p class="home-empty">Aucun rendez-vous à venir.</p><button type="button" class="home-link" data-dashboard-new-event>+ Planifier un rendez-vous</button>`;
-    if (event) {
-      const day = event.date === todayISO() ? '' : new Intl.DateTimeFormat('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' }).format(dateFromISO(event.date)).replace(/^./, letter => letter.toUpperCase());
-      const hours = event.allDay ? 'Toute la journée' : event.time ? `${event.time}${event.end ? ` — ${event.end}` : ''}` : '';
-      const when = [day, hours].filter(Boolean).join(' · ') || 'Aujourd’hui';
-      body = `<button type="button" class="home-event" data-edit-event="${esc(event.id)}">
-        <span class="home-event-bar" aria-hidden="true"></span>
-        <span class="home-event-copy"><span class="home-event-time">${esc(when)}</span><strong>${esc(event.title)}</strong>${event.location ? `<span class="home-event-place">${esc(event.location)}</span>` : ''}</span>
-      </button>`;
+  function entry(item, day) {
+    const style = subjectStyle(item.kind === 'event' && !item.subject ? '' : item.subject);
+    const icon = item.kind === 'event' && !item.subject ? 'calendar' : style.icon;
+    const tone = item.kind === 'event' && !item.subject ? 'slate' : style.tone;
+    const meta = [item.subject || (item.kind === 'event' ? 'Rendez-vous' : 'Étude libre'), lengthText(item.minutes) || (item.allDay ? 'Toute la journée' : '')].filter(Boolean);
+    const open = item.kind === 'task' ? `data-task-edit="${esc(item.id)}"` : `data-edit-event="${esc(item.id)}"`;
+    let actions = '';
+    if (item.kind === 'task') {
+      const done = `<label class="plan-action plan-done" title="${item.done ? 'Rouvrir la tâche' : 'Marquer comme terminée'}"><input type="checkbox" data-task="${esc(item.id)}" ${item.done ? 'checked' : ''} aria-label="${item.done ? 'Rouvrir' : 'Terminer'} : ${esc(item.title)}">${svg('check', 20)}</label>`;
+      const start = item.done ? '' : `<button type="button" class="plan-action plan-start" data-home-start="task" data-task-id="${esc(item.id)}" aria-label="Démarrer une session : ${esc(item.title)}" title="Démarrer la session">${svg('play', 18, true)}</button>`;
+      actions = start + done;
+    } else {
+      actions = `<button type="button" class="plan-action plan-open" ${open} aria-label="Ouvrir : ${esc(item.title)}" title="Ouvrir">${svg('arrow', 20)}</button>`;
     }
-    return `<section class="home-card home-next" aria-labelledby="homeNextTitle">
-      <h2 id="homeNextTitle"><button type="button" class="home-card-title" data-go="calendar">Prochain rendez-vous</button></h2>
-      ${body}
-    </section>`;
+    return `<li class="plan-item tone-${tone}${item.done ? ' is-done' : ''}">
+      <span class="plan-time">${esc(item.time || '—')}</span>
+      <span class="plan-dot" aria-hidden="true"></span>
+      <div class="plan-entry">
+        <button type="button" class="plan-body" ${open} aria-label="Modifier : ${esc(item.title)}">
+          <span class="plan-icon">${svg(icon, 26)}</span>
+          <span class="plan-copy"><span class="plan-meta">${meta.map(esc).join(' <i>/</i> ')}${item.location ? ` <i>·</i> ${esc(item.location)}` : ''}</span><strong>${esc(item.title)}</strong></span>
+        </button>
+        <div class="plan-actions">${actions}</div>
+      </div>
+    </li>`;
   }
 
-  /* ---- Study hours this week ---------------------------------------------------------- */
-  function hoursCard() {
-    const today = todayISO();
-    const dates = dashboardPeriodDates('week');
-    const values = dates.map(date => focusMinutesOn(date));
-    const total = values.reduce((sum, value) => sum + value, 0);
-    const peak = Math.max(60, ...values);
-    const bars = dates.map((date, index) => {
-      const minutes = values[index];
-      const height = minutes > 0 ? `max(6px, ${Math.round(minutes / peak * 100)}%)` : '4px';
-      const state_ = date === today ? 'is-today' : date > today ? 'is-future' : '';
-      return `<div class="home-day ${state_} ${minutes > 0 ? 'has-time' : 'is-zero'}" title="${esc(formatDate(dateFromISO(date)))} : ${studyHours(minutes * 60)}"><span class="home-day-track"><i style="height:${height}"></i></span><small>${DAY_LETTERS[index]}</small></div>`;
-    }).join('');
-    return `<section class="home-card home-hours" aria-labelledby="homeHoursTitle">
-      <h2 id="homeHoursTitle"><button type="button" class="home-card-title" data-go="progress">Heures d’étude</button></h2>
-      <p class="home-hours-total"><strong>${studyHours(total * 60).replace(/ /g, ' ')}</strong><span>cette semaine</span></p>
-      <div class="home-week" role="img" aria-label="Temps étudié par jour cette semaine. Total : ${studyHours(total * 60)}.">${bars}</div>
+  function dayCard(day) {
+    const items = itemsOn(day);
+    const title = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).format(dateFromISO(day)).replace(/^./, c => c.toUpperCase());
+    const past = day < todayISO();
+    const body = items.length
+      ? `<ol class="plan-timeline">${items.map(item => entry(item, day)).join('')}</ol>`
+      : `<div class="plan-empty">
+          <span class="plan-empty-icon">${svg('calendar', 26)}</span>
+          <h3>${past ? 'Rien n’était prévu ce jour-là.' : day === todayISO() ? 'Ta journée est libre.' : 'Rien de prévu pour l’instant.'}</h3>
+          <p>${past ? 'Choisis un autre jour de la semaine.' : 'Planifie une séance de révision : matière, durée, heure. Tu pourras la lancer d’ici.'}</p>
+          ${past ? '' : `<div class="plan-empty-actions"><button type="button" class="plan-primary" data-task-new data-task-date="${day}">${svg('plus', 18)}Planifier une séance</button><button type="button" class="plan-secondary" data-new-event>Ajouter un rendez-vous</button></div>`}
+        </div>`;
+    return `<section class="plan-card plan-day-card" aria-labelledby="planDayTitle">
+      <div class="plan-day-head"><h2 id="planDayTitle">${esc(title)}</h2><span>${items.length ? plural(items.length, 'séance') : ''}</span>${items.length && !past ? `<button type="button" class="plan-add" data-task-new data-task-date="${day}" aria-label="Planifier une séance ce jour" title="Planifier une séance">${svg('plus', 18)}</button>` : ''}</div>
+      ${body}
     </section>`;
   }
 
   /* ---- Progress by subject ------------------------------------------------------------ */
   function progressCard() {
-    const subjects = state.subjects;
-    const rows = subjects.slice(0, 4).map(subject => {
+    const subjects = state.subjects || [];
+    const rows = subjects.slice(0, 3).map(subject => {
       const value = subjectMastery(subject);
-      return `<div class="home-progress-row"><span class="home-progress-name">${esc(subject.name)}</span><span class="home-bar" role="progressbar" aria-label="Progression en ${esc(subject.name)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${value}"><i style="width:${value}%"></i></span><span class="home-progress-value">${value} %</span></div>`;
+      return `<div class="home-progress-row tone-${subjectStyle(subject.name).tone}"><span class="home-progress-name" title="${esc(subject.name)}">${esc(subject.name)}</span><span class="home-bar" role="progressbar" aria-label="Progression en ${esc(subject.name)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${value}"><i style="width:${value}%"></i></span><span class="home-progress-value">${value} %</span></div>`;
     }).join('');
     const body = subjects.length
       ? `<div class="home-progress-list">${rows}</div>`
       : `<p class="home-empty">Ajoute une matière pour suivre ta progression.</p><button type="button" class="home-link" data-go="subjects">+ Ajouter une matière</button>`;
-    return `<section class="home-card home-progress" aria-labelledby="homeProgressTitle">
-      <div class="home-card-head"><h2 id="homeProgressTitle"><button type="button" class="home-card-title" data-go="progress">Progression</button></h2>${subjects.length > 4 ? `<button type="button" class="home-link" data-go="progress">Voir les ${subjects.length} matières</button>` : ''}</div>
+    return `<section class="plan-card home-progress" aria-labelledby="homeProgressTitle">
+      <div class="home-card-head"><h2 id="homeProgressTitle"><button type="button" class="home-card-title" data-go="progress">Progression</button></h2>${subjects.length ? `<button type="button" class="home-link home-muted-link" data-go="progress">${plural(subjects.length, 'matière')}</button>` : ''}</div>
       ${body}
     </section>`;
   }
+
 
   /* ---- Days left before the concours the student follows ------------------------------ */
   /* Estimates are the first day of the 2026 written exams, reused each year until the student
@@ -212,7 +275,6 @@
   ];
   const examById = id => EXAMS.find(exam => exam.id === id);
   const ISO = /^\d{4}-\d{2}-\d{2}$/;
-  const GEAR = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg>';
 
   function examSettings() {
     const saved = state.examCountdown && typeof state.examCountdown === 'object' ? state.examCountdown : {};
@@ -247,8 +309,8 @@
       const spoken = days > 0 ? `${exam.name} : ${plural(days, 'jour')} avant les écrits` : days === 0 ? `${exam.name} : les écrits commencent aujourd’hui` : `${exam.name} : écrits commencés depuis ${plural(-days, 'jour')}`;
       return `<div class="home-exam" aria-label="${esc(spoken)}"><span class="home-exam-name" aria-hidden="true">${esc(exam.name)}</span><strong class="home-exam-count" aria-hidden="true">${count}</strong></div>`;
     }).join('');
-    return `<section class="home-card home-cnc" aria-label="Compte à rebours des concours">
-      <button type="button" class="home-exam-settings" data-home-cnc-date aria-label="Gérer mes concours" title="Gérer mes concours">${GEAR}</button>
+    return `<section class="plan-card home-cnc" aria-labelledby="homeCncTitle">
+      <div class="home-card-head"><h2 id="homeCncTitle">Compte à rebours</h2><button type="button" class="home-exam-settings" data-home-cnc-date aria-label="Gérer mes concours" title="Gérer mes concours">${svg('trophy', 20)}</button></div>
       <div class="home-exams" data-count="${items.length}">${tiles}</div>
     </section>`;
   }
@@ -285,26 +347,64 @@
 
   /* ---- Page --------------------------------------------------------------------------- */
   renderOverview = function () {
-    const name = firstName();
-    document.querySelector('#page').innerHTML = `<div class="home">
+    const today = todayISO();
+    if (!selectedDay) selectedDay = today;
+    const month = new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' }).format(dateFromISO(selectedDay)).replace(/^./, c => c.toUpperCase());
+    document.querySelector('#page').innerHTML = `<div class="home plan">
       <div class="home-screen">
-        <h1 class="home-title">Bonjour${name ? `, ${esc(name)}` : ''}</h1>
-        ${hero()}
-        <div class="home-row">${todayCard()}${nextCard()}${hoursCard()}</div>
-        <div class="home-row">${progressCard()}${cncCard()}</div>
+        <header class="plan-header">
+          <div><h1 class="home-title">Mon planning</h1><p class="plan-sub"><span>${esc(month)}</span><i aria-hidden="true">/</i><span>Semaine ${weekNumber(selectedDay)}</span>${selectedDay !== today ? `<button type="button" class="plan-today" data-plan-day="${today}">Aujourd’hui</button>` : ''}</p></div>
+        </header>
+        <div class="plan-grid">
+          <div class="plan-main">${weekStrip(selectedDay)}${dayCard(selectedDay)}</div>
+          <aside class="plan-side" aria-label="Widgets">${hero()}${progressCard()}${cncCard()}</aside>
+        </div>
       </div>
       <div class="home-extra"></div>
     </div>`;
+    shell();
   };
 
-  /* The account name can arrive after the first paint; keep the greeting and the level line in step. */
+  /* ---- Compact sidebar: icon order, Lucide icons, AI features shown as "Bientôt" ------- */
+  const ORDER = ['overview', 'subjects', 'cnc', 'tasks', 'calendar', 'focus', 'progress', 'projects', 'epreuve', 'ai', 'colle'];
+  const SOON = ['ai', 'colle'];
+  function shell() {
+    document.querySelectorAll('#mainNav .nav-item').forEach(item => {
+      const page = item.dataset.page;
+      item.style.order = String(ORDER.indexOf(page) + 1 || ORDER.length + 1);
+      if (SOON.includes(page)) { item.setAttribute('aria-disabled', 'true'); item.classList.add('is-soon'); if (!/bientôt/i.test(item.title)) item.title = `${item.title || page} · bientôt disponible`; }
+    });
+    document.querySelectorAll('.studio-profile-menu [data-go="ai"], .studio-more [data-go="ai"], .studio-more [data-go="colle"]').forEach(item => { item.setAttribute('aria-disabled', 'true'); item.classList.add('is-soon'); });
+  }
+  /* AI features are not open yet: their entries stay visible but do nothing. */
+  document.addEventListener('click', event => {
+    const soon = event.target.closest?.('[aria-disabled="true"].is-soon');
+    if (!soon) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    showToast('Bientôt disponible');
+  }, true);
+  setTimeout(shell, 0);
+
+  document.addEventListener('click', event => {
+    const day = event.target.closest('[data-plan-day]');
+    const shift = event.target.closest('[data-plan-shift]');
+    if (!day && !shift) return;
+    selectedDay = day ? day.dataset.planDay : shiftISO(selectedDay || todayISO(), Number(shift.dataset.planShift));
+    if (currentPage === 'overview') {
+      renderOverview();
+      const target = document.querySelector(day ? `[data-plan-day="${selectedDay}"]` : `[data-plan-shift="${shift.dataset.planShift}"]`);
+      target?.focus({ preventScroll: true });
+    }
+  });
+
+
+  /* The account name can arrive after the first paint; keep the level line in step. */
   const baseSidebar = updateSidebar;
   updateSidebar = function (...args) {
     const result = baseSidebar(...args);
     const xp = document.querySelector('#sideXp');
     if (xp) xp.textContent = `${Number(state.xp) || 0} XP`;
-    const title = document.querySelector('.home-title');
-    if (title) { const name = firstName(); title.textContent = name ? `Bonjour, ${name}` : 'Bonjour'; }
     return result;
   };
 

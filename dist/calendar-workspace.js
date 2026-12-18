@@ -83,7 +83,7 @@
     const form=document.querySelector('#modalForm');let autoEndDate=true;
     const dateSpan=Math.max(0,Math.round((Date.parse((event.endDate || event.date)+'T00:00:00Z')-Date.parse(event.date+'T00:00:00Z'))/86400000));
     const validate=()=>{
-      const fields=form.elements,allDay=fields.allDay.checked;
+      const fields=form.elements;if(!fields.allDay)return true;/* the modal form now holds another form */const allDay=fields.allDay.checked;
       document.querySelector('#calTimeFields').hidden=allDay;fields.time.required=!allDay;
       fields.time.disabled=fields.end.disabled=allDay;
       fields.endDate.min=fields.date.value;

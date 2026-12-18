@@ -120,7 +120,7 @@
   const TONES = ['blue', 'orange', 'violet', 'green', 'rose', 'teal', 'amber', 'slate'];
   const KNOWN = [
     [/math/i, 'blue', 'sigma'], [/physi/i, 'violet', 'atom'], [/chimi/i, 'teal', 'flask'],
-    [/anglais|english|langue|arabe|espagnol|allemand/i, 'orange', 'languages'], [/fran[cç]ais|philo|lettres|culture/i, 'rose', 'book'],
+    [/anglais|english|langue|arabe|espagnol|allemand/i, 'orange', 'book'], [/fran[cç]ais|philo|lettres|culture/i, 'rose', 'book'],
     [/informatique|info\b/i, 'slate', 'cpu'], [/ing[ée]nieur|industrielle|\bSI\b/i, 'amber', 'cog'], [/tipe/i, 'green', 'flask'],
     [/bio|svt|g[ée]o/i, 'green', 'book'], [/[ée]co|gestion/i, 'amber', 'book']
   ];
@@ -233,8 +233,8 @@
       ? `<ol class="plan-timeline">${items.map(item => entry(item, day)).join('')}</ol>`
       : `<div class="plan-empty">
           <span class="plan-empty-icon">${svg('calendar', 26)}</span>
-          <h3>${past ? 'Rien n’était prévu ce jour-là.' : day === todayISO() ? 'Ta journée est libre.' : 'Rien de prévu pour l’instant.'}</h3>
-          <p>${past ? 'Choisis un autre jour de la semaine.' : 'Planifie une séance de révision : matière, durée, heure. Tu pourras la lancer d’ici.'}</p>
+          <h3>${past ? 'Rien n’était prévu ce jour-là.' : day === todayISO() ? 'Quelle matière veux-tu réviser ?' : 'Rien de prévu pour l’instant.'}</h3>
+          <p>${past ? 'Choisis un autre jour de la semaine.' : 'Choisis un créneau pour ta première séance. Elle apparaîtra ici dans ton planning.'}</p>
           ${past ? '' : `<div class="plan-empty-actions"><button type="button" class="plan-primary" data-task-new data-task-date="${day}">${svg('plus', 18)}Planifier une séance</button><button type="button" class="plan-secondary" data-new-event>Ajouter un rendez-vous</button></div>`}
         </div>`;
     return `<section class="plan-card plan-day-card" aria-labelledby="planDayTitle">
@@ -307,7 +307,7 @@
       const days = Math.round((dateFromISO(iso) - dateFromISO(todayISO())) / 86400000);
       const count = days > 0 ? `J-${days}` : days === 0 ? 'Jour J' : `J+${-days}`;
       const spoken = days > 0 ? `${exam.name} : ${plural(days, 'jour')} avant les écrits` : days === 0 ? `${exam.name} : les écrits commencent aujourd’hui` : `${exam.name} : écrits commencés depuis ${plural(-days, 'jour')}`;
-      return `<div class="home-exam" aria-label="${esc(spoken)}"><span class="home-exam-name" aria-hidden="true">${esc(exam.name)}</span><strong class="home-exam-count" aria-hidden="true">${count}</strong></div>`;
+      return `<div class="home-exam" aria-label="${esc(spoken)}"><span class="home-exam-name" aria-hidden="true" title="${esc(exam.name)}">${esc(/^centrale[-– ]sup[eé]lec$/i.test(exam.name) ? 'Centrale' : exam.name)}</span><strong class="home-exam-count" aria-hidden="true">${count}</strong></div>`;
     }).join('');
     return `<section class="plan-card home-cnc" aria-labelledby="homeCncTitle">
       <div class="home-card-head"><h2 id="homeCncTitle">Compte à rebours</h2><button type="button" class="home-exam-settings" data-home-cnc-date aria-label="Gérer mes concours" title="Gérer mes concours">${svg('trophy', 20)}</button></div>
@@ -443,3 +443,4 @@
 
   if (currentPage === 'overview' && document.querySelector('#page')?.children.length) render();
 })();
+

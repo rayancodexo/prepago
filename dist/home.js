@@ -225,13 +225,99 @@
     </li>`;
   }
 
+  function timeLabel(minutes) {
+    return [Math.floor(minutes / 60) % 24, minutes % 60].map(n => String(n).padStart(2,'0')).join(':');
+  }
+
+  function quickPlan(day) {
+    const now = new Date();
+    const start = day === todayISO() ? Math.min(1439, Math.ceil((now.getHours()*60 + now.getMinutes()) / 15)*15) : 9*60;
+    const choices = state.subjects.map(({id, name}, index) => {
+      const {tone, icon} = subjectStyle(name);
+      return `<label class="qp-choice tone-${tone}">
+        <input type="radio" name="qpSubject" value="${esc(id)}" ${index === 0 ? 'checked' : ''} required>
+        <span class="qp-symbol">${svg(icon,20)}</span><span>${esc(name)}</span>
+      </label>`;
+    });
+    return `<form class="plan-empty qp" data-quick-day="${esc(day)}">
+      <div class="qp-title"><h3>Planifie ta première séance</h3><button type="button" data-new-event>+ Rendez-vous</button></div>
+      <p>Choisis une matière et un créneau pour ${day === todayISO() ? 'aujourd’hui' : 'cette journée'}.</p>
+      <fieldset class="qp-list" aria-label="Matière">${choices.join('')}</fieldset>
+      ${choices.length > 4 ? `<button type="button" class="qp-more" aria-expanded="false" data-total="${choices.length}">Voir les ${choices.length} matières ↓</button>` : ''}
+      <div class="qp-settings">
+        <label>Heure de début<input type="time" name="qpTime" value="${timeLabel(start)}" required></label>
+        <fieldset><legend>Durée</legend><div class="qp-options">
+          ${[25,45,60,0].map(n => `<label><input type="radio" name="qpLength" value="${n}" ${n === 25 ? 'checked' : ''}>${n ? n+' min' : 'Autre'}</label>`).join('')}
+        </div>
+        <input type="number" aria-label="Durée en minutes" name="qpCustom" min="1" max="180" value="30" required disabled hidden></fieldset>
+      </div>
+      <div class="qp-submit"><button type="submit" class="plan-primary">${svg('plus',18)}Ajouter au planning</button>
+        <output aria-live="polite">${endLabel(start,25)}</output>
+        <button type="button" data-task-new data-task-date="${esc(day)}">Plus d’options</button>
+      </div>
+    </form>`;
+  }
+
+  function endLabel(start, duration) {
+    return 'Fin prévue à ' + timeLabel(start + duration) + (start + duration >= 1440 ? ' demain' : '');
+  }
+  function values(form) {
+    const f = form.elements;
+    return {time:f.qpTime.value, minutes:Number(f.qpLength.value || 0) || Number(f.qpCustom.value),
+      subject:state.subjects.find(s => String(s.id) === f.qpSubject.value)};
+  }
+  document.addEventListener('input', event => {
+    const form = event.target.closest('form[data-quick-day]');
+    if (!form) return;
+    const f = form.elements, custom = f.qpLength.value === '0';
+    f.qpCustom.hidden = f.qpCustom.disabled = !custom;
+    const {time, minutes} = values(form);
+    form.querySelector('output').textContent = form.checkValidity() ? endLabel(toMinutes(time),minutes) : '';
+  });
+  document.addEventListener('click', event => {
+    const more = event.target.closest('.qp-more');
+    if (more) {
+      const list = more.form.querySelector('.qp-list');
+      const expanded = list.classList.toggle('expanded');
+      more.setAttribute('aria-expanded', String(expanded));
+      more.textContent = expanded ? 'Réduire ↑' : 'Voir les ' + more.dataset.total + ' matières ↓';
+      if (!expanded) {
+        const picked = list.querySelector(':checked').closest('label');
+        if (picked.matches(':nth-child(n+5)')) list.prepend(picked);
+      }
+    }
+    const open = event.target.closest('[data-qp-open]');
+    if (open) {
+      const id = open.dataset.qpOpen;
+      navigate('subjects');
+      const tile = Array.from(document.querySelectorAll('#page [data-open-learning-subject]')).find(b => b.dataset.openLearningSubject === id);
+      tile?.click();
+    }
+  });
+  document.addEventListener('submit', event => {
+    const form = event.target;
+    if (!form.matches('form[data-quick-day]')) return;
+    event.preventDefault();
+    if (!form.isConnected || currentPage !== 'overview' || !form.reportValidity()) return;
+    const day = form.dataset.quickDay, {time,minutes,subject} = values(form);
+    if (day !== selectedDay || day < todayISO() || !subject || itemsOn(day).length) {
+      render(); showToast('Planning actualisé. Vérifie le jour et la matière.'); return;
+    }
+    state.tasks.push({id:uid('t'),title:'Révision · '+subject.name,subject:subject.name,
+      date:day,time,minutes,priority:'medium',done:false});
+    save();
+    render();
+    showToast('Séance ajoutée à ton planning.');
+    document.querySelector('.plan-entry .plan-body')?.focus({preventScroll:true});
+  });
+
   function dayCard(day) {
     const items = itemsOn(day);
     const title = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).format(dateFromISO(day)).replace(/^./, c => c.toUpperCase());
     const past = day < todayISO();
     const body = items.length
       ? `<ol class="plan-timeline">${items.map(item => entry(item, day)).join('')}</ol>`
-      : `<div class="plan-empty">
+      : !past && state.subjects?.length ? quickPlan(day) : `<div class="plan-empty">
           <span class="plan-empty-icon">${svg('calendar', 26)}</span>
           <h3>${past ? 'Rien n’était prévu ce jour-là.' : day === todayISO() ? 'Quelle matière veux-tu réviser ?' : 'Rien de prévu pour l’instant.'}</h3>
           <p>${past ? 'Choisis un autre jour de la semaine.' : 'Choisis un créneau pour ta première séance. Elle apparaîtra ici dans ton planning.'}</p>
@@ -248,13 +334,16 @@
     const subjects = state.subjects || [];
     const rows = subjects.slice(0, 3).map(subject => {
       const value = subjectMastery(subject);
+      const {icon, tone} = subjectStyle(subject.name);
+      if (!value) return `<button type="button" class="home-progress-row qp-first tone-${tone}" data-qp-open="${esc(subject.id)}">
+        <span class="qp-symbol">${svg(icon,17)}</span><span>${esc(subject.name)}</span><span>Commencer ${svg('arrow',14)}</span></button>`;
       return `<div class="home-progress-row tone-${subjectStyle(subject.name).tone}"><span class="home-progress-name" title="${esc(subject.name)}">${esc(subject.name)}</span><span class="home-bar" role="progressbar" aria-label="Progression en ${esc(subject.name)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${value}"><i style="width:${value}%"></i></span><span class="home-progress-value">${value} %</span></div>`;
     }).join('');
     const body = subjects.length
       ? `<div class="home-progress-list">${rows}</div>`
       : `<p class="home-empty">Ajoute une matière pour suivre ta progression.</p><button type="button" class="home-link" data-go="subjects">+ Ajouter une matière</button>`;
     return `<section class="plan-card home-progress" aria-labelledby="homeProgressTitle">
-      <div class="home-card-head"><h2 id="homeProgressTitle"><button type="button" class="home-card-title" data-go="progress">Progression</button></h2>${subjects.length ? `<button type="button" class="home-link home-muted-link" data-go="progress">${plural(subjects.length, 'matière')}</button>` : ''}</div>
+      <div class="home-card-head"><h2 id="homeProgressTitle"><button type="button" class="home-card-title" data-go="progress">Progression</button></h2>${subjects.length ? `<button type="button" class="home-link home-muted-link" data-go="subjects">${plural(subjects.length, 'matière')}</button>` : ''}</div>
       ${body}
     </section>`;
   }
@@ -443,4 +532,5 @@
 
   if (currentPage === 'overview' && document.querySelector('#page')?.children.length) render();
 })();
+
 

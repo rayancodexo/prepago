@@ -1,0 +1,173 @@
+/* The quick planner uses native form inputs and the same subject tones as the timeline. */
+#page .plan .qp {
+  display:flex; align-items:stretch; justify-content:center; text-align:left;
+  gap:0; padding:26px 0 6px; border-radius:0; border-top:1px solid var(--ag-border);
+  color:var(--ag-text); font:600 14px/1.45 var(--ag-font);
+}
+#page .qp .qp-title, #page .qp-submit {display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+#page .qp h3 {font:800 clamp(19px,1.7vw,25px)/1.3 var(--ag-font);margin:0}
+#page .qp p {margin:8px 0 24px;max-width:none;font-size:15px}
+#page .plan .qp button[type=button] {
+  font:700 14px/1.4 var(--ag-font);background:none;color:var(--ag-blue);
+  padding:6px 0;border:none;cursor:pointer;align-self:flex-start;
+}
+#page .qp :is(.qp-title,.qp-submit) button[type=button] {margin-left:auto;align-self:center}
+#page .qp fieldset, #page .qp legend {min-width:0;margin:0;padding:0;border:0;font:inherit;color:inherit}
+#page .qp-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#page .qp label {margin:0;padding:0;color:inherit;font:inherit}
+#page .qp .qp-choice, #page .qp-options label, #page .plan .qp-first {
+  position:relative;display:flex;align-items:center;gap:12px;min-width:0;
+  padding:12px 14px;min-height:64px;cursor:pointer;overflow-wrap:anywhere;
+  border:1px solid var(--ag-border); border-radius:12px;background:#fff;
+  transition:background .16s,border-color .16s;
+}
+#page .qp-list:not(.expanded) .qp-choice:nth-child(n+5){display:none}
+#page .qp input[type=radio] {
+  position:absolute;inset:0;margin:0;opacity:0;width:100%;height:100%;cursor:pointer;
+}
+#page .qp .qp-choice:has(:checked),#page .qp-options label:has(:checked) {
+  background:#eff4ff;border-color:#2451c6;box-shadow:inset 0 0 0 .3px #2451c6;
+}
+#page .qp .qp-choice:has(:checked)::after {
+  content:'✓';margin-left:auto;background:#2451c6;color:white;flex:0 0 19px;text-align:center;
+  border-radius:50%;font:700 12px/19px var(--ag-font);
+}
+#page .qp-symbol {width:37px;height:37px;display:grid;place-items:center;flex:none;border-radius:10px;background:var(--tone-bg);color:var(--tone)}
+#page .qp label:has(:focus-visible) {outline:2px solid #2451c6;outline-offset:3px}
+#page .qp label:hover {border-color:#87a0e9}
+#page .qp-more {margin-top:8px}
+#page .qp-settings {display:grid;grid-template-columns:minmax(140px,1fr) minmax(0,2.2fr);gap:24px;margin:24px 0}
+#page .qp-settings > label {display:block;min-width:0}
+#page .qp-options {display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+#page .qp-options label {min-height:46px;justify-content:center;padding:6px;font-weight:700;text-align:center}
+#page .qp-options label:has(:checked){color:#2451c6}
+#page .qp-settings input:not([type=radio]) {box-sizing:border-box;display:block;margin:8px 0 0;min-width:0;width:100%;height:46px;font:inherit;padding:0 12px;color:#121e35;border:1px solid #d8dfed;background:white;border-radius:11px}
+#page .qp-settings input[hidden]{display:none!important}
+#page .qp-submit output {font-weight:500;color:#56657b}
+#page .plan .qp-submit .plan-primary {padding:0 22px;min-height:46px;cursor:pointer}
+#page .plan .qp-submit .plan-primary:hover {background:#193b9c}
+#page .plan .qp-first {
+  width:100%;border:none;color:var(--ag-text);text-align:left;
+  min-height:32px;padding:0;font:600 14px/1.3 var(--ag-font);
+}
+#page .plan .qp-first .qp-symbol{height:32px;width:32px}
+#page .plan .qp-first span:last-child{margin-left:auto;display:flex;align-items:center;gap:5px;color:#536681;font-size:13px}
+#page .plan .qp-first:hover span:last-child {color:var(--ag-blue)}
+#page .plan .home-progress-list:has(.qp-first){gap:15px}
+#page .plan .home-muted-link {color:var(--ag-blue);font-weight:700}
+#page .plan .home-hero {background-position:center 57%}
+#page .plan .home-hero-button {box-shadow:0 2px 8px #101b3321}
+#page .plan .home-exam-count {letter-spacing:-.035em}
+#page .plan .plan-entry {border:1px solid color-mix(in srgb,var(--tone) 9%,transparent)}
+#page .plan .plan-action:focus-visible {outline-offset:0}
+@media(max-width:680px) {
+  #page .plan .qp {padding-top:18px}
+  #page .qp-list {grid-template-columns:1fr;gap:8px}
+  #page .qp .qp-choice {min-height:52px;padding:8px 12px}
+  #page .qp .qp-symbol {width:30px;height:30px}
+  #page .qp-settings {grid-template-columns:minmax(0,1fr);gap:14px;margin:15px 0}
+  #page .qp-options {gap:4px}
+  #page .qp-options label {padding:4px 2px;font-size:12px}
+  #page .qp-submit .plan-primary {width:100%;justify-content:center}
+  #page .qp-submit output {font-size:12px}
+  #page .qp .qp-title button[type=button]{margin-left:0}
+  #page .qp .qp-title{gap:4px}
+  #page .qp-settings input:not([type=radio]) {font-size:16px}
+  #page .plan .qp-first {gap:8px;font-size:13px}
+  #page .plan .qp-first span:last-child {font-size:12px}
+  #page .plan .qp-first span:last-child svg{display:none}
+}
+
+/* Shared workspace surfaces. Keep the study timer and calendar position math independent. */
+body[data-page] #page {
+  --font-sans:var(--ag-font);--brand-solid:#2451c6;--brand-hover:#193b9c;
+  --brand-tint:#eaf0ff;--card-radius:17px;--control-radius:11px;
+  --text-title:clamp(25px,2.15vw,34px);--leading-title:1.2;--tracking-title:-.033em;
+  font-family:var(--ag-font);
+}
+html:not([data-theme=dark]) body[data-page] #page {
+  --ink:#121e35;--secondary:#596981;--hairline:#dfe6f0;--surface:#fff;
+}
+html:not([data-theme=dark]) body[data-page]:not(.landing-view) .main {background:#f6f8fc}
+body[data-page] #page :is(.cal-header,.tipe-header,.work-heading,.section-head,.matieres-hero,.fc-heading) h1 {
+  font:800 var(--text-title)/1.2 var(--ag-font)!important; letter-spacing:-.033em; text-wrap:balance;
+}
+body[data-page] #page :is(.primary-btn,.secondary-btn) {
+  font-family:var(--ag-font);font-weight:700;min-height:42px;border-radius:11px;
+}
+body[data-page] #page .primary-btn:not(:disabled) {background:#2451c6;color:white;border-color:#2451c6}
+body[data-page] #page .primary-btn:not(:disabled):hover{background:#193b9c}
+body[data-page] #page :is(.plan-card,.cnc-filters,.matieres-stats,.cal-surface,.cal-agenda,.subject-hub-card,.task-work-card,.task-day-plan,.tipe-section,.tipe-rail-section,.progress-metric,.activity-panel,.weekly-xp-card,.choice-card,.tipe-question-card,.tipe-progress-card,.fc-card,.admin-panel) {
+  border-radius:17px;border-color:var(--hairline);box-shadow:0 2px 5px #10245104,0 7px 24px #10245103;
+}
+body[data-page] #page :is(.task-work-tabs,.matieres-tabs,.cal-view-switch,.cal-mode-switch,.compact-tabs) {
+  background:var(--chip);border-radius:12px;padding:4px;gap:3px;max-width:100%;overflow-x:auto;
+}
+body[data-page] #page :is(.task-work-tabs,.matieres-tabs,.cal-view-switch,.cal-mode-switch,.compact-tabs) button {
+  font-family:var(--ag-font);font-weight:700;border-radius:9px;white-space:nowrap;min-height:35px;
+}
+body[data-page] #page :is(.task-work-tabs,.matieres-tabs,.cal-view-switch,.cal-mode-switch,.compact-tabs) button.active {
+  background:var(--surface);color:var(--brand-hover);box-shadow:0 1px 4px #15294a1a;
+}
+body #sidebar #mainNav .nav-item.active:focus:not(:focus-visible) {outline:none!important;box-shadow:none!important}
+body #sidebar #mainNav .nav-item.active:focus-visible {outline:2px solid white!important;outline-offset:-5px!important}
+body #sidebar #mainNav .nav-item.is-soon {color:#63738a!important}
+body #sidebar #mainNav .nav-item.is-soon .nav-pill {font-size:10px!important;line-height:1.3!important}
+body #sidebar #mainNav .admin-nav:not(:hover){background:transparent!important;border-color:transparent!important;color:#596981!important}
+body[data-page] #page :is(button,a,input,select,textarea,summary):focus-visible {outline:2px solid #3365e1;outline-offset:3px}
+body[data-page] #page :is(.programme-banner,.cnc-library-note,.task-day-plan,.cal-agenda,.tipe-question-card,.weekly-xp-card,.fc-timer) {
+  background:linear-gradient(120deg,color-mix(in srgb,#86abff 11%,var(--surface)),var(--surface) 60%);border:1px solid var(--hairline);
+}
+body[data-page] #page :is(.programme-banner,.cnc-library-note) {border-radius:15px;padding:17px 20px}
+body[data-page] #page .matieres-stat strong {font:800 26px/1.25 var(--ag-font);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+body[data-page] #page .matieres-overview .subject-hub-card {
+  background:linear-gradient(130deg,color-mix(in srgb,var(--subject-accent,#487bec) 6%,var(--surface)),var(--surface) 75%);
+}
+body[data-page] #page .subject-hub-card .progress-bar {height:6px;border-radius:8px}
+body[data-page] #page .subject-hub-card .progress-bar > * {background:var(--subject-accent,var(--brand-solid))}
+body[data-page] #page .cnc-shell .choice-card:not(.is-soon) .choice-code {border-radius:14px;font-weight:800;letter-spacing:-.03em}
+body[data-page] #page .cnc-shell .choice-card.is-soon {box-shadow:none;border-style:dashed}
+body[data-page] #page .concours-section-title {letter-spacing:-.025em;margin-top:25px}
+body[data-page] #page .task-day-track,body[data-page] #page .tipe-progress-bar {height:8px;border-radius:8px;overflow:hidden}
+body[data-page] #page .task-work-empty {text-align:center;padding:clamp(25px,4vw,55px) 12px;background:transparent}
+body[data-page] #page .task-quick-add input {font-family:var(--ag-font);border-radius:11px}
+body[data-page] #page .cal-day-head.is-selected {background:color-mix(in srgb,#78a6ff 12%,var(--surface))}
+body[data-page] #page .cal-day-head strong {border-radius:10px;font-weight:800}
+body[data-page] #page .cal-agenda-item {padding:14px;border:1px solid var(--hairline);border-radius:13px;background:var(--surface);margin-bottom:10px}
+body[data-page] #page .cal-now-line {box-shadow:0 0 0 2px #ed4c5310}
+body[data-page] #page .tipe-steps {border-radius:17px;box-shadow:0 3px 10px #13274c05}
+body[data-page] #page .tipe-steps > button.is-active {background:#eaf0ff}
+body[data-page] #page .tipe-steps > button.is-active .tipe-step-text strong {color:#183fa9}
+body[data-page] #page .tipe-progress-card {background:linear-gradient(138deg,color-mix(in srgb,#65d0b2 12%,var(--surface)),var(--surface))}
+body[data-page] #page .progress-metric {border:1px solid var(--hairline);padding:clamp(14px,1.6vw,26px);background:var(--surface)}
+body[data-page] #page .progress-metric strong {font-variant-numeric:tabular-nums;letter-spacing:-.03em;color:var(--ink)}
+body[data-page] #page .weekly-xp-table :is(td,th),.admin-table :is(th,td) {font-variant-numeric:tabular-nums}
+body[data-page] #page .weekly-xp-leading {color:#995606;background:#fff3d9}
+body[data-page] #page .activity-panel .progress-bar {height:7px;border-radius:8px}
+#pgStudio .fsPanel {border-radius:20px;box-shadow:0 18px 65px #02081450}
+#pgStudio .fsClock {font-variant-numeric:tabular-nums}
+#pgStudio button:focus-visible {outline:3px solid white;outline-offset:3px}
+.admin-panel,.admin-metrics > * {border-radius:15px}
+.admin-table-wrap {overflow-x:auto;border-radius:12px}
+.admin-table thead th {background:#edf2fb;color:#304665;font-size:13px}
+@media(hover:hover) {
+  body[data-page] #page :is(.subject-hub-card,.choice-card:not(.is-soon),.tipe-question-card):hover {
+    box-shadow:0 6px 22px #193c7810;border-color:#9eb9f2
+  }
+}
+@media(max-width:767px){
+  body[data-page] #page {--text-title:25px}
+  body[data-page] #page :is(.programme-banner,.cnc-library-note) {padding:14px}
+  body[data-page] #page :is(.matieres-stat,.progress-metric) {padding:12px 10px;min-width:0;overflow-wrap:anywhere}
+  body[data-page] #page .matieres-stat strong {font-size:21px}
+  body[data-page] #page .plan-day-head{flex-wrap:wrap}
+  body[data-page] #page .plan-day-head h2 {font-size:17px}
+  body[data-page] #page .plan-day-head span {font-size:12px}
+  body[data-page] #page .plan-entry {padding-right:4px;gap:0}
+  body[data-page] #page .plan-body {padding-left:9px;gap:6px}
+  body[data-page] #page .plan-actions {flex-direction:column;gap:0}
+  body[data-page] #page .plan-copy strong {font-size:14px;overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){
+  #page .qp *,#page .plan .qp-first {transition:none}
+}

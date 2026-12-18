@@ -8,11 +8,11 @@
   const days = n => new Date(Date.now() + n * 864e5).toISOString();
   const stamp = () => new Date().toISOString().replace('Z', '000+00:00');
   let session = cfg.mode === 'signed-out' ? null : { user, access_token: 'qa', refresh_token: 'qa' };
-  const inactive = cfg.mode === 'inactive' || cfg.mode === 'signed-out-inactive';
+  const inactive = cfg.mode === 'inactive' || cfg.mode === 'signed-out-inactive' || cfg.mode === 'cancelled';
   const profile = {
     full_name: cfg.name === undefined ? 'Yasmine El Idrissi' : cfg.name, filiere: cfg.filiere || 'MP',
     trial_started_at: null, trial_ends_at: null,
-    subscription_status: inactive ? 'inactive' : 'promo',
+    subscription_status: cfg.mode === 'cancelled' ? 'cancelled' : inactive ? 'inactive' : 'promo',
     subscription_ends_at: inactive ? null : days(21), subscription_plan: cfg.plan || 'standard',
   };
   let workspace = cfg.state ? { data: cfg.state, updated_at: stamp() } : null;
@@ -140,6 +140,11 @@
       if (!cfg.promoOk) return [{ success: false, message: 'Ce code promo est invalide.', access_ends_at: null }];
       Object.assign(profile, { subscription_status: 'promo', subscription_ends_at: days(30) });
       return [{ success: true, message: 'Code activé. Ton accès est débloqué.', access_ends_at: profile.subscription_ends_at }];
+    },
+    claim_free_access: () => {
+      if (profile.subscription_status === 'cancelled' || cfg.freeOk === false) return false;
+      if (!['active', 'promo', 'trial'].includes(profile.subscription_status)) Object.assign(profile, { subscription_status: 'active', subscription_ends_at: null, subscription_plan: 'standard' });
+      return true;
     },
     study_bootstrap: () => ({ server_now: new Date().toISOString() }),
     study_action: a => ({ session: null, server_now: new Date().toISOString(), qa: a.p_action }),

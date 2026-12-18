@@ -93,7 +93,9 @@
  });
  document.addEventListener('input',e=>{if(e.target.name==='goal'&&e.target.closest('#cockpitSetup'))document.querySelector('#fcVisibleGoal').textContent=e.target.value||'Choisis un objectif, ou commence librement.'});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&immersive){immersive=false;renderFocus()}});
- const previousRender=render;render=function(){if(currentPage!=='focus'){immersive=false;document.body.classList.remove('focus-cockpit-immersive');window.PrepagoFocusStudio?.close()}return previousRender()};
+ // Concentration opens straight into the full-screen studio; "Statistiques" shows the page under it.
+ let shownPage=null;
+ const previousRender=render;render=function(){if(currentPage!=='focus'){immersive=false;document.body.classList.remove('focus-cockpit-immersive');window.PrepagoFocusStudio?.close()}else if(shownPage!=='focus'&&window.__QA?.focusStudio!==false)immersive=true;shownPage=currentPage;return previousRender()};
  // Retire the old accounting loop; keep its public display hooks safe for other pages.
  settleFocus=function(){};finishFocus=function(){if(active)act('finish')};updateFocusDisplay=function(){};persistFocus=function(){};
  prepareFocus=function(task){if(active){navigate('focus');showToast('Termine ou reprends ta session en cours.');return}settings={...settings,subjectId:state.subjects.find(s=>s.name===task.subject)?.id||'',chapterId:task.revisionChapter||task.chapterId||'',projectId:task.projectId||'',taskId:state.tasks.some(t=>t.id===task.id)?task.id:'',eventId:task.eventId||'',goal:task.title,work:Math.min(180,Math.max(1,Number(task.minutes)||settings.work)),preset:'custom'};navigate('focus');if(api&&ready)persistSettings().catch(()=>{})};

@@ -56,7 +56,7 @@ const sound=(()=>{
 /* ---- The studio screen ---- */
 const VIEWS=[['cedres','Cèdres de l’Atlas'],['essaouira','Essaouira'],['kyoto','Kyoto'],['medina','Médina']];
 const PRESETS=[['pomodoro',25],['deep',50],['long',90]];
-const icons={close:'M6 6L18 18M6 18L18 6',full:'M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15',exit:'M4 9H9V4M15 4V9H20M20 15H15V20M9 20V15H4',zen:'M2 12Q12 -3 22 12Q12 27 2 12M12 9a3 3 0 1 0 .01 0',play:'M7 4L20 12L7 20Z',pause:'M8 5V19M16 5V19',stop:'M6 6H18V18H6Z',skip:'M5 5L15 12L5 19ZM19 5V19',sound:'M3 9H7L12 5V19L7 15H3ZM16 9Q19 12 16 15M19 5Q25 12 19 19',mute:'M3 9H7L12 5V19L7 15H3ZM16 9L22 15M22 9L16 15',mix:'M3 7H8M12 7H21M3 17H12M16 17H21M10 5a2 2 0 1 0 .01 0M14 15a2 2 0 1 0 .01 0',scene:'M3 4H21V20H3ZM3 16L9 10L14 15L17 12L21 16M15 8h1'};
+const icons={stats:'M4 20V10M10 20V4M16 20v-7M21 20H3',close:'M6 6L18 18M6 18L18 6',full:'M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15',exit:'M4 9H9V4M15 4V9H20M20 15H15V20M9 20V15H4',zen:'M2 12Q12 -3 22 12Q12 27 2 12M12 9a3 3 0 1 0 .01 0',play:'M7 4L20 12L7 20Z',pause:'M8 5V19M16 5V19',stop:'M6 6H18V18H6Z',skip:'M5 5L15 12L5 19ZM19 5V19',sound:'M3 9H7L12 5V19L7 15H3ZM16 9Q19 12 16 15M19 5Q25 12 19 19',mute:'M3 9H7L12 5V19L7 15H3ZM16 9L22 15M22 9L16 15',mix:'M3 7H8M12 7H21M3 17H12M16 17H21M10 5a2 2 0 1 0 .01 0M14 15a2 2 0 1 0 .01 0',scene:'M3 4H21V20H3ZM3 16L9 10L14 15L17 12L21 16M15 8h1'};
 const icon=k=>`<svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="${k==='play'?'currentColor':'none'}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[k]}"/></svg>`;
 const button=(id,k,title,label='')=>`<button type="button" data-action="${id}" title="${title}" aria-label="${title}">${icon(k)}${label}</button>`;
 const clockText=s=>[Math.floor(s/60),s%60].map(x=>String(x).padStart(2,'0')).join(':');
@@ -92,7 +92,7 @@ function keys(e){
 
 function build(){
  el=document.createElement('section');el.id='pgStudio';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Mode concentration');
- el.innerHTML=`<div class="fsBackdrop"></div><div class="fsTop">${button('back','close','Quitter le mode concentration','<span>Fermer</span>')}<div>${button('zen','zen','Mode zen')}${button('full','full','Plein écran')}</div></div>`+
+ el.innerHTML=`<div class="fsBackdrop"></div><div class="fsTop">${button('back','stats','Voir mes statistiques et réglages','<span>Statistiques</span>')}<div>${button('zen','zen','Mode zen')}${button('full','full','Plein écran')}</div></div>`+
  `<div class="fsCenter"><div class="fsMode"></div><div class="fsTitle"></div><div class="fsClock" role="timer" aria-label="Temps restant"></div><div class="fsTimes" role="group" aria-label="Durée de la session"></div><div class="fsPlay">${button('primary','play','Démarrer')}${button('secondary','stop','Terminer')}</div><div class="fsGoal"></div></div>`+
  `<div class="fsDock">${button('scenes','scene','Choisir un paysage','<span></span>')}<div>${button('audio','mute','Activer le son')}${button('mix','mix','Ambiance sonore','<span>Ambiance</span>')}</div></div>`+
  `<div class="fsPanel fsViews" hidden><div class="fsHeader">Paysage${button('dismiss','close','Fermer')}</div><div class="fsChoices">${VIEWS.map(([file,name],i)=>`<button type="button" data-view="${i}"><img src="/media/focus/${file}-thumb.webp" alt="" loading="lazy" width="160" height="85">${name}</button>`).join('')}</div></div>`+

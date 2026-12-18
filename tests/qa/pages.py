@@ -25,6 +25,14 @@ def click(page, selector, wait=600):
     page.wait_for_timeout(wait)
 
 
+def open_focus(page):
+    """Concentration opens on the full-screen studio; its "Statistiques" button shows the page under it."""
+    goto_page(page, 'focus')
+    page.wait_for_selector('#pgStudio', timeout=5000)
+    page.click('#pgStudio [data-action=back]')
+    page.wait_for_timeout(300)
+
+
 def live_session(kind='work', minutes=10):
     start = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) - dt.timedelta(minutes=minutes)
     stamp = start.isoformat(timespec='seconds') + 'Z'
@@ -65,7 +73,11 @@ with Site() as site:
     # ---- Concentration --------------------------------------------------------------------
     page, problems = site.workspace('wide')
     goto_page(page, 'focus')
-    page.wait_for_timeout(500)
+    page.wait_for_timeout(800)
+    check('Concentration opens on the full-screen studio', page.is_visible('#pgStudio') and text(page, '#pgStudio .fsClock') == '25:00')
+    page.click('#pgStudio [data-action=back]')
+    page.wait_for_timeout(300)
+    check('"Statistiques" shows the stats and settings page', page.locator('#pgStudio').count() == 0 and page.is_visible('.fc-history'))
     look(page, 'Concentration', problems)
     ring = page.evaluate('''() => { const dial = document.querySelector('.fc-dial'), clock = document.querySelector('#fcClock'), d = dial?.getBoundingClientRect(), c = clock?.getBoundingClientRect();
       return { inside: !!d && !!c && c.left >= d.left && c.right <= d.right && c.top >= d.top && c.bottom <= d.bottom, round: !!d && Math.abs(d.width - d.height) < 1 && d.width >= 160,
@@ -79,7 +91,7 @@ with Site() as site:
     page.context.close()
 
     page, problems = site.workspace('laptop', sessions=qa.sample_sessions() + [live_session()])
-    goto_page(page, 'focus')
+    open_focus(page)
     page.wait_for_timeout(1200)
     first = page.evaluate("[document.querySelector('#fcClock').innerText, +document.querySelector('#fcDial').getAttribute('stroke-dashoffset')]")
     page.wait_for_timeout(2200)
@@ -94,7 +106,7 @@ with Site() as site:
 
     # ---- Mode concentration (full-screen studio) ----
     page, problems = site.workspace('wide')
-    goto_page(page, 'focus')
+    open_focus(page)
     page.wait_for_timeout(500)
     click(page, '[data-fc-action=immersive]')
     check('studio: opens over the page with a scenery', page.is_visible('#pgStudio') and 'media/focus/' in page.evaluate("getComputedStyle(document.querySelector('#pgStudio .fsBackdrop')).backgroundImage"))
@@ -114,7 +126,7 @@ with Site() as site:
     page.context.close()
 
     page, problems = site.workspace('wide', sessions=qa.sample_sessions() + [live_session()])
-    goto_page(page, 'focus')
+    open_focus(page)
     page.wait_for_timeout(800)
     click(page, '[data-fc-action=immersive]')
     first = text(page, '#pgStudio .fsClock')
@@ -129,7 +141,7 @@ with Site() as site:
     page.context.close()
 
     page, problems = site.workspace('phone', sessions=qa.sample_sessions() + [live_session()])
-    goto_page(page, 'focus')
+    open_focus(page)
     page.wait_for_timeout(800)
     click(page, '[data-fc-action=immersive]')
     fits = page.evaluate("(() => { const s = document.querySelector('#pgStudio'); return [...s.querySelectorAll('button')].filter(b => b.offsetWidth).every(b => { const r = b.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth; }); })()")
@@ -138,7 +150,7 @@ with Site() as site:
     page.context.close()
 
     page, problems = site.workspace('wide', sessions=qa.sample_sessions() + [live_session('break', 3)])
-    goto_page(page, 'focus')
+    open_focus(page)
     page.wait_for_timeout(1000)
     stroke = page.evaluate("getComputedStyle(document.querySelector('#fcDial')).stroke")
     check('break: labelled, with its own ring colour', text(page, '.fc-mode') == 'TEMPS DE PAUSE' and stroke != BRAND, f"{text(page, '.fc-mode')} / {stroke}")
@@ -265,7 +277,7 @@ with Site() as site:
     # ---- Other pages share the title size; phone and tablet do not scroll sideways --------
     page, problems = site.workspace('wide')
     for name in ('tasks', 'progress', 'projects', 'account'):
-        goto_page(page, name)
+        (open_focus(page) if name == "focus" else goto_page(page, name))
         info = page.evaluate(LOOK)
         check(f'{name}: 22px title, no sideways scrolling', info['title'] == '22px' and info['overflow'] <= 0, info)
     check('other pages: no errors', not problems, '; '.join(problems[:3]))
@@ -274,9 +286,9 @@ with Site() as site:
     for viewport in ('phone', 'tablet'):
         page, problems = site.workspace(viewport)
         for name in ('focus', 'calendar', 'subjects', 'cnc'):
-            goto_page(page, name)
+            (open_focus(page) if name == "focus" else goto_page(page, name))
             look(page, f'{viewport} {name}', [], cards=False)
-        goto_page(page, 'focus')
+        open_focus(page)
         size = page.evaluate("(() => { const d = document.querySelector('.fc-dial').getBoundingClientRect(), c = document.querySelector('.fc-timer').getBoundingClientRect(); return [Math.round(d.width), Math.round(c.width), innerWidth]; })()")
         check(f'{viewport}: timer card spans the page, ring fits', size[0] <= size[1] - 40 and size[1] >= size[2] * .7, size)
         check(f'{viewport}: no errors', not problems, '; '.join(problems[:3]))

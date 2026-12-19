@@ -22,7 +22,7 @@
     return url.pathname + url.search + url.hash;
   }
   async function resolveCallback(auth, callback) {
-    if (callback.error) throw Object.assign(new Error('Link expired'),{code:'otp_expired'});
+    if (callback.error) throw Object.assign(new Error('Link expired'),{code:callback.error==='access_denied'?'oauth_cancelled':'otp_expired'});
     let result;
     if (callback.tokenHash) {
       if (!['recovery','signup','email','invite','email_change'].includes(callback.type)) throw Object.assign(new Error('Invalid link'),{code:'otp_expired'});

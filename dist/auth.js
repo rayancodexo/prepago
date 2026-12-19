@@ -24,6 +24,10 @@ const submit = document.querySelector('#authSubmit');
 const signupFields = document.querySelector('.auth-signup-fields');
 const forgot = document.querySelector('#forgotPassword');
 const trialBadge = document.querySelector('#trialBadge');
+const googleButton = document.querySelector('#googleSignIn');
+const trackCard = document.querySelector('#trackCard');
+const trackForm = document.querySelector('#trackForm');
+const trackStatus = document.querySelector('#trackStatus');
 const signOutButtons = [document.querySelector('#signOutBtn'), document.querySelector('#accessSignOut')];
 
 let mode = 'login';
@@ -82,6 +86,7 @@ function friendlyError(error) {
   const code = error?.code || '';
   if (code === 'missing_prepa') return 'Choisis ta prépa dans la liste ou écris son nom.';
   if (code === 'invalid_track') return 'Choisis une filière CPGE : MPSI/MP, PCSI/PSI, TSI, ECS ou ECT.';
+  if (code === 'oauth_cancelled') return 'Connexion avec Google annulée. Réessaie quand tu veux.';
   if (code === 'invalid_credentials') return 'E-mail ou mot de passe incorrect.';
   if (code === 'email_not_confirmed') return 'Confirme d’abord ton adresse e-mail.';
   if (code === 'user_already_exists') return 'Un compte existe déjà avec cette adresse.';
@@ -162,9 +167,27 @@ function showLogin() {
   confirmCard.hidden = true;
   recoveryCard.hidden = true;
   accessCard.hidden = true;
+  if (trackCard) trackCard.hidden = true;
   trialBadge.hidden = true;
   document.querySelector('#signOutBtn').hidden = true;
   loadedUserId = null;
+}
+
+// A Google account arrives without a filière: ask for it once before opening the workspace.
+function showTrackStep(profile) {
+  if (!trackCard) return;
+  document.body.classList.remove('landing-view');
+  document.body.classList.add('auth-pending');
+  gate.hidden = false;
+  authCard.hidden = true;
+  confirmCard.hidden = true;
+  recoveryCard.hidden = true;
+  accessCard.hidden = true;
+  trackCard.hidden = false;
+  trackStatus.textContent = '';
+  const name = trackForm.elements.track_name;
+  if (!name.value) name.value = profile?.full_name || currentUser?.user_metadata?.full_name || currentUser?.user_metadata?.name || '';
+  (name.value ? trackForm.elements.track_filiere : name).focus();
 }
 
 function showConfirmation(email) {
@@ -219,6 +242,7 @@ function showApp(profile) {
   updateTrialBadge(profile);
   document.querySelector('#signOutBtn').hidden = false;
   gate.hidden = true;
+  if (trackCard) trackCard.hidden = true;
   document.body.classList.remove('auth-pending');
 }
 
@@ -441,6 +465,7 @@ async function loadUserData(session) {
   }
   showApp(profile);
   loadedUserId = userId;
+  if (!window.PrepagoCurriculum.normalizeTrack(profile.filiere)) showTrackStep(profile);
   window.PrepagoFocus?.connect(supabase, userId);
   window.PrepagoLeaderboard?.connect(supabase, userId);
 }
@@ -536,6 +561,42 @@ form.addEventListener('submit', async event => {
     submit.disabled = false;
     submit.textContent = mode === 'signup' ? 'Créer mon compte' : 'Se connecter';
   }
+});
+
+googleButton?.addEventListener('click', async () => {
+  if (authBusy || !authReady) return;
+  authBusy = true;
+  googleButton.disabled = true;
+  setStatus();
+  try {
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: `${location.origin}/`, queryParams: { prompt: 'select_account' } }
+    });
+    if (error) throw error;
+    // The browser now leaves for Google: keep the button disabled.
+  } catch (error) {
+    setStatus(friendlyError(error));
+    authBusy = false;
+    googleButton.disabled = false;
+  }
+});
+
+trackForm?.addEventListener('submit', async event => {
+  event.preventDefault();
+  const button = trackForm.querySelector('button[type="submit"]');
+  if (button.disabled || !window.PrepagoAccount) return;
+  const values = Object.fromEntries(new FormData(trackForm));
+  button.disabled = true;
+  trackStatus.textContent = '';
+  try {
+    await window.PrepagoAccount.update({ full_name: values.track_name, filiere: values.track_filiere, prepa: window.PrepagoAccount.profile?.prepa || '' });
+    trackCard.hidden = true;
+    gate.hidden = true;
+    document.body.classList.remove('auth-pending');
+  } catch (error) {
+    trackStatus.textContent = error?.code === 'invalid_track' ? 'Choisis ta filière.' : friendlyError(error);
+  } finally { button.disabled = false; }
 });
 
 resendConfirmation.addEventListener('click', async () => {

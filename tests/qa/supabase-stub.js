@@ -10,7 +10,7 @@
   let session = cfg.mode === 'signed-out' ? null : { user, access_token: 'qa', refresh_token: 'qa' };
   const inactive = cfg.mode === 'inactive' || cfg.mode === 'signed-out-inactive' || cfg.mode === 'cancelled';
   const profile = {
-    full_name: cfg.name === undefined ? 'Yasmine El Idrissi' : cfg.name, filiere: cfg.filiere || 'MP',
+    full_name: cfg.name === undefined ? 'Yasmine El Idrissi' : cfg.name, filiere: cfg.filiere === null ? null : (cfg.filiere || 'MP'),
     trial_started_at: null, trial_ends_at: null,
     subscription_status: cfg.mode === 'cancelled' ? 'cancelled' : inactive ? 'inactive' : 'promo',
     subscription_ends_at: inactive ? null : days(21), subscription_plan: cfg.plan || 'standard',
@@ -186,6 +186,7 @@
       onAuthStateChange(fn) { listeners.push(fn); return { data: { subscription: { unsubscribe() {} } } }; },
       async signInWithPassword(v) { calls.push({ auth: 'signIn', email: v.email }); if (cfg.badLogin) return { data: { session: null }, error: { code: 'invalid_credentials', message: 'Invalid login credentials' } }; session = { user, access_token: 'qa', refresh_token: 'qa' }; setTimeout(() => emit('SIGNED_IN')); return ok({ session, user }); },
       async signUp(v) { calls.push({ auth: 'signUp', email: v.email, data: v.options && v.options.data, redirect: v.options && v.options.emailRedirectTo }); if (cfg.confirmEmail) return ok({ user, session: null }); session = { user, access_token: 'qa', refresh_token: 'qa' }; setTimeout(() => emit('SIGNED_IN')); return ok({ user, session }); },
+      async signInWithOAuth(v) { calls.push({ auth: 'oauth', provider: v.provider, redirect: v.options && v.options.redirectTo }); return ok({ provider: v.provider, url: null }); },
       async signOut() { session = null; setTimeout(() => emit('SIGNED_OUT')); return { error: null }; },
       async verifyOtp() { return ok({ session }); },
       async exchangeCodeForSession() { return ok({ session }); },

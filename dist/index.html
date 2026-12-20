@@ -13,6 +13,7 @@
   <meta property="og:title" content="Prepago — Organise ta prépa et prépare ton CNC" /><meta property="og:description" content="Tes matières, tâches, calendrier, concentration, progression et préparation au CNC dans un seul espace." /><meta property="og:url" content="https://www.prepago.site/" />
   <meta name="twitter:card" content="summary" /><meta name="twitter:title" content="Prepago — Organise ta prépa et prépare ton CNC" /><meta name="twitter:description" content="Un espace conçu pour organiser ta prépa et préparer ton CNC." />
   <title>Prepago — Organise ta prépa et prépare ton CNC</title>
+  <script src="referral.js?v=1"></script>
   <link rel="stylesheet" href="styles.7c4512a173da.css" media="print" data-app-style onload="this.media='all'">
   <link rel="stylesheet" href="refresh.9dbff340dfc9.css" media="print" data-app-style onload="this.media='all'">
   <link rel="stylesheet" href="academy.d961c354a750.css" media="print" data-app-style onload="this.media='all'">
@@ -39,6 +40,7 @@
   <link rel="stylesheet" href="home.css?v=4" media="print" data-app-style onload="this.media='all'">
   <link rel="stylesheet" href="ai-workspace.3e35e54849ea.css" media="print" data-app-style onload="this.media='all'">
   <link rel="stylesheet" href="prepa-picker.css?v=1" media="print" data-app-style onload="this.media='all'">
+  <link rel="stylesheet" href="referral.css?v=1" media="print" data-app-style onload="this.media='all'">
   <link rel="stylesheet" href="ai-start.css?v=4" media="print" data-app-style onload="this.media='all'">
   <link rel="stylesheet" href="support.13951affd340.css" media="print" data-app-style onload="this.media='all'">
 <link rel="stylesheet" href="/typography.586357cbdba4.css"><link rel="stylesheet" href="/code-journey.css?v=2"><link rel="stylesheet" href="/pages.css?v=4" media="print" data-app-style onload="this.media='all'">
@@ -152,6 +154,7 @@ html.app-booting body:not(.landing-view) .auth-form-panel { visibility: hidden; 
             <label>Nom complet<input name="full_name" type="text" autocomplete="name" maxlength="100" /></label>
             <label>Filière<select name="filiere"><option value="">Choisir une filière</option><option value="MP">MPSI / MP</option><option value="PSI">PCSI / PSI</option><option value="TSI">TSI · Sup et Spé</option><option value="ECS">ECS · Sup et Spé</option><option value="ECT">ECT · Sup et Spé</option></select></label>
             <div class="prepa-field" data-prepa-picker data-prepa-label="Ta prépa (facultatif)"></div>
+            <label>Téléphone (facultatif)<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="06 12 34 56 78" /></label>
           </div>
           <label>Adresse e-mail<input name="email" type="email" autocomplete="email" required placeholder="toi@exemple.com" /></label>
           <label>Mot de passe<input name="password" type="password" autocomplete="current-password" minlength="8" required placeholder="8 caractères minimum" /></label>
@@ -195,6 +198,7 @@ html.app-booting body:not(.landing-view) .auth-form-panel { visibility: hidden; 
         <form id="trackForm" onsubmit="return false">
           <label>Nom complet<input name="track_name" type="text" autocomplete="name" maxlength="100" required /></label>
           <label>Filière<select name="track_filiere" required><option value="">Choisir une filière</option><option value="MP">MPSI / MP</option><option value="PSI">PCSI / PSI</option><option value="TSI">TSI · Sup et Spé</option><option value="ECS">ECS · Sup et Spé</option><option value="ECT">ECT · Sup et Spé</option></select></label>
+          <label>Téléphone (facultatif)<input name="track_phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="06 12 34 56 78" /></label>
           <button class="auth-submit" type="submit">Ouvrir mon espace</button>
           <p class="auth-status" id="trackStatus" role="status"></p>
         </form>
@@ -309,8 +313,8 @@ html.app-booting body:not(.landing-view) .auth-form-panel { visibility: hidden; 
    It starts when someone has a session, follows a login/sign-up/e-mail link, or leaves the landing view. */
 (function () {
   var doc = document, root = doc.documentElement, body = doc.body, started = false;
-  var scripts = ["cpge-catalog.js?v=47", "curriculum-core.js?v=47", "prepa-picker.js?v=1", "app.js?v=58", "productivity.js", "subject-organization.js?v=47", "learning-resources.js?v=58", "learning-content.js?v=58", "subject-workspace.js?v=58", "curriculum-workspace.js?v=47", "academy.js?v=55", "redesign.js?v=64", "product.js?v=59", "cnc-documents.js?v=54", "cnc-library.js?v=62", "concept-header.js?v=3", "workspace-refinement.js", "experience.js?v=54", "focus-core.js?v=38", "focus-workspace.js?v=62", "focus-studio.js?v=2", "tipe-core.js?v=77", "calendar-core.js?v=75", "connections.js?v=64", "tipe-workspace.js?v=78", "calendar-workspace.js?v=78", "plans-config.js?v=3", "upgrade.js?v=1", "colle-core.js?v=1", "colle-workspace.js?v=3", "epreuve-core.js?v=1", "epreuve-workspace.js?v=3", "studio.js?v=68", "mobile-dashboard.js?v=63", "dashboard-reference.js?v=65", "ai-core.js?v=65", "ai-workspace.js?v=62", "support-core.js?v=58", "support.js?v=66", "ai-live.js?v=59", "/vendor/supabase-2.102.0.js", "/auth-core.js?v=45", "/promo-admin.js?v=52", "admin-dashboard.js?v=58", "weekly-leaderboard.js?v=59", "home.js?v=7"];
-  var entry = 'auth.js?v=64';
+  var scripts = ["cpge-catalog.js?v=47", "curriculum-core.js?v=47", "prepa-picker.js?v=1", "app.js?v=58", "productivity.js", "subject-organization.js?v=47", "learning-resources.js?v=58", "learning-content.js?v=58", "subject-workspace.js?v=58", "curriculum-workspace.js?v=47", "academy.js?v=55", "redesign.js?v=64", "product.js?v=60", "cnc-documents.js?v=54", "cnc-library.js?v=62", "concept-header.js?v=3", "workspace-refinement.js", "experience.js?v=54", "focus-core.js?v=38", "focus-workspace.js?v=62", "focus-studio.js?v=2", "tipe-core.js?v=77", "calendar-core.js?v=75", "connections.js?v=64", "tipe-workspace.js?v=78", "calendar-workspace.js?v=78", "plans-config.js?v=3", "upgrade.js?v=1", "colle-core.js?v=1", "colle-workspace.js?v=3", "epreuve-core.js?v=1", "epreuve-workspace.js?v=3", "studio.js?v=68", "mobile-dashboard.js?v=63", "dashboard-reference.js?v=65", "ai-core.js?v=65", "ai-workspace.js?v=62", "support-core.js?v=58", "support.js?v=66", "ai-live.js?v=59", "/vendor/supabase-2.102.0.js", "/auth-core.js?v=45", "/promo-admin.js?v=52", "admin-dashboard.js?v=58", "weekly-leaderboard.js?v=59", "home.js?v=7"];
+  var entry = 'auth.js?v=65';
   function start() {
     if (started) return;
     started = true;

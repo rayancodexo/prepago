@@ -1,0 +1,11 @@
+/* "Invite tes amis" card in Mon compte. */
+[data-referral] .referral-code{display:flex;align-items:baseline;gap:.75rem;margin:1rem 0}
+[data-referral] .referral-code span{color:var(--muted,#667085);font-size:.9rem}
+[data-referral] .referral-code strong{font-size:1.5rem;letter-spacing:.12em;font-variant-numeric:tabular-nums}
+[data-referral] .referral-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin:.75rem 0}
+[data-referral] .referral-actions a{text-decoration:none;display:inline-flex;align-items:center}
+[data-referral] .referral-count{margin:.5rem 0 0}
+[data-referral] .referral-progress{margin:.25rem 0 0;color:var(--muted,#667085)}
+[data-referral] .referral-progress.done{color:#127a4a;font-weight:600}
+[data-referral] #referralLink{width:100%;font-size:.9rem}
+[data-referral][hidden]{display:none!important}

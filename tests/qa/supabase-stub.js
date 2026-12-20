@@ -14,6 +14,7 @@
     trial_started_at: null, trial_ends_at: null,
     subscription_status: cfg.mode === 'cancelled' ? 'cancelled' : inactive ? 'inactive' : 'promo',
     subscription_ends_at: inactive ? null : days(21), subscription_plan: cfg.plan || 'standard',
+    referral_code: cfg.referralCode || 'QAREF2', phone: cfg.phone || null,
   };
   let workspace = cfg.state ? { data: cfg.state, updated_at: stamp() } : null;
   let settings = { config: { work: 25, break: 5, dailyHours: 4, cycles: 1, streakMinutes: 30, sound: true, subjectId: '', chapterId: '', goal: '', notes: '' } };
@@ -134,6 +135,8 @@
   const monday = (() => { const d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d; })();
   const iso = d => d.toISOString().slice(0, 10);
   const rpc = {
+    my_referral_count: () => cfg.referrals || 0,
+    claim_referral: a => a.code !== profile.referral_code,
     save_student_state: a => { workspace = { data: a.next_data, updated_at: stamp() }; return [{ saved: true, server_updated_at: workspace.updated_at }]; },
     redeem_promo_code: a => {
       window.__QA_REDEEMED = a.input_code;

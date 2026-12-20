@@ -84,6 +84,7 @@ function setStatus(message = '', success = false) {
 
 function friendlyError(error) {
   const code = error?.code || '';
+  if (code === 'invalid_phone') return 'Numéro de téléphone invalide. Exemple : 06 12 34 56 78 ou +212 6 12 34 56 78.';
   if (code === 'missing_prepa') return 'Choisis ta prépa dans la liste ou écris son nom.';
   if (code === 'invalid_track') return 'Choisis une filière CPGE : MPSI/MP, PCSI/PSI, TSI, ECS ou ECT.';
   if (code === 'oauth_cancelled') return 'Connexion avec Google annulée. Réessaie quand tu veux.';
@@ -100,14 +101,26 @@ function friendlyError(error) {
   return 'Impossible de terminer cette action. Réessaie dans quelques instants.';
 }
 
+// Optional phone number: spaces, dots, dashes and brackets are dropped; empty means none.
+function cleanPhone(value) {
+  const phone = String(value || '').replace(/[\s.\-()]/g, '');
+  if (!phone) return '';
+  if (!/^\+?[0-9]{8,15}$/.test(phone)) throw {code:'invalid_phone'};
+  return phone;
+}
+
 // "prepa" is read on its own so that a database without the column yet still lets everyone in.
 function missingColumn(error) {
-  return ['42703', 'PGRST204'].includes(error?.code) || /column .*prepa|prepa.* column/i.test(error?.message || '');
+  return ['42703', 'PGRST204'].includes(error?.code) || /column .*(prepa|phone)|(prepa|phone).* column/i.test(error?.message || '');
 }
 async function loadPrepa(id, target) {
   try {
     const {data, error} = await supabase.from('profiles').select('prepa').eq('id', id).maybeSingle();
     if (!error && data && currentUser?.id === id) target.prepa = data.prepa || null;
+  } catch (_) { /* optional field */ }
+  try {
+    const {data, error} = await supabase.from('profiles').select('phone').eq('id', id).maybeSingle();
+    if (!error && data && currentUser?.id === id) target.phone = data.phone || null;
   } catch (_) { /* optional field */ }
 }
 
@@ -400,11 +413,13 @@ async function loadUserData(session) {
       const filiere=window.PrepagoCurriculum.normalizeTrack(values.filiere);
       if(!filiere)throw {code:'invalid_track'};
       const prepa = window.PrepagoPrepa?.clean(values.prepa) || '';
-      let {error} = await supabase.from('profiles').update({full_name, filiere, prepa: prepa || null}).eq('id', userId);
-      // The prepa column may not exist yet if the database migration has not run: save the rest.
+      const changes = {full_name, filiere, prepa: prepa || null};
+      if ('phone' in values) changes.phone = cleanPhone(values.phone) || null;
+      let {error} = await supabase.from('profiles').update(changes).eq('id', userId);
+      // The prepa/phone columns may not exist yet if the database migration has not run: save the rest.
       if (error && missingColumn(error)) ({error} = await supabase.from('profiles').update({full_name, filiere}).eq('id', userId));
       if (error) throw error;
-      Object.assign(profile, {full_name, filiere, prepa: prepa || null});
+      Object.assign(profile, changes);
       const next=window.PrepagoCurriculum.prepare(appState.snapshot(),filiere,window.PrepagoCurriculumCatalog).state;
       next.profileName=full_name;appState.replace(next);scheduleCloudSave(appState.snapshot());
     }
@@ -468,6 +483,7 @@ async function loadUserData(session) {
   if (!window.PrepagoCurriculum.normalizeTrack(profile.filiere)) showTrackStep(profile);
   window.PrepagoFocus?.connect(supabase, userId);
   window.PrepagoLeaderboard?.connect(supabase, userId);
+  void window.PrepagoReferral?.connect(supabase, userId);
 }
 
 async function handleSession(session) {
@@ -528,11 +544,13 @@ form.addEventListener('submit', async event => {
       const prepaPicker = signupFields.querySelector('[data-prepa-picker]')?.__prepa;
       if (prepaPicker && !prepaPicker.validate()) throw {code:'missing_prepa'};
       const prepa = window.PrepagoPrepa?.clean(values.prepa) || '';
+      const phone = cleanPhone(values.phone);
+      const ref = window.PrepagoReferral?.pending() || '';
       const { data, error } = await supabase.auth.signUp({
         email,
         password: values.password,
         options: {
-          data: { full_name: values.full_name.trim(), filiere: window.PrepagoCurriculum.normalizeTrack(values.filiere), ...(prepa ? { prepa } : {}) },
+          data: { full_name: values.full_name.trim(), filiere: window.PrepagoCurriculum.normalizeTrack(values.filiere), ...(prepa ? { prepa } : {}), ...(phone ? { phone } : {}), ...(ref ? { ref } : {}) },
           emailRedirectTo: 'https://prepago.site/verification/'
         }
       });
@@ -590,12 +608,13 @@ trackForm?.addEventListener('submit', async event => {
   button.disabled = true;
   trackStatus.textContent = '';
   try {
-    await window.PrepagoAccount.update({ full_name: values.track_name, filiere: values.track_filiere, prepa: window.PrepagoAccount.profile?.prepa || '' });
+    await window.PrepagoAccount.update({ full_name: values.track_name, filiere: values.track_filiere, prepa: window.PrepagoAccount.profile?.prepa || '', ...(values.track_phone ? { phone: values.track_phone } : {}) });
     trackCard.hidden = true;
     gate.hidden = true;
     document.body.classList.remove('auth-pending');
   } catch (error) {
     trackStatus.textContent = error?.code === 'invalid_track' ? 'Choisis ta filière.' : friendlyError(error);
+    if (error?.code === 'invalid_phone') trackForm.elements.track_phone.focus();
   } finally { button.disabled = false; }
 });
 

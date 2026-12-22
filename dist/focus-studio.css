@@ -1,62 +1,99 @@
-/* Focus studio (focus-studio.js). Everything is scoped to #pgStudio. */
-#pgStudio{position:fixed;inset:0;z-index:2000;isolation:isolate;display:grid;grid-template-rows:auto 1fr auto;overflow:auto;min-height:0;color:#fff;background:#111e32;font:16px Inter,system-ui,Arial,sans-serif;padding:clamp(18px,3vw,52px);--glass:rgba(18,25,37,.48);--edge:1px solid #ffffff36}
+/* Focus room (focus-studio.js): the whole Concentration page. Everything is scoped to #pgStudio. */
+body[data-page=focus]{background:#0F1A2C}
+body[data-page=focus] .main{padding-top:0!important;background:#0F1A2C!important}
+body[data-page=focus] .topbar{display:none!important}
+body[data-page=focus]:not(.landing-view):not(.auth-pending) #page{max-width:none!important;min-height:0;padding:0!important}
+html:has(#pgStudio){scrollbar-gutter:auto}
+.focus-room{height:100vh;height:100dvh}
+#pgStudio{position:relative;isolation:isolate;display:grid;grid-template-rows:auto 1fr auto;height:100%;min-height:460px;overflow:hidden;color:#fff;background:#0F1A2C;font:500 16px/1.4 Manrope,Inter,system-ui,sans-serif;padding:clamp(18px,2.4vw,36px);--glass:rgba(16,24,38,.46);--edge:1px solid rgba(255,255,255,.2);--ease:180ms cubic-bezier(.2,.7,.3,1)}
+#pgStudio.fsWide{position:fixed;inset:0;z-index:2000}
 #pgStudio *{box-sizing:border-box}
+#pgStudio :is(h1,p){margin:0}
 #pgStudio .fsBackdrop,#pgStudio .fsBackdrop:before{position:absolute;inset:0;background-position:center;background-size:cover;z-index:-1}
 #pgStudio .fsBackdrop{transition:background-image .4s}
-#pgStudio .fsBackdrop:before{content:'';background:radial-gradient(ellipse at center,#0a122667,transparent 77%),linear-gradient(#0b121e65,#0d172927 30%,#09172b42 64%,#05101f85)}
-#pgStudio button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;border:var(--edge);border-radius:50px;color:#fff;background:var(--glass);padding:10px;gap:9px;font:inherit;font-size:14px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);font-weight:700;letter-spacing:0;cursor:pointer;box-shadow:none}
-#pgStudio button:hover{background:#ffffff47}
+#pgStudio .fsBackdrop:before{content:'';background:radial-gradient(ellipse at center,#0a12267a,transparent 77%),linear-gradient(#0b121e65,#0d172927 30%,#09172b42 64%,#05101f85)}
+#pgStudio button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;border:var(--edge);border-radius:50px;color:#fff;background:var(--glass);padding:10px;gap:9px;font:700 14px/1.2 Manrope,Inter,system-ui,sans-serif;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);letter-spacing:0;cursor:pointer;box-shadow:none;transition:background-color var(--ease),color var(--ease)}
+#pgStudio button svg{flex:none}
+#pgStudio button:hover{background:rgba(255,255,255,.26)}
 #pgStudio button:disabled{cursor:default;opacity:.55}
 #pgStudio button:disabled:hover{background:var(--glass)}
-#pgStudio button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#pgStudio :is(button,input):focus-visible{outline:3px solid #fff;outline-offset:3px}
 #pgStudio button[hidden],#pgStudio [hidden]{display:none!important}
 #pgStudio .fsTop,#pgStudio .fsDock,#pgStudio .fsHeader{display:flex;align-items:center;justify-content:space-between;gap:8px;z-index:2}
-#pgStudio .fsTop>div,#pgStudio .fsDock>div,#pgStudio .fsPlay,#pgStudio .fsTimes,#pgStudio .fsTracks{display:flex;gap:10px;align-items:center;justify-content:center}
-#pgStudio :is(.fsDock,.fsTop) button:has(span){padding-inline:16px}
-#pgStudio .fsCenter{justify-self:center;align-self:center;text-align:center;padding:24px 0;text-shadow:0 2px 18px #0005;min-width:0}
-#pgStudio .fsMode{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin-bottom:8px}
-#pgStudio .fsTitle{font-weight:400;letter-spacing:-.03em;font-size:clamp(21px,2vw,34px);max-width:80vw;overflow-wrap:anywhere;margin-inline:auto}
-#pgStudio .fsClock{font-size:clamp(55px,min(15vw,24vh),196px);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.065em;line-height:1.12;padding-right:.06em}
-#pgStudio .fsGoal{max-width:min(560px,80vw);margin:18px auto 0;font-size:15px;opacity:.85;overflow-wrap:anywhere}
-#pgStudio .fsTimes{display:inline-flex;flex-wrap:wrap;margin-top:18px;padding:4px;gap:4px;background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:var(--edge);border-radius:26px}
-#pgStudio .fsTimes button,#pgStudio .fsTracks button{padding:7px 16px;min-height:36px;background:transparent;border:none;backdrop-filter:none;-webkit-backdrop-filter:none}
-#pgStudio .fsTimes button:hover,#pgStudio .fsTracks button:hover{background:#ffffff26}
-#pgStudio .fsTimes button[aria-pressed=true],#pgStudio .fsTracks button[aria-pressed=true],#pgStudio button[data-action=primary]{background:#fff;color:#152034;opacity:1}
-#pgStudio .fsTimes button:disabled:not([aria-pressed=true]){background:transparent}
-#pgStudio .fsPlay{margin-top:28px}
-#pgStudio .fsPlay button{min-height:54px;min-width:54px}
-#pgStudio button[data-action=primary]{min-width:160px;padding-inline:22px;font-size:16px}
-#pgStudio button[data-action=primary]:hover{background:#e8edf5}
+#pgStudio .fsTop{justify-content:flex-end}
+#pgStudio .fsTop>div,#pgStudio .fsDock>div,#pgStudio .fsPlay{display:flex;gap:10px;align-items:center;justify-content:center}
+#pgStudio .fsDock button:has(span){padding-inline:16px}
+
+/* Centre: what you work on, the time, the button. */
+#pgStudio .fsCenter{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:0;padding:12px 0;text-align:center;text-shadow:0 2px 18px #0006}
+body[data-page] #pgStudio .fsMode{color:#fff;font:700 14px/1.3 Manrope,Inter,system-ui,sans-serif!important;letter-spacing:0;opacity:.86}
+#pgStudio .fsTitle{max-width:min(680px,88vw);min-height:48px;margin-top:4px;padding:4px 16px;border-color:transparent;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;font-size:clamp(24px,2.1vw,32px);font-weight:700;letter-spacing:-.015em;line-height:1.25;text-shadow:inherit}
+#pgStudio .fsTitle span{min-width:0;overflow-wrap:anywhere;text-wrap:balance}
+#pgStudio .fsTitle:disabled{opacity:1}
+#pgStudio .fsTitle:disabled svg{display:none}
+#pgStudio .fsTitle:not(:disabled):hover{background:rgba(255,255,255,.16)}
+#pgStudio .fsDetail{max-width:min(560px,80vw);font-size:16px;font-weight:600;opacity:.9;overflow-wrap:anywhere}
+/* The digits are taller than their line, so they must not catch clicks meant for the title or the durations. */
+#pgStudio .fsClock{pointer-events:none;padding-right:.05em;font-size:clamp(76px,min(16vw,30vh),232px);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.065em;line-height:1.1}
+#pgStudio .fsTimes{display:inline-flex;align-items:center;flex-wrap:wrap;justify-content:center;margin-top:12px;padding:4px;gap:4px;border:var(--edge);border-radius:26px;background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);text-shadow:none}
+#pgStudio :is(.fsTimes,.fsTracks) button{min-height:38px;padding:7px 18px;border:0;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+#pgStudio :is(.fsTimes,.fsTracks) button:hover{background:rgba(255,255,255,.16)}
+#pgStudio :is(.fsTimes,.fsTracks) button[aria-pressed=true],#pgStudio button[data-action=primary]{background:#fff;color:#152034;opacity:1}
+#pgStudio .fsStepper [data-step]{padding:7px}
+#pgStudio .fsStepper output{min-width:92px;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+#pgStudio .fsPlay{margin-top:26px;text-shadow:none}
+#pgStudio .fsPlay button{min-height:56px;min-width:56px}
+#pgStudio button[data-action=primary]{min-width:184px;padding-inline:26px;font-size:17px}
+#pgStudio button[data-action=primary]:hover{background:#E6ECF7}
 #pgStudio button[data-action=primary]:disabled{opacity:.7}
-#pgStudio .fsPanel{position:absolute;bottom:calc(clamp(18px,3vw,52px) + 62px);z-index:4;width:min(360px,calc(100vw - 32px));border:var(--edge);border-radius:24px;background:#101e30d9;box-shadow:0 22px 60px #0003;backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);padding:16px 20px 20px;max-height:calc(100% - 100px);overflow:auto}
-#pgStudio .fsViews{left:clamp(16px,3vw,52px)}
-#pgStudio .fsSounds{right:clamp(16px,3vw,52px)}
-#pgStudio .fsHeader{font-weight:700;font-size:19px;margin-bottom:12px}
-#pgStudio .fsHeader button{border:0;background:none;min-height:36px;min-width:36px;padding:4px}
+
+/* Panels: subject, scenery, sound. */
+#pgStudio .fsPanel{position:absolute;z-index:4;width:min(360px,calc(100% - 32px));max-height:calc(100% - 100px);overflow:auto;padding:16px 20px 20px;border:var(--edge);border-radius:22px;background:rgba(16,26,43,.94);box-shadow:0 18px 60px rgba(2,8,20,.4);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px)}
+#pgStudio :is(.fsViews,.fsSounds){bottom:calc(clamp(18px,2.4vw,36px) + 58px)}
+#pgStudio .fsViews{left:clamp(16px,2.4vw,36px)}
+#pgStudio .fsSounds{right:clamp(16px,2.4vw,36px)}
+#pgStudio .fsSubjects{top:50%;left:50%;width:min(520px,calc(100% - 32px));max-height:min(620px,calc(100% - 48px));transform:translate(-50%,-50%)}
+#pgStudio .fsHeader{margin-bottom:12px;font-size:18px;font-weight:700}
+#pgStudio .fsHeader button{min-height:40px;min-width:40px;margin-right:-8px;padding:4px;border:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+#pgStudio .fsSubjectList{display:flex;flex-wrap:wrap;gap:8px}
+#pgStudio .fsSubjectList button{min-height:40px;padding:8px 14px;border:0;background:rgba(255,255,255,.12);backdrop-filter:none;-webkit-backdrop-filter:none}
+#pgStudio .fsSubjectList button[aria-pressed=true]{background:#fff;color:#152034}
+#pgStudio .fsChapterList{display:grid;gap:2px;margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16)}
+#pgStudio .fsChapterList button{justify-content:space-between;min-height:44px;padding:8px 12px;border:0;border-radius:11px;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;font-weight:600;text-align:left}
+#pgStudio .fsChapterList button:hover,#pgStudio .fsChapterList button[aria-pressed=true]{background:rgba(255,255,255,.12)}
+#pgStudio .fsChapterList small{flex:none;color:#B7C6E3;font-size:12px;font-weight:600}
 #pgStudio .fsChoices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#pgStudio .fsChoices button{display:grid;background:none;border:none;border-radius:12px;padding:0;text-align:left;font-size:14px;justify-content:stretch;gap:7px;backdrop-filter:none;-webkit-backdrop-filter:none}
-#pgStudio .fsChoices button img{width:100%;height:85px;object-fit:cover;border-radius:12px;border:2px solid transparent}
+#pgStudio .fsChoices button{display:grid;justify-content:stretch;gap:7px;padding:0;border:0;border-radius:12px;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;text-align:left}
+#pgStudio .fsChoices img{width:100%;height:85px;object-fit:cover;border-radius:12px;border:2px solid transparent}
 #pgStudio .fsChoices button:hover img,#pgStudio .fsChoices button[aria-pressed=true] img{border-color:#fff}
-#pgStudio .fsTracks{background:#ffffff17;border-radius:30px;padding:3px;margin-bottom:16px;gap:2px}
+#pgStudio .fsTracks{display:flex;gap:2px;margin-bottom:12px;padding:3px;border-radius:30px;background:rgba(255,255,255,.1)}
 #pgStudio .fsTracks button{flex:1;white-space:nowrap}
-#pgStudio .fsSounds label{display:grid;grid-template-columns:76px 1fr 44px;align-items:center;gap:8px;font-size:14px;margin:10px 0;min-height:35px;color:#fff}
-#pgStudio input[type=range]{accent-color:#fff;min-width:0;width:100%;background:transparent;border:none;padding:0;margin:0;cursor:pointer;box-shadow:none}
-#pgStudio output{text-align:right;font-size:13px}
-#pgStudio button[data-action=listen]{width:100%;margin-top:8px}
-#pgStudio .fsStatus:not(:empty){position:absolute;top:88px;inset-inline:8%;padding:12px;background:#0c172cdd;border-radius:12px;text-align:center}
-#pgStudio.fsZen :is(.fsDock,.fsPlay,.fsTimes,.fsTitle,.fsGoal,.fsMode,button[data-action=back],button[data-action=full]){visibility:hidden}
+#pgStudio .fsSounds label{display:grid;grid-template-columns:76px 1fr 44px;align-items:center;gap:8px;min-height:40px;margin:4px 0;color:#fff;font-size:14px;font-weight:600}
+#pgStudio .fsSounds .fsBell{grid-template-columns:20px 1fr;gap:12px;margin-top:8px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);cursor:pointer}
+#pgStudio input[type=checkbox]{width:20px;height:20px;min-height:0;margin:0;accent-color:#6E9BFF}
+#pgStudio input[type=range]{width:100%;min-width:0;min-height:0;margin:0;padding:0;border:0;background:transparent;accent-color:#fff;box-shadow:none;cursor:pointer}
+#pgStudio output{font-size:13px;text-align:right}
+#pgStudio .fsTimes output{text-align:center}
+#pgStudio button[data-action=listen]{width:100%;margin-top:10px}
+#pgStudio .fsNotice{position:absolute;top:clamp(18px,2.4vw,36px);left:50%;z-index:3;display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100% - 180px);padding:8px 8px 8px 18px;border-radius:14px;background:rgba(16,26,43,.94);font-size:14px;font-weight:600;transform:translateX(-50%)}
+
+/* Everything but the time fades out; the eye button or a click brings it back. */
+#pgStudio :is(.fsDock,.fsPlay,.fsTimes,.fsTitle,.fsDetail,.fsMode){transition:opacity .25s,visibility .25s}
+#pgStudio.fsZen :is(.fsDock,.fsPlay,.fsTimes,.fsTitle,.fsDetail,.fsMode,button[data-action=full]){visibility:hidden;opacity:0}
 #pgStudio.fsZen button[data-action=zen]{opacity:.55}
 #pgStudio.fsZen button[data-action=zen]:hover{opacity:1}
-@media(max-width:620px){
- #pgStudio{padding:18px 16px max(18px,env(safe-area-inset-bottom))}
- #pgStudio .fsClock{font-size:23vw;margin-top:8px}
- #pgStudio .fsTimes button{padding-inline:9px;font-size:13px}
+
+@media(max-width:767px){
+ /* The room fills the space above the bottom menu. */
+ .focus-room{height:calc(100vh - 62px - env(safe-area-inset-bottom));height:calc(100dvh - 62px - env(safe-area-inset-bottom))}
+ #pgStudio{padding:max(16px,env(safe-area-inset-top)) 16px 16px}
+ #pgStudio .fsClock{margin-top:4px;font-size:min(25vw,24vh)}
+ #pgStudio :is(.fsTimes,.fsTracks) button{padding-inline:13px}
+ #pgStudio .fsTimes{flex-wrap:nowrap}
  #pgStudio .fsDock button[data-action=mix] span{display:none}
  #pgStudio .fsDock button[data-action=mix]{padding:10px}
- #pgStudio .fsDock button[data-action=scenes]{font-size:13px;padding-inline:11px;white-space:nowrap}
- #pgStudio .fsTracks button{padding-inline:8px}
- #pgStudio .fsCenter{width:100%}
+ #pgStudio :is(.fsViews,.fsSounds){right:16px;left:16px;bottom:72px;width:auto}
+ #pgStudio .fsNotice{top:72px;max-width:calc(100% - 32px);width:auto}
 }
-@media(max-height:530px){#pgStudio{padding:10px 16px}#pgStudio .fsCenter{padding:6px 0}#pgStudio .fsPlay,#pgStudio .fsTimes{margin-top:6px}#pgStudio .fsClock{font-size:18vh}#pgStudio .fsPlay button{min-height:44px}#pgStudio .fsPanel{bottom:65px}#pgStudio .fsGoal{display:none}}
-@media(prefers-reduced-motion:reduce){#pgStudio .fsBackdrop{transition:none}}
-html:has(#pgStudio){overflow:hidden;scrollbar-gutter:auto}
+@media(max-height:600px){#pgStudio{min-height:0;padding-block:12px}#pgStudio .fsPlay{margin-top:10px}#pgStudio .fsTimes{margin-top:4px}#pgStudio .fsPlay button{min-height:46px}#pgStudio .fsDetail{display:none}}
+@media(prefers-reduced-motion:reduce){#pgStudio *{transition:none!important}}

@@ -120,7 +120,7 @@
   const TONES = ['blue', 'orange', 'violet', 'green', 'rose', 'teal', 'amber', 'slate'];
   const KNOWN = [
     [/math/i, 'blue', 'sigma'], [/physi/i, 'violet', 'atom'], [/chimi/i, 'teal', 'flask'],
-    [/anglais|english|langue|arabe|espagnol|allemand/i, 'orange', 'book'], [/fran[cç]ais|philo|lettres|culture/i, 'rose', 'book'],
+    [/arabe|traduction/i, 'green', 'book'], [/anglais|english|langue|espagnol|allemand/i, 'orange', 'book'], [/fran[cç]ais|philo|lettres|culture/i, 'rose', 'book'],
     [/informatique|info\b/i, 'slate', 'cpu'], [/ing[ée]nieur|industrielle|\bSI\b/i, 'amber', 'cog'], [/tipe/i, 'green', 'flask'],
     [/bio|svt|g[ée]o/i, 'green', 'book'], [/[ée]co|gestion/i, 'amber', 'book']
   ];

@@ -1,5 +1,6 @@
-"""Checks for Concentration, Calendrier, Matières and Concours (annales): they share the Accueil look
-(22px title, 16px white cards, one accent) and still work. Run: python3 tests/qa/pages.py"""
+"""Checks for the inside pages: Matières, Concours, Tâches, Calendrier, Concentration, Progression, TIPE.
+They share the Accueil look (same header, one blue, one colour per subject) and still work.
+Run: python3 tests/qa/pages.py"""
 import datetime as dt
 import sys
 
@@ -7,9 +8,10 @@ import qa
 from qa import Site, goto_page
 
 results = []
-BRAND = 'rgb(10, 92, 255)'
+BRAND = 'rgb(36, 81, 198)'
 qa.VIEWPORTS['laptop'] = {'width': 1536, 'height': 730}
 qa.VIEWPORTS['wide'] = {'width': 1440, 'height': 900}
+INSIDE = ('subjects', 'cnc', 'tasks', 'calendar', 'progress', 'projects')
 
 
 def check(name, ok, detail=''):
@@ -20,17 +22,22 @@ def text(page, selector):
     return page.evaluate('s => document.querySelector(s)?.innerText.trim() ?? null', selector)
 
 
-def click(page, selector, wait=600):
+def count(page, selector):
+    return page.evaluate('s => document.querySelectorAll(s).length', selector)
+
+
+def click(page, selector, wait=500):
     page.locator(selector).locator('visible=true').first.click()
     page.wait_for_timeout(wait)
 
 
-def open_focus(page):
-    """Concentration opens on the full-screen studio; its "Statistiques" button shows the page under it."""
-    goto_page(page, 'focus')
-    page.wait_for_selector('#pgStudio', timeout=5000)
-    page.click('#pgStudio [data-action=back]')
-    page.wait_for_timeout(300)
+def calls(page, name):
+    return page.evaluate('n => (window.__QA_CALLS || []).filter(c => c.rpc === n)', name)
+
+
+def open_subject(page, name):
+    goto_page(page, 'subjects')
+    click(page, f'.in-subject-open[aria-label="Ouvrir {name}"]')
 
 
 def live_session(kind='work', minutes=10):
@@ -46,251 +53,370 @@ def live_session(kind='work', minutes=10):
     }
 
 
-LOOK = '''() => {
+# One header, one blue button, nothing cut off or wider than the screen.
+FRAME = '''() => {
   const shown = el => !!el && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
-  const h1 = document.querySelector('#page h1');
-  const cards = [...document.querySelectorAll('#page :is(.fc-card, .cal-surface, .cal-agenda, .subject-hub-card, .programme-banner, .matieres-stats, .choice-card, .learning-choice-card, .chapter-mastery-card, .paper-row, .exam-side > .card, .paper-viewer)')].filter(shown);
+  const box = el => el.getBoundingClientRect(), h1 = document.querySelector('#page h1');
+  const icons = [...document.querySelectorAll('.topbar-search, #notificationBtn')].filter(shown).map(box), main = [...document.querySelectorAll('#page .in-primary')].filter(shown);
+  const overlap = (a, b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
+  const around = [h1, ...document.querySelectorAll('#page .in-actions > *')].filter(shown).map(el => { const range = document.createRange(); range.selectNodeContents(el); return el === h1 ? range.getBoundingClientRect() : box(el); });
   return {
-    title: h1 ? getComputedStyle(h1).fontSize : null,
-    subtitle: [...document.querySelectorAll('#page :is(.fc-heading, .cal-header, .section-head, .work-heading) > div > p, #page .matieres-hero-copy > p')].filter(shown).length,
-    cards: cards.length,
-    odd: cards.filter(c => { const cs = getComputedStyle(c); return cs.borderTopLeftRadius !== '16px' || cs.boxShadow !== 'none'; }).map(c => c.className).slice(0, 3),
+    titles: document.querySelectorAll('#page h1').length, size: h1 && getComputedStyle(h1).fontSize, font: h1 && getComputedStyle(h1).fontFamily.split(',')[0],
+    icons: icons.length, clash: icons.some(i => around.some(r => overlap(i, r))), create: shown(document.querySelector('#topbarCreate')),
+    blues: [...new Set(main.map(b => getComputedStyle(b).backgroundColor))],
     overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
   };
 }'''
 
 
-def look(page, label, problems, cards=True):
-    info = page.evaluate(LOOK)
-    check(f'{label}: 22px title, nothing under it', info['title'] == '22px' and not info['subtitle'], info)
-    if cards:
-        check(f'{label}: cards are 16px, flat', info['cards'] > 0 and not info['odd'], info)
+def frame(page, label, desktop=True):
+    info = page.evaluate(FRAME)
+    check(f'{label}: one title in the app font', info['titles'] == 1 and info['font'] == 'Manrope' and (not desktop or 30 <= float(info['size'][:-2]) <= 36), info)
+    check(f'{label}: one blue for the main button', info['blues'] in ([], [BRAND]), info['blues'])
+    if desktop:
+        check(f'{label}: search and bell sit beside the title without touching anything', info['icons'] == 2 and not info['clash'] and not info['create'], info)
     check(f'{label}: no sideways scrolling', info['overflow'] <= 0, info['overflow'])
-    check(f'{label}: no errors', not problems, '; '.join(problems[:3]))
+
+
+def paper(n, filiere, subject, year, correction=False):
+    row = {'id': f'aaaaaaaa-0000-4000-8000-00000000000{n}', 'filiere': filiere, 'subject': subject, 'year': year, 'subject_path': f'{n}/x.pdf', 'published': True, 'archived': False}
+    return {**row, 'correction_path': f'{n}/c.pdf'} if correction else row
 
 
 with Site() as site:
-    # ---- Concentration --------------------------------------------------------------------
+    # ---- Matières --------------------------------------------------------------------------
+    page, problems = site.workspace('wide')
+    goto_page(page, 'subjects')
+    frame(page, 'Matières')
+    names = page.evaluate("[...document.querySelectorAll('.in-subject-name strong')].map(n => n.innerText)")
+    check('eight subjects, TIPE has its own page', len(names) == 8 and not any(n.upper().startswith('TIPE') for n in names), names)
+    tones = page.evaluate("[...document.querySelectorAll('.in-subject')].map(c => getComputedStyle(c).backgroundColor)")
+    check('each subject has its own colour', len(set(tones)) == 8, tones)
+    page.evaluate("(() => { const s = state.subjects.find(s => s.name === 'Mathématiques'); s.chapters.slice(0, 10).forEach(c => { c.steps = {course: true, summary: true, easy: true, advanced: true}; c.done = true; }); render(); })()")
+    fill = page.evaluate("(() => { const bar = [...document.querySelectorAll('.in-subject')].find(c => /Mathématiques/.test(c.innerText)).querySelector('.in-bar'), i = bar.querySelector('i'); return [bar.getBoundingClientRect().width, i.getBoundingClientRect().width, getComputedStyle(i).backgroundColor]; })()")
+    check('the progress bar shows the progress', .3 < fill[1] / fill[0] < .4 and fill[2] == BRAND, fill)
+    click(page, '[data-subject-view=list]')
+    rows = page.evaluate("[...document.querySelectorAll('.in-subject')].map(c => c.getBoundingClientRect()).filter((r, i, all) => r.width > 900 && r.height <= 84 && (i === 0 || r.top > all[i - 1].top)).length")
+    check('list view: one subject per line', rows == 8, rows)
+    click(page, '[data-subject-view=grid]')
+    click(page, '[data-subject-filter=in-progress]')
+    check('"En cours" keeps the subjects already started', page.evaluate("[...document.querySelectorAll('.in-subject-name strong')].map(n => n.innerText)") == ['Mathématiques'])
+    click(page, '[data-subject-filter=all]')
+    click(page, '.in-subject .in-menu summary')
+    check('the ••• menu opens on Renommer and Supprimer', page.locator('.in-menu[open] button').all_inner_texts() == ['Renommer', 'Supprimer'])
+    page.keyboard.press('Escape')
+    check('Escape closes the menu', count(page, '.in-menu[open]') == 0)
+    click(page, '#addSubject')
+    look = page.evaluate("""(() => {
+      const form = document.querySelector('#modalForm'), save = getComputedStyle(form.querySelector('[type=submit]')), field = getComputedStyle(form.querySelector('input'));
+      return [document.querySelector('#modalTitle').innerText, form.querySelectorAll('input').length, save.backgroundColor, field.fontFamily.split(',')[0]];
+    })()""")
+    check('a new subject only asks for its name, in the same font and blue', look == ['Ajouter une matière', 1, BRAND, 'Manrope'], look)
+    page.fill('#modalForm input', 'Économie')
+    click(page, '#modalForm [type=submit]')
+    check('the new subject joins the others', 'Économie' in page.evaluate("[...document.querySelectorAll('.in-subject-name strong')].map(n => n.innerText)"))
+    page.evaluate("(() => { state.subjects = state.subjects.filter(s => s.name !== 'Économie'); save(); render(); })()")
+
+    open_subject(page, 'Mathématiques')
+    frame(page, 'Matière')
+    years = page.evaluate("[...document.querySelectorAll('.in-year')].map(b => [b.querySelector('strong').innerText, b.getAttribute('aria-pressed')])")
+    check('a subject opens on its chapters, with both years on top', [y[0] for y in years] == ['Sup', 'Spé'] and [y[1] for y in years].count('true') == 1 and count(page, '.in-chapter') >= 5, years)
+    click(page, '[data-learning-level=spe]')
+    spe = count(page, '.in-chapter')
+    click(page, '[data-learning-level=sup]')
+    sup = count(page, '.in-chapter')
+    check('the two years list different chapters', spe >= 5 and sup >= 5 and page.evaluate("state.subjects.find(s => s.name === 'Mathématiques').chapters.length") == spe + sup, (sup, spe))
+    tallest = page.evaluate("Math.max(...[...document.querySelectorAll('.in-chapter')].map(c => c.getBoundingClientRect().height))")
+    check('a chapter is one short line', tallest <= 96, tallest)
+    check('five steps per chapter', count(page, '.in-chapter:first-child .in-step') == 5)
+    click(page, '[data-learning-level=spe]')
+    before = page.evaluate('state.xp')
+    page.locator('.in-chapter').first.locator('[data-learning-step=course]').click()
+    page.wait_for_timeout(300)
+    after = page.evaluate("[state.xp, document.querySelector('.in-chapter [data-learning-step=course]').getAttribute('aria-pressed'), document.activeElement?.dataset.learningStep]")
+    check('ticking a step gives its XP and keeps the keyboard there', after == [before + 10, 'true', 'course'], (before, after))
+    check('the next step is pointed out', 'Prochaine étape : Résumé' in (text(page, '.in-chapter') or ''), text(page, '.in-chapter'))
+    for step in ('summary', 'easy', 'advanced'):
+        page.locator('.in-chapter').first.locator(f'[data-learning-step={step}]').click()
+        page.wait_for_timeout(120)
+    page.locator('.in-chapter').first.locator('[data-chapter-finish]').click()
+    page.wait_for_timeout(300)
+    check('the five steps make a mastered chapter, 100 XP', page.evaluate('state.xp') == before + 100 and count(page, '.in-chapter:first-child .in-steps.is-mastered') == 1, page.evaluate('state.xp') - before)
+    click(page, '.in-chapter:nth-child(2) .in-more')
+    check('notes, reading position and links open under the chapter', page.is_visible('.in-chapter-more textarea') and page.is_visible('.in-chapter-more [data-checkpoint=pdfPage]') and count(page, '.in-chapter-more') == 1)
+    page.fill('.in-chapter-more textarea', 'Revoir le lemme des noyaux')
+    page.fill('.in-chapter-more [data-checkpoint=pdfPages]', '84')
+    page.locator('.in-chapter-more [data-checkpoint=pdfPages]').blur()
+    page.wait_for_timeout(300)
+    saved = page.evaluate("(() => { const c = state.subjects.find(s => s.name === 'Mathématiques').chapters.find(c => c.id === document.querySelector('.in-chapter.is-open').dataset.chapterCard); return [c.notes, c.pdfPages]; })()")
+    check('they are saved and the chapter stays open', saved == ['Revoir le lemme des noyaux', 84] and page.is_visible('.in-chapter-more'), saved)
+    page.fill('#chapterQuery', 'series')
+    page.wait_for_timeout(200)
+    shown = page.evaluate("[...document.querySelectorAll('.in-chapter')].filter(c => c.getClientRects().length).map(c => c.querySelector('strong').innerText)")
+    check('chapter search ignores accents', 1 <= len(shown) < spe and all('éries' in n for n in shown), shown)
+    page.fill('#chapterQuery', 'zzz')
+    page.wait_for_timeout(200)
+    check('an empty search says so', page.is_visible('#chapterNoResults'))
+    page.fill('#chapterQuery', '')
+    click(page, '[data-back-to-subjects]')
+    check('the back link returns to the subjects', count(page, '.in-subject') == 8)
+
+    open_subject(page, 'Physique')
+    page.evaluate("(() => { const s = state.subjects.find(s => s.name === 'Physique'); s.chapters.filter(c => c.studyLevel === 'sup' && c.physicsTheme === 'mechanics' || c.studyLevel === 'sup' && c.physicsTheme === s.chapters.find(x => x.studyLevel === 'sup').physicsTheme).forEach(c => { c.steps = {course: true, summary: true, easy: true, advanced: true}; c.done = true; }); learningSubjectLevel = 'sup'; render(); })()")
+    folds = page.evaluate("[...document.querySelectorAll('details.in-group')].map(d => [d.querySelector('small').innerText, d.open])")
+    check('physics is grouped by theme; a finished theme is folded', len(folds) >= 3 and all(o == (n.split('/')[0] != n.split('/')[1]) for n, o in folds) and any(not o for _, o in folds), folds)
+    click(page, '.in-chips [data-learning-theme]')
+    check('a theme button keeps one theme', count(page, 'details.in-group') == 1 and page.evaluate("document.querySelector('details.in-group').open"))
+    goto_page(page, 'subjects')
+    chapter = page.evaluate("(() => { const b = [...document.querySelectorAll('.in-next[data-in-study]')].find(b => b.closest('.in-subject').innerText.includes('Chimie')); return b.dataset.inStudy.split('|')[1]; })()")
+    page.locator('.in-subject', has_text='Chimie').locator('.in-next').click()
+    page.wait_for_timeout(600)
+    check('"À suivre" opens the focus room on that chapter', page.evaluate('currentPage') == 'focus' and page.evaluate('PrepagoFocus.snapshot().settings.chapterId') == chapter and text(page, '#pgStudio .fsTitle') == 'Chimie', text(page, '#pgStudio .fsTitle'))
+    check('Matières: no errors', not problems, '; '.join(problems[:3]))
+    page.context.close()
+
+    # ---- Concentration: the page is the room ------------------------------------------------
     page, problems = site.workspace('wide')
     goto_page(page, 'focus')
-    page.wait_for_timeout(800)
-    check('Concentration opens on the full-screen studio', page.is_visible('#pgStudio') and text(page, '#pgStudio .fsClock') == '25:00')
-    page.click('#pgStudio [data-action=back]')
+    page.wait_for_timeout(600)
+    room = page.evaluate("(() => { const r = document.querySelector('#page #pgStudio').getBoundingClientRect(), s = document.querySelector('#sidebar').getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom), Math.round(s.right), innerWidth, innerHeight]; })()")
+    check('the room fills the page beside the menu', room[0] == room[4] and room[1] == 0 and room[2] == room[5] and room[3] == room[6], room)
+    check('nothing else on the page', page.evaluate("document.querySelector('#page').children.length === 1 && !document.querySelector('.fc-history, .fc-setup')") and page.evaluate("[...document.querySelectorAll('#pgStudio button')].every(b => !/statistiques/i.test(b.textContent))"))
+    check('it starts at 25 minutes on "Étude libre"', text(page, '.fsClock') == '25:00' and text(page, '.fsTitle') == 'Étude libre' and 'media/focus/' in page.evaluate("getComputedStyle(document.querySelector('.fsBackdrop')).backgroundImage"))
+    click(page, '.fsTitle')
+    check('the title opens the subjects', page.is_visible('.fsSubjects') and count(page, '.fsSubjectList button') == 9, count(page, '.fsSubjectList button'))
+    page.locator('.fsSubjectList button', has_text='Mathématiques').click()
     page.wait_for_timeout(300)
-    check('"Statistiques" shows the stats and settings page', page.locator('#pgStudio').count() == 0 and page.is_visible('.fc-history'))
-    look(page, 'Concentration', problems)
-    ring = page.evaluate('''() => { const dial = document.querySelector('.fc-dial'), clock = document.querySelector('#fcClock'), d = dial?.getBoundingClientRect(), c = clock?.getBoundingClientRect();
-      return { inside: !!d && !!c && c.left >= d.left && c.right <= d.right && c.top >= d.top && c.bottom <= d.bottom, round: !!d && Math.abs(d.width - d.height) < 1 && d.width >= 160,
-        offset: document.querySelector('#fcDial')?.getAttribute('stroke-dashoffset'), stroke: getComputedStyle(document.querySelector('#fcDial')).stroke }; }''')
-    check('timer sits inside a full ring before starting', ring['inside'] and ring['round'] and float(ring['offset']) == 0 and ring['stroke'] == BRAND, ring)
-    start = page.evaluate("(() => { const b = document.querySelector('[data-fc-action=start]'); const cs = getComputedStyle(b); return [cs.backgroundColor, b.getBoundingClientRect().height]; })()")
-    check('start button is the blue main action', start[0] == BRAND and start[1] >= 48, start)
-    check('streak chip has no emoji', (text(page, '.fc-streak') or '').startswith('Série :'), text(page, '.fc-streak'))
-    bars = page.evaluate("(() => { const all = [...document.querySelectorAll('.fc-bar-track > span')]; return [all.length, all.filter(b => b.classList.contains('today')).map(b => getComputedStyle(b).backgroundColor)]; })()")
-    check('week chart: seven bars, today in blue', bars[0] == 7 and bars[1] == [BRAND], bars)
+    page.locator('.fsChapterList button').nth(1).click()
+    page.wait_for_timeout(300)
+    picked = page.evaluate("(() => { const s = PrepagoFocus.snapshot().settings; return [state.subjects.find(x => x.id === s.subjectId)?.name, !!s.chapterId, document.querySelector('.fsDetail').innerText.length > 3]; })()")
+    check('picking a subject and a chapter sets the session', picked == ['Mathématiques', True, True] and not page.is_visible('.fsSubjects') and text(page, '.fsTitle') == 'Mathématiques', picked)
+    click(page, '[data-preset=deep]')
+    check('50 min changes the session', text(page, '.fsClock') == '50:00' and page.evaluate('PrepagoFocus.snapshot().settings.work') == 50)
+    click(page, '[data-action=custom]')
+    click(page, '[data-step="5"]')
+    check('another length previews on the clock', text(page, '.fsClock') == '55:00')
+    click(page, '[data-action=keep]')
+    check('another length is kept', page.evaluate('PrepagoFocus.snapshot().settings.work') == 55 and text(page, '[data-action=custom]') == '55 min', text(page, '.fsTimes'))
+    click(page, '#pgStudio [data-action=scenes]')
+    click(page, '#pgStudio [data-view="2"]')
+    check('picking a scenery changes the background', 'kyoto' in page.evaluate("getComputedStyle(document.querySelector('.fsBackdrop')).backgroundImage") and text(page, '[data-action=scenes]') == 'Kyoto')
+    click(page, '#pgStudio [data-action=mix]')
+    page.uncheck('[data-end-sound]')
+    page.wait_for_timeout(300)
+    check('the end sound can be turned off', page.evaluate('PrepagoFocus.snapshot().settings.sound') is False)
+    page.keyboard.press('Escape')
+    click(page, '#pgStudio [data-action=zen]')
+    check('the eye hides the controls', page.evaluate("getComputedStyle(document.querySelector('.fsPlay')).visibility") == 'hidden')
+    page.keyboard.press('Escape')
+    page.wait_for_timeout(400)
+    check('Escape brings them back', page.is_visible('.fsPlay') and page.is_visible('#pgStudio'))
+    click(page, '#pgStudio [data-action=full]')
+    check('full screen covers the menu', page.evaluate("(() => { const r = document.querySelector('#pgStudio').getBoundingClientRect(); return r.left === 0 && r.width >= innerWidth; })()"))
+    page.keyboard.press('Escape')
+    page.wait_for_timeout(400)
+    check('Escape leaves full screen', page.evaluate("document.querySelector('#pgStudio').getBoundingClientRect().left") > 0)
+    click(page, '#pgStudio [data-action=primary]', 700)
+    starts = [c['args'] for c in calls(page, 'study_action') if c['args']['p_action'] == 'start']
+    check('Démarrer starts one session on the chosen chapter', len(starts) == 1 and starts[0]['p_payload']['work'] == 55 and starts[0]['p_payload']['chapterId'] == page.evaluate('PrepagoFocus.snapshot().settings.chapterId'), starts)
+    goto_page(page, 'tasks')
+    check('leaving the page closes the room', count(page, '#pgStudio') == 0 and page.evaluate("getComputedStyle(document.body).overflow") != 'hidden')
+    check('Concentration: no errors', not problems, '; '.join(problems[:3]))
     page.context.close()
 
     page, problems = site.workspace('laptop', sessions=qa.sample_sessions() + [live_session()])
-    open_focus(page)
-    page.wait_for_timeout(1200)
-    first = page.evaluate("[document.querySelector('#fcClock').innerText, +document.querySelector('#fcDial').getAttribute('stroke-dashoffset')]")
-    page.wait_for_timeout(2200)
-    second = page.evaluate("[document.querySelector('#fcClock').innerText, +document.querySelector('#fcDial').getAttribute('stroke-dashoffset')]")
-    check('running session: the time counts down', first[0].startswith(('39:', '40:')) and first[0] != second[0], f'{first} -> {second}')
-    check('running session: the ring empties with the time', 100 < first[1] < second[1] < 729, f'{first[1]} -> {second[1]}')
-    check('running session: pause and finish are offered', page.is_visible('[data-fc-action=pause]') and page.is_visible('[data-fc-action=finish]'))
-    fit = page.evaluate("[Math.round(document.querySelector('.fc-timer').getBoundingClientRect().bottom), innerHeight]")
-    check('laptop: the whole timer card is on screen', fit[0] <= fit[1], fit)
+    goto_page(page, 'focus')
+    page.wait_for_timeout(900)
+    first = text(page, '.fsClock')
+    page.wait_for_timeout(1500)
+    check('a running session counts down', first.startswith(('39:', '40:')) and first != text(page, '.fsClock'), first)
+    check('it shows the subject, the chapter and the goal', text(page, '.fsTitle') == 'Mathématiques' and text(page, '.fsDetail') == 'Espaces vectoriels · Exercices 4 à 7', text(page, '.fsDetail'))
+    check('subject and durations are locked while it runs', page.is_disabled('.fsTitle') and not page.is_visible('.fsTimes'))
+    fits = page.evaluate("[...document.querySelectorAll('#pgStudio button')].filter(b => b.offsetWidth).every(b => { const r = b.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; })")
+    check('laptop: every control is on screen', fits)
+    click(page, '#pgStudio [data-action=primary]')
+    check('Pause saves to the server', 'pause' in [c['args']['p_action'] for c in calls(page, 'study_action')])
+    click(page, '#pgStudio [data-action=secondary]')
+    check('Terminer saves to the server', 'finish' in [c['args']['p_action'] for c in calls(page, 'study_action')])
     check('running session: no errors', not problems, '; '.join(problems[:3]))
     page.context.close()
 
-    # ---- Mode concentration (full-screen studio) ----
-    page, problems = site.workspace('wide')
-    open_focus(page)
-    page.wait_for_timeout(500)
-    click(page, '[data-fc-action=immersive]')
-    check('studio: opens over the page with a scenery', page.is_visible('#pgStudio') and 'media/focus/' in page.evaluate("getComputedStyle(document.querySelector('#pgStudio .fsBackdrop')).backgroundImage"))
-    check('studio: shows the saved duration', text(page, '#pgStudio .fsClock') == '25:00' and page.is_visible('#pgStudio [data-preset=pomodoro][aria-pressed=true]'), text(page, '#pgStudio .fsClock'))
-    click(page, '#pgStudio [data-preset=deep]')
-    check('studio: 50 min changes the session settings', text(page, '#pgStudio .fsClock') == '50:00' and page.evaluate("PrepagoFocus.snapshot().settings.work") == 50, text(page, '#pgStudio .fsClock'))
-    click(page, '#pgStudio [data-action=scenes]')
-    click(page, '#pgStudio [data-view="2"]')
-    check('studio: picking a scenery changes the background', 'kyoto' in page.evaluate("getComputedStyle(document.querySelector('#pgStudio .fsBackdrop')).backgroundImage") and text(page, '#pgStudio [data-action=scenes]') == 'Kyoto')
-    click(page, '#pgStudio [data-action=zen]')
-    check('studio: zen hides the controls', page.evaluate("getComputedStyle(document.querySelector('#pgStudio .fsPlay')).visibility") == 'hidden')
-    page.keyboard.press('Escape'); page.wait_for_timeout(300)
-    check('studio: Escape leaves zen first', page.is_visible('#pgStudio') and page.evaluate("getComputedStyle(document.querySelector('#pgStudio .fsPlay')).visibility") == 'visible')
-    page.keyboard.press('Escape'); page.wait_for_timeout(300)
-    check('studio: second Escape closes it', page.locator('#pgStudio').count() == 0 and not page.evaluate("document.body.classList.contains('focus-cockpit-immersive')"))
-    check('studio: no errors', not problems, '; '.join(problems[:3]))
-    page.context.close()
-
-    page, problems = site.workspace('wide', sessions=qa.sample_sessions() + [live_session()])
-    open_focus(page)
-    page.wait_for_timeout(800)
-    click(page, '[data-fc-action=immersive]')
-    first = text(page, '#pgStudio .fsClock')
-    page.wait_for_timeout(1500)
-    check('studio: a running session counts down', first.startswith(('39:', '40:')) and first != text(page, '#pgStudio .fsClock'), first)
-    check('studio: shows subject, chapter and goal', text(page, '#pgStudio .fsTitle') == 'Mathématiques · Espaces vectoriels' and text(page, '#pgStudio .fsGoal') == 'Exercices 4 à 7', text(page, '#pgStudio .fsTitle'))
-    check('studio: durations are locked while it runs', page.evaluate("[...document.querySelectorAll('#pgStudio [data-preset]')].every(b => b.disabled)"))
-    click(page, '#pgStudio [data-action=primary]')
-    calls = page.evaluate("(window.__QA_CALLS || []).filter(c => c.rpc === 'study_action').map(c => c.args.p_action)")
-    check('studio: Pause saves to the server', 'pause' in calls, calls)
-    check('studio running: no errors', not problems, '; '.join(problems[:3]))
-    page.context.close()
-
-    page, problems = site.workspace('phone', sessions=qa.sample_sessions() + [live_session()])
-    open_focus(page)
-    page.wait_for_timeout(800)
-    click(page, '[data-fc-action=immersive]')
-    fits = page.evaluate("(() => { const s = document.querySelector('#pgStudio'); return [...s.querySelectorAll('button')].filter(b => b.offsetWidth).every(b => { const r = b.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth; }); })()")
-    check('phone: studio controls fit the screen', fits)
-    check('phone studio: no errors', not problems, '; '.join(problems[:3]))
-    page.context.close()
-
     page, problems = site.workspace('wide', sessions=qa.sample_sessions() + [live_session('break', 3)])
-    open_focus(page)
-    page.wait_for_timeout(1000)
-    stroke = page.evaluate("getComputedStyle(document.querySelector('#fcDial')).stroke")
-    check('break: labelled, with its own ring colour', text(page, '.fc-mode') == 'TEMPS DE PAUSE' and stroke != BRAND, f"{text(page, '.fc-mode')} / {stroke}")
-    click(page, '[data-fc-action=immersive]')
-    check('break: focus mode opens the studio in pause mode', page.is_visible('#pgStudio') and (text(page, '#pgStudio .fsMode') or '').lower().startswith('pause') and page.is_hidden('#pgStudio .fsTimes'), text(page, '#pgStudio .fsMode'))
+    goto_page(page, 'focus')
+    page.wait_for_timeout(800)
+    check('a break is announced, without durations', (text(page, '.fsMode') or '').startswith('Pause') and not page.is_visible('.fsTimes'), text(page, '.fsMode'))
     check('break: no errors', not problems, '; '.join(problems[:3]))
+    page.context.close()
+
+    # ---- Tâches ----------------------------------------------------------------------------
+    page, problems = site.workspace('wide')
+    # On a slow connection the page is drawn before its stylesheet arrives: the icons must still end up beside the button.
+    page.evaluate("document.querySelector('link[href*=\"inside.css\"]').disabled = true")
+    goto_page(page, 'tasks')
+    page.evaluate("document.querySelector('link[href*=\"inside.css\"]').disabled = false")
+    page.wait_for_timeout(300)
+    frame(page, 'Tâches, styles arriving late')
+    goto_page(page, 'tasks')
+    frame(page, 'Tâches')
+    groups = page.evaluate("[...document.querySelectorAll('.in-task-group h2')].map(h => h.firstChild.textContent)")
+    check('late tasks first, then today', groups[:2] == ['En retard', 'Aujourd’hui'] and groups[-1] == 'Terminées', groups)
+    boxes = page.evaluate("[...document.querySelectorAll('input.in-check')].map(b => { const r = b.getBoundingClientRect(); return [r.width, r.height, getComputedStyle(b).borderRadius]; })")
+    check('checkboxes are round', all(w == h == 24 and radius == '50%' for w, h, radius in boxes), boxes[:2])
+    page.fill('#taskQuickAdd input', 'Apprendre les DL usuels')
+    page.keyboard.press('Enter')
+    page.wait_for_timeout(300)
+    check('a task is added for today from the first line', page.evaluate("state.tasks.at(-1).title === 'Apprendre les DL usuels' && state.tasks.at(-1).date === todayISO()") and page.evaluate("taskView") == 'today')
+    page.locator('.in-task', has_text='Apprendre les DL usuels').locator('.in-check').click()
+    page.wait_for_timeout(300)
+    check('ticking completes it', page.evaluate("state.tasks.at(-1).done") is True)
+    click(page, '[data-task-view=overdue]')
+    check('"En retard" shows the late task only', page.evaluate("[...document.querySelectorAll('.in-task strong')].map(n => n.innerText)") == ['Relire le cours de chimie organique'])
+    click(page, '[data-task-view=all]')
+    page.fill('#taskQuery', 'synthese')
+    page.wait_for_timeout(200)
+    check('task search ignores accents', count(page, '.in-task') == 1)
+    page.fill('#taskQuery', '')
+    page.locator('.in-task', has_text='Exercices de mécanique').locator('[data-task-focus]').click()
+    page.wait_for_timeout(500)
+    check('the play button opens the room on the task', page.evaluate('currentPage') == 'focus' and text(page, '.fsTitle') == 'Physique' and text(page, '.fsClock') == '45:00', text(page, '.fsClock'))
+    check('Tâches: no errors', not problems, '; '.join(problems[:3]))
     page.context.close()
 
     # ---- Calendrier ------------------------------------------------------------------------
     page, problems = site.workspace('wide')
     goto_page(page, 'calendar')
-    page.wait_for_timeout(500)
-    look(page, 'Calendrier', problems)
-    check('week view: seven days, today marked', page.evaluate("document.querySelectorAll('.cal-day-head').length === 7 && document.querySelectorAll('.cal-day-head.is-today').length === 1"))
-    hour = page.evaluate('''() => { const box = document.querySelector('.cal-timeline-scroll').getBoundingClientRect();
-      const first = [...document.querySelectorAll('.cal-time-axis > span')].map(s => s.getBoundingClientRect()).find(r => r.bottom > box.top + 1);
-      return [Math.round(first.top - box.top), Math.round(box.bottom), innerHeight]; }''')
-    check('week view: the first hour label is not cut off', hour[0] >= 0, hour)
-    first_label = page.evaluate("(() => { const box = document.querySelector('.cal-timeline-scroll').getBoundingClientRect(); return [...document.querySelectorAll('.cal-time-axis > span')].find(s => s.getBoundingClientRect().bottom > box.top + 1).innerText; })()")
-    check('week view: the agenda opens at 06:00 and scrolls with the page', first_label == '06:00', first_label)
-    agenda = page.evaluate("(() => { const cs = getComputedStyle(document.querySelector('.cal-agenda')); return [cs.backgroundColor, cs.borderTopLeftRadius, document.querySelectorAll('.cal-agenda-item').length]; })()")
-    check('day programme is a card listing the day', agenda[0] == 'rgb(255, 255, 255)' and agenda[1] == '16px' and agenda[2] >= 3, agenda)
-    period = text(page, '.cal-range h2') or ''
-    check('date range is not capitalised word by word', ' – ' in period and period[1:] == period[1:].lower(), period)
-    click(page, '.cal-view-switch button:nth-child(3)')
-    month = page.evaluate("[document.querySelectorAll('.cal-month-day').length, Math.round(document.querySelector('.cal-surface').getBoundingClientRect().bottom), innerHeight]")
-    check('month view: every day, on one screen', month[0] >= 28 and month[1] <= month[2], month)
-    click(page, '.cal-view-switch button:nth-child(1)')
-    check('day view: one column', page.evaluate("document.querySelectorAll('.cal-day-head').length") == 1)
-    click(page, '.cal-mode-switch button:nth-child(2)')
-    check('"Réel" shows the recorded work', 'enregistré' in (text(page, '.cal-agenda > header > span') or '').lower(), text(page, '.cal-agenda > header > span'))
-    click(page, '.cal-header .primary-btn')
+    frame(page, 'Calendrier')
+    check('week view: seven days, today selected', count(page, '.ic-day') == 7 and count(page, '.ic-column') == 7 and count(page, '.ic-day.is-today.is-selected') == 1)
+    hours = page.evaluate("[document.querySelector('.ic-hours span').innerText, document.querySelectorAll('.ic-hours span').length]")
+    check('the agenda opens on the useful hours', hours == ['07:00', 17], hours)
+    cut = page.evaluate("[...document.querySelectorAll('.ic-event strong')].filter(n => n.scrollWidth > n.clientWidth + 1 || n.getBoundingClientRect().bottom > n.parentNode.getBoundingClientRect().bottom + 1).map(n => n.innerText)")
+    check('event titles wrap inside their block', not cut, cut)
+    check('the day list shows the four items of today', count(page, '.ic-item') == 4 and page.evaluate("getComputedStyle(document.querySelector('.ic-day.is-selected')).backgroundColor") == BRAND)
+    click(page, '[data-cal-category=task]')
+    check('"Tâches" hides the events', count(page, '.ic-item') == 3 and page.get_attribute('[data-cal-category=task]', 'aria-pressed') == 'true')
+    click(page, '[data-cal-category=all]')
+    click(page, '.ic-item [data-cal-retire]')
+    check('an event can be removed', count(page, '.ic-item') == 3 and page.is_visible('.ic-trash'))
+    click(page, '.ic-trash summary')
+    click(page, '[data-cal-restore]')
+    check('and brought back', count(page, '.ic-item') == 4)
+    click(page, '[data-cal-view=month]')
+    month = page.evaluate("[document.querySelectorAll('.ic-cell').length, Math.round(document.querySelector('.ic-surface').getBoundingClientRect().bottom), innerHeight]")
+    check('month view: every day, on one screen', month[0] == 42 and month[1] <= month[2], month)
+    click(page, '[data-cal-view=day]')
+    check('day view: one column, the week stays on top', count(page, '.ic-column') == 1 and count(page, '.ic-day') == 7)
+    click(page, '[data-cal-mode=real]')
+    check('"Réel" shows the recorded work', 'étudiées' in (text(page, '.ic-agenda header') or '') and count(page, '.ic-item [data-task]') == 0)
+    click(page, '[data-cal-create]')
     check('"Planifier" opens the event form', page.evaluate("!document.querySelector('#modalBackdrop').hidden"))
-    check('Calendrier views: no errors', not problems, '; '.join(problems[:3]))
+    click(page, '#modalForm .studio-select-trigger')
+    page.keyboard.press('Escape')
+    page.wait_for_timeout(200)
+    check('Escape closes the open list, not the form', count(page, '.studio-popover') == 0 and page.evaluate("!document.querySelector('#modalBackdrop').hidden"))
+    page.fill('#modalForm [name=title]', 'Colle de SI')
+    click(page, '#modalForm [type=submit]')
+    check('the event is saved', page.evaluate("state.events.some(e => e.title === 'Colle de SI')"))
+    check('Calendrier: no errors', not problems, '; '.join(problems[:3]))
     page.context.close()
 
-    # ---- Matières --------------------------------------------------------------------------
-    page, problems = site.workspace('wide')
-    goto_page(page, 'subjects')
-    page.wait_for_timeout(500)
-    look(page, 'Matières', problems)
-    grid = page.evaluate('''() => { const cards = [...document.querySelectorAll('.subject-hub-card')].map(c => c.getBoundingClientRect());
-      const card = document.querySelector('.subject-hub-card'), sym = card.querySelector('.subject-symbol').getBoundingClientRect(), name = card.querySelector('h2').getBoundingClientRect();
-      const banner = document.querySelector('.programme-banner').getBoundingClientRect(), stats = document.querySelector('.matieres-stats').getBoundingClientRect(), h1 = document.querySelector('#page h1').getBoundingClientRect();
-      return { count: cards.length, perRow: cards.filter(r => Math.abs(r.top - cards[0].top) < 2).length, tallest: Math.round(Math.max(...cards.map(r => r.height))),
-        sameLine: sym.right <= name.left && sym.top < name.bottom && name.top < sym.bottom, titleFirst: h1.bottom <= banner.top, sideBySide: Math.abs(banner.top - stats.top) < 2 && banner.right <= stats.left }; }''')
-    check('eight subjects (TIPE has its own page), three per row, compact', grid['count'] == 8 and grid['perRow'] == 3 and grid['tallest'] <= 220, grid)
-    check('subject symbol and name share a line', grid['sameLine'], grid)
-    check('title first, then programme and figures side by side', grid['titleFirst'] and grid['sideBySide'], grid)
-    tint = page.evaluate("[...new Set([...document.querySelectorAll('.subject-hub-card')].map(c => getComputedStyle(c).borderLeftColor + ' ' + getComputedStyle(c).borderLeftWidth))]")
-    check('no coloured side stripes on subject cards', tint == ['rgb(227, 233, 242) 1px'], tint)
-    click(page, '.matieres-view button:nth-child(2)')
-    rows = page.evaluate("[...document.querySelectorAll('.subject-hub-card')].map(c => c.getBoundingClientRect()).filter((r, i, all) => r.width > 900 && r.height <= 80 && (i === 0 || r.top > all[i - 1].top)).length")
-    check('list view: one subject per line', rows == 8, rows)
-    click(page, '.matieres-view button:nth-child(1)')
-    click(page, '.subject-hub-card:nth-child(6) .subject-hub-open')
-    check('opening a subject offers Sup and Spé', page.evaluate("document.querySelectorAll('.subject-level-card').length") == 2 and text(page, '#page h1') == 'Mathématiques', text(page, '#page h1'))
-    look(page, 'Matière (choix de l’année)', problems)
-    click(page, '[data-learning-level=sup]')
-    chapters = page.evaluate("[document.querySelectorAll('.chapter-mastery-card').length, !!document.querySelector('#chapterQuery'), document.querySelectorAll('.chapter-mastery-card:first-child .stage-btn').length]")
-    check('year opens its chapters with search and steps', chapters[0] >= 5 and chapters[1] and chapters[2] == 5, chapters)
-    look(page, 'Matière (chapitres)', problems)
-    page.fill('#chapterQuery', 'logique')
-    page.wait_for_timeout(300)
-    shown = page.evaluate("[...document.querySelectorAll('.chapter-mastery-card')].filter(c => c.getClientRects().length).length")
-    check('chapter search narrows the list', 1 <= shown < chapters[0], shown)
-    click(page, '[data-back-to-subjects]')
-    check('breadcrumb goes back to the subjects', page.evaluate("document.querySelectorAll('.subject-hub-card').length") == 8)
-    check('Matières flow: no errors', not problems, '; '.join(problems[:3]))
-    page.context.close()
-
-    # ---- Annales CNC -----------------------------------------------------------------------
-    page, problems = site.workspace('wide')
+    # ---- Concours --------------------------------------------------------------------------
+    exams = [paper(1, 'MP', 'Mathématiques I', dt.date.today().year - 2, True), paper(2, 'MP', 'Mathématiques I', dt.date.today().year - 3), paper(3, 'PSI', 'Physique I', dt.date.today().year - 2)]
+    page, problems = site.workspace('wide', exams=exams)
     goto_page(page, 'cnc')
-    page.wait_for_timeout(500)
-    look(page, 'Annales CNC', problems)
-    home = page.evaluate('''() => { const note = document.querySelector('.cnc-library-note'), h1 = document.querySelector('#page h1').getBoundingClientRect(), grid = document.querySelector('.filiere-grid').getBoundingClientRect();
-      const n = note?.getBoundingClientRect(); return { note: note?.innerText.replace(/\\s+/g, ' ').trim(), order: !!n && h1.bottom <= n.top && n.bottom <= grid.top, cards: document.querySelectorAll('.filiere-grid .choice-card').length,
-        tallest: Math.round(Math.max(...[...document.querySelectorAll('.filiere-grid .choice-card')].map(c => c.getBoundingClientRect().height))) }; }''')
-    check('first screen: title, privacy line, then the filières', 'restent privés' in (home['note'] or '') and 'Actualiser' in home['note'] and home['order'] and home['cards'] == 6, home)
-    check('filière cards are compact', home['tallest'] <= 140, home['tallest'])
-    concours = page.evaluate('''() => ({ title: document.querySelector('#page h1')?.innerText, nav: document.querySelector('.nav-item[data-page=cnc]')?.innerText.trim(),
-      sections: [...document.querySelectorAll('.concours-section-title')].map(h => h.innerText.replace(/\\s+/g, ' ').trim()),
-      french: [...document.querySelectorAll('.concours-fr-grid .choice-card.is-soon')].map(c => c.querySelector('strong').innerText) })''')
-    check('page and menu are named Concours', concours['title'] == 'Concours' and concours['nav'] == 'Concours', concours)
-    check('Moroccan concours first, then a place for the French ones', concours['sections'] == ['Concours marocains CNC et CNAEM', 'Concours français Bientôt'] and concours['french'] == ['X-ENS', 'Mines-Ponts', 'Centrale-Supélec', 'CCINP', 'e3a-Polytech'], concours)
-    click(page, '.choice-card')
-    check('a filière lists its subjects, without the privacy line', page.evaluate("document.querySelectorAll('.cnc-subject-grid .choice-card').length >= 7 && !document.querySelector('.cnc-library-note')") and text(page, '#page h1') == 'Filière MP', text(page, '#page h1'))
-    look(page, 'CNC (matières)', problems)
-    click(page, '.choice-card')
-    check('a subject lists its years', page.evaluate("document.querySelectorAll('.paper-row').length") >= 5)
-    look(page, 'CNC (années)', problems)
-    click(page, '.paper-row')
-    paper = page.evaluate("[!!document.querySelector('.paper-viewer'), document.querySelector('#cncClock')?.innerText, getComputedStyle(document.querySelector('#cncClock')).color]")
-    check('a paper opens with its timer', paper[0] and paper[1] == '04:00:00' and paper[2] == 'rgb(20, 33, 58)', paper)
-    click(page, '[data-cnc-duration="10800"]')
-    t = page.evaluate("[document.querySelector('#cncClock').innerText, document.querySelector('#cncDurH').value, document.querySelector('[data-cnc-duration=\"10800\"]').getAttribute('aria-pressed')]")
-    check('the exam timer can be set to 3 h', t == ['03:00:00', '3', 'true'], t)
-    page.fill('#cncDurH', '1'); page.fill('#cncDurM', '30'); page.press('#cncDurM', 'Enter'); page.locator('#cncDurM').blur(); page.wait_for_timeout(300)
-    check('a custom duration is applied and remembered', page.evaluate("document.querySelector('#cncClock').innerText") == '01:30:00' and page.evaluate("Object.values(state.cnc.papers).some(p => p.timerDuration === 5400)"))
+    page.wait_for_timeout(400)
+    frame(page, 'Concours')
+    home = page.evaluate("({own: document.querySelector('.in-own h2')?.innerText, subjects: document.querySelectorAll('.in-own .in-exam').length, first: document.querySelector('.in-own .in-exam small').innerText, tracks: [...document.querySelectorAll('.in-track b')].map(n => n.innerText), french: document.querySelectorAll('.in-french li').length, note: document.querySelector('.in-cnc-note').innerText})")
+    check('the student’s own filière comes first, with its subjects', home['own'] == 'Ta filière, MP' and home['subjects'] == 10 and home['first'] == '2 sujets', home)
+    check('then the other filières and the French concours', sorted(home['tracks']) == ['ECS', 'ECT', 'EST', 'PSI', 'TSI'] and home['french'] == 5 and 'restent privés' in home['note'], home)
+    check('opening the page creates no empty paper', page.evaluate('Object.keys(state.cnc.papers).length') == 0, page.evaluate('Object.keys(state.cnc.papers).length'))
+    click(page, '[data-cnc-filiere=PSI]')
+    check('a filière lists its subjects', text(page, '#page h1') == 'Filière PSI' and count(page, '.in-exam') >= 7 and count(page, '.in-cnc-note') == 0)
+    frame(page, 'Concours (filière)')
     click(page, '[data-cnc-home]')
-    accents = page.evaluate("[...document.querySelectorAll('.filiere-grid .choice-code')].map(n => getComputedStyle(n).color)")
-    check('each filière has its own colour', len(set(accents)) == len(accents) == 6, accents)
-    check('breadcrumb goes back to the first screen', page.evaluate("document.querySelectorAll('.filiere-grid .choice-card').length") == 6 and page.is_visible('.cnc-library-note'))
-    check('CNC flow: no errors', not problems, '; '.join(problems[:3]))
+    click(page, '.in-own .in-exam')
+    years = page.evaluate("[...document.querySelectorAll('.in-paper')].slice(0, 4).map(r => r.innerText.replace(/\\s+/g, ' ').trim())")
+    check('a subject lists its years and says what is ready', count(page, '.in-paper') == 10 and years[2].endswith('Sujet et corrigé') and years[3].endswith('Sujet') and 'à ajouter' in years[0], years)
+    frame(page, 'Concours (années)')
+    click(page, '.in-paper:nth-child(3)')
+    frame(page, 'Concours (sujet)')
+    check('a paper opens with its timer', page.is_visible('.paper-viewer') and text(page, '#cncClock') == '04:00:00', text(page, '#cncClock'))
+    click(page, '[data-cnc-duration="10800"]')
+    timer = page.evaluate("[document.querySelector('#cncClock').innerText, document.querySelector('#cncDurH').value, document.querySelector('[data-cnc-duration=\"10800\"]').getAttribute('aria-pressed')]")
+    check('the exam timer can be set to 3 h', timer == ['03:00:00', '3', 'true'], timer)
+    page.fill('#cncDurH', '1'); page.fill('#cncDurM', '30'); page.locator('#cncDurM').blur(); page.wait_for_timeout(300)
+    check('a custom duration is applied and remembered', text(page, '#cncClock') == '01:30:00' and page.evaluate('Object.values(state.cnc.papers).some(p => p.timerDuration === 5400)'))
+    page.fill('#paperScore', '13.5')
+    page.fill('#cncNotes', 'Relire la partie III')
+    click(page, '[data-complete-paper]')
+    check('score, notes and the 150 XP are kept', page.evaluate("Object.values(state.cnc.papers).some(p => p.done && p.score === '13.5' && p.notes === 'Relire la partie III')"))
+    click(page, '.in-crumbs [data-cnc-subject]')
+    check('the year list shows the result', '13.5/20' in (text(page, '.in-paper:nth-child(3)') or '') and 'Terminé' in (text(page, '.in-paper:nth-child(3)') or ''), text(page, '.in-paper:nth-child(3)'))
+    check('Concours: no errors', not problems, '; '.join(problems[:3]))
     page.context.close()
 
-    # ---- Matières hides TIPE; calendar scrolls with the page; TIPE shows one step at a time ----
+    # ---- Progression -----------------------------------------------------------------------
     page, problems = site.workspace('wide')
-    goto_page(page, 'subjects')
-    names = page.evaluate("[...document.querySelectorAll('.subject-hub-card h2')].map(n => n.innerText)")
-    check('Matières does not list TIPE', names and not any(n.strip().upper().startswith('TIPE') for n in names), names)
-    goto_page(page, 'calendar')
-    cal = page.evaluate("(() => { const s = document.querySelector('.cal-timeline-scroll'); return {inner: s.scrollHeight - s.clientHeight, allDay: !!document.querySelector('.cal-unscheduled'), label: document.querySelector('.cal-gutter-head').innerText.trim(), first: document.querySelector('.cal-time-axis span:nth-child(7)').getBoundingClientRect().top >= document.querySelector('.cal-days').getBoundingClientRect().bottom - 12}; })()")
-    check('calendar: no inner scroll, no all-day row, no 24 h label', cal['inner'] <= 12 and not cal['allDay'] and cal['label'] == '' and cal['first'], cal)
+    goto_page(page, 'progress')
+    page.wait_for_timeout(500)
+    frame(page, 'Progression')
+    check('the level comes first, whole', text(page, '.in-level h2') == 'Niveau 2' and '485' in (text(page, '.in-level p') or ''), text(page, '.in-level'))
+    chart = page.evaluate("(() => { const bars = [...document.querySelectorAll('.in-day')], today = bars.find(b => b.classList.contains('is-today')); return [bars.length, getComputedStyle(today.querySelector('i')).backgroundColor, today.querySelector('i').getBoundingClientRect().height > 10]; })()")
+    check('week chart: seven days, today in blue', chart == [7, BRAND, True], chart)
+    click(page, '[data-progress-range=month]')
+    check('month chart: every day of the month', 28 <= count(page, '.in-day') <= 31, count(page, '.in-day'))
+    check('one coloured line per subject', count(page, '.in-mastery') == 8)
+    check('one ranking and one six-month grid', count(page, '.weekly-xp-card') == 1 and count(page, '.in-heat-days span') == 182 and count(page, '.studio-heatmap') == 0)
+    click(page, '.in-history summary')
+    sessions = count(page, '.in-session')
+    check('the session history is here now', sessions >= 1 and page.is_visible('#fcHistoryRange + button, .in-history .studio-select-trigger'), sessions)
+    click(page, '[data-fc-delete]')
+    click(page, '#modalForm [type=submit]', 700)
+    check('a session can be removed', 'delete' in [c['args']['p_action'] for c in calls(page, 'study_action')] and page.evaluate("document.querySelector('#modalBackdrop').hidden"))
+    click(page, '[data-fc-action=goal]')
+    page.fill('#dailyHours', '3')
+    click(page, '#modalForm [type=submit]', 700)
+    check('the daily goal can be changed from the chart', 'Objectif 3 h' in (text(page, '.in-goal') or ''), text(page, '.in-goal'))
+    click(page, '.in-mastery')
+    check('a subject line opens its chapters', page.evaluate('currentPage') == 'subjects' and count(page, '.in-chapter') > 0)
+    check('Progression: no errors', not problems, '; '.join(problems[:3]))
+    page.context.close()
+
+    # ---- TIPE ------------------------------------------------------------------------------
+    page, problems = site.workspace('wide')
     goto_page(page, 'projects')
-    tipe = page.evaluate("[document.querySelectorAll('.tipe-steps > button').length, document.querySelectorAll('.tipe-main > .tipe-section').length, document.querySelector('.tipe-steps .is-active')?.dataset.tipeJump]")
-    check('TIPE: 5 steps, one section shown', tipe[0] == 5 and tipe[1] == 1, tipe)
-    click(page, '.tipe-steps [data-tipe-jump=mcot]')
-    check('TIPE: a step opens its section', page.is_visible('#tipeMCOTForm') and page.evaluate("document.querySelectorAll('.tipe-main > .tipe-section').length") == 1)
-    check('TIPE/calendar: no errors', not problems, '; '.join(problems[:3]))
+    frame(page, 'TIPE')
+    check('five steps, one section shown, the checklist beside it', count(page, '.it-steps > button') == 5 and count(page, '.it-section') == 1 and count(page, '.tipe-readiness li') == 9)
+    click(page, '.it-question')
+    page.fill('#modalForm [name=name]', 'Freinage magnétique')
+    page.fill('#modalForm [name=problematic]', 'Comment dimensionner un frein à courants de Foucault ?')
+    click(page, '#modalForm [type=submit]')
+    check('the question fills the card and the file moves on', text(page, '#page h1') == 'Freinage magnétique' and 'Foucault' in (text(page, '.it-question strong') or '') and text(page, '#tipeReadinessCount') == '1/9', text(page, '#tipeReadinessCount'))
+    click(page, '[data-tipe-jump=mcot]')
+    page.fill('#tipeField-motivation', 'Un sujet concret, lié aux transports.')
+    page.fill('#tipeField-anchor', 'Sobriété : freiner sans usure.')
+    page.wait_for_timeout(900)
+    check('the draft saves itself', page.evaluate("state.projects[0].tipeData.motivation") == 'Un sujet concret, lié aux transports.' and text(page, '#tipeReadinessCount') == '2/9', text(page, '#tipeReadinessCount'))
+    day = (dt.date.today() + dt.timedelta(days=30)).isoformat()
+    page.evaluate("d => { const i = document.querySelector('[data-tipe-deadline=mcot]'); i.value = d; i.dispatchEvent(new Event('change', {bubbles: true})); }", day)
+    page.wait_for_timeout(300)
+    check('a milestone lands in the calendar', page.evaluate("d => state.events.some(e => e.tipeMilestone === 'mcot' && e.date === d)", day))
+    check('TIPE: no errors', not problems, '; '.join(problems[:3]))
     page.context.close()
 
-    # ---- Other pages share the title size; phone and tablet do not scroll sideways --------
-    page, problems = site.workspace('wide')
-    for name in ('tasks', 'progress', 'projects', 'account'):
-        (open_focus(page) if name == "focus" else goto_page(page, name))
-        info = page.evaluate(LOOK)
-        check(f'{name}: 22px title, no sideways scrolling', info['title'] == '22px' and info['overflow'] <= 0, info)
-    check('other pages: no errors', not problems, '; '.join(problems[:3]))
-    page.context.close()
-
+    # ---- Phone and tablet ------------------------------------------------------------------
     for viewport in ('phone', 'tablet'):
         page, problems = site.workspace(viewport)
-        for name in ('focus', 'calendar', 'subjects', 'cnc'):
-            (open_focus(page) if name == "focus" else goto_page(page, name))
-            look(page, f'{viewport} {name}', [], cards=False)
-        open_focus(page)
-        size = page.evaluate("(() => { const d = document.querySelector('.fc-dial').getBoundingClientRect(), c = document.querySelector('.fc-timer').getBoundingClientRect(); return [Math.round(d.width), Math.round(c.width), innerWidth]; })()")
-        check(f'{viewport}: timer card spans the page, ring fits', size[0] <= size[1] - 40 and size[1] >= size[2] * .7, size)
+        for name in INSIDE:
+            goto_page(page, name)
+            frame(page, f'{viewport} {name}', desktop=False)
+        open_subject(page, 'Mathématiques')
+        frame(page, f'{viewport} chapters', desktop=False)
+        small = page.evaluate("[...document.querySelectorAll('.in-step, .in-study, .in-more')].filter(b => b.offsetWidth).filter(b => { const r = b.getBoundingClientRect(); return r.height < 38 || r.width < 38; }).length")
+        check(f'{viewport}: steps and buttons are big enough to tap', small == 0, small)
+        goto_page(page, 'focus')
+        page.wait_for_timeout(400)
+        reach = page.evaluate("(() => { const nav = document.querySelector('.studio-bottom-nav'), floor = nav && nav.offsetHeight ? nav.getBoundingClientRect().top : innerHeight; return [...document.querySelectorAll('#pgStudio button')].filter(b => b.offsetWidth).every(b => { const r = b.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= floor; }); })()")
+        check(f'{viewport}: the whole room fits above the menu', reach)
         check(f'{viewport}: no errors', not problems, '; '.join(problems[:3]))
         page.context.close()
 

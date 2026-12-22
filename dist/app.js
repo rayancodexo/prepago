@@ -109,7 +109,7 @@ document.addEventListener('click',e=>{
   const nav=e.target.closest('.nav-item');if(nav)return navigate(nav.dataset.page);
   if(e.target.id==='menuBtn')return document.querySelector('#sidebar').classList.toggle('open');
   if(e.target.id==='modalClose'||e.target.id==='modalBackdrop')return closeModal();
-  if(e.target.id==='addSubject')return openModal('Ajouter une matière',field('Nom de la matière','name')+field('Symbole court','symbol','text','maxlength="2" placeholder="∑"')+`<div class="field"><label for="color">Couleur</label><input id="color" name="color" type="color" value="${COLORS[state.subjects.length%COLORS.length]}"></div>`,d=>state.subjects.push({id:uid('s'),name:d.name,symbol:d.symbol||'•',color:d.color,chapters:[]}));
+  if(e.target.id==='addSubject')return openModal('Ajouter une matière',field('Nom de la matière','name','text','maxlength="100" placeholder="Ex. Économie"'),d=>state.subjects.push({id:uid('s'),name:d.name,symbol:'•',color:COLORS[state.subjects.length%COLORS.length],chapters:[]}));
   const addCh=e.target.closest('[data-add-chapter]');if(addCh)return editLearningChapter(addCh.dataset.addChapter);
   const delS=e.target.closest('[data-delete-subject]');if(delS&&confirm('Supprimer cette matière et tous ses chapitres ?')){const subject=state.subjects.find(s=>s.id===delS.dataset.deleteSubject);if(typeof chapterEarnedXp==='function')state.xp=Math.max(0,state.xp-(subject?.chapters||[]).reduce((sum,c)=>sum+chapterEarnedXp(c),0));window.PrepagoCurriculum?.dismissSubject(state,subject);state.subjects=state.subjects.filter(s=>s.id!==delS.dataset.deleteSubject);save();render()}
   const delC=e.target.closest('[data-delete-chapter]');if(delC){const s=state.subjects.find(s=>s.id===delC.dataset.subject);s.chapters=s.chapters.filter(c=>c.id!==delC.dataset.deleteChapter);save();render()}
@@ -121,9 +121,9 @@ document.addEventListener('click',e=>{
   if(e.target.id==='resetTimer')return resetTimer();
 });
 document.addEventListener('change',e=>{
-  if(e.target.matches('[data-chapter]')){const s=state.subjects.find(s=>s.id===e.target.dataset.subject),c=s.chapters.find(c=>c.id===e.target.dataset.chapter);if(c){c.done=e.target.checked;state.xp=Math.max(0,state.xp+(c.done?50:-50));save();render();showToast(c.done?'+50 XP':'Chapitre rouvert')}}
+  if(e.target.matches('[data-chapter][data-subject]')){const s=state.subjects.find(s=>s.id===e.target.dataset.subject),c=s.chapters.find(c=>c.id===e.target.dataset.chapter);if(c){c.done=e.target.checked;state.xp=Math.max(0,state.xp+(c.done?50:-50));save();render();showToast(c.done?'+50 XP':'Chapitre rouvert')}}
   if(e.target.matches('[data-task]')){const t=state.tasks.find(t=>t.id===e.target.dataset.task);if(t){t.done=e.target.checked;t.completedAt=t.done?todayISO():null;state.xp=Math.max(0,state.xp+(t.done?25:-25));save();render();showToast(t.done?'+25 XP':'Tâche rouverte')}}
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('.studio-popover'))closeModal()}); // the first Escape only closes an open list
 document.querySelector('#modalBackdrop').addEventListener('click',e=>{if(e.target.id==='modalBackdrop')closeModal()});
 updateSidebar();render();

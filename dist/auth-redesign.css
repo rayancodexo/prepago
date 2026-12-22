@@ -196,11 +196,6 @@ body.auth-pending:not(.landing-view) { overflow: hidden; }
 #authGate .auth-card select:focus-visible { border-color: var(--brand); outline: 0; box-shadow: 0 0 0 3px #0A5CFF29; }
 
 #authGate .auth-signup-fields { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
-#authGate .auth-code-field { margin: 0 0 18px; }
-#authGate .auth-code-field label { margin-bottom: 6px; }
-#authGate .auth-code-hint { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--secondary); }
-#authGate .auth-code-hint a { color: var(--brand); font-weight: var(--font-medium); text-decoration: none; }
-#authGate .auth-code-hint a:hover { text-decoration: underline; }
 
 /* Buttons */
 #authGate .auth-submit {
@@ -293,7 +288,6 @@ body.auth-pending:not(.landing-view) { overflow: hidden; }
   #authGate .auth-card .auth-subtitle { margin-bottom: 20px; }
   #authGate .auth-tabs { margin-bottom: 18px; }
   #authGate .auth-card label { margin-bottom: 12px; }
-  #authGate .auth-code-field { margin-bottom: 12px; }
   #authGate .auth-card input,
   #authGate .auth-card select { height: 44px; min-height: 44px; }
   #authGate .auth-submit { height: 44px; min-height: 44px; }

@@ -5,14 +5,6 @@
 (() => {
   'use strict';
 
-  const SHORT_SUBJECTS = {
-    'Mathématiques': 'Maths',
-    'Sciences industrielles': 'SI',
-    'Sciences de l’ingénieur': 'SI',
-    "Sciences de l'ingénieur": 'SI',
-    'Informatique': 'Info'
-  };
-  const DAY_LETTERS = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
   const RING = 2 * Math.PI * 58;
   /* The written exams usually start in mid-May. Used until the student sets their own date. */
   const CNC_ESTIMATE = { month: 5, day: 14 };
@@ -93,7 +85,6 @@
     const left = Number(focusRun?.left) || 0;
     return focusRun?.running ? left - (Date.now() - mirroredAt) / 1000 : left;
   }
-
 
   /* ---- Icons (Lucide, outline) -------------------------------------------------------- */
   const PATHS = {
@@ -348,7 +339,6 @@
     </section>`;
   }
 
-
   /* ---- Days left before the concours the student follows ------------------------------ */
   /* Estimates are the first day of the 2026 written exams, reused each year until the student
      sets the official date. The card shows up to MAX_SHOWN concours: names and days left only. */
@@ -487,7 +477,6 @@
     }
   });
 
-
   /* The account name can arrive after the first paint; keep the level line in step. */
   const baseSidebar = updateSidebar;
   updateSidebar = function (...args) {
@@ -532,5 +521,4 @@
 
   if (currentPage === 'overview' && document.querySelector('#page')?.children.length) render();
 })();
-
 

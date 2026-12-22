@@ -24,7 +24,6 @@ body .ai-example-sheet :is(h1, h2, h3, h4) {
   font-family: inherit;
 }
 body[data-page] #page h1,
-body .auth-message h1,
 body .auth-card > h2,
 body .auth-access > h2,
 .public-page .public-page-hero h1,
@@ -40,9 +39,6 @@ body[data-page] #page .dashboard-heading h1 {
 }
 body[data-page] #page :is(.next-action, .activity-panel-head, .chapter-card-head,
   .connected-panel-head, .day-agenda, .month-toolbar, .task-day-plan) > h2,
-body[data-page] #page .study-chart-head h2,
-body[data-page] #page .subject-hub-card h2,
-body[data-page] #page .project-card h2,
 .public-page :is(.price-card, .how-card, .feature-card, .legal, .legal-page) h2,
 .public-page :is(.section-head, .studio-cnc-copy, .feature-copy, .final-cta) h2,
 .public-page .price-card.soon h2,
@@ -52,22 +48,10 @@ body[data-page] #page .project-card h2,
   line-height: var(--leading-heading);
   letter-spacing: var(--tracking-heading);
 }
-body[data-page] #page :is(.dashboard-panel-head, .fc-card-title) h2 {
-  font-size: var(--text-panel);
-  font-weight: var(--font-semibold);
-  line-height: var(--leading-heading);
-  letter-spacing: var(--tracking-heading);
-}
 body :is(.auth-card, .field) label {
   font-size: var(--text-label);
   font-weight: var(--font-medium);
   line-height: var(--leading-copy);
-}
-.public-page .public-hero h1 {
-  font-size: var(--text-display);
-  font-weight: var(--font-bold);
-  line-height: 1.08;
-  letter-spacing: var(--tracking-title);
 }
 /* Numerals stay aligned as study totals and timer digits update. */
 body :is(.dashboard-metric strong, .progress-metric strong, .matieres-stat strong,

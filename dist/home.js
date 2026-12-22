@@ -5,14 +5,6 @@
 (() => {
   'use strict';
 
-  const SHORT_SUBJECTS = {
-    'Mathématiques': 'Maths',
-    'Sciences industrielles': 'SI',
-    'Sciences de l’ingénieur': 'SI',
-    "Sciences de l'ingénieur": 'SI',
-    'Informatique': 'Info'
-  };
-  const DAY_LETTERS = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
   const RING = 2 * Math.PI * 58;
   /* The written exams usually start in mid-May. Used until the student sets their own date. */
   const CNC_ESTIMATE = { month: 5, day: 14 };
@@ -94,7 +86,6 @@
     return focusRun?.running ? left - (Date.now() - mirroredAt) / 1000 : left;
   }
 
-
   /* ---- Icons (Lucide, outline) -------------------------------------------------------- */
   const PATHS = {
     sigma: '<path d="M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2"/>',
@@ -120,7 +111,7 @@
   const TONES = ['blue', 'orange', 'violet', 'green', 'rose', 'teal', 'amber', 'slate'];
   const KNOWN = [
     [/math/i, 'blue', 'sigma'], [/physi/i, 'violet', 'atom'], [/chimi/i, 'teal', 'flask'],
-    [/anglais|english|langue|arabe|espagnol|allemand/i, 'orange', 'book'], [/fran[cç]ais|philo|lettres|culture/i, 'rose', 'book'],
+    [/arabe|traduction/i, 'green', 'book'], [/anglais|english|langue|espagnol|allemand/i, 'orange', 'book'], [/fran[cç]ais|philo|lettres|culture/i, 'rose', 'book'],
     [/informatique|info\b/i, 'slate', 'cpu'], [/ing[ée]nieur|industrielle|\bSI\b/i, 'amber', 'cog'], [/tipe/i, 'green', 'flask'],
     [/bio|svt|g[ée]o/i, 'green', 'book'], [/[ée]co|gestion/i, 'amber', 'book']
   ];
@@ -348,7 +339,6 @@
     </section>`;
   }
 
-
   /* ---- Days left before the concours the student follows ------------------------------ */
   /* Estimates are the first day of the 2026 written exams, reused each year until the student
      sets the official date. The card shows up to MAX_SHOWN concours: names and days left only. */
@@ -487,7 +477,6 @@
     }
   });
 
-
   /* The account name can arrive after the first paint; keep the level line in step. */
   const baseSidebar = updateSidebar;
   updateSidebar = function (...args) {
@@ -532,5 +521,4 @@
 
   if (currentPage === 'overview' && document.querySelector('#page')?.children.length) render();
 })();
-
 

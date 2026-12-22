@@ -33,7 +33,7 @@ def choose(page, key, value):
 
 
 def rows(page):
-    return page.evaluate('[...document.querySelectorAll(".cnc-result-row strong")].map(n => n.innerText)')
+    return page.evaluate('[...document.querySelectorAll("[data-cnc-open] strong")].map(n => n.innerText)')
 
 
 with Site() as site:
@@ -41,17 +41,17 @@ with Site() as site:
     goto_page(page, 'cnc')
     page.wait_for_timeout(600)
     check('filter bar has Concours, Filière, Matière, Année',
-          page.evaluate('[...document.querySelectorAll(".cnc-filter > span:first-child")].map(n => n.innerText).join(",")') == 'Concours,Filière,Matière,Année')
+          page.evaluate('[...document.querySelectorAll("[data-cnc-filter]")].map(n => n.getAttribute("aria-label")).join(",")') == 'Concours,Filière,Matière,Année')
     check('filter bar sits above the filière cards',
-          page.evaluate('!!document.querySelector(".cnc-filters") && !!(document.querySelector(".cnc-filters").compareDocumentPosition(document.querySelector(".filiere-grid")) & Node.DOCUMENT_POSITION_FOLLOWING)'))
-    check('no filter: the cards are shown, no list', page.locator('.filiere-grid .choice-card').count() >= 4 and page.locator('.cnc-results').count() == 0)
+          page.evaluate('!!document.querySelector(".in-cnc-filters") && !!(document.querySelector(".in-cnc-filters").compareDocumentPosition(document.querySelector(".in-own")) & Node.DOCUMENT_POSITION_FOLLOWING)'))
+    check('no filter: the cards are shown, no list', page.locator('.in-track').count() >= 4 and page.locator('.in-papers').count() == 0)
 
     choose(page, 'filiere', 'MP')
     check('Filière MP lists its 2 published sujets, newest first', rows(page) == ['Mathématiques I', 'Physique I'], rows(page))
-    check('a filter replaces the cards', page.locator('.filiere-grid').count() == 0)
+    check('a filter replaces the cards', page.locator('.in-cnc-home').count() == 0)
     check('Matière only offers MP subjects',
           page.evaluate('[...document.querySelector("[data-cnc-filter=subject]").options].map(o => o.value).filter(Boolean).join("|")') == 'Mathématiques I|Physique I')
-    check('corrigé is mentioned when available', 'corrigé disponible' in (text(page, '.cnc-result-row') or ''))
+    check('corrigé is mentioned when available', 'corrigé disponible' in (text(page, '[data-cnc-open]') or ''))
     choose(page, 'year', '2023')
     check('Année narrows to one sujet', rows(page) == ['Physique I'], rows(page))
     choose(page, 'contest', 'CNAEM')
@@ -60,9 +60,9 @@ with Site() as site:
 
     page.locator('[data-cnc-filter-clear]').click()
     page.wait_for_timeout(250)
-    check('"Effacer les filtres" brings the cards back', page.locator('.filiere-grid').count() == 1 and page.locator('.cnc-results').count() == 0)
+    check('"Effacer les filtres" brings the cards back', page.locator('.in-cnc-home').count() == 1 and page.locator('.in-papers').count() == 0)
     choose(page, 'filiere', 'PSI')
-    page.locator('.cnc-result-row').first.click()
+    page.locator('[data-cnc-open]').first.click()
     page.wait_for_timeout(400)
     check('a sujet opens like before', page.evaluate('cncView.screen') == 'paper' and page.evaluate('cncView.subject') == 'Physique')
 

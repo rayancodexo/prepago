@@ -100,15 +100,6 @@ body[data-page] #page .primary-btn:not(:disabled):hover{background:#193b9c}
 body[data-page] #page :is(.plan-card,.cnc-filters,.matieres-stats,.cal-surface,.cal-agenda,.subject-hub-card,.task-work-card,.task-day-plan,.tipe-section,.tipe-rail-section,.progress-metric,.activity-panel,.weekly-xp-card,.choice-card,.tipe-question-card,.tipe-progress-card,.fc-card,.admin-panel) {
   border-radius:17px;border-color:var(--hairline);box-shadow:0 2px 5px #10245104,0 7px 24px #10245103;
 }
-body[data-page] #page :is(.task-work-tabs,.matieres-tabs,.cal-view-switch,.cal-mode-switch,.compact-tabs) {
-  background:var(--chip);border-radius:12px;padding:4px;gap:3px;max-width:100%;overflow-x:auto;
-}
-body[data-page] #page :is(.task-work-tabs,.matieres-tabs,.cal-view-switch,.cal-mode-switch,.compact-tabs) button {
-  font-family:var(--ag-font);font-weight:700;border-radius:9px;white-space:nowrap;min-height:35px;
-}
-body[data-page] #page :is(.task-work-tabs,.matieres-tabs,.cal-view-switch,.cal-mode-switch,.compact-tabs) button.active {
-  background:var(--surface);color:var(--brand-hover);box-shadow:0 1px 4px #15294a1a;
-}
 body #sidebar #mainNav .nav-item.active:focus:not(:focus-visible) {outline:none!important;box-shadow:none!important}
 body #sidebar #mainNav .nav-item.active:focus-visible {outline:2px solid white!important;outline-offset:-5px!important}
 body #sidebar #mainNav .nav-item.is-soon {color:#63738a!important}
@@ -118,29 +109,11 @@ body[data-page] #page :is(button,a,input,select,textarea,summary):focus-visible 
 body[data-page] #page :is(.programme-banner,.cnc-library-note,.task-day-plan,.cal-agenda,.tipe-question-card,.weekly-xp-card,.fc-timer) {
   background:linear-gradient(120deg,color-mix(in srgb,#86abff 11%,var(--surface)),var(--surface) 60%);border:1px solid var(--hairline);
 }
-body[data-page] #page :is(.programme-banner,.cnc-library-note) {border-radius:15px;padding:17px 20px}
-body[data-page] #page .matieres-stat strong {font:800 26px/1.25 var(--ag-font);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-body[data-page] #page .matieres-overview .subject-hub-card {
-  background:linear-gradient(130deg,color-mix(in srgb,var(--subject-accent,#487bec) 6%,var(--surface)),var(--surface) 75%);
-}
-body[data-page] #page .subject-hub-card .progress-bar {height:6px;border-radius:8px}
-body[data-page] #page .subject-hub-card .progress-bar > * {background:var(--subject-accent,var(--brand-solid))}
-body[data-page] #page .cnc-shell .choice-card:not(.is-soon) .choice-code {border-radius:14px;font-weight:800;letter-spacing:-.03em}
-body[data-page] #page .cnc-shell .choice-card.is-soon {box-shadow:none;border-style:dashed}
-body[data-page] #page .concours-section-title {letter-spacing:-.025em;margin-top:25px}
-body[data-page] #page .task-day-track,body[data-page] #page .tipe-progress-bar {height:8px;border-radius:8px;overflow:hidden}
-body[data-page] #page .task-work-empty {text-align:center;padding:clamp(25px,4vw,55px) 12px;background:transparent}
-body[data-page] #page .task-quick-add input {font-family:var(--ag-font);border-radius:11px}
-body[data-page] #page .cal-day-head.is-selected {background:color-mix(in srgb,#78a6ff 12%,var(--surface))}
-body[data-page] #page .cal-day-head strong {border-radius:10px;font-weight:800}
-body[data-page] #page .cal-agenda-item {padding:14px;border:1px solid var(--hairline);border-radius:13px;background:var(--surface);margin-bottom:10px}
-body[data-page] #page .cal-now-line {box-shadow:0 0 0 2px #ed4c5310}
+body[data-page] #page .tipe-progress-bar {height:8px;border-radius:8px;overflow:hidden}
 body[data-page] #page .tipe-steps {border-radius:17px;box-shadow:0 3px 10px #13274c05}
 body[data-page] #page .tipe-steps > button.is-active {background:#eaf0ff}
 body[data-page] #page .tipe-steps > button.is-active .tipe-step-text strong {color:#183fa9}
 body[data-page] #page .tipe-progress-card {background:linear-gradient(138deg,color-mix(in srgb,#65d0b2 12%,var(--surface)),var(--surface))}
-body[data-page] #page .progress-metric {border:1px solid var(--hairline);padding:clamp(14px,1.6vw,26px);background:var(--surface)}
-body[data-page] #page .progress-metric strong {font-variant-numeric:tabular-nums;letter-spacing:-.03em;color:var(--ink)}
 body[data-page] #page .weekly-xp-table :is(td,th),.admin-table :is(th,td) {font-variant-numeric:tabular-nums}
 body[data-page] #page .weekly-xp-leading {color:#995606;background:#fff3d9}
 body[data-page] #page .activity-panel .progress-bar {height:7px;border-radius:8px}
@@ -157,9 +130,6 @@ body[data-page] #page .activity-panel .progress-bar {height:7px;border-radius:8p
 }
 @media(max-width:767px){
   body[data-page] #page {--text-title:25px}
-  body[data-page] #page :is(.programme-banner,.cnc-library-note) {padding:14px}
-  body[data-page] #page :is(.matieres-stat,.progress-metric) {padding:12px 10px;min-width:0;overflow-wrap:anywhere}
-  body[data-page] #page .matieres-stat strong {font-size:21px}
   body[data-page] #page .plan-day-head{flex-wrap:wrap}
   body[data-page] #page .plan-day-head h2 {font-size:17px}
   body[data-page] #page .plan-day-head span {font-size:12px}

@@ -127,6 +127,28 @@
     return level || (subject.chapters.length && !subject.chapters.some(chapter => subjectOrganization.isLevel(chapter.studyLevel)) ? 'unclassified' : 'sup');
   }
 
+  function englishWorksheets(subject) {
+    if (subject.curriculumKey !== 'english' && !/^(anglais|english)$/.test(spell(subject.name).trim())) return '';
+    const sheets = [
+      ['01-Opinion-Essay.pdf', 'The opinion essay'],
+      ['02-Discussion-Essay.pdf', 'The discussion essay'],
+      ['03-Problem-Solution-Essay.pdf', 'The problem-solution essay'],
+      ['04-Given-Thesis-Essay.pdf', 'Supporting a given thesis'],
+      ['05-Synthesis.pdf', 'Writing a synthesis'],
+      ['06-Comment.pdf', 'Commenting on a statement'],
+      ['07-Summary.pdf', 'Summarising a passage'],
+      ['08-Rhetorical-Strategies.pdf', 'Rhetorical strategies'],
+      ['09-Assumptions.pdf', 'Hidden assumptions'],
+      ['10-Paraphrasing.pdf', 'Paraphrasing'],
+      ['11-Translation.pdf', 'Translation']
+    ];
+    return `<details class="in-english">
+      <summary>${icon('book', 21)}<strong>Fiches CNC · Anglais</strong><small>${sheets.length} PDF</small>${icon('down', 18)}</summary>
+      <p>Méthode, exemple et exercice à compléter · 2 pages par fiche. Chaque PDF s’ouvre dans un nouvel onglet.</p>
+      <ul lang="en">${sheets.map(([file, title]) => `<li><a href="/cours/anglais/${file}" target="_blank" rel="noopener noreferrer"><small>${file.slice(0, 2)}</small><span>${title}</span>${icon('external', 15)}</a></li>`).join('')}</ul>
+    </details>`;
+  }
+
   function subjectPage(subject) {
     learningSubjectLevel = currentLevel(subject);
     const { tone, icon: symbol } = subjectStyle(subject.name), physics = subjectOrganization.isPhysics(subject);
@@ -164,6 +186,7 @@
       })}
       <div class="in-years" role="group" aria-label="Année">${subjectOrganization.levels.map(year).join('')}${unsorted.length ? `<button type="button" class="in-year is-unsorted" data-learning-level="unclassified" aria-pressed="${learningSubjectLevel === 'unclassified'}"><span><strong>À classer</strong><b>${unsorted.length}</b></span><small>Choisis Sup ou Spé pour chaque chapitre.</small></button>` : ''}</div>
       ${programmeSubjectNote(subject)}
+      ${englishWorksheets(subject)}
       <div class="in-bar-row">${chips}<div class="in-tools"><label class="in-search">${icon('search', 18)}<input type="search" id="chapterQuery" value="${esc(chapterQuery)}" placeholder="Rechercher un chapitre" aria-label="Rechercher un chapitre"></label><select id="chapterFilter" aria-label="Filtrer les chapitres">${option('all', 'Tous les chapitres')}${option('open', 'À travailler')}${option('done', 'Maîtrisés')}</select></div></div>
       <p class="in-sr" id="chapterCount" role="status"></p>
       <div class="in-chapters">${rows.length ? list : `<div class="in-empty"><strong>Aucun chapitre ici pour le moment</strong><p>Ajoute ton premier chapitre pour suivre ton cours et tes exercices.</p>${add}</div>`}<p id="chapterNoResults" class="in-empty" hidden>Aucun chapitre dans cette vue. Essaie un autre nom ou un autre filtre.</p></div>

@@ -144,6 +144,19 @@ body[data-page] #page .in-head h1{display:flex;align-items:center;gap:12px;margi
 }
 
 /* ---- One subject: two years, then chapters ------------------------------------------------ */
+/* English course notes are shared across both years, independent of chapter filters. */
+#page .in-english{border:1px solid var(--ag-border);border-radius:var(--ag-radius);background:#fff;overflow:clip}
+#page .in-english summary{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 18px;cursor:pointer;list-style:none;background:#eef5ff;color:#064ec2}
+#page .in-english summary::-webkit-details-marker{display:none}
+#page .in-english summary strong{flex:1;font-size:16px}
+#page .in-english summary small{font-size:13px;font-weight:700}
+#page .in-english[open] summary svg:last-child{transform:rotate(180deg)}
+#page .in-english p{padding:14px 18px 4px;font-size:14px;color:var(--ag-muted)}
+#page .in-english ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:4px 12px;padding:8px 10px 12px}
+#page .in-english a{display:flex;align-items:center;gap:10px;min-height:46px;padding:10px;border-radius:9px;text-decoration:none;color:var(--ag-text);font-size:14px;font-weight:600}
+#page .in-english a:hover,#page .in-english a:focus-visible{background:#eef5ff;color:#064ec2}
+#page .in-english a small{color:#064ec2;font-size:13px;font-variant-numeric:tabular-nums}
+#page .in-english a svg{margin-left:auto;color:#064ec2}
 #page .in-years{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 #page .in-year{display:grid;gap:12px;padding:16px 20px 18px;border:1px solid var(--ag-border);border-radius:var(--ag-radius);background:#fff;color:var(--ag-text);text-align:left;transition:border-color var(--ag-ease),background-color var(--ag-ease)}
 #page .in-year:hover{border-color:#C3CDDC}

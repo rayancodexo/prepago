@@ -86,7 +86,8 @@ with Site() as site:
     # ---- The course ----------------------------------------------------------------------------
     click(page, ROW + ' [data-course-open]', 1200)
     check('it opens on the course, at the top', text(page, '#page h1') == 'Régime transitoire' and page.get_attribute('.co-step[data-course-part=course]', 'aria-pressed') == 'true' and page.evaluate('scrollY') == 0)
-    check('Matières stays selected in the menu', page.evaluate("document.querySelector('#sidebar .nav-item.active').dataset.page") == 'subjects')
+    check('the course fills the screen, without the menu', count(page, '#sidebar') == 0 and count(page, '.topbar') == 0 and page.evaluate("document.querySelector('.co').getBoundingClientRect().width") >= 1400)
+    check('it has no opening figure, only a sentence', count(page, '[data-course-lead]') == 1 and count(page, '.co-main>header svg') == 0)
     check('the chapter becomes the one to continue', page.evaluate('state.lastStudy.chapter') == CHAPTER)
     leaks = page.evaluate(r"""() => {
       const marks = [...document.querySelectorAll('.co-body svg [class]')], out = new Set();
@@ -99,9 +100,10 @@ with Site() as site:
     check('the figures are drawn by course.css only', not leaks, leaks)
     plan = page.evaluate("[...document.querySelectorAll('.co-toc button')].length")
     click(page, '[data-course-jump="3"]', 500)
-    top = page.evaluate("[document.querySelectorAll('.co-course section')[3].getBoundingClientRect().top, document.querySelector('.co-steps').getBoundingClientRect().bottom]")
+    top = page.evaluate("[document.querySelectorAll('.co-body section')[3].getBoundingClientRect().top - 24, document.querySelector('.co-top').getBoundingClientRect().bottom]")
     check('the plan leads to each part, just under the steps', plan >= 5 and abs(top[0] - top[1]) <= 4, (plan, top))
 
+    check('the plan shows the part being read', text(page, '.co-toc [aria-current]') == page.evaluate("document.querySelectorAll('.co-toc button')[3].innerText"), text(page, '.co-toc [aria-current]'))
     slide = lambda n: page.evaluate("n => { const s = document.querySelector('.co-lab input'); s.value = n; s.dispatchEvent(new Event('input', {bubbles: true})); }", n)
     shapes, names = set(), []
     for n in (0, 4, 15):
@@ -111,18 +113,18 @@ with Site() as site:
     check('moving Q changes the curve and names the regime', len(shapes) == 3 and names == ['Q = 0,1 · Apériodique', 'Q = 0,5 · Critique', 'Q = 10 · Pseudo-périodique'], names)
     click(page, '.co-lab [data-q="4"]')
     check('the three buttons do the same', text(page, '.co-lab output') == 'Q = 0,5 · Critique')
-    click(page, '.co-course details summary')
-    check('a demonstration opens', page.evaluate("document.querySelector('.co-course details').open"))
+    click(page, '.co-body details summary')
+    check('a demonstration opens', page.evaluate("document.querySelector('.co-body details').open"))
 
     # ---- Steps and XP ----------------------------------------------------------------------------
     click(page, '.co-end [data-learning-step=course]')
     check('finishing the course gives its 10 XP and ticks the step', page.evaluate('state.xp') == before + 10 and chapter(page, 'steps') == ['course'] and text(page, '.co-end [data-learning-step=course]') == 'Cours terminé' and count(page, '.co-step.is-done') == 1)
-    check('the page is not redrawn: the opened demonstration stays open', page.evaluate("document.querySelector('.co-course details').open"))
+    check('the page is not redrawn: the opened demonstration stays open', page.evaluate("document.querySelector('.co-body details').open"))
     page.evaluate('PrepagoState.refresh(PrepagoState.snapshot())')
     page.wait_for_timeout(200)
-    check('nor when the workspace syncs', count(page, '.co') == 1 and page.evaluate("document.querySelector('.co-course details').open"))
+    check('nor when the workspace syncs', count(page, '.co') == 1 and page.evaluate("document.querySelector('.co-body details').open"))
     click(page, '.co-end [data-course-part=summary]')
-    check('the next step opens at its first line', text(page, '[data-course-panel=summary] h2') == 'La fiche' and count(page, '.co-hero') == 0 and 0 <= page.evaluate("document.querySelector('[data-course-panel=summary]').getBoundingClientRect().top - document.querySelector('.co-steps').getBoundingClientRect().bottom") <= 10)
+    check('the next step opens at its first line', text(page, '[data-course-panel=summary] h2') == 'La fiche' and count(page, '.co-toc') == 0 and page.evaluate('scrollY') == 0)
     formulas = count(page, '.co-formula>span')
     click(page, '[data-course-hide]')
     check('the formulas hide together', formulas >= 8 and count(page, '.co-formula>span') == 0 and text(page, '[data-course-hide]') == 'Tout montrer', formulas)
@@ -151,7 +153,9 @@ with Site() as site:
     page.go_forward()
     page.wait_for_timeout(700)
     check('Forward opens it again', count(page, '.co') == 1)
-    click(page, '#sidebar [data-page=tasks]', 500)
+    page.evaluate("navigate('tasks')")
+    page.wait_for_timeout(500)
+    check('leaving the course brings the menu back', count(page, '#sidebar') == 1)
     page.go_back()
     page.wait_for_timeout(400)
     check('from another page, Back changes nothing on screen', page.evaluate('currentPage') == 'tasks' and count(page, '.in-tasks') == 1)
@@ -166,6 +170,7 @@ with Site() as site:
     page.reload(wait_until='load')
     page.wait_for_timeout(2500)
     check('after a reload the same step is open', count(page, '.co') == 1 and page.get_attribute('.co-step[data-course-part=easy]', 'aria-pressed') == 'true', text(page, '#page h1'))
+    click(page, '[data-course-close]', 600)
     click(page, '.studio-bottom-nav [data-go=tasks]', 500)
     page.evaluate("PrepagoState.replace(PrepagoState.snapshot())")
     page.wait_for_timeout(500)
@@ -180,7 +185,7 @@ with Site() as site:
     check('without a connection, the page says so', 'ne s’est pas chargé' in (text(page, '.co-body') or ''), text(page, '.co-body'))
     page.unroute('**/cours/physique/**')
     click(page, '[data-course-retry]', 1200)
-    check('and tries again', count(page, '.co-hero') == 1)
+    check('and tries again', count(page, '.co-body section') > 5)
     page.context.close()
 
     # ---- Other filières -------------------------------------------------------------------------------
@@ -197,7 +202,7 @@ with Site() as site:
             page.wait_for_timeout(150)
             fit = page.evaluate(FIT)
             check(f'{viewport} {key}: formulas typeset, nothing cut', fit['over'] <= 0 and fit['formulas'] > 10 and not fit['errors'] and not fit['raw'] and not fit['cut'], fit)
-        small = page.evaluate("[...document.querySelectorAll('.co button, .co summary')].filter(b => b.offsetWidth).filter(b => b.getBoundingClientRect().height < (b.closest('.in-crumbs') ? 20 : 36)).map(b => b.innerText)")
+        small = page.evaluate("[...document.querySelectorAll('.co button, .co summary')].filter(b => b.offsetWidth).filter(b => b.getBoundingClientRect().height < (36)).map(b => b.innerText)")
         check(f'{viewport}: buttons are big enough to tap', not small, small)
         check(f'{viewport}: no errors', not problems, '; '.join(problems[:3]))
         page.context.close()

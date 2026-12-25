@@ -4,11 +4,11 @@
    To publish a chapter: write its file, then add its curriculumId (cpge-catalog.js) to COURSES. */
 (() => {
   'use strict';
-  const { icon, head, subjectStyle } = window.PrepagoInside;
+  const { icon, subjectStyle } = window.PrepagoInside;
   const KATEX = '/vendor/katex-0.16.47/';
 
   const COURSES = {
-    'psi:sup:physics:ce45f3202d': { file: '/cours/physique/regime-transitoire.html?v=1', extra: 'fiche et 8 exos corrigés' }
+    'psi:sup:physics:ce45f3202d': { file: '/cours/physique/regime-transitoire.html?v=2', extra: 'fiche et 8 exos corrigés' }
   };
   const PARTS = {
     course: { tab: 'Cours', todo: 'J’ai fini le cours', done: 'Cours terminé', next: 'le résumé' },
@@ -104,21 +104,16 @@
     }
   };
   const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function replay() {
-    const line = $('[data-replay]');
-    if (!line || still()) return;
-    Object.assign(line.style, { transition: 'none', strokeDasharray: '1 1', strokeDashoffset: '1' });
-    line.getBoundingClientRect();
-    Object.assign(line.style, { transition: 'stroke-dashoffset 3.2s linear', strokeDashoffset: '0' });
-  }
 
   /* ---- The page ----------------------------------------------------------------------------- */
   function mount(subject, chapter) {
     const page = document.querySelector('#page');
     page.innerHTML = `<div class="in-page co tone-${subjectStyle(subject.name).tone}">
-      ${head({ crumbs: `<button type="button" data-course-close>${icon('left', 16)}${esc(subject.name)}</button>`, title: esc(chapter.name), meta: [esc(programmeYearName(chapter.studyLevel)), `Cours, ${courseOf(chapter).extra}`] })}
-      <div class="co-steps"><div role="group" aria-label="Étapes du chapitre">${LEARNING_STEPS.map(step => `<button type="button" class="co-step" data-course-part="${step.key}"></button>`).join('')}</div></div>
-      <div class="co-body"></div>
+      <div class="co-top"><div>
+        <button type="button" class="co-back" data-course-close aria-label="Retour à ${esc(subject.name)}">${icon('left', 18)}<span>${esc(subject.name)}</span></button>
+        <div class="co-steps" role="group" aria-label="Étapes du chapitre">${LEARNING_STEPS.map(step => `<button type="button" class="co-step" data-course-part="${step.key}"></button>`).join('')}</div>
+      </div></div>
+      <div class="co-wrap"><div class="co-main"><header><h1>${esc(chapter.name)}</h1></header><div class="co-body"></div></div></div>
     </div>`;
     view.root = page.firstElementChild;
     $('h1').tabIndex = -1;
@@ -137,8 +132,9 @@
       return;
     }
     const plan = $$('section[data-title]');
-    plan[0].insertAdjacentHTML('beforebegin', `<div class="co-course"><nav class="co-toc" aria-label="Plan du cours">${plan.map((section, i) => `<button type="button" data-course-jump="${i}">${section.dataset.title}</button>`).join('')}</nav><div></div></div>`);
-    $('.co-course>div').append(...plan);
+    $('.co-toc')?.remove();
+    $('.co-main').insertAdjacentHTML('beforebegin', `<nav class="co-toc" aria-label="Plan du cours"><strong>Dans ce cours</strong>${plan.map((section, i) => `<button type="button" data-course-jump="${i}">${section.dataset.title}</button>`).join('')}</nav>`);
+    $('.co-main>header').append($('[data-course-lead]'));
     const ids = `data-subject-id="${esc(view.subjectId)}" data-chapter-id="${esc(view.chapterId)}"`;
     LEARNING_STEPS.forEach((step, i) => {
       const next = LEARNING_STEPS[i + 1];
@@ -152,21 +148,31 @@
     $$('[data-lab]').forEach(lab => LABS[lab.dataset.lab]?.(lab));
   }
 
-  /* Where the window must scroll for a block to start just under the steps, which stay on screen. */
+  /* Where the window must scroll for a block to start just under the top bar, which stays on screen. */
   function under(block) {
-    const steps = $('.co-steps');
-    return Math.round(block.getBoundingClientRect().top + window.scrollY - steps.offsetHeight - (parseFloat(getComputedStyle(steps).top) || 0));
+    return Math.round(block.getBoundingClientRect().top + window.scrollY - $('.co-top').offsetHeight - 24);
   }
+
+  /* The plan shows the part being read. */
+  function mark() {
+    if (!view?.ready || view.part !== 'course') return;
+    const line = $('.co-top').offsetHeight + 120, plan = $$('section[data-title]');
+    const atEnd = window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    const now = atEnd ? plan.length - 1 : Math.max(0, plan.findLastIndex ? plan.findLastIndex(section => section.getBoundingClientRect().top <= line) : 0);
+    $$('.co-toc button').forEach((item, i) => { if (i === now) item.setAttribute('aria-current', 'true'); else item.removeAttribute('aria-current'); });
+  }
+  window.addEventListener('scroll', () => { if (view?.root?.isConnected) mark(); }, { passive: true });
 
   function showPart(part, move = false) {
     view.part = part;
     if (!view.ready) { refresh(); return; }
     $$('[data-course-panel]').forEach(panel => { panel.hidden = panel.dataset.coursePanel !== part; });
+    $('.co-toc').hidden = $('[data-course-lead]').hidden = part !== 'course';
     typeset($(`[data-course-panel="${part}"]`));
+    mark();
     refresh();
     if (history.state?.prepagoCourse) history.replaceState({ ...history.state, prepagoCourse: { ...history.state.prepagoCourse, part } }, '');
-    const top = under($('.co-body'));
-    if (move && window.scrollY > top) window.scrollTo({ top, behavior: 'instant' });
+    if (move) window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
   /* The ticks and buttons follow the chapter's saved steps. */
@@ -254,7 +260,6 @@
     const jump = at('[data-course-jump]');
     if (jump) { window.scrollTo({ top: under($$('section[data-title]')[jump.dataset.courseJump]), behavior: still() ? 'instant' : 'smooth' }); return; }
     if (at('[data-course-retry]')) { void load(); return; }
-    if (at('[data-course-replay]')) { replay(); return; }
     if (at('[data-course-report]')) {
       const { subject, chapter } = find(view.subjectId, view.chapterId);
       void window.PrepagoSupport?.open({ kind: 'content', title: `${PARTS[view.part].tab.replace(/<\/?em>/g, '')} · ${chapter.name}`.slice(0, 100), context: { filiere: state.curriculum?.activeTrack, subject: subject.name } });

@@ -35,7 +35,7 @@ Logging in from a local address talks to the real Supabase project.
 npm test
 ```
 
-This opens every public page, the login, sign-up and activation screens and every workspace page on desktop and phone, and fails on any missing file or script error. It then runs the behaviour checks in `tests/qa/flows.py` (code journey, loading) `tests/qa/home.py` (Accueil dashboard, CNC countdown) `tests/qa/pages.py` (Concentration, Calendrier, Matières and Annales CNC: shared look and navigation) `tests/qa/course.py` (chapter courses: steps and XP, formulas, figures, Back button, every screen size) `tests/qa/landing.py` (public home page: product tour video, XP section) `tests/qa/colle.py` (Colle: solo, duo on two phones, question submission, moderation, upgrade screen) `tests/qa/epreuve.py` (Mode Épreuve: full-screen exam, barème, Mes épreuves) and `tests/qa/prepa.py` (prépa picker at sign-up and in Mon compte). No network and no real accounts are used. It needs Python with Playwright and a Chromium build.
+This opens every public page, the login, sign-up and activation screens and every workspace page on desktop and phone, and fails on any missing file or script error. It then runs the behaviour checks in `tests/qa/flows.py` (code journey, loading) `tests/qa/home.py` (Accueil dashboard, CNC countdown) `tests/qa/pages.py` (Concentration, Calendrier, Matières and Annales CNC: shared look and navigation) `tests/qa/course.py` (chapter courses: steps and XP, values shown by the moving figures, Back button, every chapter on every screen size) `tests/qa/landing.py` (public home page: product tour video, XP section) `tests/qa/colle.py` (Colle: solo, duo on two phones, question submission, moderation, upgrade screen) `tests/qa/epreuve.py` (Mode Épreuve: full-screen exam, barème, Mes épreuves) and `tests/qa/prepa.py` (prépa picker at sign-up and in Mon compte). No network and no real accounts are used. It needs Python with Playwright and a Chromium build.
 
 ## Publish
 
@@ -43,7 +43,7 @@ Pushing to `main` runs the "Publish site" workflow, which copies `dist/` to the 
 
 ## Add a chapter's course
 
-1. Copy `dist/cours/physique/regime-transitoire.html` and write the new chapter in it. It has four parts: `course`, `summary`, `easy` and `advanced`. Text is plain HTML, formulas are LaTeX between `\( \)` or `\[ \]`, figures are SVG.
+1. Copy `dist/cours/physique/regime-transitoire.html` and write the new chapter in it. It has four parts: `course`, `summary`, `easy` and `advanced`. Text is plain HTML, formulas are LaTeX between `\( \)` or `\[ \]`, figures are SVG. A figure with a slider is a `co-lab` block whose `data-lab` names a function in `LABS` (`dist/course.js`).
 2. In `dist/course.js`, add a line to `COURSES` with the chapter's key from `dist/cpge-catalog.js`. Without that line, students see nothing.
 3. Run `python3 tests/qa/course.py`.
 4. After a correction, raise the number after `?v=` on that line, so that students get the new text straight away.

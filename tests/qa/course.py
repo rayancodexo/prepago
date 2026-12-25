@@ -38,10 +38,23 @@ def physics(site, viewport='wide', **config):
     return page, problems
 
 
-def course(site, viewport='wide', **config):
+def course(site, viewport='wide', key=CHAPTER.removeprefix('c-curr-'), **config):
     page, problems = physics(site, viewport, **config)
-    click(page, ROW + ' [data-course-open]', 1200)
+    if ':spe:' in key:
+        click(page, '.in-year[data-learning-level=spe]')
+    click(page, f'.in-chapter[data-chapter-card="c-curr-{key}"] [data-course-open]', 1200)
     return page, problems
+
+
+def slide(page, lab, value):
+    """Move the slider of a figure and read what the figure says."""
+    return page.evaluate("""([lab, value]) => {
+      const box = document.querySelector(`.co-lab[data-lab=${lab}]`), slider = box.querySelector('input');
+      slider.value = value;
+      slider.dispatchEvent(new Event('input', { bubbles: true }));
+      const drawn = [...box.querySelectorAll('svg')].map(svg => svg.innerHTML).join('');
+      return { says: box.querySelector('output').textContent.replace(/\\s/g, ' '), drawn, broken: /NaN|undefined|Infinity/.test(drawn) };
+    }""", [lab, value])
 
 
 def chapter(page, field):
@@ -104,13 +117,9 @@ with Site() as site:
     check('the plan leads to each part, just under the steps', plan >= 5 and abs(top[0] - top[1]) <= 4, (plan, top))
 
     check('the plan shows the part being read', text(page, '.co-toc [aria-current]') == page.evaluate("document.querySelectorAll('.co-toc button')[3].innerText"), text(page, '.co-toc [aria-current]'))
-    slide = lambda n: page.evaluate("n => { const s = document.querySelector('.co-lab input'); s.value = n; s.dispatchEvent(new Event('input', {bubbles: true})); }", n)
-    shapes, names = set(), []
-    for n in (0, 4, 15):
-        slide(n)
-        names.append(text(page, '.co-lab output'))
-        shapes.add(page.get_attribute('.co-lab [data-plot=time] .curve', 'd'))
-    check('moving Q changes the curve and names the regime', len(shapes) == 3 and names == ['Q = 0,1 · Apériodique', 'Q = 0,5 · Critique', 'Q = 10 · Pseudo-périodique'], names)
+    moves = [slide(page, 'rlc', n) for n in (0, 4, 15)]
+    names = [m['says'] for m in moves]
+    check('moving Q changes the curve and names the regime', len({m['drawn'] for m in moves}) == 3 and names == ['Q = 0,1 · Apériodique', 'Q = 0,5 · Critique', 'Q = 10 · Pseudo-périodique'], names)
     click(page, '.co-lab [data-q="4"]')
     check('the three buttons do the same', text(page, '.co-lab output') == 'Q = 0,5 · Critique')
     click(page, '.co-body details summary')
@@ -193,19 +202,44 @@ with Site() as site:
     check('MP does not get the PCSI course', count(page, '.in-chapter') > 5 and count(page, '[data-course-open]') == 0)
     page.context.close()
 
-    # ---- Every screen size ------------------------------------------------------------------------------
-    for viewport in ('wide', 'desktop', 'tablet', 'phone'):
-        page, problems = course(site, viewport)
-        for key in ('course', 'summary', 'easy', 'advanced'):
-            click(page, f'.co-step[data-course-part={key}]', 450)
-            page.evaluate("document.querySelectorAll('.co details').forEach(d => { d.open = true; })")
-            page.wait_for_timeout(150)
-            fit = page.evaluate(FIT)
-            check(f'{viewport} {key}: formulas typeset, nothing cut', fit['over'] <= 0 and fit['formulas'] > 10 and not fit['errors'] and not fit['raw'] and not fit['cut'], fit)
-        small = page.evaluate("[...document.querySelectorAll('.co button, .co summary')].filter(b => b.offsetWidth).filter(b => b.getBoundingClientRect().height < (36)).map(b => b.innerText)")
-        check(f'{viewport}: buttons are big enough to tap', not small, small)
-        check(f'{viewport}: no errors', not problems, '; '.join(problems[:3]))
+    # ---- The electronics of PSI: four chapters in Spé, with their moving figures ---------------------------
+    page, problems = physics(site)
+    click(page, '.in-year[data-learning-level=spe]')
+    spe = [key for key, _ in courses if ':spe:' in key]
+    check('the second-year list opens its four courses', len(spe) == 4 and count(page, '[data-course-open]') == 4, count(page, '[data-course-open]'))
+    page.context.close()
+    # chapter, figure, then (position of the slider, what the figure says)
+    MOVES = [
+        ('13d6b2e813', 'gain', [(0, '1 · coupure 500 kHz'), (3, '10 · coupure 91 kHz'), (9, '1 000 · coupure 1,0 kHz')]),
+        ('13d6b2e813', 'hysteresis', [(-9.5, '−9,5 V · sortie à −Vsat'), (1.5, '1,5 V · sortie à −Vsat'), (9.5, '9,5 V · sortie à +Vsat'), (1.5, '1,5 V · sortie à +Vsat')]),
+        ('85f72f7cee', 'wien', [(1, 'A = 2,8 · s’éteint'), (3, 'A = 3 · cas théorique'), (4, 'A = 3,05 · TDH 2,9 %'), (11, 'A = 4,6 · TDH 30 %')]),
+        ('dcc8e69cdc', 'repliement', [(3, '3 kHz · bien affiché'), (8, '8 kHz · tu lis 2 kHz'), (10, '10 kHz · tu lis 0 Hz'), (12, '12 kHz · tu lis 2 kHz')]),
+        ('69af114a65', 'am', [(0, 'm = 0 · porteuse seule'), (5, 'm = 0,5 · enveloppe fidèle'), (10, 'm = 1 · à la limite'), (14, 'm = 1,4 · surmodulation')]),
+    ]
+    for chapter_id, lab, expected in MOVES:
+        page, problems = course(site, key=f'psi:spe:physics:{chapter_id}')
+        moves = [slide(page, lab, n) for n, _ in expected]
+        says = [m['says'] for m in moves]
+        check(f'{lab}: the figure gives the right values', says == [s for _, s in expected] and not any(m['broken'] for m in moves), says)
+        check(f'{lab}: each position has its own drawing', len({m['drawn'] for m in moves}) == len(moves))
+        check(f'{lab}: no errors', not problems, '; '.join(problems[:3]))
         page.context.close()
+
+    # ---- Every chapter on every screen size ---------------------------------------------------------------
+    for chapter_key, path in courses:
+        name = Path(path).stem
+        for viewport in ('wide', 'desktop', 'tablet', 'phone'):
+            page, problems = course(site, viewport, chapter_key)
+            for key in ('course', 'summary', 'easy', 'advanced'):
+                click(page, f'.co-step[data-course-part={key}]', 450)
+                page.evaluate("document.querySelectorAll('.co details').forEach(d => { d.open = true; })")
+                page.wait_for_timeout(150)
+                fit = page.evaluate(FIT)
+                check(f'{name}, {viewport} {key}: formulas typeset, nothing cut', fit['over'] <= 0 and fit['formulas'] > 10 and not fit['errors'] and not fit['raw'] and not fit['cut'], fit)
+            small = page.evaluate("[...document.querySelectorAll('.co button, .co summary')].filter(b => b.offsetWidth).filter(b => b.getBoundingClientRect().height < (36)).map(b => b.innerText)")
+            check(f'{name}, {viewport}: buttons are big enough to tap', not small, small)
+            check(f'{name}, {viewport}: no errors', not problems, '; '.join(problems[:3]))
+            page.context.close()
 
 failed = [r for r in results if not r[1]]
 for name, ok, detail in results:

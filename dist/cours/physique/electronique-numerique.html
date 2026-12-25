@@ -1,0 +1,228 @@
+<!-- Électronique numérique. PSI, programme officiel de physique, partie 2.3.
+     Texte, formules en LaTeX entre \( \) ou \[ \], figures en SVG. Le reste est fait par /course.js. -->
+<div data-course-panel="course">
+<p data-course-lead>Ton téléphone ne garde pas le son. Il garde une liste de nombres. Ce chapitre explique comment passer d’un signal à des nombres sans rien perdre d’important, et comment revenir au signal.</p>
+
+<section data-title="1. La chaîne complète">
+<div>
+<h2>1. Du capteur au calculateur, et retour</h2>
+<p>Un signal <b>analogique</b> existe à chaque instant et peut prendre toutes les valeurs. Un signal <b>numérique</b> est une suite de nombres, relevés à intervalles réguliers, avec un nombre limité de valeurs possibles.</p>
+<ol class="co-chain"><li>Capteur<small>signal analogique</small></li><li>Passe-bas<small>anti-repliement</small></li><li>Échantillonneur<small>une valeur tous les \(T_e\)</small></li><li class="is-num">CAN<small>analogique → numérique</small></li><li class="is-num">Calculateur<small>filtre, spectre…</small></li><li class="is-num">CNA<small>numérique → analogique</small></li><li>Passe-bas<small>lissage</small></li></ol>
+<p>Pour rendre un signal lisible par un calculateur, on fait trois opérations :</p>
+<ol><li><b>Échantillonner</b> : on garde une valeur tous les \(T_e\).</li><li><b>Quantifier</b> : on arrondit cette valeur à la plus proche valeur permise.</li><li><b>Coder</b> : on l’écrit en binaire, avec des 0 et des 1.</li></ol>
+</div>
+<aside><div><b>Vocabulaire</b>CAN : convertisseur analogique-numérique. CNA : l’inverse.</div><div><b>Au programme</b>Cette partie est expérimentale. On te demande d’expliquer et de choisir les bons réglages, pas de faire de grands calculs.</div></aside>
+</section>
+
+<section data-title="2. Échantillonner">
+<div>
+<h2>2. Échantillonner : une valeur tous les \(T_e\)</h2>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 336" role="img" aria-label="Un signal analogique, ses échantillons pris tous les T e, et la valeur arrondie au niveau le plus proche parmi 8 niveaux"><path class="ax" d="M62 254H520" style="stroke:#D5DCE7"/><text class="sm mu" x="530" y="260">000</text><path class="ax" d="M62 224H520" style="stroke:#D5DCE7"/><text class="sm mu" x="530" y="230">001</text><path class="ax" d="M62 194H520" style="stroke:#D5DCE7"/><text class="sm mu" x="530" y="200">010</text><path class="ax" d="M62 164H520" style="stroke:#D5DCE7"/><text class="sm mu" x="530" y="170">011</text><path class="ax" d="M62 134H520" style="stroke:#D5DCE7"/><text class="sm mu" x="530" y="140">100</text><path class="ax" d="M62 104H520" style="stroke:#D5DCE7"/><text class="sm mu" x="530" y="110">101</text><path class="ax" d="M62 74H520" style="stroke:#D5DCE7"/><text class="sm mu" x="530" y="80">110</text><path class="ax" d="M62 44H520" style="stroke:#D5DCE7"/><text class="sm mu" x="530" y="50">111</text><path class="ax" d="M62 24V278H560"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(560 278) rotate(90)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(62 20) rotate(0)"/><path class="v" d="M62.0 137.3L64.5 133.0L67.0 128.8L69.6 124.5L72.1 120.4L74.6 116.2L77.1 112.2L79.7 108.2L82.2 104.3L84.7 100.5L87.2 96.9L89.7 93.3L92.3 89.9L94.8 86.7L97.3 83.5L99.8 80.6L102.4 77.8L104.9 75.1L107.4 72.7L109.9 70.4L112.4 68.2L115.0 66.3L117.5 64.5L120.0 63.0L122.5 61.6L125.1 60.4L127.6 59.3L130.1 58.5L132.6 57.8L135.1 57.3L137.7 57.0L140.2 56.8L142.7 56.8L145.2 56.9L147.8 57.2L150.3 57.6L152.8 58.1L155.3 58.7L157.8 59.5L160.4 60.4L162.9 61.4L165.4 62.4L167.9 63.6L170.5 64.8L173.0 66.0L175.5 67.4L178.0 68.7L180.5 70.2L183.1 71.6L185.6 73.1L188.1 74.6L190.6 76.0L193.2 77.5L195.7 79.1L198.2 80.5L200.7 82.0L203.2 83.5L205.8 85.0L208.3 86.4L210.8 87.8L213.3 89.2L215.9 90.6L218.4 91.9L220.9 93.3L223.4 94.6L225.9 95.9L228.5 97.1L231.0 98.4L233.5 99.6L236.0 100.9L238.6 102.1L241.1 103.3L243.6 104.6L246.1 105.8L248.6 107.1L251.2 108.4L253.7 109.7L256.2 111.1L258.7 112.4L261.3 113.9L263.8 115.4L266.3 116.9L268.8 118.5L271.3 120.2L273.9 121.9L276.4 123.7L278.9 125.6L281.4 127.6L284.0 129.6L286.5 131.8L289.0 134.0L291.5 136.4L294.0 138.8L296.6 141.3L299.1 143.9L301.6 146.6L304.1 149.4L306.7 152.3L309.2 155.2L311.7 158.2L314.2 161.4L316.7 164.5L319.3 167.8L321.8 171.1L324.3 174.4L326.8 177.8L329.4 181.2L331.9 184.6L334.4 188.1L336.9 191.6L339.4 195.0L342.0 198.4L344.5 201.9L347.0 205.2L349.5 208.6L352.1 211.8L354.6 215.0L357.1 218.1L359.6 221.2L362.1 224.1L364.7 226.9L367.2 229.6L369.7 232.1L372.2 234.5L374.8 236.8L377.3 238.9L379.8 240.8L382.3 242.5L384.8 244.1L387.4 245.5L389.9 246.6L392.4 247.6L394.9 248.4L397.5 249.0L400.0 249.3L402.5 249.5L405.0 249.4L407.5 249.2L410.1 248.7L412.6 248.0L415.1 247.1L417.6 246.0L420.2 244.8L422.7 243.3L425.2 241.6L427.7 239.8L430.2 237.8L432.8 235.6L435.3 233.3L437.8 230.8L440.3 228.2L442.9 225.4L445.4 222.6L447.9 219.6L450.4 216.6L452.9 213.4L455.5 210.2L458.0 206.9L460.5 203.6L463.0 200.2L465.6 196.8L468.1 193.4L470.6 189.9L473.1 186.5L475.6 183.1L478.2 179.7L480.7 176.3L483.2 173.0L485.7 169.7L488.3 166.4L490.8 163.3L493.3 160.1L495.8 157.1L498.3 154.1L500.9 151.2L503.4 148.4L505.9 145.7L508.4 143.1L511.0 140.6L513.5 138.1L516.0 135.8" style="stroke:#2451C6;stroke-width:2.6"/><path class="dash" d="M76 278V104.0"/><circle cx="76" cy="104.0" r="6.5" fill="var(--tone)"/><path class="dash" d="M122 278V74.0"/><circle cx="122" cy="74.0" r="6.5" fill="var(--tone)"/><path class="dash" d="M168 278V74.0"/><circle cx="168" cy="74.0" r="6.5" fill="var(--tone)"/><path class="dash" d="M214 278V104.0"/><circle cx="214" cy="104.0" r="6.5" fill="var(--tone)"/><path class="dash" d="M260 278V104.0"/><circle cx="260" cy="104.0" r="6.5" fill="var(--tone)"/><path class="dash" d="M306 278V164.0"/><circle cx="306" cy="164.0" r="6.5" fill="var(--tone)"/><path class="dash" d="M352 278V224.0"/><circle cx="352" cy="224.0" r="6.5" fill="var(--tone)"/><path class="dash" d="M398 278V254.0"/><circle cx="398" cy="254.0" r="6.5" fill="var(--tone)"/><path class="dash" d="M444 278V224.0"/><circle cx="444" cy="224.0" r="6.5" fill="var(--tone)"/><path class="dash" d="M490 278V164.0"/><circle cx="490" cy="164.0" r="6.5" fill="var(--tone)"/><path class="ax" d="M214 292H260"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(260 292) rotate(90)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(214 292) rotate(270)"/><text class="it" x="237" y="320" font-size="20" text-anchor="middle">T<tspan font-size="70%" dy="5">e</tspan></text><text class="it" x="548" y="304" font-size="20">t</text><text class="it" x="30" y="34" font-size="20">e</text><path class="ax" d="M42 254V224"/><text class="it" x="16" y="245" font-size="20">q</text></svg></div>
+<p>On relève \({e_n=e(n\,T_e)}\). La <b>fréquence d’échantillonnage</b> \(f_e\) est le nombre de relevés par seconde. Avec \(N\) relevés, l’acquisition dure \(T_a\) :</p>
+<div class="co-key">\[f_e=\frac{1}{T_e}\]\[T_a=N\,T_e=\frac{N}{f_e}\]</div>
+</div>
+<aside><div><b>Sur la figure</b>En bleu, le vrai signal. Les points sont les valeurs gardées : elles tombent pile sur un des 8 niveaux, donc l’arrondi se voit.</div></aside>
+</section>
+
+<section data-title="3. Quantifier et coder">
+<div>
+<h2>3. Quantifier : le rôle des bits</h2>
+<p>Avec \(n\) bits, on peut écrire \(2^n\) nombres différents. Sur une plage de tension de largeur \(\Delta U\), deux valeurs voisines sont séparées par le <b>pas de quantification</b> :</p>
+<div class="co-key">\[q=\frac{\Delta U}{2^n}\]</div>
+<p>En arrondissant au plus proche, on se trompe au maximum de \(q/2\).</p>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th>Nombre de bits</th><th>Nombre de valeurs</th><th>Pas pour \({\Delta U=10\ \mathrm V}\)</th></tr></thead><tbody>
+<tr><td>8</td><td>256</td><td>39 mV</td></tr>
+<tr><td>12</td><td>4 096</td><td>2,4 mV</td></tr>
+<tr><td>16</td><td>65 536</td><td>0,15 mV</td></tr>
+</tbody></table></div>
+<p>Le <b>débit</b> est le nombre de bits produits par seconde : \({D=n\,f_e}\).</p>
+<h3>Mesurer le nombre de bits d’un CAN</h3>
+<p>C’est un classique de TP. Envoie une tension qui monte très lentement, puis zoome sur le relevé : c’est un escalier. La hauteur d’une marche est \(q\). Donc \({2^n=\dfrac{\Delta U}{q}}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Plus de bits : plus de finesse en <b>tension</b>. Une fréquence \(f_e\) plus grande : plus de finesse en <b>temps</b>. Ce sont deux réglages différents.</div><div><b>Remarque</b>Certains livres divisent par \({2^n-1}\). Dès 8 bits, l’écart ne se voit plus.</div></aside>
+</section>
+
+<section data-title="4. Le spectre se répète">
+<div>
+<h2>4. Échantillonner recopie le spectre</h2>
+<p>Le signal échantillonné garde les fréquences du signal de départ. Mais il en contient aussi des <b>copies</b> autour de \(f_e\), \(2f_e\), \(3f_e\)…</p>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 372" role="img" aria-label="En haut, le spectre du signal entre 0 et f max. En bas, après échantillonnage : le même spectre, plus des copies autour de f e et de 2 f e"><path d="M44.0 44.0L84.7 66.0L118.0 128.0L44.0 128.0Z" style="fill:var(--tone);opacity:1"/><path class="ax" d="M44 24V128H586"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(586 128) rotate(90)"/><path d="M44.0 232.0L84.7 254.0L118.0 316.0L44.0 316.0Z" style="fill:var(--tone);opacity:1"/><path d="M254.0 232.0L213.3 254.0L180.0 316.0L254.0 316.0Z" style="fill:#B9C3D6;opacity:0.75"/><path d="M254.0 232.0L294.7 254.0L328.0 316.0L254.0 316.0Z" style="fill:#B9C3D6;opacity:0.75"/><path d="M464.0 232.0L423.3 254.0L390.0 316.0L464.0 316.0Z" style="fill:#B9C3D6;opacity:0.75"/><path d="M464.0 232.0L504.7 254.0L538.0 316.0L464.0 316.0Z" style="fill:#B9C3D6;opacity:0.75"/><path class="ax" d="M44 212V316H586"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(586 316) rotate(90)"/><text class="sm" x="58" y="36" font-weight="700">avant</text><text class="sm" x="58" y="212" font-weight="700">après échantillonnage</text><text class="it" x="110" y="156" font-size="20" text-anchor="middle">f<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">max</tspan></text><text class="it" x="110" y="346" font-size="20" text-anchor="middle">f<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">max</tspan></text><path class="dash" d="M149.0 232V316"/><text class="it" x="175" y="346" font-size="20" text-anchor="middle">f<tspan font-size="70%" dy="5">e</tspan><tspan dy="-5" font-style="normal" font-family="KaTeX_Main">/2</tspan></text><text class="it" x="254" y="346" font-size="20" text-anchor="middle">f<tspan font-size="70%" dy="5">e</tspan></text><text class="it" x="464" y="346" font-size="20" text-anchor="middle"><tspan font-style="normal" font-family="KaTeX_Main">2</tspan>f<tspan font-size="70%" dy="5">e</tspan></text><text class="it" x="578" y="156" font-size="20">f</text><text class="it" x="578" y="346" font-size="20">f</text></svg></div>
+<p>Une seule sinusoïde de fréquence \(f\) donne donc les raies \(f\), \({f_e-f}\), \({f_e+f}\), \({2f_e-f}\), \({2f_e+f}\)…</p>
+<details><summary>Pourquoi des copies ?</summary><p>Compare une sinusoïde de fréquence \(f\) et une de fréquence \({f_e-f}\), aux instants \(nT_e\) :\[\cos\bigl(2\pi(f_e-f)\,nT_e\bigr)\]\[=\cos(2\pi n-2\pi f\,nT_e)\]\[=\cos(2\pi f\,nT_e)\]</p><p>Elles passent exactement par les mêmes points. Une fois échantillonnées, rien ne les distingue.</p></details>
+</div>
+<aside><div><b>Au programme</b>Tu dois connaître cette structure et l’expliquer avec un dessin. Aucun calcul de transformée n’est demandé.</div></aside>
+</section>
+
+<section data-title="5. Nyquist-Shannon">
+<div>
+<h2>5. La condition de Nyquist-Shannon</h2>
+<p>Pour que les copies ne se mélangent pas avec le vrai spectre, il faut \(f_{\mathrm{max}}&lt;f_e-f_{\mathrm{max}}\), donc :</p>
+<div class="co-key">\[f_e&gt;2\,f_{\mathrm{max}}\]</div>
+<p>\(f_{\mathrm{max}}\) est la plus haute fréquence <b>présente</b> dans le signal, harmoniques comprises.</p>
+<h3>Sinon : le repliement de spectre</h3>
+<p>Une raie de fréquence \(f&gt;f_e/2\) réapparaît entre 0 et \(f_e/2\), à une fréquence fausse :</p>
+<div class="co-key">\[f_{\mathrm{app}}=|f-k\,f_e|\]</div>
+<p>On choisit l’entier \(k\) pour tomber entre 0 et \(f_e/2\).</p>
+<div class="co-fig co-lab" data-lab="repliement">
+<div class="co-row"><label for="coAlias"><b>Bouge \(f\), avec \({f_e=10\ \mathrm{kHz}}\) :</b></label><output for="coAlias"></output></div>
+<div class="co-row"><input id="coAlias" type="range" min="1" max="19" step="1" value="8"></div>
+<div><svg data-plot="time" viewBox="0 0 420 300" role="img" aria-label="Le vrai signal, les échantillons, et la sinusoïde que l’on croit voir"></svg><p>En bleu, le vrai signal. En violet, ce que tu crois voir</p></div>
+<div><svg data-plot="lines" viewBox="0 0 300 300" role="img" aria-label="Position de la vraie raie et de la raie affichée"></svg><p>Le spectre s’affiche de 0 à \(f_e/2\)</p></div>
+<div class="co-row is-picks"><button type="button" data-q="3">3 kHz</button><button type="button" data-q="8">8 kHz</button><button type="button" data-q="10">10 kHz</button><button type="button" data-q="12">12 kHz</button></div>
+</div>
+<p><b>Une fois le signal échantillonné, c’est trop tard.</b> Aucun calcul ne sépare une vraie raie d’une raie repliée. On place donc un filtre passe-bas <b>avant</b> l’échantillonneur : le filtre anti-repliement. Il supprime ce qui dépasse \(f_e/2\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Un créneau à 1 kHz n’a pas \({f_{\mathrm{max}}=1\ \mathrm{kHz}}\). Il a aussi des raies à 3, 5, 7 kHz…</div><div><b>Dans la vraie vie</b>Dans un film, une roue semble parfois tourner à l’envers. La caméra prend 24 images par seconde : c’est un repliement.</div></aside>
+</section>
+
+<section data-title="6. L'analyse spectrale">
+<div>
+<h2>6. Réussir une analyse spectrale</h2>
+<p>L’oscilloscope ou l’ordinateur calcule la <b>transformée de Fourier discrète</b> (TFD, ou FFT) des \(N\) échantillons. Il affiche des raies entre 0 et \(f_e/2\), séparées par \(\Delta f\) :</p>
+<div class="co-key">\[\Delta f=\frac{1}{T_a}=\frac{f_e}{N}\]</div>
+<ul><li>\(f_e\) fixe la <b>plus haute fréquence visible</b> : \(f_e/2\).</li><li>\(T_a\) fixe la <b>finesse</b>. Pour séparer deux raies proches, il faut mesurer longtemps.</li></ul>
+<h3>Les fuites spectrales</h3>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 250" role="img" aria-label="À gauche, la durée contient un nombre entier de périodes : une seule raie. À droite, non : la raie s’étale sur ses voisines"><path class="ax" d="M26 40V196H276"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(276 196) rotate(90)"/><path class="curve" d="M36 196V196.0" style="stroke-width:6;stroke-linecap:butt"/><path class="curve" d="M53 196V196.0" style="stroke-width:6;stroke-linecap:butt"/><path class="curve" d="M70 196V196.0" style="stroke-width:6;stroke-linecap:butt"/><path class="curve" d="M87 196V196.0" style="stroke-width:6;stroke-linecap:butt"/><path class="curve" d="M104 196V196.0" style="stroke-width:6;stroke-linecap:butt"/><path class="curve" d="M121 196V196.0" style="stroke-width:6;stroke-linecap:butt"/><path class="curve" d="M138 196V50.0" style="stroke-width:6;stroke-linecap:butt"/><path class="curve" d="M155 196V196.0" style="stroke-width:6;stroke-linecap:butt"/><path class="curve" d="M172 196V196.0" style="stroke-width:6;stroke-linecap:butt"/><path class="curve" d="M189 196V196.0" style="stroke-width:6;stroke-linecap:butt"/><path class="curve" d="M206 196V196.0" style="stroke-width:6;stroke-linecap:butt"/><path class="curve" d="M223 196V196.0" style="stroke-width:6;stroke-linecap:butt"/><path class="curve" d="M240 196V196.0" style="stroke-width:6;stroke-linecap:butt"/><path class="curve" d="M257 196V196.0" style="stroke-width:6;stroke-linecap:butt"/><text class="sm" x="151" y="226" text-anchor="middle">10 périodes</text><path class="ax" d="M326 40V196H576"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(576 196) rotate(90)"/><path class="curve" d="M336 196V189.8" style="stroke-width:6;stroke-linecap:butt"/><path class="curve" d="M353 196V188.6" style="stroke-width:6;stroke-linecap:butt"/><path class="curve" d="M370 196V186.8" style="stroke-width:6;stroke-linecap:butt"/><path class="curve" d="M387 196V183.9" style="stroke-width:6;stroke-linecap:butt"/><path class="curve" d="M404 196V178.7" style="stroke-width:6;stroke-linecap:butt"/><path class="curve" d="M421 196V166.3" style="stroke-width:6;stroke-linecap:butt"/><path class="curve" d="M438 196V104.4" style="stroke-width:6;stroke-linecap:butt"/><path class="curve" d="M455 196V101.7" style="stroke-width:6;stroke-linecap:butt"/><path class="curve" d="M472 196V163.6" style="stroke-width:6;stroke-linecap:butt"/><path class="curve" d="M489 196V176.0" style="stroke-width:6;stroke-linecap:butt"/><path class="curve" d="M506 196V181.2" style="stroke-width:6;stroke-linecap:butt"/><path class="curve" d="M523 196V184.2" style="stroke-width:6;stroke-linecap:butt"/><path class="curve" d="M540 196V186.0" style="stroke-width:6;stroke-linecap:butt"/><path class="curve" d="M557 196V187.3" style="stroke-width:6;stroke-linecap:butt"/><text class="sm" x="451" y="226" text-anchor="middle">10,5 périodes</text><text class="it" x="270" y="226" font-size="20">f</text><text class="it" x="572" y="226" font-size="20">f</text></svg></div>
+<p>Si l’acquisition ne contient pas un nombre entier de périodes, la raie s’étale sur ses voisines. Remède : choisis \(T_a\) multiple de la période, ou mesure plus longtemps.</p>
+<h3>En Python</h3>
+<pre>import numpy as np
+import matplotlib.pyplot as plt
+
+# Ta = 0,1 s, donc un pas de 10 Hz
+fe, N = 10e3, 1000
+t = np.arange(N) / fe
+e = 2*np.cos(2*np.pi*440*t)
+e = e + np.cos(2*np.pi*1200*t)
+
+# amplitude de chaque raie
+c = 2*np.abs(np.fft.rfft(e)) / N
+c[0] = c[0] / 2   # valeur moyenne
+# fréquences, de 0 à fe/2
+f = np.fft.rfftfreq(N, 1/fe)
+
+plt.plot(f, c)
+plt.xlabel("f (Hz)")
+plt.ylabel("amplitude (V)")
+plt.show()</pre>
+</div>
+<aside><div><b class="is-trap">Piège</b>Avec \(N\) fixé, augmenter \(f_e\) <b>dégrade</b> la finesse : \({\Delta f=f_e/N}\) augmente.</div><div><b>Une raie douteuse ?</b>Change un peu \(f_e\). Une vraie raie ne bouge pas. Une raie repliée se déplace.</div></aside>
+</section>
+
+<section data-title="7. Le filtre numérique">
+<div>
+<h2>7. Filtrer avec un calcul</h2>
+<p>Un passe-bas RC obéit à \({\tau\,\dfrac{ds}{dt}+s=e}\). On remplace la dérivée par \({\dfrac{s_{n+1}-s_n}{T_e}}\) (méthode d’Euler) :</p>
+<div class="co-key">\[s_{n+1}=s_n+\frac{T_e}{\tau}\,(e_n-s_n)\]</div>
+<p>À chaque échantillon, la sortie fait un petit pas vers l’entrée. Une ligne de calcul remplace la résistance et le condensateur.</p>
+<pre>def passe_bas(e, Te, tau):
+    s = np.zeros(len(e))
+    for n in range(len(e) - 1):
+        ds = (e[n] - s[n]) / tau
+        s[n+1] = s[n] + Te*ds
+    return s</pre>
+<h3>Analogique ou numérique ?</h3>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th></th><th>Filtre RC</th><th>Filtre numérique</th></tr></thead><tbody>
+<tr><td>Changer la coupure</td><td>changer un composant</td><td>changer un nombre</td></tr>
+<tr><td>Précision</td><td>celle des composants</td><td>toujours la même</td></tr>
+<tr><td>Matériel</td><td>deux composants</td><td>CAN, calculateur, CNA</td></tr>
+<tr><td>Limite</td><td>pas d’échantillonnage, donc pas de repliement</td><td>marche seulement bien en dessous de \(f_e/2\)</td></tr>
+</tbody></table></div>
+<p>Les deux filtres se comportent pareil si \({T_e\ll\tau}\), donc si la coupure est très petite devant \(f_e\). Si \(T_e&gt;2\tau\), le calcul diverge.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Le filtre numérique ne remplace pas le filtre anti-repliement. Une raie repliée est déjà à une fausse fréquence quand elle arrive au calculateur.</div></aside>
+</section>
+
+<section data-title="8. Restituer le signal">
+<div>
+<h2>8. Revenir à un signal analogique</h2>
+<p>Le CNA garde chaque valeur pendant \(T_e\) : il sort un <b>escalier</b>. Son spectre contient le spectre utile, et des restes de copies autour de \(f_e\), \(2f_e\)…</p>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 268" role="img" aria-label="Le convertisseur donne un escalier ; le filtre passe-bas le transforme en courbe lisse"><path class="ax" d="M36 20V246M36 130H586"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(586 130) rotate(90)"/><path class="v" d="M36.0 130.0L70.0 130.0L70.0 86.2L104.0 86.2L104.0 55.3L138.0 55.3L138.0 46.2L172.0 46.2L172.0 61.8L206.0 61.8L206.0 97.3L240.0 97.3L240.0 142.4L274.0 142.4L274.0 183.9L308.0 183.9L308.0 209.6L342.0 209.6L342.0 211.9L376.0 211.9L376.0 190.2L410.0 190.2L410.0 150.9L444.0 150.9L444.0 105.4L478.0 105.4L478.0 67.1L512.0 67.1L512.0 47.3L546.0 47.3L546.0 51.7L580.0 51.7" style="stroke:#2451C6"/><path class="curve" d="M53.0 130.0L55.6 126.4L58.3 122.9L60.9 119.3L63.5 115.8L66.2 112.3L68.8 108.8L71.4 105.4L74.1 102.0L76.7 98.6L79.3 95.4L82.0 92.1L84.6 89.0L87.3 85.9L89.9 82.9L92.5 80.0L95.2 77.2L97.8 74.5L100.4 71.8L103.1 69.3L105.7 66.9L108.3 64.6L111.0 62.4L113.6 60.4L116.2 58.4L118.9 56.6L121.5 54.9L124.1 53.4L126.8 52.0L129.4 50.8L132.1 49.6L134.7 48.7L137.3 47.9L140.0 47.2L142.6 46.7L145.2 46.3L147.9 46.1L150.5 46.0L153.1 46.1L155.8 46.3L158.4 46.7L161.0 47.2L163.7 47.9L166.3 48.8L168.9 49.7L171.6 50.9L174.2 52.1L176.8 53.5L179.5 55.1L182.1 56.8L184.8 58.6L187.4 60.5L190.0 62.6L192.7 64.8L195.3 67.1L197.9 69.5L200.6 72.0L203.2 74.7L205.8 77.4L208.5 80.2L211.1 83.2L213.7 86.2L216.4 89.2L219.0 92.4L221.6 95.6L224.3 98.9L226.9 102.3L229.5 105.7L232.2 109.1L234.8 112.6L237.4 116.1L240.1 119.6L242.7 123.2L245.4 126.7L248.0 130.3L250.6 133.9L253.3 137.4L255.9 141.0L258.5 144.5L261.2 148.0L263.8 151.5L266.4 154.9L269.1 158.3L271.7 161.6L274.3 164.9L277.0 168.1L279.6 171.3L282.2 174.3L284.9 177.3L287.5 180.2L290.1 183.0L292.8 185.8L295.4 188.4L298.1 190.9L300.7 193.3L303.3 195.6L306.0 197.8L308.6 199.8L311.2 201.7L313.9 203.5L316.5 205.2L319.1 206.7L321.8 208.1L324.4 209.3L327.0 210.4L329.7 211.4L332.3 212.2L334.9 212.9L337.6 213.4L340.2 213.7L342.9 213.9L345.5 214.0L348.1 213.9L350.8 213.7L353.4 213.3L356.0 212.7L358.7 212.0L361.3 211.2L363.9 210.2L366.6 209.0L369.2 207.8L371.8 206.3L374.5 204.8L377.1 203.1L379.7 201.3L382.4 199.3L385.0 197.2L387.6 195.0L390.3 192.7L392.9 190.3L395.6 187.8L398.2 185.1L400.8 182.4L403.5 179.5L406.1 176.6L408.7 173.6L411.4 170.5L414.0 167.3L416.6 164.1L419.3 160.8L421.9 157.5L424.5 154.1L427.2 150.6L429.8 147.2L432.4 143.6L435.1 140.1L437.7 136.6L440.3 133.0L443.0 129.4L445.6 125.9L448.2 122.3L450.9 118.8L453.5 115.2L456.2 111.7L458.8 108.3L461.4 104.8L464.1 101.4L466.7 98.1L469.3 94.8L472.0 91.6L474.6 88.5L477.2 85.4L479.9 82.4L482.5 79.5L485.1 76.7L487.8 74.0L490.4 71.4L493.0 68.9L495.7 66.5L498.3 64.2L500.9 62.1L503.6 60.0L506.2 58.1L508.9 56.3L511.5 54.7L514.1 53.2L516.8 51.8L519.4 50.6L522.0 49.5L524.7 48.5L527.3 47.7L529.9 47.1L532.6 46.6L535.2 46.2L537.8 46.0L540.5 46.0L543.1 46.1L545.7 46.4L548.4 46.8L551.0 47.3L553.6 48.0L556.3 48.9L558.9 49.9L561.6 51.1L564.2 52.3L566.8 53.8L569.5 55.3L572.1 57.0L574.7 58.9L577.4 60.8L580.0 62.9"/><text class="sm" x="150" y="34" style="fill:#2451C6">sortie du CNA</text><text class="sm vt" x="332" y="252" font-weight="700">après le passe-bas</text><text class="it" x="574" y="156" font-size="20">t</text></svg></div>
+<p>Un filtre passe-bas enlève ces copies : l’escalier devient lisse. Sa coupure doit laisser passer le signal et arrêter la première copie :</p>
+<div class="co-key">\[f_{\mathrm{max}}&lt;f_c&lt;f_e-f_{\mathrm{max}}\]</div>
+</div>
+<aside><div><b>À retenir</b>Deux passe-bas dans la chaîne : un <b>avant</b> le CAN contre le repliement, un <b>après</b> le CNA contre les copies.</div><div><b>Gain de temps</b>Plus \(f_e\) est grande devant \(2f_{\mathrm{max}}\), plus ce filtre est facile à fabriquer.</div></aside>
+</section>
+
+<section data-title="La méthode">
+<div>
+<h2>La méthode pour régler une acquisition</h2>
+<ol><li><b>Trouve \(f_{\mathrm{max}}\)</b>, harmoniques comprises.</li><li><b>Choisis \(f_e&gt;2f_{\mathrm{max}}\).</b> Si c’est impossible, mets un passe-bas avant.</li><li><b>Choisis \(T_a\)</b> : au moins l’inverse de l’écart entre deux raies à séparer, et un nombre entier de périodes.</li><li><b><span class="co-nowrap">Déduis-en</span> \({N=f_e\,T_a}\).</b></li><li><b>Vérifie \(q\)</b> : le pas doit être plus petit que le détail que tu veux voir.</li><li><b>Le contrôle :</b> change \(f_e\) et regarde si une raie bouge.</li></ol>
+</div>
+<aside><div><b>Exemple</b>Séparer 440 Hz et 450 Hz, avec des raies jusqu’à 4 kHz : \({f_e=10\ \mathrm{kHz}}\), \({T_a\ge0{,}1\ \mathrm s}\), donc \({N\ge1000}\).</div></aside>
+</section>
+</div>
+
+<div data-course-panel="summary">
+<div class="co-bar"><div><h2>La fiche</h2><p>Cache les formules, <span class="co-nowrap">dis-les</span> de tête, puis vérifie.</p></div><button type="button" class="in-button" data-course-hide>Tout cacher</button></div>
+<div class="co-rows">
+<div><div><b>Les trois opérations</b><small>Du signal aux nombres</small></div><button type="button" class="co-formula" aria-pressed="false"><span>Échantillonner, quantifier, coder</span></button></div>
+<div><div><b>Échantillonnage</b><small>Fréquence et durée d’acquisition</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({f_e=\dfrac{1}{T_e}\qquad T_a=\dfrac{N}{f_e}}\)</span></button></div>
+<div><div><b>Pas de quantification</b><small>\(n\) bits, plage \(\Delta U\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({q=\dfrac{\Delta U}{2^n}}\), erreur au plus \(\dfrac q2\)</span></button></div>
+<div><div><b>Débit</b><small>En bits par seconde</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({D=n\,f_e}\)</span></button></div>
+<div><div><b>Spectre après échantillonnage</b><small>Une raie \(f\) au départ</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(f\), \(f_e\pm f\), \(2f_e\pm f\)…</span></button></div>
+<div><div><b>Condition de Nyquist-Shannon</b><small>\(f_{\mathrm{max}}\) : harmoniques comprises</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(f_e&gt;2\,f_{\mathrm{max}}\)</span></button></div>
+<div><div><b>Raie repliée</b><small>Fréquence affichée</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({f_{\mathrm{app}}=|f-k\,f_e|}\), entre 0 et \(f_e/2\)</span></button></div>
+<div><div><b>Filtre anti-repliement</b><small>Type et place</small></div><button type="button" class="co-formula" aria-pressed="false"><span>Un passe-bas, <b>avant</b> l’échantillonneur</span></button></div>
+<div><div><b>Finesse du spectre</b><small>Écart entre deux raies calculées</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\Delta f=\dfrac{1}{T_a}=\dfrac{f_e}{N}}\)</span></button></div>
+<div><div><b>Fuites spectrales</b><small>Cause et remède</small></div><button type="button" class="co-formula" aria-pressed="false"><span>Nombre de périodes non entier. Ajuster ou allonger \(T_a\)</span></button></div>
+<div><div><b>Passe-bas numérique</b><small>Méthode d’Euler, \({T_e\ll\tau}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(s_{n+1}=s_n+\dfrac{T_e}{\tau}(e_n-s_n)\)</span></button></div>
+<div><div><b>Restitution</b><small>Après le CNA</small></div><button type="button" class="co-formula" aria-pressed="false"><span>Un passe-bas, avec \(f_{\mathrm{max}}&lt;f_c&lt;f_e-f_{\mathrm{max}}\)</span></button></div>
+</div>
+<p class="co-traps"><b>Les 3 pièges.</b> \(f_{\mathrm{max}}\) n’est pas la fréquence du fondamental. Une raie repliée ne s’enlève plus après l’échantillonnage. Avec \(N\) fixé, augmenter \(f_e\) rend le spectre moins fin.</p>
+</div>
+
+<div data-course-panel="easy">
+<h2>Exercices faciles</h2><p class="co-muted">Cherche d’abord seul. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>1. Le téléphone et le CD</h3>
+<p>En téléphonie classique, la voix est échantillonnée à 8,0 kHz, sur 8 bits. Sur un CD, le son est échantillonné à 44,1 kHz, sur 16 bits, avec deux voies.</p>
+<ol><li>Quelle est la plus haute fréquence que chaque système peut transmettre ?</li><li>Calcule les deux débits.</li><li>Quelle place prend une minute d’enregistrement dans chaque cas ?</li><li>Pourquoi le CD <span class="co-nowrap">a-t-il</span> choisi une fréquence un peu <span class="co-nowrap">au-dessus</span> de 40 kHz ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Un octet vaut 8 bits. L’oreille entend jusqu’à 20 kHz environ.</p></details>
+<details><summary>Correction</summary><ol><li>\(f_e/2\) : 4,0 kHz pour le téléphone, 22 kHz pour le CD.</li><li>Téléphone : \({8\times8000=64\ \mathrm{kbit/s}}\). CD : \({2\times16\times44100=1{,}41\ \mathrm{Mbit/s}}\).</li><li>Téléphone : \(\dfrac{64\times10^3\times60}{8}=480\ \mathrm{ko}\). CD : \(\dfrac{1{,}41\times10^6\times60}{8}=10{,}6\ \mathrm{Mo}\).</li><li>Pour garder les sons jusqu’à 20 kHz, il faut \(f_e&gt;40\ \mathrm{kHz}\). La petite marge laisse au filtre anti-repliement la place de couper.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>2. Un capteur de température sur Arduino</h3>
+<p>Le CAN d’une carte Arduino Uno travaille sur 10 bits, entre 0 et 5,0 V. On y branche un capteur qui donne 10 mV par degré, entre 0 et 100 °C.</p>
+<ol><li>Calcule le pas de quantification.</li><li>Quel est le plus petit écart de température visible ?</li><li>Combien de bits <span class="co-nowrap">faudrait-il</span> pour voir 0,10 °C ?</li><li>Propose une autre solution, avec un ALI et sans changer de carte.</li></ol></div>
+<div><details><summary>Indice</summary><p>À 100 °C, le capteur ne donne que 1,0 V. On n’utilise qu’une partie de la plage du CAN.</p></details>
+<details><summary>Correction</summary><ol><li>\({q=\dfrac{5{,}0}{2^{10}}=4{,}9\ \mathrm{mV}}\).</li><li>\({\dfrac{4{,}9}{10}=0{,}49\ ^\circ\mathrm C}\).</li><li>Il faut \({q\le1{,}0\ \mathrm{mV}}\), donc \({2^n\ge5000}\). \({2^{12}=4096}\) ne suffit pas : il faut <b>13 bits</b>.</li><li>On amplifie le signal par 5 avant le CAN, avec un non inverseur : \({\dfrac{R_2}{R_1}=4}\). La plage 0 à 1,0 V devient 0 à 5,0 V, et l’écart visible devient \({\dfrac{0{,}49}{5}=0{,}098\ ^\circ\mathrm C}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>3. À quelle fréquence la <span class="co-nowrap">verras-tu</span> ?</h3>
+<p>On échantillonne à \({f_e=10\ \mathrm{kHz}}\), sans filtre anti-repliement. Pour chaque sinusoïde, donne la fréquence de la raie affichée.</p>
+<ol><li>3 kHz</li><li>6 kHz</li><li>9 kHz</li><li>12 kHz</li><li>23 kHz</li></ol></div>
+<div><details><summary>Indice</summary><p>Enlève \(f_e\), ou \(2f_e\), jusqu’à tomber entre −5 kHz et 5 kHz. Puis prends la valeur absolue.</p></details>
+<details><summary>Correction</summary><ol><li><b>3 kHz</b> : la condition de Nyquist-Shannon est respectée.</li><li>\({|6-10|=}\) <b>4 kHz</b>.</li><li>\({|9-10|=}\) <b>1 kHz</b>.</li><li>\({|12-10|=}\) <b>2 kHz</b>.</li><li>\({|23-20|=}\) <b>3 kHz</b> : impossible de la distinguer du premier cas.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>4. Choisir une acquisition</h3>
+<p>Un son contient deux notes très proches, à 440 Hz et 445 Hz, et des harmoniques jusqu’à 5,0 kHz.</p>
+<ol><li>Quelle fréquence d’échantillonnage minimale <span class="co-nowrap">faut-il</span> ?</li><li>Quelle durée minimale <span class="co-nowrap">faut-il</span> pour séparer les deux notes ?</li><li>On choisit \({f_e=12\ \mathrm{kHz}}\) et \({T_a=0{,}50\ \mathrm s}\). Combien d’échantillons cela <span class="co-nowrap">fait-il</span> ? Quelle est la finesse du spectre ?</li><li>L’appareil ne peut garder que 1 000 échantillons. Que <span class="co-nowrap">voit-on</span> avec \({f_e=12\ \mathrm{kHz}}\) ?</li></ol></div>
+<div><details><summary>Indice</summary><p>L’écart entre les deux notes doit être plus grand que \({\Delta f=1/T_a}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({f_e&gt;2\times5{,}0=10\ \mathrm{kHz}}\).</li><li>\(\Delta f&lt;5\ \mathrm{Hz}\), donc \({T_a&gt;\dfrac15=0{,}20\ \mathrm s}\).</li><li>\({N=f_e\,T_a=6000}\), et \({\Delta f=\dfrac{1}{0{,}50}=2{,}0\ \mathrm{Hz}}\).</li><li>\(\Delta f=\dfrac{12000}{1000}=12\ \mathrm{Hz}\) : plus que 5 Hz. Les deux notes se confondent en une seule raie large.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>5. Un filtre numérique à la main</h3>
+<p>On programme \(s_{n+1}=s_n+\dfrac{T_e}{\tau}(e_n-s_n)\) avec \({\tau=1{,}0\ \mathrm{ms}}\) et \({T_e=0{,}10\ \mathrm{ms}}\). L’entrée est un échelon : \({e_n=10\ \mathrm V}\) pour tout \({n\ge0}\), et \({s_0=0}\).</p>
+<ol><li>Simplifie la relation de récurrence.</li><li>Calcule \(s_1\) à \(s_4\).</li><li>Compare \(s_4\) à la sortie d’un vrai filtre RC au même instant.</li><li>On passe à \({T_e=3{,}0\ \mathrm{ms}}\). Calcule \(s_1\) à \(s_4\). Que se <span class="co-nowrap">passe-t-il</span> ?</li></ol></div>
+<div><details><summary>Indice</summary><p>\(s_4\) correspond à \({t=4T_e}\). Pour le filtre RC : \(s(t)=E\left(1-e^{-t/\tau}\right)\).</p></details>
+<details><summary>Correction</summary><ol><li>\({\dfrac{T_e}{\tau}=0{,}10}\), donc \(s_{n+1}=0{,}90\,s_n+1{,}0\).</li><li>1,0 V ; 1,9 V ; 2,71 V ; 3,44 V.</li><li>À \({t=0{,}40\ \mathrm{ms}}\) : \({10\left(1-e^{-0{,}40}\right)=3{,}30\ \mathrm V}\). L’écart est de 4 %. Il diminue si on réduit \(T_e\).</li><li>\({\dfrac{T_e}{\tau}=3{,}0}\), donc \({s_{n+1}=-2\,s_n+30}\) : 30 V ; −30 V ; 90 V ; −150 V. Le calcul <b>diverge</b>, parce que \(T_e&gt;2\tau\).</li></ol></details></div></article>
+</div>
+
+<div data-course-panel="advanced">
+<h2>Exercices avancés</h2><p class="co-muted">Les mêmes idées, avec plus d’étapes. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>6. Un créneau mal échantillonné</h3>
+<p>Un créneau de fréquence 1,0 kHz, entre −1,0 V et +1,0 V, n’a que des harmoniques impaires. Leur amplitude est \({c_n=\dfrac{4}{\pi n}}\), en volts. On l’échantillonne à \({f_e=9{,}0\ \mathrm{kHz}}\), sans filtre.</p>
+<ol><li><span class="co-nowrap">Peut-on</span> respecter la condition de Nyquist-Shannon avec un créneau parfait ?</li><li>Où apparaissent les harmoniques 5, 7 et 9 ?</li><li>On prend \({f_e=10\ \mathrm{kHz}}\). Où apparaissent les harmoniques 7, 9, 11 et 13 ? Pourquoi <span class="co-nowrap">est-ce</span> encore plus trompeur ?</li><li>On prend \({f_e=100\ \mathrm{kHz}}\). Quelle est la première harmonique repliée ? Compare son amplitude au fondamental.</li></ol></div>
+<div><details><summary>Indice</summary><p>L’harmonique \(n\) est à \(n\) kHz. Compare chaque fréquence à \(f_e/2\).</p></details>
+<details><summary>Correction</summary><ol><li>Non. Son spectre ne s’arrête jamais : il n’a pas de \(f_{\mathrm{max}}\).</li><li>\({|5-9|=4\ \mathrm{kHz}}\), \({|7-9|=2\ \mathrm{kHz}}\), \({|9-9|=0}\) : l’harmonique 9 devient une fausse valeur moyenne.</li><li>7 donne 3 kHz ; 9 donne 1 kHz ; 11 donne 1 kHz ; 13 donne 3 kHz. Les raies repliées tombent <b>exactement sur les vraies</b>. Rien ne paraît anormal, mais les amplitudes sont fausses.</li><li>\({f_e/2=50\ \mathrm{kHz}}\), donc c’est l’harmonique 51. Son amplitude est 51 fois plus petite que celle du fondamental, soit 2 %. Le repliement devient discret.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>7. Pourquoi suréchantillonner ?</h3>
+<p>Un lecteur audio restitue un son qui va jusqu’à \({f_{\mathrm{max}}=20\ \mathrm{kHz}}\), avec \({f_e=44{,}1\ \mathrm{kHz}}\). On place un filtre passe-bas après le CNA.</p>
+<ol><li>À quelle fréquence commence la première copie du spectre ?</li><li>On essaie un filtre RC de coupure 20 kHz. Quel est son gain au début de la copie ? Conclus.</li><li>On veut diviser les copies par 100 (−40 dB), avec une coupure à 20 kHz. Avec les asymptotes, quel ordre de filtre <span class="co-nowrap">faut-il</span> ?</li><li>Le lecteur calcule des points intermédiaires pour travailler à \(8f_e\). Où commence maintenant la première copie ? Quel ordre suffit ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Un passe-bas d’ordre \(m\) descend de \(20\,m\) dB par décade. Entre \(f_1\) et \(f_2\), il y a \(\log(f_2/f_1)\) décades.</p></details>
+<details><summary>Correction</summary><ol><li>\({f_e-f_{\mathrm{max}}=24{,}1\ \mathrm{kHz}}\).</li><li>\(G=\dfrac{1}{\sqrt{1+(24{,}1/20)^2}}=0{,}64\). La copie passe presque entière, alors que le son à 20 kHz est déjà réduit à 0,71. Ce filtre ne convient pas.</li><li>\({\log\dfrac{24{,}1}{20}=0{,}081}\) décade. Il faut \({20\,m\times0{,}081\ge40}\), donc \({m\ge24{,}7}\) : un filtre d’ordre 25, irréaliste.</li><li>\({8f_e=353\ \mathrm{kHz}}\), donc la copie commence à \({8f_e-f_{\mathrm{max}}=333\ \mathrm{kHz}}\). \({\log\dfrac{333}{20}=1{,}22}\) décade, donc \({m\ge1{,}6}\) : l’ordre <b>2</b> suffit. On remplace un filtre impossible par un peu de calcul.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>8. Le gain d’un filtre numérique</h3>
+<p>On étudie \(s_{n+1}=s_n+a\,(e_n-s_n)\), avec \({a=\dfrac{T_e}{\tau}=0{,}10}\). L’entrée est une sinusoïde de pulsation \(\omega\). En complexes : \({\underline e_n=E\,e^{jn\omega T_e}}\) et \({\underline s_n=\underline S\,e^{jn\omega T_e}}\).</p>
+<ol><li>Montre que\[\underline H=\frac{\underline S}{E}=\frac{a}{e^{j\omega T_e}-1+a}\]</li><li>Que devient \(\underline H\) si \({\omega T_e\ll1}\) ? Reconnais le filtre.</li><li>Calcule le gain à \({f=f_e/2}\). <span class="co-nowrap">Compare-le</span> à celui du filtre RC.</li><li>Calcule le gain à \({f=f_e}\). Quelle limite de l’échantillonnage <span class="co-nowrap">retrouves-tu</span> ?</li></ol></div>
+<div><details><summary>Indice</summary><p>\({\underline s_{n+1}=e^{j\omega T_e}\,\underline s_n}\). Pour \(x\) petit, \({e^{jx}\approx1+jx}\). À \({f=f_e/2}\), \({\omega T_e=\pi}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({e^{j\omega T_e}\,\underline S=\underline S+a\,(E-\underline S)}\), donc \({\underline S\left(e^{j\omega T_e}-1+a\right)=a\,E}\).</li><li>\({\underline H\approx\dfrac{a}{a+j\omega T_e}=\dfrac{1}{1+j\omega\tau}}\) : le passe-bas du premier ordre, comme prévu.</li><li>\({e^{j\pi}=-1}\), donc \({G=\dfrac{a}{2-a}=0{,}053}\). Pour le RC : \({\omega\tau=\dfrac{\pi}{a}=31}\), donc \({G=0{,}032}\). Les deux filtres diffèrent dès qu’on approche de \(f_e/2\).</li><li>\({e^{2j\pi}=1}\), donc \({G=1}\). Un signal à \(f_e\) passe comme un signal continu. C’est le <b>repliement</b> : après échantillonnage, \(f_e\) et 0 ne se distinguent plus. Il faut donc un filtre analogique avant le CAN.</li></ol></details></div></article>
+</div>

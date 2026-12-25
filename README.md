@@ -10,6 +10,7 @@ Study workspace for Moroccan CPGE students: subjects and chapters, tasks, calend
 | Path | What it is |
 | --- | --- |
 | `dist/` | The site itself: plain HTML, CSS and JavaScript, no build step. What is in `dist/` is what gets served. |
+| `dist/cours/` | Course files: one HTML file per chapter, opened from Matières by `dist/course.js`, and the English PDF worksheets. |
 | `supabase/migrations/` | Every database migration, in order. |
 | `supabase/functions/prepago-ai-tutor/` | Source of the AI tutor Edge Function. |
 | `tests/qa/` | Local checks that run the site against a stand-in backend. |
@@ -34,11 +35,20 @@ Logging in from a local address talks to the real Supabase project.
 npm test
 ```
 
-This opens every public page, the login, sign-up and activation screens and every workspace page on desktop and phone, and fails on any missing file or script error. It then runs the behaviour checks in `tests/qa/flows.py` (code journey, loading) `tests/qa/home.py` (Accueil dashboard, CNC countdown) `tests/qa/pages.py` (Concentration, Calendrier, Matières and Annales CNC: shared look and navigation) `tests/qa/landing.py` (public home page: product tour video, XP section) `tests/qa/colle.py` (Colle: solo, duo on two phones, question submission, moderation, upgrade screen) `tests/qa/epreuve.py` (Mode Épreuve: full-screen exam, barème, Mes épreuves) and `tests/qa/prepa.py` (prépa picker at sign-up and in Mon compte). No network and no real accounts are used. It needs Python with Playwright and a Chromium build.
+This opens every public page, the login, sign-up and activation screens and every workspace page on desktop and phone, and fails on any missing file or script error. It then runs the behaviour checks in `tests/qa/flows.py` (code journey, loading) `tests/qa/home.py` (Accueil dashboard, CNC countdown) `tests/qa/pages.py` (Concentration, Calendrier, Matières and Annales CNC: shared look and navigation) `tests/qa/course.py` (chapter courses: steps and XP, formulas, figures, Back button, every screen size) `tests/qa/landing.py` (public home page: product tour video, XP section) `tests/qa/colle.py` (Colle: solo, duo on two phones, question submission, moderation, upgrade screen) `tests/qa/epreuve.py` (Mode Épreuve: full-screen exam, barème, Mes épreuves) and `tests/qa/prepa.py` (prépa picker at sign-up and in Mon compte). No network and no real accounts are used. It needs Python with Playwright and a Chromium build.
 
 ## Publish
 
 Pushing to `main` runs the "Publish site" workflow, which copies `dist/` to the `gh-pages` branch. GitHub Pages serves that branch at the address in `dist/CNAME`.
+
+## Add a chapter's course
+
+1. Copy `dist/cours/physique/regime-transitoire.html` and write the new chapter in it. It has four parts: `course`, `summary`, `easy` and `advanced`. Text is plain HTML, formulas are LaTeX between `\( \)` or `\[ \]`, figures are SVG.
+2. In `dist/course.js`, add a line to `COURSES` with the chapter's key from `dist/cpge-catalog.js`. Without that line, students see nothing.
+3. Run `python3 tests/qa/course.py`.
+4. After a correction, raise the number after `?v=` on that line, so that students get the new text straight away.
+
+This repository and everything in `dist/` are public. Paid chapters must not be stored here.
 
 ## How the page loads
 

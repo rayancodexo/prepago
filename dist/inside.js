@@ -102,6 +102,13 @@
     </div>`;
   }
 
+  /* Chapters with their own course (course.js) open it from the list. */
+  function courseLink(subject, chapter) {
+    const courses = window.PrepagoCourse;
+    if (!courses?.has(chapter)) return '';
+    return `<span class="in-course"><button type="button" data-course-open="${esc(chapter.id)}" data-subject-id="${esc(subject.id)}" aria-label="Ouvrir le cours : ${esc(chapter.name)}">${icon('book', 16)}Ouvrir le cours</button><small>avec ${courses.extra(chapter)}</small></span>`;
+  }
+
   function chapterRow(subject, chapter) {
     const open = openChapter === chapter.id, level = subjectOrganization.isLevel(chapter.studyLevel);
     const unsorted = !level || (subjectOrganization.isPhysics(subject) && !subjectOrganization.isTheme(chapter.physicsTheme));
@@ -109,7 +116,7 @@
     const line = [chapter.done ? `Maîtrisé${chapter.completedAt ? ` le ${formatShort(chapter.completedAt)}` : ''}` : started ? `Prochaine étape : <b>${stepLeft(chapter)}</b>` : '', chapter.notes ? 'Notes enregistrées' : ''].filter(Boolean).join(' · ');
     return `<article class="in-chapter${open ? ' is-open' : ''}${chapter.done ? ' is-done' : ''}" data-chapter-card="${esc(chapter.id)}">
       <div class="in-chapter-main">
-        <button type="button" class="in-chapter-title" data-in-chapter="${esc(chapter.id)}" aria-expanded="${open}"><strong>${esc(chapter.name)}</strong>${line ? `<small>${line}</small>` : ''}</button>
+        <div class="in-chapter-name"><button type="button" class="in-chapter-title" data-in-chapter="${esc(chapter.id)}" aria-expanded="${open}"><strong>${esc(chapter.name)}</strong>${line ? `<small>${line}</small>` : ''}</button>${courseLink(subject, chapter)}</div>
         ${stepButtons(subject, chapter)}
         <button type="button" class="in-study" data-connected-chapter="${esc(chapter.id)}">${icon('play', 14, true)}${chapter.done ? 'Réviser' : started ? 'Continuer' : 'Commencer'}</button>
         <button type="button" class="in-more" data-in-chapter="${esc(chapter.id)}" aria-expanded="${open}" aria-label="Notes et détails : ${esc(chapter.name)}">${icon('down', 20)}</button>
@@ -215,6 +222,7 @@
     ensureLearningModel();
     const subject = state.subjects.find(item => item.id === learningSubjectId);
     if (learningSubjectId && !subject) resetLearningSelection();
+    if (window.PrepagoCourse?.show(subject)) return;
     $('#page').innerHTML = subject ? subjectPage(subject) : subjectsPage();
     if (!subject) { openChapter = null; chapterQuery = ''; return; }
     filterChapters();

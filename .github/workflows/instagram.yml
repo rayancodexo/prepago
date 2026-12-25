@@ -1,0 +1,54 @@
+name: Prepago Instagram
+on:
+  schedule:
+    - cron: '13,43 * * * *'
+  push:
+    branches: [main]
+    paths: ['instagram/**', 'dist/instagram/**', '.github/workflows/instagram.yml']
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Validate only, verify the account, or publish the next due post'
+        type: choice
+        options: [validate, check, publish]
+        default: validate
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    if: github.repository == 'rayancodexo/prepago' && github.ref == 'refs/heads/main' && (github.event_name != 'schedule' || vars.IG_AUTOPUBLISH == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m unittest discover -s instagram
+          python3 instagram/publish.py validate
+
+  publisher:
+    needs: test
+    if: github.event_name == 'schedule' || inputs.mode == 'publish' || inputs.mode == 'check'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    concurrency:
+      group: prepago-instagram
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Check account or process one due post
+        env:
+          MODE: ${{ inputs.mode || 'publish' }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+          IG_LOGIN: ${{ vars.IG_LOGIN }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 instagram/publish.py "$MODE"

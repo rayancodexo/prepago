@@ -34,7 +34,23 @@
     'psi:spe:physics:dcc8e69cdc': { file: '/cours/physique/electronique-numerique.html?v=1', extra: 'fiche et 8 exos corrigés' },
     'psi:spe:physics:69af114a65': { file: '/cours/physique/modulation-amplitude.html?v=1', extra: 'fiche et 8 exos corrigés' },
     'psi:spe:physics:94027aa729': { file: '/cours/physique/conduction-thermique.html?v=1', extra: 'fiche et 8 exos corrigés' },
-    'psi:spe:physics:a3e32fd4fd': { file: '/cours/physique/diffusion-particules.html?v=1', extra: 'fiche et 8 exos corrigés' }
+    'psi:spe:physics:a3e32fd4fd': { file: '/cours/physique/diffusion-particules.html?v=1', extra: 'fiche et 8 exos corrigés' },
+    'psi:spe:physics:609ea0d7cb': { file: '/cours/physique/transport-charge.html?v=1', extra: 'fiche et 8 exos corrigés' },
+    'psi:spe:physics:ea34a973ae': { file: '/cours/physique/condensateur.html?v=1', extra: 'fiche et 8 exos corrigés' },
+    'psi:spe:physics:cedf432ead': { file: '/cours/physique/equations-maxwell.html?v=1', extra: 'fiche et 8 exos corrigés' },
+    'psi:spe:physics:6194442399': { file: '/cours/physique/forces-laplace.html?v=1', extra: 'fiche et 8 exos corrigés' },
+    'psi:spe:physics:5964538735': { file: '/cours/physique/induction.html?v=1', extra: 'fiche et 8 exos corrigés' },
+    'psi:spe:physics:1c80ab20a4': { file: '/cours/physique/milieux-ferromagnetiques.html?v=1', extra: 'fiche et 8 exos corrigés' },
+    'psi:spe:physics:2f37e7d306': { file: '/cours/physique/conversion-statique.html?v=1', extra: 'fiche et 8 exos corrigés' },
+    'psi:spe:physics:08391cc37e': { file: '/cours/physique/conversion-electromecanique.html?v=1', extra: 'fiche et 8 exos corrigés' },
+    'psi:spe:physics:df06ea3866': { file: '/cours/physique/conversion-electronique.html?v=1', extra: 'fiche et 8 exos corrigés' },
+    'psi:spe:physics:b7a0dc3f7a': { file: '/cours/physique/propagation-non-dispersive.html?v=1', extra: 'fiche et 8 exos corrigés' },
+    'psi:spe:physics:4f52c91dea': { file: '/cours/physique/ondes-sonores.html?v=1', extra: 'fiche et 8 exos corrigés' },
+    'psi:spe:physics:91ad30dcbb': { file: '/cours/physique/ondes-em-vide.html?v=1', extra: 'fiche et 8 exos corrigés' },
+    'psi:spe:physics:ef3caae59e': { file: '/cours/physique/propagation-dispersive.html?v=1', extra: 'fiche et 8 exos corrigés' },
+    'psi:spe:physics:8a8b9e51e4': { file: '/cours/physique/interferences.html?v=1', extra: 'fiche et 8 exos corrigés' },
+    'psi:spe:physics:26366ffaf8': { file: '/cours/physique/reseau-plan.html?v=1', extra: 'fiche et 8 exos corrigés' },
+    'psi:spe:physics:831c19c31a': { file: '/cours/physique/mesures-incertitudes.html?v=1', extra: 'fiche et 8 exos corrigés' }
   };
   const PARTS = {
     course: { tab: 'Cours', todo: 'J’ai fini le cours', done: 'Cours terminé', next: 'le résumé' },
@@ -549,7 +565,259 @@
         lab.querySelector('[data-plot=power]').innerHTML = `<path class="ax" d="M40 16V256H292"/>${[.2, .4, .6].map(p => `<path class="ax" style="stroke:#D5DCE7" d="M40 ${sy(p)}H290"/>${word(290, sy(p) - 5, `${Math.round(p * 100)} %`, 'text-anchor="end"')}`).join('')}${word(sx(1 / 3), 278, '1/3', 'text-anchor="middle"')}${word(sx(1), 278, '1', 'text-anchor="middle"')}<path class="dash" d="M${sx(1 / 3)} 256V${sy(16 / 27).toFixed(1)}"/><path class="curve" d="${curve(80, p => [sx(p), sy(share(p))])}"/>${point(sx(x), sy(share(x)))}`;
         return `v2/v1 = ${fr(Number(x.toFixed(2)))} · ${Math.round(100 * share(x))} % du vent`;
       });
-    }
+    },
+
+    /* Drude model: drift speed after the field (0.10 V/m, copper) is switched on, and one electron followed for 200 fs with and without the field. The drift of the path is hugely exaggerated. */
+    drudeDerive(lab) {
+      const SEED = 1032408, SPAN = 200, SPEED = 1.05, PUSH = .011, draws = [];
+      for (let i = 0, seed = SEED; i < 120; i++) {
+        const next = () => { seed = seed * 16807 % 2147483647; return seed / 2147483647; };
+        draws.push([-Math.log(next()), 2 * Math.PI * next()]);
+      }
+      const walk = (tau, push) => {
+        const at = [[START[0], START[1]]], hits = [];
+        for (let i = 0, t = 0, [x, y] = START; t < SPAN && i < draws.length; i++) {
+          const flight = Math.min(draws[i][0] * tau, SPAN - t), vx = SPEED * Math.cos(draws[i][1]), vy = SPEED * Math.sin(draws[i][1]);
+          for (let k = 1; k <= 6; k++) { const s = flight * k / 6; at.push([x + vx * s - push * s * s / 2, y + vy * s]); }
+          [x, y] = at[at.length - 1]; t += flight;
+          if (t < SPAN) hits.push([x, y]);
+        }
+        return { at, hits, end: at[at.length - 1] };
+      };
+      const START = [205, 170], line = at => `M${at.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L')}`;
+      slide(lab, tau => {
+        const limit = .01759 * tau, tx = t => 52 + t * 1.4, ty = v => 256 - v * 232, speed = t => limit * (1 - Math.exp(-t / tau));
+        lab.querySelector('[data-plot=speed]').innerHTML = `<path class="ax" style="stroke:#D5DCE7" d="M52 ${ty(.5)}H402"/><path class="ax" d="M52 14V256H410"/>${word(44, ty(.5) + 5, '0,5', 'text-anchor="end"')}${word(44, 262, '0', 'text-anchor="end"')}${word(60, 24, 'v en mm/s')}${word(402, 280, '250 fs', 'text-anchor="end"')}<path class="dash" d="M52 ${ty(limit).toFixed(1)}H402M${tx(tau).toFixed(1)} ${ty(speed(tau)).toFixed(1)}V256"/><path class="curve" d="${curve(200, p => [tx(p * 250), ty(speed(p * 250))])}"/>${point(tx(tau), ty(speed(tau)))}${label(tx(tau) - 5, 280, 'τ', 20)}`;
+        const free = walk(tau, 0), pushed = walk(tau, PUSH), dot = ([x, y]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="#121E35"/>`;
+        lab.querySelector('[data-plot=path]').innerHTML = `${arrow(200, 24, 268, 24, BLUE)}${label(276, 31, 'E', 20)}<path class="dash" d="${line(free.at)}"/><path class="curve is-thin" d="${line(pushed.at)}"/>${pushed.hits.map(dot).join('')}<circle cx="${START[0]}" cy="${START[1]}" r="6" fill="#fff" stroke="#121E35" stroke-width="2"/><circle cx="${free.end[0].toFixed(1)}" cy="${free.end[1].toFixed(1)}" r="6" fill="#7F8DA6"/>${point(...pushed.end)}`;
+        return `τ = ${tau} fs · v = ${fr(limit.toFixed(2))} mm/s`;
+      });
+    },
+
+    /* Plane capacitor (200 cm2, 500 V at 2 mm): the gap changes, with the charge kept (left) or the voltage kept (right). One arrow per drawn charge. */
+    condoPlaques(lab) {
+      const GAPS = [1, 1.5, 2, 3, 4, 6], sx = e => 40 + e * 40, sy = w => 256 - w * 72, times = r => r > 1 ? `× ${fr(+r.toFixed(2))}` : `÷ ${fr(+(1 / r).toFixed(2))}`;
+      slide(lab, index => {
+        const e = GAPS[index], top = 246 - 29 * e, C = 177 / e;
+        const plates = (left, count, colour, title, under) => {
+          const xs = Array.from({ length: count }, (_, i) => left + (i + .5) * 168 / count), sign = (x, y, plus) => `<path d="M${(x - 4).toFixed(1)} ${y}h8${plus ? `M${x.toFixed(1)} ${y - 4}v8` : ''}" style="fill:none;stroke:${colour};stroke-width:2"/>`;
+          return `${word(left + 84, 20, title, 'text-anchor="middle" font-weight="700"')}<path class="w" style="stroke-width:5" d="M${left} ${top}H${left + 168}M${left} 246H${left + 168}"/>${xs.map(x => sign(x, top - 11, true) + sign(x, 258, false) + arrow(x, top + 5, x, 240, colour, 2)).join('')}${word(left + 84, 288, under, 'text-anchor="middle"')}`;
+        };
+        lab.querySelector('[data-plot=plates]').innerHTML = plates(22, 6, 'var(--tone)', 'Q fixée', `U = ${250 * e} V`) + plates(230, 12 / e, BLUE, 'U fixée', 'U = 500 V');
+        lab.querySelector('[data-plot=energy]').innerHTML = `<path class="ax" d="M40 16V256H292"/>${[1, 2, 3].map(w => `<path class="ax" style="stroke:#D5DCE7" d="M40 ${sy(w)}H290"/>${word(32, sy(w) + 5, `× ${w}`, 'text-anchor="end"')}`).join('')}${[2, 4, 6].map(v => word(sx(v), 278, `${v} mm`, 'text-anchor="middle"')).join('')}<path class="curve" d="${curve(40, p => [sx(1 + 5 * p), sy((1 + 5 * p) / 2)])}"/><path class="curve" style="stroke:${BLUE}" d="${curve(80, p => [sx(1 + 5 * p), sy(2 / (1 + 5 * p))])}"/>${word(204, 92, 'Q fixée', 'text-anchor="end"')}${word(286, 208, 'U fixée', 'text-anchor="end"')}${point(sx(e), sy(e / 2))}${point(sx(e), sy(2 / e)).replace('var(--tone)', BLUE)}`;
+        return `e = ${fr(e)} mm, C = ${Math.round(C)} pF · énergie ${e === 2 ? 'de départ' : `${times(e / 2)} (Q) ou ${times(2 / e)} (U)`}`;
+      });
+    },
+
+    /* Skin effect in copper: current density against depth for a chosen frequency, and the skin depth against frequency. */
+maxwellPeau(lab) {
+  const STEPS = [[50, '50 Hz'], [100, '100 Hz'], [200, '200 Hz'], [500, '500 Hz'], [1e3, '1 kHz'], [2e3, '2 kHz'], [5e3, '5 kHz'], [1e4, '10 kHz'], [2e4, '20 kHz'], [5e4, '50 kHz'], [1e5, '100 kHz']];
+  const depth = f => 1e3 * Math.sqrt(2 / (4e-7 * Math.PI * 5.9e7 * 2 * Math.PI * f));
+  slide(lab, index => {
+    const [f, name] = STEPS[index], d = depth(f), tx = x => 52 + x * 34.4, ty = y => 224 - y * 180, fx = v => 58 + (Math.log10(v) - 1.5) * 60, fy = v => 156 - Math.log10(v) * 92;
+    const wave = curve(600, p => [tx(10 * p), ty(Math.exp(-10 * p / d) * Math.cos(10 * p / d))]), top = curve(600, p => [tx(10 * p), ty(Math.exp(-10 * p / d))]);
+    lab.querySelector('[data-plot=profile]').innerHTML = `<rect x="52" y="16" width="344" height="246" fill="#F6E3B8" opacity=".45"/><path d="${top}V224H52Z" fill="var(--tone)" opacity=".14"/><path class="ax" d="M52 16V262M52 224H410"/>${word(44, ty(1) + 5, '100 %', 'text-anchor="end" textLength="40"')}${word(44, ty(1 / Math.E) + 5, '37 %', 'text-anchor="end"')}${word(44, 229, '0', 'text-anchor="end"')}<path class="dash" d="M52 ${ty(1 / Math.E).toFixed(1)}H${tx(d).toFixed(1)}V224"/><path d="${wave}" style="fill:none;stroke:${BLUE};stroke-width:2.4"/><path class="curve" d="${top}"/>${point(tx(d), ty(1 / Math.E))}${label(tx(d) + 12, ty(1 / Math.E) - 8, 'δ', 20)}${word(52, 284, '0')}${word(396, 284, '10 mm', 'text-anchor="end"')}${word(224, 284, '5 mm', 'text-anchor="middle"')}`;
+    lab.querySelector('[data-plot=depth]').innerHTML = `${[[10, '10 mm'], [1, '1 mm'], [.1, '0,1 mm']].map(([v, t]) => `<path class="ax" style="stroke:#D5DCE7" d="M58 ${fy(v)}H290"/>${word(64, fy(v) - 5, t)}`).join('')}<path class="ax" d="M58 16V262H292"/>${[[100, '100 Hz'], [1e4, '10 kHz']].map(([v, t]) => word(fx(v), 284, t, 'text-anchor="middle"')).join('')}${label(30, 32, 'δ', 20)}<path class="curve" d="${curve(20, p => { const v = 50 * 2000 ** p; return [fx(v), fy(depth(v))]; })}"/>${point(fx(f), fy(d))}`;
+    return `${name} · δ = ${fr(d.toFixed(d < 1 ? 2 : 1))} mm`;
+  });
+},
+
+    /* Rectangular loop seen along its axis in a uniform field: forces, torque and potential energy for a chosen angle. */
+    laplaceSpire(lab) {
+      slide(lab, angle => {
+        const rad = angle * Math.PI / 180, c = Math.cos(rad), s = Math.sin(rad), torque = Math.abs(angle) === 180 ? 0 : -s, ink = '#121E35';
+        const ox = 220, oy = 150, half = 72, px = ox - half * s, py = oy - half * c, qx = ox + half * s, qy = oy + half * c;
+        const wire = (x, y, d) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" style="fill:#fff;stroke:${ink};stroke-width:2"/>${d ? `<path d="M${(x - 5.5).toFixed(1)} ${(y - 5.5).toFixed(1)}l11 11m0 -11l-11 11" style="fill:none;stroke:${ink};stroke-width:2"/>` : `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="${ink}"/>`}`;
+        const turn = Math.abs(torque) < .01 ? '' : (() => {
+          const way = Math.sign(torque), r = 128, from = rad + way * .12, to = rad + way * (.12 + .5 * Math.abs(torque)), at = a => [ox + r * Math.cos(a), oy - r * Math.sin(a)], [x, y] = at(to), tilt = Math.atan2(-way * Math.sin(to), way * Math.cos(to)) * 180 / Math.PI;
+          return `<path d="${curve(30, p => at(from + (to - from) * p))}" style="fill:none;stroke:var(--tone);stroke-width:3"/><path d="M-6 9L0 0L6 9" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${tilt.toFixed(1)})" style="fill:none;stroke:var(--tone);stroke-width:3"/>`;
+        })();
+        lab.querySelector('[data-plot=loop]').innerHTML = `${[50, 150, 250].map(y => arrow(14, y, 60, y, BLUE, 2.4)).join('')}<text class="it" x="26" y="38" font-size="20" style="fill:${BLUE}">B</text><path class="dash" d="M${ox} ${oy}H400"/><path class="w" style="stroke-width:4" d="M${px.toFixed(1)} ${py.toFixed(1)}L${qx.toFixed(1)} ${qy.toFixed(1)}"/>${arrow(ox, oy, ox + 88 * c, oy - 88 * s, ink, 2.8)}${label(ox + 104 * c - 7, oy - 104 * s + 6, 'm', 20)}${arrow(px, py, px, py - 54)}${arrow(qx, qy, qx, qy + 54)}${wire(px, py, false)}${wire(qx, qy, true)}<circle cx="${ox}" cy="${oy}" r="4" fill="${ink}"/>${turn}`;
+        const gx = a => 150 + a * .72, gy = e => 146 - e * 98;
+        lab.querySelector('[data-plot=curves]').innerHTML = `<path class="ax" d="M20 146H290M150 262V24"/>${word(gx(-180), 284, '−180°', 'text-anchor="middle"')}${word(150, 284, '0', 'text-anchor="middle"')}${word(gx(180) - 4, 284, '180°', 'text-anchor="middle"')}<path class="dash" style="stroke:${BLUE};stroke-width:2.4" d="${curve(90, p => [gx(-180 + 360 * p), gy(-Math.sin((2 * p - 1) * Math.PI))])}"/><path class="curve" d="${curve(90, p => [gx(-180 + 360 * p), gy(-Math.cos((2 * p - 1) * Math.PI))])}"/><path class="dash" d="M${gx(angle).toFixed(1)} ${gy(-c).toFixed(1)}V${gy(torque).toFixed(1)}"/><circle cx="${gx(angle).toFixed(1)}" cy="${gy(torque).toFixed(1)}" r="5.5" fill="${BLUE}"/>${point(gx(angle), gy(-c))}`;
+        const state = !angle ? 'équilibre stable' : Math.abs(angle) === 180 ? 'équilibre instable' : `Γ = ${fr(torque.toFixed(2)).replace(/^(?=\d)/, '+')} mB, retour vers 0°`;
+        return `θ = ${fr(angle)}° · ${state}`;
+      });
+    },
+
+    /* Laplace rails, bar pulled by a constant force (F = 0.10 N, a = 0.20 m, m = 50 g, R = 0.50 ohm): speed and induced current for a chosen B. */
+inductionRails(lab) {
+  const F = .1, a = .2, m = .05, R = .5, T = 5, tx = t => 52 + t * 68, ty = v => 256 - v * 22, sx = t => 46 + t * 46, sy = i => 44 - i * 180;
+  slide(lab, tenths => {
+    const B = tenths / 10, k = B * a, top = B ? F * R / (k * k) : Infinity, tau = B ? m * R / (k * k) : Infinity;
+    const speed = t => B ? top * (1 - Math.exp(-t / tau)) : F * t / m, current = t => -k * speed(t) / R, last = B ? -F / k : 0;
+    lab.querySelector('[data-plot=speed]').innerHTML = `<path class="ax" d="M52 16V256H412"/>${label(60, 26, 'v')}${label(398, 246, 't')}${[5, 10].map(v => `<path class="ax" style="stroke:#D5DCE7" d="M52 ${ty(v)}H392"/>${word(46, ty(v) + 5, v, 'text-anchor="end"')}`).join('')}${word(76, 26, 'en m/s')}${word(tx(5), 280, '5 s', 'text-anchor="middle"')}${top <= 10 ? `<path class="dash" d="M52 ${ty(top).toFixed(1)}H392"/>` : ''}<path class="curve" d="${curve(100, p => [tx(p * T), ty(speed(p * T))])}"/>`;
+    lab.querySelector('[data-plot=current]').innerHTML = `<path class="ax" d="M46 16V270M46 44H292"/>${label(54, 264, 'i')}${word(sx(5), 32, '5 s', 'text-anchor="middle"')}${word(38, 49, '0', 'text-anchor="end"')}<path class="ax" style="stroke:#D5DCE7" d="M46 ${sy(-1)}H280"/>${word(42, sy(-1) + 5, '−1 A', 'text-anchor="end"')}${B && last >= -1.2 ? `<path class="dash" d="M46 ${sy(last).toFixed(1)}H280"/>` : ''}<path class="curve" d="${curve(100, p => [sx(p * T), sy(current(p * T))])}"/>`;
+    return B ? `B = ${fr(B.toFixed(1))} T · vitesse limite ${fr(top < 10 ? (top + 1e-9).toFixed(1) : Math.round(top))} m/s` : 'B = 0 · pas de courant, pas de frein';
+  });
+},
+
+    /* Magnetic circuit with an air gap: N = 100, I = 1 A, l = 50 cm, µr = 5000, S = 10 cm². Field lines, and L against the gap e. */
+    ferroEntrefer(lab) {
+      const field = e => .04 * Math.PI / (e + .1), henry = e => 100 * field(e); // e in mm, B in T, L in mH
+      slide(lab, tenths => {
+        const e = tenths / 10, B = field(e), L = henry(e), half = e * 32, n = Math.max(1, Math.round(8 * B / field(0))), sx = x => 44 + x * 236, sy = y => 256 - y * 1.7;
+        const top = 150 - half, bottom = 150 + half, iron = 'fill:#D5DCE7;stroke:#121E35;stroke-width:2';
+        let lines = '';
+        for (let i = 0; i < n; i++) {
+          const d = 52 * (i + 1) / (n + 1);
+          lines += `<path d="M${90 + d} ${30 + d}H${370 - d}V${270 - d}H${90 + d}Z" style="fill:none;stroke:${BLUE};stroke-width:2"/>`;
+        }
+        const mid = 52 * (Math.floor((n - 1) / 2) + 1) / (n + 1), coil = [96, 120, 144, 168, 192].map(y => `<path class="v" style="stroke-width:4" d="M84 ${y + 6}L148 ${y - 6}"/>`).join('');
+        lab.querySelector('[data-plot=circuit]').innerHTML = `<path style="${iron}" d="M90 30H370V${top}H318V82H142V218H318V${bottom}H370V270H90Z"/>${e ? '' : '<path d="M319 150H369" style="stroke:#D5DCE7;stroke-width:4"/>'}
+          ${lines}${coil}${arrow(236, 30 + mid, 244, 30 + mid, BLUE, 3)}${arrow(244, 270 - mid, 236, 270 - mid, BLUE, 3)}
+          <path class="v" d="M30 102H84M84 198H30"/>${arrow(40, 102, 60, 102, 'var(--tone)', 2.4)}${label(38, 88, 'I')}${label(38, 156, 'N')}
+          ${e ? `${arrow(388, half < 12 ? top - 26 : 150, 388, top, '#55637A', 1.6)}${arrow(388, half < 12 ? bottom + 26 : 150, 388, bottom, '#55637A', 1.6)}${label(400, 155, 'e')}` : ''}`;
+        lab.querySelector('[data-plot=inductance]').innerHTML = `<path class="ax" d="M44 16V256H292"/>${[50, 100].map(y => `<path class="ax" style="stroke:#D5DCE7" d="M44 ${sy(y)}H290"/>${word(38, sy(y) + 5, y, 'text-anchor="end"')}`).join('')}${label(52, 28, 'L')}${word(68, 28, '(mH)')}${word(44, 278, '0', 'text-anchor="middle"')}${word(sx(.5), 278, '0,5', 'text-anchor="middle"')}${word(292, 278, '1 mm', 'text-anchor="end"')}<path class="curve" d="${curve(100, p => [sx(p), sy(henry(p))])}"/>${point(sx(e), sy(L))}`;
+        return `e = ${fr(e)} mm · B = ${fr(B.toFixed(2))} T · L = ${Math.round(L)} mH`;
+      });
+    },
+
+    /* Power line: 20 MW delivered through 10 ohms. Losses against the voltage at the end of the line. */
+convStatLigne(lab) {
+      const VOLTS = [20, 30, 40, 60, 90, 120, 150, 225], P = 20, r = 10, amps = U => P * 1e3 / U, lost = U => r * amps(U) ** 2 / 1e6;
+      const sx = U => 48 + U * 1.52, sy = p => 256 - p * 22, h = p => p * 6.8;
+      slide(lab, index => {
+        const U = VOLTS[index], I = amps(U), J = lost(U), sent = 256 - h(P + J);
+        lab.querySelector('[data-plot=loss]').innerHTML = `<path class="ax" d="M48 16V256H410"/>${[5, 10].map(p => `<path class="ax" style="stroke:#D5DCE7" d="M48 ${sy(p)}H404"/>${word(40, sy(p) + 5, p, 'text-anchor="end"')}`).join('')}${word(58, 26, 'pertes (MW)')}${[60, 150, 225].map(u => word(sx(u), 280, u === 225 ? '225 kV' : u, 'text-anchor="middle"')).join('')}${label(330, 238, 'U')}<path class="curve" d="${curve(200, p => { const u = 20 + 205 * p; return [sx(u), sy(lost(u))]; })}"/><path class="dash" d="M${sx(U).toFixed(1)} 256V${sy(J).toFixed(1)}"/>${point(sx(U), sy(J))}`;
+        lab.querySelector('[data-plot=power]').innerHTML = `<rect x="50" y="${(256 - h(P)).toFixed(1)}" width="80" height="${h(P)}" fill="#C9D8F8"/><rect x="50" y="${sent.toFixed(1)}" width="80" height="${h(J).toFixed(1)}" fill="var(--tone)"/><rect x="180" y="${(256 - h(P)).toFixed(1)}" width="80" height="${h(P)}" fill="#C9D8F8"/><path class="ax" d="M20 256H290"/>${word(90, 280, 'envoyée', 'text-anchor="middle"')}${word(220, 280, 'reçue', 'text-anchor="middle"')}${word(90, (sent - 9).toFixed(1), `${fr((P + J).toFixed(1))} MW`, 'text-anchor="middle"')}${word(220, (247 - h(P)).toFixed(1), '20 MW', 'text-anchor="middle"')}`;
+        return `U = ${U} kV · ${Math.round(I)} A · pertes ${J < .995 ? `${Math.round(J * 1e3)} kW` : `${fr(J.toFixed(1))} MW`}`;
+      });
+    },
+
+    /* Synchronous machine: torque against the angle between the two fields, with the load line. Past the maximum torque, no equilibrium. */
+    electromecaAngle(lab) {
+      const tx = a => 210 + a * 1.02, ty = g => 146 - g * 92, G = `<tspan font-style="normal" font-family="KaTeX_Main">Γ</tspan>`;
+      slide(lab, percent => {
+        const g = percent / 100, held = Math.abs(g) <= 1, a = held ? Math.asin(g) * 180 / Math.PI : 0, twin = (g < 0 ? -180 : 180) - a;
+        const spots = !held ? '' : `${percent && Math.abs(g) < 1 ? `<circle cx="${tx(twin).toFixed(1)}" cy="${ty(g).toFixed(1)}" r="6.5" style="fill:#fff;stroke:#121E35;stroke-width:2.4"/>` : ''}${point(tx(a), ty(g))}`;
+        lab.querySelector('[data-plot=torque]').innerHTML = `<rect x="${tx(-90)}" y="30" width="${tx(90) - tx(-90)}" height="232" style="fill:var(--tone-bg)"/><path class="ax" d="M14 146H408M210 262V18"/><path class="curve" d="${curve(160, p => { const x = -180 + 360 * p; return [tx(x), ty(Math.sin(x * Math.PI / 180))]; })}"/><path d="M20 ${ty(g).toFixed(1)}H400" style="fill:none;stroke:${BLUE};stroke-width:2.4;stroke-dasharray:8 6"/>${spots}${label(218, 24, G)}${label(396, 170, 'α')}${word(tx(-90), 284, '−90°', 'text-anchor="middle"')}${word(tx(90), 284, '90°', 'text-anchor="middle"')}${word(210, 284, 'zone stable', 'text-anchor="middle"')}`;
+        const turn = d => [150 + 88 * Math.cos((90 - d) * Math.PI / 180), 156 - 88 * Math.sin((90 - d) * Math.PI / 180)], [x, y] = turn(a), [mx, my] = [150 + 46 * Math.sin(a / 2 * Math.PI / 180), 156 - 46 * Math.cos(a / 2 * Math.PI / 180)];
+        const arc = held && Math.abs(a) > 8 ? `<path class="v" style="stroke:#121E35" d="${curve(24, p => [150 + 34 * Math.sin(a * p * Math.PI / 180), 156 - 34 * Math.cos(a * p * Math.PI / 180)])}"/>${Math.abs(a) > 20 ? label(mx + (a > 0 ? 0 : -12), my + 2, 'α') : ''}` : '';
+        const rotor = held ? `${arrow(150, 156, x, y)}${arc}` : [60, 15, -30, -75].map((d, i) => { const [u, v] = turn(d + percent); return `<g opacity="${1 - i * .25}">${arrow(150, 156, u, v)}</g>`; }).join('');
+        const name = held ? label(142 + 72 * Math.sin((a + (a < 0 ? -24 : 24)) * Math.PI / 180), 162 - 72 * Math.cos((a + (a < 0 ? -24 : 24)) * Math.PI / 180), `B${low('r')}`).replace('class="it"', 'class="it vt"') : '';
+        lab.querySelector('[data-plot=fields]').innerHTML = `<circle cx="150" cy="156" r="118" style="fill:#EEF1F6;stroke:#121E35;stroke-width:2"/><circle cx="150" cy="156" r="102" style="fill:#fff;stroke:#121E35;stroke-width:2"/>${arrow(150, 156, 150, 62, BLUE, 3.4)}<text class="it" style="fill:${BLUE}" x="${a >= 0 && held ? 116 : 158}" y="88" font-size="18">B${low('s')}</text>${rotor}${name}<circle cx="150" cy="156" r="5" fill="#121E35"/>`;
+        return `Couple demandé : ${fr(percent)} % · ${!held ? 'décrochage' : `α = ${fr(Math.round(a))}°, ${!percent ? 'à vide' : Math.abs(g) === 1 ? 'à la limite' : g > 0 ? 'moteur' : 'alternateur'}`}`;
+      });
+    },
+
+    /* Series chopper (E = 48 V, L = 0.50 mH, 20 kHz, mean current 5 A): voltage and current in time, and the current ripple against the duty cycle. */
+convElecHacheur(lab) {
+  const E = 48, RIPPLE = 48 / (5e-4 * 2e4), MEAN = 5, LONG = 3, tx = t => 50 + t * 116, ty = u => 124 - u * 1.8, iy = i => 218 - (i - MEAN) * 44, ax = a => 40 + a * 240, ay = r => 250 - r * 160;
+  slide(lab, value => {
+    const a = value / 20, ripple = RIPPLE * a * (1 - a), turns = Array.from({ length: LONG }, (_, n) => n);
+    const volts = turns.map(n => `${n ? 'V' : `M${tx(0)} `}${ty(E).toFixed(1)}H${tx(n + a).toFixed(1)}V${ty(0)}H${tx(n + 1)}`).join('');
+    const amps = turns.map(n => `${n ? '' : `M${tx(0)} ${iy(MEAN - ripple / 2).toFixed(1)}`}L${tx(n + a).toFixed(1)} ${iy(MEAN + ripple / 2).toFixed(1)}L${tx(n + 1)} ${iy(MEAN - ripple / 2).toFixed(1)}`).join('');
+    lab.querySelector('[data-plot=time]').innerHTML = `<path class="ax" d="M50 14V${ty(0)}H410M50 158V276H410"/>${label(58, 24, 'u')}${label(58, 172, 'i')}${word(44, ty(E) + 5, '48 V', 'text-anchor="end"')}${word(44, ty(0) + 5, '0', 'text-anchor="end"')}${word(44, iy(MEAN) + 5, '5 A', 'text-anchor="end"')}${label(398, 296, 't')}
+      <path class="dash" d="M50 ${iy(MEAN)}H398"/><path class="curve" d="${volts}"/><path class="dash" style="stroke:${BLUE};stroke-width:2.4" d="M50 ${ty(a * E).toFixed(1)}H398"/><path class="curve" style="stroke:${BLUE}" d="${amps}"/>`;
+    lab.querySelector('[data-plot=ripple]').innerHTML = `<path class="ax" d="M40 30V250H292"/>${label(48, 36, 'Δi')}${word(34, 256, '0', 'text-anchor="end"')}${word(ax(.5), 274, '0,5', 'text-anchor="middle"')}${word(ax(1), 274, '1', 'text-anchor="middle"')}${label(262, 296, 'α')}<path class="dash" d="M${ax(.5)} 250V${ay(1.2)}"/>
+      <path class="curve is-thin" style="stroke:#B9C3D6" d="${curve(80, p => [ax(p), ay(RIPPLE * p * (1 - p))])}"/>${point(ax(a), ay(ripple))}`;
+    return `α = ${fr(a.toFixed(2))} · ⟨u⟩ = ${fr((a * E).toFixed(1))} V · Δi = ${fr(ripple.toFixed(2))} A`;
+  });
+},
+
+    /* Melde's string (1 m, 20 m/s, vibrator 2 mm, light damping): shape and largest amplitude for a driving frequency. */
+    melde(lab) {
+      const N = .08, sq = u => Math.sinh(u) ** 2, top = f => 2 / Math.sqrt(Math.sin(Math.PI * f / 10) ** 2 + sq(N));
+      const sx = x => 34 + x * 352, fx = f => 40 + (f - 5) * 6, fy = A => 256 - A * 8.6;
+      slide(lab, f => {
+        const K = Math.PI * f / 10, A = top(f), n = Math.round(f / 10), at = (x, phase) => { const s = K * (1 - x), d = N * (1 - x); return A * (Math.sin(s) * Math.cosh(d) * Math.cos(phase) + Math.cos(s) * Math.sinh(d) * Math.sin(phase)); };
+        const string = (phase, style) => `<path ${style} d="${curve(200, p => [sx(p), 150 - 4.4 * at(p, phase)])}"/>`;
+        lab.querySelector('[data-plot=string]').innerHTML = `<path class="dash" d="M20 150H400"/>${[.25, .5, .75, 1].map(p => string(p * Math.PI, 'class="v" style="stroke-width:1.6;opacity:.35"')).join('')}${string(0, 'class="curve"')}<rect x="22" y="136" width="12" height="28" rx="3" fill="#121E35"/><path class="w" style="stroke-width:4" d="M388 122V178"/>${word(14, 290, 'vibreur')}${word(406, 290, 'bout fixe', 'text-anchor="end"')}`;
+        lab.querySelector('[data-plot=peak]').innerHTML = `<path class="ax" d="M40 16V256H292"/>${[10, 20].map(v => `<path class="ax" style="stroke:#D5DCE7" d="M40 ${fy(v)}H290"/>${word(34, fy(v) + 5, v, 'text-anchor="end"')}`).join('')}${word(48, 22, 'mm')}${[10, 20, 30, 40].map(v => word(fx(v), 278, v, 'text-anchor="middle"')).join('')}${word(294, 296, 'Hz', 'text-anchor="end"')}<path class="curve is-thin" d="${curve(400, p => [fx(5 + 40 * p), fy(top(5 + 40 * p))])}"/>${point(fx(f), fy(A))}`;
+        return `${f} Hz · ${f % 10 ? 'hors résonance' : `résonance, ${n} fuseau${n > 1 ? 'x' : ''}`} · ventre ${f % 10 ? fr(A.toFixed(1)) : Math.round(A)} mm`;
+      });
+    },
+
+    /* Sound pulse on a plane interface: reflected and transmitted overpressures, and the share of power, for a chosen Z2/Z1. */
+    sonoresInterface(lab) {
+      const RATIOS = [.01, .03, .1, .2, .5, 1, 2, 5, 10, 30, 100], power = z => 4 * z / (1 + z) ** 2;
+      slide(lab, index => {
+        const z = RATIOS[index], r = (z - 1) / (z + 1), t = 2 * z / (z + 1), sx = d => 40 + (d + 2) * 60, sy = p => 256 - p * 214;
+        const pulse = (centre, height, from, to) => curve(100, p => { const x = from + p * (to - from); return [x, 180 - 58 * height * Math.exp(-(((x - centre) / 20) ** 2))]; });
+        lab.querySelector('[data-plot=pulses]').innerHTML = `<rect x="10" y="10" width="200" height="280" fill="#EAF0FC"/><rect x="210" y="10" width="200" height="280" fill="#F6E3B8"/><path class="ax" d="M10 180H410"/><path class="w" d="M210 10V290"/>${label(24, 38, `Z${low(up('1'))}`)}${label(376, 38, `Z${low(up('2'))}`)}<path class="dash" d="${pulse(110, 1, 30, 190)}"/><path class="curve" style="stroke:${BLUE}" d="${pulse(110, r, 14, 206)}"/><path class="curve" d="${pulse(310, t, 214, 406)}"/>${Math.abs(r) > .01 ? arrow(140, 266, 80, 266, BLUE) : ''}${arrow(280, 266, 340, 266)}`;
+        lab.querySelector('[data-plot=share]').innerHTML = `<path class="ax" d="M40 16V256H292"/>${label(50, 26, 'T')}${[.5, 1].map(p => `<path class="ax" style="stroke:#D5DCE7" d="M40 ${sy(p)}H290"/>${word(288, sy(p) - 5, `${p * 100} %`, 'text-anchor="end"')}`).join('')}${word(sx(-2), 278, '0,01', 'text-anchor="middle"')}${word(sx(0), 278, '1', 'text-anchor="middle"')}${word(sx(2), 278, '100', 'text-anchor="middle"')}<path class="curve" d="${curve(100, p => [sx(-2 + 4 * p), sy(power(10 ** (-2 + 4 * p)))])}"/>${point(sx(Math.log10(z)), sy(power(z)))}`;
+        return `Z2/Z1 = ${fr(z)} · ${Math.round(100 * power(z))} % de la puissance passe`;
+      });
+    },
+
+    /* Standing wave in front of a perfect conductor: E and cB at a chosen time, and how the energy goes from one to the other. */
+emVideMiroir(lab) {
+  const NAMES = ['0', 'T/16', 'T/8', '3T/16', 'T/4', '5T/16', '3T/8', '7T/16', 'T/2', '9T/16', '5T/8', '11T/16', '3T/4', '13T/16', '7T/8', '15T/16', 'T'];
+  slide(lab, index => {
+    const w = index * Math.PI / 8, tx = x => 360 + x * 224, ty = v => 152 - v * 100, sx = t => 40 + t * 236, sy = p => 250 - p * 196;
+    const wave = shape => curve(180, p => { const x = -1.5 + 1.5 * p; return [tx(x), ty(shape(2 * Math.PI * x))]; });
+    const nodes = [0, -.5, -1, -1.5].map(x => `<circle cx="${tx(x)}" cy="152" r="5" fill="#121E35"/>`).join('');
+    lab.querySelector('[data-plot=field]').innerHTML = `<rect x="360" y="36" width="50" height="232" fill="#D5DCE7"/><path class="ax" d="M18 152H360"/><path class="w" d="M360 36V268"/><path class="dash" d="${wave(a => Math.sin(a))}${wave(a => -Math.sin(a))}"/>
+      <path class="curve" style="stroke:${BLUE}" d="${wave(a => Math.cos(a) * Math.cos(w))}"/><path class="curve" d="${wave(a => Math.sin(a) * Math.sin(w))}"/>${nodes}
+      <text class="it vt" x="24" y="24" font-size="20">E</text><text class="it" style="fill:${BLUE}" x="56" y="24" font-size="20">cB</text>${word(385, 26, 'métal', 'text-anchor="middle"')}${[[-1, '−λ'], [-.5, '−λ/2'], [0, '0']].map(([x, name]) => word(tx(x), 290, name, 'text-anchor="middle"')).join('')}`;
+    const electric = Math.sin(w) ** 2, t = index / 16;
+    lab.querySelector('[data-plot=energy]').innerHTML = `<path class="ax" d="M40 36V250H292"/>${[.5, 1].map(p => `<path class="ax" style="stroke:#D5DCE7" d="M40 ${sy(p)}H290"/>`).join('')}${word(40, 22, '100 %')}${[[0, '0'], [.5, 'T/2'], [1, 'T']].map(([x, name]) => word(sx(x), 276, name, 'text-anchor="middle"')).join('')}
+      <path class="curve is-thin" style="stroke:${BLUE}" d="${curve(120, p => [sx(p), sy(Math.cos(2 * Math.PI * p) ** 2)])}"/><path class="curve is-thin" d="${curve(120, p => [sx(p), sy(Math.sin(2 * Math.PI * p) ** 2)])}"/>
+      <path class="dash" d="M${sx(t).toFixed(1)} 250V40"/><circle cx="${sx(t).toFixed(1)}" cy="${sy(1 - electric).toFixed(1)}" r="7" fill="${BLUE}"/>${point(sx(t), sy(electric))}`;
+    const share = Math.round(100 * electric);
+    return `t = ${NAMES[index]} · ${share === 0 ? 'E est nul partout' : share === 100 ? 'B est nul partout' : `énergie électrique ${share} %`}`;
+  });
+},
+
+    /* Plane wave in a plasma for a chosen ω/ωp: E(x) at two instants, then vφ and vg against ω. Lengths in c/ωp, speeds in c. */
+dispPlasma(lab) {
+  const VALUES = [.3, .5, .6, .8, .95, 1.05, 1.25, 1.5, 2, 2.5, 3];
+  slide(lab, index => {
+    const u = VALUES[index], open = u > 1, k = Math.sqrt(Math.abs(u * u - 1)), tx = x => 40 + x * 18, ty = e => 150 - e * 84, sx = w => 36 + w * 80, sy = v => 256 - v * 66;
+    const field = (x, f) => open ? Math.cos(f - k * x) : Math.exp(-k * x) * Math.cos(f), wave = f => curve(400, p => [tx(20 * p), ty(field(20 * p, f))]), edge = s => curve(200, p => [tx(20 * p), ty(s * (open ? 1 : Math.exp(-k * 20 * p)))]);
+    const phase = w => 1 / Math.sqrt(1 - 1 / (w * w)), group = w => Math.sqrt(1 - 1 / (w * w)), from = 1 / Math.sqrt(1 - 1 / 12.25);
+    lab.querySelector('[data-plot=wave]').innerHTML = `<rect x="40" y="46" width="366" height="208" fill="#EEF1F6"/><path class="ax" d="M40 30V270M40 150H410"/>${label(12, 40, 'E')}${label(398, 174, 'x')}${word(400, 38, open ? 'l’onde avance' : 'l’onde reste au bord', 'text-anchor="end"')}<path class="dash" d="${edge(1)}${edge(-1)}"/><path class="curve" style="stroke:${BLUE};stroke-width:2.4" d="${wave(Math.PI / 3)}"/><path class="curve" d="${wave(0)}"/>${word(44, 288, 'instant t')}<path class="curve" d="M112 283H136"/>${word(150, 288, 'un sixième de période après')}<path class="curve" style="stroke:${BLUE};stroke-width:2.4" d="M380 283H404"/>`;
+    lab.querySelector('[data-plot=speed]').innerHTML = `<rect x="36" y="20" width="80" height="236" fill="#EEF1F6"/><path class="ax" d="M36 16V256H292"/><path class="dash" d="M36 ${sy(1)}H288M${sx(1)} 256V20"/>${label(16, sy(1) + 6, 'c')}${label(sx(1) - 8, 280, `ω${low('p')}`)}${label(280, 280, 'ω')}<path class="curve" style="stroke:${BLUE}" d="${curve(300, p => { const w = from + (3.1 - from) * p; return [sx(w), sy(phase(w))]; })}"/><path class="curve" d="${curve(300, p => { const w = 1 + 2.1 * p * p; return [sx(w), sy(group(w))]; })}"/>${label(200, 160, `v${low('φ')}`)}${label(200, 224, `v${low('g')}`)}${open ? `<circle cx="${sx(u).toFixed(1)}" cy="${sy(phase(u)).toFixed(1)}" r="7" fill="${BLUE}"/>${point(sx(u), sy(group(u)))}` : `<circle cx="${sx(u).toFixed(1)}" cy="256" r="7" fill="#121E35"/>`}`;
+    return `ω = ${fr(u)} ωp · ${open ? `vφ = ${fr(phase(u).toFixed(2))} c · vg = ${fr(group(u).toFixed(2))} c` : `δ = ${fr((1 / k).toFixed(2))} c/ωp · pas de propagation`}`;
+  });
+},
+
+    /* Young's holes with a wide source (600 nm, a = 0.5 mm, source 1 m away, screen 2 m away): the fringes blur as the source grows. */
+interfBrouillage(lab) {
+  const contrast = b => b ? Math.sin(Math.PI * b / 1.2) / (Math.PI * b / 1.2) : 1;
+  slide(lab, tenths => {
+    const b = tenths / 10, c = contrast(b), light = x => 1 + c * Math.cos(2 * Math.PI * x / 2.4), seen = Math.round(100 * Math.abs(c)), dp = b / 2.4;
+    const tx = x => 216 + x * 31, ty = i => 186 - i * 78, sx = v => 44 + v * 132, sy = v => 246 - v * 200;
+    const strip = Array.from({ length: 124 }, (_, k) => { const x = -6 + (k + .5) * 12 / 124, v = (light(x) / 2) ** (1 / 2.2); return `<rect x="${(tx(x) - 1.5).toFixed(1)}" y="200" width="3.6" height="52" shape-rendering="crispEdges" fill="rgb(${Math.round(255 * v)},${Math.round(150 * v)},${Math.round(40 * v)})"/>`; }).join('');
+    lab.querySelector('[data-plot=screen]').innerHTML = `<path class="ax" d="M30 186H410M30 186V14"/>${label(10, 28, 'I')}<path class="dash" d="M30 ${ty(1)}H408"/><path class="curve" d="${curve(200, p => [tx(-6 + 12 * p), ty(light(-6 + 12 * p))])}"/>${strip}${[-4.8, -2.4, 0, 2.4, 4.8].map(x => word(tx(x), 276, fr(x), 'text-anchor="middle"')).join('')}${word(408, 296, 'x en mm', 'text-anchor="end"')}`;
+    lab.querySelector('[data-plot=contrast]').innerHTML = `<path class="ax" d="M44 16V246H292"/>${label(20, 30, 'C')}${word(36, sy(1) + 5, '1', 'text-anchor="end"')}${word(36, 251, '0', 'text-anchor="end"')}<path class="dash" d="M${sx(1.2).toFixed(1)} 246V60"/>${word(sx(1.2), 50, 'Δp = 1/2', 'text-anchor="middle"')}${[.6, 1.2, 1.8].map(v => word(sx(v), 268, fr(v), 'text-anchor="middle"')).join('')}${word(288, 292, 'b en mm', 'text-anchor="end"')}<path class="curve" d="${curve(120, p => [sx(1.8 * p), sy(Math.abs(contrast(1.8 * p)))])}"/>${point(sx(b), sy(Math.abs(c)))}`;
+    return `b = ${fr(b)} mm · Δp = ${fr(Number(dp.toFixed(2)))} · ${seen > 75 ? 'franges nettes' : seen > 25 ? 'franges pâles' : seen > 0 ? 'presque rien' : 'brouillage total'}`;
+  });
+},
+
+    /* Grating with N slits: the principal peaks against the phase step, and the Fresnel diagram of the first zero (N arrows that close). */
+    reseauPics(lab) {
+      const COUNTS = [2, 3, 4, 5, 6, 8, 10, 12, 20, 40], tx = f => 96 + f * 36, ty = i => 250 - i * 190;
+      const light = (n, f) => { const s = Math.sin(f / 2); return Math.abs(s) < 1e-6 ? 1 : (Math.sin(n * f / 2) / (n * s)) ** 2; };
+      slide(lab, index => {
+        const n = COUNTS[index], turn = 2 * Math.PI / n, from = -2, to = 8.5, deg = Math.round(360 / n), end = tx(turn);
+        lab.querySelector('[data-plot=peaks]').innerHTML = `<path class="ax" d="M18 250H410M96 262V30"/>${label(104, 30, 'I')}${label(394, 280, 'φ')}${word(96, 280, '0', 'text-anchor="middle"')}${label(tx(2 * Math.PI) - 10, 280, `${up('2')}π`)}<path class="dash" d="M${tx(2 * Math.PI).toFixed(1)} 250V60"/><path class="curve is-thin" d="${curve(1400, p => { const f = from + (to - from) * p; return [tx(f), ty(light(n, f))]; })}"/><path class="v" style="stroke:${BLUE};stroke-width:4;stroke-linecap:butt" d="M96 250H${end.toFixed(1)}"/><circle cx="${end.toFixed(1)}" cy="250" r="5" fill="${BLUE}"/>${word(166, 46, `demi-largeur 2π/${n}`)}`;        const side = Math.min(104, 2 * 104 * Math.sin(Math.PI / n)), radius = side / (2 * Math.sin(Math.PI / n));
+        const corner = k => { const angle = k * turn - Math.PI / 2 - turn / 2; return [150 + radius * Math.cos(angle), 146 - radius * Math.sin(angle)]; };
+        const arrows = Array.from({ length: n }, (_, k) => { const [a, b] = corner(k), [c, d] = corner(k + 1), shift = n === 2 ? (k ? -7 : 7) : 0, colour = k ? 'var(--tone)' : BLUE; return n > 12 ? `<path d="M${a.toFixed(1)} ${b.toFixed(1)}L${c.toFixed(1)} ${d.toFixed(1)}" style="fill:none;stroke:${colour};stroke-width:4"/>` : arrow(a, b + shift, c, d + shift, colour, 3); }).join('');
+        lab.querySelector('[data-plot=fresnel]').innerHTML = `${arrows}${word(150, 288, `chaque flèche tourne de ${deg}°`, 'text-anchor="middle"')}`;
+        return `${n} fentes · premier zéro à ${deg}°`;
+      });
+    },
+
+    /* n timings of ten swings, drawn from the same law (20.04 s, spread 0.085 s): the histogram settles, the type A uncertainty shrinks like 1/sqrt(n). */
+mesuresNombre(lab) {
+  const SIZES = [5, 10, 20, 50, 100, 200, 500, 1000, 2000], MEAN = 20.04, SPREAD = .085, draws = [];
+  for (let i = 0, seed = 33; i < 2000; i++) {
+    const next = () => { seed = seed * 16807 % 2147483647; return seed / 2147483647; };
+    draws.push(MEAN + SPREAD * Math.sqrt(-2 * Math.log(next())) * Math.cos(2 * Math.PI * next()));
+  }
+  const tx = v => 214 + (v - MEAN) * 560, nx = n => 58 + Math.log10(n) * 68, uy = u => 256 - u * 3400;
+  const digits = value => fr(value >= .01 ? value.toFixed(3) : value.toFixed(4));
+  slide(lab, index => {
+    const n = SIZES[index], some = draws.slice(0, n), mean = some.reduce((a, b) => a + b, 0) / n, s = Math.sqrt(some.reduce((a, b) => a + (b - mean) ** 2, 0) / (n - 1)), u = s / Math.sqrt(n);
+    const STEP = .04, counts = Array.from({ length: 16 }, (_, k) => some.filter(v => Math.floor((v - MEAN) / STEP + 8) === k).length), top = Math.max(...counts);
+    const bars = counts.map((c, k) => c ? `<rect x="${(tx(MEAN + (k - 8) * STEP) + 1).toFixed(1)}" y="${(250 - c / top * 190).toFixed(1)}" width="20.4" height="${(c / top * 190).toFixed(1)}" style="fill:var(--tone);opacity:.35"/>` : '').join('');
+    lab.querySelector('[data-plot=histogram]').innerHTML = `${bars}<path class="ax" d="M20 250H408"/>${[19.8, 20, 20.2].map(v => `<path class="ax" d="M${tx(v).toFixed(1)} 250V256"/>${word(tx(v).toFixed(1), 276, `${fr(v.toFixed(1))} s`, 'text-anchor="middle"')}`).join('')}<path class="w" d="M${tx(mean).toFixed(1)} 250V42"/><path class="v" style="stroke-width:5" d="M${tx(mean - u).toFixed(1)} 42H${tx(mean + u).toFixed(1)}"/>${word(tx(mean).toFixed(1), 26, 'moyenne ± u', 'text-anchor="middle"')}`;
+    lab.querySelector('[data-plot=uncertainty]').innerHTML = `<path class="ax" d="M58 16V256H292"/>${label(68, 28, 'u')}${[.02, .04, .06].map(v => `<path class="ax" style="stroke:#D5DCE7" d="M58 ${uy(v)}H290"/>${word(52, uy(v) + 5, fr(v), 'text-anchor="end"')}`).join('')}${[1, 10, 100, 1000].map(v => word(nx(v), 278, v === 1000 ? '1 000' : v, 'text-anchor="middle"')).join('')}<path class="dash" d="${curve(80, p => { const m = 10 ** (.25 + 3.1 * p); return [nx(m), uy(SPREAD / Math.sqrt(m))]; })}"/>${point(nx(n), uy(u))}`;
+    return `n = ${n.toLocaleString('fr-FR')} · s = ${digits(s)} s · u = ${digits(u)} s`;
+  });
+}
   };
   const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 

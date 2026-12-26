@@ -47,6 +47,7 @@ Pushing to `main` runs the "Publish site" workflow, which copies `dist/` to the 
 2. In `dist/course.js`, add a line to `COURSES` with the chapter's key from `dist/cpge-catalog.js`. Without that line, students see nothing.
 3. Run `python3 tests/qa/course.py`.
 4. After a correction, raise the number after `?v=` on that line, so that students get the new text straight away.
+5. Run `python3 tools/fiches.py` to remake the printable fiches in `dist/cours/fiches/`. A new chapter first needs a line in `FIG` (which figures to print).
 
 This repository and everything in `dist/` are public. Paid chapters must not be stored here.
 

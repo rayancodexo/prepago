@@ -101,7 +101,7 @@ with Site() as site:
     click(page, ROW + ' [data-course-open]', 1200)
     check('it opens on the course, at the top', text(page, '#page h1') == 'Régime transitoire' and page.get_attribute('.co-step[data-course-part=course]', 'aria-pressed') == 'true' and page.evaluate('scrollY') == 0)
     check('the course fills the screen, without the menu', count(page, '#sidebar') == 0 and count(page, '.topbar') == 0 and page.evaluate("document.querySelector('.co').getBoundingClientRect().width") >= 1400)
-    check('it has no opening figure, only a sentence', count(page, '[data-course-lead]') == 1 and count(page, '.co-main>header svg') == 0)
+    check('it has no opening figure, only a sentence', count(page, '[data-course-lead]') == 1 and count(page, '.co-main>header svg:not(.co-print svg)') == 0)
     check('the chapter becomes the one to continue', page.evaluate('state.lastStudy.chapter') == CHAPTER)
     leaks = page.evaluate(r"""() => {
       const marks = [...document.querySelectorAll('.co-body svg [class]')], out = new Set();
@@ -173,6 +173,17 @@ with Site() as site:
     check('the menu opens the list of subjects', count(page, '.in-subject') == 8 and count(page, '.co') == 0)
     check('course: no errors', not problems, '; '.join(problems[:3]))
     page.context.close()
+
+    # ---- The printable fiche ----------------------------------------------------------------------
+    listed = set(re.findall(r"file: '/cours/physique/([\w-]+)\.html", (ROOT / 'course.js').read_text()))
+    made = {f.name[len('Prepago-fiche-'):-4] for f in (ROOT / 'cours/fiches').glob('*.pdf')}
+    check('every chapter has its printable fiche', listed == made, listed ^ made)
+    for viewport in ('wide', 'phone'):
+        page, problems = course(site, viewport)
+        link = page.get_attribute('.co-print', 'href')
+        check(f'{viewport}: the course links to its fiche', link == '/cours/fiches/Prepago-fiche-regime-transitoire.pdf' and count(page, '.co-print') == 1, link)
+        page.screenshot(path=f'/tmp/print-{viewport}.png')
+        page.context.close()
 
     # ---- A phone reloads the tab ------------------------------------------------------------------
     page, problems = course(site, 'phone')

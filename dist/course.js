@@ -583,6 +583,9 @@
     $('.co-toc')?.remove();
     $('.co-main').insertAdjacentHTML('beforebegin', `<nav class="co-toc" aria-label="Plan du cours"><strong>Dans ce cours</strong>${plan.map((section, i) => `<button type="button" data-course-jump="${i}">${section.dataset.title}</button>`).join('')}</nav>`);
     $('.co-main>header').append($('[data-course-lead]'));
+    /* The one-page PDF of the chapter, made by tools/fiches.py. */
+    const slug = /([\w-]+)\.html/.exec(courseOf(chapter).file)[1];
+    $('.co-main>header').insertAdjacentHTML('beforeend', `<a class="in-button co-print" href="/cours/fiches/Prepago-fiche-${slug}.pdf" target="_blank" rel="noopener">${icon('file', 18)}Imprimer la fiche</a>`);
     const ids = `data-subject-id="${esc(view.subjectId)}" data-chapter-id="${esc(view.chapterId)}"`;
     LEARNING_STEPS.forEach((step, i) => {
       const next = LEARNING_STEPS[i + 1];

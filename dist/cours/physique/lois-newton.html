@@ -1,0 +1,228 @@
+<!-- Dynamique du point matériel dans un référentiel galiléen, lois de Newton. PCSI, programme officiel de physique, partie 3.2.
+     Texte, formules en LaTeX entre \( \) ou \[ \], figures en SVG. Le reste est fait par /course.js. -->
+<div data-course-panel="course">
+<p data-course-lead>Trois phrases écrites en 1687 suffisent pour prévoir la chute d’une balle, l’oscillation d’un ressort et la distance de freinage d’une voiture. Ce chapitre t’apprend à t’en servir toujours de la même façon, sans oublier de force.</p>
+
+<section data-title="1. Masse et p">
+<div>
+<h2>1. Le point matériel et sa quantité de mouvement</h2>
+<p>On remplace l’objet par un <b>point matériel</b> : un point qui porte toute sa masse. C’est permis si sa taille et sa rotation ne comptent pas. Une voiture sur l’autoroute, oui. Une toupie, non.</p>
+<p>La <b>masse</b> \(m\) mesure l’inertie : plus elle est grande, plus il est difficile de changer la vitesse. La <b>quantité de mouvement</b> est :</p>
+<div class="co-key">\[\vec p=m\vec v\]</div>
+</div>
+<aside><div><b>Unité</b>\(p\) s’exprime en \({\mathrm{kg\cdot m\cdot s^{-1}}}\).</div></aside>
+</section>
+
+<section data-title="2. Les trois lois">
+<div>
+<h2>2. Les trois lois de Newton</h2>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Loi</th><th>Énoncé</th></tr></thead><tbody>
+<tr><td><b>1. Inertie</b></td><td>Il existe des référentiels, dits <b>galiléens</b>, où un point isolé va en ligne droite à vitesse constante</td></tr>
+<tr><td><b>2. Deuxième loi</b></td><td>Dans un référentiel galiléen, la somme des forces est la dérivée de \(\vec p\)</td></tr>
+<tr><td><b>3. Actions réciproques</b></td><td>Si A pousse B, B pousse A avec la même force, en sens opposé</td></tr>
+</tbody></table></div>
+<p>Quand la masse est constante, la deuxième loi s’écrit :</p>
+<div class="co-key">\[m\vec a=\sum\vec F\]</div>
+<h3>Quel référentiel est galiléen ?</h3>
+<p>Le terrestre l’est assez pour une expérience de quelques minutes. Pour un satellite, on prend le géocentrique. Pour une planète, l’héliocentrique.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>L’action et la réaction s’appliquent sur <b>deux objets différents</b>. Elles ne se compensent donc jamais.</div><div><b class="is-trap">Piège</b>Pas besoin de force pour avancer. Il en faut pour <b>changer</b> de vitesse.</div></aside>
+</section>
+
+<section data-title="3. Les forces">
+<div>
+<h2>3. Les forces que tu vas rencontrer</h2>
+<p>Toute la physique tient en quatre interactions fondamentales : <b>gravitationnelle</b>, <b>électromagnétique</b>, <b>forte</b> et <b>faible</b>. Les deux dernières n’agissent que dans les noyaux. Voici les forces utiles ici :</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Force</th><th>Expression</th><th>Remarque</th></tr></thead><tbody>
+<tr><td><b>Gravitation</b></td><td>\({F=G\dfrac{m_1m_2}{d^2}}\)</td><td>Attractive</td></tr>
+<tr><td><b>Poids</b></td><td>\(m\vec g\)</td><td>\({g=9{,}8\ \mathrm{m\cdot s^{-2}}}\)</td></tr>
+<tr><td><b>Ressort</b></td><td>\({\vec F=-k(\ell-\ell_0)\,\vec u}\)</td><td>\(\vec u\) va du point d’attache vers la masse</td></tr>
+<tr><td><b>Fil tendu</b></td><td>\(\vec T\) le long du fil</td><td>Il tire, il ne pousse jamais</td></tr>
+<tr><td><b>Support</b></td><td>\({\vec R=\vec R_N+\vec R_T}\)</td><td>Inconnue, on la trouve à la fin</td></tr>
+<tr><td><b>Frottement fluide</b>, lent</td><td>\({-h\vec v}\)</td><td>Petit objet, liquide visqueux</td></tr>
+<tr><td><b>Frottement fluide</b>, rapide</td><td>\({-k'v\,\vec v}\)</td><td>Voiture, parachutiste</td></tr>
+</tbody></table></div>
+</div>
+<aside><div><b>Le ressort</b>Étiré, il ramène. Comprimé, il repousse. La formule donne les deux signes toute seule.</div><div><b class="is-trap">Piège</b>La loi du ressort n’est vraie que pour de petites déformations. Trop étiré, il ne revient plus.</div></aside>
+</section>
+
+<section data-title="4. La chute">
+<div>
+<h2>4. Tomber, avec ou sans air</h2>
+<h3>Sans frottement</h3>
+<p>On lance un point depuis le sol, avec la vitesse \(v_0\) et l’angle \(\alpha\). La seule force est le poids : \({\vec a=\vec g}\). La masse disparaît.</p>
+<p>\[x=v_0\cos\alpha\;t\qquad z=-\tfrac12gt^2+v_0\sin\alpha\;t\]</p>
+<p>La trajectoire est une parabole. La portée et la hauteur maximale sont :</p>
+<div class="co-key">\[d=\frac{v_0^2\sin2\alpha}{g}\]\[h=\frac{v_0^2\sin^2\alpha}{2g}\]</div>
+<div class="co-fig"><svg viewBox="0 0 420 240" role="img" aria-label="Trajectoires d’un tir pour 30, 45 et 60 degrés : la portée est la plus grande à 45 degrés"><path class="ax" d="M30 16V200H404"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(30 14) rotate(0)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(406 200) rotate(90)"/><text class="it" x="6" y="28" font-size="20">z</text><text class="it" x="388" y="228" font-size="20">x</text><path class="curve" d="M30.0 200.0L35.5 194.6L41.0 189.4L46.5 184.3L52.0 179.5L57.5 174.8L63.0 170.3L68.5 166.0L74.0 161.9L79.5 157.9L85.0 154.2L90.5 150.6L96.0 147.2L101.5 144.0L107.0 141.0L112.5 138.1L118.0 135.5L123.5 133.0L129.0 130.7L134.5 128.6L140.0 126.7L145.5 124.9L151.0 123.4L156.5 122.0L162.0 120.8L167.5 119.8L173.0 119.0L178.5 118.3L184.0 117.9L189.5 117.6L195.0 117.5L200.5 117.6L206.0 117.9L211.5 118.3L217.0 119.0L222.5 119.8L228.0 120.8L233.5 122.0L239.0 123.4L244.5 124.9L250.0 126.7L255.5 128.6L261.0 130.7L266.5 133.0L272.0 135.5L277.5 138.1L283.0 141.0L288.5 144.0L294.0 147.2L299.5 150.6L305.0 154.2L310.5 157.9L316.0 161.9L321.5 166.0L327.0 170.3L332.5 174.8L338.0 179.5L343.5 184.3L349.0 189.4L354.5 194.6L360.0 200.0"/><path class="v" d="M30.0 200.0L34.8 197.3L39.5 194.7L44.3 192.2L49.1 189.7L53.8 187.4L58.6 185.2L63.3 183.0L68.1 180.9L72.9 179.0L77.6 177.1L82.4 175.3L87.2 173.6L91.9 172.0L96.7 170.5L101.4 169.1L106.2 167.7L111.0 166.5L115.7 165.3L120.5 164.3L125.3 163.3L130.0 162.5L134.8 161.7L139.6 161.0L144.3 160.4L149.1 159.9L153.8 159.5L158.6 159.2L163.4 158.9L168.1 158.8L172.9 158.8L177.7 158.8L182.4 158.9L187.2 159.2L191.9 159.5L196.7 159.9L201.5 160.4L206.2 161.0L211.0 161.7L215.8 162.5L220.5 163.3L225.3 164.3L230.1 165.3L234.8 166.5L239.6 167.7L244.3 169.1L249.1 170.5L253.9 172.0L258.6 173.6L263.4 175.3L268.2 177.1L272.9 179.0L277.7 180.9L282.4 183.0L287.2 185.2L292.0 187.4L296.7 189.7L301.5 192.2L306.3 194.7L311.0 197.3L315.8 200.0" style="fill:none;stroke:#2451C6"/><path class="v" d="M30.0 200.0L34.8 191.9L39.5 184.1L44.3 176.5L49.1 169.2L53.8 162.2L58.6 155.5L63.3 149.0L68.1 142.8L72.9 136.9L77.6 131.2L82.4 125.9L87.2 120.8L91.9 116.0L96.7 111.5L101.4 107.2L106.2 103.2L111.0 99.5L115.7 96.1L120.5 92.9L125.3 90.0L130.0 87.4L134.8 85.1L139.6 83.0L144.3 81.2L149.1 79.7L153.8 78.5L158.6 77.5L163.4 76.8L168.1 76.4L172.9 76.3L177.7 76.4L182.4 76.8L187.2 77.5L191.9 78.5L196.7 79.7L201.5 81.2L206.2 83.0L211.0 85.1L215.8 87.4L220.5 90.0L225.3 92.9L230.1 96.1L234.8 99.5L239.6 103.2L244.3 107.2L249.1 111.5L253.9 116.0L258.6 120.8L263.4 125.9L268.2 131.3L272.9 136.9L277.7 142.8L282.4 149.0L287.2 155.5L292.0 162.2L296.7 169.2L301.5 176.5L306.3 184.1L311.0 191.9L315.8 200.0" style="fill:none;stroke:#7F8DA6"/><text class="sm" x="186" y="48" font-weight="700" style="fill:#7F8DA6">60°</text><text class="sm vt" x="322" y="140" font-weight="700">45°</text><text class="sm" x="150" y="176" font-weight="700" style="fill:#2451C6">30°</text><text class="sm" x="60" y="226">même vitesse de départ</text></svg></div>
+<h3>Avec frottement</h3>
+<p>Plus l’objet va vite, plus l’air le freine. Quand le frottement compense le poids, la vitesse ne change plus : c’est la <b>vitesse limite</b>.</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Frottement</th><th>Équation</th><th>Vitesse limite</th></tr></thead><tbody>
+<tr><td><b>Linéaire</b></td><td>\({m\dot v=mg-hv}\)</td><td>\({v_{\mathrm{lim}}=\dfrac{mg}{h}}\)</td></tr>
+<tr><td><b>Quadratique</b></td><td>\({m\dot v=mg-k'v^2}\)</td><td>\({v_{\mathrm{lim}}=\sqrt{\dfrac{mg}{k'}}}\)</td></tr>
+</tbody></table></div>
+<p>Dans le cas linéaire, \(v=v_{\mathrm{lim}}\,(1-e^{-t/\tau})\) avec \({\tau=\dfrac mh}\) : la même courbe que la charge d’un condensateur.</p>
+</div>
+<aside><div><b>Le bon angle</b>La portée est maximale à 45°. Et deux angles, \(\alpha\) et \({90°-\alpha}\), donnent la même portée.</div><div><b>Ordre de grandeur</b>Un parachutiste avant l’ouverture tombe à environ 200 km/h.</div></aside>
+</section>
+
+<section data-title="5. Le ressort">
+<div>
+<h2>5. La masse et le ressort</h2>
+<p>Une masse glisse sans frotter sur une table. Elle est attachée à un ressort. On pose \({x=\ell-\ell_0}\) :</p>
+<div class="co-key">\[\ddot x+\omega_0^2\,x=0\]\[\omega_0=\sqrt{\frac km}\]</div>
+<p>C’est un <b>oscillateur harmonique</b>, de période \({T_0=2\pi\sqrt{\dfrac mk}}\).</p>
+<h3>Suspendu à la verticale</h3>
+<p>Le poids étire le ressort : à l’équilibre, \({\ell_{\mathrm{eq}}=\ell_0+\dfrac{mg}{k}}\). Si \(X\) est l’écart à cette position, on retrouve <b>exactement</b> la même équation. Le poids décale l’équilibre, il ne change pas la période.</p>
+</div>
+<aside><div><b>Réflexe</b>Prends l’origine à la position d’<b>équilibre</b>. Le poids disparaît de l’équation.</div></aside>
+</section>
+
+<section data-title="6. Le pendule">
+<div>
+<h2>6. Le pendule simple</h2>
+<p>Une masse au bout d’un fil de longueur \(\ell\). En polaires, \({r=\ell}\) ne change pas.</p>
+<div class="co-fig"><svg viewBox="0 0 360 290" style="max-width:340px" role="img" aria-label="Pendule simple : poids, tension et base polaire"><path class="w" d="M120 34H220"/><path class="ax" d="M130 34l-9 -9M144 34l-9 -9M158 34l-9 -9M172 34l-9 -9M186 34l-9 -9M200 34l-9 -9M214 34l-9 -9"/><path class="dash" d="M170 34V250"/><path class="w" d="M170 34L265.4 186.6"/><path class="ax" d="M170.0 94.0L170.8 94.0L171.7 94.0L172.5 93.9L173.3 93.9L174.2 93.9L175.0 93.8L175.9 93.7L176.7 93.6L177.5 93.5L178.4 93.4L179.2 93.3L180.0 93.2L180.8 93.0L181.7 92.9L182.5 92.7L183.3 92.5L184.1 92.3L184.9 92.1L185.7 91.9L186.5 91.7L187.3 91.4L188.1 91.2L188.9 90.9L189.7 90.7L190.5 90.4L191.3 90.1L192.1 89.8L192.9 89.5L193.6 89.1L194.4 88.8L195.2 88.5L195.9 88.1L196.7 87.7L197.4 87.4L198.2 87.0L198.9 86.6L199.6 86.2L200.4 85.8L201.1 85.3L201.8 84.9" style="fill:none;"/><text class="it" x="178" y="116" font-size="20">θ</text><text class="it" x="236" y="96" font-size="20"><tspan font-style="normal" font-family="KaTeX_Main">ℓ</tspan></text><text class="it" x="144" y="58" font-size="20">O</text><path class="v" d="M265.4 186.6L265.4 252.6" style="stroke:#2451C6;stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(265.4 252.6) rotate(180)" style="stroke:#2451C6;stroke-width:2.6"/><text class="it" x="227.4" y="246.6" font-size="20" style="fill:#2451C6">mg</text><path d="M227.4 232.2h24m-4 -3l4 3l-4 3" fill="none" style="stroke:#2451C6;stroke-width:1.4"/><path class="v" d="M265.4 186.6L234.7 137.5" style="stroke:#121E35;stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(234.7 137.5) rotate(-32)" style="stroke:#121E35;stroke-width:2.6"/><text class="it" x="248.7" y="143.5" font-size="20">T</text><path d="M248.7 123.5h12.4m-4 -3l4 3l-4 3" fill="none" style="stroke:#121E35;stroke-width:1.4"/><path class="v" d="M265.4 186.6L292.9 230.7" style="stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(292.9 230.7) rotate(148)" style="stroke-width:2.6"/><text class="it vt" x="300.9" y="236.7" font-size="20">u<tspan font-size="70%" dy="5">r</tspan></text><path d="M300.9 222.3h12.4m-4 -3l4 3l-4 3" fill="none" style="stroke:var(--tone);stroke-width:1.4"/><path class="v" d="M265.4 186.6L309.5 159.1" style="stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(309.5 159.1) rotate(58)" style="stroke-width:2.6"/><text class="it vt" x="315.5" y="159.1" font-size="20">u<tspan font-size="70%" dy="5">θ</tspan></text><path d="M315.5 144.7h12.4m-4 -3l4 3l-4 3" fill="none" style="stroke:var(--tone);stroke-width:1.4"/><circle cx="265.4" cy="186.6" r="10" fill="#121E35"/></svg></div>
+<p>Sur \(\vec u_\theta\), le fil ne compte pas : \({m\ell\ddot\theta=-mg\sin\theta}\).</p>
+<div class="co-key">\[\ddot\theta+\frac g\ell\sin\theta=0\]</div>
+<p>Cette équation n’est pas linéaire. Pour les <b>petits angles</b>, \({\sin\theta\approx\theta}\) :</p>
+<div class="co-key">\[T_0=2\pi\sqrt{\frac\ell g}\]</div>
+<p>Sur \(\vec u_r\), on trouve la tension : \({T=mg\cos\theta+m\ell\dot\theta^2}\).</p>
+</div>
+<aside><div><b>Petits angles ?</b>À 30°, l’erreur sur la période est encore sous 2 %.</div><div><b>La masse</b>Elle n’intervient pas dans la période. Seule la longueur compte.</div></aside>
+</section>
+
+<section data-title="7. Le frottement solide">
+<div>
+<h2>7. Les lois de Coulomb</h2>
+<p>Un objet posé sur un support reçoit une réaction normale \(R_N\) et une réaction tangentielle \(R_T\) : le frottement.</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Situation</th><th>Ce qu’on sait</th></tr></thead><tbody>
+<tr><td><b>Il ne glisse pas</b></td><td>La vitesse est nulle, et \({R_T\le f\,R_N}\). La valeur de \(R_T\) se calcule avec la deuxième loi</td></tr>
+<tr><td><b>Il glisse</b></td><td>\({R_T=f\,R_N}\), opposée à la vitesse de glissement</td></tr>
+</tbody></table></div>
+<p>\(f\) est le <b>coefficient de frottement</b>, sans unité : environ 0,8 pour un pneu sur route sèche, 0,03 pour de l’acier sur de la glace.</p>
+<p>On pose une masse de 1 kg sur une planche avec \({f=0{,}5}\), et on incline :</p>
+<div class="co-fig co-lab" data-lab="pente">
+<div class="co-row"><label for="coPente"><b>Incline la planche :</b></label><output for="coPente"></output></div>
+<div class="co-row"><input id="coPente" type="range" min="0" max="45" step="1" value="18"></div>
+<div><svg data-plot="board" viewBox="0 0 420 300" role="img" aria-label="Bloc sur une planche inclinée, avec son poids et les deux composantes de la réaction"></svg><p>Le poids en bleu, la réaction en violet</p></div>
+<div><svg data-plot="friction" viewBox="0 0 300 300" role="img" aria-label="Frottement en fonction de l’angle : il monte, puis baisse un peu dès que le bloc glisse"></svg><p>Le frottement selon l’angle</p></div>
+<div class="co-row is-picks"><button type="button" data-q="10">10°</button><button type="button" data-q="26">26°</button><button type="button" data-q="30">30°</button></div>
+</div>
+<p>Le bloc part quand \({\tan\alpha=f}\), ici à 26,6°. Avant, le frottement s’adapte et vaut \(mg\sin\alpha\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>\({R_T=f\,R_N}\) seulement si ça <b>glisse</b>. Sinon c’est une inégalité. Des rapports de jury disent que ces lois sont mal connues.</div><div><b>La méthode</b>Suppose que ça ne glisse pas. Calcule \(R_T\). Vérifie \({R_T\le f\,R_N}\). Si c’est faux, recommence avec glissement.</div></aside>
+</section>
+
+<section data-title="8. Avec Python">
+<div>
+<h2>8. La chute freinée, en Python</h2>
+<p>Avec un frottement en \(v^2\), on avance par petits pas : \(v(t+dt)\approx v(t)+a\,dt\). C’est la méthode d’Euler.</p>
+<pre><code>import numpy as np
+import matplotlib.pyplot as plt
+
+m, g, k = 80, 9.8, 0.25
+dt, N = 0.01, 2000   # 20 s
+t = dt * np.arange(N + 1)
+v = np.zeros(N + 1)
+for i in range(N):
+    a = g - k/m * v[i]**2
+    v[i+1] = v[i] + a*dt
+
+plt.plot(t, v)
+plt.xlabel("t (s)")
+plt.ylabel("v (m/s)")
+plt.show()</code></pre>
+<p>La courbe monte puis s’aplatit à \({\sqrt{\dfrac{mg}{k'}}=56\ \mathrm{m\cdot s^{-1}}}\), soit 202 km/h.</p>
+</div>
+<aside><div><b>Pour vérifier</b>Mets \({k=0}\) : tu dois trouver la droite \({v=gt}\).</div></aside>
+</section>
+
+<section data-title="La méthode">
+<div>
+<h2>La méthode, toujours la même</h2>
+<ol><li><b>Le système</b> et <b>le référentiel</b>, en une phrase.</li><li><b>Le schéma</b>, avec toutes les forces et la base.</li><li><b>La deuxième loi</b>, en vecteurs.</li><li><b>Projette</b> sur la base. Une ligne donne le mouvement, l’autre la réaction ou la tension.</li><li><b>Résous</b> avec les conditions initiales.</li></ol>
+</div>
+<aside><div><b>Le contrôle</b>Annule le frottement, ou mets l’angle à zéro : tu dois retrouver un résultat connu.</div><div><b>Oublier une force ?</b><span class="co-nowrap">Demande-toi</span> : <span class="co-nowrap">qu’est-ce</span> qui <b>touche</b> l’objet ? Ajoute le poids. C’est fini.</div></aside>
+</section>
+
+</div>
+
+<div data-course-panel="summary">
+<div class="co-bar"><div><h2>La fiche</h2><p>Cache les formules, <span class="co-nowrap">dis-les</span> de tête, puis vérifie.</p></div><button type="button" class="in-button" data-course-hide>Tout cacher</button></div>
+<div class="co-rows">
+<div><div><b>Quantité de mouvement</b><small>La définition</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\vec p=m\vec v}\)</span></button></div>
+<div><div><b>Deuxième loi</b><small>Référentiel galiléen</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({m\vec a=\sum\vec F}\)</span></button></div>
+<div><div><b>Actions réciproques</b><small>Deux objets différents</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\vec F_{A\to B}=-\vec F_{B\to A}}\)</span></button></div>
+<div><div><b>Force d’un ressort</b><small>\(\vec u\) vers la masse</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\vec F=-k(\ell-\ell_0)\,\vec u}\)</span></button></div>
+<div><div><b>Portée d’un tir</b><small>Départ et arrivée au sol</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({d=\dfrac{v_0^2\sin2\alpha}{g}}\)</span></button></div>
+<div><div><b>Hauteur maximale</b><small>Départ au sol</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({h=\dfrac{v_0^2\sin^2\alpha}{2g}}\)</span></button></div>
+<div><div><b>Vitesse limite, linéaire</b><small>Frottement \({-h\vec v}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({v_{\mathrm{lim}}=\dfrac{mg}{h}}\)</span></button></div>
+<div><div><b>Vitesse limite, quadratique</b><small>Frottement \({-k'v\,\vec v}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({v_{\mathrm{lim}}=\sqrt{\dfrac{mg}{k'}}}\)</span></button></div>
+<div><div><b>Masse et ressort</b><small>La période</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({T_0=2\pi\sqrt{\dfrac mk}}\)</span></button></div>
+<div><div><b>Pendule simple</b><small>L’équation exacte</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\ddot\theta+\dfrac g\ell\sin\theta=0}\)</span></button></div>
+<div><div><b>Pendule simple</b><small>Période, petits angles</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({T_0=2\pi\sqrt{\dfrac\ell g}}\)</span></button></div>
+<div><div><b>Coulomb, sans glissement</b><small>Une inégalité</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({R_T\le f\,R_N}\)</span></button></div>
+<div><div><b>Coulomb, avec glissement</b><small>Opposée à la vitesse</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({R_T=f\,R_N}\)</span></button></div>
+</div>
+<p class="co-traps"><b>Les 3 pièges.</b> \({R_T=f\,R_N}\) seulement si ça glisse. L’action et la réaction agissent sur deux objets différents. La réaction du support n’est pas toujours égale au poids.</p>
+</div>
+
+<div data-course-panel="easy">
+<h2>Exercices faciles</h2><p class="co-muted">Cherche d’abord seul. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>1. Dans l’ascenseur</h3>
+<p>Une personne de 70 kg est debout sur une balance, dans un ascenseur. La balance mesure la force du support \(R\).</p>
+<ol><li>L’ascenseur monte à vitesse constante. Combien vaut \(R\) ?</li><li>Il démarre vers le haut avec \({a=1{,}2\ \mathrm{m\cdot s^{-2}}}\). Combien vaut \(R\) ?</li><li>Il freine en haut, avec une accélération de \({1{,}2\ \mathrm{m\cdot s^{-2}}}\) vers le bas. Combien vaut \(R\) ?</li><li>Le câble casse. Que <span class="co-nowrap">lit-on</span> ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Axe vers le haut : \({ma=R-mg}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({R=mg=686\ \mathrm N}\).</li><li>\({R=m(g+a)=770\ \mathrm N}\) : on se sent plus lourd.</li><li>\(R=m(g-1{,}2)=602\ \mathrm N\).</li><li>\({a=-g}\), donc \({R=0}\) : on flotte.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>2. Le ballon</h3>
+<p>Un joueur tire un ballon depuis le sol à \({20\ \mathrm{m\cdot s^{-1}}}\). On néglige l’air.</p>
+<ol><li>Calcule la portée pour un angle de 45°.</li><li>Calcule la hauteur maximale et la durée du vol.</li><li>Quels angles <span class="co-nowrap">faut-il</span> pour tomber à 30 m ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Pour la durée, cherche quand \({z=0}\). Pour les angles, \(\sin2\alpha\) a deux solutions.</p></details>
+<details><summary>Correction</summary><ol><li>\({d=\dfrac{400}{9{,}8}=41\ \mathrm m}\).</li><li>\(h=\dfrac{400\times0{,}5}{19{,}6}=10\ \mathrm m\) et \({t=\dfrac{2v_0\sin\alpha}{g}=2{,}9\ \mathrm s}\).</li><li>\(\sin2\alpha=\dfrac{30\times9{,}8}{400}=0{,}735\), donc \({\alpha=24°}\) ou \(66°\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>3. Une masse au bout d’un ressort</h3>
+<p>On suspend une masse de 100 g à un ressort de raideur \({k=20\ \mathrm{N\cdot m^{-1}}}\).</p>
+<ol><li>De combien s’allonge le ressort à l’équilibre ?</li><li>On tire un peu et on lâche. Calcule la période.</li><li>On emporte tout sur la Lune, où \(g\) est 6 fois plus petit. Que deviennent les deux réponses ?</li></ol></div>
+<div><details><summary>Indice</summary><p>À l’équilibre, la force du ressort compense le poids.</p></details>
+<details><summary>Correction</summary><ol><li>\(\dfrac{mg}{k}=\dfrac{0{,}98}{20}=4{,}9\ \mathrm{cm}\).</li><li>\(T_0=2\pi\sqrt{\dfrac{0{,}100}{20}}=0{,}44\ \mathrm s\).</li><li>L’allongement est divisé par 6. La période ne change pas : elle ne dépend pas de \(g\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>4. Pousser une caisse</h3>
+<p>Une caisse de 50 kg est posée sur le sol, avec \({f=0{,}4}\). On la pousse à l’horizontale avec une force \(F\).</p>
+<ol><li>Quelle force minimale <span class="co-nowrap">faut-il</span> pour la faire bouger ?</li><li>On pousse avec 150 N. Combien vaut le frottement ?</li><li>On pousse avec 250 N. Calcule l’accélération.</li></ol></div>
+<div><details><summary>Indice</summary><p>Commence toujours par supposer qu’elle ne glisse pas.</p></details>
+<details><summary>Correction</summary><ol><li>\({R_N=mg=490\ \mathrm N}\). Il faut \({F>f\,R_N=196\ \mathrm N}\).</li><li>Elle ne bouge pas, donc \({R_T=150\ \mathrm N}\), et pas 196 N.</li><li>Elle glisse : \({R_T=196\ \mathrm N}\) et \(a=\dfrac{250-196}{50}=1{,}1\ \mathrm{m\cdot s^{-2}}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>5. Freiner sur route mouillée</h3>
+<p>Une voiture roule à 90 km/h. Le conducteur bloque les roues : les pneus glissent. On prend \({f=0{,}8}\) sur route sèche et \({f=0{,}4}\) sur route mouillée.</p>
+<ol><li>Montre que la décélération est \(f\,g\).</li><li>Calcule la distance d’arrêt sur route sèche.</li><li>Et sur route mouillée ?</li><li>Une voiture plus lourde <span class="co-nowrap">s’arrête-t-elle</span> plus loin ?</li></ol></div>
+<div><details><summary>Indice</summary><p>\({R_N=mg}\) et \({R_T=f\,R_N}\). Puis \({v_0^2=2ad}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({ma=f\,mg}\).</li><li>\({a=7{,}84\ \mathrm{m\cdot s^{-2}}}\) et \({d=\dfrac{625}{15{,}7}=40\ \mathrm m}\).</li><li>80 m : le double.</li><li>Non. La masse se simplifie.</li></ol></details></div></article>
+
+</div>
+
+<div data-course-panel="advanced">
+<h2>Exercices avancés</h2><p class="co-muted">Les mêmes idées, avec plus d’étapes. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>6. Une bille dans l’huile</h3>
+<p>On lâche une bille d’acier de rayon \({r=1{,}0\ \mathrm{mm}}\) dans de l’huile. Elle reçoit son poids, la poussée d’Archimède et la force \({-6\pi\eta r\,\vec v}\). Données : \({\mu_{\mathrm{acier}}=7800}\), \({\mu_{\mathrm{huile}}=900\ \mathrm{kg\cdot m^{-3}}}\), \({\eta=0{,}30\ \mathrm{Pa\cdot s}}\).</p>
+<ol><li>Écris l’équation du mouvement, axe vers le bas.</li><li>Montre que \(v_{\mathrm{lim}}=\dfrac{2r^2(\mu_{\mathrm{acier}}-\mu_{\mathrm{huile}})g}{9\eta}\). <span class="co-nowrap">Calcule-la</span>.</li><li>Quelle est la constante de temps \(\tau\) ? <span class="co-nowrap">Calcule-la</span>.</li><li><span class="co-nowrap">Peut-on</span> dire que la bille va tout de suite à sa vitesse limite ?</li><li>À quoi peut servir cette expérience ?</li></ol></div>
+<div><details><summary>Indice</summary><p>La masse est \(\frac43\pi r^3\mu_{\mathrm{acier}}\). Mets l’équation sous la forme \({\dot v+v/\tau=}\) constante.</p></details>
+<details><summary>Correction</summary><ol><li>\(m\dot v=\tfrac43\pi r^3(\mu_{\mathrm{acier}}-\mu_{\mathrm{huile}})g-6\pi\eta r\,v\).</li><li>À vitesse constante, le second membre est nul. On trouve \({v_{\mathrm{lim}}=5{,}0\ \mathrm{cm\cdot s^{-1}}}\).</li><li>\(\tau=\dfrac{m}{6\pi\eta r}=\dfrac{2r^2\mu_{\mathrm{acier}}}{9\eta}=5{,}8\ \mathrm{ms}\).</li><li>Oui : en quelques \(\tau\), elle a parcouru moins d’un millimètre.</li><li>À mesurer la viscosité \(\eta\) : on chronomètre la chute.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>7. Deux masses et une poulie</h3>
+<p>Deux masses \({m_1=300\ \mathrm g}\) et \({m_2=200\ \mathrm g}\) sont reliées par un fil qui passe sur une poulie sans masse et sans frottement. On lâche.</p>
+<ol><li>Pourquoi les deux masses <span class="co-nowrap">ont-elles</span> la même accélération, en valeur ?</li><li>Écris la deuxième loi pour chacune.</li><li>Trouve l’accélération \(a\) et la tension \(T\).</li><li><span class="co-nowrap">Calcule-les</span>. Compare \(T\) aux deux poids.</li><li>Quelle est la vitesse après 1,0 m ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Le fil ne s’allonge pas. Additionne les deux équations pour éliminer \(T\).</p></details>
+<details><summary>Correction</summary><ol><li>Quand l’une descend de 1 cm, l’autre monte de 1 cm.</li><li>\({m_1a=m_1g-T}\) et \({m_2a=T-m_2g}\).</li><li>\({a=\dfrac{m_1-m_2}{m_1+m_2}\,g}\) et \({T=\dfrac{2m_1m_2}{m_1+m_2}\,g}\).</li><li>\({a=1{,}96\ \mathrm{m\cdot s^{-2}}}\) et \({T=2{,}35\ \mathrm N}\) : entre \({m_2g=1{,}96\ \mathrm N}\) et \({m_1g=2{,}94\ \mathrm N}\).</li><li>\({v=\sqrt{2ad}=2{,}0\ \mathrm{m\cdot s^{-1}}}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>8. Le pendule conique</h3>
+<p>Une masse \({m=200\ \mathrm g}\) est au bout d’un fil de longueur \({\ell=1{,}0\ \mathrm m}\). Elle tourne à vitesse constante sur un cercle horizontal. Le fil fait un angle \(\alpha\) avec la verticale.</p>
+<div class="co-fig is-plain"><svg viewBox="0 0 360 270" style="max-width:330px" role="img" aria-label="Pendule conique : la masse décrit un cercle horizontal"><path class="w" d="M130 26H230"/><path class="ax" d="M140 26l-9 -9M154 26l-9 -9M168 26l-9 -9M182 26l-9 -9M196 26l-9 -9M210 26l-9 -9M224 26l-9 -9"/><path class="dash" d="M180 26V214"/><ellipse cx="180" cy="190" rx="96" ry="22" class="dash" style="fill:none"/><path class="w" d="M180 26L276 190"/><path class="ax" d="M180.0 88.0L180.8 88.0L181.6 88.0L182.4 88.0L183.2 87.9L184.1 87.9L184.9 87.8L185.7 87.7L186.5 87.7L187.3 87.6L188.1 87.5L188.9 87.4L189.7 87.2L190.5 87.1L191.3 87.0L192.1 86.8L192.9 86.6L193.7 86.5L194.5 86.3L195.3 86.1L196.0 85.9L196.8 85.7L197.6 85.4L198.4 85.2L199.2 85.0L199.9 84.7L200.7 84.4L201.5 84.2L202.2 83.9L203.0 83.6L203.7 83.3L204.5 83.0L205.2 82.6L206.0 82.3L206.7 82.0L207.4 81.6L208.1 81.2L208.9 80.9L209.6 80.5L210.3 80.1L211.0 79.7" style="fill:none;"/><text class="it" x="188" y="112" font-size="20">α</text><text class="it" x="240" y="100" font-size="20"><tspan font-style="normal" font-family="KaTeX_Main">ℓ</tspan></text><path class="v" d="M276 190L276 248" style="stroke:#2451C6;stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(276 248) rotate(180)" style="stroke:#2451C6;stroke-width:2.6"/><text class="it" x="288" y="246" font-size="20" style="fill:#2451C6">mg</text><path d="M288 231.6h24m-4 -3l4 3l-4 3" fill="none" style="stroke:#2451C6;stroke-width:1.4"/><path class="v" d="M276 190L240 128" style="stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(240 128) rotate(-30)" style="stroke-width:2.6"/><text class="it vt" x="250" y="146" font-size="20">T</text><path d="M250 126h12.4m-4 -3l4 3l-4 3" fill="none" style="stroke:var(--tone);stroke-width:1.4"/><path class="ax" d="M180 190H264"/><text class="it" x="208" y="184" font-size="20">R</text><circle cx="276" cy="190" r="10" fill="#121E35"/></svg></div>
+<ol><li>Quel est le rayon du cercle ? L’accélération ?</li><li>Projette la deuxième loi sur la verticale et sur le rayon.</li><li>Montre que \({\cos\alpha=\dfrac{g}{\ell\omega^2}}\).</li><li>Pour \({\alpha=30°}\), calcule \(\omega\), la période et la tension.</li><li>Que se <span class="co-nowrap">passe-t-il</span> si \(\omega\) est trop petit ?</li></ol></div>
+<div><details><summary>Indice</summary><p>L’accélération est horizontale, vers l’axe : \(\ell\sin\alpha\,\omega^2\).</p></details>
+<details><summary>Correction</summary><ol><li>\({R=\ell\sin\alpha}\) et \({a=\ell\sin\alpha\,\omega^2}\).</li><li>\({T\cos\alpha=mg}\) et \({T\sin\alpha=m\ell\sin\alpha\,\omega^2}\).</li><li>La seconde donne \({T=m\ell\omega^2}\). On remplace dans la première.</li><li>\(\omega=\sqrt{\dfrac{9{,}8}{0{,}866}}=3{,}4\ \mathrm{rad\cdot s^{-1}}\), période 1,9 s, \({T=\dfrac{mg}{\cos\alpha}=2{,}3\ \mathrm N}\).</li><li>Il faut \({\cos\alpha\le1}\), donc \({\omega\ge\sqrt{g/\ell}=3{,}1\ \mathrm{rad\cdot s^{-1}}}\). En dessous, le fil reste vertical.</li></ol></details></div></article>
+
+</div>

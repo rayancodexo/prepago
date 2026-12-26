@@ -1,0 +1,193 @@
+<!-- Description et paramétrage du mouvement d'un point. PCSI, programme officiel de physique, partie 3.1.
+     Texte, formules en LaTeX entre \( \) ou \[ \], figures en SVG. Le reste est fait par /course.js. -->
+<div data-course-panel="course">
+<p data-course-lead>Un taxi qui freine, la valve d’une roue de vélo, un satellite : avant de chercher pourquoi ça bouge, il faut savoir dire comment ça bouge. Ce chapitre te donne les mots et les formules. Tu t’en serviras dans toute la mécanique.</p>
+
+<section data-title="1. Le référentiel">
+<div>
+<h2>1. Bouger par rapport à quoi ?</h2>
+<p>Assis dans le train, tu es immobile pour ton voisin. Pour quelqu’un sur le quai, tu files. Un mouvement se décrit donc dans un <b>référentiel</b> : un solide de référence et une horloge.</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Référentiel</th><th>Solide de référence</th><th>Utile pour</th></tr></thead><tbody>
+<tr><td><b>Terrestre</b></td><td>Le sol</td><td>Une voiture, une balle</td></tr>
+<tr><td><b>Géocentrique</b></td><td>Le centre de la Terre et des étoiles lointaines</td><td>Un satellite</td></tr>
+<tr><td><b>Héliocentrique</b></td><td>Le centre du Soleil et des étoiles lointaines</td><td>Une planète</td></tr>
+</tbody></table></div>
+<p>Le <b>repère</b> vient après : c’est une origine et des axes, choisis pour simplifier les calculs. Dans un même référentiel, tu peux prendre plusieurs repères.</p>
+<p>Le nombre de <b>degrés de liberté</b> est le nombre de coordonnées qu’il faut pour placer le point : 1 pour une perle sur un fil, 2 pour une bille sur une table, 3 pour un oiseau.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Changer de repère ne change pas la vitesse. Changer de référentiel, si.</div><div><b>Temps absolu</b>On admet que toutes les horloges avancent pareil. C’est faux à très grande vitesse : sans correction, le GPS se tromperait de plusieurs kilomètres par jour.</div></aside>
+</section>
+
+<section data-title="2. Vitesse, accélération">
+<div>
+<h2>2. Position, vitesse, accélération</h2>
+<div class="co-key">\[\vec v=\frac{d\overrightarrow{OM}}{dt}\]\[\vec a=\frac{d\vec v}{dt}=\frac{d^2\overrightarrow{OM}}{dt^2}\]</div>
+<ul><li>\(\vec v\) est toujours <b>tangent</b> à la trajectoire, dans le sens du mouvement.</li><li>\(\vec a\) dit comment \(\vec v\) change : sa longueur, sa direction, ou les deux.</li></ul>
+<p>En coordonnées <b>cartésiennes</b>, les vecteurs de base ne bougent pas. On dérive chaque coordonnée :</p>
+<div class="co-key">\[\vec v=\dot x\,\vec u_x+\dot y\,\vec u_y+\dot z\,\vec u_z\]</div>
+<p>\[\vec a=\ddot x\,\vec u_x+\ddot y\,\vec u_y+\ddot z\,\vec u_z\]</p>
+</div>
+<aside><div><b>Notation</b>Un point veut dire « dérivée par rapport au temps » : \({\dot x=\dfrac{dx}{dt}}\).</div><div><b class="is-trap">Piège</b>Vitesse constante en valeur ne veut pas dire accélération nulle. Dans un virage, la direction change.</div></aside>
+</section>
+
+<section data-title="3. Cylindriques">
+<div>
+<h2>3. Les coordonnées cylindriques</h2>
+<p>Dès que ça tourne autour d’un axe, on prend \((r,\theta,z)\). Dans un plan (\(z\) constant), ce sont les coordonnées <b>polaires</b>.</p>
+<div class="co-fig"><svg viewBox="0 0 420 290" role="img" aria-label="Point M repéré par r et thêta, avec la base polaire dessinée au point M"><path class="ax" d="M50 20V250H400"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(50 18) rotate(0)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(402 250) rotate(90)"/><text class="it" x="24" y="32" font-size="20">y</text><text class="it" x="384" y="278" font-size="20">x</text><text class="it" x="28" y="272" font-size="20">O</text><path class="dash" d="M50 250L259.7 113.8"/><path class="ax" d="M120.0 250.0L120.0 249.0L120.0 248.0L119.9 247.0L119.9 246.0L119.8 245.0L119.7 244.0L119.6 243.0L119.5 242.0L119.4 241.0L119.3 240.0L119.1 239.0L119.0 238.0L118.8 237.0L118.6 236.0L118.4 235.0L118.2 234.0L117.9 233.0L117.7 232.1L117.4 231.1L117.1 230.1L116.8 229.2L116.5 228.2L116.2 227.2L115.9 226.3L115.5 225.3L115.2 224.4L114.8 223.5L114.4 222.5L114.0 221.6L113.6 220.7L113.1 219.8L112.7 218.9L112.2 218.0L111.8 217.1L111.3 216.2L110.8 215.3L110.3 214.4L109.8 213.6L109.2 212.7L108.7 211.9" style="fill:none;"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(108.7 211.9) rotate(-32)" style="fill:none;"/><text class="it" x="130" y="238" font-size="20">θ</text><text class="it" x="142" y="172" font-size="20">r</text><path class="v" d="M259.7 113.8L330.1 68.1" style="stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(330.1 68.1) rotate(57)" style="stroke-width:2.6"/><text class="it vt" x="328.1" y="54.1" font-size="20">u<tspan font-size="70%" dy="5">r</tspan></text><path d="M328.1 39.7h12.4m-4 -3l4 3l-4 3" fill="none" style="stroke:var(--tone);stroke-width:1.4"/><path class="v" d="M259.7 113.8L213.9 43.4" style="stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(213.9 43.4) rotate(-33)" style="stroke-width:2.6"/><text class="it vt" x="169.9" y="47.4" font-size="20">u<tspan font-size="70%" dy="5">θ</tspan></text><path d="M169.9 33h12.4m-4 -3l4 3l-4 3" fill="none" style="stroke:var(--tone);stroke-width:1.4"/><circle cx="259.7" cy="113.8" r="5.5" fill="#121E35"/><text class="it" x="267.7" y="137.8" font-size="20">M</text></svg></div>
+<p>La base \((\vec u_r,\vec u_\theta)\) <b>suit le point</b>. Quand \(\theta\) change, elle tourne :</p>
+<div class="co-key">\[\frac{d\vec u_r}{dt}=\dot\theta\,\vec u_\theta\]\[\frac{d\vec u_\theta}{dt}=-\dot\theta\,\vec u_r\]</div>
+<p>On part de \({\overrightarrow{OM}=r\,\vec u_r+z\,\vec u_z}\) et on dérive :</p>
+<div class="co-key">\[\vec v=\dot r\,\vec u_r+r\dot\theta\,\vec u_\theta+\dot z\,\vec u_z\]</div>
+<p>\[\vec a=(\ddot r-r\dot\theta^2)\,\vec u_r+(2\dot r\dot\theta+r\ddot\theta)\,\vec u_\theta+\ddot z\,\vec u_z\]</p>
+<details><summary>Voir la démonstration</summary><p>\({\vec u_r=\cos\theta\,\vec u_x+\sin\theta\,\vec u_y}\). On dérive : \(\dot\theta(-\sin\theta\,\vec u_x+\cos\theta\,\vec u_y)=\dot\theta\,\vec u_\theta\).</p><p>\(\vec v=\dot r\,\vec u_r+r\,\dfrac{d\vec u_r}{dt}+\dot z\,\vec u_z=\dot r\,\vec u_r+r\dot\theta\,\vec u_\theta+\dot z\,\vec u_z\).</p><p>On dérive encore, avec 5 termes : \(\ddot r\,\vec u_r+\dot r\dot\theta\,\vec u_\theta+\dot r\dot\theta\,\vec u_\theta+r\ddot\theta\,\vec u_\theta-r\dot\theta^2\,\vec u_r\), plus \(\ddot z\,\vec u_z\).</p></details>
+</div>
+<aside><div><b class="is-trap">Piège</b>\({\overrightarrow{OM}=r\,\vec u_r+z\,\vec u_z}\). N’ajoute jamais « \(\theta\,\vec u_\theta\) » : l’angle est déjà dans \(\vec u_r\).</div><div><b class="is-trap">Piège</b>Dessine la base <b>au point M</b>, pas à l’origine.</div></aside>
+</section>
+
+<section data-title="4. Sphériques">
+<div>
+<h2>4. Les coordonnées sphériques</h2>
+<p>Pour un point repéré depuis un centre, comme une ville sur la Terre, on prend \((r,\theta,\varphi)\).</p>
+<div class="co-fig"><svg viewBox="0 0 420 330" role="img" aria-label="Coordonnées sphériques : distance r au centre, angle thêta avec l’axe Oz, angle phi autour de l’axe"><path class="ax" d="M190 210V24M190 210H396M190 210L90 300"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(190 22) rotate(0)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(398 210) rotate(90)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(89 301) rotate(228)"/><text class="it" x="166" y="34" font-size="20">z</text><text class="it" x="388" y="238" font-size="20">y</text><text class="it" x="70" y="290" font-size="20">x</text><text class="it" x="164" y="214" font-size="20">O</text><path class="dash" d="M190 210L306 262V92M190 40L306 92"/><path class="w" d="M190 210L306 92"/><path class="v" d="M190.0 148.0L191.2 148.0L192.4 148.0L193.6 148.1L194.8 148.2L195.9 148.3L197.1 148.4L198.3 148.6L199.5 148.7L200.7 148.9L201.8 149.1L203.0 149.4L204.2 149.6L205.3 149.9L206.5 150.2L207.6 150.6L208.7 150.9L209.9 151.3L211.0 151.7L212.1 152.1L213.2 152.5L214.3 153.0L215.4 153.4L216.5 153.9L217.6 154.5L218.6 155.0L219.7 155.6L220.7 156.1L221.7 156.7L222.8 157.4L223.8 158.0L224.8 158.7L225.7 159.3L226.7 160.0L227.7 160.7L228.6 161.5L229.5 162.2L230.4 163.0L231.3 163.8L232.2 164.6L233.1 165.4" style="fill:none;"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(233.1 165.4) rotate(133)" style="fill:none;"/><text class="it vt" x="204" y="138" font-size="20">θ</text><path class="v" d="M158 239Q172 254 196 252Q220 249 228 230" style="fill:none"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(229 227) rotate(20)"/><text class="it vt" x="180" y="276" font-size="20">φ</text><text class="it" x="262" y="142" font-size="20">r</text><path class="v" d="M306 92L350 47" style="stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(350 47) rotate(44)" style="stroke-width:2.6"/><text class="it vt" x="354" y="58" font-size="20">u<tspan font-size="70%" dy="5">r</tspan></text><path d="M354 43.6h12.4m-4 -3l4 3l-4 3" fill="none" style="stroke:var(--tone);stroke-width:1.4"/><path class="v" d="M306 92L352 132" style="stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(352 132) rotate(131)" style="stroke-width:2.6"/><text class="it vt" x="358" y="150" font-size="20">u<tspan font-size="70%" dy="5">θ</tspan></text><path d="M358 135.6h12.4m-4 -3l4 3l-4 3" fill="none" style="stroke:var(--tone);stroke-width:1.4"/><path class="v" d="M306 92L364 82" style="stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(364 82) rotate(80)" style="stroke-width:2.6"/><text class="it vt" x="372" y="98" font-size="20">u<tspan font-size="70%" dy="5">φ</tspan></text><path d="M372 83.6h12.4m-4 -3l4 3l-4 3" fill="none" style="stroke:var(--tone);stroke-width:1.4"/><circle cx="306" cy="92" r="5.5" fill="#121E35"/><text class="it" x="292" y="78" font-size="20">M</text></svg></div>
+<ul><li>\(r\) : la distance au centre \(O\).</li><li>\(\theta\) : l’angle avec l’axe \(Oz\), de \(0\) à \(\pi\).</li><li>\(\varphi\) : l’angle qui tourne autour de l’axe, de \(0\) à \(2\pi\).</li></ul>
+<p>La position est \({\overrightarrow{OM}=r\,\vec u_r}\). La vitesse est :</p>
+<div class="co-key">\[\vec v=\dot r\,\vec u_r+r\dot\theta\,\vec u_\theta+r\sin\theta\,\dot\varphi\,\vec u_\varphi\]</div>
+<p>Le point tourne autour de l’axe sur un cercle de rayon \(r\sin\theta\), pas \(r\). C’est de là que vient le sinus.</p>
+</div>
+<aside><div><b>La Terre</b>La latitude \(\lambda\) part de l’équateur, \(\theta\) part du pôle : \({\theta=90°-\lambda}\).</div><div><b>Quelle base ?</b>Un axe : cylindriques. Un centre : sphériques. Ni l’un ni l’autre : cartésiennes.</div></aside>
+</section>
+
+<section data-title="5. En ligne droite">
+<div>
+<h2>5. Les mouvements rectilignes</h2>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Mouvement</th><th>Équation</th><th>Position</th></tr></thead><tbody>
+<tr><td><b>Uniforme</b></td><td>\({\ddot x=0}\)</td><td>\({x=v_0t+x_0}\)</td></tr>
+<tr><td><b>Uniformément accéléré</b></td><td>\({\ddot x=a}\)</td><td>\(x=\tfrac12at^2+v_0t+x_0\)</td></tr>
+<tr><td><b>Sinusoïdal</b></td><td>\({\ddot x=-\omega^2x}\)</td><td>\({x=X_m\cos(\omega t+\varphi)}\)</td></tr>
+</tbody></table></div>
+<p>Pour le mouvement uniformément accéléré, une relation sans le temps est très pratique :</p>
+<div class="co-key">\[v^2-v_0^2=2a\,(x-x_0)\]</div>
+<p>Pour le mouvement sinusoïdal, la période est \({T=\dfrac{2\pi}{\omega}}\), la vitesse maximale \(X_m\omega\) et l’accélération maximale \(X_m\omega^2\).</p>
+</div>
+<aside><div><b>À retenir</b>Dans un mouvement sinusoïdal, la vitesse est nulle aux extrémités, là où l’accélération est maximale.</div></aside>
+</section>
+
+<section data-title="6. Le cercle">
+<div>
+<h2>6. Le mouvement circulaire</h2>
+<p>Le rayon \(R\) ne change pas : \({\dot r=0}\). Les formules polaires deviennent :</p>
+<div class="co-key">\[\vec v=R\dot\theta\,\vec u_\theta\]\[\vec a=-R\dot\theta^2\,\vec u_r+R\ddot\theta\,\vec u_\theta\]</div>
+<p>Avec \({v=R\dot\theta}\) :</p>
+<div class="co-key">\[\vec a=-\frac{v^2}{R}\,\vec u_r+\frac{dv}{dt}\,\vec u_\theta\]</div>
+<p>Si le mouvement est <b>uniforme</b>, il reste \({a=\dfrac{v^2}{R}}\), dirigée <b>vers le centre</b>.</p>
+</div>
+<aside><div><b>Ordre de grandeur</b>Un rond-point de 20 m de rayon à 36 km/h : \({a=5{,}0\ \mathrm{m\cdot s^{-2}}}\), la moitié de \(g\).</div><div><b>Tours par minute</b>\({\omega=\dfrac{2\pi N}{60}}\), avec \(N\) en tr/min.</div></aside>
+</section>
+
+<section data-title="7. Le repère de Frenet">
+<div>
+<h2>7. Sur une trajectoire quelconque</h2>
+<p>Une route n’est pas un cercle. Mais en chaque point, elle ressemble à un petit arc de cercle de rayon \(\rho\) : le <b>rayon de courbure</b>. On prend \(\vec T\) tangent, dans le sens du mouvement, et \(\vec N\) perpendiculaire, vers l’intérieur du virage :</p>
+<div class="co-key">\[\vec v=v\,\vec T\]\[\vec a=\frac{dv}{dt}\,\vec T+\frac{v^2}{\rho}\,\vec N\]</div>
+<ul><li>Le long de \(\vec T\) : la pédale. Accélérer ou freiner.</li><li>Le long de \(\vec N\) : le volant. Tourner.</li></ul>
+<div class="co-fig co-lab" data-lab="frenet">
+<div class="co-row"><label for="coFrenet"><b>Avance sur la piste :</b></label><output for="coFrenet"></output></div>
+<div class="co-row"><input id="coFrenet" type="range" min="0" max="24" step="1" value="3"></div>
+<div><svg data-plot="track" viewBox="0 0 420 300" role="img" aria-label="Un point sur une ellipse, avec son vecteur vitesse tangent et son vecteur accélération vers l’intérieur"></svg><p>En bleu la vitesse, en violet l’accélération</p></div>
+<div><svg data-plot="speed" viewBox="0 0 300 300" role="img" aria-label="Valeur de la vitesse pendant un tour"></svg><p>La valeur de la vitesse pendant un tour</p></div>
+<div class="co-row is-picks"><button type="button" data-q="3">45°</button><button type="button" data-q="6">90°</button><button type="button" data-q="9">135°</button></div>
+</div>
+<p>Regarde l’angle entre les deux flèches. Il est aigu : le point accélère. Il est obtus : il freine. Il est droit : la vitesse est à un maximum ou à un minimum.</p>
+</div>
+<aside><div><b>À retenir</b>L’accélération est toujours du côté <b>intérieur</b> du virage.</div><div><b>Le signe</b>\({\vec a\cdot\vec v>0}\) : ça accélère. \(\vec a\cdot\vec v&lt;0\) : ça freine.</div></aside>
+</section>
+
+<section data-title="La méthode">
+<div>
+<h2>La méthode en cinématique</h2>
+<ol><li><b>Le référentiel.</b> <span class="co-nowrap">Écris-le</span> en toutes lettres.</li><li><b>Les coordonnées.</b> Un axe, un centre, ou rien ? Dessine la base au point M.</li><li><b>\(\overrightarrow{OM}\)</b> dans cette base.</li><li><b>Dérive</b> une fois, puis deux. Si la base tourne, dérive aussi les vecteurs.</li><li><b>Vérifie les unités.</b> \(r\dot\theta^2\) est bien en \({\mathrm{m\cdot s^{-2}}}\).</li></ol>
+</div>
+<aside><div><b>Le contrôle</b>Prends un cercle uniforme : ta formule doit redonner \(v^2/R\) vers le centre.</div></aside>
+</section>
+
+</div>
+
+<div data-course-panel="summary">
+<div class="co-bar"><div><h2>La fiche</h2><p>Cache les formules, <span class="co-nowrap">dis-les</span> de tête, puis vérifie.</p></div><button type="button" class="in-button" data-course-hide>Tout cacher</button></div>
+<div class="co-rows">
+<div><div><b>Vitesse et accélération</b><small>Les définitions</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\vec v=\dfrac{d\overrightarrow{OM}}{dt}\qquad\vec a=\dfrac{d\vec v}{dt}}\)</span></button></div>
+<div><div><b>Vecteurs polaires</b><small>Leurs dérivées</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\dfrac{d\vec u_r}{dt}=\dot\theta\,\vec u_\theta\quad\dfrac{d\vec u_\theta}{dt}=-\dot\theta\,\vec u_r}\)</span></button></div>
+<div><div><b>Position en cylindriques</b><small>Sans terme en \(\theta\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\overrightarrow{OM}=r\,\vec u_r+z\,\vec u_z}\)</span></button></div>
+<div><div><b>Vitesse en cylindriques</b><small>Trois termes</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\vec v=\dot r\,\vec u_r+r\dot\theta\,\vec u_\theta+\dot z\,\vec u_z}\)</span></button></div>
+<div><div><b>Accélération radiale</b><small>Polaires, sur \(\vec u_r\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\ddot r-r\dot\theta^2}\)</span></button></div>
+<div><div><b>Accélération orthoradiale</b><small>Polaires, sur \(\vec u_\theta\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({2\dot r\dot\theta+r\ddot\theta}\)</span></button></div>
+<div><div><b>Vitesse en sphériques</b><small>Trois termes</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\dot r\,\vec u_r+r\dot\theta\,\vec u_\theta+r\sin\theta\,\dot\varphi\,\vec u_\varphi\)</span></button></div>
+<div><div><b>Accélération constante</b><small>Sans le temps</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(v^2-v_0^2=2a(x-x_0)\)</span></button></div>
+<div><div><b>Mouvement sinusoïdal</b><small>L’équation</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\ddot x=-\omega^2x}\)</span></button></div>
+<div><div><b>Cercle, vitesse</b><small>Rayon \(R\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({v=R\dot\theta}\)</span></button></div>
+<div><div><b>Cercle, accélération</b><small>Les deux composantes</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\vec a=-\dfrac{v^2}{R}\vec u_r+\dfrac{dv}{dt}\vec u_\theta}\)</span></button></div>
+<div><div><b>Repère de Frenet</b><small>Trajectoire quelconque</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\vec a=\dfrac{dv}{dt}\vec T+\dfrac{v^2}{\rho}\vec N}\)</span></button></div>
+</div>
+<p class="co-traps"><b>Les 3 pièges.</b> « \(\theta\,\vec u_\theta\) » n’existe pas dans \(\overrightarrow{OM}\). La base polaire tourne : elle se dérive aussi. Vitesse constante en valeur ne veut pas dire accélération nulle.</p>
+</div>
+
+<div data-course-panel="easy">
+<h2>Exercices faciles</h2><p class="co-muted">Cherche d’abord seul. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>1. Le freinage d’urgence</h3>
+<p>Une voiture roule à 90 km/h. Le conducteur voit un obstacle. Il met 1,0 s à réagir, puis freine avec une décélération de \({6{,}0\ \mathrm{m\cdot s^{-2}}}\).</p>
+<ol><li>Quelle distance <span class="co-nowrap">parcourt-elle</span> pendant la réaction ?</li><li>Quelle distance <span class="co-nowrap">parcourt-elle</span> pendant le freinage ?</li><li>Combien de temps dure le freinage ?</li><li>Reprends la distance totale à 120 km/h.</li></ol></div>
+<div><details><summary>Indice</summary><p>Convertis en <span class="co-nowrap">m/s</span> : divise par 3,6. Pour la distance de freinage, prends la relation sans le temps.</p></details>
+<details><summary>Correction</summary><ol><li>\({90\ \mathrm{km/h}=25\ \mathrm{m\cdot s^{-1}}}\), donc 25 m.</li><li>\(d=\dfrac{v_0^2}{2a}=\dfrac{625}{12}=52\ \mathrm m\).</li><li>\({\dfrac{25}{6{,}0}=4{,}2\ \mathrm s}\).</li><li>À 90 km/h : 77 m. À 120 km/h : \({33+93=126\ \mathrm m}\). La vitesse monte d’un tiers, la distance de presque deux tiers.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>2. Une balle dans le plan</h3>
+<p>En unités SI, une balle suit \({x=2t}\) et \({y=9{,}8t-4{,}9t^2}\).</p>
+<ol><li>Trouve l’équation de la trajectoire.</li><li>Donne \(\vec v\) et \(\vec a\) à chaque instant.</li><li>À quel instant la balle <span class="co-nowrap">est-elle</span> au sommet ? Quelle est alors sa vitesse ?</li><li>Calcule le rayon de courbure au sommet.</li></ol></div>
+<div><details><summary>Indice</summary><p>Au sommet, la vitesse est horizontale. L’accélération est alors tout entière sur \(\vec N\).</p></details>
+<details><summary>Correction</summary><ol><li>\({t=x/2}\), donc \({y=4{,}9x-1{,}225x^2}\) : une parabole.</li><li>\(\vec v=2\,\vec u_x+(9{,}8-9{,}8t)\,\vec u_y\) et \({\vec a=-9{,}8\,\vec u_y}\).</li><li>\({\dot y=0}\) à \({t=1{,}0\ \mathrm s}\). La vitesse vaut \({2\ \mathrm{m\cdot s^{-1}}}\), horizontale.</li><li>\({\dfrac{v^2}{\rho}=9{,}8}\), donc \({\rho=\dfrac{4}{9{,}8}=0{,}41\ \mathrm m}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>3. La roue du vélo</h3>
+<p>Un vélo roule à 18 km/h. Ses roues ont un rayon de 35 cm. On se place dans le référentiel du vélo : la roue tourne autour de son axe fixe.</p>
+<ol><li>Calcule la vitesse angulaire de la roue, puis le nombre de tours par minute.</li><li>Quelle est l’accélération d’un point du pneu ? Compare à \(g\).</li><li>Dans quel sens <span class="co-nowrap">est-elle</span> dirigée ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Dans ce référentiel, un point du pneu tourne à la vitesse du vélo.</p></details>
+<details><summary>Correction</summary><ol><li>\(\omega=\dfrac{v}{R}=\dfrac{5{,}0}{0{,}35}=14{,}3\ \mathrm{rad\cdot s^{-1}}\), soit 136 tours par minute.</li><li>\(\dfrac{v^2}{R}=\dfrac{25}{0{,}35}=71\ \mathrm{m\cdot s^{-2}}\) : plus de 7 fois \(g\).</li><li>Vers l’axe de la roue.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>4. Le piston d’un moteur</h3>
+<p>Un piston suit \({x=X_m\cos\omega t}\), avec \({X_m=4{,}0\ \mathrm{cm}}\). Le moteur tourne à 3000 tours par minute.</p>
+<ol><li>Calcule \(\omega\).</li><li>Calcule la vitesse maximale. Où est alors le piston ?</li><li>Calcule l’accélération maximale. Compare à \(g\).</li></ol></div>
+<div><details><summary>Indice</summary><p>\({\omega=2\pi N/60}\). Dérive deux fois.</p></details>
+<details><summary>Correction</summary><ol><li>\(\omega=\dfrac{2\pi\times3000}{60}=314\ \mathrm{rad\cdot s^{-1}}\).</li><li>\({X_m\omega=12{,}6\ \mathrm{m\cdot s^{-1}}}\), au milieu de la course (\({x=0}\)).</li><li>\(X_m\omega^2=3{,}9\times10^3\ \mathrm{m\cdot s^{-2}}\), environ 400 fois \(g\), aux deux extrémités.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>5. La spirale</h3>
+<p>Un insecte marche vers le bord d’un disque qui tourne. Vu du sol : \({r=bt}\) et \({\theta=\omega t}\), avec \({b=0{,}10\ \mathrm{m\cdot s^{-1}}}\) et \({\omega=2{,}0\ \mathrm{rad\cdot s^{-1}}}\).</p>
+<ol><li>Exprime \(\vec v\) dans la base polaire.</li><li>Exprime \(\vec a\).</li><li>Calcule \(v\) et \(a\) à \({t=1{,}0\ \mathrm s}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>\({\dot r=b}\), \({\ddot r=0}\), \({\dot\theta=\omega}\), \({\ddot\theta=0}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({\vec v=b\,\vec u_r+b\omega t\,\vec u_\theta}\).</li><li>\({\vec a=-b\omega^2t\,\vec u_r+2b\omega\,\vec u_\theta}\). Le terme \(2\dot r\dot\theta\) reste, même si \(b\) et \(\omega\) sont constants.</li><li>\(v=\sqrt{0{,}10^2+0{,}20^2}=0{,}22\ \mathrm{m\cdot s^{-1}}\) et \(a=\sqrt{0{,}40^2+0{,}40^2}=0{,}57\ \mathrm{m\cdot s^{-2}}\).</li></ol></details></div></article>
+
+</div>
+
+<div data-course-panel="advanced">
+<h2>Exercices avancés</h2><p class="co-muted">Les mêmes idées, avec plus d’étapes. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>6. Freiner dans un virage</h3>
+<p>Une voiture entre à \({20\ \mathrm{m\cdot s^{-1}}}\) dans un virage de rayon 50 m. Elle freine à \({4{,}0\ \mathrm{m\cdot s^{-2}}}\). Les pneus ne peuvent pas donner une accélération de plus de \({7{,}0\ \mathrm{m\cdot s^{-2}}}\) au total.</p>
+<ol><li>Calcule les deux composantes de l’accélération dans le repère de Frenet, puis sa norme.</li><li>Les pneus <span class="co-nowrap">tiennent-ils</span> ?</li><li>Quelle est la vitesse maximale dans ce virage sans freiner ?</li><li>Et si on veut pouvoir freiner à \({4{,}0\ \mathrm{m\cdot s^{-2}}}\) en même temps ?</li><li>Quel conseil <span class="co-nowrap">donnes-tu</span> ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Les deux composantes sont perpendiculaires : \({a^2=a_T^2+a_N^2}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({a_T=-4{,}0}\) et \(a_N=\dfrac{400}{50}=8{,}0\ \mathrm{m\cdot s^{-2}}\). Norme : \({8{,}9\ \mathrm{m\cdot s^{-2}}}\).</li><li>Non : la voiture glisse.</li><li>\(v=\sqrt{7{,}0\times50}=18{,}7\ \mathrm{m\cdot s^{-1}}\), soit 67 km/h.</li><li>\({a_N\le\sqrt{49-16}=5{,}7\ \mathrm{m\cdot s^{-2}}}\), donc \({v\le16{,}9\ \mathrm{m\cdot s^{-1}}}\), soit 61 km/h.</li><li>Freine <b>avant</b> le virage, pas dedans.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>7. La valve du pneu</h3>
+<p>Une roue de rayon \(R\) roule sans glisser, à vitesse \(V\) constante. On suit la valve, sur le bord. À \({t=0}\), elle touche le sol. Avec \({\theta=\omega t}\) et \({V=R\omega}\) : \({x=R(\theta-\sin\theta)}\) et \({y=R(1-\cos\theta)}\).</p>
+<div class="co-fig is-plain"><svg viewBox="0 0 420 200" role="img" aria-label="Arche de cycloïde décrite par la valve pendant un tour de roue"><path class="w" d="M20 160H400"/><path class="ax" d="M30 160l-9 9M44 160l-9 9M58 160l-9 9M72 160l-9 9M86 160l-9 9M100 160l-9 9M114 160l-9 9M128 160l-9 9M142 160l-9 9M156 160l-9 9M170 160l-9 9M184 160l-9 9M198 160l-9 9M212 160l-9 9M226 160l-9 9M240 160l-9 9M254 160l-9 9M268 160l-9 9M282 160l-9 9M296 160l-9 9M310 160l-9 9M324 160l-9 9M338 160l-9 9M352 160l-9 9M366 160l-9 9M380 160l-9 9M394 160l-9 9"/><path class="curve" d="M44.0 160.0L44.0 159.9L44.0 159.5L44.1 158.9L44.2 158.0L44.4 156.9L44.6 155.5L45.0 153.9L45.5 152.1L46.1 150.1L46.9 147.8L47.8 145.4L48.9 142.8L50.2 140.0L51.7 137.1L53.4 134.0L55.3 130.8L57.5 127.5L59.9 124.1L62.5 120.6L65.4 117.0L68.5 113.4L71.9 109.8L75.5 106.2L79.4 102.6L83.5 99.0L87.9 95.4L92.6 91.9L97.4 88.5L102.5 85.2L107.9 82.0L113.4 78.9L119.2 76.0L125.2 73.2L131.3 70.6L137.6 68.2L144.1 65.9L150.8 63.9L157.5 62.1L164.4 60.5L171.4 59.1L178.5 58.0L185.7 57.1L192.9 56.5L200.1 56.1L207.4 56.0L214.6 56.1L221.9 56.5L229.1 57.1L236.2 58.0L243.3 59.1L250.3 60.5L257.2 62.1L264.0 63.9L270.6 65.9L277.1 68.2L283.4 70.6L289.6 73.2L295.5 76.0L301.3 78.9L306.9 82.0L312.2 85.2L317.3 88.5L322.2 91.9L326.8 95.4L331.2 99.0L335.3 102.6L339.2 106.2L342.8 109.8L346.2 113.4L349.3 117.0L352.2 120.6L354.8 124.1L357.2 127.5L359.4 130.8L361.3 134.0L363.0 137.1L364.5 140.0L365.8 142.8L366.9 145.4L367.8 147.8L368.6 150.1L369.2 152.1L369.7 153.9L370.1 155.5L370.4 156.9L370.5 158.0L370.6 158.9L370.7 159.5L370.7 159.9L370.7 160.0"/><circle cx="158.4" cy="108" r="52" class="w" style="fill:none"/><circle cx="158.4" cy="108" r="3" fill="#121E35"/><path class="dash" d="M158.4 108L116.4 77.4M158.4 108V160"/><circle cx="116.4" cy="77.4" r="6" fill="var(--tone)"/><path class="v" d="M158.4 130.0L157.2 130.0L156.0 129.9L154.8 129.7L153.6 129.5L152.4 129.2L151.3 128.8L150.1 128.4L149.0 127.9L147.9 127.4L146.9 126.8L145.9 126.1L144.9 125.4L144.0 124.6L143.1 123.8L142.2 122.9L141.4 122.0L140.7 121.1L140.0 120.1L139.4 119.0L138.8 118.0L138.3 116.9L137.8 115.8L137.4 114.6L137.1 113.5L136.8 112.3L136.6 111.1L136.5 109.9L136.4 108.7L136.4 107.5L136.5 106.3L136.6 105.1L136.8 103.9L137.1 102.7L137.4 101.5L137.8 100.4L138.2 99.2L138.7 98.2L139.3 97.1L139.9 96.1L140.6 95.1" style="fill:none;"/><text class="it vt" x="120.4" y="128" font-size="20">θ</text><path class="v" d="M218.4 108L266.4 108" style="stroke:#2451C6;stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(266.4 108) rotate(90)" style="stroke:#2451C6;stroke-width:2.6"/><text class="it" x="238.4" y="94" font-size="20" style="fill:#2451C6">V</text><path d="M238.4 74h12.4m-4 -3l4 3l-4 3" fill="none" style="stroke:#2451C6;stroke-width:1.4"/></svg></div>
+<ol><li>Calcule \(\dot x\) et \(\dot y\).</li><li>Quelle est la vitesse de la valve quand elle touche le sol ? Et tout en haut ?</li><li>Montre que \({v=2V\left|\sin\dfrac\theta2\right|}\).</li><li>Calcule la norme de l’accélération.</li><li>Trouve la longueur d’une arche, entre deux contacts. Application : \({R=35\ \mathrm{cm}}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>\({1-\cos\theta=2\sin^2\dfrac\theta2}\). La longueur est l’intégrale de \(v\) sur un tour.</p></details>
+<details><summary>Correction</summary><ol><li>\({\dot x=V(1-\cos\theta)}\) et \({\dot y=V\sin\theta}\).</li><li>Au sol (\({\theta=0}\)) : \({v=0}\). C’est ça, rouler sans glisser. En haut (\({\theta=\pi}\)) : \({v=2V}\).</li><li>\(v^2=V^2(2-2\cos\theta)=4V^2\sin^2\dfrac\theta2\).</li><li>\({\ddot x=V\omega\sin\theta}\) et \({\ddot y=V\omega\cos\theta}\), donc \({a=V\omega=\dfrac{V^2}{R}}\) : constante.</li><li>\(\displaystyle\int_0^{2\pi}2V\sin\frac\theta2\,\frac{d\theta}{\omega}=8R\). Ici 2,8 m, alors que le vélo avance de \({2\pi R=2{,}2\ \mathrm m}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>8. Un avion vu par un radar</h3>
+<p>Un avion vole en ligne droite, à la vitesse \({V=200\ \mathrm{m\cdot s^{-1}}}\) et à l’altitude \({H=3{,}0\ \mathrm{km}}\). Il s’éloigne d’un radar placé au sol en \(O\). Le radar mesure sa distance \(r\) et l’angle \(\theta\) <span class="co-nowrap">au-dessus</span> de l’horizon.</p>
+<div class="co-fig is-plain"><svg viewBox="0 0 420 220" role="img" aria-label="Avion en vol horizontal à l’altitude H, vu par un radar au sol sous l’angle thêta"><path class="w" d="M20 180H400"/><path class="ax" d="M30 180l-9 9M44 180l-9 9M58 180l-9 9M72 180l-9 9M86 180l-9 9M100 180l-9 9M114 180l-9 9M128 180l-9 9M142 180l-9 9M156 180l-9 9M170 180l-9 9M184 180l-9 9M198 180l-9 9M212 180l-9 9M226 180l-9 9M240 180l-9 9M254 180l-9 9M268 180l-9 9M282 180l-9 9M296 180l-9 9M310 180l-9 9M324 180l-9 9M338 180l-9 9M352 180l-9 9M366 180l-9 9M380 180l-9 9M394 180l-9 9"/><path class="dash" d="M60 60H400"/><path class="w" d="M60 180L280 60"/><path class="v" d="M122.0 180.0L122.0 179.2L122.0 178.5L122.0 177.7L121.9 176.9L121.9 176.1L121.8 175.4L121.8 174.6L121.7 173.8L121.6 173.1L121.5 172.3L121.4 171.5L121.3 170.8L121.2 170.0L121.1 169.2L120.9 168.5L120.8 167.7L120.6 166.9L120.4 166.2L120.3 165.4L120.1 164.7L119.9 163.9L119.7 163.2L119.5 162.4L119.2 161.7L119.0 161.0L118.8 160.2L118.5 159.5L118.3 158.8L118.0 158.0L117.7 157.3L117.4 156.6L117.1 155.9L116.8 155.2L116.5 154.5L116.2 153.8L115.8 153.1L115.5 152.4L115.2 151.7L114.8 151.0L114.4 150.3" style="fill:none;"/><text class="it vt" x="130" y="170" font-size="20">θ</text><text class="it" x="158" y="112" font-size="20">r</text><text class="it" x="34" y="172" font-size="20">O</text><path class="ax" d="M330 64V176"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(330 62) rotate(0)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(330 178) rotate(180)"/><text class="it" x="338" y="126" font-size="20">H</text><path class="v" d="M280 60L350 60" style="stroke:#2451C6;stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(350 60) rotate(90)" style="stroke:#2451C6;stroke-width:2.6"/><text class="it" x="330" y="44" font-size="20" style="fill:#2451C6">V</text><path d="M330 24h12.4m-4 -3l4 3l-4 3" fill="none" style="stroke:#2451C6;stroke-width:1.4"/><circle cx="280" cy="60" r="6" fill="#121E35"/><circle cx="60" cy="180" r="5" fill="#121E35"/></svg></div>
+<ol><li>Projette la vitesse sur \(\vec u_r\) et sur \(\vec u_\theta\).</li><li><span class="co-nowrap">Déduis-en</span> \({\dot r=V\cos\theta}\) et \({\dot\theta=-\dfrac{V\sin^2\theta}{H}}\).</li><li>Calcule \(\dot\theta\) quand l’avion est à la verticale du radar.</li><li>Calcule \(r\), \(\dot r\) et \(\dot\theta\) pour \({\theta=30°}\).</li><li>Vérifie que tu retrouves bien \(V\).</li></ol></div>
+<div><details><summary>Indice</summary><p>\(\vec u_r\) fait l’angle \(\theta\) avec l’horizontale. Et \({H=r\sin\theta}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({\vec v=V\,\vec u_x}\), donc \({v_r=V\cos\theta}\) et \({v_\theta=-V\sin\theta}\).</li><li>\({v_r=\dot r}\), et \({v_\theta=r\dot\theta}\) avec \({r=\dfrac{H}{\sin\theta}}\).</li><li>\({\theta=90°}\) : \(\dot\theta=-\dfrac{200}{3000}=-0{,}067\ \mathrm{rad\cdot s^{-1}}\), presque 4° par seconde.</li><li>\({r=6{,}0\ \mathrm{km}}\), \({\dot r=173\ \mathrm{m\cdot s^{-1}}}\), \({\dot\theta=-0{,}017\ \mathrm{rad\cdot s^{-1}}}\).</li><li>\({r\dot\theta=-100\ \mathrm{m\cdot s^{-1}}}\), et \({\sqrt{173^2+100^2}=200\ \mathrm{m\cdot s^{-1}}}\).</li></ol></details></div></article>
+
+</div>

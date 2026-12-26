@@ -1,0 +1,190 @@
+<!-- Dynamique des fluides. PSI, programme officiel de physique, partie 1.3.
+     Texte, formules en LaTeX entre \( \) ou \[ \], figures en SVG. Le reste est fait par /course.js. -->
+<div data-course-panel="course">
+<p data-course-lead>Pourquoi une artère un peu bouchée <span class="co-nowrap">est-elle</span> si dangereuse ? Pourquoi une goutte de brouillard ne <span class="co-nowrap">tombe-t-elle</span> presque pas ? Comment un avion de 60 tonnes <span class="co-nowrap">tient-il</span> en l’air ? Tout commence par une question : la viscosité <span class="co-nowrap">compte-t-elle</span> ici, oui ou non ?</p>
+
+<section data-title="1. Les forces">
+<div>
+<h2>1. Les forces sur une particule de fluide</h2>
+<p>On applique la deuxième loi à une particule de fluide. Par unité de volume :</p>
+<div class="co-key">\[\rho\,\frac{D\vec v}{Dt}=\rho\,\vec g-\overrightarrow{\mathrm{grad}}\,P+\eta\,\Delta\vec v\]</div>
+<p>À gauche, la masse fois l’accélération. À droite, le poids, la pression et la viscosité.</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Fluide</th><th>Ce qu’on garde</th></tr></thead><tbody>
+<tr><td><b>Visqueux</b></td><td>Tout. Le fluide colle aux parois</td></tr>
+<tr><td><b>Parfait</b></td><td>On enlève \(\eta\,\Delta\vec v\). Le fluide glisse le long des parois</td></tr>
+</tbody></table></div>
+<p>Le <b>nombre de Reynolds</b> \({\mathrm{Re}=\dfrac{\rho VL}{\eta}}\) dit lequel choisir : c’est le temps de diffusion par viscosité, divisé par le temps de convection.</p>
+</div>
+<aside><div><b>Au programme</b>Tu dois savoir appliquer la deuxième loi à une particule de fluide, cas par cas. Les équations générales d’Euler et de Navier-Stokes ne sont pas exigibles.</div></aside>
+</section>
+
+<section data-title="2. Poiseuille">
+<div>
+<h2>2. L’écoulement dans un tuyau</h2>
+<p>Un fluide visqueux coule dans un tuyau horizontal de rayon \(R\) et de longueur \(L\). L’écoulement est laminaire, stationnaire, incompressible : \({\vec v=v(r)\,\vec u_z}\). Rien n’accélère. La différence de pression \({\Delta P=P_1-P_2}\) compense exactement la viscosité.</p>
+<div class="co-fig"><svg viewBox="0 0 420 220" role="img" aria-label="Écoulement de Poiseuille : profil parabolique, vitesse nulle sur les parois et maximale au centre"><path d="M30 40H390V170H30Z" fill="none" style="fill:#DCE6FB;stroke:none"/><path class="w" d="M30 170H390"/><path class="ax" d="M40 170l-9 9M54 170l-9 9M68 170l-9 9M82 170l-9 9M96 170l-9 9M110 170l-9 9M124 170l-9 9M138 170l-9 9M152 170l-9 9M166 170l-9 9M180 170l-9 9M194 170l-9 9M208 170l-9 9M222 170l-9 9M236 170l-9 9M250 170l-9 9M264 170l-9 9M278 170l-9 9M292 170l-9 9M306 170l-9 9M320 170l-9 9M334 170l-9 9M348 170l-9 9M362 170l-9 9M376 170l-9 9M390 170l-9 9"/><path class="w" d="M30 40H390"/><path class="ax" d="M40 40l-9 -9M54 40l-9 -9M68 40l-9 -9M82 40l-9 -9M96 40l-9 -9M110 40l-9 -9M124 40l-9 -9M138 40l-9 -9M152 40l-9 -9M166 40l-9 -9M180 40l-9 -9M194 40l-9 -9M208 40l-9 -9M222 40l-9 -9M236 40l-9 -9M250 40l-9 -9M264 40l-9 -9M278 40l-9 -9M292 40l-9 -9M306 40l-9 -9M320 40l-9 -9M334 40l-9 -9M348 40l-9 -9M362 40l-9 -9M376 40l-9 -9M390 40l-9 -9"/><path class="v" d="M150 56.2L198.1 56.2" style="stroke:#2451C6;stroke-width:2"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(198.1 56.2) rotate(90)" style="stroke:#2451C6;stroke-width:2"/><path class="v" d="M150 72.5L232.5 72.5" style="stroke:#2451C6;stroke-width:2"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(232.5 72.5) rotate(90)" style="stroke:#2451C6;stroke-width:2"/><path class="v" d="M150 88.8L253.1 88.8" style="stroke:#2451C6;stroke-width:2"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(253.1 88.8) rotate(90)" style="stroke:#2451C6;stroke-width:2"/><path class="v" d="M150 105L260 105" style="stroke:#2451C6;stroke-width:2"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(260 105) rotate(90)" style="stroke:#2451C6;stroke-width:2"/><path class="v" d="M150 121.2L253.1 121.2" style="stroke:#2451C6;stroke-width:2"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(253.1 121.2) rotate(90)" style="stroke:#2451C6;stroke-width:2"/><path class="v" d="M150 137.5L232.5 137.5" style="stroke:#2451C6;stroke-width:2"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(232.5 137.5) rotate(90)" style="stroke:#2451C6;stroke-width:2"/><path class="v" d="M150 153.8L198.1 153.8" style="stroke:#2451C6;stroke-width:2"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(198.1 153.8) rotate(90)" style="stroke:#2451C6;stroke-width:2"/><path class="curve" d="M150.0 40.0L158.6 42.6L166.9 45.2L174.8 47.8L182.4 50.4L189.6 53.0L196.5 55.6L203.0 58.2L209.1 60.8L214.9 63.4L220.4 66.0L225.5 68.6L230.3 71.2L234.7 73.8L238.7 76.4L242.4 79.0L245.7 81.6L248.7 84.2L251.4 86.8L253.7 89.4L255.6 92.0L257.2 94.6L258.4 97.2L259.3 99.8L259.8 102.4L260.0 105.0L259.8 107.6L259.3 110.2L258.4 112.8L257.2 115.4L255.6 118.0L253.7 120.6L251.4 123.2L248.7 125.8L245.7 128.4L242.4 131.0L238.7 133.6L234.7 136.2L230.3 138.8L225.5 141.4L220.4 144.0L214.9 146.6L209.1 149.2L203.0 151.8L196.5 154.4L189.6 157.0L182.4 159.6L174.8 162.2L166.9 164.8L158.6 167.4L150.0 170.0"/><path class="dash" d="M150 40V170M30 105H390"/><text class="it vt" x="272" y="96" font-size="20">v<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">max</tspan></text><text class="it" x="40" y="98" font-size="20">P<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan></text><text class="it" x="356" y="98" font-size="20">P<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">2</tspan></text><path class="ax" d="M112 44V101"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(112 42) rotate(0)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(112 103) rotate(180)"/><text class="it" x="88" y="80" font-size="20">R</text><path class="ax" d="M34 202H386"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(32 202) rotate(270)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(388 202) rotate(90)"/><text class="it" x="204" y="194" font-size="20">L</text></svg></div>
+<div class="co-key">\[v(r)=\frac{\Delta P}{4\eta L}\left(R^2-r^2\right)\]</div>
+<p>Le profil est une <b>parabole</b> : zéro contre la paroi, maximum au centre. On intègre pour avoir le débit. C’est la <b>loi de Hagen-Poiseuille</b> :</p>
+<div class="co-key">\[D_v=\frac{\pi R^4}{8\eta L}\,\Delta P\]</div>
+<details><summary>Voir la démonstration</summary><p>On isole le cylindre de fluide de rayon \(r\). Il n’accélère pas : la somme des forces est nulle.</p><p>Pression sur les deux bouts : \({+\Delta P\,\pi r^2}\). Viscosité sur le côté : \(\eta\dfrac{dv}{dr}\,2\pi rL\), négative car \(v\) diminue avec \(r\).</p><p>Donc \({\dfrac{dv}{dr}=-\dfrac{\Delta P}{2\eta L}\,r}\). On intègre avec \({v(R)=0}\).</p><p>Débit : \(D_v=\displaystyle\int_0^Rv(r)\,2\pi r\,dr=\dfrac{\pi\Delta P}{2\eta L}\left(\dfrac{R^4}{2}-\dfrac{R^4}{4}\right)\).</p></details>
+<p>La vitesse moyenne est la moitié de la vitesse au centre : \({U=\dfrac{v_{\mathrm{max}}}{2}}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Cette loi est fausse en régime turbulent. Vérifie \(\mathrm{Re}&lt;2000\) à la fin, avec le <b>diamètre</b>.</div><div><b>Sans pression</b>Pas de \(\Delta P\), pas de débit. Un fluide parfait, lui, avancerait tout seul.</div></aside>
+</section>
+
+<section data-title="3. Résistance">
+<div>
+<h2>3. La résistance hydraulique</h2>
+<p>\(\Delta P\) pousse, \(D_v\) circule : c’est la loi d’Ohm.</p>
+<div class="co-key">\[\Delta P=R_h\,D_v\]\[R_h=\frac{8\eta L}{\pi R^4}\]</div>
+<p>En série, les résistances s’ajoutent. En parallèle, ce sont les conductances. La puissance dissipée est \({\Delta P\times D_v}\).</p>
+<p>Regarde l’effet du rayon. On garde la même différence de pression, et on resserre le tuyau :</p>
+<div class="co-fig co-lab" data-lab="tuyau">
+<div class="co-row"><label for="coTuyau"><b>Rayon du tuyau :</b></label><output for="coTuyau"></output></div>
+<div class="co-row"><input id="coTuyau" type="range" min="50" max="100" step="5" value="80"></div>
+<div><svg data-plot="profile" viewBox="0 0 420 300" role="img" aria-label="Profil parabolique des vitesses dans le tuyau"></svg><p>Le profil des vitesses. En pointillés, le tuyau d’origine</p></div>
+<div><svg data-plot="flow" viewBox="0 0 300 300" role="img" aria-label="Débit en fonction du rayon"></svg><p>Le débit selon le rayon</p></div>
+<div class="co-row is-picks"><button type="button" data-q="100">100 %</button><button type="button" data-q="80">80 %</button><button type="button" data-q="50">50 %</button></div>
+</div>
+<p>Rayon divisé par 2 : débit divisé par <b>16</b>. Une artère rétrécie de 20 % laisse passer 41 % du sang. Pour compenser, le cœur doit pousser plus fort.</p>
+</div>
+<aside><div><b>Si c’est turbulent</b>On n’a plus de formule simple. On lit la chute de pression sur une <b>abaque</b>, un graphe donné en fonction de Re.</div><div><b>À retenir</b>Puissance <b>4</b> du rayon, pas 2.</div></aside>
+</section>
+
+<section data-title="4. La traînée">
+<div>
+<h2>4. La force de traînée sur une sphère</h2>
+<p>Un fluide freine une sphère qui avance à la vitesse \(V\). La force dépend du Reynolds, \({\mathrm{Re}=\dfrac{\rho V\,2R}{\eta}}\). On la range dans un nombre sans dimension, le <b>coefficient de traînée</b> \(C_x\) :</p>
+<div class="co-key">\[F=\frac12\,\rho\,C_x\,S\,V^2\]\[S=\pi R^2\]</div>
+<p>\(S\) est la surface vue de face. Les expériences donnent toujours la même courbe :</p>
+<div class="co-fig"><svg viewBox="0 0 420 280" role="img" aria-label="Coefficient de traînée d’une sphère en fonction du nombre de Reynolds, en échelles logarithmiques"><path class="ax" d="M58 50H398" style="stroke:#D5DCE7"/><text class="sm" x="50" y="55" text-anchor="end">100</text><path class="ax" d="M58 100H398" style="stroke:#D5DCE7"/><text class="sm" x="50" y="105" text-anchor="end">10</text><path class="ax" d="M58 150H398" style="stroke:#D5DCE7"/><text class="sm" x="50" y="155" text-anchor="end">1</text><path class="ax" d="M58 200H398" style="stroke:#D5DCE7"/><text class="sm" x="50" y="205" text-anchor="end">0,1</text><text class="sm" x="58" y="238" text-anchor="middle">0,1</text><text class="sm" x="105" y="238" text-anchor="middle">1</text><text class="sm" x="246" y="238" text-anchor="middle">10³</text><text class="sm" x="340" y="238" text-anchor="middle">10⁵</text><path class="ax" d="M58 18V218H402"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(58 16) rotate(0)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(404 218) rotate(90)"/><text class="it" x="68" y="30" font-size="20">C<tspan font-size="70%" dy="5">x</tspan></text><text class="sm" x="400" y="262" text-anchor="end" font-weight="700">Re</text><path class="curve" d="M58.0 31.0L60.4 33.5L62.7 36.0L65.0 38.5L67.4 41.0L69.8 43.4L72.1 45.9L74.5 48.4L76.8 50.9L79.2 53.4L81.5 55.9L83.8 58.4L86.2 60.9L88.5 63.3L90.9 65.8L93.2 68.3L95.6 70.7L98.0 73.1L100.3 75.6L102.7 78.0L105.0 80.4L107.3 82.8L109.7 85.1L112.1 87.4L114.4 89.7L116.8 92.0L119.1 94.2L121.5 96.4L123.8 98.5L126.2 100.5L128.5 102.5L130.9 104.5L133.2 106.4L135.6 108.2L137.9 110.0L140.2 111.8L142.6 113.5L144.9 115.2L147.3 116.8L149.7 118.5L152.0 120.1L154.4 121.7L156.7 123.3L159.1 124.9L161.4 126.4L163.8 128.0L166.1 129.6L168.4 131.1L170.8 132.6L173.2 134.1L175.5 135.6L177.9 137.1L180.2 138.6L182.6 140.0L184.9 141.4L187.2 142.8L189.6 144.1L192.0 145.4L194.3 146.7L196.7 148.0L199.0 149.2L201.4 150.4L203.7 151.5L206.1 152.6L208.4 153.7L210.8 154.7L213.1 155.7L215.5 156.7L217.8 157.6L220.2 158.5L222.5 159.3L224.9 160.1L227.2 160.9L229.6 161.6L231.9 162.3L234.2 163.0L236.6 163.6L239.0 164.2L241.3 164.8L243.7 165.3L246.0 165.8L248.3 166.2L250.7 166.7L253.1 167.1L255.4 167.4L257.8 167.8L260.1 168.1L262.5 168.4L264.8 168.7L267.1 168.9L269.5 169.1L271.9 169.3L274.2 169.5L276.6 169.7L278.9 169.8L281.2 169.9L283.6 170.0L286.0 170.1L288.3 170.2L290.6 170.3L293.0 170.3L295.4 170.3L297.7 170.3L300.1 170.3L302.4 170.3L304.8 170.3L307.1 170.3L309.5 170.2L311.8 170.2L314.2 170.1L316.5 170.0L318.9 169.9L321.2 169.8L323.6 169.7L325.9 169.6L328.2 169.4L330.6 169.3L333.0 169.1L335.3 168.9L337.7 168.7L340.0 168.5L342.4 168.3L344.7 168.1L347.1 168.0L349.4 167.9L351.8 168.1L354.1 169.0L356.5 171.3L358.8 176.0L361.2 183.4L363.5 191.8L365.9 198.3L368.2 201.5L370.6 202.2L372.9 201.7L375.2 200.6L377.6 199.4L380.0 198.1L382.3 196.8L384.7 195.6L387.0 194.4L389.4 193.2L391.7 192.2L394.1 191.2L396.4 190.2"/><path class="dash" d="M58 31L221.4 204.8"/><text class="sm vt" x="120" y="84" font-weight="700">24/Re : Stokes</text><text class="sm" x="226" y="146" font-weight="700">plateau : 0,45</text><text class="sm" x="404" y="142" text-anchor="end" font-weight="700">crise</text></svg></div>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Reynolds</th><th>\(C_x\)</th><th>Force</th></tr></thead><tbody>
+<tr><td><b>\(\mathrm{Re}&lt;1\)</b></td><td>\(\dfrac{24}{\mathrm{Re}}\)</td><td>Loi de <b>Stokes</b>, \({F=6\pi\eta RV}\) : proportionnelle à \(V\)</td></tr>
+<tr><td><b>De \(10^3\) à \(10^5\)</b></td><td>Presque constant, environ 0,45</td><td>Proportionnelle à \(V^2\)</td></tr>
+<tr><td><b>Vers \({3\times10^5}\)</b></td><td>Il tombe vers 0,1 à 0,2</td><td>C’est la <b>crise de traînée</b></td></tr>
+</tbody></table></div>
+</div>
+<aside><div><b>Les deux modèles</b>Lent, petit ou visqueux : frottement en \(V\). Rapide : frottement en \(V^2\). Maintenant, tu sais lequel choisir.</div><div><b>La balle de golf</b>Ses creux provoquent la crise plus tôt. La traînée baisse, et la balle va plus loin.</div></aside>
+</section>
+
+<section data-title="5. Écoulement parfait">
+<div>
+<h2>5. L’écoulement parfait et la couche limite</h2>
+<p>Un écoulement est <b>parfait</b> si tous les phénomènes de diffusion y sont négligeables, surtout la viscosité. Chaque particule évolue alors de façon <b>adiabatique et réversible</b>.</p>
+<p>Avec un grand Reynolds, c’est presque vrai partout. Mais contre la paroi, le fluide est forcément arrêté. Le passage se fait dans une zone très mince, la <b>couche limite</b> :</p>
+<div class="co-key">\[\delta\sim\frac{L}{\sqrt{\mathrm{Re}}}\]</div>
+<ul><li><b>Dans</b> la couche limite : la viscosité compte.</li><li><b>En dehors</b> : l’écoulement est parfait. La seule condition sur l’obstacle est \({\vec v\cdot\vec n=0}\).</li></ul>
+</div>
+<aside><div><b>Ordre de grandeur</b>Moins d’un millimètre sur une aile d’avion.</div><div><b>Le paradoxe</b>Dans un fluide parfait, une sphère qui avance ne subit aucune traînée. C’est la couche limite, même mince, qui explique la vraie force.</div></aside>
+</section>
+
+<section data-title="6. L'aile">
+<div>
+<h2>6. L’aile d’avion</h2>
+<p>L’air exerce sur l’aile une force qu’on sépare en deux :</p>
+<ul><li>la <b>traînée</b>, le long de l’écoulement. Elle freine ;</li><li>la <b>portance</b>, perpendiculaire à l’écoulement. Elle porte.</li></ul>
+<div class="co-key">\[F_x=\frac12\rho\,C_x\,S\,V^2\]\[F_z=\frac12\rho\,C_z\,S\,V^2\]</div>
+<p>Ici, \(S\) est la surface de l’aile <b>vue de dessus</b>. Les deux coefficients dépendent de l’<b>angle d’incidence</b> \(i\) :</p>
+<div class="co-fig"><svg viewBox="0 0 420 250" role="img" aria-label="Coefficients de portance et de traînée d’une aile selon l’angle d’incidence"><path class="ax" d="M56 16V206H402"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(56 14) rotate(0)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(404 206) rotate(90)"/><text class="it" x="376" y="236" font-size="20">i</text><path class="curve" d="M56.0 173.0L59.8 170.7L63.5 168.3L67.2 166.0L71.0 163.7L74.8 161.3L78.5 159.0L82.2 156.6L86.0 154.3L89.8 152.0L93.5 149.6L97.2 147.3L101.0 145.0L104.8 142.6L108.5 140.3L112.2 137.9L116.0 135.6L119.8 133.3L123.5 130.9L127.2 128.6L131.0 126.2L134.8 123.9L138.5 121.6L142.2 119.2L146.0 116.9L149.8 114.6L153.5 112.2L157.2 109.9L161.0 107.5L164.8 105.2L168.5 102.9L172.2 100.5L176.0 98.2L179.8 95.9L183.5 93.5L187.2 91.2L191.0 88.9L194.8 86.5L198.5 84.2L202.2 81.8L206.0 79.5L209.8 77.2L213.5 74.8L217.2 72.5L221.0 70.1L224.8 67.8L228.5 65.5L232.2 63.1L236.0 60.8L239.8 59.5L243.5 58.3L247.2 57.1L251.0 56.1L254.8 55.3L258.5 54.7L262.2 54.3L266.0 54.2L269.8 54.3L273.5 54.7L277.2 58.9L281.0 64.1L284.8 69.8L288.5 75.9L292.2 82.3L296.0 88.9L299.8 95.6L303.5 102.4L307.2 109.2L311.0 115.9L314.8 122.6L318.5 129.2L322.2 135.5L326.0 141.7L329.8 147.7L333.5 153.6L337.2 159.2L341.0 164.7"/><path class="curve" d="M56.0 203.8L59.8 203.8L63.5 203.8L67.2 203.8L71.0 203.7L74.8 203.7L78.5 203.7L82.2 203.6L86.0 203.5L89.8 203.5L93.5 203.4L97.2 203.3L101.0 203.2L104.8 203.1L108.5 203.0L112.2 202.9L116.0 202.7L119.8 202.6L123.5 202.5L127.2 202.3L131.0 202.2L134.8 202.0L138.5 201.8L142.2 201.6L146.0 201.4L149.8 201.2L153.5 201.0L157.2 200.8L161.0 200.6L164.8 200.3L168.5 200.1L172.2 199.8L176.0 199.6L179.8 199.3L183.5 199.0L187.2 198.7L191.0 198.5L194.8 198.2L198.5 197.8L202.2 197.5L206.0 197.2L209.8 196.9L213.5 196.5L217.2 196.2L221.0 195.8L224.8 195.4L228.5 195.1L232.2 194.7L236.0 194.3L239.8 193.9L243.5 193.5L247.2 193.1L251.0 192.6L254.8 192.2L258.5 191.8L262.2 191.3L266.0 190.9L269.8 189.4L273.5 187.5L277.2 185.3L281.0 182.9L284.8 180.4L288.5 177.7L292.2 174.9L296.0 172.0L299.8 169.0L303.5 165.9L307.2 162.7L311.0 159.5L314.8 156.2L318.5 152.8L322.2 149.3L326.0 145.7L329.8 142.1L333.5 138.5L337.2 134.7L341.0 130.9L344.8 127.1L348.5 123.2L352.2 119.3L356.0 115.3" style="stroke:#2451C6"/><path class="dash" d="M273.5 30V206"/><text class="sm" x="131" y="230" text-anchor="middle">5°</text><text class="sm" x="206" y="230" text-anchor="middle">10°</text><text class="sm" x="281" y="230" text-anchor="middle">15°</text><text class="sm" x="356" y="230" text-anchor="middle">20°</text><text class="it vt" x="122" y="92" font-size="20">C<tspan font-size="70%" dy="5">z</tspan></text><text class="it" x="160" y="192" font-size="20" style="fill:#2451C6">C<tspan font-size="70%" dy="5">x</tspan></text><text class="sm" x="281.5" y="34" font-weight="700">décrochage</text></svg></div>
+<ul><li>La portance monte presque en ligne droite avec \(i\).</li><li>Vers 15°, l’air décolle de l’aile. La portance <b>chute</b> d’un coup et la traînée grimpe : c’est le <b>décrochage</b>.</li></ul>
+</div>
+<aside><div><b>À l’atterrissage</b>L’avion va lentement. Pour garder la même portance, le pilote augmente \(C_z\) : il cabre et sort les volets.</div><div><b class="is-trap">Piège</b>Pour une voiture ou une sphère, \(S\) est la surface vue de face. Pour une aile, vue de dessus.</div></aside>
+</section>
+
+<section data-title="7. Sans dimension">
+<div>
+<h2>7. Écrire une équation sans unités</h2>
+<p>On mesure tout avec les grandeurs du problème : \({x'=\dfrac xL}\), \({v'=\dfrac vV}\), \({t'=\dfrac{tV}{L}}\). Sans pression ni poids, l’équation à une dimension devient :</p>
+<p>\[\frac{\partial v'}{\partial t'}+v'\frac{\partial v'}{\partial x'}=\frac{1}{\mathrm{Re}}\,\frac{\partial^2v'}{\partial x'^2}\]</p>
+<p>Il ne reste qu’<b>un seul nombre</b>, Re. Deux écoulements de même forme et de même Re ont la même solution. Une maquette en soufflerie donne donc directement le \(C_x\) du vrai avion.</p>
+</div>
+<aside><div><b>En pratique</b>Pas besoin d’essayer toutes les vitesses, toutes les tailles, tous les fluides : une seule courbe \(C_x(\mathrm{Re})\) suffit.</div></aside>
+</section>
+
+<section data-title="La méthode">
+<div>
+<h2>La méthode en dynamique des fluides</h2>
+<ol><li><b>Calcule Re</b>, ou suppose un régime et vérifie à la fin.</li><li><b>Laminaire dans un tuyau ?</b> Poiseuille, et la résistance hydraulique.</li><li><b>Objet dans un fluide ?</b> \({F=\tfrac12\rho C_xSV^2}\), avec \(C_x\) lu à ce Re.</li><li><b>Grand Re, loin des parois ?</b> Écoulement parfait. Le prochain chapitre te donne Bernoulli.</li><li><b>Vérifie</b> que le résultat est compatible avec ton hypothèse.</li></ol>
+</div>
+<aside><div><b>Le réflexe</b>Avec Stokes, recalcule toujours Re avec la vitesse trouvée. S’il dépasse 1, recommence avec \(V^2\).</div></aside>
+</section>
+
+</div>
+
+<div data-course-panel="summary">
+<div class="co-bar"><div><h2>La fiche</h2><p>Cache les formules, <span class="co-nowrap">dis-les</span> de tête, puis vérifie.</p></div><button type="button" class="in-button" data-course-hide>Tout cacher</button></div>
+<div class="co-rows">
+<div><div><b>Deuxième loi, fluide</b><small>Par unité de volume</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\rho\dfrac{D\vec v}{Dt}=\rho\vec g-\overrightarrow{\mathrm{grad}}P+\eta\Delta\vec v}\)</span></button></div>
+<div><div><b>Profil de Poiseuille</b><small>Tuyau de rayon \(R\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({v=\dfrac{\Delta P}{4\eta L}(R^2-r^2)}\)</span></button></div>
+<div><div><b>Loi de Hagen-Poiseuille</b><small>Débit laminaire</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({D_v=\dfrac{\pi R^4}{8\eta L}\Delta P}\)</span></button></div>
+<div><div><b>Vitesse moyenne</b><small>Poiseuille</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({U=\dfrac{v_{\mathrm{max}}}{2}}\)</span></button></div>
+<div><div><b>Résistance hydraulique</b><small>\({\Delta P=R_hD_v}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({R_h=\dfrac{8\eta L}{\pi R^4}}\)</span></button></div>
+<div><div><b>Traînée</b><small>Avec \(C_x\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({F=\dfrac12\rho C_xSV^2}\)</span></button></div>
+<div><div><b>Loi de Stokes</b><small>Sphère, \(\mathrm{Re}&lt;1\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({F=6\pi\eta RV}\)</span></button></div>
+<div><div><b>\(C_x\) d’une sphère</b><small>\(\mathrm{Re}&lt;1\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({C_x=\dfrac{24}{\mathrm{Re}}}\)</span></button></div>
+<div><div><b>\(C_x\) d’une sphère</b><small>De \(10^3\) à \(10^5\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({C_x\approx0{,}45}\)</span></button></div>
+<div><div><b>Écoulement parfait</b><small>Particules de fluide</small></div><button type="button" class="co-formula" aria-pressed="false"><span>Adiabatique et réversible</span></button></div>
+<div><div><b>Couche limite</b><small>Son épaisseur</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\delta\sim\dfrac{L}{\sqrt{\mathrm{Re}}}\)</span></button></div>
+<div><div><b>Portance</b><small>\(S\) vue de dessus</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({F_z=\dfrac12\rho C_zSV^2}\)</span></button></div>
+</div>
+<p class="co-traps"><b>Les 3 pièges.</b> Poiseuille demande \(\mathrm{Re}&lt;2000\). Le débit varie comme \(R^4\), pas \(R^2\). Stokes demande \(\mathrm{Re}&lt;1\) : <span class="co-nowrap">vérifie-le</span> avec la vitesse trouvée.</p>
+</div>
+
+<div data-course-panel="easy">
+<h2>Exercices faciles</h2><p class="co-muted">Cherche d’abord seul. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>1. La perfusion</h3>
+<p>Un liquide comme l’eau (\({\eta=1{,}0\times10^{-3}\ \mathrm{Pa\cdot s}}\)) coule d’une poche placée 1,0 m <span class="co-nowrap">au-dessus</span> d’une aiguille. L’aiguille a un rayon de 0,25 mm et une longueur de 4,0 cm. On néglige la résistance du tuyau et la pression dans la veine.</p>
+<ol><li>Calcule la différence de pression.</li><li>Calcule le débit.</li><li>Combien de temps <span class="co-nowrap">faut-il</span> pour passer 500 mL ?</li><li>Vérifie que l’écoulement est laminaire.</li></ol></div>
+<div><details><summary>Indice</summary><p>\({\Delta P=\rho gh}\), puis Poiseuille.</p></details>
+<details><summary>Correction</summary><ol><li>\({9{,}8\times10^3\ \mathrm{Pa}}\).</li><li>\(D_v=\dfrac{\pi R^4\Delta P}{8\eta L}=3{,}8\times10^{-7}\ \mathrm{m^3\cdot s^{-1}}\), soit 0,38 mL par seconde.</li><li>1300 s, environ 22 minutes.</li><li>\({U=1{,}9\ \mathrm{m\cdot s^{-1}}}\) et \(\mathrm{Re}=\dfrac{\rho U\times2R}{\eta}=9{,}6\times10^2\) : oui.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>2. Une artère bouchée</h3>
+<p>Un dépôt réduit le rayon d’une artère de 20 % sur une partie de sa longueur.</p>
+<ol><li>Par combien est multipliée la résistance de cette partie ?</li><li>Le débit doit rester le même. Que devient la chute de pression ?</li><li>Et si le rayon est réduit de moitié ?</li></ol></div>
+<div><details><summary>Indice</summary><p>\(R_h\) varie comme \(1/R^4\).</p></details>
+<details><summary>Correction</summary><ol><li>\({\dfrac{1}{0{,}8^4}=2{,}4}\).</li><li>Elle est multipliée par 2,4 aussi. Le cœur fatigue.</li><li>Par 16.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>3. Goutte de brouillard, goutte de pluie</h3>
+<p>Une goutte d’eau tombe dans l’air (\({\rho_{\mathrm{air}}=1{,}2\ \mathrm{kg\cdot m^{-3}}}\), \({\eta=1{,}8\times10^{-5}\ \mathrm{Pa\cdot s}}\)). On néglige la poussée d’Archimède.</p>
+<ol><li>Avec la loi de Stokes, montre que \({v_{\mathrm{lim}}=\dfrac{2R^2\rho_{\mathrm{eau}}g}{9\eta}}\).</li><li><span class="co-nowrap">Calcule-la</span> pour une goutte de brouillard, \({R=10\ \mathrm{\mu m}}\). Vérifie Re.</li><li><span class="co-nowrap">Calcule-la</span> pour une goutte de pluie, \({R=1{,}0\ \mathrm{mm}}\). Vérifie Re. Conclus.</li><li>Reprends la goutte de pluie avec \({C_x=0{,}45}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Vitesse limite : la traînée compense le poids, \(\frac43\pi R^3\rho_{\mathrm{eau}}g\).</p></details>
+<details><summary>Correction</summary><ol><li>\({6\pi\eta Rv=\tfrac43\pi R^3\rho_{\mathrm{eau}}g}\).</li><li>\({1{,}2\ \mathrm{cm\cdot s^{-1}}}\), avec \({\mathrm{Re}=0{,}016}\) : Stokes est valable.</li><li>\({121\ \mathrm{m\cdot s^{-1}}}\), avec \({\mathrm{Re}\approx16\ 000}\) : Stokes ne marche plus, le résultat est faux.</li><li>\(v=\sqrt{\dfrac{8\,\rho_{\mathrm{eau}}\,gR}{3\,\rho_{\mathrm{air}}\,C_x}}=7{,}0\ \mathrm{m\cdot s^{-1}}\). \({\mathrm{Re}\approx900}\) : le bon ordre de grandeur.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>4. Rouler moins vite</h3>
+<p>Une voiture a \({C_x=0{,}30}\) et une surface de face de \(2{,}2\ \mathrm{m^2}\). \({\rho_{\mathrm{air}}=1{,}2\ \mathrm{kg\cdot m^{-3}}}\).</p>
+<ol><li>Calcule la traînée à 120 km/h.</li><li>Calcule la puissance pour la vaincre.</li><li>Reprends à 100 km/h.</li><li>Pourquoi la puissance <span class="co-nowrap">change-t-elle</span> autant ?</li></ol></div>
+<div><details><summary>Indice</summary><p>\({\mathcal P=F\,V}\), donc elle varie comme \(V^3\).</p></details>
+<details><summary>Correction</summary><ol><li>\({V=33{,}3\ \mathrm{m\cdot s^{-1}}}\) et \({F=4{,}4\times10^2\ \mathrm N}\).</li><li>15 kW.</li><li>306 N et 8,5 kW.</li><li>Elle varie comme le <b>cube</b> de la vitesse : 17 % de vitesse en moins, 42 % de puissance en moins.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>5. Faire voler 60 tonnes</h3>
+<p>Un avion de 60 tonnes a des ailes de \(120\ \mathrm{m^2}\).</p>
+<ol><li>En croisière, \({V=250\ \mathrm{m\cdot s^{-1}}}\) et \({\rho=0{,}40\ \mathrm{kg\cdot m^{-3}}}\). Calcule le \(C_z\) nécessaire.</li><li>À l’atterrissage, \({V=70\ \mathrm{m\cdot s^{-1}}}\) et \({\rho=1{,}2\ \mathrm{kg\cdot m^{-3}}}\). Calcule le nouveau \(C_z\).</li><li>Comment le pilote <span class="co-nowrap">l’obtient-il</span> ?</li><li>Que se <span class="co-nowrap">passe-t-il</span> s’il cabre trop ?</li></ol></div>
+<div><details><summary>Indice</summary><p>La portance compense le poids.</p></details>
+<details><summary>Correction</summary><ol><li>\({C_z=\dfrac{2mg}{\rho SV^2}=0{,}39}\).</li><li>1,7 : quatre fois plus.</li><li>Il augmente l’incidence et sort les volets.</li><li>L’aile décroche : la portance chute d’un coup.</li></ol></details></div></article>
+
+</div>
+
+<div data-course-panel="advanced">
+<h2>Exercices avancés</h2><p class="co-muted">Les mêmes idées, avec plus d’étapes. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>6. Un gros tuyau ou deux petits ?</h3>
+<p>On transporte une huile (\({\eta=0{,}10\ \mathrm{Pa\cdot s}}\), \({\rho=900\ \mathrm{kg\cdot m^{-3}}}\)) dans un tuyau de rayon 1,0 cm et de longueur 10 m, avec un débit de \({0{,}10\ \mathrm{L\cdot s^{-1}}}\).</p>
+<ol><li>Calcule la résistance hydraulique, puis la chute de pression.</li><li>Vérifie que l’écoulement est laminaire.</li><li>Calcule la puissance de la pompe.</li><li>On remplace le tuyau par deux tuyaux en parallèle, avec la même section totale. Quel est leur rayon ?</li><li>Par combien est multipliée la puissance ? Explique.</li></ol></div>
+<div><details><summary>Indice</summary><p>Même section totale : \({2\pi r^2=\pi R^2}\).</p></details>
+<details><summary>Correction</summary><ol><li>\(R_h=2{,}5\times10^8\ \mathrm{Pa\cdot s\cdot m^{-3}}\) et \({\Delta P=2{,}5\times10^4\ \mathrm{Pa}}\).</li><li>\({U=0{,}32\ \mathrm{m\cdot s^{-1}}}\) et \({\mathrm{Re}=57}\) : oui.</li><li>\({\Delta P\,D_v=2{,}5\ \mathrm W}\).</li><li>\({r=\dfrac{R}{\sqrt2}=7{,}1\ \mathrm{mm}}\).</li><li>Chaque petit tuyau résiste 4 fois plus. À deux, la résistance totale est multipliée par 2, et la puissance aussi. Il y a plus de paroi, donc plus de frottement.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>7. L’eau dans une fissure</h3>
+<p>De l’eau traverse un mur par une fissure plane : épaisseur \({e=0{,}10\ \mathrm{mm}}\), largeur \({\ell=1{,}0\ \mathrm m}\), longueur \({L=20\ \mathrm{cm}}\). La différence de pression est \({\Delta P=2{,}0\times10^4\ \mathrm{Pa}}\). Les parois sont en \({y=\pm e/2}\) et \({\vec v=v(y)\,\vec u_x}\).</p>
+<div class="co-fig is-plain"><svg viewBox="0 0 420 210" role="img" aria-label="Fissure plane d’épaisseur e : tranche de fluide entre moins y et plus y"><path d="M40 60H380V150H40Z" fill="none" style="fill:#DCE6FB;stroke:none"/><path d="M40 82H380V128H40Z" fill="none" style="fill:var(--tone-bg);stroke:none"/><path class="w" d="M40 150H380"/><path class="ax" d="M50 150l-9 9M64 150l-9 9M78 150l-9 9M92 150l-9 9M106 150l-9 9M120 150l-9 9M134 150l-9 9M148 150l-9 9M162 150l-9 9M176 150l-9 9M190 150l-9 9M204 150l-9 9M218 150l-9 9M232 150l-9 9M246 150l-9 9M260 150l-9 9M274 150l-9 9M288 150l-9 9M302 150l-9 9M316 150l-9 9M330 150l-9 9M344 150l-9 9M358 150l-9 9M372 150l-9 9"/><path class="w" d="M40 60H380"/><path class="ax" d="M50 60l-9 -9M64 60l-9 -9M78 60l-9 -9M92 60l-9 -9M106 60l-9 -9M120 60l-9 -9M134 60l-9 -9M148 60l-9 -9M162 60l-9 -9M176 60l-9 -9M190 60l-9 -9M204 60l-9 -9M218 60l-9 -9M232 60l-9 -9M246 60l-9 -9M260 60l-9 -9M274 60l-9 -9M288 60l-9 -9M302 60l-9 -9M316 60l-9 -9M330 60l-9 -9M344 60l-9 -9M358 60l-9 -9M372 60l-9 -9"/><path class="dash" d="M40 105H380"/><path class="v" d="M40 82H380M40 128H380"/><path class="v" d="M16 105L66 105" style="stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(66 105) rotate(90)" style="stroke-width:2.6"/><text class="it vt" x="8" y="92" font-size="20">ΔP</text><path class="v" d="M230 82L176 82" style="stroke:#2451C6;stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(176 82) rotate(-90)" style="stroke:#2451C6;stroke-width:2.6"/><path class="v" d="M230 128L176 128" style="stroke:#2451C6;stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(176 128) rotate(-90)" style="stroke:#2451C6;stroke-width:2.6"/><text class="sm" x="238" y="100" font-weight="700" style="fill:#2451C6">viscosité</text><text class="it vt" x="352" y="98" font-size="20">y</text><text class="it vt" x="340" y="146" font-size="20"><tspan font-style="normal" font-family="KaTeX_Main">−</tspan>y</text><path class="ax" d="M120 64V146"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(120 62) rotate(0)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(120 148) rotate(180)"/><text class="it" x="128" y="78" font-size="20">e</text><path class="ax" d="M44 184H376"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(42 184) rotate(270)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(378 184) rotate(90)"/><text class="it" x="204" y="206" font-size="20">L</text></svg></div>
+<ol><li>Isole la tranche de fluide entre \({-y}\) et \({+y}\). Écris l’équilibre des forces.</li><li>Trouve \(v(y)\).</li><li>Montre que \({D_v=\dfrac{e^3\ell}{12\eta L}\,\Delta P}\).</li><li>Calcule le débit, en litres par heure.</li><li>Vérifie le régime. Que <span class="co-nowrap">gagne-t-on</span> à réduire l’épaisseur de moitié ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Pression : \({\Delta P\times2y\ell}\). Viscosité sur les deux faces : \(2\,\eta\dfrac{dv}{dy}\,\ell L\).</p></details>
+<details><summary>Correction</summary><ol><li>\({\Delta P\,2y\ell+2\eta\dfrac{dv}{dy}\ell L=0}\).</li><li>\({v=\dfrac{\Delta P}{2\eta L}\left(\dfrac{e^2}{4}-y^2\right)}\).</li><li>On intègre \(v\,\ell\,dy\) entre \({-e/2}\) et \(e/2\).</li><li>\({8{,}3\times10^{-6}\ \mathrm{m^3\cdot s^{-1}}}\), soit 30 litres par heure.</li><li>\({U=8{,}3\ \mathrm{cm\cdot s^{-1}}}\) et \({\mathrm{Re}=\dfrac{\rho Ue}{\eta}=8{,}3}\) : laminaire. Épaisseur divisée par 2, débit divisé par 8.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>8. Le coup franc</h3>
+<p>Un ballon de football a un rayon de 11 cm et une masse de 430 g. La crise de traînée se produit vers \({\mathrm{Re}=3\times10^5}\). Avant, \({C_x=0{,}45}\). Après, \({C_x=0{,}20}\). \({\rho=1{,}2\ \mathrm{kg\cdot m^{-3}}}\) et \({\eta=1{,}8\times10^{-5}\ \mathrm{Pa\cdot s}}\).</p>
+<ol><li>À quelle vitesse se produit la crise ?</li><li>Calcule la traînée à \({30\ \mathrm{m\cdot s^{-1}}}\). Compare au poids.</li><li><span class="co-nowrap">Calcule-la</span> à \({15\ \mathrm{m\cdot s^{-1}}}\).</li><li>Compare la traînée juste <span class="co-nowrap">au-dessus</span> et juste en dessous de la vitesse de crise.</li><li>Que voit le gardien quand le ballon passe cette vitesse ?</li></ol></div>
+<div><details><summary>Indice</summary><p>\({\mathrm{Re}=\rho V\,2R/\eta}\) et \({S=\pi R^2}\).</p></details>
+<details><summary>Correction</summary><ol><li>\(V=\dfrac{3\times10^5\,\eta}{2R\rho}=20\ \mathrm{m\cdot s^{-1}}\).</li><li>\({\mathrm{Re}=4{,}4\times10^5}\), donc \({C_x=0{,}20}\) et \({F=4{,}1\ \mathrm N}\). Presque le poids, 4,2 N.</li><li>\({C_x=0{,}45}\) et \({F=2{,}3\ \mathrm N}\).</li><li>À \({20\ \mathrm{m\cdot s^{-1}}}\) : environ 1,9 N <span class="co-nowrap">au-dessus</span> et 4,3 N en dessous. Elle est multipliée par plus de 2.</li><li>Le ballon freine d’un coup et plonge.</li></ol></details></div></article>
+
+</div>

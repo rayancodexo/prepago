@@ -1,0 +1,191 @@
+<!-- Dynamique du point matériel dans un référentiel non galiléen. PCSI, programme officiel de physique, partie 3.8.
+     Texte, formules en LaTeX entre \( \) ou \[ \], figures en SVG. Le reste est fait par /course.js. -->
+<div data-course-panel="course">
+<p data-course-lead>Le bus freine et tu pars vers l’avant. Pourtant, personne ne t’a poussé. Vu du trottoir, tout est normal : tu continues tout droit pendant que le bus ralentit. Vu du bus, il faut ajouter une force. Ce chapitre t’apprend à le faire sans te tromper.</p>
+
+<section data-title="1. Trois objets">
+<div>
+<h2>1. Trois objets à ne pas confondre</h2>
+<ul><li>\(\mathcal R\) : le référentiel <b>galiléen</b>. Le sol, par exemple.</li><li>\(\mathcal R'\) : le référentiel <b>mobile</b>. Le bus, ou un manège.</li><li>M : le <b>point</b> étudié. Le passager.</li></ul>
+<p>Le programme te demande deux cas :</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>\(\mathcal R'\) par rapport à \(\mathcal R\)</th><th>Exemple</th></tr></thead><tbody>
+<tr><td><b>Translation</b> : les axes gardent leur direction</td><td>Un bus qui freine, un ascenseur</td></tr>
+<tr><td><b>Rotation uniforme</b> autour d’un axe fixe</td><td>Un manège, une essoreuse, la Terre</td></tr>
+</tbody></table></div>
+<p>La rotation est décrite par le <b>vecteur rotation</b> \(\vec\Omega\) : porté par l’axe, de valeur \(\Omega\), avec le sens de la main droite.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Un rapport de jury le signale : des candidats confondent le référentiel mobile et le système. Écris les trois noms avant de commencer.</div><div><b>Translation circulaire</b>Une nacelle de grande roue tourne, mais son plancher reste horizontal : c’est une translation.</div></aside>
+</section>
+
+<section data-title="2. Les vitesses">
+<div>
+<h2>2. Composer les vitesses</h2>
+<div class="co-key">\[\vec v_a=\vec v_r+\vec v_e\]</div>
+<ul><li>\(\vec v_a\), la vitesse <b>absolue</b> : vue de \(\mathcal R\).</li><li>\(\vec v_r\), la vitesse <b>relative</b> : vue de \(\mathcal R'\).</li><li>\(\vec v_e\), la vitesse d’<b>entraînement</b> : celle qu’aurait M s’il était collé à \(\mathcal R'\) à cet instant.</li></ul>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Cas</th><th>Vitesse d’entraînement</th></tr></thead><tbody>
+<tr><td><b>Translation</b></td><td>\(\vec v(O')\), la même partout</td></tr>
+<tr><td><b>Rotation</b></td><td>\(\vec\Omega\wedge\overrightarrow{OM}\), de valeur \({\Omega\times HM}\)</td></tr>
+</tbody></table></div>
+<p>\(H\) est le projeté de M sur l’axe : \(HM\) est la distance à l’axe.</p>
+<details><summary>D’où ça vient</summary><p>Un vecteur \(\vec A\) ne change pas de la même façon dans les deux référentiels. On admet : \(\left(\dfrac{d\vec A}{dt}\right)_{\mathcal R}=\left(\dfrac{d\vec A}{dt}\right)_{\mathcal R'}+\vec\Omega\wedge\vec A\).</p><p>Avec \({\vec A=\overrightarrow{OM}}\) et \(O\) sur l’axe, on lit directement \({\vec v_a=\vec v_r+\vec\Omega\wedge\overrightarrow{OM}}\).</p></details>
+</div>
+<aside><div><b>Le point coïncidant</b>C’est le point de \(\mathcal R'\) qui est au même endroit que M à cet instant. \(\vec v_e\) est sa vitesse.</div><div><b>L’image</b>Tu marches dans un train : ta vitesse vue du quai est la tienne plus celle du train.</div></aside>
+</section>
+
+<section data-title="3. Les accélérations">
+<div>
+<h2>3. Composer les accélérations</h2>
+<div class="co-key">\[\vec a_a=\vec a_r+\vec a_e+\vec a_c\]</div>
+<p>Il y a un terme de plus : l’accélération de <b>Coriolis</b>.</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Cas</th><th>Entraînement</th><th>Coriolis</th></tr></thead><tbody>
+<tr><td><b>Translation</b></td><td>\({\vec a_e=\vec a(O')}\)</td><td>\({\vec a_c=\vec0}\)</td></tr>
+<tr><td><b>Rotation uniforme</b></td><td>\({\vec a_e=-\Omega^2\,\overrightarrow{HM}}\)</td><td>\({\vec a_c=2\,\vec\Omega\wedge\vec v_r}\)</td></tr>
+</tbody></table></div>
+<p>\(\vec a_e\) est l’accélération du point coïncidant : il tourne en cercle, donc elle vise l’axe.</p>
+</div>
+<aside><div><b>À retenir</b>Coriolis a besoin de <b>deux</b> choses : \(\mathcal R'\) tourne, et M bouge dans \(\mathcal R'\).</div></aside>
+</section>
+
+<section data-title="4. Les forces d'inertie">
+<div>
+<h2>4. La deuxième loi dans un référentiel non galiléen</h2>
+<p>On écrit \({m\vec a_a=\sum\vec F}\), puis on fait passer deux termes à droite :</p>
+<div class="co-key">\[m\vec a_r=\sum\vec F+\vec F_{\mathrm{ie}}+\vec F_{\mathrm{ic}}\]</div>
+<div class="co-key">\[\vec F_{\mathrm{ie}}=-m\vec a_e\]\[\vec F_{\mathrm{ic}}=-m\vec a_c\]</div>
+<p>Ce sont les <b>forces d’inertie</b>. Aucun objet ne les exerce : elles viennent seulement du choix du référentiel. Mais dans \(\mathcal R'\), elles comptent comme les autres.</p>
+<h3>Quels référentiels sont galiléens ?</h3>
+<p>Si \(\mathcal R'\) est en translation rectiligne <b>uniforme</b> par rapport à \(\mathcal R\), alors \({\vec a_e=\vec a_c=\vec0}\) : il est galiléen aussi. Aucune expérience de mécanique ne permet de distinguer les deux. C’est le <b>principe de relativité galiléenne</b>.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>N’ajoute jamais de force d’inertie quand tu travailles dans le référentiel galiléen. C’est l’un ou l’autre.</div><div><b>Les vraies forces</b>Un poids, une tension, une réaction ont la même valeur dans tous les référentiels.</div></aside>
+</section>
+
+<section data-title="5. En translation">
+<div>
+<h2>5. Un référentiel qui accélère</h2>
+<p>Un pendule est accroché au plafond d’une voiture d’accélération \(\vec a\). Dans la voiture, il est à l’équilibre, mais penché :</p>
+<div class="co-fig"><svg viewBox="0 0 420 270" role="img" aria-label="Pendule accroché dans une voiture qui accélère : poids, tension et force d’inertie"><rect x="60" y="20" width="270" height="196" rx="18" fill="#fff" stroke="#121E35" stroke-width="2.4"/><circle cx="118" cy="226" r="20" fill="#121E35"/><circle cx="272" cy="226" r="20" fill="#121E35"/><path class="dash" d="M210 20V200"/><path class="w" d="M210 20L162 127.8"/><path class="ax" d="M186.4 73.0L187.0 73.2L187.5 73.5L188.1 73.7L188.6 73.9L189.2 74.1L189.8 74.4L190.4 74.6L190.9 74.8L191.5 75.0L192.1 75.2L192.7 75.3L193.2 75.5L193.8 75.7L194.4 75.9L195.0 76.0L195.6 76.2L196.2 76.3L196.8 76.5L197.3 76.6L197.9 76.7L198.5 76.9L199.1 77.0L199.7 77.1L200.3 77.2L200.9 77.3L201.5 77.4L202.1 77.5L202.7 77.5L203.3 77.6L203.9 77.7L204.5 77.7L205.1 77.8L205.8 77.8L206.4 77.9L207.0 77.9L207.6 77.9L208.2 78.0L208.8 78.0L209.4 78.0L210.0 78.0" style="fill:none;"/><text class="it" x="188" y="100" font-size="20">α</text><path class="v" d="M162 127.8L162 189.8" style="stroke:#2451C6;stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(162 189.8) rotate(180)" style="stroke:#2451C6;stroke-width:2.6"/><text class="it" x="172" y="187.8" font-size="20" style="fill:#2451C6">mg</text><path d="M172 173.4h24m-4 -3l4 3l-4 3" fill="none" style="stroke:#2451C6;stroke-width:1.4"/><path class="v" d="M162 127.8L116 127.8" style="stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(116 127.8) rotate(-90)" style="stroke-width:2.6"/><text class="it vt" x="88" y="115.8" font-size="20"><tspan font-style="normal" font-family="KaTeX_Main">−</tspan>ma</text><path d="M88 101.4h40m-4 -3l4 3l-4 3" fill="none" style="stroke:var(--tone);stroke-width:1.4"/><path class="v" d="M162 127.8L188.8 67.5" style="stroke:#121E35;stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(188.8 67.5) rotate(24)" style="stroke:#121E35;stroke-width:2.6"/><text class="it" x="162.8" y="93.5" font-size="20">T</text><path d="M162.8 73.5h12.4m-4 -3l4 3l-4 3" fill="none" style="stroke:#121E35;stroke-width:1.4"/><circle cx="162" cy="127.8" r="9" fill="#121E35"/><path class="w" d="M342 120L400 120" style="stroke-width:2.2"/><path class="w" d="M-6 9L0 0L6 9" transform="translate(400 120) rotate(90)" style="stroke-width:2.2"/><text class="it" x="366" y="106" font-size="20">a</text><path d="M366 91.6h12.4m-4 -3l4 3l-4 3" fill="none" style="stroke:#121E35;stroke-width:1.4"/></svg></div>
+<p>Trois forces se compensent : le poids, la tension, et \({-m\vec a}\).</p>
+<div class="co-key">\[\tan\alpha=\frac ag\]</div>
+<p>Tout se passe comme si la pesanteur était \({\vec g\,'=\vec g-\vec a}\). C’est la <b>pesanteur apparente</b> : un fil à plomb, la surface de l’eau et un ballon d’hélium s’alignent tous sur elle.</p>
+</div>
+<aside><div><b>Chute libre</b>Si \({\vec a=\vec g}\), la pesanteur apparente est nulle. Voilà pourquoi les astronautes flottent : ils tombent avec la Station.</div></aside>
+</section>
+
+<section data-title="6. En rotation">
+<div>
+<h2>6. Un référentiel qui tourne</h2>
+<p>La force d’inertie d’entraînement s’éloigne de l’axe. C’est la force <b>centrifuge</b> :</p>
+<div class="co-key">\[\vec F_{\mathrm{ie}}=+m\Omega^2\,\overrightarrow{HM}\]</div>
+<p>Elle est conservative. Avec \({r=HM}\), on lui associe une énergie potentielle :</p>
+<div class="co-key">\[E_{p,ie}=-\frac12m\Omega^2r^2\]</div>
+<p>La force de Coriolis est perpendiculaire à \(\vec v_r\) : elle <b>ne travaille pas</b>, elle dévie.</p>
+<div class="co-key">\[\vec F_{\mathrm{ic}}=-2m\,\vec\Omega\wedge\vec v_r\]</div>
+<p>Sur un manège qui tourne à \({1\ \mathrm{rad\cdot s^{-1}}}\), on lance un palet depuis le centre, à \({2\ \mathrm{m\cdot s^{-1}}}\), sans frottement :</p>
+<div class="co-fig co-lab" data-lab="manege">
+<div class="co-row"><label for="coManege"><b>Avance dans le temps :</b></label><output for="coManege"></output></div>
+<div class="co-row"><input id="coManege" type="range" min="0" max="3" step="0.25" value="1.5"></div>
+<div><svg data-plot="turning" viewBox="0 0 420 300" role="img" aria-label="Trajectoire courbe du palet vue du manège"></svg><p>Vu du manège : le palet part sur le côté</p></div>
+<div><svg data-plot="ground" viewBox="0 0 300 300" role="img" aria-label="Trajectoire droite du palet vue du sol"></svg><p>Vu du sol : il va tout droit</p></div>
+<div class="co-row is-picks"><button type="button" data-q="0.5">0,5 s</button><button type="button" data-q="1.5">1,5 s</button><button type="button" data-q="3">3 s</button></div>
+</div>
+<p>Vu du sol, aucune force : ligne droite. Vu du manège, qui tourne vers la gauche, le palet dévie vers la <b>droite</b>. C’est Coriolis.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>\(HM\) est la distance à l’<b>axe</b>, pas au centre.</div><div><b>Signe</b>La force centrifuge est \({+m\Omega^2\overrightarrow{HM}}\) : elle éloigne. Vérifie toujours avec ton corps dans un virage.</div></aside>
+</section>
+
+<section data-title="7. Sur la Terre">
+<div>
+<h2>7. Et la Terre ?</h2>
+<p>La Terre fait un tour en 23 h 56 min : \(\Omega=7{,}3\times10^{-5}\ \mathrm{rad\cdot s^{-1}}\).</p>
+<ul><li><b>Centrifuge</b> : elle est déjà <b>comprise dans le poids</b>. À l’équateur, elle enlève \({0{,}034\ \mathrm{m\cdot s^{-2}}}\) à \(g\), soit 0,3 %.</li><li><b>Coriolis</b> : pour un objet à \({10\ \mathrm{m\cdot s^{-1}}}\), au plus \({1{,}5\times10^{-3}\ \mathrm{m\cdot s^{-2}}}\). On la néglige pour une balle. Elle compte pour ce qui dure : les vents, les courants marins.</li></ul>
+<p>Dans l’hémisphère nord, elle dévie vers la <b>droite</b>. C’est elle qui fait tourner les dépressions sur les cartes météo.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>N’ajoute pas la force centrifuge si tu utilises \(m\vec g\) : elle y est déjà.</div><div><b>Le lavabo</b>Non, Coriolis ne choisit pas le sens du tourbillon dans ton lavabo. Elle est bien trop faible.</div></aside>
+</section>
+
+<section data-title="La méthode">
+<div>
+<h2>La méthode en référentiel non galiléen</h2>
+<ol><li><b>Nomme</b> \(\mathcal R\), \(\mathcal R'\) et le système. Translation ou rotation ?</li><li><b>Les vraies forces</b>, comme d’habitude.</li><li><b>Ajoute</b> \(\vec F_{\mathrm{ie}}\) et, si ça tourne <b>et</b> que ça bouge, \(\vec F_{\mathrm{ic}}\).</li><li><b>Équilibre dans \(\mathcal R'\) ?</b> La somme est nulle, et Coriolis aussi.</li><li><b>Énergie ?</b> \(E_{p,ie}=-\tfrac12m\Omega^2r^2\), et Coriolis ne travaille pas.</li></ol>
+</div>
+<aside><div><b>Pourquoi changer ?</b>Quand M est immobile dans \(\mathcal R'\), le problème devient un simple équilibre.</div></aside>
+</section>
+
+</div>
+
+<div data-course-panel="summary">
+<div class="co-bar"><div><h2>La fiche</h2><p>Cache les formules, <span class="co-nowrap">dis-les</span> de tête, puis vérifie.</p></div><button type="button" class="in-button" data-course-hide>Tout cacher</button></div>
+<div class="co-rows">
+<div><div><b>Composition des vitesses</b><small>Les trois vitesses</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\vec v_a=\vec v_r+\vec v_e}\)</span></button></div>
+<div><div><b>Composition des accélérations</b><small>Un terme de plus</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\vec a_a=\vec a_r+\vec a_e+\vec a_c}\)</span></button></div>
+<div><div><b>Entraînement</b><small>Rotation uniforme</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\vec a_e=-\Omega^2\,\overrightarrow{HM}}\)</span></button></div>
+<div><div><b>Accélération de Coriolis</b><small>Rotation</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\vec a_c=2\,\vec\Omega\wedge\vec v_r}\)</span></button></div>
+<div><div><b>Deuxième loi</b><small>Référentiel non galiléen</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({m\vec a_r=\sum\vec F+\vec F_{\mathrm{ie}}+\vec F_{\mathrm{ic}}}\)</span></button></div>
+<div><div><b>Forces d’inertie</b><small>Les deux définitions</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\vec F_{\mathrm{ie}}=-m\vec a_e\qquad\vec F_{\mathrm{ic}}=-m\vec a_c}\)</span></button></div>
+<div><div><b>Force centrifuge</b><small>Elle éloigne de l’axe</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\vec F_{\mathrm{ie}}=m\Omega^2\,\overrightarrow{HM}}\)</span></button></div>
+<div><div><b>Son énergie potentielle</b><small>\(r\) : distance à l’axe</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({E_p=-\dfrac12m\Omega^2r^2}\)</span></button></div>
+<div><div><b>Force de Coriolis</b><small>Elle ne travaille pas</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\vec F_{\mathrm{ic}}=-2m\,\vec\Omega\wedge\vec v_r}\)</span></button></div>
+<div><div><b>Pendule dans une voiture</b><small>Accélération \(a\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\tan\alpha=\dfrac ag}\)</span></button></div>
+</div>
+<p class="co-traps"><b>Les 3 pièges.</b> Pas de force d’inertie dans un référentiel galiléen. La force centrifuge est déjà dans le poids. \(HM\) est la distance à l’axe, pas au centre.</p>
+</div>
+
+<div data-course-panel="easy">
+<h2>Exercices faciles</h2><p class="co-muted">Cherche d’abord seul. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>1. Le bus qui freine</h3>
+<p>Un bus freine à \({4{,}0\ \mathrm{m\cdot s^{-2}}}\). Un passager de 70 kg est debout. Une poignée pend au plafond.</p>
+<ol><li>Dans le référentiel du bus, quelle force d’inertie reçoit le passager ? Dans quel sens ?</li><li>De quel angle s’incline la poignée ?</li><li>Que voit une personne sur le trottoir ?</li></ol></div>
+<div><details><summary>Indice</summary><p>L’accélération du bus est vers l’arrière.</p></details>
+<details><summary>Correction</summary><ol><li>\({ma=280\ \mathrm N}\), vers l’avant.</li><li>\({\tan\alpha=\dfrac{4{,}0}{9{,}8}}\), donc 22°, vers l’avant.</li><li>Le bus ralentit, et le passager continue à la même vitesse tant que rien ne le retient.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>2. Traverser l’oued</h3>
+<p>Une barque avance à \({3{,}0\ \mathrm{m\cdot s^{-1}}}\) par rapport à l’eau. Le courant va à \({2{,}0\ \mathrm{m\cdot s^{-1}}}\). L’oued fait 60 m de large.</p>
+<ol><li>La barque pointe droit vers l’autre rive. Combien de temps <span class="co-nowrap">met-elle</span> ?</li><li>De combien <span class="co-nowrap">est-elle</span> emportée ?</li><li>Quelle est sa vitesse par rapport à la berge ?</li><li>Avec quel angle <span class="co-nowrap">doit-elle</span> viser pour arriver juste en face ? Combien de temps <span class="co-nowrap">met-elle</span> alors ?</li></ol></div>
+<div><details><summary>Indice</summary><p>\({\vec v_a=\vec v_r+\vec v_e}\), avec \(\vec v_e\) la vitesse du courant.</p></details>
+<details><summary>Correction</summary><ol><li>\({\dfrac{60}{3{,}0}=20\ \mathrm s}\).</li><li>40 m.</li><li>\({\sqrt{9+4}=3{,}6\ \mathrm{m\cdot s^{-1}}}\).</li><li>Elle vise vers l’amont, avec \({\sin\beta=\dfrac23}\), soit 42°. Il reste \({\sqrt5=2{,}2\ \mathrm{m\cdot s^{-1}}}\) pour traverser : 27 s.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>3. L’essorage</h3>
+<p>Un tambour de machine à laver a un rayon de 25 cm. Il tourne à 1200 tours par minute.</p>
+<ol><li>Calcule \(\Omega\).</li><li>Dans le référentiel du tambour, quelle force d’inertie reçoit une goutte de masse \(m\) ? Compare à son poids.</li><li>Pourquoi l’eau <span class="co-nowrap">sort-elle</span> par les trous ?</li></ol></div>
+<div><details><summary>Indice</summary><p>\({\Omega=2\pi N/60}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({126\ \mathrm{rad\cdot s^{-1}}}\).</li><li>\({m\Omega^2R=m\times3{,}9\times10^3}\), environ 400 fois son poids.</li><li>Le linge est retenu par le tambour. En face d’un trou, rien ne retient l’eau.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>4. Sur le manège</h3>
+<p>Un enfant est assis à 4,0 m de l’axe d’un manège qui fait un tour en 6,0 s. Il pèse 60 kg avec son cheval en bois, posé sans être fixé.</p>
+<ol><li>Fais le bilan des forces dans le référentiel du manège.</li><li>Calcule la force centrifuge.</li><li>Quel coefficient de frottement <span class="co-nowrap">faut-il</span> pour ne pas glisser ?</li><li>L’enfant marche vers l’axe. Quelle force s’ajoute ?</li></ol></div>
+<div><details><summary>Indice</summary><p>L’enfant est immobile dans le référentiel du manège.</p></details>
+<details><summary>Correction</summary><ol><li>Poids, réaction normale, frottement vers l’axe, force centrifuge vers l’extérieur.</li><li>\({\Omega=1{,}05\ \mathrm{rad\cdot s^{-1}}}\) et \({m\Omega^2r=2{,}6\times10^2\ \mathrm N}\).</li><li>\({f\ge\dfrac{\Omega^2r}{g}=0{,}45}\).</li><li>La force de Coriolis, sur le côté.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>5. Une pesanteur dans l’espace</h3>
+<p>Une station spatiale a la forme d’un anneau de rayon 100 m. On la fait tourner pour créer une pesanteur artificielle.</p>
+<ol><li>Où se trouve le « bas » pour les habitants ?</li><li>À quelle vitesse angulaire <span class="co-nowrap">doit-elle</span> tourner pour imiter \(g\) ?</li><li>Quelle est la durée d’un tour ?</li><li>Un habitant marche à \({2{,}0\ \mathrm{m\cdot s^{-1}}}\) le long de l’anneau. Compare l’accélération de Coriolis à \(g\).</li></ol></div>
+<div><details><summary>Indice</summary><p>On veut \({\Omega^2R=g}\).</p></details>
+<details><summary>Correction</summary><ol><li>Vers l’extérieur de l’anneau.</li><li>\(\Omega=\sqrt{\dfrac{9{,}8}{100}}=0{,}31\ \mathrm{rad\cdot s^{-1}}\).</li><li>20 s.</li><li>\({2\Omega v=1{,}3\ \mathrm{m\cdot s^{-2}}}\), soit 13 % de \(g\). Il se sent plus lourd dans un sens, plus léger dans l’autre.</li></ol></details></div></article>
+
+</div>
+
+<div data-course-panel="advanced">
+<h2>Exercices avancés</h2><p class="co-muted">Les mêmes idées, avec plus d’étapes. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>6. L’anneau sur la tige</h3>
+<p>Une tige horizontale tourne à \({\Omega=5{,}0\ \mathrm{rad\cdot s^{-1}}}\) autour d’un axe vertical en \(O\). Un anneau glisse dessus sans frottement. On le lâche à \({r_0=10\ \mathrm{cm}}\) de l’axe, sans vitesse par rapport à la tige. La tige mesure \({L=50\ \mathrm{cm}}\).</p>
+<div class="co-fig is-plain"><svg viewBox="0 0 420 220" role="img" aria-label="Anneau sur une tige qui tourne autour d’un axe vertical"><path class="dash" d="M70 20V200"/><path class="w" d="M70 120H390" style="stroke-width:5"/><circle cx="70" cy="120" r="6" fill="#121E35"/><text class="it" x="42" y="126" font-size="20">O</text><ellipse cx="70" cy="44" rx="30" ry="9" class="v" style="fill:none"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(100 42) rotate(10)"/><text class="it vt" x="110" y="42" font-size="20">Ω</text><path d="M110 22h12.4m-4 -3l4 3l-4 3" fill="none" style="stroke:var(--tone);stroke-width:1.4"/><rect x="196" y="104" width="22" height="32" rx="6" fill="#121E35"/><path class="v" d="M222 120L300 120" style="stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(300 120) rotate(90)" style="stroke-width:2.6"/><text class="it vt" x="238" y="102" font-size="20">mΩ<tspan font-size="70%" dy="-7" font-style="normal" font-family="KaTeX_Main">2</tspan><tspan dy="7">r</tspan></text><path class="ax" d="M74 160H203"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(72 160) rotate(270)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(205 160) rotate(90)"/><text class="it" x="134" y="184" font-size="20">r</text><path class="ax" d="M74 200H386"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(72 200) rotate(270)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(388 200) rotate(90)"/><text class="it" x="290" y="194" font-size="20">L</text></svg></div>
+<ol><li>Écris la deuxième loi dans le référentiel de la tige. Montre que \({\ddot r=\Omega^2r}\).</li><li>Vérifie que \({r=\dfrac{r_0}{2}\left(e^{\Omega t}+e^{-\Omega t}\right)}\).</li><li>Quand l’anneau <span class="co-nowrap">quitte-t-il</span> la tige ?</li><li>Avec l’énergie, trouve sa vitesse \(\dot r\) à la sortie. <span class="co-nowrap">Calcule-la</span>.</li><li>Quelle est sa vitesse vue du sol ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Coriolis est perpendiculaire à la tige : la réaction de la tige la compense. À la sortie, \({e^{\Omega t}+e^{-\Omega t}=10}\).</p></details>
+<details><summary>Correction</summary><ol><li>Sur \(\vec u_r\), il ne reste que \({m\ddot r=m\Omega^2r}\).</li><li>On dérive deux fois : le facteur \(\Omega^2\) sort. Et \({r(0)=r_0}\), \({\dot r(0)=0}\).</li><li>\({e^{\Omega t}=5+\sqrt{24}=9{,}9}\), donc \({t=0{,}46\ \mathrm s}\).</li><li>\(\tfrac12m\dot r^2-\tfrac12m\Omega^2L^2=-\tfrac12m\Omega^2r_0^2\), donc \(\dot r=\Omega\sqrt{L^2-r_0^2}=2{,}4\ \mathrm{m\cdot s^{-1}}\).</li><li>On compose avec \({\Omega L=2{,}5\ \mathrm{m\cdot s^{-1}}}\), perpendiculaire : \({3{,}5\ \mathrm{m\cdot s^{-1}}}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>7. La perle sur le cerceau</h3>
+<p>Une perle glisse sans frottement sur un cerceau vertical de rayon \({R=20\ \mathrm{cm}}\). Le cerceau tourne à \(\Omega\) autour de son diamètre vertical. On repère la perle par l’angle \(\theta\) depuis le bas.</p>
+<div class="co-fig is-plain"><svg viewBox="0 0 360 300" style="max-width:320px" role="img" aria-label="Perle sur un cerceau vertical qui tourne autour de son diamètre vertical"><path class="dash" d="M170 14V290"/><circle cx="170" cy="160" r="110" class="w" style="fill:none;stroke-width:4"/><ellipse cx="170" cy="28" rx="26" ry="8" class="v" style="fill:none"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(196 26) rotate(10)"/><text class="it vt" x="208" y="32" font-size="20">Ω</text><path d="M208 12h12.4m-4 -3l4 3l-4 3" fill="none" style="stroke:var(--tone);stroke-width:1.4"/><path class="dash" d="M170 160L265.3 215"/><path class="ax" d="M170.0 206.0L171.2 206.0L172.4 205.9L173.6 205.9L174.8 205.7L176.0 205.6L177.2 205.4L178.4 205.2L179.6 205.0L180.7 204.7L181.9 204.4L183.1 204.1L184.2 203.7L185.4 203.4L186.5 202.9L187.6 202.5L188.7 202.0L189.8 201.5L190.9 201.0L191.9 200.4L193.0 199.8L194.0 199.2L195.1 198.6L196.1 197.9L197.0 197.2L198.0 196.5L198.9 195.7L199.9 195.0L200.8 194.2L201.7 193.4L202.5 192.5L203.4 191.7L204.2 190.8L205.0 189.9L205.7 188.9L206.5 188.0L207.2 187.0L207.9 186.1L208.6 185.1L209.2 184.0L209.8 183.0" style="fill:none;"/><text class="it" x="194" y="222" font-size="20">θ</text><text class="it" x="216" y="178" font-size="20">R</text><path class="v" d="M265.3 215L325.3 215" style="stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(325.3 215) rotate(90)" style="stroke-width:2.6"/><text class="it vt" x="283.3" y="203" font-size="20">F<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">ie</tspan></text><path class="v" d="M265.3 215L265.3 271" style="stroke:#2451C6;stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(265.3 271) rotate(180)" style="stroke:#2451C6;stroke-width:2.6"/><text class="it" x="275.3" y="269" font-size="20" style="fill:#2451C6">mg</text><path d="M275.3 254.6h24m-4 -3l4 3l-4 3" fill="none" style="stroke:#2451C6;stroke-width:1.4"/><circle cx="265.3" cy="215" r="10" fill="#121E35"/></svg></div>
+<ol><li>Dans le référentiel du cerceau, écris l’énergie potentielle totale \(E_p(\theta)\).</li><li>Trouve les positions d’équilibre.</li><li>À partir de quelle vitesse \(\Omega_c\) y <span class="co-nowrap">a-t-il</span> une position autre que le bas et le haut ? <span class="co-nowrap">Calcule-la</span>.</li><li>Pour \({\Omega=10\ \mathrm{rad\cdot s^{-1}}}\), calcule l’angle.</li><li>Que devient l’équilibre en bas quand \({\Omega>\Omega_c}\) ?</li></ol></div>
+<div><details><summary>Indice</summary><p>La hauteur est \({-R\cos\theta}\), la distance à l’axe \(R\sin\theta\).</p></details>
+<details><summary>Correction</summary><ol><li>\(E_p=-mgR\cos\theta-\tfrac12m\Omega^2R^2\sin^2\theta\).</li><li>\(E_p'=mR\sin\theta\,(g-\Omega^2R\cos\theta)=0\) : \({\theta=0}\), \({\theta=\pi}\), ou \({\cos\theta=\dfrac{g}{\Omega^2R}}\).</li><li>Il faut \(\Omega>\Omega_c=\sqrt{\dfrac gR}=7{,}0\ \mathrm{rad\cdot s^{-1}}\).</li><li>\({\cos\theta=0{,}49}\), donc 61°.</li><li>\(E_p''(0)=mR(g-\Omega^2R)&lt;0\) : il devient instable. La perle monte sur le côté.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>8. Al Boraq et la rotation de la Terre</h3>
+<p>Le train Al Boraq roule vers le nord à 320 km/h, à la latitude \({\lambda=35°}\). \(\Omega=7{,}3\times10^{-5}\ \mathrm{rad\cdot s^{-1}}\).</p>
+<ol><li>Fais un schéma avec les axes est, nord et vertical. Place \(\vec\Omega\).</li><li>Montre que la force de Coriolis horizontale vaut \(2m\Omega v\sin\lambda\).</li><li>De quel côté <span class="co-nowrap">pousse-t-elle</span> le train ?</li><li><span class="co-nowrap">Calcule-la</span> pour un train de 400 tonnes. Compare au poids.</li><li>Et si le train roule vers le sud ?</li></ol></div>
+<div><details><summary>Indice</summary><p>\({\vec\Omega=\Omega(\cos\lambda\,\vec u_{\mathrm{nord}}+\sin\lambda\,\vec u_{\mathrm{vertical}})}\).</p></details>
+<details><summary>Correction</summary><ol><li>\(\vec\Omega\) est parallèle à l’axe des pôles, incliné de \(\lambda\) <span class="co-nowrap">au-dessus</span> du nord.</li><li>\({-2m\,\vec\Omega\wedge v\,\vec u_{\mathrm{nord}}}\) : seule la partie verticale de \(\vec\Omega\) compte. \({\vec u_{\mathrm{vertical}}\wedge\vec u_{\mathrm{nord}}=-\vec u_{\mathrm{est}}}\).</li><li>Vers l’est, donc à sa droite.</li><li>\({3{,}0\times10^3\ \mathrm N}\), moins d’un millième du poids. Mais les rails la sentent à chaque passage.</li><li>Vers l’ouest : encore à sa droite.</li></ol></details></div></article>
+
+</div>

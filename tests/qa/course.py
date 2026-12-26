@@ -89,7 +89,7 @@ with Site() as site:
     # ---- From the chapter list ---------------------------------------------------------------
     page, problems = physics(site)
     sup = [key for key, _ in courses if ':sup:' in key]
-    check('only chapters with a course show the button', len(sup) == 7 and count(page, '[data-course-open]') == 7 and count(page, ROW + ' [data-course-open]') == 1, count(page, '[data-course-open]'))
+    check('only chapters with a course show the button', len(sup) == 17 and count(page, '[data-course-open]') == 17 and count(page, ROW + ' [data-course-open]') == 1, count(page, '[data-course-open]'))
     height = page.evaluate("s => document.querySelector(s).getBoundingClientRect().height", ROW)
     check('the row stays short', height <= 96, height)
     before = page.evaluate('state.xp')
@@ -203,11 +203,11 @@ with Site() as site:
     check('MP does not get the PCSI course', count(page, '.in-chapter') > 5 and count(page, '[data-course-open]') == 0)
     page.context.close()
 
-    # ---- The other chapters, with their moving figures: electronics in Spé, thermodynamics in both years ----
+    # ---- The other chapters, with their moving figures: electronics in Spé, mechanics and thermodynamics in both years ----
     page, problems = physics(site)
     click(page, '.in-year[data-learning-level=spe]')
     spe = [key for key, _ in courses if ':spe:' in key]
-    check('the second-year list opens its six courses', len(spe) == 6 and count(page, '[data-course-open]') == 6, count(page, '[data-course-open]'))
+    check('the second-year list opens its ten courses', len(spe) == 10 and count(page, '[data-course-open]') == 10, count(page, '[data-course-open]'))
     page.context.close()
     # chapter, figure, then (position of the slider, what the figure says)
     MOVES = [
@@ -224,6 +224,20 @@ with Site() as site:
         ('sup:physics:78c0a0cd08', 'otto', [(4, 'a = 4 · r = 43 %'), (10, 'a = 10 · r = 60 %'), (18, 'a = 18 · r = 69 %')]),
         ('spe:physics:94027aa729', 'barre', [(2, '5 min · le bout droit ne sent rien'), (6, '1 h 30 · la chaleur arrive'), (12, '12 h · régime stationnaire')]),
         ('spe:physics:a3e32fd4fd', 'tache', [(1, '1 h · largeur 2,7 mm'), (4, '16 h · largeur 11 mm'), (8, '64 h · largeur 21 mm')]),
+        ('sup:physics:348c760d5c', 'frenet', [(3, '45° · il accélère'), (6, '90° · vitesse maximale'), (9, '135° · il freine')]),
+        ('sup:physics:a27440e8b4', 'pente', [(10, 'α = 10° · immobile'), (26, 'α = 26° · immobile'), (30, 'α = 30° · il glisse, a = 0,66 m/s²')]),
+        ('sup:physics:d90f670f1a', 'bosse', [(3, 'h = 3 m · bloqué à gauche'), (4, 'h = 4 m · il s’arrête au sommet'), (6, 'h = 6 m · il passe à 6,3 m/s')]),
+        ('sup:physics:c363703b5a', 'cercle', [(50, 'U = 50 V · R = 2,4 cm'), (200, 'U = 200 V · R = 4,8 cm'), (450, 'U = 450 V · R = 7,2 cm')]),
+        ('sup:physics:92283a004f', 'resonance', [(0, 'Q = 0,5 · pas de pic'), (4, 'Q = 2 · pic à 0,94 ω0'), (8, 'Q = 10 · pic à 1,00 ω0')]),
+        ('sup:physics:474631462b', 'levier', [(0, '0° · bras 0 cm · 0 N·m'), (30, '30° · bras 12,5 cm · 12,5 N·m'), (90, '90° · bras 25 cm · 25 N·m')]),
+        ('sup:physics:0984fc0a13', 'orbite', [(4, 'v = v0 · cercle'), (6, 'v = 1,2 v0 · ellipse, T = 2,4 T0'), (8, 'v = 1,41 v0 · parabole'), (9, 'v = 1,5 v0 · hyperbole')]),
+        ('sup:physics:fbfe0c69c3', 'manege', [(0, 't = 0 s · au départ'), (1.5, 't = 1,5 s · dévié de 86°'), (3, 't = 3 s · dévié de 172°')]),
+        ('sup:physics:4403f5b3de', 'eclat', [(1, 't = 1 s · un seul morceau'), (2, 't = 2 s · elle éclate'), (3, 't = 3 s · à 25 m et 35 m')]),
+        ('sup:physics:4bd0808e44', 'pendule', [(30, '30° · T = 1,02 T0'), (90, '90° · T = 1,18 T0'), (180, '180° · équilibre instable'), (190, 'Il fait des tours')]),
+        ('spe:physics:d0a98fd288', 'couette', [(2, '1 s · le haut ne sent rien'), (6, '20 s · le mouvement monte'), (9, '2 min · régime établi')]),
+        ('spe:physics:099aa62cdc', 'convergent', [(0, 'v = 1 m/s · a = 3 m/s²'), (50, 'v = 2,5 m/s · a = 7,5 m/s²'), (100, 'v = 4 m/s · a = 12 m/s²')]),
+        ('spe:physics:71c12f098a', 'tuyau', [(50, 'R = 50 % · débit 6 %'), (80, 'R = 80 % · débit 41 %'), (100, 'R = 100 % · débit 100 %')]),
+        ('spe:physics:55bd7a9b80', 'betz', [(0, 'v2/v1 = 0 · 50 % du vent'), (3, 'v2/v1 = 0,33 · 59 % du vent'), (8, 'v2/v1 = 0,8 · 32 % du vent')]),
     ]
     for chapter_id, lab, expected in MOVES:
         page, problems = course(site, key=f'psi:{chapter_id}')

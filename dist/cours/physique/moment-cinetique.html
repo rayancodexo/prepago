@@ -1,0 +1,180 @@
+<!-- Théorème du moment cinétique. PCSI, programme officiel de physique, partie 3.6.
+     Texte, formules en LaTeX entre \( \) ou \[ \], figures en SVG. Le reste est fait par /course.js. -->
+<div data-course-panel="course">
+<p data-course-lead>Pour ouvrir une porte, tu pousses loin des gonds. Pour dévisser un boulon, tu prends une longue clé. Quand quelque chose tourne, la force ne suffit pas : il faut aussi savoir où elle s’applique. C’est l’idée du moment.</p>
+
+<section data-title="1. Le moment cinétique">
+<div>
+<h2>1. Le moment cinétique par rapport à un point</h2>
+<p>On choisit un point \(O\). Le <b>moment cinétique</b> du point M en \(O\) est :</p>
+<div class="co-key">\[\vec L_O=\overrightarrow{OM}\wedge m\vec v\]</div>
+<p>Il mesure « combien M tourne autour de \(O\) ».</p>
+<ul><li>Sa <b>direction</b> est perpendiculaire au plan \((\overrightarrow{OM},\vec v)\) : c’est l’axe autour duquel M tourne.</li><li>Son <b>sens</b> est donné par la main droite : les doigts dans le sens de la rotation, le pouce donne \(\vec L_O\).</li><li>Sa valeur est \({OM\times mv\times\sin(\overrightarrow{OM},\vec v)}\).</li></ul>
+<p>Si M va droit vers \(O\), \({\vec L_O=\vec0}\) : il ne tourne pas autour de \(O\).</p>
+<p>Pour un mouvement plan, en polaires :</p>
+<div class="co-key">\[\vec L_O=mr^2\dot\theta\,\vec u_z\]</div>
+</div>
+<aside><div><b>Unité</b>\({\mathrm{kg\cdot m^2\cdot s^{-1}}}\).</div><div><b class="is-trap">Piège</b>Le moment cinétique dépend du point \(O\) choisi. Écris toujours lequel.</div></aside>
+</section>
+
+<section data-title="2. Par rapport à un axe">
+<div>
+<h2>2. Le moment cinétique par rapport à un axe</h2>
+<p>Souvent, la rotation se fait autour d’un axe \(\Delta\) fixe, orienté par \(\vec u\). On garde seulement la projection :</p>
+<div class="co-key">\[L_\Delta=\vec L_O\cdot\vec u\]</div>
+<p>C’est un <b>nombre</b>, avec un signe : positif si M tourne dans le sens choisi, négatif sinon. Il ne dépend pas du point \(O\) pris sur l’axe.</p>
+<p>Pour un cercle de rayon \(R\) autour de l’axe : \({L_\Delta=mR^2\dot\theta}\).</p>
+</div>
+<aside><div><b>Le sens positif</b>Tourne ta main droite avec le pouce le long de l’axe. Dessine une flèche courbe sur ta figure.</div></aside>
+</section>
+
+<section data-title="3. Le moment d'une force">
+<div>
+<h2>3. Le moment d’une force</h2>
+<div class="co-key">\[\vec{\mathcal M}_O(\vec F)=\overrightarrow{OM}\wedge\vec F\]\[\mathcal M_\Delta=\vec{\mathcal M}_O\cdot\vec u\]</div>
+<p>Le moment dit si la force <b>fait tourner</b>, dans quel sens et avec quelle efficacité. Il s’exprime en \(\mathrm{N\cdot m}\).</p>
+<h3>Le bras de levier</h3>
+<p>Pour une force perpendiculaire à l’axe, pas besoin de produit vectoriel :</p>
+<div class="co-key">\[\mathcal M_\Delta=\pm F\,d\]</div>
+<p>\(d\) est le <b>bras de levier</b> : la distance entre l’axe et la <b>droite</b> qui porte la force. Le signe est + si la force fait tourner dans le sens positif.</p>
+<p>On serre un boulon avec une clé de 25 cm et une force de 100 N. On change l’angle entre la clé et la force :</p>
+<div class="co-fig co-lab" data-lab="levier">
+<div class="co-row"><label for="coLevier"><b>Angle de la force :</b></label><output for="coLevier"></output></div>
+<div class="co-row"><input id="coLevier" type="range" min="0" max="180" step="10" value="50"></div>
+<div><svg data-plot="key" viewBox="0 0 420 300" role="img" aria-label="Clé, force appliquée au bout et bras de levier"></svg><p>En pointillés, le bras de levier</p></div>
+<div><svg data-plot="moment" viewBox="0 0 300 300" role="img" aria-label="Moment de la force en fonction de l’angle"></svg><p>Le moment selon l’angle</p></div>
+<div class="co-row is-picks"><button type="button" data-q="0">0°</button><button type="button" data-q="30">30°</button><button type="button" data-q="90">90°</button></div>
+</div>
+<p>La même force peut tout faire, ou rien. Le mieux est de pousser perpendiculairement, le plus loin possible.</p>
+</div>
+<aside><div><b>Moment nul</b>Si la droite de la force <b>passe par l’axe</b>, le moment est nul. Pousser une porte vers les gonds ne l’ouvre pas.</div><div><b class="is-trap">Piège</b>\(d\) n’est pas la longueur de la clé. C’est la distance à la <b>droite</b> de la force.</div></aside>
+</section>
+
+<section data-title="4. Le théorème">
+<div>
+<h2>4. Le théorème du moment cinétique</h2>
+<p>Dans un référentiel galiléen, pour un point \(O\) <b>fixe</b> :</p>
+<div class="co-key">\[\frac{d\vec L_O}{dt}=\sum\vec{\mathcal M}_O(\vec F)\]</div>
+<p>Pour un axe \(\Delta\) <b>fixe</b> :</p>
+<div class="co-key">\[\frac{dL_\Delta}{dt}=\sum\mathcal M_\Delta(\vec F)\]</div>
+<details><summary>Voir la démonstration</summary><p>On dérive \(\overrightarrow{OM}\wedge m\vec v\) : \({\dfrac{d\overrightarrow{OM}}{dt}\wedge m\vec v+\overrightarrow{OM}\wedge m\dfrac{d\vec v}{dt}}\).</p><p>Le premier terme est \({\vec v\wedge m\vec v=\vec0}\), car \(O\) est fixe.</p><p>Le second est \(\overrightarrow{OM}\wedge\sum\vec F\), avec la deuxième loi.</p></details>
+<p>Ce théorème ne contient rien de plus que la deuxième loi. Mais il fait <b>disparaître</b> les forces qui passent par l’axe : une tension, une réaction d’axe.</p>
+</div>
+<aside><div><b>La même idée</b>La force change \(\vec p\). Le moment change \(\vec L\).</div><div><b class="is-trap">Piège</b>Le point \(O\) doit être fixe dans le référentiel. Sinon, le théorème s’écrit autrement.</div></aside>
+</section>
+
+<section data-title="5. La conservation">
+<div>
+<h2>5. Quand le moment cinétique se conserve</h2>
+<p>Si la somme des moments en \(O\) est nulle, \(\vec L_O\) est constant. Cela arrive dans deux cas :</p>
+<ul><li>le point est isolé ;</li><li>la force <b>passe toujours par \(O\)</b> : un fil attaché en \(O\), la gravitation du Soleil.</li></ul>
+<div class="co-fig"><svg viewBox="0 0 420 220" role="img" aria-label="Bille au bout d’une ficelle qu’on raccourcit : elle tourne plus vite"><circle cx="110" cy="100" r="80" class="dash" style="fill:none"/><circle cx="110" cy="100" r="4" fill="#121E35"/><path class="w" d="M110 100L185.2 72.6"/><path class="v" d="M185.2 72.6L172.9 38.8" style="stroke:#2451C6;stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(172.9 38.8) rotate(-20)" style="stroke:#2451C6;stroke-width:2.6"/><text class="it" x="180.9" y="42.8" font-size="20" style="fill:#2451C6">v</text><path d="M180.9 28.4h12.4m-4 -3l4 3l-4 3" fill="none" style="stroke:#2451C6;stroke-width:1.4"/><circle cx="185.2" cy="72.6" r="9" fill="#121E35"/><text class="sm" x="110" y="208" text-anchor="middle" font-weight="700">grand rayon</text><circle cx="312" cy="100" r="40" class="dash" style="fill:none"/><circle cx="312" cy="100" r="4" fill="#121E35"/><path class="w" d="M312 100L349.6 86.3"/><path class="v" d="M349.6 86.3L322.9 13" style="stroke:#2451C6;stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(322.9 13) rotate(-20)" style="stroke:#2451C6;stroke-width:2.6"/><text class="it" x="330.9" y="17" font-size="20" style="fill:#2451C6">v</text><path d="M330.9 2.6h12.4m-4 -3l4 3l-4 3" fill="none" style="stroke:#2451C6;stroke-width:1.4"/><circle cx="349.6" cy="86.3" r="9" fill="#121E35"/><text class="sm" x="312" y="208" text-anchor="middle" font-weight="700">petit rayon</text><text class="it" x="92" y="90" font-size="20">O</text><text class="it" x="292" y="122" font-size="20">O</text></svg></div>
+<p>On tire sur la ficelle pour raccourcir le rayon. La force passe par \(O\), donc \(mr^2\dot\theta\) reste constant :</p>
+<div class="co-key">\[r_1^2\,\dot\theta_1=r_2^2\,\dot\theta_2\]</div>
+<p>Rayon divisé par 2 : vitesse angulaire multipliée par <b>4</b>. C’est pour ça que l’eau tourne plus vite près du trou de l’évier, et qu’une comète file près du Soleil.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>L’énergie cinétique, elle, ne se conserve pas : celui qui tire sur la ficelle travaille.</div><div><b>Conséquence</b>\(\vec L_O\) garde sa direction, donc le mouvement reste dans un <b>plan</b>.</div></aside>
+</section>
+
+<section data-title="6. Le pendule">
+<div>
+<h2>6. Le pendule simple, par trois chemins</h2>
+<div class="co-fig"><svg viewBox="0 0 360 290" style="max-width:340px" role="img" aria-label="Pendule simple : la tension passe par l’axe, le poids a un bras de levier"><path class="w" d="M120 34H220"/><path class="ax" d="M130 34l-9 -9M144 34l-9 -9M158 34l-9 -9M172 34l-9 -9M186 34l-9 -9M200 34l-9 -9M214 34l-9 -9"/><path class="dash" d="M170 34V250"/><path class="w" d="M170 34L265.4 186.6"/><path class="ax" d="M170.0 94.0L170.8 94.0L171.7 94.0L172.5 93.9L173.3 93.9L174.2 93.9L175.0 93.8L175.9 93.7L176.7 93.6L177.5 93.5L178.4 93.4L179.2 93.3L180.0 93.2L180.8 93.0L181.7 92.9L182.5 92.7L183.3 92.5L184.1 92.3L184.9 92.1L185.7 91.9L186.5 91.7L187.3 91.4L188.1 91.2L188.9 90.9L189.7 90.7L190.5 90.4L191.3 90.1L192.1 89.8L192.9 89.5L193.6 89.1L194.4 88.8L195.2 88.5L195.9 88.1L196.7 87.7L197.4 87.4L198.2 87.0L198.9 86.6L199.6 86.2L200.4 85.8L201.1 85.3L201.8 84.9" style="fill:none;"/><text class="it" x="178" y="116" font-size="20">θ</text><text class="it" x="236" y="96" font-size="20"><tspan font-style="normal" font-family="KaTeX_Main">ℓ</tspan></text><text class="it" x="144" y="58" font-size="20">O</text><path class="v" d="M265.4 186.6L265.4 252.6" style="stroke:#2451C6;stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(265.4 252.6) rotate(180)" style="stroke:#2451C6;stroke-width:2.6"/><text class="it" x="275.4" y="246.6" font-size="20" style="fill:#2451C6">mg</text><path d="M275.4 232.2h24m-4 -3l4 3l-4 3" fill="none" style="stroke:#2451C6;stroke-width:1.4"/><path class="v" d="M265.4 186.6L234.7 137.5" style="stroke:#121E35;stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(234.7 137.5) rotate(-32)" style="stroke:#121E35;stroke-width:2.6"/><text class="it" x="248.7" y="143.5" font-size="20">T</text><path d="M248.7 123.5h12.4m-4 -3l4 3l-4 3" fill="none" style="stroke:#121E35;stroke-width:1.4"/><path class="dash" d="M265.4 186.6V240"/><path class="v" d="M174 246H261.4"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(173 246) rotate(270)"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(262.4 246) rotate(90)"/><text class="it vt" x="188" y="274" font-size="20"><tspan font-style="normal" font-family="KaTeX_Main">ℓ </tspan><tspan font-style="normal" font-family="KaTeX_Main">sin</tspan><tspan font-style="normal" font-family="KaTeX_Main"> </tspan>θ</text><circle cx="265.4" cy="186.6" r="10" fill="#121E35"/></svg></div>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Méthode</th><th>Ce qu’on écrit</th><th>Avantage</th></tr></thead><tbody>
+<tr><td><b>Deuxième loi</b></td><td>Sur \(\vec u_\theta\) : \({m\ell\ddot\theta=-mg\sin\theta}\)</td><td>Donne aussi la tension</td></tr>
+<tr><td><b>Énergie</b></td><td>\(\tfrac12m\ell^2\dot\theta^2+mg\ell(1-\cos\theta)=\) constante</td><td>Donne la vitesse sans résoudre</td></tr>
+<tr><td><b>Moment cinétique</b></td><td>\(\dfrac{d}{dt}(m\ell^2\dot\theta)=-mg\,\ell\sin\theta\)</td><td>La tension disparaît toute seule</td></tr>
+</tbody></table></div>
+<p>Les trois donnent la même équation :</p>
+<div class="co-key">\[\ddot\theta+\frac g\ell\sin\theta=0\]</div>
+<p>La tension passe par l’axe : moment nul. Le bras de levier du poids est \(\ell\sin\theta\). Le signe est négatif, car le poids <b>ramène</b> vers la verticale.</p>
+</div>
+<aside><div><b>Laquelle choisir ?</b>Ça tourne autour d’un axe : pense au moment cinétique. Il marchera encore pour un solide.</div></aside>
+</section>
+
+<section data-title="La méthode">
+<div>
+<h2>La méthode avec le moment cinétique</h2>
+<ol><li><b>L’axe</b> et son sens positif. Dessine la flèche courbe.</li><li><b>\(L_\Delta\)</b> : pour un cercle, \(mR^2\dot\theta\).</li><li><b>Les moments</b>, force par force. <span class="co-nowrap">Passe-t-elle</span> par l’axe ? Sinon, cherche le bras de levier.</li><li><b>Les signes</b> : dans quel sens la force <span class="co-nowrap">fait-elle</span> tourner ?</li><li><b>Le théorème</b>, ou la conservation si la somme est nulle.</li></ol>
+</div>
+<aside><div><b>Le contrôle</b>Un poids qui ramène à l’équilibre doit donner un signe opposé à \(\theta\).</div></aside>
+</section>
+
+</div>
+
+<div data-course-panel="summary">
+<div class="co-bar"><div><h2>La fiche</h2><p>Cache les formules, <span class="co-nowrap">dis-les</span> de tête, puis vérifie.</p></div><button type="button" class="in-button" data-course-hide>Tout cacher</button></div>
+<div class="co-rows">
+<div><div><b>Moment cinétique en \(O\)</b><small>Point matériel</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\vec L_O=\overrightarrow{OM}\wedge m\vec v}\)</span></button></div>
+<div><div><b>Mouvement plan</b><small>En polaires</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\vec L_O=mr^2\dot\theta\,\vec u_z}\)</span></button></div>
+<div><div><b>Par rapport à un axe</b><small>Un nombre, avec un signe</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({L_\Delta=\vec L_O\cdot\vec u}\)</span></button></div>
+<div><div><b>Moment d’une force</b><small>En \(O\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\vec{\mathcal M}_O=\overrightarrow{OM}\wedge\vec F}\)</span></button></div>
+<div><div><b>Bras de levier</b><small>Distance à la droite de la force</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\mathcal M_\Delta=\pm F\,d}\)</span></button></div>
+<div><div><b>Moment nul</b><small>Quand</small></div><button type="button" class="co-formula" aria-pressed="false"><span>La force passe par l’axe</span></button></div>
+<div><div><b>Théorème en un point</b><small>\(O\) fixe, référentiel galiléen</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\dfrac{d\vec L_O}{dt}=\sum\vec{\mathcal M}_O}\)</span></button></div>
+<div><div><b>Théorème pour un axe</b><small>\(\Delta\) fixe</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\dfrac{dL_\Delta}{dt}=\sum\mathcal M_\Delta}\)</span></button></div>
+<div><div><b>Conservation</b><small>Force qui passe par \(O\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({r^2\dot\theta=}\) constante</span></button></div>
+<div><div><b>Pendule simple</b><small>Moment du poids</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({-mg\,\ell\sin\theta}\)</span></button></div>
+</div>
+<p class="co-traps"><b>Les 3 pièges.</b> Écris toujours par rapport à quel point. Le bras de levier n’est pas la distance au point d’application. \(L\) peut se conserver alors que l’énergie change.</p>
+</div>
+
+<div data-course-panel="easy">
+<h2>Exercices faciles</h2><p class="co-muted">Cherche d’abord seul. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>1. La Terre autour du Soleil</h3>
+<p>La Terre (\({6{,}0\times10^{24}\ \mathrm{kg}}\)) tourne à \({1{,}5\times10^{11}\ \mathrm m}\) du Soleil, à \({30\ \mathrm{km\cdot s^{-1}}}\).</p>
+<ol><li>Calcule son moment cinétique par rapport au centre du Soleil.</li><li>Quelle est sa direction ?</li><li>Pourquoi <span class="co-nowrap">est-il</span> constant ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Sur un cercle, \(\overrightarrow{OM}\) et \(\vec v\) sont perpendiculaires.</p></details>
+<details><summary>Correction</summary><ol><li>\(L=mrv=2{,}7\times10^{40}\ \mathrm{kg\cdot m^2\cdot s^{-1}}\).</li><li>Perpendiculaire au plan de l’orbite.</li><li>La force du Soleil passe par le centre du Soleil : son moment y est nul.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>2. Le boulon de la roue</h3>
+<p>Un boulon de roue doit être serré à \(100\ \mathrm{N\cdot m}\). La clé fait 25 cm.</p>
+<ol><li>Quelle force <span class="co-nowrap">faut-il</span>, perpendiculairement à la clé ?</li><li>On prolonge la clé avec un tube, jusqu’à 60 cm. Quelle force <span class="co-nowrap">faut-il</span> ?</li><li>Avec la clé de 25 cm, on pousse à 60° de la clé. Quelle force <span class="co-nowrap">faut-il</span> ?</li></ol></div>
+<div><details><summary>Indice</summary><p>\({\mathcal M=F\,d}\), avec \({d=\ell\sin\alpha}\).</p></details>
+<details><summary>Correction</summary><ol><li>400 N, le poids de 40 kg.</li><li>167 N.</li><li>\(d=25\times\sin60°=21{,}7\ \mathrm{cm}\) : 462 N.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>3. On tire sur la ficelle</h3>
+<p>Une bille de 50 g tourne sur une table sans frottement, au bout d’une ficelle qui passe par un trou au centre. Au début, \({r=40\ \mathrm{cm}}\) et \({v=2{,}0\ \mathrm{m\cdot s^{-1}}}\). On tire doucement jusqu’à \({r=20\ \mathrm{cm}}\).</p>
+<ol><li>Que devient la vitesse ?</li><li>Que devient la vitesse angulaire ?</li><li>Calcule l’énergie cinétique avant et après.</li><li>D’où vient la différence ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Sur un cercle, \({L=mrv}\).</p></details>
+<details><summary>Correction</summary><ol><li>\(rv\) constant : \({v=4{,}0\ \mathrm{m\cdot s^{-1}}}\).</li><li>\({\omega=v/r}\) passe de 5,0 à \({20\ \mathrm{rad\cdot s^{-1}}}\) : 4 fois plus.</li><li>0,10 J, puis 0,40 J.</li><li>Du travail de la main qui tire : 0,30 J.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>4. La comète de Halley</h3>
+<p>Au plus près du Soleil, à 0,59 fois la distance Terre-Soleil, la comète de Halley va à \({54{,}5\ \mathrm{km\cdot s^{-1}}}\). Au plus loin, elle est à 35 fois cette distance.</p>
+<ol><li>Pourquoi son moment cinétique <span class="co-nowrap">est-il</span> constant ?</li><li>En ces deux points, quel est l’angle entre \(\overrightarrow{OM}\) et \(\vec v\) ?</li><li>Calcule sa vitesse au plus loin.</li></ol></div>
+<div><details><summary>Indice</summary><p>Aux points le plus proche et le plus loin, la distance ne change plus : \({\dot r=0}\).</p></details>
+<details><summary>Correction</summary><ol><li>La force passe toujours par le Soleil.</li><li>90°.</li><li>\(v=54{,}5\times\dfrac{0{,}59}{35}=0{,}92\ \mathrm{km\cdot s^{-1}}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>5. Le pendule, avec les moments</h3>
+<p>Un pendule simple a une longueur \({\ell=80\ \mathrm{cm}}\) et une masse \(m\).</p>
+<ol><li>Exprime \(L_\Delta\) par rapport à l’axe de rotation.</li><li>Quel est le moment de la tension ? Et celui du poids ?</li><li>Trouve l’équation du mouvement.</li><li>Calcule la période des petites oscillations.</li></ol></div>
+<div><details><summary>Indice</summary><p>Le bras de levier du poids est la distance horizontale entre la masse et l’axe.</p></details>
+<details><summary>Correction</summary><ol><li>\({L_\Delta=m\ell^2\dot\theta}\).</li><li>0 pour la tension, \({-mg\ell\sin\theta}\) pour le poids.</li><li>\({\ddot\theta+\dfrac g\ell\sin\theta=0}\).</li><li>\(T_0=2\pi\sqrt{\dfrac{0{,}80}{9{,}8}}=1{,}8\ \mathrm s\).</li></ol></details></div></article>
+
+</div>
+
+<div data-course-panel="advanced">
+<h2>Exercices avancés</h2><p class="co-muted">Les mêmes idées, avec plus d’étapes. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>6. La balance à deux masses</h3>
+<p>Une tige très légère tourne sans frottement autour d’un axe horizontal. D’un côté, à \({a=30\ \mathrm{cm}}\), une masse \({m_1=2{,}0\ \mathrm{kg}}\). De l’autre, à \({b=80\ \mathrm{cm}}\), une masse \({m_2=0{,}50\ \mathrm{kg}}\). On tient la tige horizontale. Le sens positif est celui où \(m_1\) descend.</p>
+<div class="co-fig is-plain"><svg viewBox="0 0 420 200" role="img" aria-label="Tige légère horizontale avec deux masses de chaque côté de l’axe"><path class="w" d="M60 90H390" style="stroke-width:4"/><path d="M150 90l-16 34h32Z" fill="#E9EDF5" stroke="#121E35" stroke-width="2"/><circle cx="150" cy="90" r="5" fill="#121E35"/><circle cx="60" cy="90" r="17" fill="#121E35"/><circle cx="390" cy="90" r="11" fill="#121E35"/><path class="v" d="M60 90L60 176" style="stroke:#2451C6;stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(60 176) rotate(180)" style="stroke:#2451C6;stroke-width:2.6"/><path class="v" d="M390 90L390 130" style="stroke:#2451C6;stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(390 130) rotate(180)" style="stroke:#2451C6;stroke-width:2.6"/><text class="it" x="76" y="164" font-size="20" style="fill:#2451C6">m<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan><tspan dy="-5">g</tspan></text><text class="it" x="340" y="156" font-size="20" style="fill:#2451C6">m<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">2</tspan><tspan dy="-5">g</tspan></text><path class="ax" d="M64 56H146M154 56H386"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(62 56) rotate(270)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(148 56) rotate(90)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(152 56) rotate(270)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(388 56) rotate(90)"/><text class="it" x="98" y="46" font-size="20">a</text><text class="it" x="266" y="46" font-size="20">b</text></svg></div>
+<ol><li>Calcule le moment du poids de chaque masse.</li><li>De quel côté la tige <span class="co-nowrap">va-t-elle</span> pencher ?</li><li>Le moment cinétique total est la somme des deux. <span class="co-nowrap">Exprime-le</span> avec \(\dot\theta\).</li><li>On lâche. Calcule l’accélération angulaire au départ.</li><li>Où <span class="co-nowrap">faut-il</span> mettre \(m_2\) pour l’équilibre ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Les deux masses ont la même vitesse angulaire. Quand \(m_1\) descend, \(m_2\) monte : les deux moments cinétiques ont le même signe.</p></details>
+<details><summary>Correction</summary><ol><li>\({+m_1ga=5{,}9\ \mathrm{N\cdot m}}\) et \({-m_2gb=-3{,}9\ \mathrm{N\cdot m}}\).</li><li>Du côté de \(m_1\).</li><li>\(L_\Delta=(m_1a^2+m_2b^2)\,\dot\theta=0{,}50\,\dot\theta\).</li><li>\(\ddot\theta=\dfrac{1{,}96}{0{,}50}=3{,}9\ \mathrm{rad\cdot s^{-2}}\).</li><li>\({b=\dfrac{m_1a}{m_2}=1{,}2\ \mathrm m}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>7. Une bille retenue par un poids</h3>
+<p>Une bille (\({m=100\ \mathrm g}\)) glisse sans frottement sur une table. Une ficelle passe par un trou au centre et porte dessous une masse \({M=200\ \mathrm g}\).</p>
+<div class="co-fig is-plain"><svg viewBox="0 0 420 250" role="img" aria-label="Bille sur une table, reliée par un trou à une masse suspendue"><path d="M50 96L120 50H400L340 96Z" fill="#E9EDF5" stroke="#121E35" stroke-width="2"/><ellipse cx="220" cy="73" rx="100" ry="17" class="dash" style="fill:none"/><path class="w" d="M220 73H314"/><path class="w" d="M220 96V196"/><circle cx="220" cy="73" r="4" fill="#121E35"/><circle cx="314" cy="73" r="10" fill="#121E35"/><rect x="200" y="196" width="40" height="32" rx="4" fill="#121E35"/><path class="v" d="M314 73L350 58" style="stroke:#2451C6;stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(350 58) rotate(67)" style="stroke:#2451C6;stroke-width:2.6"/><text class="it" x="356" y="56" font-size="20" style="fill:#2451C6">v</text><path d="M356 41.6h12.4m-4 -3l4 3l-4 3" fill="none" style="stroke:#2451C6;stroke-width:1.4"/><text class="it" x="262" y="88" font-size="17">r</text><text class="it" x="318" y="108" font-size="20">m</text><text class="it" x="250" y="220" font-size="20">M</text></svg></div>
+<ol><li>À quelle vitesse la bille <span class="co-nowrap">doit-elle</span> tourner sur un cercle de rayon \({r_0=30\ \mathrm{cm}}\) pour que \(M\) reste immobile ?</li><li>On déplace un peu \(M\) et on lâche. Pourquoi \(r^2\dot\theta\) <span class="co-nowrap">reste-t-il</span> constant ?</li><li>Montre que \((m+M)\,\ddot r=\dfrac{L^2}{mr^3}-Mg\).</li><li>Pour \({r=r_0+\varepsilon}\), avec \(\varepsilon\) petit, montre que l’on a un oscillateur harmonique avec \({\omega^2=\dfrac{3Mg}{(m+M)\,r_0}}\).</li><li>Calcule la période.</li></ol></div>
+<div><details><summary>Indice</summary><p>\(M\) monte quand \(r\) augmente, avec la même accélération \(\ddot r\). Utilise \((r_0+\varepsilon)^{-3}\approx r_0^{-3}(1-3\varepsilon/r_0)\).</p></details>
+<details><summary>Correction</summary><ol><li>\({m\dfrac{v^2}{r_0}=Mg}\), donc \({v=2{,}4\ \mathrm{m\cdot s^{-1}}}\).</li><li>La tension passe par le trou, et le poids de la bille est compensé par la table.</li><li>Bille : \({m(\ddot r-r\dot\theta^2)=-T}\). Masse : \({M\ddot r=T-Mg}\). On additionne, avec \({\dot\theta=\dfrac{L}{mr^2}}\).</li><li>À l’équilibre, \({\dfrac{L^2}{mr_0^3}=Mg}\). Donc \((m+M)\ddot\varepsilon=-\dfrac{3Mg}{r_0}\,\varepsilon\).</li><li>\({\omega=8{,}1\ \mathrm{rad\cdot s^{-1}}}\), soit \({T=0{,}78\ \mathrm s}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>8. Un point attaché à un ressort central</h3>
+<p>Un point de masse \({m=100\ \mathrm g}\) subit la seule force \({\vec F=-k\,\overrightarrow{OM}}\), avec \({k=10\ \mathrm{N\cdot m^{-1}}}\). À \({t=0}\), il est en \({x=a=20\ \mathrm{cm}}\), avec une vitesse \(v_0\) selon \(\vec u_y\).</p>
+<ol><li>Montre que \(\vec L_O\) est constant.</li><li>Trouve \(x(t)\) et \(y(t)\). Quelle est la trajectoire ?</li><li>On règle \(v_0\) pour que l’amplitude sur \(y\) soit \({b=10\ \mathrm{cm}}\). Calcule \(v_0\).</li><li>Calcule \(L_O\).</li><li>Montre que le rayon \(OM\) balaie l’aire \(\dfrac{L_O}{2m}\) chaque seconde. Vérifie avec l’aire de l’ellipse, \(\pi ab\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Les deux équations sont indépendantes : \({\ddot x+\omega^2x=0}\) et \({\ddot y+\omega^2y=0}\).</p></details>
+<details><summary>Correction</summary><ol><li>La force passe par \(O\).</li><li>\({x=a\cos\omega t}\) et \({y=\dfrac{v_0}{\omega}\sin\omega t}\) : une ellipse de centre \(O\).</li><li>\({\omega=\sqrt{k/m}=10\ \mathrm{rad\cdot s^{-1}}}\), donc \({v_0=b\omega=1{,}0\ \mathrm{m\cdot s^{-1}}}\).</li><li>\(L_O=mab\omega=0{,}020\ \mathrm{kg\cdot m^2\cdot s^{-1}}\).</li><li>\(\tfrac12r^2\dot\theta=\dfrac{L_O}{2m}=0{,}10\ \mathrm{m^2\cdot s^{-1}}\). En une période de 0,63 s : \({0{,}063\ \mathrm{m^2}=\pi ab}\).</li></ol></details></div></article>
+
+</div>

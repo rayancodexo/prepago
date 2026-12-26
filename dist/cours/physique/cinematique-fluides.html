@@ -1,0 +1,195 @@
+<!-- Cinématique des fluides. PSI, programme officiel de physique, partie 1.2.
+     Texte, formules en LaTeX entre \( \) ou \[ \], figures en SVG. Le reste est fait par /course.js. -->
+<div data-course-panel="course">
+<p data-course-lead>Quand tu pinces un tuyau d’arrosage, l’eau va plus vite. Pourtant, rien ne change dans le temps. Alors, d’où vient l’accélération ? Ce chapitre t’apprend à décrire un fluide qui bouge. C’est une boîte à outils pour les deux chapitres suivants.</p>
+
+<section data-title="1. Lagrange, Euler">
+<div>
+<h2>1. Deux façons de regarder une rivière</h2>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Description</th><th>L’idée</th><th>Avantage et défaut</th></tr></thead><tbody>
+<tr><td><b>Lagrange</b></td><td>On suit une particule de fluide, comme une feuille sur l’eau</td><td>C’est la mécanique du point. Mais il y a trop de particules</td></tr>
+<tr><td><b>Euler</b></td><td>On reste sur le pont et on regarde ce qui passe au point M</td><td>Un seul champ, \(\vec v(M,t)\). Mais ce n’est jamais la même particule</td></tr>
+</tbody></table></div>
+<p>On travaille presque toujours avec <b>Euler</b>. \(\vec v(M,t)\) est la vitesse de la particule de fluide qui passe en M à l’instant \(t\).</p>
+</div>
+<aside><div><b>Stationnaire</b>Un écoulement est <b>stationnaire</b> si tous les champs d’Euler sont indépendants du temps. La photo ne change pas, mais les particules bougent.</div></aside>
+</section>
+
+<section data-title="2. Lignes de courant">
+<div>
+<h2>2. Lire une carte d’écoulement</h2>
+<p>Une <b>ligne de courant</b> est tangente en chaque point à la vitesse, à un instant donné. Un <b>tube de courant</b> est un paquet de lignes de courant : le fluide n’en traverse pas les parois.</p>
+<div class="co-fig"><svg viewBox="0 0 420 230" role="img" aria-label="Lignes de courant autour d’un cylindre : serrées au-dessus et en dessous"><path class="v" d="M25.0 99.9L28.7 99.9L32.4 99.8L36.1 99.7L39.8 99.7L43.5 99.6L47.2 99.6L50.9 99.5L54.6 99.4L58.3 99.3L62.0 99.2L65.7 99.1L69.4 99.0L73.1 98.9L76.8 98.7L80.5 98.6L84.2 98.4L87.9 98.2L91.6 98.0L95.3 97.8L99.0 97.5L102.7 97.2L106.4 96.9L110.1 96.5L113.8 96.1L117.5 95.6L121.2 95.0L124.9 94.2L128.6 93.4L132.3 92.4L136.0 91.1L139.7 89.7L143.4 87.9L147.1 85.8L150.8 83.5L154.5 80.9L158.2 78.2L161.9 75.5L165.6 72.9L169.3 70.4L173.0 68.1L176.7 66.1L180.4 64.2L184.1 62.6L187.8 61.3L191.5 60.1L195.2 59.2L198.9 58.4L202.6 57.9L206.3 57.6L210.0 57.5L213.7 57.6L217.4 57.9L221.1 58.4L224.8 59.2L228.5 60.1L232.2 61.3L235.9 62.6L239.6 64.2L243.3 66.1L247.0 68.1L250.7 70.4L254.4 72.9L258.1 75.5L261.8 78.2L265.5 80.9L269.2 83.5L272.9 85.8L276.6 87.9L280.3 89.7L284.0 91.1L287.7 92.4L291.4 93.4L295.1 94.2L298.8 95.0L302.5 95.6L306.2 96.1L309.9 96.5L313.6 96.9L317.3 97.2L321.0 97.5L324.7 97.8L328.4 98.0L332.1 98.2L335.8 98.4L339.5 98.6L343.2 98.7L346.9 98.9L350.6 99.0L354.3 99.1L358.0 99.2L361.7 99.3L365.4 99.4L369.1 99.5L372.8 99.6L376.5 99.6L380.2 99.7L383.9 99.7L387.6 99.8L391.3 99.9L395.0 99.9" style="fill:none;stroke:#2451C6;stroke-width:2"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(54.6 99.4) rotate(90)" style="fill:none;stroke:#2451C6"/><path class="v" d="M25.0 130.1L28.7 130.1L32.4 130.2L36.1 130.3L39.8 130.3L43.5 130.4L47.2 130.4L50.9 130.5L54.6 130.6L58.3 130.7L62.0 130.8L65.7 130.9L69.4 131.0L73.1 131.1L76.8 131.3L80.5 131.4L84.2 131.6L87.9 131.8L91.6 132.0L95.3 132.2L99.0 132.5L102.7 132.8L106.4 133.1L110.1 133.5L113.8 133.9L117.5 134.4L121.2 135.0L124.9 135.8L128.6 136.6L132.3 137.6L136.0 138.9L139.7 140.3L143.4 142.1L147.1 144.2L150.8 146.5L154.5 149.1L158.2 151.8L161.9 154.5L165.6 157.1L169.3 159.6L173.0 161.9L176.7 163.9L180.4 165.8L184.1 167.4L187.8 168.7L191.5 169.9L195.2 170.8L198.9 171.6L202.6 172.1L206.3 172.4L210.0 172.5L213.7 172.4L217.4 172.1L221.1 171.6L224.8 170.8L228.5 169.9L232.2 168.7L235.9 167.4L239.6 165.8L243.3 163.9L247.0 161.9L250.7 159.6L254.4 157.1L258.1 154.5L261.8 151.8L265.5 149.1L269.2 146.5L272.9 144.2L276.6 142.1L280.3 140.3L284.0 138.9L287.7 137.6L291.4 136.6L295.1 135.8L298.8 135.0L302.5 134.4L306.2 133.9L309.9 133.5L313.6 133.1L317.3 132.8L321.0 132.5L324.7 132.2L328.4 132.0L332.1 131.8L335.8 131.6L339.5 131.4L343.2 131.3L346.9 131.1L350.6 131.0L354.3 130.9L358.0 130.8L361.7 130.7L365.4 130.6L369.1 130.5L372.8 130.4L376.5 130.4L380.2 130.3L383.9 130.3L387.6 130.2L391.3 130.1L395.0 130.1" style="fill:none;stroke:#2451C6;stroke-width:2"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(54.6 130.6) rotate(90)" style="fill:none;stroke:#2451C6"/><path class="v" d="M25.0 74.7L28.7 74.6L32.4 74.4L36.1 74.3L39.8 74.2L43.5 74.0L47.2 73.9L50.9 73.7L54.6 73.5L58.3 73.3L62.0 73.1L65.7 72.8L69.4 72.6L73.1 72.3L76.8 72.0L80.5 71.7L84.2 71.3L87.9 71.0L91.6 70.6L95.3 70.1L99.0 69.6L102.7 69.1L106.4 68.5L110.1 67.8L113.8 67.1L117.5 66.4L121.2 65.5L124.9 64.6L128.6 63.6L132.3 62.6L136.0 61.5L139.7 60.3L143.4 59.0L147.1 57.7L150.8 56.4L154.5 55.0L158.2 53.7L161.9 52.4L165.6 51.1L169.3 49.9L173.0 48.7L176.7 47.7L180.4 46.7L184.1 45.8L187.8 45.0L191.5 44.4L195.2 43.8L198.9 43.4L202.6 43.1L206.3 42.9L210.0 42.8L213.7 42.9L217.4 43.1L221.1 43.4L224.8 43.8L228.5 44.4L232.2 45.0L235.9 45.8L239.6 46.7L243.3 47.7L247.0 48.7L250.7 49.9L254.4 51.1L258.1 52.4L261.8 53.7L265.5 55.0L269.2 56.4L272.9 57.7L276.6 59.0L280.3 60.3L284.0 61.5L287.7 62.6L291.4 63.6L295.1 64.6L298.8 65.5L302.5 66.4L306.2 67.1L309.9 67.8L313.6 68.5L317.3 69.1L321.0 69.6L324.7 70.1L328.4 70.6L332.1 71.0L335.8 71.3L339.5 71.7L343.2 72.0L346.9 72.3L350.6 72.6L354.3 72.8L358.0 73.1L361.7 73.3L365.4 73.5L369.1 73.7L372.8 73.9L376.5 74.0L380.2 74.2L383.9 74.3L387.6 74.4L391.3 74.6L395.0 74.7" style="fill:none;stroke:#2451C6;stroke-width:2"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(54.6 73.5) rotate(90)" style="fill:none;stroke:#2451C6"/><path class="v" d="M25.0 155.3L28.7 155.4L32.4 155.6L36.1 155.7L39.8 155.8L43.5 156.0L47.2 156.1L50.9 156.3L54.6 156.5L58.3 156.7L62.0 156.9L65.7 157.2L69.4 157.4L73.1 157.7L76.8 158.0L80.5 158.3L84.2 158.7L87.9 159.0L91.6 159.4L95.3 159.9L99.0 160.4L102.7 160.9L106.4 161.5L110.1 162.2L113.8 162.9L117.5 163.6L121.2 164.5L124.9 165.4L128.6 166.4L132.3 167.4L136.0 168.5L139.7 169.7L143.4 171.0L147.1 172.3L150.8 173.6L154.5 175.0L158.2 176.3L161.9 177.6L165.6 178.9L169.3 180.1L173.0 181.3L176.7 182.3L180.4 183.3L184.1 184.2L187.8 185.0L191.5 185.6L195.2 186.2L198.9 186.6L202.6 186.9L206.3 187.1L210.0 187.2L213.7 187.1L217.4 186.9L221.1 186.6L224.8 186.2L228.5 185.6L232.2 185.0L235.9 184.2L239.6 183.3L243.3 182.3L247.0 181.3L250.7 180.1L254.4 178.9L258.1 177.6L261.8 176.3L265.5 175.0L269.2 173.6L272.9 172.3L276.6 171.0L280.3 169.7L284.0 168.5L287.7 167.4L291.4 166.4L295.1 165.4L298.8 164.5L302.5 163.6L306.2 162.9L309.9 162.2L313.6 161.5L317.3 160.9L321.0 160.4L324.7 159.9L328.4 159.4L332.1 159.0L335.8 158.7L339.5 158.3L343.2 158.0L346.9 157.7L350.6 157.4L354.3 157.2L358.0 156.9L361.7 156.7L365.4 156.5L369.1 156.3L372.8 156.1L376.5 156.0L380.2 155.8L383.9 155.7L387.6 155.6L391.3 155.4L395.0 155.3" style="fill:none;stroke:#2451C6;stroke-width:2"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(54.6 156.5) rotate(90)" style="fill:none;stroke:#2451C6"/><path class="v" d="M25.0 49.8L28.7 49.6L32.4 49.4L36.1 49.2L39.8 49.1L43.5 48.8L47.2 48.6L50.9 48.4L54.6 48.2L58.3 47.9L62.0 47.6L65.7 47.3L69.4 47.0L73.1 46.7L76.8 46.4L80.5 46.0L84.2 45.6L87.9 45.2L91.6 44.7L95.3 44.3L99.0 43.8L102.7 43.2L106.4 42.7L110.1 42.1L113.8 41.5L117.5 40.8L121.2 40.1L124.9 39.4L128.6 38.7L132.3 37.9L136.0 37.1L139.7 36.3L143.4 35.5L147.1 34.7L150.8 33.9L154.5 33.1L158.2 32.3L161.9 31.5L165.6 30.8L169.3 30.1L173.0 29.4L176.7 28.8L180.4 28.2L184.1 27.7L187.8 27.2L191.5 26.8L195.2 26.5L198.9 26.3L202.6 26.1L206.3 26.0L210.0 25.9L213.7 26.0L217.4 26.1L221.1 26.3L224.8 26.5L228.5 26.8L232.2 27.2L235.9 27.7L239.6 28.2L243.3 28.8L247.0 29.4L250.7 30.1L254.4 30.8L258.1 31.5L261.8 32.3L265.5 33.1L269.2 33.9L272.9 34.7L276.6 35.5L280.3 36.3L284.0 37.1L287.7 37.9L291.4 38.7L295.1 39.4L298.8 40.1L302.5 40.8L306.2 41.5L309.9 42.1L313.6 42.7L317.3 43.2L321.0 43.8L324.7 44.3L328.4 44.7L332.1 45.2L335.8 45.6L339.5 46.0L343.2 46.4L346.9 46.7L350.6 47.0L354.3 47.3L358.0 47.6L361.7 47.9L365.4 48.2L369.1 48.4L372.8 48.6L376.5 48.8L380.2 49.1L383.9 49.2L387.6 49.4L391.3 49.6L395.0 49.8" style="fill:none;stroke:#2451C6;stroke-width:2"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(54.6 48.2) rotate(90)" style="fill:none;stroke:#2451C6"/><path class="v" d="M25.0 180.2L28.7 180.4L32.4 180.6L36.1 180.8L39.8 180.9L43.5 181.2L47.2 181.4L50.9 181.6L54.6 181.8L58.3 182.1L62.0 182.4L65.7 182.7L69.4 183.0L73.1 183.3L76.8 183.6L80.5 184.0L84.2 184.4L87.9 184.8L91.6 185.3L95.3 185.7L99.0 186.2L102.7 186.8L106.4 187.3L110.1 187.9L113.8 188.5L117.5 189.2L121.2 189.9L124.9 190.6L128.6 191.3L132.3 192.1L136.0 192.9L139.7 193.7L143.4 194.5L147.1 195.3L150.8 196.1L154.5 196.9L158.2 197.7L161.9 198.5L165.6 199.2L169.3 199.9L173.0 200.6L176.7 201.2L180.4 201.8L184.1 202.3L187.8 202.8L191.5 203.2L195.2 203.5L198.9 203.7L202.6 203.9L206.3 204.0L210.0 204.1L213.7 204.0L217.4 203.9L221.1 203.7L224.8 203.5L228.5 203.2L232.2 202.8L235.9 202.3L239.6 201.8L243.3 201.2L247.0 200.6L250.7 199.9L254.4 199.2L258.1 198.5L261.8 197.7L265.5 196.9L269.2 196.1L272.9 195.3L276.6 194.5L280.3 193.7L284.0 192.9L287.7 192.1L291.4 191.3L295.1 190.6L298.8 189.9L302.5 189.2L306.2 188.5L309.9 187.9L313.6 187.3L317.3 186.8L321.0 186.2L324.7 185.7L328.4 185.3L332.1 184.8L335.8 184.4L339.5 184.0L343.2 183.6L346.9 183.3L350.6 183.0L354.3 182.7L358.0 182.4L361.7 182.1L365.4 181.8L369.1 181.6L372.8 181.4L376.5 181.2L380.2 180.9L383.9 180.8L387.6 180.6L391.3 180.4L395.0 180.2" style="fill:none;stroke:#2451C6;stroke-width:2"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(54.6 181.8) rotate(90)" style="fill:none;stroke:#2451C6"/><circle cx="210" cy="115" r="50" fill="#E9EDF5" stroke="#121E35" stroke-width="2.2"/><text class="sm" x="210" y="121" text-anchor="middle">obstacle</text><text class="sm vt" x="210" y="18" text-anchor="middle" font-weight="700">rapide</text></svg></div>
+<p>Pour un écoulement incompressible, la carte se lit d’un coup d’œil :</p>
+<ul><li>Lignes <b>serrées</b> : le fluide va vite.</li><li>Lignes <b>écartées</b> : il va lentement.</li></ul>
+</div>
+<aside><div><b>Si c’est stationnaire</b>Les lignes de courant sont aussi les trajectoires des particules. Sinon, ce n’est pas vrai.</div></aside>
+</section>
+
+<section data-title="3. L'accélération">
+<div>
+<h2>3. La dérivée particulaire</h2>
+<p>Une particule de fluide passe au point M à l’instant \(t\). Un peu plus tard, elle est ailleurs. La vitesse qu’elle voit change pour deux raisons :</p>
+<div class="co-key">\[\frac{D\vec v}{Dt}=\frac{\partial\vec v}{\partial t}+\left(\vec v\cdot\overrightarrow{\mathrm{grad}}\right)\vec v\]</div>
+<ul><li>\(\dfrac{\partial\vec v}{\partial t}\), le terme <b>local</b> : le champ change au même endroit.</li><li>\(\left(\vec v\cdot\overrightarrow{\mathrm{grad}}\right)\vec v\), le terme <b>convectif</b> : la particule arrive dans une zone où la vitesse est différente.</li></ul>
+<p>C’est la <b>dérivée particulaire</b> : la dérivée en suivant la particule. Pour \({\vec v=v(x,t)\,\vec u_x}\), l’accélération est \({\dfrac{\partial v}{\partial t}+v\dfrac{\partial v}{\partial x}}\).</p>
+<p>Voici un tuyau qui se resserre. L’écoulement est stationnaire. Suis la particule :</p>
+<div class="co-fig co-lab" data-lab="convergent">
+<div class="co-row"><label for="coConvergent"><b>Avance dans le tuyau :</b></label><output for="coConvergent"></output></div>
+<div class="co-row"><input id="coConvergent" type="range" min="0" max="100" step="10" value="50"></div>
+<div><svg data-plot="pipe" viewBox="0 0 420 300" role="img" aria-label="Particule de fluide dans un tuyau qui se resserre, avec sa vitesse"></svg><p>La particule et sa vitesse</p></div>
+<div><svg data-plot="curves" viewBox="0 0 300 300" role="img" aria-label="Vitesse et accélération le long du tuyau"></svg><p>La vitesse \(v\) le long du tuyau de 1 m</p></div>
+<div class="co-row is-picks"><button type="button" data-q="0">Entrée</button><button type="button" data-q="50">Milieu</button><button type="button" data-q="100">Sortie</button></div>
+</div>
+<p>Un capteur fixe mesure toujours la même vitesse : terme local nul. La particule, elle, accélère : tout vient du terme convectif.</p>
+<p>Pour la masse volumique : \({\dfrac{D\rho}{Dt}=\dfrac{\partial\rho}{\partial t}+\vec v\cdot\overrightarrow{\mathrm{grad}}\,\rho}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Stationnaire ne veut <b>pas</b> dire accélération nulle.</div><div><b>À reconnaître</b>\(\left(\vec v\cdot\overrightarrow{\mathrm{grad}}\right)\vec v=\overrightarrow{\mathrm{grad}}\,\dfrac{v^2}{2}+\overrightarrow{\mathrm{rot}}\,\vec v\wedge\vec v\). Cette formule te sera donnée.</div></aside>
+</section>
+
+<section data-title="4. Les débits">
+<div>
+<h2>4. Débit massique et débit volumique</h2>
+<p>La <b>densité de courant de masse</b> est \({\vec j_m=\rho\,\vec v}\). À travers une surface :</p>
+<div class="co-key">\[D_m=\iint\rho\,\vec v\cdot d\vec S\]\[D_v=\iint\vec v\cdot d\vec S\]</div>
+<p>\(D_m\) est en \({\mathrm{kg\cdot s^{-1}}}\), \(D_v\) en \({\mathrm{m^3\cdot s^{-1}}}\). Si \(\rho\) est uniforme, \({D_m=\rho D_v}\).</p>
+<p>Dans un tuyau, la vitesse n’est pas la même partout. On définit la <b>vitesse débitante</b>, ou vitesse moyenne :</p>
+<div class="co-key">\[U=\frac{D_v}{S}\]</div>
+</div>
+<aside><div><b>La même idée</b>Flux de charges, flux de chaleur, flux de masse : toujours une intégrale de \(\vec j\cdot d\vec S\).</div><div><b>Unités</b>\(1\ \mathrm{L\cdot s^{-1}}=10^{-3}\ \mathrm{m^3\cdot s^{-1}}\).</div></aside>
+</section>
+
+<section data-title="5. Conservation">
+<div>
+<h2>5. La masse ne se perd pas</h2>
+<p>Pour un volume fixe, ce qui s’accumule est ce qui entre moins ce qui sort :</p>
+<div class="co-key">\[\frac{dm}{dt}=D_{m,\text{entrant}}-D_{m,\text{sortant}}\]</div>
+<p>En un point, la même loi s’écrit :</p>
+<div class="co-key">\[\frac{\partial\rho}{\partial t}+\mathrm{div}\,(\rho\,\vec v)=0\]</div>
+<details><summary>Voir la démonstration à une dimension</summary><p>Tranche fixe entre \(x\) et \({x+dx}\), de surface \(S\). Sa masse est \(\rho\,S\,dx\).</p><p>Pendant \(dt\), il entre \(\rho v(x)\,S\,dt\) et il sort \({\rho v(x+dx)\,S\,dt}\).</p><p>Donc \({\dfrac{\partial\rho}{\partial t}S\,dx\,dt=-\dfrac{\partial(\rho v)}{\partial x}S\,dx\,dt}\). On simplifie.</p></details>
+</div>
+<aside><div><b>L’analogie</b>C’est la même équation que la conservation de la charge : \({\dfrac{\partial\rho}{\partial t}+\mathrm{div}\,\vec j=0}\).</div></aside>
+</section>
+
+<section data-title="6. Deux cas simples">
+<div>
+<h2>6. Stationnaire, incompressible</h2>
+<p><b>Stationnaire</b> : rien ne s’accumule. Le débit <b>massique</b> est le même dans toutes les sections d’un tube de courant.</p>
+<p><b>Incompressible et homogène</b> : \(\rho\) est la même partout et tout le temps. Alors :</p>
+<div class="co-key">\[\mathrm{div}\,\vec v=0\]\[S_1v_1=S_2v_2\]</div>
+<p>Le débit <b>volumique</b> se conserve le long d’un tube qui ne se déforme pas. Section divisée par 2 : vitesse doublée. C’est ton pouce sur le tuyau.</p>
+</div>
+<aside><div><b>Et les gaz ?</b>L’air se traite comme incompressible tant qu’il va bien moins vite que le son : en dessous de 100 <span class="co-nowrap">m/s</span>, l’erreur reste petite.</div><div><b class="is-trap">Piège</b>\({S_1v_1=S_2v_2}\) demande un fluide incompressible. Dans un réacteur, c’est \(D_m\) qu’il faut garder.</div></aside>
+</section>
+
+<section data-title="7. Div et rot">
+<div>
+<h2>7. Ce que disent la divergence et le rotationnel</h2>
+<p>On regarde un petit carré de fluide se déplacer :</p>
+<div class="co-fig"><svg viewBox="0 0 420 190" role="img" aria-label="Trois transformations d’un petit carré : il gonfle, il tourne, il se déforme sans tourner"><rect x="46" y="54" width="52" height="52" class="dash" style="fill:none"/><text class="sm" x="72" y="154" text-anchor="middle" font-weight="700">il gonfle</text><rect x="184" y="54" width="52" height="52" class="dash" style="fill:none"/><text class="sm" x="210" y="154" text-anchor="middle" font-weight="700">il tourne</text><rect x="322" y="54" width="52" height="52" class="dash" style="fill:none"/><text class="sm" x="348" y="154" text-anchor="middle" font-weight="700">il s’étire</text><rect x="32" y="40" width="80" height="80" class="v" style="fill:var(--tone-bg)"/><rect x="184" y="54" width="52" height="52" class="v" style="fill:var(--tone-bg)" transform="rotate(-28 210 80)"/><rect x="308" y="63.1" width="80" height="33.8" class="v" style="fill:var(--tone-bg)"/><rect x="46" y="54" width="52" height="52" class="dash" style="fill:none"/><rect x="322" y="54" width="52" height="52" class="dash" style="fill:none"/><path class="v" d="M257.0 62.9L256.6 61.9L256.2 60.9L255.8 59.9L255.3 58.9L254.8 57.9L254.4 56.9L253.8 56.0L253.3 55.0L252.7 54.1L252.2 53.1L251.6 52.2L251.0 51.3L250.3 50.4L249.7 49.6L249.0 48.7L248.3 47.9L247.6 47.0L246.9 46.2L246.1 45.4L245.4 44.6L244.6 43.9L243.8 43.1L243.0 42.4L242.1 41.7L241.3 41.0L240.4 40.3L239.6 39.7L238.7 39.0L237.8 38.4L236.9 37.8L235.9 37.3L235.0 36.7L234.0 36.2L233.1 35.6L232.1 35.2L231.1 34.7L230.1 34.2L229.1 33.8L228.1 33.4L227.1 33.0" style="fill:none;"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(227.1 33) rotate(-69)" style="fill:none;"/><text class="sm vt" x="72" y="176" text-anchor="middle">div ≠ 0</text><text class="sm vt" x="210" y="176" text-anchor="middle">rot ≠ 0</text><text class="sm vt" x="348" y="176" text-anchor="middle">ni l’un ni l’autre</text></svg></div>
+<ul><li>\(\mathrm{div}\,\vec v\ne0\) : son <b>volume</b> change. Il gonfle ou il se comprime.</li><li>\(\overrightarrow{\mathrm{rot}}\,\vec v\ne\vec0\) : il <b>tourne</b> sur lui-même.</li></ul>
+<p>Si le fluide tourne en bloc à la vitesse angulaire \(\Omega\), alors \({\overrightarrow{\mathrm{rot}}\,\vec v=2\,\vec\Omega}\).</p>
+<p>Un écoulement est <b>irrotationnel</b> si \({\overrightarrow{\mathrm{rot}}\,\vec v=\vec0}\) partout. La vitesse dérive alors d’un <b>potentiel</b> :</p>
+<div class="co-key">\[\vec v=\overrightarrow{\mathrm{grad}}\,\Phi\]</div>
+<p>S’il est aussi incompressible, \({\mathrm{div}\,\vec v=0}\) donne \({\Delta\Phi=0}\) : l’équation de Laplace, comme en électrostatique.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Tourner autour d’un point ne suffit pas pour avoir un rotationnel. Ce qui compte, c’est si la particule tourne <b>sur elle-même</b>.</div><div><b>Hors programme</b>La fonction de courant et le potentiel complexe.</div></aside>
+</section>
+
+<section data-title="8. Aux parois">
+<div>
+<h2>8. La condition sur une paroi</h2>
+<p>Un fluide ne traverse pas une paroi imperméable. Si elle est immobile :</p>
+<div class="co-key">\[\vec v\cdot\vec n=0\]</div>
+<p>La vitesse est donc <b>tangente</b> à la paroi. Si le fluide est visqueux, il colle en plus : \({\vec v=\vec0}\).</p>
+</div>
+<aside><div><b>Deux niveaux</b>Fluide parfait : il glisse le long. Fluide visqueux : il adhère.</div></aside>
+</section>
+
+<section data-title="La méthode">
+<div>
+<h2>La méthode pour décrire un écoulement</h2>
+<ol><li><b>Stationnaire ? Incompressible ?</b> <span class="co-nowrap">Écris-le</span>, avec ce que cela donne.</li><li><b>Dessine</b> quelques lignes de courant.</li><li><b>Le débit</b> : \(D_m\) se conserve si c’est stationnaire, \(D_v\) si c’est aussi incompressible.</li><li><b>L’accélération</b> : terme local, puis terme convectif.</li><li><b>Aux parois</b> : \({\vec v\cdot\vec n=0}\).</li></ol>
+</div>
+<aside><div><b>Au concours</b>Le programme le dit : la cinématique est un <b>outil</b>. Elle ne fait pas un problème à elle seule.</div></aside>
+</section>
+
+</div>
+
+<div data-course-panel="summary">
+<div class="co-bar"><div><h2>La fiche</h2><p>Cache les formules, <span class="co-nowrap">dis-les</span> de tête, puis vérifie.</p></div><button type="button" class="in-button" data-course-hide>Tout cacher</button></div>
+<div class="co-rows">
+<div><div><b>Description d’Euler</b><small>Ce qu’on regarde</small></div><button type="button" class="co-formula" aria-pressed="false"><span>Un champ \(\vec v(M,t)\), à un endroit fixe</span></button></div>
+<div><div><b>Dérivée particulaire</b><small>L’accélération</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\dfrac{D\vec v}{Dt}=\dfrac{\partial\vec v}{\partial t}+(\vec v\cdot\overrightarrow{\mathrm{grad}})\vec v}\)</span></button></div>
+<div><div><b>Accélération à une dimension</b><small>\({\vec v=v(x,t)\,\vec u_x}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\dfrac{\partial v}{\partial t}+v\dfrac{\partial v}{\partial x}}\)</span></button></div>
+<div><div><b>Débit massique</b><small>À travers une surface</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({D_m=\displaystyle\iint\rho\,\vec v\cdot d\vec S}\)</span></button></div>
+<div><div><b>Vitesse débitante</b><small>La moyenne</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({U=\dfrac{D_v}{S}}\)</span></button></div>
+<div><div><b>Conservation de la masse</b><small>En un point</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\dfrac{\partial\rho}{\partial t}+\mathrm{div}(\rho\vec v)=0}\)</span></button></div>
+<div><div><b>Stationnaire</b><small>Ce qui se conserve</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(D_m\)</span></button></div>
+<div><div><b>Incompressible et homogène</b><small>En un point</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\mathrm{div}\,\vec v=0}\)</span></button></div>
+<div><div><b>Incompressible et homogène</b><small>Dans un tube</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({S_1v_1=S_2v_2}\)</span></button></div>
+<div><div><b>Rotation en bloc</b><small>Vitesse angulaire \(\Omega\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\overrightarrow{\mathrm{rot}}\,\vec v=2\vec\Omega}\)</span></button></div>
+<div><div><b>Irrotationnel</b><small>Potentiel des vitesses</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\vec v=\overrightarrow{\mathrm{grad}}\,\Phi}\)</span></button></div>
+<div><div><b>Paroi imperméable</b><small>Immobile</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\vec v\cdot\vec n=0}\)</span></button></div>
+</div>
+<p class="co-traps"><b>Les 3 pièges.</b> Stationnaire ne veut pas dire sans accélération. \({S_1v_1=S_2v_2}\) demande un fluide incompressible. Tourner en rond ne veut pas dire rotationnel non nul.</p>
+</div>
+
+<div data-course-panel="easy">
+<h2>Exercices faciles</h2><p class="co-muted">Cherche d’abord seul. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>1. Le robinet</h3>
+<p>Un robinet débite 12 litres par minute. Sa sortie a un diamètre de 1,0 cm.</p>
+<ol><li>Convertis le débit en \({\mathrm{m^3\cdot s^{-1}}}\).</li><li>Calcule la vitesse débitante à la sortie.</li><li>Dans le tuyau d’arrivée, de 2,0 cm de diamètre, quelle <span class="co-nowrap">est-elle</span> ?</li></ol></div>
+<div><details><summary>Indice</summary><p>\({S=\pi d^2/4}\). Diamètre doublé, section multipliée par 4.</p></details>
+<details><summary>Correction</summary><ol><li>\({2{,}0\times10^{-4}\ \mathrm{m^3\cdot s^{-1}}}\).</li><li>\(U=\dfrac{2{,}0\times10^{-4}}{7{,}85\times10^{-5}}=2{,}5\ \mathrm{m\cdot s^{-1}}\).</li><li>4 fois moins : \({0{,}64\ \mathrm{m\cdot s^{-1}}}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>2. Le filet d’eau qui s’amincit</h3>
+<p>L’eau sort d’un robinet à \({0{,}50\ \mathrm{m\cdot s^{-1}}}\), avec un diamètre de 1,0 cm. Elle tombe en chute libre.</p>
+<ol><li>Quelle est sa vitesse 20 cm plus bas ?</li><li>Que se <span class="co-nowrap">conserve-t-il</span> le long du filet ?</li><li>Calcule le diamètre à cet endroit.</li></ol></div>
+<div><details><summary>Indice</summary><p>\({v^2=v_0^2+2gh}\), puis la conservation du débit.</p></details>
+<details><summary>Correction</summary><ol><li>\({\sqrt{0{,}25+3{,}92}=2{,}0\ \mathrm{m\cdot s^{-1}}}\).</li><li>Le débit volumique : l’eau est incompressible.</li><li>\(d=1{,}0\times\sqrt{\dfrac{0{,}50}{2{,}04}}=0{,}50\ \mathrm{cm}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>3. Un champ à analyser</h3>
+<p>On donne \({\vec v=ax\,\vec u_x-ay\,\vec u_y}\), avec \(a\) constante et positive.</p>
+<ol><li>L’écoulement <span class="co-nowrap">est-il</span> stationnaire ? Incompressible ? Irrotationnel ?</li><li>Trouve un potentiel des vitesses.</li><li>Montre que les lignes de courant sont \({xy=}\) constante.</li><li>Calcule l’accélération d’une particule.</li><li>Quelle paroi <span class="co-nowrap">pourrait-on</span> placer dans cet écoulement ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Sur une ligne de courant, \({\dfrac{dx}{v_x}=\dfrac{dy}{v_y}}\).</p></details>
+<details><summary>Correction</summary><ol><li>Oui (pas de \(t\)). Oui : \({\mathrm{div}\,\vec v=a-a=0}\). Oui : \({\dfrac{\partial v_y}{\partial x}-\dfrac{\partial v_x}{\partial y}=0}\).</li><li>\({\Phi=\dfrac a2(x^2-y^2)}\).</li><li>\({\dfrac{dx}{x}=-\dfrac{dy}{y}}\), donc \({\ln x+\ln y=}\) constante.</li><li>\({\vec a=a^2x\,\vec u_x+a^2y\,\vec u_y}\).</li><li>Un sol en \({y=0}\) : la vitesse y est tangente. C’est un jet qui s’écrase sur un mur.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>4. Accélérer sans changer dans le temps</h3>
+<p>Dans un tuyau de longueur \({L=1{,}0\ \mathrm m}\), la vitesse est \({v=V_0\left(1+\dfrac xL\right)}\), avec \({V_0=2{,}0\ \mathrm{m\cdot s^{-1}}}\).</p>
+<ol><li>Calcule l’accélération locale.</li><li>Calcule l’accélération convective à l’entrée et à la sortie.</li><li>Combien de temps met une particule pour traverser le tuyau ?</li></ol></div>
+<div><details><summary>Indice</summary><p>\({dt=\dfrac{dx}{v(x)}}\).</p></details>
+<details><summary>Correction</summary><ol><li>Nulle.</li><li>\(v\dfrac{dv}{dx}=\dfrac{V_0^2}{L}\left(1+\dfrac xL\right)\) : \(4{,}0\) à l’entrée, \({8{,}0\ \mathrm{m\cdot s^{-2}}}\) à la sortie.</li><li>\({t=\dfrac{L}{V_0}\ln2=0{,}35\ \mathrm s}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>5. Le ballon qu’on gonfle</h3>
+<p>Une pompe envoie 10 litres d’air par seconde dans un ballon sphérique. On suppose l’air incompressible.</p>
+<ol><li>Exprime la vitesse à laquelle le rayon grandit.</li><li><span class="co-nowrap">Calcule-la</span> pour un rayon de 10 cm, puis de 20 cm.</li><li>Pourquoi <span class="co-nowrap">a-t-on</span> l’impression que le ballon ralentit ?</li></ol></div>
+<div><details><summary>Indice</summary><p>\({\dfrac{dV}{dt}=D_v}\), avec \({V=\frac43\pi R^3}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({\dot R=\dfrac{D_v}{4\pi R^2}}\).</li><li>\({8{,}0\ \mathrm{cm\cdot s^{-1}}}\), puis \({2{,}0\ \mathrm{cm\cdot s^{-1}}}\).</li><li>Le même débit se répartit sur une surface de plus en plus grande.</li></ol></details></div></article>
+
+</div>
+
+<div data-course-panel="advanced">
+<h2>Exercices avancés</h2><p class="co-muted">Les mêmes idées, avec plus d’étapes. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>6. Le modèle d’une tornade</h3>
+<p>On modélise une tornade avec une vitesse \({\vec v=v(r)\,\vec u_\theta}\). Pour \(r&lt;R\), l’air tourne en bloc : \({v=\Omega r}\). Pour \({r>R}\), \({v=\dfrac{\Omega R^2}{r}}\). On donne \((\overrightarrow{\mathrm{rot}}\,\vec v)_z=\dfrac1r\dfrac{d(rv)}{dr}\).</p>
+<div class="co-fig is-plain"><svg viewBox="0 0 420 230" role="img" aria-label="Vitesse du vent dans une tornade en fonction de la distance au centre"><path class="ax" d="M50 18V190H400"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(50 16) rotate(0)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(402 190) rotate(90)"/><text class="it" x="22" y="32" font-size="20">v</text><text class="it" x="386" y="216" font-size="20">r</text><path class="curve" d="M50.0 190.0L130.0 50.0L130.0 50.0L134.0 56.7L138.0 62.7L142.0 68.3L146.0 73.3L150.0 78.0L154.0 82.3L158.0 86.3L162.0 90.0L166.0 93.4L170.0 96.7L174.0 99.7L178.0 102.5L182.0 105.2L186.0 107.6L190.0 110.0L194.0 112.2L198.0 114.3L202.0 116.3L206.0 118.2L210.0 120.0L214.0 121.7L218.0 123.3L222.0 124.9L226.0 126.4L230.0 127.8L234.0 129.1L238.0 130.4L242.0 131.7L246.0 132.9L250.0 134.0L254.0 135.1L258.0 136.2L262.0 137.2L266.0 138.1L270.0 139.1L274.0 140.0L278.0 140.9L282.0 141.7L286.0 142.5L290.0 143.3L294.0 144.1L298.0 144.8L302.0 145.6L306.0 146.2L310.0 146.9L314.0 147.6L318.0 148.2L322.0 148.8L326.0 149.4L330.0 150.0L334.0 150.6L338.0 151.1L342.0 151.6L346.0 152.2L350.0 152.7L354.0 153.2L358.0 153.6L362.0 154.1L366.0 154.6L370.0 155.0L374.0 155.4L378.0 155.9L382.0 156.3L386.0 156.7L390.0 157.1"/><path class="dash" d="M130 50V190"/><text class="it" x="122" y="216" font-size="20">R</text><text class="sm" x="140" y="40" font-weight="700">vitesse maximale</text><text class="it vt" x="60" y="92" font-size="20">Ωr</text><text class="it vt" x="250" y="120" font-size="20">ΩR<tspan font-size="70%" dy="-7" font-style="normal" font-family="KaTeX_Main">2</tspan><tspan dy="7" font-style="normal" font-family="KaTeX_Main">/</tspan>r</text></svg></div>
+<ol><li>Calcule le rotationnel dans les deux zones.</li><li>Dans la zone extérieure, l’air tourne autour de l’axe. Pourquoi le rotationnel <span class="co-nowrap">est-il</span> nul ?</li><li>Calcule la circulation de \(\vec v\) sur un cercle de rayon \({r>R}\).</li><li>La vitesse maximale est \({60\ \mathrm{m\cdot s^{-1}}}\), et \({R=50\ \mathrm m}\). Calcule \(\Omega\).</li><li>Quelle est la vitesse du vent à 200 m du centre ?</li></ol></div>
+<div><details><summary>Indice</summary><p>La circulation est \({\displaystyle\oint\vec v\cdot d\vec\ell=2\pi r\,v(r)}\).</p></details>
+<details><summary>Correction</summary><ol><li>\(r&lt;R\) : \(2\Omega\). \({r>R}\) : \(rv\) est constant, donc 0.</li><li>Une particule de fluide tourne autour de l’axe, mais pas sur elle-même.</li><li>\(2\pi\Omega R^2\), la même pour tous les cercles.</li><li>Elle est en \({r=R}\) : \({\Omega=1{,}2\ \mathrm{rad\cdot s^{-1}}}\).</li><li>\({60\times\dfrac{50}{200}=15\ \mathrm{m\cdot s^{-1}}}\), soit 54 km/h.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>7. Une source au milieu de l’eau</h3>
+<p>Un petit tuyau injecte de l’eau au centre d’un grand bassin, avec un débit \({D_v=1{,}0\ \mathrm{L\cdot s^{-1}}}\). L’eau part dans toutes les directions : \({\vec v=v(r)\,\vec u_r}\).</p>
+<ol><li>Montre que \({v=\dfrac{D_v}{4\pi r^2}}\).</li><li>L’écoulement est incompressible. Vérifie que \(\mathrm{div}\,\vec v=\dfrac{1}{r^2}\dfrac{d(r^2v)}{dr}=0\) pour \(r\ne0\).</li><li>Trouve un potentiel des vitesses. À quoi <span class="co-nowrap">ressemble-t-il</span> en électrostatique ?</li><li>Montre que l’accélération est \({-\dfrac{2v^2}{r}\,\vec u_r}\).</li><li>Calcule \(v\) et l’accélération à 1,0 cm.</li></ol></div>
+<div><details><summary>Indice</summary><p>Le même débit traverse toutes les sphères centrées sur la source.</p></details>
+<details><summary>Correction</summary><ol><li>\({D_v=4\pi r^2v}\).</li><li>\(r^2v\) est constant.</li><li>\({\Phi=-\dfrac{D_v}{4\pi r}}\), comme le potentiel d’une charge ponctuelle.</li><li>\({v\dfrac{dv}{dr}=v\times\left(-\dfrac{2v}{r}\right)}\).</li><li>\({v=0{,}80\ \mathrm{m\cdot s^{-1}}}\) et \({a=-1{,}3\times10^2\ \mathrm{m\cdot s^{-2}}}\) : l’eau freine très fort.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>8. La bouteille de gaz percée</h3>
+<p>Une bouteille rigide de volume \({V=50\ \mathrm L}\) contient un gaz sous pression. Il fuit par un trou de section \({s=1{,}0\ \mathrm{mm^2}}\), à une vitesse supposée constante \({c=300\ \mathrm{m\cdot s^{-1}}}\). La masse volumique \(\rho(t)\) est uniforme dans la bouteille. On suppose qu’elle est la même à la sortie.</p>
+<ol><li>Écris le bilan de masse de la bouteille.</li><li>Montre que \({\dfrac{d\rho}{dt}+\dfrac{\rho}{\tau}=0}\). Exprime \(\tau\).</li><li>Calcule \(\tau\).</li><li>En combien de temps la bouteille <span class="co-nowrap">perd-elle</span> la moitié de son gaz ?</li><li><span class="co-nowrap">Peut-on</span> écrire \({\mathrm{div}\,\vec v=0}\) dans la bouteille ?</li></ol></div>
+<div><details><summary>Indice</summary><p>\({m=\rho V}\), et le débit sortant est \(\rho\,s\,c\).</p></details>
+<details><summary>Correction</summary><ol><li>\({\dfrac{d(\rho V)}{dt}=-\rho sc}\).</li><li>\({\tau=\dfrac{V}{sc}}\).</li><li>\(\dfrac{0{,}050}{1{,}0\times10^{-6}\times300}=1{,}7\times10^2\ \mathrm s\).</li><li>\({\tau\ln2=1{,}2\times10^2\ \mathrm s}\), environ 2 minutes.</li><li>Non : \(\rho\) diminue avec le temps, donc \({\mathrm{div}\,\vec v=\dfrac1\tau>0}\). Le gaz se détend.</li></ol></details></div></article>
+
+</div>

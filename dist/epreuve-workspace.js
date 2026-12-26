@@ -53,8 +53,8 @@
   function baremeFor(paperId) {
     return baremes.find(b => b.paper_id === paperId && b.status === 'approved') || baremes.filter(b => b.paper_id === paperId && b.author_user_id === userId && b.status === 'pending').pop() || null;
   }
-  function storedRun() { try {return JSON.parse(localStorage.getItem(runKey()) || 'null');} catch {return null;} }
-  function storeRun() { try {if (run) localStorage.setItem(runKey(), JSON.stringify(run)); else localStorage.removeItem(runKey());} catch {} }
+  function storedRun() { try {return JSON.parse(sessionStorage.getItem(runKey()) || 'null');} catch {return null;} }
+  function storeRun() { try {if (run) sessionStorage.setItem(runKey(), JSON.stringify(run)); else sessionStorage.removeItem(runKey());} catch {} }
 
   /* ---- Exam (full screen) --------------------------------------------------------------------- */
   async function startExam() {

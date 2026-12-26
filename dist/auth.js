@@ -82,6 +82,50 @@ function setStatus(message = '', success = false) {
   status.classList.toggle('success', success);
 }
 
+// SHA-1 is used only for compatibility with the Pwned Passwords range API.
+async function screenNewPassword(password) {
+  const abort = new AbortController();
+  const timer = setTimeout(() => abort.abort(), 6000);
+  let found;
+  try {
+    const bytes = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(password));
+    const hex = Array.from(new Uint8Array(bytes), n => n.toString(16).padStart(2,'0')).join('').toUpperCase();
+    const response = await fetch('https://api.pwnedpasswords.com/range/' + hex.slice(0,5), {
+      signal: abort.signal, redirect:'error', referrerPolicy:'no-referrer', credentials:'omit',
+      cache:'no-store', headers:{'Add-Padding':'true'}
+    });
+    if (!response.ok) throw Error();
+    const rows = (await response.text()).trim().split(/\r?\n/);
+    if (!rows.length || !rows.every(row => /^[A-F0-9]{35}:\d+$/i.test(row))) throw Error();
+    found = rows.some(row => row.slice(0,35).toUpperCase() === hex.slice(5) && Number(row.slice(36)) > 0);
+  } catch {
+    if (!confirm('La vérification des fuites est indisponible. Continuer sans cette vérification ?')) throw {code:'screen_unavailable'};
+  } finally { clearTimeout(timer); }
+  if (found) throw {code:'password_exposed'};
+}
+
+function clearPrivateCache(id) {
+  if (!id) return;
+  for (const prefix of ['prepago-user-', 'prepago-unsynced-', 'prepago-epreuve-run-', 'prepago-colle-setup-']) {
+    for (const area of ['localStorage','sessionStorage']) {
+      try { window[area].removeItem(prefix + id); } catch {}
+    }
+  }
+  try { localStorage.removeItem(pendingEmailKey); } catch {}
+}
+
+function migrateTabData(id) {
+  for (const prefix of ['prepago-user-', 'prepago-unsynced-', 'prepago-epreuve-run-']) {
+    const key = prefix + id;
+    try {
+      const legacy = localStorage.getItem(key);
+      if (legacy === null) continue;
+      if (sessionStorage.getItem(key) === null) sessionStorage.setItem(key, legacy);
+      if (sessionStorage.getItem(key) === legacy) localStorage.removeItem(key);
+    } catch {}
+  }
+}
+
 function friendlyError(error) {
   const code = error?.code || '';
   if (code === 'missing_prepa') return 'Choisis ta prépa dans la liste ou écris son nom.';
@@ -90,6 +134,8 @@ function friendlyError(error) {
   if (code === 'invalid_credentials') return 'E-mail ou mot de passe incorrect.';
   if (code === 'email_not_confirmed') return 'Confirme d’abord ton adresse e-mail.';
   if (code === 'user_already_exists') return 'Un compte existe déjà avec cette adresse.';
+  if (code === 'password_exposed') return 'Ce mot de passe figure dans une fuite de données. Choisis un autre mot de passe unique.';
+  if (code === 'screen_unavailable') return 'Vérification interrompue. Réessaie dans quelques instants.';
   if (code === 'weak_password') return 'Choisis un mot de passe plus sécurisé.';
   if (code === 'same_password') return 'Choisis un mot de passe différent de l’ancien.';
   if (['otp_expired','bad_code_verifier','flow_state_not_found','flow_state_expired'].includes(code)) return 'Ce lien a expiré ou a déjà été utilisé. Demande un nouvel e-mail.';
@@ -249,7 +295,7 @@ function showApp(profile) {
 function scheduleCloudSave(nextState) {
   if (!currentUser || !accessAllowed) return;
   pendingState = nextState;
-  try { localStorage.setItem(`prepago-unsynced-${currentUser.id}`, JSON.stringify(nextState)); } catch {}
+  try { sessionStorage.setItem(`prepago-unsynced-${currentUser.id}`, JSON.stringify(nextState)); } catch {}
   syncStatus('Enregistrement…');
   clearTimeout(syncTimer);
   syncTimer = setTimeout(flushCloudState, 650);
@@ -274,7 +320,7 @@ function flushCloudState() {
     syncRevision = result.server_updated_at;
     window.dispatchEvent(new Event('prepago:xp-synced'));
     if (currentUser?.id === userId && !pendingState) {
-      localStorage.removeItem(`prepago-unsynced-${userId}`);
+      try { sessionStorage.removeItem(`prepago-unsynced-${userId}`); } catch {}
       syncStatus('Enregistré');
     }
   }).catch(() => {
@@ -349,7 +395,13 @@ async function loadUser(session) {
 
 async function loadUserData(session) {
   if (!session?.user || loadedUserId === session.user.id) return;
-  if (currentUser?.id !== session.user.id) sessionGeneration++;
+  if (currentUser?.id !== session.user.id) {
+    clearPrivateCache(currentUser?.id);
+    pendingState = null;
+    clearTimeout(syncTimer);
+    sessionGeneration++;
+  }
+  migrateTabData(session.user.id);
   currentUser = session.user;
   window.PrepagoCncLibrary?.clear();
   window.PrepagoFocus?.clear();
@@ -382,6 +434,7 @@ async function loadUserData(session) {
     async changePassword(values) {
       if (values.password.length < 8) throw {code:'weak_password'};
       if (values.password !== values.confirmation) throw {code:'password_mismatch'};
+      await screenNewPassword(values.password);
       // Use a separate, nonpersistent session to verify the current password
       // without replacing the user's workspace session or firing its listeners.
       const verifier=createClient('https://szrrrqqpmjourdbckojw.supabase.co','sb_publishable_sHZmN-PcQfQSomxWKJo3IA_BrvYYbh-',{
@@ -443,7 +496,8 @@ async function loadUserData(session) {
   appState.onSave(scheduleCloudSave);
 
   syncStatus('Enregistré');
-  const unsynced = localStorage.getItem(`prepago-unsynced-${userId}`);
+  let unsynced;
+  try { unsynced = sessionStorage.getItem(`prepago-unsynced-${userId}`); } catch {}
   const recoverableDraft = unsynced ? window.PrepagoSupportCore?.draft(unsynced) : null;
   if (unsynced && !recoverableDraft) {
     syncStatus('Copie locale illisible · Version du compte chargée');
@@ -478,6 +532,7 @@ async function handleSession(session) {
     return;
   }
   if (!session) {
+    clearPrivateCache(currentUser?.id);
     sessionGeneration++;
     pendingState = null;
     clearTimeout(syncTimer);
@@ -528,6 +583,7 @@ form.addEventListener('submit', async event => {
       const prepaPicker = signupFields.querySelector('[data-prepa-picker]')?.__prepa;
       if (prepaPicker && !prepaPicker.validate()) throw {code:'missing_prepa'};
       const prepa = window.PrepagoPrepa?.clean(values.prepa) || '';
+      await screenNewPassword(values.password);
       const { data, error } = await supabase.auth.signUp({
         email,
         password: values.password,
@@ -659,6 +715,7 @@ recoveryForm.addEventListener('submit', async event => {
   if (button.disabled) return;
   button.disabled = true;
   try {
+  await screenNewPassword(values.password);
   const { error } = await supabase.auth.updateUser({ password: values.password });
   button.disabled = false;
   if (error) {
@@ -706,8 +763,14 @@ async function signOut() {
   await window.PrepagoFocus?.pauseForSignOut();
   window.dispatchEvent(new Event('prepago:pause-timers'));
   await flushCloudState();
+  const leaving = currentUser?.id;
+  let unfinishedExam = false;
+  try { unfinishedExam = Boolean(sessionStorage.getItem('prepago-epreuve-run-' + leaving)); } catch {}
+  if ((pendingState || syncConflict || window.PrepagoRecoverDraft || unfinishedExam) &&
+      !confirm('Un brouillon ou une épreuve reste dans cet onglet. Se déconnecter et effacer les données non synchronisées ?')) return;
   const {error} = await supabase.auth.signOut();
   if (error) { window.showToast?.(friendlyError(error)); return; }
+  clearPrivateCache(leaving);
   sessionGeneration++;
   pendingState = null;
   clearTimeout(syncTimer);
@@ -739,6 +802,12 @@ async function signOut() {
 }
 
 signOutButtons.forEach(button => button?.addEventListener('click', signOut));
+window.addEventListener('beforeunload', event => {
+  if (!currentUser) return;
+  let draft = false;
+  try { draft = Boolean(sessionStorage.getItem('prepago-unsynced-' + currentUser.id)); } catch {}
+  if (pendingState || syncConflict || draft) { event.preventDefault(); event.returnValue = ''; }
+});
 window.addEventListener('pagehide', flushCloudState);
 window.addEventListener('online', async()=>{await flushCloudState();void refreshCloudState();});
 syncIndicator.addEventListener('click', () => {
@@ -767,6 +836,7 @@ function statusLabel(profile) {
 supabase.auth.onAuthStateChange((event, session) => {
   if (!authReady) return;
   setTimeout(() => {
+    if (event === 'SIGNED_OUT') clearPrivateCache(currentUser?.id);
     if (event === 'PASSWORD_RECOVERY') {
       recoveryMode = true;
       currentUser = session?.user || null;

@@ -15,20 +15,20 @@ let currentPage = 'overview';
 let calendarDate = new Date();
 let timer = {duration:25*60,left:25*60,running:false,interval:null};
 
-function loadState(key=activeStorageKey){try{return {...structuredClone(defaultState),...JSON.parse(localStorage.getItem(key)||'{}')}}catch{return structuredClone(defaultState)}}
-function save(){try{localStorage.setItem(activeStorageKey,JSON.stringify(state))}catch{showToast('Stockage local indisponible. Gardez cette page ouverte pendant la synchronisation.')}updateSidebar();cloudSaveHandler?.(structuredClone(state))}
+function loadState(key=activeStorageKey){try{return {...structuredClone(defaultState),...JSON.parse(sessionStorage.getItem(key)||'{}')}}catch{return structuredClone(defaultState)}}
+function save(){try{sessionStorage.setItem(activeStorageKey,JSON.stringify(state))}catch{showToast('Stockage local indisponible. Gardez cette page ouverte pendant la synchronisation.')}updateSidebar();cloudSaveHandler?.(structuredClone(state))}
 window.PrepagoState={
   snapshot:()=>structuredClone(state),
   legacyKey:STORAGE_KEY,
-  useUser(userId){cloudSaveHandler=null;activeStorageKey=`prepago-user-${userId}`;const cached=localStorage.getItem(activeStorageKey)?loadState(activeStorageKey):null;state=cached||structuredClone(defaultState);window.dispatchEvent(new Event('prepago:state-replaced'));return cached},
-  replace(next){state={...structuredClone(defaultState),...(next||{})};try{localStorage.setItem(activeStorageKey,JSON.stringify(state))}catch{}window.dispatchEvent(new Event('prepago:state-replaced'));render()},
+  useUser(userId){cloudSaveHandler=null;activeStorageKey=`prepago-user-${userId}`;let cached=null;try{if(sessionStorage.getItem(activeStorageKey))cached=loadState(activeStorageKey)}catch{}state=cached||structuredClone(defaultState);window.dispatchEvent(new Event('prepago:state-replaced'));return cached},
+  replace(next){state={...structuredClone(defaultState),...(next||{})};try{sessionStorage.setItem(activeStorageKey,JSON.stringify(state))}catch{}window.dispatchEvent(new Event('prepago:state-replaced'));render()},
   refresh(next){
     state={...structuredClone(defaultState),...(next||{})};
     // An idle cloud update is not an account switch: preserve navigation and selections.
     if(typeof restoreRuntimeState==='function')restoreRuntimeState({preserveView:true});
     if(typeof learningSubjectId==='string'&&!state.subjects.some(subject=>subject.id===learningSubjectId))resetLearningSelection();
     window.PrepagoFocus?.refreshMirror?.();
-    try{localStorage.setItem(activeStorageKey,JSON.stringify(state))}catch{}
+    try{sessionStorage.setItem(activeStorageKey,JSON.stringify(state))}catch{}
     render();
   },
   reset(){cloudSaveHandler=null;activeStorageKey=STORAGE_KEY;state=structuredClone(defaultState);window.dispatchEvent(new Event('prepago:state-replaced'));render()},

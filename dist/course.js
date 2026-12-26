@@ -58,7 +58,7 @@
     if (!files.has(url)) {
       files.set(url, fetch(url).then(answer => {
         if (!answer.ok) throw new Error(`course ${answer.status}`);
-        return answer.text();
+        return answer.text().then(text => text.replace(/^<meta charset="utf-8"><meta http-equiv="Content-Security-Policy"[^>]*>\s*/, ''));
       }).catch(error => { files.delete(url); throw error; }));
     }
     return files.get(url);

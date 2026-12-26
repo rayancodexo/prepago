@@ -1,0 +1,182 @@
+<!-- Système fermé de points matériels. PCSI, programme officiel de physique, partie 3.9.
+     Texte, formules en LaTeX entre \( \) ou \[ \], figures en SVG. Le reste est fait par /course.js. -->
+<div data-course-panel="course">
+<p data-course-lead>Une grenade explose en l’air, un fusil recule, deux voitures se rentrent dedans. Il y a trop de forces à l’intérieur pour les connaître toutes. Bonne nouvelle : pour l’essentiel, elles s’annulent. Il suffit de regarder un seul point, le centre de masse.</p>
+
+<section data-title="1. Le centre de masse">
+<div>
+<h2>1. Le centre de masse</h2>
+<p>Un <b>système fermé</b> ne perd ni ne gagne de matière : sa masse totale \({M=\sum m_i}\) est constante. Son <b>centre de masse</b> \(G\) est la position moyenne, chaque point comptant selon sa masse :</p>
+<div class="co-key">\[M\,\overrightarrow{OG}=\sum_im_i\,\overrightarrow{OM_i}\]</div>
+<div class="co-fig"><svg viewBox="0 0 420 170" role="img" aria-label="Centre de masse de deux points : il est plus près du plus lourd"><path class="w" d="M70 80H350"/><circle cx="70" cy="80" r="22" fill="#121E35"/><circle cx="350" cy="80" r="11" fill="#121E35"/><circle cx="140" cy="80" r="7" fill="var(--tone)"/><text class="it vt" x="132" y="60" font-size="20">G</text><text class="it" x="52" y="44" font-size="20">m<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan></text><text class="it" x="338" y="58" font-size="20">m<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">2</tspan></text><path class="ax" d="M74 124H136M144 124H346"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(72 124) rotate(270)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(138 124) rotate(90)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(142 124) rotate(270)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(348 124) rotate(90)"/><path class="dash" d="M70 106V132M140 92V132M350 96V132"/><text class="it" x="84" y="152" font-size="18">GM<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan></text><text class="it" x="228" y="152" font-size="18">GM<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">2</tspan></text></svg></div>
+<p>Pour deux points, \({m_1\,GM_1=m_2\,GM_2}\) : \(G\) est plus près du plus lourd. Pour un objet homogène et symétrique, c’est le centre de symétrie.</p>
+</div>
+<aside><div><b>Vocabulaire</b>Centre de masse, barycentre, centre d’inertie : c’est le même point.</div><div><b>À savoir</b>\(G\) peut être en dehors de la matière. Pense à un anneau.</div></aside>
+</section>
+
+<section data-title="2. Quantité de mouvement">
+<div>
+<h2>2. La quantité de mouvement totale</h2>
+<p>On dérive la définition de \(G\) :</p>
+<div class="co-key">\[\vec P=\sum_im_i\vec v_i=M\,\vec v_G\]</div>
+<p>Tout le système a la même quantité de mouvement qu’un seul point de masse \(M\), placé en \(G\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Ça marche pour \(\vec P\), mais <b>pas</b> pour l’énergie cinétique. Voir la partie 6.</div></aside>
+</section>
+
+<section data-title="3. Le théorème">
+<div>
+<h2>3. Seules les forces extérieures comptent</h2>
+<p>On sépare les forces en deux familles :</p>
+<ul><li>les forces <b>intérieures</b>, entre deux points du système ;</li><li>les forces <b>extérieures</b>, exercées par le reste du monde.</li></ul>
+<p>Les forces intérieures vont par paires opposées (troisième loi de Newton) : leur somme est <b>nulle</b>. Dans un référentiel galiléen :</p>
+<div class="co-key">\[\frac{d\vec P}{dt}=M\,\vec a_G=\sum\vec F_{\mathrm{ext}}\]</div>
+<p>C’est le <b>théorème du centre de masse</b>. \(G\) bouge comme un point de masse \(M\) qui recevrait toutes les forces extérieures.</p>
+<p>On lance une fusée de feu d’artifice. Au sommet, elle éclate en deux morceaux égaux :</p>
+<div class="co-fig co-lab" data-lab="eclat">
+<div class="co-row"><label for="coEclat"><b>Avance dans le temps :</b></label><output for="coEclat"></output></div>
+<div class="co-row"><input id="coEclat" type="range" min="0" max="4" step="0.25" value="3"></div>
+<div><svg data-plot="flight" viewBox="0 0 420 300" role="img" aria-label="Deux morceaux après l’explosion et centre de masse qui continue sa parabole"></svg><p>Vu du sol. En noir, le centre de masse</p></div>
+<div><svg data-plot="own" viewBox="0 0 300 300" role="img" aria-label="Les deux morceaux vus par le centre de masse"></svg><p>Vu par le centre de masse</p></div>
+<div class="co-row is-picks"><button type="button" data-q="1">1 s</button><button type="button" data-q="2">2 s</button><button type="button" data-q="3">3 s</button></div>
+</div>
+<p>Les morceaux partent chacun de leur côté. \(G\) continue sa parabole comme si de rien n’était : l’explosion est une force <b>intérieure</b>.</p>
+</div>
+<aside><div><b>La méthode</b>Choisis le système pour que les forces inconnues deviennent <b>intérieures</b>.</div><div><b class="is-trap">Piège</b>La trajectoire de \(G\) change dès qu’un morceau touche le sol : une force extérieure apparaît.</div></aside>
+</section>
+
+<section data-title="4. Système isolé">
+<div>
+<h2>4. Les systèmes isolés et les chocs</h2>
+<p>Si les forces extérieures ont une somme nulle, la quantité de mouvement totale <b>ne change pas</b> :</p>
+<div class="co-key">\[\sum m_i\vec v_i\text{ (avant)}=\sum m_i\vec v_i\text{ (après)}\]</div>
+<p>Pendant un choc ou une explosion, les forces intérieures sont énormes et très brèves. On néglige le poids : la conservation est vraie juste avant et juste après.</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Choc</th><th>Ce qui se conserve</th></tr></thead><tbody>
+<tr><td><b>Élastique</b></td><td>\(\vec P\) <b>et</b> l’énergie cinétique</td></tr>
+<tr><td><b>Inélastique</b></td><td>\(\vec P\) seulement</td></tr>
+<tr><td><b>Mou</b> : les objets restent collés</td><td>\(\vec P\) seulement. C’est là qu’on perd le plus d’énergie</td></tr>
+</tbody></table></div>
+<p>Le <b>recul</b> est le même phénomène. Au départ, tout est immobile : \({\vec P=\vec0}\). Après, les deux morceaux partent en sens opposés, avec \({m_1v_1=m_2v_2}\).</p>
+</div>
+<aside><div><b>Une fusée</b>Elle éjecte du gaz vers l’arrière, elle part vers l’avant. Elle n’a pas besoin d’air pour s’appuyer.</div><div><b class="is-trap">Piège</b>Ne conserve jamais l’énergie dans un choc si l’énoncé ne dit pas « élastique ».</div></aside>
+</section>
+
+<section data-title="5. Barycentrique">
+<div>
+<h2>5. Le référentiel barycentrique</h2>
+<p>Le <b>référentiel barycentrique</b> \(\mathcal R^*\) suit \(G\), avec des axes qui gardent leur direction : il est en translation. On note \(\vec v_i^{\,*}\) les vitesses vues de là :</p>
+<div class="co-key">\[\vec v_i=\vec v_i^{\,*}+\vec v_G\]\[\vec P^*=\vec0\]</div>
+<p>Dans \(\mathcal R^*\), la quantité de mouvement totale est toujours nulle. Avec deux points, ils ont donc des quantités de mouvement opposées à chaque instant : leur mouvement devient symétrique et simple.</p>
+</div>
+<aside><div><b>Galiléen ?</b>\(\mathcal R^*\) est galiléen seulement si \(G\) va en ligne droite à vitesse constante, donc si le système est isolé.</div></aside>
+</section>
+
+<section data-title="6. Énergie, moment">
+<div>
+<h2>6. L’énergie et le moment cinétiques</h2>
+<p>On sépare le mouvement <b>d’ensemble</b> et le mouvement <b>autour de \(G\)</b> :</p>
+<div class="co-key">\[E_c=\frac12Mv_G^2+E_c^*\]\[\vec L_O=\overrightarrow{OG}\wedge M\vec v_G+\vec L^*\]</div>
+<p>\(E_c^*\) et \(\vec L^*\) sont les <b>éléments cinétiques barycentriques</b>. \(\vec L^*\) a une propriété pratique : il ne dépend pas du point où on le calcule.</p>
+<details><summary>Voir la démonstration pour l’énergie</summary><p>\(E_c=\sum\tfrac12m_i(\vec v_G+\vec v_i^{\,*})^2=\tfrac12Mv_G^2+\vec v_G\cdot\sum m_i\vec v_i^{\,*}+\sum\tfrac12m_iv_i^{*2}\).</p><p>Le terme du milieu est \({\vec v_G\cdot\vec P^*=0}\).</p></details>
+</div>
+<aside><div><b>Dans un choc mou</b>C’est \(E_c^*\) qui est perdue. \(\tfrac12Mv_G^2\) reste.</div></aside>
+</section>
+
+<section data-title="7. Moment cinétique">
+<div>
+<h2>7. Le théorème du moment cinétique</h2>
+<p>Les forces intérieures ont aussi un moment total nul. Dans un référentiel galiléen :</p>
+<div class="co-key">\[\frac{d\vec L_O}{dt}=\sum\vec{\mathcal M}_O(\vec F_{\mathrm{ext}})\]\[\frac{dL_\Delta}{dt}=\sum\mathcal M_\Delta(\vec F_{\mathrm{ext}})\]</div>
+<p>\(O\) est un point <b>fixe</b>, \(\Delta\) un axe <b>fixe</b>. Une exception très utile : le théorème marche aussi en \(G\), <b>même si \(G\) bouge</b>.</p>
+<div class="co-key">\[\frac{d\vec L^*}{dt}=\sum\vec{\mathcal M}_G(\vec F_{\mathrm{ext}})\]</div>
+<p>Le poids s’applique en \(G\), donc son moment en \(G\) est nul. Un plongeur en l’air garde le même \(\vec L^*\) : en se groupant, il tourne plus vite.</p>
+</div>
+<aside><div><b>Deux théorèmes</b>Centre de masse : où va l’objet. Moment en \(G\) : comment il tourne.</div></aside>
+</section>
+
+<section data-title="La méthode">
+<div>
+<h2>La méthode pour un système</h2>
+<ol><li><b>Le système.</b> Fais la liste de ce qu’il contient.</li><li><b>Les forces extérieures</b>, seulement elles.</li><li><b>Isolé, ou choc très bref ?</b> \(\vec P\) se conserve.</li><li><b>Sinon</b>, le théorème du centre de masse.</li><li><b>Énergie ?</b> Attention : les forces intérieures peuvent travailler.</li></ol>
+</div>
+<aside><div><b>Le contrôle</b>Dans \(\mathcal R^*\), la somme des \(m_i\vec v_i^{\,*}\) doit faire zéro.</div></aside>
+</section>
+
+</div>
+
+<div data-course-panel="summary">
+<div class="co-bar"><div><h2>La fiche</h2><p>Cache les formules, <span class="co-nowrap">dis-les</span> de tête, puis vérifie.</p></div><button type="button" class="in-button" data-course-hide>Tout cacher</button></div>
+<div class="co-rows">
+<div><div><b>Centre de masse</b><small>La définition</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({M\,\overrightarrow{OG}=\sum m_i\,\overrightarrow{OM_i}}\)</span></button></div>
+<div><div><b>Deux points</b><small>Distances à \(G\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({m_1\,GM_1=m_2\,GM_2}\)</span></button></div>
+<div><div><b>Quantité de mouvement</b><small>Tout le système</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\vec P=M\,\vec v_G}\)</span></button></div>
+<div><div><b>Théorème du centre de masse</b><small>Référentiel galiléen</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({M\,\vec a_G=\sum\vec F_{\mathrm{ext}}}\)</span></button></div>
+<div><div><b>Système isolé</b><small>Ce qui se conserve</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\vec P=}\) constante</span></button></div>
+<div><div><b>Choc élastique</b><small>Ce qui se conserve</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\vec P\) et \(E_c\)</span></button></div>
+<div><div><b>Choc mou</b><small>Ce qui se conserve</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\vec P\) seulement</span></button></div>
+<div><div><b>Référentiel barycentrique</b><small>Sa propriété</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\vec P^*=\vec0}\)</span></button></div>
+<div><div><b>Énergie cinétique</b><small>Ensemble et autour de \(G\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({E_c=\dfrac12Mv_G^2+E_c^*}\)</span></button></div>
+<div><div><b>Moment cinétique</b><small>Ensemble et autour de \(G\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\vec L_O=\overrightarrow{OG}\wedge M\vec v_G+\vec L^*}\)</span></button></div>
+<div><div><b>Théorème du moment en \(G\)</b><small>Même si \(G\) bouge</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\dfrac{d\vec L^*}{dt}=\sum\vec{\mathcal M}_G(\vec F_{\mathrm{ext}})}\)</span></button></div>
+</div>
+<p class="co-traps"><b>Les 3 pièges.</b> Les forces intérieures s’annulent dans \(\vec P\), pas dans l’énergie. \(E_c\) n’est pas \(\tfrac12Mv_G^2\). Un choc n’est élastique que si on te le dit.</p>
+</div>
+
+<div data-course-panel="easy">
+<h2>Exercices faciles</h2><p class="co-muted">Cherche d’abord seul. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>1. Autour de quoi tourne la Lune ?</h3>
+<p>La Terre (\({5{,}97\times10^{24}\ \mathrm{kg}}\)) et la Lune (\({7{,}35\times10^{22}\ \mathrm{kg}}\)) sont séparées de \({3{,}84\times10^8\ \mathrm m}\).</p>
+<ol><li>Où est le centre de masse du système ?</li><li><span class="co-nowrap">Est-il</span> à l’intérieur de la Terre ? (rayon 6370 km)</li><li>Que fait la Terre pendant que la Lune tourne ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Distance entre la Terre et \(G\) : \({\dfrac{m_L}{m_T+m_L}\,d}\).</p></details>
+<details><summary>Correction</summary><ol><li>À \({4{,}7\times10^6\ \mathrm m}\) du centre de la Terre.</li><li>Oui, à 1700 km sous le sol.</li><li>Elle tourne aussi autour de \(G\), en un mois : elle oscille un peu.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>2. Le recul du fusil</h3>
+<p>Un fusil de 4,0 kg tire une balle de 8,0 g à \({800\ \mathrm{m\cdot s^{-1}}}\).</p>
+<ol><li>Calcule la vitesse de recul du fusil.</li><li>Calcule l’énergie cinétique de la balle, puis celle du fusil.</li><li>Pourquoi le tireur <span class="co-nowrap">n’est-il</span> pas blessé par le fusil ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Avant le tir, la quantité de mouvement totale est nulle.</p></details>
+<details><summary>Correction</summary><ol><li>\(V=\dfrac{0{,}0080\times800}{4{,}0}=1{,}6\ \mathrm{m\cdot s^{-1}}\).</li><li>2560 J et 5,1 J.</li><li>Même quantité de mouvement, mais 500 fois moins d’énergie.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>3. Un accident</h3>
+<p>Une voiture de 1200 kg roule à \({15\ \mathrm{m\cdot s^{-1}}}\). Elle percute une voiture de 800 kg à l’arrêt. Elles restent accrochées.</p>
+<ol><li>Calcule leur vitesse juste après le choc.</li><li>Calcule l’énergie cinétique perdue.</li><li>Où <span class="co-nowrap">est-elle</span> passée ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Pendant le choc, les frottements du sol sont négligeables.</p></details>
+<details><summary>Correction</summary><ol><li>\({\dfrac{1200\times15}{2000}=9{,}0\ \mathrm{m\cdot s^{-1}}}\).</li><li>\({135-81=54\ \mathrm{kJ}}\), soit 40 %.</li><li>Dans la tôle pliée, la chaleur et le bruit.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>4. Marcher dans une barque</h3>
+<p>Une barque de 140 kg flotte, immobile, sans frottement avec l’eau. Un homme de 70 kg marche de 4,0 m vers l’avant, par rapport à la barque.</p>
+<ol><li>Pourquoi \(G\) ne <span class="co-nowrap">bouge-t-il</span> pas ?</li><li>De combien recule la barque ?</li><li>De combien avance l’homme par rapport à la berge ?</li><li>L’homme s’arrête. Que fait la barque ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Si la barque recule de \(d\), l’homme avance de \({4{,}0-d}\).</p></details>
+<details><summary>Correction</summary><ol><li>Poids et poussée de l’eau se compensent. \(G\) était immobile, il le reste.</li><li>\({70(4{,}0-d)=140\,d}\), donc \({d=1{,}3\ \mathrm m}\).</li><li>2,7 m.</li><li>Elle s’arrête aussi : \(\vec P\) reste nulle.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>5. Deux façons de compter</h3>
+<p>Sur un axe, une masse de 2,0 kg va à \({+3{,}0\ \mathrm{m\cdot s^{-1}}}\), et une masse de 1,0 kg à \({-3{,}0\ \mathrm{m\cdot s^{-1}}}\).</p>
+<ol><li>Calcule \(v_G\).</li><li>Calcule l’énergie cinétique totale directement.</li><li>Calcule les vitesses dans \(\mathcal R^*\). Vérifie que \({P^*=0}\).</li><li>Calcule \(E_c^*\) et vérifie la formule.</li></ol></div>
+<div><details><summary>Indice</summary><p>\({v_i^*=v_i-v_G}\).</p></details>
+<details><summary>Correction</summary><ol><li>\(v_G=\dfrac{6{,}0-3{,}0}{3{,}0}=1{,}0\ \mathrm{m\cdot s^{-1}}\).</li><li>\({9{,}0+4{,}5=13{,}5\ \mathrm J}\).</li><li>\({+2{,}0}\) et \({-4{,}0\ \mathrm{m\cdot s^{-1}}}\) : \(2{,}0\times2{,}0-1{,}0\times4{,}0=0\).</li><li>\(E_c^*=4{,}0+8{,}0=12\ \mathrm J\), et \(\tfrac12\times3{,}0\times1{,}0^2=1{,}5\ \mathrm J\). Total : 13,5 J.</li></ol></details></div></article>
+
+</div>
+
+<div data-course-panel="advanced">
+<h2>Exercices avancés</h2><p class="co-muted">Les mêmes idées, avec plus d’étapes. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>6. Mesurer la vitesse d’une balle</h3>
+<p>Une balle de 10 g entre dans un bloc de bois de 2,0 kg, suspendu à de longs fils, et y reste. Le bloc monte de 12 cm.</p>
+<div class="co-fig is-plain"><svg viewBox="0 0 420 250" role="img" aria-label="Balle qui entre dans un bloc suspendu, qui monte ensuite de h"><path class="w" d="M150 26H370"/><path class="ax" d="M160 26l-9 -9M174 26l-9 -9M188 26l-9 -9M202 26l-9 -9M216 26l-9 -9M230 26l-9 -9M244 26l-9 -9M258 26l-9 -9M272 26l-9 -9M286 26l-9 -9M300 26l-9 -9M314 26l-9 -9M328 26l-9 -9M342 26l-9 -9M356 26l-9 -9M370 26l-9 -9"/><path class="w" d="M190 26V150M250 26V150"/><rect x="176" y="150" width="88" height="50" rx="5" fill="#E9EDF5" stroke="#121E35" stroke-width="2"/><path class="dash" d="M270 26L326 124M330 26L386 124"/><rect x="312" y="124" width="88" height="50" rx="5" class="dash" style="fill:none"/><circle cx="50" cy="175" r="6" fill="#121E35"/><path class="v" d="M58 175L118 175" style="stroke:#2451C6;stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(118 175) rotate(90)" style="stroke:#2451C6;stroke-width:2.6"/><text class="it" x="78" y="162" font-size="20" style="fill:#2451C6">v</text><path d="M78 147.6h12.4m-4 -3l4 3l-4 3" fill="none" style="stroke:#2451C6;stroke-width:1.4"/><text class="it" x="42" y="206" font-size="20">m</text><text class="it" x="210" y="182" font-size="20">M</text><path class="dash" d="M176 200H300M312 174H300"/><path class="ax" d="M296 176V198"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(296 174) rotate(0)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(296 200) rotate(180)"/><text class="it" x="276" y="194" font-size="20">h</text><text class="sm" x="176" y="232">juste avant</text><text class="sm" x="312" y="206">au plus haut</text></svg></div>
+<ol><li>Pourquoi <span class="co-nowrap">faut-il</span> deux étapes, avec deux lois différentes ?</li><li>Calcule la vitesse du bloc juste après le choc.</li><li>Calcule la vitesse de la balle.</li><li>Quelle fraction de l’énergie est perdue dans le choc ?</li><li>Un élève écrit \({\tfrac12mv^2=(m+M)gh}\). Quelle vitesse <span class="co-nowrap">trouve-t-il</span> ? Quelle est son erreur ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Le choc : \(\vec P\) se conserve, pas l’énergie. La montée : l’énergie se conserve, pas \(\vec P\).</p></details>
+<details><summary>Correction</summary><ol><li>Pendant le choc, il y a des frottements intérieurs. Pendant la montée, les fils et le poids sont des forces extérieures.</li><li>\({V=\sqrt{2gh}=1{,}5\ \mathrm{m\cdot s^{-1}}}\).</li><li>\(v=\dfrac{m+M}{m}V=3{,}1\times10^2\ \mathrm{m\cdot s^{-1}}\).</li><li>De 475 J à 2,4 J : 99,5 % sont perdus.</li><li>\({22\ \mathrm{m\cdot s^{-1}}}\). Il a conservé l’énergie dans un choc mou.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>7. Ralentir un neutron</h3>
+<p>Un neutron de masse \(m\) et de vitesse \(v\) heurte de face un noyau immobile, de masse \(Am\). Le choc est élastique.</p>
+<ol><li>Écris les deux lois de conservation.</li><li>Montre que le neutron repart avec \({v'=\dfrac{1-A}{1+A}\,v}\).</li><li>Quelle fraction de son énergie <span class="co-nowrap">garde-t-il</span> avec du carbone (\({A=12}\)) ?</li><li>Et avec de l’hydrogène (\({A=1}\)) ? Et avec du plomb (\({A=207}\)) ?</li><li>Un neutron sort d’une fission à 2,0 MeV. Combien de chocs de face sur du carbone <span class="co-nowrap">faut-il</span> pour descendre à 0,025 eV ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Écris \({m(v-v')=AmV}\) et \({m(v^2-v'^2)=AmV^2}\), puis divise.</p></details>
+<details><summary>Correction</summary><ol><li>\({mv=mv'+AmV}\) et \(\tfrac12mv^2=\tfrac12mv'^2+\tfrac12AmV^2\).</li><li>La division donne \({v+v'=V}\). On remplace dans la première.</li><li>\({\left(\dfrac{11}{13}\right)^2=72\ \%}\).</li><li>Hydrogène : 0, il s’arrête net. Plomb : 98 %, il rebondit presque sans perte.</li><li>\(\dfrac{\ln(8{,}0\times10^7)}{-\ln0{,}716}=55\) chocs.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>8. La molécule qui vibre</h3>
+<p>Deux atomes de masses \(m_1\) et \(m_2\) sont liés par un « ressort » de raideur \(k\) et de longueur à vide \(\ell_0\). La molécule est isolée et bouge sur un axe.</p>
+<ol><li>Que <span class="co-nowrap">peut-on</span> dire du mouvement de \(G\) ?</li><li>Écris la deuxième loi pour chaque atome, avec \({\ell=x_2-x_1}\).</li><li>Montre que \({\ddot\ell+\omega^2(\ell-\ell_0)=0}\), avec \({\omega^2=\dfrac k\mu}\) et \({\mu=\dfrac{m_1m_2}{m_1+m_2}}\).</li><li>Pour HCl, \({m_1=1u}\), \({m_2=35u}\), \({k=480\ \mathrm{N\cdot m^{-1}}}\), \({u=1{,}66\times10^{-27}\ \mathrm{kg}}\). Calcule la fréquence.</li><li>Quelle longueur d’onde absorbe cette molécule ? Dans quel domaine ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Calcule \({\ddot x_2-\ddot x_1}\).</p></details>
+<details><summary>Correction</summary><ol><li>Il va en ligne droite à vitesse constante.</li><li>\({m_1\ddot x_1=k(\ell-\ell_0)}\) et \({m_2\ddot x_2=-k(\ell-\ell_0)}\).</li><li>\(\ddot\ell=-k\left(\dfrac{1}{m_1}+\dfrac{1}{m_2}\right)(\ell-\ell_0)\). \(\mu\) est la <b>masse réduite</b>.</li><li>\({\mu=\dfrac{35}{36}u}\) et \(f=\dfrac{1}{2\pi}\sqrt{\dfrac k\mu}=8{,}7\times10^{13}\ \mathrm{Hz}\).</li><li>\({\lambda=\dfrac cf=3{,}5\ \mathrm{\mu m}}\) : l’infrarouge.</li></ol></details></div></article>
+
+</div>

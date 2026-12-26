@@ -1,0 +1,218 @@
+<!-- Puissance et travail d'une force. Théorème de l'énergie cinétique. PCSI, programme officiel de physique, partie 3.3.
+     Texte, formules en LaTeX entre \( \) ou \[ \], figures en SVG. Le reste est fait par /course.js. -->
+<div data-course-panel="course">
+<p data-course-lead>Quelle vitesse en bas du toboggan ? Avec les lois de Newton, il faut connaître chaque virage. Avec l’énergie, seule la hauteur compte. Ce chapitre t’apprend à choisir ce raccourci, et à lire un mouvement entier sur une seule courbe.</p>
+
+<section data-title="1. Puissance, travail">
+<div>
+<h2>1. La puissance et le travail</h2>
+<p>La <b>puissance</b> d’une force dit à quel rythme elle donne de l’énergie au point :</p>
+<div class="co-key">\[\mathcal P=\vec F\cdot\vec v\]</div>
+<p>Le <b>travail</b> est l’énergie donnée en tout, entre A et B :</p>
+<div class="co-key">\[\delta W=\vec F\cdot d\overrightarrow{OM}\]\[W_{AB}=\int_A^B\vec F\cdot d\overrightarrow{OM}\]</div>
+<ul><li>\({W>0}\) : la force aide, elle est <b>motrice</b>.</li><li>\(W&lt;0\) : elle freine, elle est <b>résistante</b>.</li><li>\({W=0}\) : elle est perpendiculaire au mouvement. C’est le cas de la réaction normale et de la tension d’un pendule.</li></ul>
+<p>Pour une force <b>constante</b>, \({W_{AB}=\vec F\cdot\overrightarrow{AB}}\) : le chemin ne compte pas.</p>
+</div>
+<aside><div><b>Unités</b>La puissance est en watts, le travail en joules. \({1\ \mathrm{kWh}=3{,}6\times10^6\ \mathrm J}\).</div><div><b class="is-trap">Piège</b>La puissance dépend du référentiel, car la vitesse en dépend.</div></aside>
+</section>
+
+<section data-title="2. L'énergie cinétique">
+<div>
+<h2>2. Le théorème de l’énergie cinétique</h2>
+<div class="co-key">\[E_c=\frac12mv^2\]</div>
+<p>Dans un référentiel galiléen :</p>
+<div class="co-key">\[\frac{dE_c}{dt}=\sum\mathcal P\]\[\Delta E_c=\sum W_{AB}\]</div>
+<p>La première forme est le théorème de la <b>puissance</b> cinétique. La seconde est le théorème de l’<b>énergie</b> cinétique.</p>
+<details><summary>Voir la démonstration</summary><p>On multiplie la deuxième loi par \(\vec v\) : \({m\dfrac{d\vec v}{dt}\cdot\vec v=\sum\vec F\cdot\vec v}\).</p><p>Le premier membre est la dérivée de \({\frac12m\,\vec v\cdot\vec v=E_c}\).</p><p>On intègre entre A et B pour la seconde forme.</p></details>
+</div>
+<aside><div><b>Quand l’utiliser ?</b>On connaît deux positions, on cherche une vitesse, et le temps n’intéresse personne.</div><div><b class="is-trap">Piège</b>Toutes les forces comptent dans la somme, conservatives ou non.</div></aside>
+</section>
+
+<section data-title="3. L'énergie potentielle">
+<div>
+<h2>3. Les forces conservatives</h2>
+<p>Une force est <b>conservative</b> si son travail ne dépend pas du chemin. On peut alors le ranger dans une <b>énergie potentielle</b> :</p>
+<div class="co-key">\[\delta W=-dE_p\]\[\vec F=-\overrightarrow{\mathrm{grad}}\,E_p\]</div>
+<p>À une dimension, \({F_x=-\dfrac{dE_p}{dx}}\) : la force pousse vers les énergies potentielles <b>basses</b>.</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Force</th><th>Énergie potentielle</th><th>À savoir</th></tr></thead><tbody>
+<tr><td><b>Poids</b>, \(g\) constant</td><td>\({E_p=mgz}\)</td><td>Axe \(z\) vers le haut</td></tr>
+<tr><td><b>Ressort</b></td><td>\({E_p=\tfrac12k(\ell-\ell_0)^2}\)</td><td>Toujours positive</td></tr>
+<tr><td><b>Gravitation</b></td><td>\({E_p=-G\dfrac{m_1m_2}{r}}\)</td><td>Nulle à l’infini</td></tr>
+<tr><td><b>Coulomb</b></td><td>\({E_p=\dfrac{q_1q_2}{4\pi\varepsilon_0\,r}}\)</td><td>Positive si les charges se repoussent</td></tr>
+</tbody></table></div>
+<p>Le frottement n’est <b>pas</b> conservatif : plus le chemin est long, plus il prend d’énergie.</p>
+<details><summary>Retrouver celle du ressort</summary><p>\(\delta W=-k(\ell-\ell_0)\,d\ell=-d\left[\tfrac12k(\ell-\ell_0)^2\right]\).</p><p>Donc \({E_p=\tfrac12k(\ell-\ell_0)^2}\), plus une constante qu’on prend nulle.</p></details>
+</div>
+<aside><div><b>La constante</b>\(E_p\) est définie à une constante près. Choisis où elle est nulle, et <span class="co-nowrap">dis-le</span>.</div><div><b class="is-trap">Piège</b>Avec un axe \(z\) vers le <b>bas</b>, c’est \({E_p=-mgz}\).</div></aside>
+</section>
+
+<section data-title="4. L'énergie mécanique">
+<div>
+<h2>4. L’énergie mécanique</h2>
+<div class="co-key">\[E_m=E_c+E_p\]</div>
+<p>Seules les forces <b>non conservatives</b> la changent :</p>
+<div class="co-key">\[\Delta E_m=\sum W_{\mathrm{nc}}\]</div>
+<p>Si elles ne travaillent pas, \(E_m\) est constante. C’est une <b>intégrale première</b> du mouvement : une équation où l’accélération a disparu.</p>
+<h3>Trouver l’équation du mouvement</h3>
+<p>Écris \(E_m\) avec la coordonnée et sa dérivée, puis dérive. Pour le pendule : \(E_m=\tfrac12m\ell^2\dot\theta^2+mg\ell(1-\cos\theta)\). \({\dfrac{dE_m}{dt}=0}\) donne :</p>
+<p>\[m\ell^2\dot\theta\,\ddot\theta+mg\ell\,\dot\theta\sin\theta=0\]</p>
+<p>On simplifie par \(\dot\theta\) : \({\ddot\theta+\dfrac g\ell\sin\theta=0}\). Une ligne, sans projeter une seule force.</p>
+</div>
+<aside><div><b>À retenir</b>Un seul degré de liberté et pas de frottement : pense tout de suite à l’énergie.</div><div><b class="is-trap">Piège</b>Ne compte pas le poids deux fois : soit dans \(E_p\), soit dans \(W\).</div></aside>
+</section>
+
+<section data-title="5. Lire une courbe">
+<div>
+<h2>5. Tout lire sur une courbe d’énergie potentielle</h2>
+<p>Comme \({E_c\ge0}\), le point ne peut aller que là où \({E_p(x)\le E_m}\). On trace \(E_p(x)\) et une ligne horizontale à la hauteur \(E_m\). Là où elles se croisent, la vitesse est nulle : le point fait demi-tour.</p>
+<p>Voici une piste de montagnes russes, sans frottement. On lâche le wagon à gauche, sans vitesse, à la hauteur \(h\). La bosse fait 4 m.</p>
+<div class="co-fig co-lab" data-lab="bosse">
+<div class="co-row"><label for="coBosse"><b>Hauteur de départ :</b></label><output for="coBosse"></output></div>
+<div class="co-row"><input id="coBosse" type="range" min="1" max="7" step="0.5" value="3"></div>
+<div><svg data-plot="track" viewBox="0 0 420 300" role="img" aria-label="Piste avec deux creux et une bosse, et niveau d’énergie du wagon"></svg><p>En pointillés, l’énergie mécanique. En couleur, la zone accessible</p></div>
+<div><svg data-plot="phase" viewBox="0 0 300 300" role="img" aria-label="Portrait de phase : vitesse du wagon en fonction de sa position"></svg><p>La vitesse selon la position</p></div>
+<div class="co-row is-picks"><button type="button" data-q="3">3 m</button><button type="button" data-q="4">4 m</button><button type="button" data-q="6">6 m</button></div>
+</div>
+<ul><li>\(E_m\) sous la bosse : le wagon est piégé. C’est un <b>état lié</b>.</li><li>\(E_m\) <span class="co-nowrap">au-dessus</span> : il franchit la <b>barrière de potentiel</b>.</li></ul>
+</div>
+<aside><div><b>L’énergie minimale</b>Pour passer une barrière, il faut \(E_m\) plus grande que son sommet, \(E_{p,max}\).</div><div><b>État de diffusion</b>Si le point peut partir à l’infini, on dit qu’il n’est pas lié.</div></aside>
+</section>
+
+<section data-title="6. L'équilibre">
+<div>
+<h2>6. Les positions d’équilibre</h2>
+<p>Au repos, la force est nulle : la courbe \(E_p\) a une tangente horizontale.</p>
+<div class="co-key">\[\left(\frac{dE_p}{dx}\right)_{x_0}=0\]</div>
+<div class="co-fig"><svg viewBox="0 0 420 220" role="img" aria-label="Énergie potentielle avec un creux, équilibre stable, et une bosse, équilibre instable"><path class="ax" d="M34 14V190H404"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(34 12) rotate(0)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(406 190) rotate(90)"/><text class="it" x="44" y="26" font-size="20">E<tspan font-size="70%" dy="5">p</tspan></text><text class="it" x="388" y="214" font-size="20">x</text><path class="curve" d="M50.0 92.3L53.4 94.9L56.8 97.5L60.2 100.2L63.6 102.8L67.0 105.4L70.4 108.0L73.8 110.6L77.2 113.1L80.6 115.7L84.0 118.1L87.4 120.5L90.8 122.9L94.2 125.2L97.6 127.4L101.0 129.5L104.4 131.5L107.8 133.4L111.2 135.3L114.6 137.0L118.0 138.6L121.4 140.1L124.8 141.5L128.2 142.8L131.6 143.9L135.0 144.9L138.4 145.8L141.8 146.5L145.2 147.1L148.6 147.5L152.0 147.8L155.4 148.0L158.8 148.0L162.2 147.9L165.6 147.6L169.0 147.2L172.4 146.6L175.8 145.9L179.2 145.1L182.6 144.1L186.0 143.0L189.4 141.7L192.8 140.4L196.2 138.9L199.6 137.3L203.0 135.6L206.4 133.8L209.8 131.8L213.2 129.8L216.6 127.7L220.0 125.5L223.4 123.3L226.8 120.9L230.2 118.5L233.6 116.1L237.0 113.6L240.4 111.0L243.8 108.5L247.2 105.9L250.6 103.2L254.0 100.6L257.4 98.0L260.8 95.3L264.2 92.7L267.6 90.1L271.0 87.6L274.4 85.1L277.8 82.6L281.2 80.2L284.6 77.8L288.0 75.5L291.4 73.3L294.8 71.1L298.2 69.1L301.6 67.1L305.0 65.2L308.4 63.5L311.8 61.8L315.2 60.3L318.6 58.9L322.0 57.6L325.4 56.4L328.8 55.4L332.2 54.5L335.6 53.7L339.0 53.1L342.4 52.6L345.8 52.3L349.2 52.1L352.6 52.0L356.0 52.1L359.4 52.3L362.8 52.7L366.2 53.2L369.6 53.9L373.0 54.7L376.4 55.6L379.8 56.7L383.2 57.9L386.6 59.2L390.0 60.7"/><path class="dash" d="M117.4 148H197.4M312.2 52H392.2"/><circle cx="157.4" cy="135" r="9" fill="#121E35"/><circle cx="352.2" cy="39" r="9" fill="#121E35"/><text class="sm vt" x="157.4" y="176" text-anchor="middle" font-weight="700">stable</text><text class="sm" x="352.2" y="84" text-anchor="middle" font-weight="700" style="fill:#2451C6">instable</text></svg></div>
+<ul><li><b>Creux</b>, \({\dfrac{d^2E_p}{dx^2}>0}\) : équilibre <b>stable</b>. Si on l’écarte, le point revient.</li><li><b>Bosse</b>, \(\dfrac{d^2E_p}{dx^2}&lt;0\) : équilibre <b>instable</b>. Il s’en va.</li></ul>
+</div>
+<aside><div><b>L’image</b>Une bille au fond d’un bol, et une bille sur un ballon.</div></aside>
+</section>
+
+<section data-title="7. Petits mouvements">
+<div>
+<h2>7. Autour d’un équilibre stable</h2>
+<p>Près du fond, tout creux ressemble à une parabole. La force ressemble donc à celle d’un ressort de raideur \({k_{\mathrm{eq}}=E_p''(x_0)}\) :</p>
+<div class="co-key">\[\omega_0=\sqrt{\frac{E_p''(x_0)}{m}}\]</div>
+<details><summary>Voir la démonstration</summary><p>Près de \(x_0\) : \(E_p(x)\approx E_p(x_0)+\tfrac12E_p''(x_0)(x-x_0)^2\), car la dérivée première est nulle.</p><p>Donc \(F=-E_p''(x_0)(x-x_0)\).</p><p>\({m\ddot X+E_p''(x_0)X=0}\), avec \({X=x-x_0}\).</p></details>
+<p>C’est pour ça que l’oscillateur harmonique est partout : un pendule, une molécule, un pont.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Si la coordonnée est un angle, ce n’est pas \(m\) au dénominateur. Repars de \(E_m\) : pour le pendule, c’est \(m\ell^2\).</div></aside>
+</section>
+
+<section data-title="8. Avec Python">
+<div>
+<h2>8. Le pendule aux grands angles, en Python</h2>
+<p>\({\ddot\theta+\omega_0^2\sin\theta=0}\) n’a pas de solution simple. On avance pas à pas, avec deux inconnues, \(\theta\) et \(\dot\theta\) :</p>
+<pre><code>import numpy as np
+import matplotlib.pyplot as plt
+
+w0 = 2*np.pi   # T0 = 1 s
+dt, N = 1e-4, 30000
+th = np.zeros(N+1)
+om = np.zeros(N+1)
+th[0] = np.radians(90)
+for i in range(N):
+    a = -w0**2 * np.sin(th[i])
+    om[i+1] = om[i] + a*dt
+    th[i+1] = th[i] + om[i+1]*dt
+
+t = dt * np.arange(N+1)
+plt.plot(t, np.degrees(th))
+plt.xlabel("t (s)")
+plt.ylabel("angle (degrés)")
+plt.show()</code></pre>
+<p>On a choisi \(\omega_0\) pour avoir une période de 1 s aux petits angles. Lâché à 90°, le pendule met 1,18 s. La période dépend de l’amplitude.</p>
+</div>
+<aside><div><b>L’astuce</b>On calcule la nouvelle vitesse, puis on s’en sert <b>tout de suite</b> pour l’angle. Avec Euler simple, l’énergie grandirait à chaque tour.</div></aside>
+</section>
+
+<section data-title="La méthode">
+<div>
+<h2>La méthode énergétique</h2>
+<ol><li><b>Le système, le référentiel, les forces.</b> Lesquelles travaillent ?</li><li><b>L’énergie potentielle</b> de chaque force conservative, avec son zéro.</li><li><b>\(E_m\)</b> au départ et à l’arrivée.</li><li><b>\({\Delta E_m=W_{\mathrm{nc}}}\).</b> Sans frottement, \(E_m\) est constante.</li><li><b>Dérive</b> \(E_m\) si on te demande l’équation du mouvement.</li></ol>
+</div>
+<aside><div><b>Sa limite</b>L’énergie ne donne qu’<b>une</b> équation. Pour une tension ou une réaction, il faut encore la deuxième loi.</div></aside>
+</section>
+
+</div>
+
+<div data-course-panel="summary">
+<div class="co-bar"><div><h2>La fiche</h2><p>Cache les formules, <span class="co-nowrap">dis-les</span> de tête, puis vérifie.</p></div><button type="button" class="in-button" data-course-hide>Tout cacher</button></div>
+<div class="co-rows">
+<div><div><b>Puissance d’une force</b><small>À chaque instant</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\mathcal P=\vec F\cdot\vec v}\)</span></button></div>
+<div><div><b>Travail élémentaire</b><small>Un petit déplacement</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\delta W=\vec F\cdot d\overrightarrow{OM}}\)</span></button></div>
+<div><div><b>Énergie cinétique</b><small>Point matériel</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({E_c=\dfrac12mv^2}\)</span></button></div>
+<div><div><b>Théorème de l’énergie cinétique</b><small>Toutes les forces</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\Delta E_c=\sum W_{AB}}\)</span></button></div>
+<div><div><b>Théorème de la puissance cinétique</b><small>Toutes les forces</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\dfrac{dE_c}{dt}=\sum\mathcal P}\)</span></button></div>
+<div><div><b>Force conservative</b><small>Le lien avec \(E_p\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\vec F=-\overrightarrow{\mathrm{grad}}\,E_p}\)</span></button></div>
+<div><div><b>Pesanteur</b><small>Axe vers le haut</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({E_p=mgz}\)</span></button></div>
+<div><div><b>Ressort</b><small>Allongement \({\ell-\ell_0}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({E_p=\dfrac12k(\ell-\ell_0)^2}\)</span></button></div>
+<div><div><b>Gravitation</b><small>Nulle à l’infini</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({E_p=-G\dfrac{m_1m_2}{r}}\)</span></button></div>
+<div><div><b>Énergie mécanique</b><small>Sa variation</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\Delta E_m=\sum W_{\mathrm{nc}}}\)</span></button></div>
+<div><div><b>Équilibre</b><small>Condition</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\dfrac{dE_p}{dx}=0}\)</span></button></div>
+<div><div><b>Équilibre stable</b><small>Un creux</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\dfrac{d^2E_p}{dx^2}>0}\)</span></button></div>
+<div><div><b>Petites oscillations</b><small>Autour d’un creux</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\omega_0=\sqrt{\dfrac{E_p''(x_0)}{m}}}\)</span></button></div>
+</div>
+<p class="co-traps"><b>Les 3 pièges.</b> Ne compte pas le poids deux fois. Avec un axe vers le bas, \({E_p=-mgz}\). L’énergie ne donne ni la tension ni la réaction.</p>
+</div>
+
+<div data-course-panel="easy">
+<h2>Exercices faciles</h2><p class="co-muted">Cherche d’abord seul. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>1. Le toboggan</h3>
+<p>Un élève de 60 kg descend un toboggan de 5,0 m de haut, sans vitesse au départ.</p>
+<ol><li>Quelle serait sa vitesse en bas sans frottement ?</li><li>En réalité, il arrive à \({8{,}0\ \mathrm{m\cdot s^{-1}}}\). Combien d’énergie a été perdue ?</li><li>Le toboggan fait 12 m de long. Quelle est la force de frottement moyenne ?</li></ol></div>
+<div><details><summary>Indice</summary><p>\({\Delta E_m=W_{\mathrm{nc}}}\), et le frottement travaille sur toute la longueur.</p></details>
+<details><summary>Correction</summary><ol><li>\({v=\sqrt{2gh}=9{,}9\ \mathrm{m\cdot s^{-1}}}\).</li><li>\(mgh-\tfrac12mv^2=2940-1920=1{,}0\times10^3\ \mathrm J\).</li><li>\({\dfrac{1020}{12}=85\ \mathrm N}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>2. La puissance d’une voiture</h3>
+<p>Une voiture de 1200 kg passe de 0 à 100 km/h en 10 s.</p>
+<ol><li>Calcule l’énergie cinétique gagnée.</li><li>Calcule la puissance moyenne, sans frottement.</li><li>À 120 km/h constants, l’air et la route opposent 600 N. Quelle puissance fournit le moteur ?</li></ol></div>
+<div><details><summary>Indice</summary><p>\({100\ \mathrm{km/h}=27{,}8\ \mathrm{m\cdot s^{-1}}}\). À vitesse constante, la force motrice compense les frottements.</p></details>
+<details><summary>Correction</summary><ol><li>\(\tfrac12\times1200\times27{,}8^2=4{,}6\times10^5\ \mathrm J\).</li><li>46 kW.</li><li>\(\mathcal P=Fv=600\times33{,}3=20\ \mathrm{kW}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>3. Le pistolet à ressort</h3>
+<p>Un ressort de raideur \({k=400\ \mathrm{N\cdot m^{-1}}}\) est comprimé de 5,0 cm. Il lance une bille de 20 g vers le haut. On néglige les frottements.</p>
+<ol><li>Quelle énergie est stockée dans le ressort ?</li><li>À quelle vitesse part la bille ?</li><li>À quelle hauteur <span class="co-nowrap">monte-t-elle</span> ?</li></ol></div>
+<div><details><summary>Indice</summary><p>L’énergie passe du ressort à la vitesse, puis à la hauteur. On peut négliger le poids sur les 5 cm.</p></details>
+<details><summary>Correction</summary><ol><li>\({\tfrac12kx^2=0{,}50\ \mathrm J}\).</li><li>\(v=\sqrt{\dfrac{2\times0{,}50}{0{,}020}}=7{,}1\ \mathrm{m\cdot s^{-1}}\).</li><li>\(h=\dfrac{0{,}50}{0{,}020\times9{,}8}=2{,}6\ \mathrm m\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>4. Le looping</h3>
+<p>Un wagon part sans vitesse d’une hauteur \(h\), puis entre dans un looping de rayon \({R=4{,}0\ \mathrm m}\). Pas de frottement.</p>
+<div class="co-fig is-plain"><svg viewBox="0 0 420 230" role="img" aria-label="Piste avec une descente de hauteur h suivie d’un looping de rayon R"><path class="w" d="M20.0 30.0L24.2 30.1L28.3 30.5L32.5 31.0L36.7 31.9L40.8 32.9L45.0 34.2L49.2 35.6L53.3 37.3L57.5 39.3L61.7 41.4L65.8 43.7L70.0 46.2L74.2 48.9L78.3 51.8L82.5 54.9L86.7 58.1L90.8 61.5L95.0 65.0L99.2 68.7L103.3 72.5L107.5 76.4L111.7 80.4L115.8 84.5L120.0 88.7L124.2 93.0L128.3 97.3L132.5 101.7L136.7 106.1L140.8 110.6L145.0 115.0L149.2 119.4L153.3 123.9L157.5 128.3L161.7 132.7L165.8 137.0L170.0 141.3L174.2 145.5L178.3 149.6L182.5 153.6L186.7 157.5L190.8 161.3L195.0 165.0L199.2 168.5L203.3 171.9L207.5 175.1L211.7 178.2L215.8 181.1L220.0 183.8L224.2 186.3L228.3 188.6L232.5 190.7L236.7 192.7L240.8 194.4L245.0 195.8L249.2 197.1L253.3 198.1L257.5 199.0L261.7 199.5L265.8 199.9L270.0 200.0L300.0 200.0" style="fill:none"/><circle cx="300" cy="138" r="62" class="w" style="fill:none"/><path class="w" d="M300 200H404"/><circle cx="28" cy="22" r="8" fill="var(--tone)"/><circle cx="300" cy="85" r="7" fill="#121E35"/><path class="ax" d="M130 34V196"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(130 32) rotate(0)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(130 198) rotate(180)"/><path class="dash" d="M36 32H124"/><text class="it" x="138" y="84" font-size="20">h</text><path class="ax" d="M300 138L349.6 175.2"/><circle cx="300" cy="138" r="3" fill="#121E35"/><text class="it" x="314" y="136" font-size="20">R</text><path class="v" d="M300 85L300 126" style="stroke:#2451C6;stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(300 126) rotate(180)" style="stroke:#2451C6;stroke-width:2.6"/><text class="it" x="260" y="118" font-size="20" style="fill:#2451C6">mg</text><path d="M260 103.6h24m-4 -3l4 3l-4 3" fill="none" style="stroke:#2451C6;stroke-width:1.4"/></svg></div>
+<ol><li>Exprime \(v^2\) au sommet du looping.</li><li>Au sommet, écris la deuxième loi vers le bas. Trouve la réaction \(R_N\).</li><li>Le wagon ne doit pas décoller du rail. Montre que \({h\ge\dfrac52R}\).</li><li>Calcule la hauteur minimale.</li></ol></div>
+<div><details><summary>Indice</summary><p>Le sommet est à la hauteur \(2R\). Le wagon touche encore le rail si \({R_N\ge0}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({v^2=2g(h-2R)}\).</li><li>\({m\dfrac{v^2}{R}=mg+R_N}\), donc \({R_N=m\left(\dfrac{v^2}{R}-g\right)}\).</li><li>Il faut \({v^2\ge gR}\), donc \({2(h-2R)\ge R}\).</li><li>10 m. Partir de \({2R=8\ \mathrm m}\) ne suffit pas.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>5. Deux creux et une bosse</h3>
+<p>Un point de masse \({m=100\ \mathrm g}\) a l’énergie potentielle \(E_p(x)=a\left(\dfrac{x^4}{4}-\dfrac{b^2x^2}{2}\right)\), avec \({a=8{,}0\ \mathrm{J\cdot m^{-4}}}\) et \({b=0{,}50\ \mathrm m}\).</p>
+<ol><li>Trouve les trois positions d’équilibre.</li><li>Lesquelles sont stables ?</li><li>Quelle énergie <span class="co-nowrap">faut-il</span> pour passer d’un creux à l’autre ?</li><li>Calcule la période des petites oscillations autour de \({x=b}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Dérive deux fois. La barrière est \({E_p(0)-E_p(b)}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({E_p'=ax(x^2-b^2)}\) : \({x=0}\), \({x=b}\) et \({x=-b}\).</li><li>\({E_p''=a(3x^2-b^2)}\). Négative en 0 : instable. Positive en \(\pm b\) : stables.</li><li>\({\dfrac{ab^4}{4}=0{,}13\ \mathrm J}\).</li><li>\(E_p''(b)=2ab^2=4{,}0\ \mathrm{N\cdot m^{-1}}\), donc \({\omega_0=6{,}3\ \mathrm{rad\cdot s^{-1}}}\) et \({T_0=0{,}99\ \mathrm s}\).</li></ol></details></div></article>
+
+</div>
+
+<div data-course-panel="advanced">
+<h2>Exercices avancés</h2><p class="co-muted">Les mêmes idées, avec plus d’étapes. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>6. Le glaçon qui décolle</h3>
+<p>Un glaçon est posé au sommet d’une boule de rayon \({R=50\ \mathrm{cm}}\). Il glisse sans frotter, presque sans vitesse au départ. On repère sa position par l’angle \(\theta\) depuis la verticale.</p>
+<div class="co-fig is-plain"><svg viewBox="0 0 360 220" style="max-width:330px" role="img" aria-label="Glaçon qui glisse sur une boule de rayon R"><path class="w" d="M20.0 190.0L20.4 179.0L21.7 168.1L23.9 157.3L26.9 146.7L30.7 136.4L35.3 126.4L40.6 116.9L46.7 107.7L53.5 99.1L61.0 91.0L69.1 83.5L77.7 76.7L86.9 70.6L96.4 65.3L106.4 60.7L116.7 56.9L127.3 53.9L138.1 51.7L149.0 50.4L160.0 50.0L171.0 50.4L181.9 51.7L192.7 53.9L203.3 56.9L213.6 60.7L223.6 65.3L233.1 70.6L242.3 76.7L250.9 83.5L259.0 91.0L266.5 99.1L273.3 107.7L279.4 116.9L284.7 126.4L289.3 136.4L293.1 146.7L296.1 157.3L298.3 168.1L299.6 179.0L300.0 190.0" style="fill:none;"/><path class="w" d="M10 190H330"/><path class="ax" d="M20 190l-9 9M34 190l-9 9M48 190l-9 9M62 190l-9 9M76 190l-9 9M90 190l-9 9M104 190l-9 9M118 190l-9 9M132 190l-9 9M146 190l-9 9M160 190l-9 9M174 190l-9 9M188 190l-9 9M202 190l-9 9M216 190l-9 9M230 190l-9 9M244 190l-9 9M258 190l-9 9M272 190l-9 9M286 190l-9 9M300 190l-9 9M314 190l-9 9M328 190l-9 9"/><path class="dash" d="M160 190V50"/><path class="dash" d="M160 190L242.8 67.3"/><path class="ax" d="M160.0 138.0L160.8 138.0L161.5 138.0L162.3 138.1L163.1 138.1L163.9 138.1L164.6 138.2L165.4 138.3L166.2 138.4L166.9 138.5L167.7 138.6L168.4 138.7L169.2 138.8L170.0 139.0L170.7 139.1L171.5 139.3L172.2 139.5L173.0 139.6L173.7 139.8L174.5 140.1L175.2 140.3L175.9 140.5L176.7 140.7L177.4 141.0L178.1 141.3L178.8 141.5L179.6 141.8L180.3 142.1L181.0 142.4L181.7 142.7L182.4 143.1L183.1 143.4L183.8 143.8L184.5 144.1L185.1 144.5L185.8 144.9L186.5 145.2L187.1 145.6L187.8 146.0L188.4 146.5L189.1 146.9" style="fill:none;"/><text class="it" x="170" y="126" font-size="20">θ</text><text class="it" x="210" y="150" font-size="20">R</text><path class="v" d="M242.8 67.3L275.2 19.2" style="stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(275.2 19.2) rotate(34)" style="stroke-width:2.6"/><text class="it vt" x="283.2" y="27.2" font-size="20">N</text><path d="M283.2 7.2h12.4m-4 -3l4 3l-4 3" fill="none" style="stroke:var(--tone);stroke-width:1.4"/><path class="v" d="M242.8 67.3L242.8 129.3" style="stroke:#2451C6;stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(242.8 129.3) rotate(180)" style="stroke:#2451C6;stroke-width:2.6"/><text class="it" x="252.8" y="125.3" font-size="20" style="fill:#2451C6">mg</text><path d="M252.8 110.9h24m-4 -3l4 3l-4 3" fill="none" style="stroke:#2451C6;stroke-width:1.4"/><rect x="-11" y="-9" width="22" height="18" rx="3" fill="#121E35" transform="translate(242.8 67.3) rotate(34)"/></svg></div>
+<ol><li>Exprime \(v^2\) en fonction de \(\theta\).</li><li>Projette la deuxième loi sur \(\vec u_r\). Trouve la réaction \(N(\theta)\).</li><li>À quel angle le glaçon <span class="co-nowrap">quitte-t-il</span> la boule ?</li><li>Quelle est alors sa vitesse ?</li><li>Cet angle <span class="co-nowrap">change-t-il</span> sur la Lune ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Le glaçon est descendu de \({R(1-\cos\theta)}\). Il décolle quand \({N=0}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({v^2=2gR(1-\cos\theta)}\).</li><li>\({-m\dfrac{v^2}{R}=N-mg\cos\theta}\), donc \({N=mg(3\cos\theta-2)}\).</li><li>\({\cos\theta=\dfrac23}\), soit \({\theta=48°}\).</li><li>\(v=\sqrt{\dfrac{2gR}{3}}=1{,}8\ \mathrm{m\cdot s^{-1}}\).</li><li>Non : ni \(g\), ni \(R\), ni \(m\) n’apparaissent.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>7. Deux atomes d’argon</h3>
+<p>L’énergie d’interaction de deux atomes à la distance \(r\) est \(E_p=E_0\left[\left(\dfrac{r_0}{r}\right)^{12}-2\left(\dfrac{r_0}{r}\right)^6\right]\). Pour l’argon, \({E_0=1{,}65\times10^{-21}\ \mathrm J}\), \({r_0=0{,}38\ \mathrm{nm}}\) et \({m=6{,}6\times10^{-26}\ \mathrm{kg}}\). On suppose un atome fixe.</p>
+<ol><li>Montre que \(r_0\) est la position d’équilibre. Combien vaut \(E_p(r_0)\) ?</li><li>Quel terme repousse ? Lequel attire ?</li><li>Montre que \(E_p''(r_0)=\dfrac{72E_0}{r_0^2}\). Calcule la raideur équivalente.</li><li>Calcule la fréquence des petites oscillations.</li><li>Compare \(E_0\) à \(k_BT\) à 300 K, avec \(k_B=1{,}38\times10^{-23}\ \mathrm{J\cdot K^{-1}}\). Pourquoi l’argon <span class="co-nowrap">est-il</span> un gaz ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Pose \({u=r_0/r}\), ou dérive directement \({r^{-12}}\) et \({r^{-6}}\).</p></details>
+<details><summary>Correction</summary><ol><li>\(E_p'=\dfrac{12E_0}{r}\left[-\left(\dfrac{r_0}{r}\right)^{12}+\left(\dfrac{r_0}{r}\right)^6\right]\), nulle en \(r_0\). \({E_p(r_0)=-E_0}\).</li><li>Le terme en \({r^{-12}}\) repousse, à courte distance. Celui en \({r^{-6}}\) attire.</li><li>\(E_p''(r_0)=\dfrac{E_0}{r_0^2}(12\times13-2\times6\times7)=\dfrac{72E_0}{r_0^2}=0{,}82\ \mathrm{N\cdot m^{-1}}\).</li><li>\(f=\dfrac{1}{2\pi}\sqrt{\dfrac{0{,}82}{6{,}6\times10^{-26}}}=5{,}6\times10^{11}\ \mathrm{Hz}\).</li><li>\({k_BT=4{,}1\times10^{-21}\ \mathrm J}\), plus du double de \(E_0\). L’agitation casse les paires.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>8. Le skieur à Oukaïmeden</h3>
+<p>Un skieur part sans vitesse. Il descend une pente de 100 m de long, inclinée de 20°, puis continue sur le plat. Le coefficient de frottement est \({f=0{,}10}\) partout. On néglige l’air.</p>
+<ol><li>Calcule le travail du frottement sur la pente, en fonction de \(m\).</li><li>Calcule la vitesse en bas de la pente.</li><li>À quelle distance <span class="co-nowrap">s’arrête-t-il</span> sur le plat ?</li><li>Pourquoi la masse <span class="co-nowrap">n’intervient-elle</span> pas ?</li><li>En vrai, il s’arrête plus tôt. Pourquoi ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Sur la pente, \({R_N=mg\cos\alpha}\). Sur le plat, \({R_N=mg}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({W=-f\,mg\cos\alpha\,L}\).</li><li>\(v=\sqrt{2gL(\sin\alpha-f\cos\alpha)}=22\ \mathrm{m\cdot s^{-1}}\), environ 80 km/h.</li><li>\({\tfrac12mv^2=f\,mg\,d}\), donc \(d=\dfrac{L(\sin\alpha-f\cos\alpha)}{f}=2{,}5\times10^2\ \mathrm m\).</li><li>Toutes les forces sont proportionnelles à \(m\) : elle se simplifie.</li><li>L’air freine beaucoup à 80 km/h.</li></ol></details></div></article>
+
+</div>

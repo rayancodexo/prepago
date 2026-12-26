@@ -1,0 +1,215 @@
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<!-- Oscillateurs. PSI, programme officiel de physique, partie 2.2.
+     Texte, formules en LaTeX entre \( \) ou \[ \], figures en SVG. Le reste est fait par /course.js. -->
+<div data-course-panel="course">
+<p data-course-lead>Une montre, un téléphone, une radio : tous ont besoin d’un signal périodique. Un oscillateur le fabrique tout seul, sans aucun signal d’entrée. Ce chapitre explique comment il démarre, et ce qui l’empêche de grandir sans fin.</p>
+
+<section data-title="1. L'idée : une boucle">
+<div>
+<h2>1. Un système instable, mais exprès</h2>
+<p>Un <b>oscillateur</b> délivre un signal périodique sans signal d’entrée. L’énergie vient de l’alimentation des ALI. Il y en a deux familles :</p>
+<ul><li><b>Quasi-sinusoïdal</b> : un filtre passe-bande et un amplificateur, en boucle. Il sort presque une sinusoïde.</li><li><b>De relaxation</b> : un intégrateur et un comparateur à hystérésis, en boucle. Il sort un triangle et un créneau.</li></ul>
+<div class="co-fig"><svg viewBox="0 0 430 162" style="max-width:470px" role="img" aria-label="Une boucle : l’amplificateur de gain A reçoit u et donne s, le filtre H reçoit s et redonne u"><path class="w" d="M356 48H404V136H22V48H50"/><path class="w" d="M24 48L60 48"/><path class="w" d="M-6 9L0 0L6 9" transform="translate(60 48) rotate(90)"/><path class="w" d="M206 48L254 48"/><path class="w" d="M-6 9L0 0L6 9" transform="translate(254 48) rotate(90)"/><rect class="w" x="62" y="16" width="144" height="64" rx="9" style="fill:var(--tone-bg);stroke:var(--tone)"/><rect class="w" x="256" y="16" width="118" height="64" rx="9" style="fill:#fff"/><text class="sm" x="134" y="42" text-anchor="middle">Amplificateur</text><text class="it" x="134" y="68" font-size="20" text-anchor="middle">A</text><text class="sm" x="315" y="42" text-anchor="middle">Filtre</text><text class="it" x="315" y="68" font-size="20" text-anchor="middle">H</text><text class="it" x="224" y="38" font-size="20">s</text><text class="it" x="208" y="128" font-size="20">u</text></svg></div>
+<p>Voici la première famille. L’amplificateur reçoit \(u\) et donne \({s=A\,u}\). Le filtre reçoit \(s\) et redonne \(u\). Le signal tourne en rond et s’entretient lui-même.</p>
+</div>
+<aside><div><b>Avant de commencer</b>Il te faut la règle des signes, le non inverseur, l’intégrateur et le comparateur à hystérésis. Tout est dans le chapitre « Stabilité et réponse d’un système linéaire ».</div><div><b>Dans la vraie vie</b>Le sifflement d’un micro devant son enceinte, c’est un oscillateur involontaire. Le son fait la boucle dans l’air.</div></aside>
+</section>
+
+<section data-title="2. Gain et fréquence">
+<div>
+<h2>2. Les deux conditions d’oscillation</h2>
+<p>On cherche une sinusoïde qui se maintient dans la boucle. On a \({\underline s=A\,\underline u}\) et \({\underline u=\underline H(j\omega)\,\underline s}\), donc \({\left[1-A\,\underline H(j\omega)\right]\underline s=0}\). Pour que \(\underline s\) ne soit pas nul, il faut :</p>
+<div class="co-key">\[A\,\underline H(j\omega)=1\]</div>
+<p>C’est une équation complexe. Elle donne deux conditions :</p>
+<ul><li><b>Sur la fréquence</b> : \(A\,\underline H\) doit être réel et positif. Le signal revient en phase.</li><li><b>Sur le gain</b> : à cette fréquence, \({|A\,\underline H|=1}\). Le signal revient avec la même amplitude.</li></ul>
+<p>Pour un passe-bande \(\underline H=\dfrac{H_0}{1+jQ\left(\frac{\omega}{\omega_0}-\frac{\omega_0}{\omega}\right)}\), avec \(A\) et \(H_0\) positifs, on trouve :</p>
+<div class="co-key">\[\omega=\omega_0\]\[A\,H_0=1\]</div>
+</div>
+<aside><div><b>À retenir</b>Le filtre choisit la fréquence. L’amplificateur compense ce que le filtre fait perdre.</div><div><b class="is-trap">Piège</b>C’est une condition théorique. Personne ne sait régler \(AH_0\) à exactement 1. Et ça ne dit pas comment le signal démarre.</div></aside>
+</section>
+
+<section data-title="3. Le démarrage">
+<div>
+<h2>3. Le démarrage se lit sur l’équation différentielle</h2>
+<p>On écrit la boucle avec \(p\), puis on remplace \(p\) par \(\dfrac{d}{dt}\). On trouve :</p>
+<div class="co-key">\[\frac{d^2u}{dt^2}+\frac{\omega_0}{Q}\,(1-AH_0)\,\frac{du}{dt}+\omega_0^2\,u=0\]</div>
+<p>Applique la règle des signes au coefficient du milieu :</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Condition</th><th>Au milieu</th><th>Résultat</th></tr></thead><tbody>
+<tr><td>\(AH_0&lt;1\)</td><td>Coefficient positif</td><td>Le signal s’éteint</td></tr>
+<tr><td>\({AH_0=1}\)</td><td>Coefficient nul</td><td>Le signal garde la même amplitude : cas théorique</td></tr>
+<tr><td>\(AH_0&gt;1\)</td><td>Coefficient négatif</td><td><b>Le signal grandit : l’oscillateur démarre</b></td></tr>
+</tbody></table></div>
+<div class="co-key">\[A\,H_0&gt;1\]</div>
+<p>Qui donne la première impulsion ? Le <b>bruit électronique</b>, toujours présent. La boucle amplifie surtout ce qui est proche de \(f_0\), et la sinusoïde sort du bruit.</p>
+<details><summary>Voir la démonstration</summary><p>La forme canonique du passe-bande s’écrit aussi :\[H(p)=\frac{H_0\,\dfrac{\omega_0}{Q}\,p}{p^2+\dfrac{\omega_0}{Q}\,p+\omega_0^2}\]</p><p>Dans la boucle, \({u=H(p)\,s=H(p)\,A\,u}\), donc :\[\left(p^2+\frac{\omega_0}{Q}\,p+\omega_0^2\right)u=AH_0\,\frac{\omega_0}{Q}\,p\,u\]</p><p>On regroupe les termes en \(p\,u\), et \(p\) redevient \(\dfrac{d}{dt}\).</p></details>
+<details><summary>À quelle vitesse ça grandit ?</summary><p>Tant que \({AH_0-1&lt;2Q}\), la solution est une sinusoïde dont l’amplitude varie comme \(e^{t/\tau}\), avec :\[\tau=\frac{2Q}{\omega_0\,(AH_0-1)}\]</p><p>Plus \(AH_0\) dépasse 1, plus le démarrage est rapide.</p></details>
+</div>
+<aside><div><b>À retenir</b>Condition d’oscillation : une <b>égalité</b>, avec les complexes. Condition de démarrage : une <b>inégalité</b>, avec l’équation différentielle.</div></aside>
+</section>
+
+<section data-title="4. Le pont de Wien">
+<div>
+<h2>4. L’exemple à connaître : l’oscillateur à pont de Wien</h2>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 612 286" role="img" aria-label="Oscillateur à pont de Wien : un amplificateur non inverseur, puis R et C en série, puis R et C en parallèle, et un retour vers l’entrée plus"><path class="w" d="M196 92L590 92"/><path class="w" d="M232 92L232 246"/><path class="w" d="M130 110L106 110L106 172L232 172"/><path class="w" d="M474 92L474 26L90 26L90 74L130 74"/><path class="w" d="M474 92L474 246"/><path class="w" d="M538 92L538 246"/><path class="w" d="M170 246L590 246"/><path class="w" d="M388 246H412M393 251H407M397 256H403"/><rect class="w" x="221" y="106" width="22" height="52" style="fill:#fff"/><text class="it" x="184" y="138" font-size="20">R<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">2</tspan></text><rect class="w" x="221" y="184" width="22" height="52" style="fill:#fff"/><text class="it" x="184" y="218" font-size="20">R<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan></text><rect class="w" x="320" y="81" width="52" height="22" style="fill:#fff"/><text class="it" x="346" y="70" font-size="20" text-anchor="middle">R</text><path d="M409 92H423" stroke="#fff" stroke-width="6"/><path class="w" d="M409 73V111M423 73V111"/><text class="it" x="436" y="70" font-size="20">C</text><rect class="w" x="463" y="144" width="22" height="52" style="fill:#fff"/><text class="it" x="436" y="178" font-size="20">R</text><path d="M538 163V177" stroke="#fff" stroke-width="6"/><path class="w" d="M519 163H557M519 177H557"/><text class="it" x="494" y="156" font-size="20">C</text><path class="w" d="M130 55V129L196 92Z" style="fill:#fff"/><path class="w" d="M137 74H147M142 69V79"/><path class="w" d="M137 110H147"/><text x="153" y="98" font-size="18" style="font-family:KaTeX_Main,serif">∞</text><circle cx="232" cy="92" r="3.5" fill="#121E35"/><circle cx="232" cy="172" r="3.5" fill="#121E35"/><circle cx="474" cy="92" r="3.5" fill="#121E35"/><circle cx="538" cy="92" r="3.5" fill="#121E35"/><circle cx="232" cy="246" r="3.5" fill="#121E35"/><circle cx="474" cy="246" r="3.5" fill="#121E35"/><circle cx="538" cy="246" r="3.5" fill="#121E35"/><path class="v" d="M290 238L290 100"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(290 100) rotate(0)"/><text class="it vt" x="300" y="178" font-size="20">s</text><path class="v" d="M580 238L580 100"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(580 100) rotate(0)"/><text class="it vt" x="590" y="178" font-size="20">u</text><text class="sm mu" x="168" y="276" text-anchor="middle">amplificateur</text><text class="sm mu" x="500" y="276" text-anchor="middle">filtre de Wien</text></svg></div>
+<p>À gauche, un amplificateur non inverseur : \({A=1+\dfrac{R_2}{R_1}}\). À droite, le filtre de Wien. C’est un passe-bande avec :</p>\[H_0=\frac13\qquad Q=\frac13\qquad\omega_0=\frac{1}{RC}\]
+<p>Il faut \(A\,H_0&gt;1\), donc \(A&gt;3\) :</p>
+<div class="co-key">\[f_0=\frac{1}{2\pi RC}\]\[R_2&gt;2R_1\]</div>
+<details><summary>Retrouver H</summary><p>On note \({\underline Z=R+\dfrac{1}{jC\omega}}\) la branche en série, et \({\underline Y=\dfrac1R+jC\omega}\) l’admittance de la branche en parallèle. Diviseur de tension : \({\underline H=\dfrac{1}{1+\underline Z\,\underline Y}}\).</p><p>On développe : \(\underline Z\,\underline Y=2+j\left(RC\omega-\dfrac{1}{RC\omega}\right)\). Donc :\[\underline H=\frac{1}{3+j\left(\frac{\omega}{\omega_0}-\frac{\omega_0}{\omega}\right)}\]\[\phantom{\underline H}=\frac{1/3}{1+\frac j3\left(\frac{\omega}{\omega_0}-\frac{\omega_0}{\omega}\right)}\]</p></details>
+</div>
+<aside><div><b>Au programme</b>Le calcul de \(\underline H\) n’est pas un objectif. On te le donne, ou on te guide. À toi de savoir t’en servir.</div><div><b>Ordre de grandeur</b>\({R=10\ \mathrm{k\Omega}}\) et \({C=10\ \mathrm{nF}}\) donnent \({f_0=1{,}6\ \mathrm{kHz}}\).</div></aside>
+</section>
+
+<section data-title="5. L'amplitude">
+<div>
+<h2>5. Pourquoi l’amplitude s’arrête de grandir</h2>
+<p>L’équation linéaire prévoit un signal qui grandit sans fin. En vrai, la sortie de l’ALI ne dépasse pas \(\pm V_{\mathrm{sat}}\). C’est cette <b>non-linéarité</b> qui stabilise l’amplitude : quand le signal est grand, l’ALI l’écrête, donc il amplifie moins. L’équilibre arrive quand l’amplification redescend juste à ce qu’il faut pour compenser le filtre.</p>
+<div class="co-fig co-lab" data-lab="wien">
+<div class="co-row"><label for="coWien"><b>Bouge \(A\) :</b></label><output for="coWien"></output></div>
+<div class="co-row"><input id="coWien" type="range" min="0" max="11" step="1" value="6"></div>
+<div><svg data-plot="start" viewBox="0 0 420 300" role="img" aria-label="Démarrage : sortie de l’ALI en fonction du temps pour la valeur de A choisie"></svg><p>Le démarrage : sortie \(s\) de l’ALI</p></div>
+<div><svg data-plot="steady" viewBox="0 0 300 300" role="img" aria-label="Deux périodes de la sortie, une fois le régime établi"></svg><p>Une fois installé. En pointillés, la sinusoïde pure</p></div>
+<div class="co-row is-picks"><button type="button" data-q="1">A = 2,8</button><button type="button" data-q="5">A = 3,1</button><button type="button" data-q="11">A = 4,6</button></div>
+</div>
+<p>Tout est un compromis :</p>
+<ul><li>\(A\) juste <span class="co-nowrap">au-dessus</span> de 3 : une belle sinusoïde, mais un démarrage lent.</li><li>\(A\) trop grand : un démarrage rapide, mais un signal écrêté, et une fréquence qui descend en dessous de \(f_0\).</li></ul>
+</div>
+<aside><div><b class="is-trap">Piège</b>Un modèle linéaire ne donne jamais l’amplitude. Si on te la demande, cherche la non-linéarité.</div></aside>
+</section>
+
+<section data-title="6. La distorsion">
+<div>
+<h2>6. Mesurer la pureté du signal</h2>
+<p>Un signal écrêté contient des harmoniques. Le <b>taux de distorsion harmonique</b> compare leur poids à celui du fondamental :</p>
+<div class="co-key">\[\mathrm{TDH}=\frac{\sqrt{c_2^2+c_3^2+c_4^2+\cdots}}{c_1}\]</div>
+<p>\(c_n\) est l’amplitude de l’harmonique \(n\), lue sur le spectre.</p>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th>Signal</th><th>TDH</th></tr></thead><tbody>
+<tr><td>Sinusoïde pure</td><td>0 %</td></tr>
+<tr><td>Triangle symétrique</td><td>12 %</td></tr>
+<tr><td>Créneau symétrique</td><td>48 %</td></tr>
+</tbody></table></div>
+<p>Dans un oscillateur à filtre passe-bande, la sortie \(u\) du filtre est plus pure que la sortie \(s\) de l’ALI : le filtre atténue les harmoniques. Plus \(Q\) est grand, mieux ça marche.</p>
+</div>
+<aside><div><b>Sur les appareils</b>Le TDH s’affiche souvent en anglais : THD.</div></aside>
+</section>
+
+<section data-title="7. La relaxation">
+<div>
+<h2>7. L’oscillateur de relaxation</h2>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 640 306" role="img" aria-label="Oscillateur de relaxation : un intégrateur R C donne v1, un comparateur à hystérésis R1 R2 donne v2, et v2 revient à l’entrée de l’intégrateur"><path class="w" d="M616 150L616 290L14 290L14 114L150 114"/><path class="w" d="M122 114L122 58L250 58L250 132"/><path class="w" d="M216 132L420 132"/><path class="w" d="M384 132L384 76L524 76L524 150"/><path class="w" d="M486 150L616 150"/><path class="w" d="M150 150L134 150L134 244"/><path class="w" d="M420 168L404 168L404 244"/><path class="w" d="M122 244L572 244"/><path class="w" d="M318 244H342M323 249H337M327 254H333"/><rect class="w" x="46" y="103" width="52" height="22" style="fill:#fff"/><text class="it" x="72" y="92" font-size="20" text-anchor="middle">R</text><path d="M181 58H195" stroke="#fff" stroke-width="6"/><path class="w" d="M181 39V77M195 39V77"/><text class="it" x="206" y="42" font-size="20">C</text><rect class="w" x="306" y="121" width="52" height="22" style="fill:#fff"/><text class="it" x="332" y="110" font-size="20" text-anchor="middle">R<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan></text><rect class="w" x="428" y="65" width="52" height="22" style="fill:#fff"/><text class="it" x="454" y="54" font-size="20" text-anchor="middle">R<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">2</tspan></text><path class="w" d="M150 95V169L216 132Z" style="fill:#fff"/><path class="w" d="M157 114H167"/><path class="w" d="M157 150H167M162 145V155"/><text x="173" y="138" font-size="18" style="font-family:KaTeX_Main,serif">∞</text><path class="w" d="M420 113V187L486 150Z" style="fill:#fff"/><path class="w" d="M427 132H437M432 127V137"/><path class="w" d="M427 168H437"/><text x="443" y="156" font-size="18" style="font-family:KaTeX_Main,serif">∞</text><circle cx="122" cy="114" r="3.5" fill="#121E35"/><circle cx="250" cy="132" r="3.5" fill="#121E35"/><circle cx="384" cy="132" r="3.5" fill="#121E35"/><circle cx="524" cy="150" r="3.5" fill="#121E35"/><circle cx="134" cy="244" r="3.5" fill="#121E35"/><circle cx="404" cy="244" r="3.5" fill="#121E35"/><path class="v" d="M282 236L282 140"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(282 140) rotate(0)"/><text class="it vt" x="292" y="200" font-size="20">v<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan></text><path class="v" d="M560 236L560 158" style="stroke:#2451C6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(560 158) rotate(0)" style="stroke:#2451C6"/><text class="it" x="570" y="210" font-size="20" style="fill:#2451C6">v<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">2</tspan></text><text class="sm mu" x="160" y="20" text-anchor="middle">intégrateur</text><text class="sm mu" x="470" y="20" text-anchor="middle">comparateur à hystérésis</text></svg></div>
+<p>L’intégrateur fait monter ou descendre \(v_1\) en ligne droite. Dès que \(v_1\) touche un seuil, le comparateur bascule, et \(v_1\) repart dans l’autre sens.</p>
+<h3>Les deux séquences</h3>
+<ol><li>\({v_2=+V_{\mathrm{sat}}}\) : \({\dfrac{dv_1}{dt}=-\dfrac{V_{\mathrm{sat}}}{RC}}\). \(v_1\) <b>descend</b>. Bascule quand \({v_1=-V_b}\).</li><li>\({v_2=-V_{\mathrm{sat}}}\) : \({\dfrac{dv_1}{dt}=+\dfrac{V_{\mathrm{sat}}}{RC}}\). \(v_1\) <b>monte</b>. Bascule quand \({v_1=+V_b}\).</li></ol>
+<p>Les seuils sont ceux du comparateur à hystérésis : \({V_b=\dfrac{R_1}{R_2}\,V_{\mathrm{sat}}}\).</p>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 316" role="img" aria-label="Le créneau v2 entre plus et moins V sat, et le triangle v1 entre plus et moins V b : v1 descend quand v2 vaut plus V sat"><path class="ax" d="M96 20V282M96 150H590"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(590 150) rotate(90)"/><path class="dash" d="M96 92H580M96 208H580"/><path class="v" d="M96.0 38.0L212.0 38.0L212.0 262.0L328.0 262.0L328.0 38.0L444.0 38.0L444.0 262.0L560.0 262.0" style="stroke:#2451C6;stroke-width:2.6"/><path class="curve" d="M96.0 92.0L212.0 208.0L328.0 92.0L444.0 208.0L560.0 92.0"/><text class="it" x="88" y="45" font-size="20" text-anchor="end"><tspan font-style="normal" font-family="KaTeX_Main">+</tspan>V<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">sat</tspan></text><text class="it" x="88" y="269" font-size="20" text-anchor="end"><tspan font-style="normal" font-family="KaTeX_Main">−</tspan>V<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">sat</tspan></text><text class="it vt" x="88" y="99" font-size="20" text-anchor="end"><tspan font-style="normal" font-family="KaTeX_Main">+</tspan>V<tspan font-size="70%" dy="5">b</tspan></text><text class="it vt" x="88" y="215" font-size="20" text-anchor="end"><tspan font-style="normal" font-family="KaTeX_Main">−</tspan>V<tspan font-size="70%" dy="5">b</tspan></text><text class="it" x="168" y="30" font-size="20" style="fill:#2451C6">v<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">2</tspan></text><text class="it vt" x="286" y="180" font-size="20">v<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan></text><path class="ax" d="M101 296H323"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(328 296) rotate(90)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(96 296) rotate(270)"/><text class="it" x="212" y="288" font-size="20" text-anchor="middle">T</text><text class="it" x="580" y="178" font-size="20">t</text></svg></div>
+<h3>La période</h3>
+<p>Pendant une demi-période, \(v_1\) parcourt \(2V_b\) à la vitesse \(\dfrac{V_{\mathrm{sat}}}{RC}\). Donc \({\dfrac T2=\dfrac{2V_b\,RC}{V_{\mathrm{sat}}}}\) :</p>
+<div class="co-key">\[T=4RC\,\frac{R_1}{R_2}\]</div>
+<p>Tu obtiens deux signaux non sinusoïdaux : un <b>triangle</b> \(v_1\) d’amplitude \(V_b\), et un <b>créneau</b> \(v_2\) d’amplitude \(V_{\mathrm{sat}}\). C’est le principe d’un générateur de signaux.</p>
+</div>
+<aside><div><b>À retenir</b>\(V_{\mathrm{sat}}\) disparaît dans \(T\) : la période ne dépend pas de l’alimentation.</div><div><b class="is-trap">Piège</b>Il faut \(R_1&lt;R_2\). Sinon \(V_b&gt;V_{\mathrm{sat}}\) : l’intégrateur sature avant d’atteindre le seuil, et plus rien ne bouge.</div><div><b class="is-trap">Piège</b>\(v_2\) saute, mais \(v_1\) est continue : c’est, au signe près, la tension d’un condensateur.</div></aside>
+</section>
+
+<section data-title="8. Comparer les deux">
+<div>
+<h2>8. Reconnaître la famille en un coup d’œil</h2>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th></th><th>Quasi-sinusoïdal</th><th>Relaxation</th></tr></thead><tbody>
+<tr><td>Dans la boucle</td><td>passe-bande + amplificateur</td><td>intégrateur + comparateur à hystérésis</td></tr>
+<tr><td>Les ALI</td><td>en régime linéaire, sauf aux sommets</td><td>un linéaire, un toujours saturé</td></tr>
+<tr><td>Le signal</td><td>presque une sinusoïde</td><td>triangle et créneau</td></tr>
+<tr><td>Ce qui fixe la période</td><td>le filtre</td><td>les seuils et la pente</td></tr>
+<tr><td>Le spectre</td><td>une grande raie, des harmoniques faibles</td><td>des harmoniques impaires bien visibles</td></tr>
+</tbody></table></div>
+</div>
+<aside><div><b>Gain de temps</b>Cherche d’abord un ALI avec un retour seulement sur l’entrée +. Si tu en trouves un, c’est un oscillateur de relaxation.</div></aside>
+</section>
+
+<section data-title="La méthode">
+<div>
+<h2>La méthode pour les deux familles</h2>
+<h3>Quasi-sinusoïdal</h3>
+<ol><li><b>Coupe la boucle</b> en deux blocs : l’amplificateur \(A\) et le filtre \(\underline H\).</li><li><b>Fréquence et gain :</b> écris \({A\,\underline H(j\omega)=1}\). Partie imaginaire, puis partie réelle.</li><li><b>Démarrage :</b> repasse à l’équation différentielle et regarde le signe du coefficient du milieu.</li><li><b>Amplitude :</b> cherche ce qui sature.</li></ol>
+<h3>Relaxation</h3>
+<ol><li><b>Suppose</b> \({v_2=+V_{\mathrm{sat}}}\).</li><li><b>La pente</b> de \(v_1\) : avec l’intégrateur.</li><li><b>Le seuil</b> où ça bascule : avec le comparateur.</li><li><b>La durée :</b> distance à parcourir divisée par la pente. Puis l’autre demi-période, et tu additionnes.</li></ol>
+</div>
+<aside><div><b>Le contrôle</b>\(T\) doit être en secondes : \(RC\) est un temps et \(R_1/R_2\) n’a pas d’unité.</div></aside>
+</section>
+</div>
+
+<div data-course-panel="summary">
+<div class="co-bar"><div><h2>La fiche</h2><p>Cache les formules, <span class="co-nowrap">dis-les</span> de tête, puis vérifie.</p></div><button type="button" class="in-button" data-course-hide>Tout cacher</button></div>
+<div class="co-rows">
+<div><div><b>Quasi-sinusoïdal</b><small>Ce qu’il y a dans la boucle</small></div><button type="button" class="co-formula" aria-pressed="false"><span>Un passe-bande du second ordre et un amplificateur</span></button></div>
+<div><div><b>Relaxation</b><small>Ce qu’il y a dans la boucle</small></div><button type="button" class="co-formula" aria-pressed="false"><span>Un intégrateur et un comparateur à hystérésis</span></button></div>
+<div><div><b>Condition d’oscillation</b><small>Théorique, en régime sinusoïdal</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({A\,\underline H(j\omega)=1}\)</span></button></div>
+<div><div><b>Avec un passe-bande</b><small>Fréquence, puis gain</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\omega=\omega_0\qquad A\,H_0=1}\)</span></button></div>
+<div><div><b>Équation de la boucle</b><small>Passe-bande et amplificateur</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\dfrac{d^2u}{dt^2}+\dfrac{\omega_0}{Q}(1-AH_0)\dfrac{du}{dt}+\omega_0^2u=0\)</span></button></div>
+<div><div><b>Condition de démarrage</b><small>Coefficient du milieu négatif</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(A\,H_0&gt;1\)</span></button></div>
+<div><div><b>Filtre de Wien</b><small>\(H_0\), \(Q\) et \(\omega_0\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(H_0=\dfrac13\qquad Q=\dfrac13\qquad\omega_0=\dfrac{1}{RC}\)</span></button></div>
+<div><div><b>Oscillateur de Wien</b><small>Fréquence et démarrage</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(f_0=\dfrac{1}{2\pi RC}\qquad R_2&gt;2R_1\)</span></button></div>
+<div><div><b>Ce qui fixe l’amplitude</b><small>Pour un oscillateur quasi-sinusoïdal</small></div><button type="button" class="co-formula" aria-pressed="false"><span>La non-linéarité : la saturation de l’ALI</span></button></div>
+<div><div><b>Taux de distorsion harmonique</b><small>Sinusoïde pure : 0</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\dfrac{\sqrt{c_2^2+c_3^2+\cdots}}{c_1}}\)</span></button></div>
+<div><div><b>Relaxation : les pentes</b><small>Intégrateur, \({v_2=\pm V_{\mathrm{sat}}}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\dfrac{dv_1}{dt}=\mp\dfrac{V_{\mathrm{sat}}}{RC}}\)</span></button></div>
+<div><div><b>Relaxation : les seuils</b><small>Bascule du comparateur</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({v_1=\pm V_b=\pm\dfrac{R_1}{R_2}V_{\mathrm{sat}}}\)</span></button></div>
+<div><div><b>Relaxation : la période</b><small>Avec \(R_1&lt;R_2\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({T=4RC\,\dfrac{R_1}{R_2}}\)</span></button></div>
+</div>
+<p class="co-traps"><b>Les 3 pièges.</b> Oscillation : une égalité. Démarrage : une inégalité. L’amplitude vient de la non-linéarité, jamais de l’équation linéaire. Un oscillateur de relaxation s’arrête si \(R_1&gt;R_2\).</p>
+</div>
+
+<div data-course-panel="easy">
+<h2>Exercices faciles</h2><p class="co-muted">Cherche d’abord seul. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>1. Démarre ou ne démarre pas ?</h3>
+<p>On boucle un passe-bande (\({H_0=0{,}25}\), \({f_0=2{,}0\ \mathrm{kHz}}\), \({Q=5{,}0}\)) avec un amplificateur de gain \(A\).</p>
+<ol><li>À quelle fréquence le montage <span class="co-nowrap">peut-il</span> osciller ?</li><li>Quel gain minimal <span class="co-nowrap">faut-il</span> pour qu’il démarre ?</li><li>Que se <span class="co-nowrap">passe-t-il</span> avec \({A=3{,}0}\) ?</li><li>Avec \({A=4{,}4}\), l’amplitude varie comme \(e^{t/\tau}\) au début. Calcule \(\tau\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Compare \(AH_0\) à 1. Pour \(\tau\), l’expression est dans la partie 3 du cours.</p></details>
+<details><summary>Correction</summary><ol><li>À \({f_0=2{,}0\ \mathrm{kHz}}\), la fréquence centrale du filtre.</li><li>\(AH_0&gt;1\), donc \(A&gt;4{,}0\).</li><li>\({AH_0=0{,}75&lt;1}\) : le coefficient du milieu est positif. Tout signal s’éteint, le montage n’oscille pas.</li><li>\({AH_0-1=0{,}10}\), et \(\omega_0=2\pi f_0=1{,}26\times10^4\ \mathrm{rad\cdot s^{-1}}\). Donc \(\tau=\dfrac{2Q}{\omega_0(AH_0-1)}=8{,}0\ \mathrm{ms}\), soit 16 périodes.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>2. Régler un oscillateur de Wien</h3>
+<p>On veut une sinusoïde à \({f_0=1{,}0\ \mathrm{kHz}}\) avec \({C=10\ \mathrm{nF}}\) et \({R_1=10\ \mathrm{k\Omega}}\).</p>
+<ol><li>Calcule \(R\).</li><li>Quelles valeurs de \(R_2\) permettent le démarrage ?</li><li>On prend \({R_2=22\ \mathrm{k\Omega}}\). Calcule \(A\), puis la constante \(\tau\) de croissance.</li><li>Le bruit de départ vaut environ 1 mV. Combien de temps <span class="co-nowrap">faut-il</span> pour atteindre 10 V ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Pour le filtre de Wien, \({Q=\frac13}\) et \({H_0=\frac13}\). Pour la durée : \({e^{t/\tau}=10^4}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({R=\dfrac{1}{2\pi f_0C}=16\ \mathrm{k\Omega}}\).</li><li>\({A=1+\dfrac{R_2}{R_1}&gt;3}\), donc \(R_2&gt;20\ \mathrm{k\Omega}\).</li><li>\({A=3{,}2}\), donc \({AH_0-1=0{,}067}\).\[\tau=\frac{2/3}{2\pi\times1000\times0{,}067}=1{,}6\ \mathrm{ms}\]</li><li>\(t=\tau\ln(10^4)=9{,}2\,\tau\approx15\ \mathrm{ms}\), soit environ 15 périodes.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>3. Le spectre d’un oscillateur</h3>
+<p>Le spectre de la sortie \(s\) d’un oscillateur de Wien montre trois raies : 5,0 V à 1,6 kHz ; 0,30 V à 4,8 kHz ; 0,10 V à 8,0 kHz.</p>
+<ol><li>Quel est le fondamental ? Quels sont les rangs des deux autres raies ?</li><li>Calcule le TDH de \(s\).</li><li>À la sortie \(u\) du filtre, l’harmonique 3 est réduite par un facteur 0,75 par rapport au fondamental, et l’harmonique 5 par un facteur 0,53. Calcule le TDH de \(u\).</li><li>Le filtre de Wien <span class="co-nowrap">est-il</span> un bon filtre ici ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Divise chaque fréquence par la plus petite. Pour \(u\), tu peux garder 5,0 comme référence du fondamental.</p></details>
+<details><summary>Correction</summary><ol><li>Fondamental : 1,6 kHz. Les autres sont les harmoniques 3 et 5.</li><li>\(\dfrac{\sqrt{0{,}30^2+0{,}10^2}}{5{,}0}=\dfrac{0{,}316}{5{,}0}=6{,}3\ \%\).</li><li>Nouvelles amplitudes : \({0{,}75\times0{,}30=0{,}225\ \mathrm V}\) et \({0{,}53\times0{,}10=0{,}053\ \mathrm V}\). Donc \(\dfrac{\sqrt{0{,}225^2+0{,}053^2}}{5{,}0}=4{,}6\ \%\).</li><li>Non : il est très peu sélectif, avec \({Q=\frac13}\). Un passe-bande de \(Q\) plus grand donnerait un signal bien plus pur.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>4. Un générateur de triangles</h3>
+<p>Dans l’oscillateur de relaxation du cours : \({R=10\ \mathrm{k\Omega}}\), \({C=10\ \mathrm{nF}}\), \({R_1=10\ \mathrm{k\Omega}}\), \({R_2=20\ \mathrm{k\Omega}}\), \({V_{\mathrm{sat}}=14\ \mathrm V}\).</p>
+<ol><li>Entre quelles valeurs varie \(v_1\) ?</li><li>Quelle est la pente de \(v_1\), en <span class="co-nowrap">V/ms</span> ?</li><li>Calcule la période et la fréquence.</li><li>On veut 1,0 kHz sans changer l’amplitude du triangle. Que <span class="co-nowrap">faut-il</span> modifier ?</li><li>On échange \(R_1\) et \(R_2\). Que se <span class="co-nowrap">passe-t-il</span> ?</li></ol></div>
+<div><details><summary>Indice</summary><p>L’amplitude du triangle ne dépend que de \(R_1/R_2\) et de \(V_{\mathrm{sat}}\).</p></details>
+<details><summary>Correction</summary><ol><li>\(V_b=\dfrac{R_1}{R_2}V_{\mathrm{sat}}=7{,}0\ \mathrm V\) : \(v_1\) varie entre −7,0 V et +7,0 V.</li><li>\(RC=1{,}0\times10^{-4}\ \mathrm s=0{,}10\ \mathrm{ms}\), donc \(\dfrac{V_{\mathrm{sat}}}{RC}=\dfrac{14}{0{,}10}=140\) <span class="co-nowrap">V/ms</span>.</li><li>\(T=4RC\,\dfrac{R_1}{R_2}=4\times0{,}10\times0{,}50\), soit 0,20 ms. Donc \({f=5{,}0\ \mathrm{kHz}}\).</li><li>Il faut une période 5 fois plus grande : on multiplie \(RC\) par 5, par exemple avec \({R=50\ \mathrm{k\Omega}}\). On ne touche ni à \(R_1\) ni à \(R_2\).</li><li>\({V_b=28\ \mathrm V&gt;V_{\mathrm{sat}}}\). L’intégrateur sature à 14 V sans atteindre le seuil : plus d’oscillation.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>5. Lire un oscillogramme</h3>
+<div class="co-fig is-plain"><svg viewBox="0 0 400 316" style="max-width:420px" role="img" aria-label="Écran d’oscilloscope : le signal A est un créneau de 3 divisions d’amplitude, le signal B un triangle de 1 division d’amplitude, leur période est de 4 divisions"><path class="ax" d="M20 14V302M56 14V302M92 14V302M128 14V302M164 14V302M200 14V302M236 14V302M272 14V302M308 14V302M344 14V302M380 14V302M20 14H380M20 50H380M20 86H380M20 122H380M20 158H380M20 194H380M20 230H380M20 266H380M20 302H380" style="stroke:#D5DCE7"/><path class="ax" d="M20 158H380"/><path class="v" d="M20.0 50.0L92.0 50.0L92.0 266.0L164.0 266.0L164.0 50.0L236.0 50.0L236.0 266.0L308.0 266.0L308.0 50.0L380.0 50.0" style="stroke:#2451C6;stroke-width:2.6"/><path class="curve" d="M20.0 122.0L92.0 194.0L164.0 122.0L236.0 194.0L308.0 122.0L380.0 194.0"/><text class="sm" x="28" y="72" font-weight="700" style="fill:#2451C6;font-size:18px">A</text><text class="sm vt" x="28" y="113" font-weight="700" style="font-size:18px">B</text></svg></div>
+<p>Voici les deux signaux d’un oscillateur de relaxation comme celui du cours. Échelles : 4,0 V et 0,50 ms par division.</p>
+<ol><li>Lequel est \(v_1\) ? Lequel est \(v_2\) ?</li><li>Mesure \(V_{\mathrm{sat}}\), \(V_b\) et \(T\).</li><li><span class="co-nowrap">Déduis-en</span> \(R_1/R_2\), puis \(RC\).</li><li>Quand \(v_2\) est positive, \(v_1\) <span class="co-nowrap">monte-t-elle</span> ou <span class="co-nowrap">descend-elle</span> ? <span class="co-nowrap">Est-ce</span> normal ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Compte les divisions depuis l’axe du milieu.</p></details>
+<details><summary>Correction</summary><ol><li>Le triangle B est \(v_1\) (sortie de l’intégrateur). Le créneau A est \(v_2\) (sortie du comparateur).</li><li>3 divisions : \({V_{\mathrm{sat}}=12\ \mathrm V}\). 1 division : \({V_b=4{,}0\ \mathrm V}\). 4 divisions : \({T=2{,}0\ \mathrm{ms}}\).</li><li>\({\dfrac{R_1}{R_2}=\dfrac{V_b}{V_{\mathrm{sat}}}=\dfrac13}\). Puis \(RC=\dfrac{T}{4}\times\dfrac{R_2}{R_1}=\dfrac{2{,}0}{4}\times3\), soit 1,5 ms.</li><li>Elle descend. C’est normal : l’intégrateur est inverseur, \({\dfrac{dv_1}{dt}=-\dfrac{v_2}{RC}}\).</li></ol></details></div></article>
+</div>
+
+<div data-course-panel="advanced">
+<h2>Exercices avancés</h2><p class="co-muted">Les mêmes idées, avec plus d’étapes. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>6. Une résistance négative pour un circuit RLC</h3>
+<div class="co-fig is-plain"><svg viewBox="0 0 430 276" style="max-width:470px" role="img" aria-label="Un circuit R L C en série relié à l’entrée moins d’un ALI : R1 entre la sortie et l’entrée moins, R1 entre la sortie et l’entrée plus, R0 entre l’entrée plus et la masse"><rect x="228" y="8" width="190" height="236" rx="14" style="fill:var(--tone-bg)"/><path class="w" d="M38 104L270 104"/><path class="w" d="M38 104L38 254"/><path class="w" d="M38 254L392 254"/><path class="w" d="M188 254H212M193 259H207M197 264H203"/><path class="w" d="M246 104L246 46L386 46L386 190L248 190"/><path class="w" d="M336 122L386 122"/><path class="w" d="M270 140L248 140L248 254"/><rect class="w" x="134" y="93" width="52" height="22" style="fill:#fff"/><text class="it" x="160" y="86" font-size="20" text-anchor="middle">R</text><path d="M60 104H116" stroke="#fff" stroke-width="6"/><path class="w" d="M60 104a7 8 0 0 1 14 0a7 8 0 0 1 14 0a7 8 0 0 1 14 0a7 8 0 0 1 14 0"/><text class="it" x="88" y="86" font-size="20" text-anchor="middle">L</text><path d="M38 173V187" stroke="#fff" stroke-width="6"/><path class="w" d="M19 173H57M19 187H57"/><text class="it" x="64" y="187" font-size="20">C</text><rect class="w" x="290" y="35" width="52" height="22" style="fill:#fff"/><text class="it" x="316" y="76" font-size="20" text-anchor="middle">R<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan></text><rect class="w" x="292" y="179" width="52" height="22" style="fill:#fff"/><text class="it" x="318" y="171" font-size="20" text-anchor="middle">R<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan></text><rect class="w" x="237" y="195" width="22" height="52" style="fill:#fff"/><text class="it" x="266" y="228" font-size="20">R<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">0</tspan></text><path class="w" d="M270 85V159L336 122Z" style="fill:#fff"/><path class="w" d="M277 104H287"/><path class="w" d="M277 140H287M282 135V145"/><text x="293" y="128" font-size="18" style="font-family:KaTeX_Main,serif">∞</text><circle cx="246" cy="104" r="3.5" fill="#121E35"/><circle cx="248" cy="190" r="3.5" fill="#121E35"/><circle cx="386" cy="122" r="3.5" fill="#121E35"/><circle cx="248" cy="254" r="3.5" fill="#121E35"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(214 104) rotate(90)"/><text class="it vt" x="204" y="92" font-size="20">i</text><path class="v" d="M212 246L212 114"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(212 114) rotate(0)"/><text class="it vt" x="194" y="190" font-size="20">v</text><text class="it" x="392" y="116" font-size="20">v<tspan font-size="70%" dy="5">s</tspan></text><text class="sm vt" x="406" y="34" text-anchor="middle" font-weight="700" style="font-size:18px">D</text></svg></div>
+<p>Un circuit RLC série s’éteint à cause de \(R\). On ajoute un dipôle D, fait d’un ALI idéal. \({R=50\ \Omega}\), \({L=10\ \mathrm{mH}}\), \({C=1{,}0\ \mathrm{\mu F}}\), \({R_0=60\ \Omega}\), \({R_1=2{,}0\ \mathrm{k\Omega}}\), \({V_{\mathrm{sat}}=14\ \mathrm V}\).</p>
+<ol><li>En régime linéaire, montre que \({v=-R_0\,i}\).</li><li>Établis l’équation différentielle de \(i\).</li><li>À quelle condition les oscillations <span class="co-nowrap">démarrent-elles</span> ? Et ici ?</li><li>Quelle est environ leur fréquence ?</li><li>Jusqu’à quelle valeur de \(|i|\) l’ALI <span class="co-nowrap">reste-t-il</span> en régime linéaire ? Que se <span class="co-nowrap">passe-t-il</span> <span class="co-nowrap">au-delà</span> ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Le courant \(i\) entre dans D et passe tout entier dans la résistance \(R_1\) du haut. En bas, \(R_0\) et \(R_1\) forment un diviseur de tension.</p></details>
+<details><summary>Correction</summary><ol><li>En haut : \({v-v_s=R_1\,i}\). En bas : \({v_+=\dfrac{R_0}{R_0+R_1}\,v_s}\), et \({v_+=v_-=v}\). Donc \({v_s=v\left(1+\dfrac{R_1}{R_0}\right)}\), et \({-\dfrac{R_1}{R_0}\,v=R_1\,i}\). D’où \({v=-R_0\,i}\).</li><li>Loi des mailles : \(L\,\dfrac{di}{dt}+R\,i+\dfrac qC+v=0\), avec \({i=\dfrac{dq}{dt}}\). On dérive :\[\frac{d^2i}{dt^2}+\frac{R-R_0}{L}\,\frac{di}{dt}+\frac{i}{LC}=0\]</li><li>Il faut un coefficient du milieu négatif : \(R_0&gt;R\). Ici \(60&gt;50\) : elles démarrent. D <b>fournit</b> l’énergie que \(R\) dissipe.</li><li>\({f_0=\dfrac{1}{2\pi\sqrt{LC}}}\), avec \({LC=10^{-8}\ \mathrm{s^2}}\) : \({f_0=1{,}6\ \mathrm{kHz}}\).</li><li>\(v_s=\left(1+\dfrac{R_1}{R_0}\right)v=-(R_0+R_1)\,i\). Il faut \(|v_s|&lt;V_{\mathrm{sat}}\), donc \({|i|&lt;\dfrac{14}{2060}=6{,}8\ \mathrm{mA}}\). Au-delà, l’ALI sature et D ne compense plus toutes les pertes : l’amplitude se stabilise un peu <span class="co-nowrap">au-dessus</span> de cette valeur.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>7. Régler le rapport cyclique</h3>
+<p>Dans l’oscillateur de relaxation du cours, on relie l’entrée + de l’intégrateur à une tension constante \(V_0\) au lieu de la masse, avec \(0&lt;V_0&lt;V_{\mathrm{sat}}\). Le comparateur ne change pas.</p>
+<ol><li>Montre que \({\dfrac{dv_1}{dt}=-\dfrac{v_2-V_0}{RC}}\).</li><li>Calcule la durée \(T_1\) où \({v_2=+V_{\mathrm{sat}}}\), puis la durée \(T_2\) où \({v_2=-V_{\mathrm{sat}}}\).</li><li>Le rapport cyclique est \({\alpha=\dfrac{T_1}{T_1+T_2}}\). Montre que\[\alpha=\frac12\left(1+\frac{V_0}{V_{\mathrm{sat}}}\right)\]</li><li>On note \(T_0\) la période pour \({V_0=0}\). Que valent \(\alpha\) et \(T/T_0\) si \({V_0=\dfrac{V_{\mathrm{sat}}}{2}}\) ?</li></ol></div>
+<div><details><summary>Indice</summary><p>En régime linéaire, \({v_-=V_0}\). Le courant dans \(R\) vaut \({\dfrac{v_2-V_0}{R}}\), et il charge \(C\).</p></details>
+<details><summary>Correction</summary><ol><li>\(\dfrac{v_2-V_0}{R}=C\,\dfrac{d(V_0-v_1)}{dt}\). Comme \(V_0\) est constante, le membre de droite vaut \({-C\,\dfrac{dv_1}{dt}}\).</li><li>\(v_1\) parcourt \(2V_b\) à chaque fois, mais avec deux pentes différentes :\[T_1=\frac{2V_b\,RC}{V_{\mathrm{sat}}-V_0}\qquad T_2=\frac{2V_b\,RC}{V_{\mathrm{sat}}+V_0}\]</li><li>On remplace, on simplifie par \(2V_b\,RC\), puis on multiplie en haut et en bas par \((V_{\mathrm{sat}}-V_0)(V_{\mathrm{sat}}+V_0)\) :\[\alpha=\frac{V_{\mathrm{sat}}+V_0}{(V_{\mathrm{sat}}+V_0)+(V_{\mathrm{sat}}-V_0)}\]\[\phantom{\alpha}=\frac{V_{\mathrm{sat}}+V_0}{2V_{\mathrm{sat}}}\]</li><li>\({\alpha=0{,}75}\). La période vaut \(T=T_1+T_2=\dfrac{4V_b\,RC\,V_{\mathrm{sat}}}{V_{\mathrm{sat}}^2-V_0^2}\), et \({T_0=\dfrac{4V_b\,RC}{V_{\mathrm{sat}}}}\). Donc \(\dfrac{T}{T_0}=\dfrac{1}{1-(V_0/V_{\mathrm{sat}})^2}=1{,}33\). En réglant \(\alpha\), on change aussi la période.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>8. Trois filtres RC <span class="co-nowrap">peuvent-ils</span> osciller ?</h3>
+<div class="co-fig is-plain"><svg viewBox="0 0 420 144" style="max-width:460px" role="img" aria-label="Boucle : un amplificateur de gain moins K, puis trois cellules RC identiques, puis retour à l’entrée"><path class="w" d="M378 48H404V126H14V48H30"/><path class="w" d="M16 48L32 48"/><path class="w" d="M-6 9L0 0L6 9" transform="translate(32 48) rotate(90)"/><path class="w" d="M96 48L122 48"/><path class="w" d="M-6 9L0 0L6 9" transform="translate(122 48) rotate(90)"/><path class="w" d="M190 48L216 48"/><path class="w" d="M-6 9L0 0L6 9" transform="translate(216 48) rotate(90)"/><path class="w" d="M284 48L310 48"/><path class="w" d="M-6 9L0 0L6 9" transform="translate(310 48) rotate(90)"/><rect class="w" x="34" y="18" width="62" height="60" rx="9" style="fill:var(--tone-bg);stroke:var(--tone)"/><text class="it" x="65" y="55" font-size="20" text-anchor="middle"><tspan font-style="normal" font-family="KaTeX_Main">−</tspan>K</text><rect class="w" x="124" y="18" width="66" height="60" rx="9" style="fill:#fff"/><text class="it" x="157" y="55" font-size="20" text-anchor="middle">RC</text><rect class="w" x="218" y="18" width="66" height="60" rx="9" style="fill:#fff"/><text class="it" x="251" y="55" font-size="20" text-anchor="middle">RC</text><rect class="w" x="312" y="18" width="66" height="60" rx="9" style="fill:#fff"/><text class="it" x="345" y="55" font-size="20" text-anchor="middle">RC</text></svg></div>
+<p>La boucle contient un amplificateur inverseur de gain \({-K}\) (\(K&gt;0\)) et trois passe-bas RC identiques, séparés par des suiveurs. On pose \({x=RC\omega}\).</p>
+<ol><li>Écris la fonction de transfert des trois filtres à la suite.</li><li>Écris la condition d’oscillation. Trouve \(x\), puis \(K\).</li><li>Calcule la fréquence pour \({R=10\ \mathrm{k\Omega}}\) et \({C=10\ \mathrm{nF}}\).</li><li>À cette fréquence, que fait chaque filtre au signal ?</li><li>Pourquoi ne <span class="co-nowrap">peut-on</span> pas utiliser la règle des signes pour étudier le démarrage ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Avec les suiveurs, les fonctions de transfert se multiplient. Développe \({(1+jx)^3}\), puis sépare la partie imaginaire et la partie réelle.</p></details>
+<details><summary>Correction</summary><ol><li>\({\underline H=\dfrac{1}{(1+jx)^3}}\).</li><li>\({-K\,\underline H=1}\), donc \({(1+jx)^3=-K}\). On développe :\[1-3x^2+j\,(3x-x^3)=-K\]Partie imaginaire : \({x^2=3}\), donc \({x=\sqrt3}\). Partie réelle : \({1-9=-K}\), donc \({K=8}\).</li><li>\({f=\dfrac{\sqrt3}{2\pi RC}=2{,}8\ \mathrm{kHz}}\).</li><li>\({\dfrac{1}{1+j\sqrt3}}\) a pour module \(\frac12\) et pour argument \({-60^\circ}\). Chaque filtre divise l’amplitude par 2 et retarde de \(60^\circ\). À trois : une division par 8 et \({-180^\circ}\), que l’inverseur compense exactement.</li><li>L’équation différentielle est d’ordre 3, et la règle ne suffit que pour les ordres 1 et 2. On admet que le montage démarre si \(K&gt;8\).</li></ol></details></div></article>
+</div>

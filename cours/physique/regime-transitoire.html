@@ -1,0 +1,238 @@
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<!-- Régime transitoire. PCSI, programme officiel de physique, partie 1.3.
+     Texte, formules en LaTeX entre \( \) ou \[ \], figures en SVG. Le reste est fait par /course.js. -->
+<div data-course-panel="course">
+<p data-course-lead>Tu fermes un interrupteur. Les tensions et les courants mettent un certain temps à se stabiliser. Ce chapitre explique ce qui se passe pendant ce temps-là.</p>
+
+<section data-title="1. Ce qui peut sauter">
+<div>
+<h2>1. Ce qui peut sauter, et ce qui ne peut pas</h2>
+<p>Un <b>échelon de tension</b> est une tension nulle pour \(t&lt;0\) et égale à \(E\) pour \(t&gt;0\). C’est ce que reçoit le circuit quand tu fermes l’interrupteur.</p>
+<p>Juste après, tout évolue : c’est le <b>régime transitoire</b>. Quand plus rien ne bouge, c’est le <b>régime permanent</b> (ici, il est continu).</p>
+<p>À l’instant de la fermeture, deux grandeurs ne peuvent pas sauter :</p>
+<ul><li>la tension \(u_C\) aux bornes d’un condensateur ;</li><li>le courant \(i_L\) dans une bobine.</li></ul>
+<p>Tout le reste peut sauter : le courant dans un condensateur, la tension aux bornes d’une bobine ou d’une résistance.</p>
+<details><summary>Pourquoi ?</summary><p>Un condensateur stocke l’énergie \(\frac12 C u_C^2\) et une bobine \(\frac12 L i_L^2\). Si \(u_C\) ou \(i_L\) sautait, cette énergie changerait d’un coup. Il faudrait une puissance infinie, ce qui est impossible.</p></details>
+<h3>En régime permanent continu</h3>
+<p>Toutes les dérivées sont nulles.</p>
+<ul><li>\(i=C\,\dfrac{du_C}{dt}=0\) : le condensateur se comporte comme un <b>interrupteur ouvert</b>.</li><li>\(u_L=L\,\dfrac{di}{dt}=0\) : la bobine idéale se comporte comme un <b>fil</b>.</li></ul>
+</div>
+<aside><div><b>À retenir</b>\[u_C(0^+)=u_C(0^-)\]\[i_L(0^+)=i_L(0^-)\]</div><div><b class="is-trap">Piège</b>Le courant dans un condensateur peut sauter. N’écris pas \(i(0^+)=0\) s’il n’y a pas de bobine dans la branche.</div></aside>
+</section>
+
+<section data-title="2. Circuit RC">
+<div>
+<h2>2. Circuit RC : le condensateur se charge</h2>
+<div class="co-fig"><svg viewBox="0 0 400 210" style="max-width:420px" role="img" aria-label="Circuit en série : générateur E, interrupteur K, résistance R, condensateur C"><path class="w" d="M60 50H310V172H60Z"/><circle class="w" cx="60" cy="111" r="19" style="fill:#fff"/><path class="v" d="M24 134V88"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(24 88) rotate(0)"/><text class="it vt" x="2" y="117" font-size="20">E</text><path class="w" d="M60 98V124"/><path d="M92 50H122" stroke="#fff" stroke-width="6"/><path class="w" d="M92 50L119 36"/><circle cx="92" cy="50" r="3" fill="#121E35"/><circle cx="122" cy="50" r="3" fill="#121E35"/><text class="it" x="98" y="28" font-size="20">K</text><path class="v" d="M-6 9L0 0L6 9" transform="translate(146 50) rotate(90)"/><text class="it vt" x="136" y="76" font-size="20">i</text><rect class="w" x="184" y="39" width="52" height="22" style="fill:#fff"/><text class="it" x="203" y="30" font-size="20">R</text><path d="M310 104V118" stroke="#fff" stroke-width="6"/><path class="w" d="M290 104H330M290 118H330"/><text class="it" x="264" y="118" font-size="20">C</text><path class="v" d="M346 138V84"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(346 84) rotate(0)"/><text class="it vt" x="355" y="118" font-size="20">u<tspan font-size="70%" dy="5">C</tspan></text></svg></div>
+<p>Le condensateur est déchargé. On ferme \(K\) à \(t=0\). La loi des mailles donne \(E=Ri+u_C\), avec \(i=C\,\dfrac{du_C}{dt}\). On obtient la forme canonique :</p>
+<div class="co-key">\[\frac{du_C}{dt}+\frac{u_C}{\tau}=\frac{E}{\tau}\]\[\tau=RC\]</div>
+<p>Avec \(u_C(0^+)=0\), la solution est :</p>
+<div class="co-key">\[u_C(t)=E\left(1-e^{-t/\tau}\right)\]\[i(t)=\frac{E}{R}\,e^{-t/\tau}\]</div>
+<details><summary>Voir la démonstration</summary><p>Solution de l’équation sans second membre : \(A\,e^{-t/\tau}\). Solution particulière constante : \(E\). Donc \(u_C(t)=A\,e^{-t/\tau}+E\).</p><p>À \(t=0^+\) : \(0=A+E\), donc \(A=-E\).</p><p>Pour le courant : \(i=C\,\dfrac{du_C}{dt}=\dfrac{CE}{RC}\,e^{-t/\tau}=\dfrac{E}{R}\,e^{-t/\tau}\).</p></details>
+<h3>Lire \(\tau\) sur une courbe</h3>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 320" role="img" aria-label="Charge du condensateur : 63 % de E à t égal tau, et la tangente à l’origine coupe l’asymptote à t égal tau"><path class="ax" d="M64 24V264H584"/><path class="dash" d="M64 64H584"/><path class="dash" d="M162 264V64M64 137.6H162M358 264V74M554 264V65.4"/><path class="w" style="stroke:#2451C6" d="M64 264L173.76 40"/><path class="curve" d="M64.0 264.0L69.8 252.6L75.5 241.8L81.3 231.6L87.1 222.0L92.9 213.0L98.6 204.5L104.4 196.4L110.2 188.9L115.9 181.7L121.7 175.0L127.5 168.6L133.3 162.7L139.0 157.0L144.8 151.7L150.6 146.7L156.3 142.0L162.1 137.5L167.9 133.3L173.7 129.3L179.4 125.6L185.2 122.1L191.0 118.7L196.7 115.6L202.5 112.7L208.3 109.9L214.0 107.3L219.8 104.8L225.6 102.5L231.4 100.3L237.1 98.2L242.9 96.2L248.7 94.4L254.4 92.6L260.2 91.0L266.0 89.5L271.8 88.0L277.5 86.6L283.3 85.3L289.1 84.1L294.8 83.0L300.6 81.9L306.4 80.9L312.2 79.9L317.9 79.0L323.7 78.1L329.5 77.3L335.2 76.6L341.0 75.8L346.8 75.2L352.6 74.5L358.3 73.9L364.1 73.4L369.9 72.8L375.6 72.3L381.4 71.8L387.2 71.4L393.0 71.0L398.7 70.6L404.5 70.2L410.3 69.8L416.0 69.5L421.8 69.2L427.6 68.9L433.4 68.6L439.1 68.4L444.9 68.1L450.7 67.9L456.4 67.6L462.2 67.4L468.0 67.2L473.7 67.1L479.5 66.9L485.3 66.7L491.1 66.6L496.8 66.4L502.6 66.3L508.4 66.1L514.1 66.0L519.9 65.9L525.7 65.8L531.5 65.7L537.2 65.6L543.0 65.5L548.8 65.4L554.5 65.3L560.3 65.3L566.1 65.2L571.9 65.1L577.6 65.1L583.4 65.0"/><circle cx="162" cy="137.6" r="6" fill="var(--tone)"/><text class="it" x="40" y="70" font-size="20">E</text><text class="it" x="72" y="20" font-size="20">u<tspan font-size="70%" dy="5">C</tspan></text><text class="it" x="576" y="288" font-size="20">t</text><text class="it" x="157" y="288" font-size="20">τ</text><text class="it" x="346" y="288" font-size="20"><tspan font-style="normal" font-family="KaTeX_Main">3</tspan>τ</text><text class="it" x="542" y="288" font-size="20"><tspan font-style="normal" font-family="KaTeX_Main">5</tspan>τ</text><text class="sm vt" x="174" y="157.6" font-weight="700">63 %</text><text class="sm" x="366" y="98">95 %</text><text class="sm" x="492" y="93.4">99 %</text><text class="sm" x="180" y="45.99999999999997" style="fill:#2451C6">tangente à l’origine</text></svg></div>
+<ul><li>À \(t=\tau\), la tension a fait <b>63 %</b> du chemin.</li><li>La <b>tangente à l’origine</b> coupe l’asymptote à \(t=\tau\).</li></ul>
+<p>Le régime transitoire dure quelques \(\tau\) : on est à 95 % à \(3\tau\), et à plus de 99 % à \(5\tau\).</p>
+<h3>Régime libre : la décharge</h3>
+<p>On remplace le générateur par un fil. Le condensateur, chargé sous \(E\), se vide : \(u_C(t)=E\,e^{-t/\tau}\).</p>
+</div>
+<aside><div class="is-long"><b>À retenir</b>Pour toute grandeur \(x\) d’un circuit du premier ordre soumis à un échelon :\[x(t)=x_\infty+\left(x(0^+)-x_\infty\right)e^{-t/\tau}\]\(x_\infty\) est la valeur en régime permanent.</div><div><b>Ordre de grandeur</b>\(R=1\ \mathrm{k\Omega}\) et \(C=1\ \mathrm{\mu F}\) donnent \(\tau=1\ \mathrm{ms}\).</div></aside>
+</section>
+
+<section data-title="3. Circuit RL">
+<div>
+<h2>3. Circuit RL : le courant s’installe</h2>
+<div class="co-fig"><svg viewBox="0 0 400 210" style="max-width:420px" role="img" aria-label="Circuit en série : générateur E, interrupteur K, résistance R, bobine L"><path class="w" d="M60 50H310V172H60Z"/><circle class="w" cx="60" cy="111" r="19" style="fill:#fff"/><path class="v" d="M24 134V88"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(24 88) rotate(0)"/><text class="it vt" x="2" y="117" font-size="20">E</text><path class="w" d="M60 98V124"/><path d="M92 50H122" stroke="#fff" stroke-width="6"/><path class="w" d="M92 50L119 36"/><circle cx="92" cy="50" r="3" fill="#121E35"/><circle cx="122" cy="50" r="3" fill="#121E35"/><text class="it" x="98" y="28" font-size="20">K</text><path class="v" d="M-6 9L0 0L6 9" transform="translate(146 50) rotate(90)"/><text class="it vt" x="136" y="76" font-size="20">i</text><rect class="w" x="184" y="39" width="52" height="22" style="fill:#fff"/><text class="it" x="203" y="30" font-size="20">R</text><path d="M310 83V139" stroke="#fff" stroke-width="6"/><path class="w" d="M310 83a8 7 0 0 1 0 14a8 7 0 0 1 0 14a8 7 0 0 1 0 14a8 7 0 0 1 0 14"/><text class="it" x="276" y="118" font-size="20">L</text><path class="v" d="M346 138V84"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(346 84) rotate(0)"/><text class="it vt" x="355" y="118" font-size="20">u<tspan font-size="70%" dy="5">L</tspan></text></svg></div>
+<p>La bobine est idéale. On ferme \(K\) à \(t=0\). La loi des mailles donne \({E=Ri+L\,\dfrac{di}{dt}}\), donc :</p>
+<div class="co-key">\[\frac{di}{dt}+\frac{i}{\tau}=\frac{E}{R\,\tau}\]\[\tau=\frac{L}{R}\]</div>
+<p>Le courant est continu dans la bobine, donc \(i(0^+)=0\) :</p>
+<div class="co-key">\[i(t)=\frac{E}{R}\left(1-e^{-t/\tau}\right)\]\[u_L(t)=E\,e^{-t/\tau}\]</div>
+<h3>Bobine réelle</h3>
+<p>Elle a une résistance interne \(r\). Dans \(\tau\) et dans \(i(t)\), on remplace \(R\) par \(R+r\). La tension à ses bornes devient \(u=ri+L\,\dfrac{di}{dt}\) : elle ne s’annule plus en régime permanent.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>\(\tau=RC\), mais \(\tau=L/R\). Si \(R\) augmente, le circuit RC devient plus lent et le circuit RL plus rapide.</div><div><b>Dans la vraie vie</b>Si tu ouvres un circuit avec une bobine, le courant ne peut pas s’arrêter d’un coup. La tension monte très haut : c’est l’étincelle à l’interrupteur.</div></aside>
+</section>
+
+<section data-title="4. Circuit RLC">
+<div>
+<h2>4. Circuit RLC série : le second ordre</h2>
+<div class="co-fig"><svg viewBox="0 0 400 210" style="max-width:420px" role="img" aria-label="Circuit en série : générateur E, interrupteur K, résistance R, bobine L, condensateur C"><path class="w" d="M60 50H310V172H60Z"/><circle class="w" cx="60" cy="111" r="19" style="fill:#fff"/><path class="v" d="M24 134V88"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(24 88) rotate(0)"/><text class="it vt" x="2" y="117" font-size="20">E</text><path class="w" d="M60 98V124"/><path d="M92 50H122" stroke="#fff" stroke-width="6"/><path class="w" d="M92 50L119 36"/><circle cx="92" cy="50" r="3" fill="#121E35"/><circle cx="122" cy="50" r="3" fill="#121E35"/><text class="it" x="98" y="28" font-size="20">K</text><path class="v" d="M-6 9L0 0L6 9" transform="translate(146 50) rotate(90)"/><text class="it vt" x="136" y="76" font-size="20">i</text><rect class="w" x="164" y="39" width="52" height="22" style="fill:#fff"/><text class="it" x="183" y="30" font-size="20">R</text><path d="M234 50H290" stroke="#fff" stroke-width="6"/><path class="w" d="M234 50a7 8 0 0 1 14 0a7 8 0 0 1 14 0a7 8 0 0 1 14 0a7 8 0 0 1 14 0"/><text class="it" x="256" y="30" font-size="20">L</text><path d="M310 104V118" stroke="#fff" stroke-width="6"/><path class="w" d="M290 104H330M290 118H330"/><text class="it" x="264" y="118" font-size="20">C</text><path class="v" d="M346 138V84"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(346 84) rotate(0)"/><text class="it vt" x="355" y="118" font-size="20">u<tspan font-size="70%" dy="5">C</tspan></text></svg></div>
+<p>La loi des mailles donne \(E=Ri+L\,\dfrac{di}{dt}+u_C\), avec \(i=C\,\dfrac{du_C}{dt}\). La forme canonique :</p>
+<div class="co-key">\[\frac{d^2u_C}{dt^2}+\frac{\omega_0}{Q}\,\frac{du_C}{dt}+\omega_0^2\,u_C=\omega_0^2\,E\]\[\omega_0=\frac{1}{\sqrt{LC}}\]\[Q=\frac{1}{R}\sqrt{\frac{L}{C}}=\frac{L\,\omega_0}{R}\]</div>
+<p>\(\omega_0\) est la <b>pulsation propre</b> et \(Q\) le <b>facteur de qualité</b>, sans unité.</p>
+<details><summary>Voir la démonstration</summary><p>On remplace \(i\) dans la loi des mailles : \(LC\,\dfrac{d^2u_C}{dt^2}+RC\,\dfrac{du_C}{dt}+u_C=E\).</p><p>On divise par \(LC\) et on identifie : \(\omega_0^2=\dfrac{1}{LC}\) et \(\dfrac{\omega_0}{Q}=\dfrac{R}{L}\), donc \(Q=\dfrac{L\,\omega_0}{R}\).</p></details>
+<h3>\(Q\) décide de la forme de la réponse</h3>
+<div class="co-fig co-lab" data-lab="rlc">
+<div class="co-row"><label for="coQ"><b>Bouge \(Q\) :</b></label><output for="coQ"></output></div>
+<div class="co-row"><input id="coQ" type="range" min="0" max="15" step="1" value="11"></div>
+<div><svg data-plot="time" viewBox="0 0 420 300" role="img" aria-label="Tension en fonction du temps pour la valeur de Q choisie"></svg><p>Tension \(u_C\) en fonction du temps</p></div>
+<div><svg data-plot="phase" viewBox="0 0 300 300" role="img" aria-label="Portrait de phase pour la valeur de Q choisie"></svg><p>Portrait de phase (partie 6)</p></div>
+<div class="co-row is-picks"><button type="button" data-q="1">Apériodique</button><button type="button" data-q="4">Critique</button><button type="button" data-q="13">Pseudo-périodique</button></div>
+</div>
+<p>L’équation caractéristique est \({r^2+\dfrac{\omega_0}{Q}\,r+\omega_0^2=0}\). Son discriminant change de signe à \({Q=\frac12}\) :</p>\[\Delta=\omega_0^2\left(\frac{1}{Q^2}-4\right)\]
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Condition</th><th>Régime</th><th>Solution</th></tr></thead><tbody>
+<tr><td>\(Q&gt;\frac12\)</td><td><b>Pseudo-périodique</b></td><td>\(u_C=E+e^{-t/\tau}\left(A\cos\Omega t+B\sin\Omega t\right)\)<br>\(\tau=\dfrac{2Q}{\omega_0}\qquad \Omega=\omega_0\sqrt{1-\dfrac{1}{4Q^2}}\)</td></tr>
+<tr><td>\(Q=\frac12\)</td><td><b>Critique</b></td><td>\(u_C=E+(A+Bt)\,e^{-\omega_0 t}\)</td></tr>
+<tr><td>\(Q&lt;\frac12\)</td><td><b>Apériodique</b></td><td>\(u_C=E+A\,e^{r_1t}+B\,e^{r_2t}\), avec \(r_1\) et \(r_2\) négatifs</td></tr>
+</tbody></table></div>
+<h3>Il faut deux conditions initiales</h3>
+<ul><li>\(u_C(0^+)=0\) : le condensateur est déchargé.</li><li>\(\dfrac{du_C}{dt}(0^+)=\dfrac{i(0^+)}{C}=0\) : la bobine empêche le courant de sauter.</li></ul>
+<p>En régime pseudo-périodique, on trouve alors :</p>
+<div class="co-key">\[u_C(t)=E\left[1-e^{-t/\tau}\left(\cos\Omega t+\frac{1}{\Omega\tau}\sin\Omega t\right)\right]\]</div>
+<details><summary>Voir le calcul de A et B</summary><p>\(u_C(0^+)=E+A=0\), donc \(A=-E\).</p><p>\(\dfrac{du_C}{dt}(0^+)=-\dfrac{A}{\tau}+B\,\Omega=0\), donc \(B=\dfrac{A}{\Omega\tau}=-\dfrac{E}{\Omega\tau}\).</p></details>
+<h3>Durée du régime transitoire</h3>
+<p>On te demande seulement un ordre de grandeur. Si \(Q\) est grand, c’est quelques \(\tau=\dfrac{2Q}{\omega_0}\), et tu vois environ \(Q\) oscillations. Sans oscillation, le retour le plus rapide est le régime critique.</p>
+</div>
+<aside><div><b>À retenir</b>La frontière est \(Q=\frac12\). La résistance critique vaut\[R_c=2\sqrt{\frac{L}{C}}\]</div><div><b class="is-trap">Piège</b>Un grand \(Q\) veut dire <b>peu</b> d’amortissement, donc une <b>petite</b> résistance en série.</div><div><b class="is-trap">Piège</b>Calcule \(A\) et \(B\) avec la solution complète, second membre compris. Sinon il manque le \(E\).</div></aside>
+</section>
+
+<section data-title="5. L’énergie">
+<div>
+<h2>5. Où va l’énergie ?</h2>
+<p>On multiplie la loi des mailles du circuit RLC par \(i\) :</p>
+<div class="co-key">\[\underbrace{E\,i}_{\text{générateur}}=\underbrace{R\,i^2}_{\text{effet Joule}}+\frac{d}{dt}\Bigl(\underbrace{\tfrac12 L\,i^2+\tfrac12 C\,u_C^2}_{\text{énergie stockée}}\Bigr)\]</div>
+<p>Pour la charge complète d’un condensateur dans un circuit RC :</p>
+<div class="co-bars"><span>Fournie par le générateur</span><i style="width:100%">\(CE^2\)</i><span>Stockée dans \(C\)</span><i style="width:50%">\(\frac12CE^2\)</i><span>Perdue dans \(R\)</span><i style="width:50%">\(\frac12CE^2\)</i></div>
+<details><summary>Voir la démonstration</summary><p>Générateur : \(\displaystyle\int_0^{\infty}E\,i\,dt=E\,q_\infty=E\times CE=CE^2\).</p><p>Condensateur : \(\frac12CE^2\).</p><p>Effet Joule : \(\displaystyle\int_0^{\infty}R\,\frac{E^2}{R^2}\,e^{-2t/\tau}dt=\frac{E^2}{R}\times\frac{\tau}{2}=\frac12CE^2\).</p></details>
+</div>
+<aside><div><b class="is-trap">Piège</b>La moitié perdue ne dépend pas de \(R\). Une résistance plus petite charge plus vite, mais ne fait rien gagner en énergie.</div></aside>
+</section>
+
+<section data-title="6. Portrait de phase">
+<div>
+<h2>6. Reconnaître le régime sur un portrait de phase</h2>
+<p>On trace \(\dfrac{du_C}{dt}\) en fonction de \(u_C\). Au programme, on te demande seulement de <b>reconnaître</b> le régime.</p>
+<ul><li><b>Une spirale</b> : régime pseudo-périodique.</li><li><b>Un retour direct</b>, sans tourner autour du point d’arrivée : régime critique ou apériodique.</li><li><b>Une courbe fermée</b> : pas d’amortissement (\(R=0\)).</li></ul>
+<p>Avec amortissement, la courbe finit au point \((E\,;\,0)\) : c’est le régime permanent. Remonte à la partie 4 et bouge \(Q\) pour le voir.</p>
+</div>
+<aside><div><b>À retenir</b>On tourne dans le sens des aiguilles d’une montre : quand \(\frac{du_C}{dt}&gt;0\), \(u_C\) augmente, donc on va vers la droite.</div></aside>
+</section>
+
+<section data-title="7. Lien avec la mécanique">
+<div>
+<h2>7. La même équation en mécanique</h2>
+<p>Une masse au bout d’un ressort, avec un frottement fluide \(-\alpha\vec v\), suit la même équation. Si tu connais un système, tu connais l’autre.</p>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th></th><th>Circuit RLC série</th><th>Masse et ressort</th></tr></thead><tbody>
+<tr><td>Ce qui varie</td><td>charge \(q=C\,u_C\)</td><td>position \(x\)</td></tr>
+<tr><td>Sa dérivée</td><td>courant \(i\)</td><td>vitesse \(v\)</td></tr>
+<tr><td>Inertie</td><td>\(L\)</td><td>\(m\)</td></tr>
+<tr><td>Amortissement</td><td>\(R\)</td><td>\(\alpha\)</td></tr>
+<tr><td>Rappel</td><td>\(1/C\)</td><td>\(k\)</td></tr>
+<tr><td>Pulsation propre</td><td>\(\omega_0=\dfrac{1}{\sqrt{LC}}\)</td><td>\(\omega_0=\sqrt{\dfrac{k}{m}}\)</td></tr>
+<tr><td>Facteur de qualité</td><td>\(Q=\dfrac{1}{R}\sqrt{\dfrac{L}{C}}\)</td><td>\(Q=\dfrac{\sqrt{km}}{\alpha}\)</td></tr>
+</tbody></table></div>
+</div>
+<aside><div><b>À retenir</b>L’énergie de la bobine \(\frac12Li^2\) joue le rôle de l’énergie cinétique. Celle du condensateur \(\frac{q^2}{2C}\) joue le rôle de l’énergie du ressort.</div></aside>
+</section>
+
+<section data-title="8. Euler en Python">
+<div>
+<h2>8. Simuler un circuit RC avec Euler</h2>
+<p>Pour une tension d’entrée \(e(t)\) quelconque, on remplace la dérivée par \(\dfrac{u_{n+1}-u_n}{\Delta t}\) :</p>
+<div class="co-key">\[u_{n+1}=u_n+\frac{\Delta t}{\tau}\,\bigl(e(t_n)-u_n\bigr)\]</div>
+<pre>import numpy as np
+import matplotlib.pyplot as plt
+
+E, tau = 5.0, 1e-3          # volts, secondes
+dt = tau / 100              # petit devant tau
+t = np.arange(0, 5 * tau, dt)
+u = np.zeros(len(t))        # condensateur déchargé
+
+def e(t):                   # entrée au choix
+    return E
+
+for n in range(len(t) - 1):
+    u[n + 1] = u[n] + dt / tau * (e(t[n]) - u[n])
+
+plt.plot(t, u)
+plt.xlabel("t (s)")
+plt.ylabel("u (V)")
+plt.show()</pre>
+</div>
+<aside><div><b class="is-trap">Piège</b>\(\Delta t\) doit être petit devant \(\tau\), par exemple \(\tau/100\). Si \(\Delta t&gt;2\tau\), le calcul diverge.</div></aside>
+</section>
+
+<section data-title="La méthode">
+<div>
+<h2>La méthode pour tous les exercices</h2>
+<ol><li><b>Avant :</b> cherche \(u_C\) et \(i_L\) à \(t=0^-\).</li><li><b>Juste après :</b> garde ces valeurs à \(t=0^+\), et déduis-en le reste.</li><li><b>L’équation :</b> loi des mailles, loi des nœuds, puis forme canonique.</li><li><b>Les constantes du circuit :</b> lis \(\tau\), ou \(\omega_0\) et \(Q\), et la valeur finale.</li><li><b>La solution :</b> sans second membre + particulière, puis les conditions à \(0^+\).</li><li><b>Le contrôle :</b> teste \(t=0^+\), \(t\to\infty\) et les unités.</li></ol>
+</div>
+<aside><div><b>Gain de temps</b>Les étapes 1, 2 et la valeur finale se font sans aucune équation différentielle. Fais-les en premier.</div></aside>
+</section>
+</div>
+
+<div data-course-panel="summary">
+<div class="co-bar"><div><h2>La fiche</h2><p>Cache les formules, dis-les de tête, puis vérifie.</p></div><button type="button" class="in-button" data-course-hide>Tout cacher</button></div>
+<div class="co-rows">
+<div><div><b>Ce qui ne saute pas</b><small>À la fermeture de l’interrupteur</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(u_C\) aux bornes d’un condensateur, \(i_L\) dans une bobine</span></button></div>
+<div><div><b>En régime permanent continu</b><small>Condensateur et bobine idéale</small></div><button type="button" class="co-formula" aria-pressed="false"><span>Condensateur : interrupteur ouvert. Bobine : fil.</span></button></div>
+<div><div><b>Constantes de temps</b><small>RC, puis RL</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\tau=RC\qquad \tau=\dfrac{L}{R}\)</span></button></div>
+<div><div><b>Premier ordre, cas général</b><small>Réponse à un échelon</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(x(t)=x_\infty+\left(x(0^+)-x_\infty\right)e^{-t/\tau}\)</span></button></div>
+<div><div><b>Repères sur la courbe</b><small>À \(\tau\), \(3\tau\) et \(5\tau\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>63 %, 95 %, plus de 99 %</span></button></div>
+<div><div><b>Forme canonique du RLC</b><small>Échelon \(E\), inconnue \(u_C\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\dfrac{d^2u_C}{dt^2}+\dfrac{\omega_0}{Q}\dfrac{du_C}{dt}+\omega_0^2u_C=\omega_0^2E\)</span></button></div>
+<div><div><b>Pulsation propre et facteur de qualité</b><small>RLC série</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\omega_0=\dfrac{1}{\sqrt{LC}}\qquad Q=\dfrac1R\sqrt{\dfrac LC}\)</span></button></div>
+<div><div><b>Pseudo-périodique</b><small>\(Q&gt;\frac12\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(E+e^{-t/\tau}(A\cos\Omega t+B\sin\Omega t)\)<br>\(\tau=\dfrac{2Q}{\omega_0}\qquad\Omega=\omega_0\sqrt{1-\dfrac1{4Q^2}}\)</span></button></div>
+<div><div><b>Critique</b><small>\(Q=\frac12\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(E+(A+Bt)\,e^{-\omega_0t}\qquad R_c=2\sqrt{\dfrac LC}\)</span></button></div>
+<div><div><b>Apériodique</b><small>\(Q&lt;\frac12\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(E+A\,e^{r_1t}+B\,e^{r_2t}\), avec \(r_1,r_2&lt;0\)</span></button></div>
+<div><div><b>Conditions initiales du RLC</b><small>Échelon, condensateur déchargé</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(u_C(0^+)=0\qquad \dfrac{du_C}{dt}(0^+)=0\)</span></button></div>
+<div><div><b>Énergie de la charge d’un RC</b><small>Générateur, condensateur, effet Joule</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(CE^2=\frac12CE^2+\frac12CE^2\), pour tout \(R\)</span></button></div>
+</div>
+<p class="co-traps"><b>Les 3 pièges.</b> \(\tau\) augmente avec \(R\) dans un RC, mais diminue dans un RL. Un grand \(Q\) veut dire peu d’amortissement. Les constantes se calculent avec la solution complète.</p>
+</div>
+
+<div data-course-panel="easy">
+<h2>Exercices faciles</h2><p class="co-muted">Cherche d’abord seul. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>1. Lire \(\tau\) sur un relevé</h3>
+<p>On charge un condensateur déchargé à travers \(R=2{,}0\ \mathrm{k\Omega}\), avec \(E=6{,}0\ \mathrm{V}\). Sur l’écran, \(u_C\) atteint \(3{,}8\ \mathrm{V}\) à \(t=4{,}4\ \mathrm{ms}\).</p>
+<ol><li>Trouve \(\tau\).</li><li>Déduis-en \(C\).</li><li>Au bout de combien de temps la charge est-elle faite à 99 % ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Calcule \(3{,}8/6{,}0\).</p></details>
+<details><summary>Correction</summary><ol><li>\(3{,}8/6{,}0=0{,}63\). C’est la valeur atteinte à \(t=\tau\), donc \(\tau=4{,}4\ \mathrm{ms}\).</li><li>\(C=\dfrac{\tau}{R}=\dfrac{4{,}4\times10^{-3}}{2{,}0\times10^{3}}=2{,}2\ \mathrm{\mu F}\).</li><li>\(1-e^{-t/\tau}=0{,}99\) donne \(t=\tau\ln 100=4{,}6\,\tau\approx 20\ \mathrm{ms}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>2. Un condensateur et deux résistances</h3>
+<div class="co-fig is-plain"><svg viewBox="0 0 440 210" style="max-width:440px" role="img" aria-label="Générateur E, interrupteur K et résistance R en série, puis condensateur C en parallèle avec la résistance R prime"><path class="w" d="M60 50H360V172H60Z"/><path class="w" d="M265 50V172"/><circle cx="265" cy="50" r="3.5" fill="#121E35"/><circle cx="265" cy="172" r="3.5" fill="#121E35"/><circle class="w" cx="60" cy="111" r="19" style="fill:#fff"/><path class="v" d="M24 134V88"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(24 88) rotate(0)"/><text class="it vt" x="2" y="117" font-size="20">E</text><path class="w" d="M60 98V124"/><path d="M92 50H122" stroke="#fff" stroke-width="6"/><path class="w" d="M92 50L119 36"/><circle cx="92" cy="50" r="3" fill="#121E35"/><circle cx="122" cy="50" r="3" fill="#121E35"/><text class="it" x="98" y="28" font-size="20">K</text><path class="v" d="M-6 9L0 0L6 9" transform="translate(146 50) rotate(90)"/><text class="it vt" x="136" y="76" font-size="20">i</text><rect class="w" x="179" y="39" width="52" height="22" style="fill:#fff"/><text class="it" x="198" y="30" font-size="20">R</text><path d="M265 104V118" stroke="#fff" stroke-width="6"/><path class="w" d="M245 104H285M245 118H285"/><text class="it" x="219" y="118" font-size="20">C</text><rect class="w" x="349" y="85" width="22" height="52" style="fill:#fff"/><text class="it" x="379" y="117" font-size="20">R′</text><path class="v" d="M300 138V84"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(300 84) rotate(0)"/><text class="it vt" x="309" y="118" font-size="20">u<tspan font-size="70%" dy="5">C</tspan></text></svg></div>
+<p>\(E=12\ \mathrm{V}\), \(R=1{,}0\ \mathrm{k\Omega}\), \(R'=2{,}0\ \mathrm{k\Omega}\), \(C=3{,}0\ \mathrm{\mu F}\). Le condensateur est déchargé et on ferme \(K\) à \(t=0\).</p>
+<ol><li>Sans équation différentielle, trouve \(u_C\) et le courant \(i\) du générateur à \(t=0^+\), puis en régime permanent.</li><li>Établis l’équation différentielle de \(u_C\) et donne \(\tau\).</li><li>Écris \(u_C(t)\).</li></ol></div>
+<div><details><summary>Indice</summary><p>À \(t=0^+\), quelle est la tension aux bornes de \(R'\) ? En régime permanent, par quoi peux-tu remplacer le condensateur ?</p></details>
+<details><summary>Correction</summary><ol><li>À \(t=0^+\) : \(u_C=0\) par continuité. La tension aux bornes de \(R'\) est nulle, donc aucun courant n’y passe. \(i(0^+)=\dfrac{E}{R}=12\ \mathrm{mA}\).<br>En régime permanent, le condensateur est un interrupteur ouvert : \(i=\dfrac{E}{R+R'}=4{,}0\ \mathrm{mA}\) et \(u_C=R'i=8{,}0\ \mathrm{V}\).</li><li>Loi des nœuds : \(i=C\,\dfrac{du_C}{dt}+\dfrac{u_C}{R'}\). Loi des mailles : \(E=Ri+u_C\). Donc :\[\frac{du_C}{dt}+\frac{u_C}{\tau}=\frac{E}{RC}\]\[\tau=\frac{RR'}{R+R'}\,C=2{,}0\ \mathrm{ms}\]</li><li>\(u_C(t)=8{,}0\left(1-e^{-t/\tau}\right)\), en volts.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>3. Une bobine réelle</h3>
+<p>Une bobine (\(L=0{,}30\ \mathrm{H}\), résistance interne \(r=10\ \Omega\)) est en série avec \(R=50\ \Omega\) et un générateur \(E=12\ \mathrm{V}\). On ferme l’interrupteur à \(t=0\).</p>
+<ol><li>Que vaut le courant en régime permanent ?</li><li>Que vaut \(\tau\) ?</li><li>Quand le courant atteint-il 95 % de sa valeur finale ?</li><li>En régime permanent, la tension aux bornes de la bobine est-elle nulle ?</li><li>Quelle énergie la bobine stocke-t-elle alors ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Une bobine réelle, c’est une bobine idéale en série avec \(r\).</p></details>
+<details><summary>Correction</summary><ol><li>\(I=\dfrac{E}{R+r}=\dfrac{12}{60}=0{,}20\ \mathrm{A}\).</li><li>\(\tau=\dfrac{L}{R+r}=\dfrac{0{,}30}{60}=5{,}0\ \mathrm{ms}\).</li><li>\(t=\tau\ln 20=3{,}0\,\tau=15\ \mathrm{ms}\).</li><li>Non. Il reste \(u=rI=2{,}0\ \mathrm{V}\). Seule une bobine idéale devient un fil.</li><li>\(\frac12LI^2=\frac12\times0{,}30\times0{,}20^2=6{,}0\ \mathrm{mJ}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>4. Quel régime ?</h3>
+<p>Circuit RLC série : \(R=50\ \Omega\), \(L=10\ \mathrm{mH}\), \(C=1{,}0\ \mathrm{\mu F}\).</p>
+<ol><li>Calcule \(\omega_0\) et \(Q\).</li><li>Quel est le régime ?</li><li>Calcule \(\tau\), \(\Omega\) et la pseudo-période \(T\).</li><li>Quelle résistance donne le régime critique ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Compare \(Q\) à \(\frac12\) avant tout autre calcul.</p></details>
+<details><summary>Correction</summary><ol><li>\(\omega_0=\dfrac{1}{\sqrt{LC}}=\dfrac{1}{\sqrt{10^{-8}}}=1{,}0\times10^4\ \mathrm{rad\cdot s^{-1}}\). \(Q=\dfrac1R\sqrt{\dfrac LC}=\dfrac{100}{50}=2{,}0\).</li><li>\(Q&gt;\frac12\) : pseudo-périodique.</li><li>\(\tau=\dfrac{2Q}{\omega_0}=0{,}40\ \mathrm{ms}\). \(\Omega=\omega_0\sqrt{1-\dfrac1{16}}=9{,}7\times10^3\ \mathrm{rad\cdot s^{-1}}\). \(T=\dfrac{2\pi}{\Omega}=0{,}65\ \mathrm{ms}\).</li><li>\(R_c=2\sqrt{\dfrac LC}=200\ \Omega\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>5. Trois portraits de phase</h3>
+<p>Voici trois portraits du même circuit RLC en régime libre. Seule la résistance change. Nomme chaque régime, puis range-les de la plus petite résistance à la plus grande.</p>
+<div class="co-trio"><figure><svg viewBox="0 0 200 200" role="img" aria-label="Portrait de phase A"><path class="ax" d="M10 100H190M100 190V10"/><path class="curve" d="M178.0 100.0L176.0 117.3L170.1 132.8L161.0 145.7L149.3 155.6L135.6 162.0L120.9 164.8L106.0 164.2L91.6 160.3L78.4 153.5L67.1 144.3L58.1 133.4L51.7 121.4L48.2 108.9L47.6 96.7L49.7 85.3L54.3 75.3L61.0 67.2L69.3 61.2L78.7 57.5L88.7 56.2L98.7 57.3L108.3 60.5L116.8 65.6L124.0 72.1L129.6 79.7L133.3 88.0L135.2 96.4L135.1 104.5L133.2 111.9L129.6 118.3L124.8 123.4L119.0 127.0L112.5 129.0L105.7 129.4L99.0 128.3L92.8 125.8L87.2 122.0L82.7 117.4L79.2 112.1L77.1 106.5L76.2 100.9L76.6 95.5L78.2 90.7L80.9 86.6L84.3 83.5L88.4 81.3L92.9 80.3L97.4 80.3L101.9 81.3L106.0 83.3L109.5 86.0L112.4 89.2L114.5 92.9L115.7 96.7L116.0 100.4L115.5 103.9L114.2 107.1L112.3 109.7L109.8 111.6L107.0 112.8L103.9 113.3L100.9 113.1L97.9 112.2L95.3 110.8L93.0 108.9L91.2 106.6L90.0 104.1L89.3 101.5L89.3 99.0L89.8 96.7L90.8 94.7L92.2 93.1L93.9 91.9L95.9 91.2L97.9 91.0L100.0 91.3L101.9 92.0L103.6 93.1L105.1 94.4L106.2 96.0L106.9 97.7L107.2 99.4L107.2 101.1L106.7 102.6L106.0 103.9L105.0 104.9L103.7 105.6L102.4 106.0L101.0 106.0L99.6 105.8L98.4 105.2L97.3 104.4L96.3 103.5L95.7 102.4L95.3 101.2L95.1 100.1L95.2 99.0L95.6 98.0L96.1 97.2L96.9 96.5L97.7 96.1L98.6 95.9L99.6 96.0L100.5 96.2L101.3 96.6L102.0 97.2L102.6 97.9L103.0 98.6L103.2 99.4L103.3 100.2L103.2 100.9L102.9 101.5L102.5 102.0L102.0 102.4L101.4 102.7L100.7 102.7L100.1 102.7L99.5 102.5L99.0 102.2L98.5 101.8L98.2 101.3L97.9 100.8L97.8 100.3L97.8 99.7L97.9 99.3L98.1 98.9L98.4 98.5L98.8 98.3L99.2 98.2L99.6 98.2L100.0 98.2L100.4 98.4L100.8 98.6L101.1 98.9L101.3 99.2L101.4 99.6L101.5 99.9L101.5 100.3L101.4 100.6L101.2 100.8L101.0 101.0L100.7 101.2L100.5 101.2L100.2 101.2L99.9 101.2L99.6 101.1L99.4 100.9L99.2 100.7L99.1 100.5L99.0 100.2L99.0 100.0L99.0 99.8L99.1 99.6L99.2 99.4L99.4 99.3L99.6 99.2L99.7 99.2L99.9 99.2L100.1 99.2L100.3 99.3L100.4 99.4L100.5 99.6L100.6 99.7L100.7 99.9L100.7 100.1L100.6 100.2L100.6 100.3L100.5 100.4L100.4 100.5L100.3 100.5L100.1 100.6L100.0 100.5L99.9 100.5L99.8 100.4L99.7 100.4L99.6 100.3L99.6 100.1L99.5 100.0L99.6 99.9L99.6 99.8L99.6 99.8L99.7 99.7L99.8 99.7L99.8 99.6L99.9 99.6L100.0 99.6L100.1 99.7L100.2 99.7L100.2 99.8L100.3 99.8L100.3 99.9L100.3 100.0L100.3 100.1L100.3 100.1L100.2 100.2L100.2 100.2L100.1 100.2L100.1 100.3L100.0 100.3L100.0 100.2L99.9 100.2L99.9 100.2L99.8 100.1L99.8 100.1L99.8 100.0L99.8 100.0L99.8 99.9L99.8 99.9L99.8 99.9L99.9 99.8L99.9 99.8L100.0 99.8L100.0 99.8L100.0 99.8L100.1 99.9L100.1 99.9L100.1 99.9L100.1 99.9L100.1 100.0L100.1 100.0L100.1 100.0L100.1 100.1L100.1 100.1L100.1 100.1L100.1 100.1L100.0 100.1L100.0 100.1L100.0 100.1L100.0 100.1L99.9 100.1L99.9 100.0L99.9 100.0L99.9 100.0L99.9 100.0L99.9 100.0L99.9 99.9L99.9 99.9L100.0 99.9L100.0 99.9L100.0 99.9L100.0 99.9L100.0 99.9L100.0 99.9L100.0 100.0L100.1 100.0L100.1 100.0L100.1 100.0L100.1 100.0L100.1 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.1L100.0 100.1L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0"/><circle cx="178" cy="100" r="4.5" fill="#121E35"/></svg>A</figure><figure><svg viewBox="0 0 200 200" role="img" aria-label="Portrait de phase B"><path class="ax" d="M10 100H190M100 190V10"/><path class="curve" d="M178.0 100.0L178.0 101.9L177.9 103.8L177.8 105.8L177.6 107.7L177.4 109.6L177.2 111.5L176.8 113.4L176.5 115.3L176.1 117.1L175.6 119.0L175.2 120.9L174.6 122.7L174.0 124.5L173.4 126.4L172.7 128.2L172.0 129.9L171.3 131.7L170.5 133.4L169.6 135.2L168.7 136.9L167.8 138.5L166.8 140.2L165.8 141.8L164.8 143.4L163.7 145.0L162.6 146.6L161.4 148.1L160.2 149.6L159.0 151.1L157.7 152.5L156.4 153.9L155.0 155.3L153.7 156.6L152.2 157.9L150.8 159.2L149.3 160.4L147.8 161.6L146.3 162.8L144.7 163.9L143.1 165.0L141.5 166.0L139.9 167.0L138.2 168.0L136.6 168.9L134.8 169.8L133.1 170.6L131.4 171.4L129.6 172.2L127.8 172.9L126.0 173.5L124.2 174.2L122.4 174.7L120.5 175.3L118.7 175.7L116.8 176.2L114.9 176.6L113.0 176.9L111.1 177.2L109.2 177.5L107.3 177.7L105.4 177.8L103.5 177.9L101.6 178.0L99.6 178.0L97.7 178.0L95.8 177.9L93.9 177.8L92.0 177.6L90.1 177.4L88.2 177.1L86.3 176.8L84.4 176.4L82.5 176.0L80.6 175.6L78.8 175.1L77.0 174.5L75.1 173.9L73.3 173.3L71.5 172.6L69.7 171.9L68.0 171.1L66.2 170.3L64.5 169.5L62.8 168.6L61.1 167.6L59.5 166.7L57.9 165.6L56.3 164.6L54.7 163.5L53.1 162.3L51.6 161.2L50.1 160.0L48.7 158.7L47.2 157.4L45.8 156.1L44.5 154.8L43.1 153.4L41.8 152.0L40.6 150.5L39.4 149.0L38.2 147.5L37.0 146.0L35.9 144.4L34.8 142.8L33.8 141.2L32.8 139.6L31.8 137.9L30.9 136.2L30.1 134.5L29.2 132.8L28.4 131.0L27.7 129.3L27.0 127.5L26.3 125.7L25.7 123.9L25.2 122.0L24.7 120.2L24.2 118.3L23.8 116.4L23.4 114.6L23.0 112.7L22.7 110.8L22.5 108.9L22.3 107.0L22.2 105.0L22.1 103.1L22.0 101.2L22.0 99.3L22.0 97.4L22.1 95.4L22.3 93.5L22.5 91.6L22.7 89.7L23.0 87.8L23.3 85.9L23.7 84.0L24.1 82.2L24.5 80.3L25.0 78.4L25.6 76.6L26.2 74.8L26.8 73.0L27.5 71.2L28.2 69.4L29.0 67.7L29.8 65.9L30.7 64.2L31.6 62.5L32.5 60.8L33.5 59.2L34.6 57.6L35.6 56.0L36.7 54.4L37.9 52.8L39.0 51.3L40.3 49.8L41.5 48.4L42.8 47.0L44.1 45.6L45.5 44.2L46.9 42.9L48.3 41.6L49.7 40.3L51.2 39.1L52.7 37.9L54.3 36.8L55.9 35.7L57.4 34.6L59.1 33.6L60.7 32.6L62.4 31.7L64.1 30.8L65.8 29.9L67.5 29.1L69.3 28.3L71.1 27.6L72.9 26.9L74.7 26.2L76.5 25.6L78.3 25.1L80.2 24.6L82.0 24.1L83.9 23.7L85.8 23.3L87.7 23.0L89.6 22.7L91.5 22.5L93.4 22.3L95.3 22.1L97.2 22.0L99.2 22.0L101.1 22.0L103.0 22.1L104.9 22.2L106.8 22.3L108.7 22.5L110.6 22.7L112.5 23.0L114.4 23.3L116.3 23.7L118.2 24.1L120.0 24.6L121.9 25.1L123.7 25.7L125.6 26.3L127.4 27.0L129.1 27.7L130.9 28.4L132.7 29.2L134.4 30.0L136.1 30.9L137.8 31.8L139.5 32.7L141.1 33.7L142.7 34.8L144.3 35.8L145.9 36.9L147.4 38.1L148.9 39.3L150.4 40.5L151.9 41.8L153.3 43.0L154.7 44.4L156.0 45.7L157.4 47.1L158.6 48.6L159.9 50.0L161.1 51.5L162.3 53.0L163.4 54.6L164.5 56.1L165.6 57.8L166.6 59.4L167.6 61.0L168.5 62.7L169.4 64.4L170.3 66.1L171.1 67.9L171.8 69.6L172.6 71.4L173.2 73.2L173.9 75.0L174.5 76.8L175.0 78.7L175.5 80.5L176.0 82.4L176.4 84.3L176.8 86.1L177.1 88.0L177.3 89.9L177.6 91.8L177.7 93.8L177.9 95.7L178.0 97.6L178.0 99.5L178.0 101.4L177.9 103.4L177.8 105.3L177.7 107.2L177.5 109.1"/><circle cx="178" cy="100" r="4.5" fill="#121E35"/></svg>B</figure><figure><svg viewBox="0 0 200 200" role="img" aria-label="Portrait de phase C"><path class="ax" d="M10 100H190M100 190V10"/><path class="curve" d="M178.0 100.0L177.2 109.4L175.3 114.8L172.8 117.8L169.9 119.2L166.9 119.7L163.9 119.7L160.9 119.3L158.0 118.7L155.2 118.0L152.4 117.2L149.9 116.5L147.4 115.7L145.0 114.9L142.8 114.2L140.7 113.5L138.6 112.9L136.7 112.2L134.9 111.6L133.1 111.0L131.5 110.5L129.9 110.0L128.4 109.5L127.0 109.0L125.6 108.5L124.3 108.1L123.1 107.7L122.0 107.3L120.9 107.0L119.8 106.6L118.8 106.3L117.9 106.0L117.0 105.7L116.2 105.4L115.3 105.1L114.6 104.9L113.9 104.6L113.2 104.4L112.5 104.2L111.9 104.0L111.3 103.8L110.7 103.6L110.2 103.4L109.7 103.2L109.2 103.1L108.7 102.9L108.3 102.8L107.9 102.6L107.5 102.5L107.1 102.4L106.8 102.3L106.4 102.1L106.1 102.0L105.8 101.9L105.5 101.8L105.2 101.7L105.0 101.7L104.7 101.6L104.5 101.5L104.3 101.4L104.0 101.3L103.8 101.3L103.7 101.2L103.5 101.2L103.3 101.1L103.1 101.0L103.0 101.0L102.8 100.9L102.7 100.9L102.5 100.8L102.4 100.8L102.3 100.8L102.2 100.7L102.1 100.7L102.0 100.7L101.9 100.6L101.8 100.6L101.7 100.6L101.6 100.5L101.5 100.5L101.5 100.5L101.4 100.5L101.3 100.4L101.2 100.4L101.2 100.4L101.1 100.4L101.1 100.4L101.0 100.3L101.0 100.3L100.9 100.3L100.9 100.3L100.8 100.3L100.8 100.3L100.7 100.2L100.7 100.2L100.7 100.2L100.6 100.2L100.6 100.2L100.6 100.2L100.5 100.2L100.5 100.2L100.5 100.2L100.5 100.2L100.4 100.1L100.4 100.1L100.4 100.1L100.4 100.1L100.4 100.1L100.3 100.1L100.3 100.1L100.3 100.1L100.3 100.1L100.3 100.1L100.3 100.1L100.3 100.1L100.2 100.1L100.2 100.1L100.2 100.1L100.2 100.1L100.2 100.1L100.2 100.1L100.2 100.1L100.2 100.1L100.2 100.1L100.2 100.1L100.1 100.0L100.1 100.0L100.1 100.0L100.1 100.0L100.1 100.0L100.1 100.0L100.1 100.0L100.1 100.0L100.1 100.0L100.1 100.0L100.1 100.0L100.1 100.0L100.1 100.0L100.1 100.0L100.1 100.0L100.1 100.0L100.1 100.0L100.1 100.0L100.1 100.0L100.1 100.0L100.1 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0L100.0 100.0"/><circle cx="178" cy="100" r="4.5" fill="#121E35"/></svg>C</figure></div></div>
+<div><details><summary>Indice</summary><p>Une courbe qui se referme veut dire que l’énergie ne diminue pas.</p></details>
+<details><summary>Correction</summary><p><b>A</b> : spirale, donc pseudo-périodique (\(Q&gt;\frac12\)). <b>B</b> : courbe fermée, donc \(R=0\), les oscillations ne s’arrêtent jamais. <b>C</b> : retour direct, donc ici apériodique (\(Q&lt;\frac12\)).</p><p>Plus \(R\) est grande, plus \(Q\) est petit. L’ordre est donc <b>B, A, C</b>.</p></details></div></article>
+</div>
+
+<div data-course-panel="advanced">
+<h2>Exercices avancés</h2><p class="co-muted">Les mêmes idées, avec plus d’étapes. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>6. Le condensateur va-t-il tenir ?</h3>
+<p>On reprend le circuit de l’exercice 4 : \(R=50\ \Omega\), \(L=10\ \mathrm{mH}\), \(C=1{,}0\ \mathrm{\mu F}\), donc \(Q=2{,}0\) et \(\Omega=9{,}7\times10^3\ \mathrm{rad\cdot s^{-1}}\). À \(t=0\), on lui applique un échelon \(E=10\ \mathrm{V}\), condensateur déchargé.</p>
+<ol><li>Montre que \(\dfrac{du_C}{dt}=\dfrac{E\,\omega_0^2}{\Omega}\,e^{-t/\tau}\sin\Omega t\).</li><li>À quel instant \(u_C\) est-elle maximale ?</li><li>Montre que \(u_{\max}=E\left(1+e^{-\pi/(\Omega\tau)}\right)\), puis que \(\Omega\tau=\sqrt{4Q^2-1}\).</li><li>Le condensateur supporte 12 V. Est-ce suffisant ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Dérive l’expression complète de \(u_C(t)\) du cours. Utilise \(\dfrac{1}{\tau^2}+\Omega^2=\omega_0^2\).</p></details>
+<details><summary>Correction</summary><ol><li>On dérive \(u_C=E\left[1-e^{-t/\tau}\left(\cos\Omega t+\frac{1}{\Omega\tau}\sin\Omega t\right)\right]\). Les termes en \(\cos\Omega t\) s’annulent et il reste :\[\frac{du_C}{dt}=E\,e^{-t/\tau}\left(\frac{1}{\Omega\tau^2}+\Omega\right)\sin\Omega t\]\[\phantom{\frac{du_C}{dt}}=\frac{E}{\Omega}\left(\frac{1}{\tau^2}+\Omega^2\right)e^{-t/\tau}\sin\Omega t\]Or \(\dfrac{1}{\tau^2}+\Omega^2=\dfrac{\omega_0^2}{4Q^2}+\omega_0^2\left(1-\dfrac{1}{4Q^2}\right)=\omega_0^2\).</li><li>La dérivée s’annule pour la première fois après \(t=0\) à \(t_1=\dfrac{\pi}{\Omega}\approx0{,}32\ \mathrm{ms}\). Les maximums suivants sont plus petits à cause de l’exponentielle.</li><li>À \(t_1\), \(\cos\Omega t_1=-1\) et \(\sin\Omega t_1=0\), d’où \(u_{\max}=E\left(1+e^{-\pi/(\Omega\tau)}\right)\). De plus \(\Omega\tau=\omega_0\sqrt{1-\frac{1}{4Q^2}}\times\dfrac{2Q}{\omega_0}=\sqrt{4Q^2-1}\).</li><li>\(\Omega\tau=\sqrt{15}=3{,}87\), donc \(u_{\max}=10\left(1+e^{-0{,}81}\right)=14{,}4\ \mathrm{V}\). C’est plus que 12 V : <b>le condensateur ne tient pas</b>, alors que le générateur ne donne que 10 V.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>7. Retrouver \(R\) et \(C\) sur un oscillogramme</h3>
+<p>Un circuit RLC série avec \(L=10\ \mathrm{mH}\) est en régime libre. On mesure une pseudo-période \(T=0{,}50\ \mathrm{ms}\). En 4 pseudo-périodes, les maximums de \(u_C\) passent de \(5{,}0\ \mathrm{V}\) à \(1{,}0\ \mathrm{V}\).</p>
+<ol><li>Montre que deux maximums séparés de \(n\) pseudo-périodes sont dans le rapport \(e^{nT/\tau}\). Déduis-en \(\tau\).</li><li>Calcule \(\Omega\), puis \(\omega_0\).</li><li>Calcule \(Q\).</li><li>Trouve \(C\) et la résistance totale \(R\).</li></ol></div>
+<div><details><summary>Indice</summary><p>En régime libre, \(u_C(t+T)=e^{-T/\tau}\,u_C(t)\). Et \(\omega_0^2=\Omega^2+\dfrac{1}{\tau^2}\).</p></details>
+<details><summary>Correction</summary><ol><li>\(u_C(t)=e^{-t/\tau}(A\cos\Omega t+B\sin\Omega t)\) et la parenthèse a pour période \(T\). Donc \(\dfrac{u_C(t)}{u_C(t+nT)}=e^{nT/\tau}\). Ici \(e^{4T/\tau}=5\), donc \(\tau=\dfrac{4T}{\ln5}=1{,}24\ \mathrm{ms}\).</li><li>\(\Omega=\dfrac{2\pi}{T}=1{,}257\times10^4\ \mathrm{rad\cdot s^{-1}}\) et \(\omega_0=\sqrt{\Omega^2+\dfrac1{\tau^2}}=1{,}259\times10^4\ \mathrm{rad\cdot s^{-1}}\). Les deux sont très proches.</li><li>\(Q=\dfrac{\omega_0\tau}{2}=7{,}8\).</li><li>\(C=\dfrac{1}{L\omega_0^2}=0{,}63\ \mathrm{\mu F}\) et \(R=\dfrac{2L}{\tau}=16\ \Omega\). C’est la résistance <b>totale</b>, bobine comprise.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>8. Un condensateur se vide dans un autre</h3>
+<p>Un condensateur \(C_1\) est chargé sous la tension \(E\). À \(t=0\), on le relie à un condensateur \(C_2\) déchargé, à travers une résistance \(R\). On note \(i\) le courant qui sort de \(C_1\).</p>
+<ol><li>Établis l’équation différentielle de \(i\) et donne \(\tau\).</li><li>Écris \(i(t)\).</li><li>Quelle est la tension finale commune ?</li><li>Calcule l’énergie dissipée dans \(R\). Dépend-elle de \(R\) ?</li><li>Si \(C_1=C_2\), quelle fraction de l’énergie est perdue ?</li></ol></div>
+<div><details><summary>Indice</summary><p>\(C_1\) se décharge : \(i=-C_1\,\dfrac{du_1}{dt}\). \(C_2\) se charge : \(i=C_2\,\dfrac{du_2}{dt}\). Dérive la loi des mailles.</p></details>
+<details><summary>Correction</summary><ol><li>Loi des mailles : \(u_1=Ri+u_2\). On dérive : \(-\dfrac{i}{C_1}=R\,\dfrac{di}{dt}+\dfrac{i}{C_2}\), donc :\[\frac{di}{dt}+\frac{i}{\tau}=0\qquad \tau=R\,\frac{C_1C_2}{C_1+C_2}\]</li><li>À \(t=0^+\) : \(u_1=E\) et \(u_2=0\), donc \(i(0^+)=\dfrac ER\) et \(i(t)=\dfrac ER\,e^{-t/\tau}\).</li><li>La charge se conserve : \(C_1E=(C_1+C_2)\,u_\infty\), donc \(u_\infty=\dfrac{C_1}{C_1+C_2}\,E\).</li><li>\(\displaystyle W=\int_0^\infty Ri^2\,dt=\frac{E^2}{R}\times\frac\tau2=\frac12\,\frac{C_1C_2}{C_1+C_2}\,E^2\). Elle ne dépend <b>pas</b> de \(R\).</li><li>Si \(C_1=C_2=C\), alors \(W=\frac14CE^2\) : c’est la <b>moitié</b> de l’énergie de départ \(\frac12CE^2\).</li></ol></details></div></article>
+</div>

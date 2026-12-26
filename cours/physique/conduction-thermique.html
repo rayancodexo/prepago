@@ -1,0 +1,280 @@
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<!-- Conduction thermique. PSI, programme officiel de physique, partie 7.1.
+     Texte, formules en LaTeX entre \( \) ou \[ \], figures en SVG. Le reste est fait par /course.js. -->
+<div data-course-panel="course">
+<p data-course-lead>En PCSI, tu savais <b>combien</b> de chaleur passe. Maintenant, tu vas savoir <b>à quelle vitesse</b>, et par où. Une seule loi (Fourier) et un seul bilan suffisent : murs, casseroles, moteurs, caves.</p>
+
+<section data-title="1. Le flux">
+<div>
+<h2>1. Mesurer un transfert thermique</h2>
+<p>Trois modes : <b>conduction</b> (de proche en proche, sans déplacement de matière), <b>convection</b> (un fluide emporte l’énergie), <b>rayonnement</b> (la lumière). Ce chapitre étudie la conduction dans les solides.</p>
+<p>Le <b>flux thermique</b> \(\Phi\) à travers une surface est la puissance qui la traverse, en watts : \({\delta Q=\Phi\,dt}\). On le décrit en chaque point avec un vecteur, la <b>densité de flux</b> \(\vec\jmath_Q\), en \({\mathrm{W\cdot m^{-2}}}\) :</p>
+<div class="co-key">\[\Phi=\iint\vec\jmath_Q\cdot d\vec S\]</div>
+<p>Si \(\vec\jmath_Q\) est uniforme et perpendiculaire à la surface : \({\Phi=j_Q\,S}\).</p>
+<h3>L’équilibre thermodynamique local</h3>
+<p>Le solide n’est pas à l’équilibre : \(T\) change d’un point à l’autre. Mais chaque petit volume mésoscopique est presque à l’équilibre. On peut donc parler de \(T(M,t)\) et utiliser les principes sur chaque petit volume.</p>
+</div>
+<aside><div><b>À retenir</b>\(\Phi\) est une <b>puissance</b> à travers une surface. \(j_Q\) est une puissance <b>par unité de surface</b>, en un point.</div><div><b>Au concours</b>Les sujets notent souvent \(\vec\jmath\) ou \(\vec\jmath_{\mathrm{th}}\) la même grandeur.</div></aside>
+</section>
+
+<section data-title="2. Fourier">
+<div>
+<h2>2. La loi de Fourier</h2>
+<p>La chaleur va du chaud vers le froid, d’autant plus vite que la température change vite dans l’espace :</p>
+<div class="co-key">\[\vec\jmath_Q=-\lambda\,\overrightarrow{\mathrm{grad}}\,T\]</div>
+<p>Si \(T\) ne dépend que de \(x\) : \({j_Q=-\lambda\,\dfrac{\partial T}{\partial x}}\). \({\lambda>0}\) est la <b>conductivité thermique</b>, en \({\mathrm{W\cdot m^{-1}\cdot K^{-1}}}\).</p>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th>Matériau</th><th>\(\lambda\) en \({\mathrm{W\cdot m^{-1}\cdot K^{-1}}}\)</th></tr></thead><tbody>
+<tr><td>Cuivre</td><td>400</td></tr>
+<tr><td>Acier</td><td>50</td></tr>
+<tr><td>Verre, béton</td><td>1</td></tr>
+<tr><td>Eau</td><td>0,6</td></tr>
+<tr><td>Air immobile, laine de verre</td><td>0,03 à 0,04</td></tr>
+</tbody></table></div>
+<p>C’est une loi <b>phénoménologique</b> : elle vient de l’expérience. Elle est valable si \(T\) ne varie ni trop vite ni trop fort.</p>
+</div>
+<aside><div><b>Le signe moins</b>Le gradient pointe vers le chaud. La chaleur va vers le froid.</div><div><b>L’analogie</b>Loi d’Ohm locale : \({\vec\jmath=-\gamma\,\overrightarrow{\mathrm{grad}}\,V}\). La température joue le rôle du potentiel.</div><div><b>Le froid du métal</b>Le métal et le bois d’une chaise sont à la même température. Le métal semble froid parce qu’il prend vite ta chaleur.</div></aside>
+</section>
+
+<section data-title="3. L'équation">
+<div>
+<h2>3. L’équation de la diffusion thermique</h2>
+<p>C’est <b>la</b> démonstration du chapitre. Un solide de masse volumique \(\mu\), de capacité massique \(c\). \(T\) ne dépend que de \(x\) et \(t\). On étudie une tranche de surface \(S\) entre \(x\) et \({x+dx}\), pendant \(dt\).</p>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 250" role="img" aria-label="Tranche de solide entre x et x + dx : le flux j(x) S entre à gauche, le flux j(x+dx) S sort à droite"><rect x="60" y="60" width="480" height="110" fill="#EEF1F6"/><path class="w" d="M60 60H540M60 170H540"/><rect x="250" y="60" width="90" height="110" style="fill:var(--tone-bg);stroke:var(--tone);stroke-width:2"/><path class="v" d="M160 115L246 115" style="stroke-width:3"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(246 115) rotate(90)" style="stroke-width:3"/><path class="v" d="M344 115L430 115" style="stroke-width:3"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(430 115) rotate(90)" style="stroke-width:3"/><text class="it vt" x="170" y="98" font-size="20" text-anchor="middle">j<tspan font-size="70%" dy="5">Q</tspan><tspan dy="-5" font-style="normal" font-family="KaTeX_Main">(</tspan>x<tspan font-style="normal" font-family="KaTeX_Main">)</tspan></text><text class="it vt" x="436" y="98" font-size="20" text-anchor="middle">j<tspan font-size="70%" dy="5">Q</tspan><tspan dy="-5" font-style="normal" font-family="KaTeX_Main">(</tspan>x<tspan font-style="normal" font-family="KaTeX_Main">+</tspan>dx<tspan font-style="normal" font-family="KaTeX_Main">)</tspan></text><path class="ax" d="M60 196H556"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(558 196) rotate(90)"/><text class="it" x="556" y="230" font-size="20">x</text><text class="it" x="250" y="230" font-size="20" text-anchor="middle">x</text><text class="it" x="346" y="230" font-size="20" text-anchor="middle">x<tspan font-style="normal" font-family="KaTeX_Main">+</tspan>dx</text><path class="dash" d="M250 170V200M340 170V200"/><text class="it" x="76" y="88" font-size="20">S</text></svg></div>
+<ol><li><b>Variation d’énergie interne</b> : \({d(\delta U)=\mu c\,S\,dx\,\dfrac{\partial T}{\partial t}\,dt}\).</li><li><b>Chaleur reçue</b> : ce qui entre en \(x\), moins ce qui sort en \({x+dx}\).\[\left[j_Q(x)-j_Q(x+dx)\right]S\,dt=-\frac{\partial j_Q}{\partial x}\,S\,dx\,dt\]</li><li><b>Source</b> éventuelle : \(p\,S\,dx\,dt\), avec \(p\) la puissance produite par unité de volume.</li><li><b>Premier principe</b>, puis on simplifie par \(S\,dx\,dt\) :\[\mu c\,\frac{\partial T}{\partial t}=-\frac{\partial j_Q}{\partial x}+p\]</li><li><b>Fourier</b> remplace \(j_Q\).</li></ol>
+<div class="co-key">\[\mu c\,\frac{\partial T}{\partial t}=\lambda\,\frac{\partial^2T}{\partial x^2}+p\]</div>
+<p>Sans source, on fait apparaître la <b>diffusivité</b> \(D\), en \({\mathrm{m^2\cdot s^{-1}}}\) :</p>
+<div class="co-key">\[\frac{\partial T}{\partial t}=D\,\frac{\partial^2T}{\partial x^2}\]\[D=\frac{\lambda}{\mu c}\]</div>
+<h3>En trois dimensions</h3>
+<p>On admet la généralisation. Les expressions des opérateurs sont fournies au concours :\[\mu c\,\frac{\partial T}{\partial t}=-\mathrm{div}\,\vec\jmath_Q+p=\lambda\,\Delta T+p\]</p>
+<h3>L’effet Joule</h3>
+<p>Dans un conducteur de conductivité électrique \(\gamma\), parcouru par une densité de courant \(j\) : \({p=\dfrac{j^2}{\gamma}}\). Pour le conducteur entier, la puissance totale est \(RI^2\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>\(\Delta T\) est ici le <b>laplacien</b> de \(T\), pas une différence de température.</div><div><b>Linéaire</b>L’équation est linéaire : si \(T_1\) et \(T_2\) sont solutions, leur somme aussi (sans source).</div><div><b>Irréversible</b>Change \(t\) en \({-t}\) : le signe change d’un seul côté. L’équation n’est plus la même. Le film à l’envers est impossible.</div></aside>
+</section>
+
+<section data-title="4. Autres formes">
+<div>
+<h2>4. Cylindre et sphère : la même méthode</h2>
+<p>Le tuyau et la boule se traitent avec le même bilan, mais la <b>surface change</b> avec \(r\). On écrit donc le bilan avec le flux \({\Phi(r)=j_Q(r)\,S(r)}\) :</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Géométrie</th><th>Surface traversée</th><th>Volume entre \(r\) et \({r+dr}\)</th></tr></thead><tbody>
+<tr><td><b>Cylindre</b> de longueur \(L\)</td><td>\({S(r)=2\pi rL}\)</td><td>\({d\tau=2\pi rL\,dr}\)</td></tr>
+<tr><td><b>Sphère</b></td><td>\({S(r)=4\pi r^2}\)</td><td>\({d\tau=4\pi r^2\,dr}\)</td></tr>
+</tbody></table></div>
+<p>Entre \(r\) et \({r+dr}\) :\[\mu c\,d\tau\,\frac{\partial T}{\partial t}=\Phi(r)-\Phi(r+dr)+p\,d\tau\]</p>
+<p>En régime <b>stationnaire et sans source</b>, il reste \({\Phi(r)=\Phi(r+dr)}\) : le flux est le même à travers toutes les surfaces.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>En régime stationnaire, c’est \(\Phi\) qui se conserve, pas \(j_Q\). Dans un cylindre, \(j_Q\) diminue comme \(1/r\).</div></aside>
+</section>
+
+<section data-title="5. Le temps">
+<div>
+<h2>5. Combien de temps <span class="co-nowrap">faut-il</span> ?</h2>
+<p>On remplace les dérivées par des ordres de grandeur, sur une distance \(L\) et une durée \(\tau\) : \(\dfrac{1}{\tau}\sim\dfrac{D}{L^2}\).</p>
+<div class="co-key">\[\tau\sim\frac{L^2}{D}\]</div>
+<p>Deux fois plus loin, c’est <b>quatre</b> fois plus long. La diffusion est efficace de près, et désespérément lente de loin.</p>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th>Barre de fer (\({D=2{,}3\times10^{-5}}\))</th><th>Durée \(\tau\)</th></tr></thead><tbody>
+<tr><td>1 cm</td><td>4 s</td></tr>
+<tr><td>10 cm</td><td>7 min</td></tr>
+<tr><td>1 m</td><td>12 h</td></tr>
+</tbody></table></div>
+<p>Voici une barre de fer de 1 m, au départ à 20 °C. À \({t=0}\), on impose 100 °C à gauche et 20 °C à droite :</p>
+<div class="co-fig co-lab" data-lab="barre">
+<div class="co-row"><label for="coBarre"><b>Bouge le temps :</b></label><output for="coBarre"></output></div>
+<div class="co-row"><input id="coBarre" type="range" min="0" max="12" step="1" value="4"></div>
+<div><svg data-plot="profile" viewBox="0 0 420 300" role="img" aria-label="Température le long de la barre à l’instant choisi, et profil final en pointillés"></svg><p>La température le long de la barre</p></div>
+<div><svg data-plot="flux" viewBox="0 0 300 300" role="img" aria-label="Densité de flux le long de la barre à l’instant choisi"></svg><p>La densité de flux \(j_Q\). En pointillés, la valeur finale</p></div>
+<div class="co-row is-picks"><button type="button" data-q="2">5 min</button><button type="button" data-q="6">1 h 30</button><button type="button" data-q="12">12 h</button></div>
+</div>
+<p>Au début, seul le bord gauche le sait. À la fin, le profil est une <b>droite</b>, et le flux est le même partout.</p>
+</div>
+<aside><div><b>Le bon réflexe</b>Avant tout calcul, compare la durée de l’expérience à \(L^2/D\). Beaucoup plus longue : régime stationnaire. Beaucoup plus courte : l’autre bout n’a rien senti.</div></aside>
+</section>
+
+<section data-title="6. Aux limites">
+<div>
+<h2>6. Les conditions aux limites</h2>
+<p>L’équation ne suffit pas. Il faut dire ce qui se passe aux bords :</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Situation</th><th>Ce qu’on écrit</th></tr></thead><tbody>
+<tr><td>Bord collé à un <b>thermostat</b></td><td>\({T(0,t)=T_0}\)</td></tr>
+<tr><td>Bord <b>calorifugé</b></td><td>\({j_Q=0}\), donc \({\dfrac{\partial T}{\partial x}=0}\)</td></tr>
+<tr><td>Deux solides en <b>contact parfait</b></td><td>\(T\) et \(\Phi\) sont continus</td></tr>
+<tr><td>Solide et <b>fluide</b></td><td>Loi de Newton</td></tr>
+</tbody></table></div>
+<h3>La loi de Newton</h3>
+<p>Entre une paroi et un fluide en mouvement, la densité de flux qui <b>sort de la paroi</b> est :</p>
+<div class="co-key">\[\varphi=h\,(T_{\mathrm{paroi}}-T_{\mathrm{fluide}})\]</div>
+<p>\(h\) est le coefficient de transfert thermique de surface, en \({\mathrm{W\cdot m^{-2}\cdot K^{-1}}}\) : environ 10 pour de l’air calme, 1000 pour de l’eau qui circule.</p>
+</div>
+<aside><div><b>Continuité du flux</b>Une surface n’a pas de volume : elle ne peut pas stocker d’énergie. Ce qui arrive repart.</div><div><b class="is-trap">Piège</b>À une interface solide-fluide, la température de la paroi n’est <b>pas</b> celle du fluide loin d’elle.</div></aside>
+</section>
+
+<section data-title="7. Résistance">
+<div>
+<h2>7. La résistance thermique</h2>
+<p>En régime <b>stationnaire</b>, <b>sans source</b> et <b>à une dimension</b>, le flux est le même partout. On copie l’électricité :</p>
+<div class="co-key">\[T_1-T_2=R_{\mathrm{th}}\,\Phi\]</div>
+<p>Pour une barre ou un mur de longueur \(L\) et de section \(S\), calorifugé sur les côtés :</p>
+<div class="co-key">\[R_{\mathrm{th}}=\frac{L}{\lambda S}\]</div>
+<details><summary>Voir la démonstration</summary><p>Stationnaire, sans source : \({\dfrac{d^2T}{dx^2}=0}\), donc \(T\) est une fonction affine de \(x\).</p><p>\(T(x)=T_1-(T_1-T_2)\dfrac xL\), et \({j_Q=\lambda\,\dfrac{T_1-T_2}{L}}\).</p><p>\({\Phi=j_QS=\dfrac{\lambda S}{L}(T_1-T_2)}\).</p></details>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th>Électricité</th><th>Thermique</th></tr></thead><tbody>
+<tr><td>Potentiel \(V\)</td><td>Température \(T\)</td></tr>
+<tr><td>Intensité \(I\)</td><td>Flux \(\Phi\)</td></tr>
+<tr><td>\({R=\dfrac{L}{\gamma S}}\)</td><td>\({R_{\mathrm{th}}=\dfrac{L}{\lambda S}}\)</td></tr>
+</tbody></table></div>
+<ul><li><b>En série</b> (couches d’un mur, même \(\Phi\)) : les résistances s’ajoutent.</li><li><b>En parallèle</b> (mur et fenêtre, mêmes températures) : les conductances \({G=1/R_{\mathrm{th}}}\) s’ajoutent.</li><li>La <b>loi de Newton</b> aussi a sa résistance : \({R_{\mathrm{th}}=\dfrac{1}{hS}}\).</li></ul>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 330" role="img" aria-label="Mur en deux couches entre une pièce chaude et l’extérieur froid : la température baisse surtout dans l’isolant. En dessous, quatre résistances en série"><rect x="180" y="24" width="150" height="180" fill="#D5DCE7"/><rect x="330" y="24" width="80" height="180" fill="#F6E3B8"/><text class="sm" x="255" y="194" text-anchor="middle" font-weight="700">béton</text><text class="sm" x="370" y="194" text-anchor="middle" font-weight="700">isolant</text><path class="curve" d="M40 46H130C160 46 172 56 180 62L330 76L410 152C420 162 440 166 470 166H570"/><text class="it vt" x="70" y="36" font-size="20">T<tspan font-size="70%" dy="5">i</tspan></text><text class="it vt" x="520" y="156" font-size="20">T<tspan font-size="70%" dy="5">e</tspan></text><path class="w" d="M40 270H560"/><circle cx="40" cy="270" r="5" fill="#121E35"/><circle cx="560" cy="270" r="5" fill="#121E35"/><rect class="w" x="94" y="259" width="52" height="22" style="fill:#fff"/><text class="it" x="120" y="314" font-size="16" text-anchor="middle" style="font-size:19px"><tspan font-style="normal" font-family="KaTeX_Main">1/</tspan>h<tspan font-size="70%" dy="5">i</tspan><tspan dy="-5">S</tspan></text><rect class="w" x="229" y="259" width="52" height="22" style="fill:#fff"/><text class="it" x="255" y="314" font-size="16" text-anchor="middle" style="font-size:19px">e<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan><tspan dy="-5" font-style="normal" font-family="KaTeX_Main">/</tspan>λ<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan><tspan dy="-5">S</tspan></text><rect class="w" x="344" y="259" width="52" height="22" style="fill:#fff"/><text class="it" x="370" y="314" font-size="16" text-anchor="middle" style="font-size:19px">e<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">2</tspan><tspan dy="-5" font-style="normal" font-family="KaTeX_Main">/</tspan>λ<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">2</tspan><tspan dy="-5">S</tspan></text><rect class="w" x="464" y="259" width="52" height="22" style="fill:#fff"/><text class="it" x="490" y="314" font-size="16" text-anchor="middle" style="font-size:19px"><tspan font-style="normal" font-family="KaTeX_Main">1/</tspan>h<tspan font-size="70%" dy="5">e</tspan><tspan dy="-5">S</tspan></text></svg></div>
+</div>
+<aside><div><b class="is-trap">Piège</b>Trois conditions : stationnaire, sans source, une dimension. Dans un fil chauffé par effet Joule, la résistance thermique n’a pas de sens.</div><div><b>À mémoriser</b>Seule la formule de la barre est exigible. Pour un tuyau, on te demande de la retrouver.</div></aside>
+</section>
+
+<section data-title="8. ARQS">
+<div>
+<h2>8. Quand un solide refroidit : le circuit RC</h2>
+<p>Un petit objet chaud, de volume \(V\) et de surface \(S\), est plongé dans un fluide à \(T_0\). S’il conduit bien la chaleur, sa température reste presque <b>uniforme</b> à chaque instant. Bilan :\[\mu cV\,\frac{dT}{dt}=-hS\,(T-T_0)\]</p>
+<p>C’est l’équation d’un condensateur qui se décharge :</p>
+<div class="co-key">\[\tau=R_{\mathrm{th}}\,C_{\mathrm{th}}\]\[T=T_0+(T_i-T_0)\,e^{-t/\tau}\]</div>
+<p>avec \({R_{\mathrm{th}}=\dfrac{1}{hS}}\) et \({C_{\mathrm{th}}=\mu cV}\).</p>
+<h3>Quand <span class="co-nowrap">a-t-on</span> le droit ?</h3>
+<p>C’est l’<b>ARQS thermique</b> : la diffusion dans l’objet doit être beaucoup plus rapide que l’évolution, \({\dfrac{L^2}{D}\ll\tau}\). Alors, à chaque instant, le profil est celui d’un régime stationnaire, et on peut garder les résistances thermiques.</p>
+</div>
+<aside><div><b>L’autre façon de le dire</b>La résistance interne \(\dfrac{L}{\lambda S}\) doit être petite devant la résistance externe \(\dfrac{1}{hS}\) : \({\dfrac{hL}{\lambda}\ll1}\).</div></aside>
+</section>
+
+<section data-title="9. Ondes thermiques">
+<div>
+<h2>9. Les ondes thermiques</h2>
+<p>Le jour et la nuit, l’été et l’hiver : la surface du sol reçoit une température sinusoïdale. Que se <span class="co-nowrap">passe-t-il</span> en dessous ? Le sol occupe \({x>0}\), et en \({x=0}\) : \({T=T_0+\theta_0\cos(\omega t)}\).</p>
+<p>On cherche en complexes \({\underline\theta=\theta_0\,e^{j(\omega t-\underline kx)}}\). On remplace dans l’équation de diffusion :</p>
+<div class="co-key">\[\underline k^2=-\frac{j\omega}{D}\]</div>
+<p>C’est la <b>relation de dispersion</b>. On garde la solution qui ne diverge pas en profondeur : \({\underline k=\dfrac{1-j}{\delta}}\).</p>
+<div class="co-key">\[\delta=\sqrt{\frac{2D}{\omega}}\]</div>
+<p>\[T=T_0+\theta_0\,e^{-x/\delta}\cos\left(\omega t-\frac x\delta\right)\]</p>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 290" role="img" aria-label="Température dans le sol selon la profondeur à un instant donné : une sinusoïde qui s’amortit entre deux exponentielles"><path class="ax" d="M50 24V256M50 140H586"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(50 22) rotate(0)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(588 140) rotate(90)"/><text class="it" x="568" y="170" font-size="20">x</text><text class="it" x="62" y="36" font-size="20">T<tspan font-style="normal" font-family="KaTeX_Main">−</tspan>T<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">0</tspan></text><path class="dash" d="M50.0 40.0L56.5 48.0L63.0 55.4L69.5 62.1L76.0 68.3L82.5 74.1L89.0 79.3L95.5 84.2L102.0 88.7L108.5 92.8L115.0 96.5L121.5 100.0L128.0 103.2L134.5 106.2L141.0 108.9L147.5 111.3L154.0 113.6L160.5 115.7L167.0 117.7L173.5 119.5L180.0 121.1L186.5 122.6L193.0 124.0L199.5 125.3L206.0 126.5L212.5 127.5L219.0 128.5L225.5 129.5L232.0 130.3L238.5 131.1L245.0 131.8L251.5 132.4L258.0 133.1L264.5 133.6L271.0 134.1L277.5 134.6L284.0 135.0L290.5 135.4L297.0 135.8L303.5 136.1L310.0 136.4L316.5 136.7L323.0 137.0L329.5 137.2L336.0 137.4L342.5 137.6L349.0 137.8L355.5 138.0L362.0 138.2L368.5 138.3L375.0 138.4L381.5 138.6L388.0 138.7L394.5 138.8L401.0 138.9L407.5 139.0L414.0 139.1L420.5 139.1L427.0 139.2L433.5 139.3L440.0 139.3L446.5 139.4L453.0 139.4L459.5 139.5L466.0 139.5L472.5 139.6L479.0 139.6L485.5 139.6L492.0 139.7L498.5 139.7L505.0 139.7L511.5 139.7L518.0 139.8L524.5 139.8L531.0 139.8L537.5 139.8L544.0 139.8L550.5 139.8L557.0 139.8L563.5 139.9L570.0 139.9"/><path class="dash" d="M50.0 240.0L56.5 232.0L63.0 224.6L69.5 217.9L76.0 211.7L82.5 205.9L89.0 200.7L95.5 195.8L102.0 191.3L108.5 187.2L115.0 183.5L121.5 180.0L128.0 176.8L134.5 173.8L141.0 171.1L147.5 168.7L154.0 166.4L160.5 164.3L167.0 162.3L173.5 160.5L180.0 158.9L186.5 157.4L193.0 156.0L199.5 154.7L206.0 153.5L212.5 152.5L219.0 151.5L225.5 150.5L232.0 149.7L238.5 148.9L245.0 148.2L251.5 147.6L258.0 146.9L264.5 146.4L271.0 145.9L277.5 145.4L284.0 145.0L290.5 144.6L297.0 144.2L303.5 143.9L310.0 143.6L316.5 143.3L323.0 143.0L329.5 142.8L336.0 142.6L342.5 142.4L349.0 142.2L355.5 142.0L362.0 141.8L368.5 141.7L375.0 141.6L381.5 141.4L388.0 141.3L394.5 141.2L401.0 141.1L407.5 141.0L414.0 140.9L420.5 140.9L427.0 140.8L433.5 140.7L440.0 140.7L446.5 140.6L453.0 140.6L459.5 140.5L466.0 140.5L472.5 140.4L479.0 140.4L485.5 140.4L492.0 140.3L498.5 140.3L505.0 140.3L511.5 140.3L518.0 140.2L524.5 140.2L531.0 140.2L537.5 140.2L544.0 140.2L550.5 140.2L557.0 140.2L563.5 140.1L570.0 140.1"/><path class="curve" d="M50.0 40.0L52.6 43.3L55.2 46.7L57.8 50.0L60.4 53.3L63.0 56.5L65.6 59.8L68.2 63.0L70.8 66.1L73.4 69.2L76.0 72.3L78.6 75.3L81.2 78.3L83.8 81.2L86.4 84.0L89.0 86.8L91.6 89.5L94.2 92.1L96.8 94.7L99.4 97.2L102.0 99.7L104.6 102.0L107.2 104.3L109.8 106.5L112.4 108.7L115.0 110.8L117.6 112.8L120.2 114.7L122.8 116.6L125.4 118.4L128.0 120.1L130.6 121.8L133.2 123.4L135.8 124.9L138.4 126.4L141.0 127.8L143.6 129.1L146.2 130.4L148.8 131.6L151.4 132.7L154.0 133.8L156.6 134.8L159.2 135.8L161.8 136.7L164.4 137.6L167.0 138.4L169.6 139.2L172.2 139.9L174.8 140.6L177.4 141.2L180.0 141.8L182.6 142.4L185.2 142.9L187.8 143.3L190.4 143.8L193.0 144.1L195.6 144.5L198.2 144.8L200.8 145.1L203.4 145.4L206.0 145.6L208.6 145.8L211.2 146.0L213.8 146.2L216.4 146.3L219.0 146.4L221.6 146.5L224.2 146.6L226.8 146.6L229.4 146.7L232.0 146.7L234.6 146.7L237.2 146.7L239.8 146.7L242.4 146.6L245.0 146.6L247.6 146.5L250.2 146.4L252.8 146.4L255.4 146.3L258.0 146.2L260.6 146.1L263.2 146.0L265.8 145.9L268.4 145.7L271.0 145.6L273.6 145.5L276.2 145.3L278.8 145.2L281.4 145.1L284.0 144.9L286.6 144.8L289.2 144.6L291.8 144.5L294.4 144.4L297.0 144.2L299.6 144.1L302.2 143.9L304.8 143.8L307.4 143.6L310.0 143.5L312.6 143.4L315.2 143.2L317.8 143.1L320.4 143.0L323.0 142.8L325.6 142.7L328.2 142.6L330.8 142.5L333.4 142.3L336.0 142.2L338.6 142.1L341.2 142.0L343.8 141.9L346.4 141.8L349.0 141.7L351.6 141.6L354.2 141.5L356.8 141.4L359.4 141.3L362.0 141.2L364.6 141.1L367.2 141.0L369.8 141.0L372.4 140.9L375.0 140.8L377.6 140.7L380.2 140.7L382.8 140.6L385.4 140.5L388.0 140.5L390.6 140.4L393.2 140.4L395.8 140.3L398.4 140.3L401.0 140.2L403.6 140.2L406.2 140.2L408.8 140.1L411.4 140.1L414.0 140.0L416.6 140.0L419.2 140.0L421.8 140.0L424.4 139.9L427.0 139.9L429.6 139.9L432.2 139.9L434.8 139.8L437.4 139.8L440.0 139.8L442.6 139.8L445.2 139.8L447.8 139.8L450.4 139.8L453.0 139.7L455.6 139.7L458.2 139.7L460.8 139.7L463.4 139.7L466.0 139.7L468.6 139.7L471.2 139.7L473.8 139.7L476.4 139.7L479.0 139.7L481.6 139.7L484.2 139.7L486.8 139.7L489.4 139.7L492.0 139.7L494.6 139.7L497.2 139.7L499.8 139.7L502.4 139.7L505.0 139.7L507.6 139.7L510.2 139.7L512.8 139.8L515.4 139.8L518.0 139.8L520.6 139.8L523.2 139.8L525.8 139.8L528.4 139.8L531.0 139.8L533.6 139.8L536.2 139.8L538.8 139.8L541.4 139.8L544.0 139.8L546.6 139.8L549.2 139.8L551.8 139.8L554.4 139.8L557.0 139.9L559.6 139.9L562.2 139.9L564.8 139.9L567.4 139.9L570.0 139.9"/><path class="curve" d="M50.0 139.9L52.6 136.7L55.2 133.7L57.8 130.9L60.4 128.3L63.0 125.9L65.6 123.7L68.2 121.6L70.8 119.8L73.4 118.1L76.0 116.5L78.6 115.1L81.2 113.8L83.8 112.7L86.4 111.7L89.0 110.9L91.6 110.1L94.2 109.5L96.8 109.0L99.4 108.6L102.0 108.2L104.6 108.0L107.2 107.8L109.8 107.7L112.4 107.7L115.0 107.8L117.6 107.9L120.2 108.1L122.8 108.4L125.4 108.7L128.0 109.0L130.6 109.4L133.2 109.9L135.8 110.3L138.4 110.8L141.0 111.4L143.6 111.9L146.2 112.5L148.8 113.1L151.4 113.7L154.0 114.4L156.6 115.0L159.2 115.7L161.8 116.4L164.4 117.1L167.0 117.7L169.6 118.4L172.2 119.1L174.8 119.8L177.4 120.5L180.0 121.2L182.6 121.9L185.2 122.6L187.8 123.2L190.4 123.9L193.0 124.6L195.6 125.2L198.2 125.9L200.8 126.5L203.4 127.1L206.0 127.7L208.6 128.3L211.2 128.9L213.8 129.4L216.4 130.0L219.0 130.5L221.6 131.0L224.2 131.6L226.8 132.0L229.4 132.5L232.0 133.0L234.6 133.4L237.2 133.9L239.8 134.3L242.4 134.7L245.0 135.1L247.6 135.5L250.2 135.8L252.8 136.2L255.4 136.5L258.0 136.8L260.6 137.1L263.2 137.4L265.8 137.7L268.4 138.0L271.0 138.2L273.6 138.5L276.2 138.7L278.8 138.9L281.4 139.1L284.0 139.3L286.6 139.5L289.2 139.7L291.8 139.8L294.4 140.0L297.0 140.1L299.6 140.2L302.2 140.4L304.8 140.5L307.4 140.6L310.0 140.7L312.6 140.8L315.2 140.9L317.8 140.9L320.4 141.0L323.0 141.1L325.6 141.1L328.2 141.2L330.8 141.2L333.4 141.2L336.0 141.3L338.6 141.3L341.2 141.3L343.8 141.4L346.4 141.4L349.0 141.4L351.6 141.4L354.2 141.4L356.8 141.4L359.4 141.4L362.0 141.4L364.6 141.4L367.2 141.4L369.8 141.4L372.4 141.3L375.0 141.3L377.6 141.3L380.2 141.3L382.8 141.3L385.4 141.2L388.0 141.2L390.6 141.2L393.2 141.2L395.8 141.1L398.4 141.1L401.0 141.1L403.6 141.1L406.2 141.0L408.8 141.0L411.4 141.0L414.0 140.9L416.6 140.9L419.2 140.9L421.8 140.8L424.4 140.8L427.0 140.8L429.6 140.8L432.2 140.7L434.8 140.7L437.4 140.7L440.0 140.6L442.6 140.6L445.2 140.6L447.8 140.6L450.4 140.5L453.0 140.5L455.6 140.5L458.2 140.5L460.8 140.4L463.4 140.4L466.0 140.4L468.6 140.4L471.2 140.3L473.8 140.3L476.4 140.3L479.0 140.3L481.6 140.3L484.2 140.3L486.8 140.2L489.4 140.2L492.0 140.2L494.6 140.2L497.2 140.2L499.8 140.2L502.4 140.1L505.0 140.1L507.6 140.1L510.2 140.1L512.8 140.1L515.4 140.1L518.0 140.1L520.6 140.1L523.2 140.0L525.8 140.0L528.4 140.0L531.0 140.0L533.6 140.0L536.2 140.0L538.8 140.0L541.4 140.0L544.0 140.0L546.6 140.0L549.2 140.0L551.8 140.0L554.4 140.0L557.0 140.0L559.6 140.0L562.2 140.0L564.8 140.0L567.4 140.0L570.0 140.0" style="stroke:#2451C6;stroke-width:2.6"/><path class="dash" d="M128 70V140"/><text class="it" x="128" y="170" font-size="20" text-anchor="middle">δ</text><text class="sm vt" x="300" y="60" font-weight="700">à t = 0</text><text class="sm" x="300" y="92" font-weight="700" style="fill:#2451C6">un quart de période après</text></svg></div>
+<p>L’onde fait deux choses à la fois :</p>
+<ul><li>elle s’<b>atténue</b> : l’amplitude est divisée par \(e\) à chaque \(\delta\) ;</li><li>elle prend du <b>retard</b> : \(\dfrac{x}{\delta\omega}\) à la profondeur \(x\).</li></ul>
+<p>La vitesse de phase \({v_\varphi=\delta\omega=\sqrt{2D\omega}}\) dépend de \(\omega\) : le milieu est <b>dispersif</b>.</p>
+<details><summary>Trouver k</summary><p>\({-j=e^{-j\pi/2}}\), dont une racine carrée est \({e^{-j\pi/4}=\dfrac{1-j}{\sqrt2}}\).</p><p>Donc \(\underline k=\pm\dfrac{1-j}{\sqrt2}\sqrt{\dfrac\omega D}=\pm\dfrac{1-j}{\delta}\).</p><p>Avec le signe −, l’amplitude varierait comme \({e^{+x/\delta}}\) : impossible dans un sol infini.</p></details>
+</div>
+<aside><div><b>Ordre de grandeur</b>Dans la terre (\({D=5\times10^{-7}\ \mathrm{m^2\cdot s^{-1}}}\)) : \({\delta=12\ \mathrm{cm}}\) pour un jour, et 2,2 m pour un an.</div><div><b>L’effet de peau</b>C’est la même équation, et le même \(\delta\), que pour un courant alternatif dans un métal.</div></aside>
+</section>
+
+<section data-title="10. En Python">
+<div>
+<h2>10. Résoudre l’équation avec Python</h2>
+<p>On découpe la barre en points distants de \(dx\), et le temps en pas \(dt\). La dérivée seconde devient \(\dfrac{T_{i+1}-2T_i+T_{i-1}}{dx^2}\). C’est la méthode d’Euler explicite :</p>
+<pre>import numpy as np
+import matplotlib.pyplot as plt
+
+L, D = 1.0, 2.3e-5
+Nx = 50
+dx = L / Nx
+dt = 0.4 * dx**2 / D
+x = np.linspace(0, L, Nx + 1)
+T = 20 * np.ones(Nx + 1)
+T[0] = 100
+
+t, tmax = 0, 3600   # 1 heure
+r = D * dt / dx**2
+while t &lt; tmax:
+    d2 = T[2:] - 2*T[1:-1] + T[:-2]
+    T[1:-1] = T[1:-1] + r*d2
+    t = t + dt
+
+plt.plot(x, T)
+plt.xlabel("x (m)")
+plt.ylabel("T (°C)")
+plt.show()</pre>
+</div>
+<aside><div><b class="is-trap">Piège</b>Il faut \({D\,dt/dx^2\le\frac12}\). Au-dessus, le calcul diverge : la courbe part en zigzag.</div><div><b>Les bords</b>Le programme ne modifie jamais la première ni la dernière valeur de <code>T</code> : ce sont les conditions aux limites.</div></aside>
+</section>
+
+<section data-title="La méthode">
+<div>
+<h2>La méthode pour un problème de conduction</h2>
+<ol><li><b>Géométrie et variables.</b> \(T(x,t)\) ou \(T(r)\) ? Justifie par les symétries.</li><li><b>Régime.</b> Stationnaire ? Des sources ?</li><li><b>Stationnaire sans source :</b> \(\Phi\) est constant. Utilise les résistances.</li><li><b>Sinon :</b> bilan sur une tranche \(dx\) ou \(dr\), puis Fourier.</li><li><b>Conditions aux limites.</b> Il en faut deux en espace, et une condition initiale si \(T\) dépend du temps.</li></ol>
+</div>
+<aside><div><b>Le contrôle</b>Vérifie que la chaleur va bien du chaud vers le froid, et que \(T\) ne devient infinie nulle part.</div></aside>
+</section>
+
+</div>
+
+<div data-course-panel="summary">
+<div class="co-bar"><div><h2>La fiche</h2><p>Cache les formules, <span class="co-nowrap">dis-les</span> de tête, puis vérifie.</p></div><button type="button" class="in-button" data-course-hide>Tout cacher</button></div>
+<div class="co-rows">
+<div><div><b>Flux thermique</b><small>Une puissance, en watts</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\Phi=\displaystyle\iint\vec\jmath_Q\cdot d\vec S}\)</span></button></div>
+<div><div><b>Loi de Fourier</b><small>Du chaud vers le froid</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\vec\jmath_Q=-\lambda\,\overrightarrow{\mathrm{grad}}\,T}\)</span></button></div>
+<div><div><b>Équation de la diffusion</b><small>Une dimension, sans source</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\dfrac{\partial T}{\partial t}=D\,\dfrac{\partial^2T}{\partial x^2}}\)</span></button></div>
+<div><div><b>Diffusivité</b><small>En \({\mathrm{m^2\cdot s^{-1}}}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({D=\dfrac{\lambda}{\mu c}}\)</span></button></div>
+<div><div><b>Avec une source</b><small>\(p\) en \({\mathrm{W\cdot m^{-3}}}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\mu c\,\dfrac{\partial T}{\partial t}=\lambda\,\Delta T+p}\)</span></button></div>
+<div><div><b>Effet Joule</b><small>Puissance volumique</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({p=\dfrac{j^2}{\gamma}}\)</span></button></div>
+<div><div><b>Durée de diffusion</b><small>Sur une distance \(L\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\tau\sim\dfrac{L^2}{D}\)</span></button></div>
+<div><div><b>Loi de Newton</b><small>Flux sortant de la paroi</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\varphi=h\,(T_{\mathrm{paroi}}-T_{\mathrm{fluide}})\)</span></button></div>
+<div><div><b>Contact parfait</b><small>Entre deux solides</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(T\) et \(\Phi\) continus</span></button></div>
+<div><div><b>Résistance d’une barre</b><small>Stationnaire, sans source</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({R_{\mathrm{th}}=\dfrac{L}{\lambda S}}\)</span></button></div>
+<div><div><b>Résistance de surface</b><small>Avec la loi de Newton</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({R_{\mathrm{th}}=\dfrac{1}{hS}}\)</span></button></div>
+<div><div><b>Refroidissement</b><small>ARQS : circuit RC</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\tau=R_{\mathrm{th}}C_{\mathrm{th}}=\dfrac{\mu cV}{hS}}\)</span></button></div>
+<div><div><b>Onde thermique</b><small>Relation de dispersion</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\underline k^2=-\dfrac{j\omega}{D}}\)</span></button></div>
+<div><div><b>Épaisseur de peau thermique</b><small>Atténuation et retard</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\delta=\sqrt{\dfrac{2D}{\omega}}}\)</span></button></div>
+</div>
+<p class="co-traps"><b>Les 3 pièges.</b> La résistance thermique demande trois conditions : stationnaire, sans source, une dimension. Dans un cylindre, c’est \(\Phi\) qui se conserve, pas \(j_Q\). Le signe moins de Fourier.</p>
+</div>
+
+<div data-course-panel="easy">
+<h2>Exercices faciles</h2><p class="co-muted">Cherche d’abord seul. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>1. Simple ou double vitrage ?</h3>
+<p>Une fenêtre de \(2{,}0\ \mathrm{m^2}\) sépare une pièce à 20 °C de l’air extérieur à 5 °C. Verre : épaisseur 4,0 mm, \({\lambda_v=1{,}0\ \mathrm{W\cdot m^{-1}\cdot K^{-1}}}\). Air immobile : \({\lambda_a=0{,}026}\). Les surfaces échangent avec l’air selon la loi de Newton : \({h_i=10}\) et \({h_e=25\ \mathrm{W\cdot m^{-2}\cdot K^{-1}}}\).</p>
+<ol><li>Calcule la résistance de la vitre, puis celles des deux surfaces.</li><li>Calcule le flux perdu avec un simple vitrage.</li><li>Double vitrage : verre (4 mm), air (12 mm), verre (4 mm). Calcule le nouveau flux.</li><li>Qui isole vraiment : le verre ou l’air ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Tout est en série : les résistances s’ajoutent. N’oublie pas les deux \(\dfrac{1}{hS}\).</p></details>
+<details><summary>Correction</summary><ol><li>Vitre : \(\dfrac{4{,}0\times10^{-3}}{1{,}0\times2{,}0}=0{,}0020\ \mathrm{K\cdot W^{-1}}\). Surfaces : \({\dfrac{1}{20}=0{,}050}\) et \({\dfrac{1}{50}=0{,}020}\).</li><li>\(\Phi=\dfrac{15}{0{,}072}=2{,}1\times10^2\ \mathrm W\).</li><li>L’air : \(\dfrac{0{,}012}{0{,}026\times2{,}0}=0{,}23\). Total : \({0{,}305\ \mathrm{K\cdot W^{-1}}}\), donc \({\Phi=49\ \mathrm W}\) : quatre fois moins.</li><li>L’air immobile. Le verre sert à l’empêcher de bouger.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>2. Une barre entre deux températures</h3>
+<p>Une barre de cuivre calorifugée sur les côtés a pour longueur \({L=50\ \mathrm{cm}}\) et pour section \({S=1{,}0}\) cm². Ses bouts sont dans l’eau bouillante (100 °C) et dans un mélange eau-glace (0 °C). \({\lambda=400\ \mathrm{W\cdot m^{-1}\cdot K^{-1}}}\).</p>
+<ol><li>En régime stationnaire, montre que \(T(x)\) est affine. <span class="co-nowrap">Écris-la</span>.</li><li>Calcule le flux dans la barre.</li><li>Combien de glace fond en 10 minutes ? \({\Delta h_{\mathrm{fus}}=334\ \mathrm{kJ\cdot kg^{-1}}}\).</li><li>On attend combien de temps pour atteindre ce régime ? \(D=1{,}2\times10^{-4}\ \mathrm{m^2\cdot s^{-1}}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>\({R_{\mathrm{th}}=\dfrac{L}{\lambda S}}\), et \(\tau\sim\dfrac{L^2}{D}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({\dfrac{d^2T}{dx^2}=0}\), donc \({T=Ax+B}\). Avec les bords : \({T(x)=100\left(1-\dfrac xL\right)}\), en °C.</li><li>\(R_{\mathrm{th}}=\dfrac{0{,}50}{400\times10^{-4}}=12{,}5\ \mathrm{K\cdot W^{-1}}\), donc \({\Phi=8{,}0\ \mathrm W}\).</li><li>\(Q=8{,}0\times600=4{,}8\ \mathrm{kJ}\), soit \({\dfrac{4{,}8}{334}=14\ \mathrm g}\) de glace.</li><li>\(\dfrac{0{,}25}{1{,}2\times10^{-4}}=2{,}1\times10^3\ \mathrm s\), environ 35 minutes.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>3. Le temps de cuisson</h3>
+<p>Un œuf de 50 g cuit à cœur en 10 minutes environ dans l’eau bouillante. Pour tous les œufs, \(D\) est la même. Un œuf d’autruche a la même forme et une masse de 1,5 kg.</p>
+<ol><li>Comment la durée de diffusion <span class="co-nowrap">dépend-elle</span> de la taille \(L\) ?</li><li>Comment \(L\) <span class="co-nowrap">dépend-elle</span> de la masse ?</li><li><span class="co-nowrap">Déduis-en</span> que la durée varie comme \(m^{2/3}\).</li><li>Estime le temps de cuisson de l’œuf d’autruche.</li><li>Avec \({L=2{,}0\ \mathrm{cm}}\), estime la diffusivité de l’œuf. Compare à celle de l’eau, \({1{,}4\times10^{-7}\ \mathrm{m^2\cdot s^{-1}}}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>À forme égale, la masse est proportionnelle à \(L^3\).</p></details>
+<details><summary>Correction</summary><ol><li>\(\tau\sim\dfrac{L^2}{D}\) : proportionnelle à \(L^2\).</li><li>\(L\) est proportionnelle à \(m^{1/3}\).</li><li>\({\tau\propto\left(m^{1/3}\right)^2=m^{2/3}}\).</li><li>\({10\times30^{2/3}=97\ \mathrm{min}}\), environ 1 h 35.</li><li>\(D\sim\dfrac{L^2}{\tau}=\dfrac{4{,}0\times10^{-4}}{600}=7\times10^{-7}\ \mathrm{m^2\cdot s^{-1}}\). Un facteur 5 : c’est correct pour un simple ordre de grandeur.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>4. Isoler un tuyau</h3>
+<div class="co-fig is-plain"><svg viewBox="0 0 320 250" style="max-width:300px" role="img" aria-label="Coupe du tuyau : eau chaude au centre, mousse isolante entre r1 et r2"><circle cx="150" cy="125" r="104" fill="#F6E3B8" stroke="#121E35" stroke-width="2"/><circle cx="150" cy="125" r="52" fill="#F7DCC8" stroke="#121E35" stroke-width="2"/><path class="v" d="M150 125L150 75" style="stroke:#121E35"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(150 75) rotate(0)" style="stroke:#121E35"/><text class="it" x="158" y="112" font-size="20">r<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan></text><path class="v" d="M150 125L224 198" style="stroke:#121E35"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(224 198) rotate(135)" style="stroke:#121E35"/><text class="it" x="206" y="168" font-size="20">r<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">2</tspan></text><text class="it" x="118" y="150" font-size="20">T<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan></text><text class="it" x="262" y="60" font-size="20">T<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">2</tspan></text><circle cx="150" cy="125" r="3.5" fill="#121E35"/></svg></div>
+<p>Un tuyau d’eau chaude de rayon \({r_1=2{,}0\ \mathrm{cm}}\) et de longueur \({L=10\ \mathrm m}\) est entouré d’une mousse isolante jusqu’au rayon \({r_2=4{,}0\ \mathrm{cm}}\), avec \({\lambda=0{,}040\ \mathrm{W\cdot m^{-1}\cdot K^{-1}}}\). La mousse est à 80 °C à l’intérieur et à 20 °C à l’extérieur. Régime stationnaire.</p>
+<ol><li>Pourquoi le flux \(\Phi\) ne <span class="co-nowrap">dépend-il</span> pas de \(r\) ?</li><li>Écris la loi de Fourier avec \(\Phi\), \(r\) et \(\dfrac{dT}{dr}\).</li><li>Montre que \(R_{\mathrm{th}}=\dfrac{\ln(r_2/r_1)}{2\pi\lambda L}\).</li><li>Calcule la puissance perdue.</li></ol></div>
+<div><details><summary>Indice</summary><p>La surface traversée est \(2\pi rL\). Sépare les variables \(r\) et \(T\).</p></details>
+<details><summary>Correction</summary><ol><li>Stationnaire et sans source : ce qui entre dans la couche entre \(r\) et \({r+dr}\) en ressort.</li><li>\({\Phi=-\lambda\,2\pi rL\,\dfrac{dT}{dr}}\).</li><li>\({\Phi\,\dfrac{dr}{r}=-2\pi\lambda L\,dT}\). On intègre de \(r_1\) à \(r_2\) : \(\Phi\ln\dfrac{r_2}{r_1}=2\pi\lambda L\,(T_1-T_2)\).</li><li>\(R_{\mathrm{th}}=\dfrac{\ln2}{2\pi\times0{,}040\times10}=0{,}28\ \mathrm{K\cdot W^{-1}}\), donc \(\Phi=\dfrac{60}{0{,}276}=2{,}2\times10^2\ \mathrm W\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>5. La cave</h3>
+<p>La température du sol en surface oscille entre 5 °C et 35 °C au cours de l’année. Pour le sol, \(D=5{,}0\times10^{-7}\ \mathrm{m^2\cdot s^{-1}}\).</p>
+<ol><li>Quelle est la température moyenne \(T_0\) ? L’amplitude \(\theta_0\) ?</li><li>Calcule \(\omega\) puis l’épaisseur de peau \(\delta\).</li><li>Entre quelles températures varie une cave à 5,0 m de profondeur ?</li><li>Quel est le retard de la cave sur la surface, en mois ?</li><li>Les variations du jour et de la nuit se <span class="co-nowrap">sentent-elles</span> dans la cave ?</li></ol></div>
+<div><details><summary>Indice</summary><p>L’amplitude vaut \({\theta_0e^{-x/\delta}}\) et le retard \(\dfrac{x}{\delta\omega}\). Une année : \({3{,}16\times10^7\ \mathrm s}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({T_0=20}\) °C et \({\theta_0=15}\) °C.</li><li>\(\omega=\dfrac{2\pi}{3{,}16\times10^7}=1{,}99\times10^{-7}\ \mathrm{rad\cdot s^{-1}}\), donc \({\delta=\sqrt{\dfrac{2D}{\omega}}=2{,}2\ \mathrm m}\).</li><li>\({15\,e^{-5{,}0/2{,}24}=1{,}6}\) °C : entre 18,4 °C et 21,6 °C.</li><li>\(\dfrac{5{,}0}{2{,}24\times1{,}99\times10^{-7}}=1{,}12\times10^7\ \mathrm s\), soit un peu plus de 4 mois.</li><li>Non : \({\delta=12\ \mathrm{cm}}\) pour un jour. À 5 m, l’amplitude est divisée par \(e^{43}\).</li></ol></details></div></article>
+
+</div>
+
+<div data-course-panel="advanced">
+<h2>Exercices avancés</h2><p class="co-muted">Les mêmes idées, avec plus d’étapes. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>6. Un fil électrique qui chauffe</h3>
+<p>Un fil de cuivre cylindrique, de rayon \({a=0{,}50\ \mathrm{mm}}\) et très long, est parcouru par un courant uniforme \({I=20\ \mathrm A}\). Données : \({\gamma=5{,}9\times10^7\ \mathrm{S\cdot m^{-1}}}\), \({\lambda=400\ \mathrm{W\cdot m^{-1}\cdot K^{-1}}}\). L’air est à 20 °C, avec \({h=20\ \mathrm{W\cdot m^{-2}\cdot K^{-1}}}\). Régime stationnaire.</p>
+<ol><li>Calcule la puissance volumique \(p\) dissipée par effet Joule.</li><li>Avec un bilan sur le cylindre de rayon \(r\), montre que \({j_Q(r)=\dfrac{p\,r}{2}}\).</li><li><span class="co-nowrap">Déduis-en</span> \(T(r)\) en fonction de la température de surface \(T_s\).</li><li>Calcule la différence de température entre le centre et la surface.</li><li>Calcule \(T_s\). Conclus.</li></ol></div>
+<div><details><summary>Indice</summary><p>En régime stationnaire, tout ce qui est produit dans le cylindre de rayon \(r\) sort par sa surface latérale.</p></details>
+<details><summary>Correction</summary><ol><li>\(j=\dfrac{I}{\pi a^2}=2{,}5\times10^7\ \mathrm{A\cdot m^{-2}}\), donc \(p=\dfrac{j^2}{\gamma}=1{,}1\times10^7\ \mathrm{W\cdot m^{-3}}\).</li><li>\({j_Q(r)\,2\pi rL=p\,\pi r^2L}\), d’où \({j_Q=\dfrac{pr}{2}}\).</li><li>Fourier : \({-\lambda\,\dfrac{dT}{dr}=\dfrac{pr}{2}}\), donc \(T(r)=T_s+\dfrac{p}{4\lambda}(a^2-r^2)\).</li><li>\(\dfrac{pa^2}{4\lambda}=1{,}7\times10^{-3}\ \mathrm K\) : la température est uniforme dans le fil.</li><li>En \({r=a}\) : \({\dfrac{pa}{2}=h\,(T_s-T_{\mathrm{air}})}\), donc \(T_s-T_{\mathrm{air}}=\dfrac{pa}{2h}=1{,}4\times10^2\ \mathrm K\). Le fil atteindrait environ 160 °C : sa gaine fondrait. Il faut un fil plus gros.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>7. Une ailette de refroidissement</h3>
+<div class="co-fig is-plain"><svg viewBox="0 0 420 230" style="max-width:420px" role="img" aria-label="Tige horizontale fixée sur un moteur chaud : la chaleur avance dans la tige et sort par la surface latérale vers l’air"><rect x="10" y="30" width="60" height="160" fill="#F7DCC8" stroke="#121E35" stroke-width="2"/><rect x="70" y="94" width="330" height="32" style="fill:var(--tone-bg)"/><path class="w" d="M400 94H70M70 126H400"/><text class="it" x="26" y="118" font-size="20">T<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan></text><path class="v" d="M90 110L150 110"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(150 110) rotate(90)"/><path class="v" d="M110 90L110 48" style="stroke:#2451C6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(110 48) rotate(0)" style="stroke:#2451C6"/><path class="v" d="M110 130L110 172" style="stroke:#2451C6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(110 172) rotate(180)" style="stroke:#2451C6"/><path class="v" d="M190 90L190 58" style="stroke:#2451C6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(190 58) rotate(0)" style="stroke:#2451C6"/><path class="v" d="M190 130L190 162" style="stroke:#2451C6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(190 162) rotate(180)" style="stroke:#2451C6"/><path class="v" d="M270 90L270 68" style="stroke:#2451C6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(270 68) rotate(0)" style="stroke:#2451C6"/><path class="v" d="M270 130L270 152" style="stroke:#2451C6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(270 152) rotate(180)" style="stroke:#2451C6"/><path class="v" d="M350 90L350 76" style="stroke:#2451C6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(350 76) rotate(0)" style="stroke:#2451C6"/><path class="v" d="M350 130L350 144" style="stroke:#2451C6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(350 144) rotate(180)" style="stroke:#2451C6"/><text class="it" x="300" y="46" font-size="19">air<tspan font-style="normal" font-family="KaTeX_Main">, </tspan>T<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">0</tspan></text><path class="ax" d="M70 204H392"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(394 204) rotate(90)"/><text class="it" x="384" y="196" font-size="19">x</text></svg></div>
+<p>Une tige cylindrique de rayon \({a=5{,}0\ \mathrm{mm}}\) est fixée sur un moteur à \({T_1=70}\) °C. Elle est dans l’air à \({T_0=20}\) °C, avec \({h=20\ \mathrm{W\cdot m^{-2}\cdot K^{-1}}}\). \({\lambda=200\ \mathrm{W\cdot m^{-1}\cdot K^{-1}}}\). La tige est assez longue pour qu’on la suppose infinie. Régime stationnaire, et \(T\) ne dépend que de \(x\).</p>
+<ol><li>Fais le bilan d’une tranche \(dx\), avec les pertes par la surface latérale. Montre que\[\frac{d^2T}{dx^2}=\frac{T-T_0}{\ell^2}\qquad\ell=\sqrt{\frac{\lambda a}{2h}}\]</li><li>Résous l’équation.</li><li>Calcule \(\ell\). À partir de quelle longueur la tige <span class="co-nowrap">est-elle</span> « infinie » ?</li><li>Calcule la puissance évacuée par la tige.</li><li>Compare avec la puissance évacuée par la même surface du moteur sans tige.</li></ol></div>
+<div><details><summary>Indice</summary><p>Surface latérale de la tranche : \(2\pi a\,dx\). Section : \(\pi a^2\). La solution ne doit pas diverger.</p></details>
+<details><summary>Correction</summary><ol><li>\(\left[j_Q(x)-j_Q(x+dx)\right]\pi a^2-h\,2\pi a\,dx\,(T-T_0)=0\). Avec Fourier : \(\lambda\pi a^2\,\dfrac{d^2T}{dx^2}=2\pi ah\,(T-T_0)\).</li><li>\(T-T_0=A\,e^{-x/\ell}+B\,e^{x/\ell}\). \({B=0}\), car \(T\) reste finie. Donc \(T=T_0+(T_1-T_0)\,e^{-x/\ell}\).</li><li>\(\ell=\sqrt{\dfrac{200\times5{,}0\times10^{-3}}{40}}=16\ \mathrm{cm}\). Au bout de \(5\ell\), environ 80 cm, la tige est à la température de l’air.</li><li>Tout passe par la base : \(\Phi=\lambda\pi a^2\,\dfrac{T_1-T_0}{\ell}=5{,}0\ \mathrm W\).</li><li>Sans tige : \({h\pi a^2(T_1-T_0)=0{,}079\ \mathrm W}\). La tige évacue 63 fois plus.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>8. Une bille qui refroidit</h3>
+<p>Une bille de cuivre de rayon \({a=1{,}0\ \mathrm{cm}}\), à 80 °C, est lâchée dans l’air à 20 °C. Données : \({\mu=8{,}9\times10^3\ \mathrm{kg\cdot m^{-3}}}\), \({c=385\ \mathrm{J\cdot K^{-1}\cdot kg^{-1}}}\), \({\lambda=400\ \mathrm{W\cdot m^{-1}\cdot K^{-1}}}\), \({h=20\ \mathrm{W\cdot m^{-2}\cdot K^{-1}}}\).</p>
+<ol><li>Calcule la durée de diffusion dans la bille.</li><li>On suppose sa température uniforme. Établis l’équation vérifiée par \(T(t)\), et montre que \({\tau=\dfrac{\mu ca}{3h}}\).</li><li>Calcule \(\tau\). L’hypothèse <span class="co-nowrap">est-elle</span> justifiée ?</li><li>Au bout de combien de temps la bille <span class="co-nowrap">est-elle</span> à 30 °C ?</li><li>On la plonge dans l’eau : \({h=1000\ \mathrm{W\cdot m^{-2}\cdot K^{-1}}}\). L’hypothèse <span class="co-nowrap">tient-elle</span> encore ? Et avec une bille de verre (\({\lambda=1{,}0}\)) ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Volume sur surface d’une sphère : \(\dfrac a3\). Pour la dernière question, calcule \(\dfrac{ha}{\lambda}\).</p></details>
+<details><summary>Correction</summary><ol><li>\(D=\dfrac{\lambda}{\mu c}=1{,}2\times10^{-4}\ \mathrm{m^2\cdot s^{-1}}\), donc \({\dfrac{a^2}{D}=0{,}9\ \mathrm s}\).</li><li>\(\mu c\,\frac43\pi a^3\,\dfrac{dT}{dt}=-h\,4\pi a^2\,(T-T_0)\), donc \({\dfrac{dT}{dt}+\dfrac{T-T_0}{\tau}=0}\), avec \({\tau=\dfrac{\mu ca}{3h}}\).</li><li>\({\tau=5{,}7\times10^2\ \mathrm s}\), soit 9,5 min. C’est 600 fois plus long que la diffusion : oui.</li><li>\({\dfrac{T-T_0}{T_i-T_0}=\dfrac{10}{60}}\), donc \({t=\tau\ln6=1{,}0\times10^3\ \mathrm s}\), environ 17 minutes.</li><li>Cuivre dans l’eau : \({\dfrac{ha}{\lambda}=0{,}025\ll1}\), oui. Verre dans l’eau : \({\dfrac{ha}{\lambda}=10}\), non. L’extérieur refroidit bien avant le centre, et le verre peut casser.</li></ol></details></div></article>
+
+</div>

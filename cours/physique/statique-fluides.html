@@ -1,0 +1,229 @@
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<!-- Statique des fluides dans un référentiel galiléen. PCSI, programme officiel de physique, partie 5.2.
+     Texte, formules en LaTeX entre \( \) ou \[ \], figures en SVG. Le reste est fait par /course.js. -->
+<div data-course-panel="course">
+<p data-course-lead>Pourquoi <span class="co-nowrap">as-tu</span> mal aux oreilles au fond de la piscine ? Pourquoi <span class="co-nowrap">manque-t-on</span> d’air en haut du Toubkal ? Dans les deux cas, c’est la pression qui change avec l’altitude. Ce chapitre donne une seule équation, et elle suffit pour l’océan et pour l’atmosphère.</p>
+
+<section data-title="1. Les forces">
+<div>
+<h2>1. Deux familles de forces</h2>
+<p>On découpe le fluide en petits morceaux mésoscopiques, de volume \(d\tau\). Chacun subit :</p>
+<ul><li>des <b>forces volumiques</b>, à distance, proportionnelles à \(d\tau\). Exemple : le poids, \({d\vec F=\mu\,\vec g\,d\tau}\) ;</li><li>des <b>forces surfaciques</b>, de contact, proportionnelles à la surface \(dS\). Exemple : la pression.</li></ul>
+<p>\(\mu\) est la masse volumique (on la note aussi \(\rho\)).</p>
+<h3>La force de pression</h3>
+<p>Un fluide au repos pousse sur toute surface, <b>perpendiculairement</b> à elle :</p>
+<div class="co-key">\[d\vec F=P\,dS\,\vec n\]</div>
+<p>\(\vec n\) est le vecteur unitaire qui va <b>du fluide vers la surface</b>. La pression s’exprime en pascals : \({1\ \mathrm{Pa}=1\ \mathrm{N\cdot m^{-2}}}\).</p>
+</div>
+<aside><div><b>À retenir</b>Un fluide au repos ne fait que <b>pousser</b>. Il ne tire pas et ne frotte pas.</div><div><b>Ordre de grandeur</b>\({1\ \mathrm{bar}=10^5\ \mathrm{Pa}}\). C’est le poids d’une masse de 1 kg sur chaque \(\mathrm{cm^2}\).</div><div><b>Notation</b>On écrit \(d\tau\) pour le volume, car \(dV\) sert déjà en thermodynamique.</div></aside>
+</section>
+
+<section data-title="2. L'équivalent volumique">
+<div>
+<h2>2. Remplacer la pression par une force en volume</h2>
+<p>Prends une tranche horizontale de surface \(S\), entre \(z\) et \({z+dz}\).</p>
+<div class="co-fig"><svg viewBox="0 0 420 270" style="max-width:420px" role="img" aria-label="Tranche horizontale de fluide entre z et z + dz : P(z) S pousse vers le haut, P(z+dz) S vers le bas, et le poids tire vers le bas"><path class="ax" d="M50 250V18"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(50 16) rotate(0)"/><text class="it" x="24" y="30" font-size="20">z</text><rect x="130" y="112" width="190" height="52" style="fill:var(--tone-bg);stroke:var(--tone);stroke-width:2"/><path class="dash" d="M44 164H130M44 112H130"/><text class="it" x="18" y="170" font-size="18">z</text><text class="it" x="4" y="104" font-size="18">z<tspan font-style="normal" font-family="KaTeX_Main">+</tspan>dz</text><path class="v" d="M180 56L180 108" style="stroke:#121E35"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(180 108) rotate(180)" style="stroke:#121E35"/><text class="it" x="150" y="44" font-size="18">P<tspan font-style="normal" font-family="KaTeX_Main">(</tspan>z<tspan font-style="normal" font-family="KaTeX_Main">+</tspan>dz<tspan font-style="normal" font-family="KaTeX_Main">) </tspan>S</text><path class="v" d="M180 226L180 168"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(180 168) rotate(0)"/><text class="it vt" x="130" y="252" font-size="18">P<tspan font-style="normal" font-family="KaTeX_Main">(</tspan>z<tspan font-style="normal" font-family="KaTeX_Main">) </tspan>S</text><circle cx="270" cy="138" r="3.5" fill="#121E35"/><path class="v" d="M270 138L270 214" style="stroke:#2451C6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(270 214) rotate(180)" style="stroke:#2451C6"/><text class="it" x="282" y="206" font-size="18" style="fill:#2451C6">μ<tspan font-style="normal" font-family="KaTeX_Main"> </tspan>g<tspan font-style="normal" font-family="KaTeX_Main"> </tspan>S<tspan font-style="normal" font-family="KaTeX_Main"> </tspan>dz</text></svg></div>
+<ul><li>En bas, le fluide pousse vers le haut : \({+P(z)\,S}\).</li><li>En haut, il pousse vers le bas : \({-P(z+dz)\,S}\).</li></ul>
+<p>La somme vaut \(-\left[P(z+dz)-P(z)\right]S=-\dfrac{dP}{dz}\,S\,dz\). Or \(S\,dz\) est le volume \(d\tau\) de la tranche. En trois dimensions, on admet la généralisation :</p>
+<div class="co-key">\[d\vec F_{\mathrm{pression}}=-\overrightarrow{\mathrm{grad}}\,P\;d\tau\]</div>
+<p>Donc \({-\overrightarrow{\mathrm{grad}}\,P}\) est la <b>force de pression par unité de volume</b>.</p>
+<details><summary>Le gradient en coordonnées cartésiennes</summary><p>\[\overrightarrow{\mathrm{grad}}\,P=\frac{\partial P}{\partial x}\vec u_x+\frac{\partial P}{\partial y}\vec u_y+\frac{\partial P}{\partial z}\vec u_z\]</p><p>Il pointe vers les pressions croissantes, et il est perpendiculaire aux surfaces où \(P\) est constante (les isobares).</p></details>
+</div>
+<aside><div><b>À retenir</b>Une pression <b>uniforme</b> ne pousse pas un morceau de fluide. Seule une <b>différence</b> de pression le pousse, vers les basses pressions.</div></aside>
+</section>
+
+<section data-title="3. L'équation">
+<div>
+<h2>3. L’équation fondamentale de la statique</h2>
+<p>La tranche est au repos dans un référentiel galiléen. La somme des forces est nulle : \({-\dfrac{dP}{dz}\,S\,dz-\mu g\,S\,dz=0}\). Avec l’axe \(z\) vers le <b>haut</b> :</p>
+<div class="co-key">\[\frac{dP}{dz}=-\mu\,g\]</div>
+<p>La forme locale, sans choisir d’axe :</p>
+<div class="co-key">\[\overrightarrow{\mathrm{grad}}\,P=\mu\,\vec g\]</div>
+<p>Deux conséquences immédiates :</p>
+<ul><li>\(P\) ne dépend que de \(z\) : les isobares sont des <b>plans horizontaux</b>.</li><li>\(P\) diminue quand on monte.</li></ul>
+</div>
+<aside><div><b class="is-trap">Piège</b>Avec un axe vers le <b>bas</b> (une profondeur), le signe change : \({\dfrac{dP}{dz}=+\mu g}\). Dessine toujours ton axe.</div><div><b class="is-trap">Piège</b>Dans un gaz, \(\mu\) dépend de \(P\). On ne peut pas intégrer avant de l’avoir remplacée.</div></aside>
+</section>
+
+<section data-title="4. L'océan">
+<div>
+<h2>4. Fluide incompressible et homogène</h2>
+<p>\(\mu\) est constante : on intègre directement.</p>
+<div class="co-key">\[P+\mu g z=\text{constante}\]</div>
+<p>À la profondeur \(h\) sous une surface libre à la pression \(P_0\) :</p>
+<div class="co-key">\[P=P_0+\mu g h\]</div>
+<p>Dans l’eau, la pression augmente de <b>1 bar tous les 10 mètres</b>. Au fond des océans, vers 11 km, elle dépasse 1000 bar.</p>
+<h3>Deux règles pour les tubes</h3>
+<ul><li>Dans un <b>même</b> liquide au repos, d’un seul tenant : même altitude, même pression.</li><li>À la surface de séparation de deux fluides, la pression est la même des deux côtés.</li></ul>
+</div>
+<aside><div><b>La forme ne compte pas</b>Un tuyau fin de 10 m rempli d’eau donne la même pression au fond qu’un lac de 10 m.</div><div><b>Baromètre</b>Une colonne de mercure de 76 cm donne la pression atmosphérique.</div></aside>
+</section>
+
+<section data-title="5. L'atmosphère">
+<div>
+<h2>5. L’atmosphère isotherme</h2>
+<p>L’air est un gaz parfait à la température uniforme \(T\). Sa masse volumique est \({\mu=\dfrac{PM}{RT}}\). On remplace dans l’équation :\[\frac{dP}{dz}=-\frac{Mg}{RT}\,P\]</p>
+<p>C’est une équation du premier ordre. On pose \({H=\dfrac{RT}{Mg}}\) :</p>
+<div class="co-key">\[P(z)=P_0\,e^{-z/H}\]\[H=\frac{RT}{Mg}\]</div>
+<p>\(H\) est la <b>hauteur caractéristique</b> : environ 8 km. Monte de \(H\), et la pression est divisée par \({e\approx2{,}7}\).</p>
+<div class="co-fig co-lab" data-lab="atmo">
+<div class="co-row"><label for="coAtmo"><b>Bouge \(T\) :</b></label><output for="coAtmo"></output></div>
+<div class="co-row"><input id="coAtmo" type="range" min="50" max="600" step="10" value="290"></div>
+<div><svg data-plot="curve" viewBox="0 0 420 300" role="img" aria-label="Pression en fonction de l’altitude pour la température choisie"></svg><p>La pression selon l’altitude</p></div>
+<div><svg data-plot="column" viewBox="0 0 300 300" role="img" aria-label="Colonne de molécules, plus serrées en bas qu’en haut"></svg><p>300 molécules dans la pesanteur, sur 20 km</p></div>
+<div class="co-row is-picks"><button type="button" data-q="100">100 K</button><button type="button" data-q="290">290 K</button><button type="button" data-q="600">600 K</button></div>
+</div>
+<h3>Pourquoi on dit « la » pression d’un gaz</h3>
+<p>Dans une pièce ou un cylindre d’un mètre de haut, \({z/H\approx10^{-4}}\). La pression varie de 0,01 % : on la prend <b>uniforme</b>. C’est ce qu’on fera dans toute la thermodynamique.</p>
+</div>
+<aside><div><b>Ordre de grandeur</b>À 5,5 km, la pression est divisée par 2 : \({z=H\ln2}\).</div><div><b class="is-trap">Piège</b>\(M\) en \({\mathrm{kg\cdot mol^{-1}}}\) : 0,029 pour l’air. Avec 29, tu trouves une atmosphère de 8 mètres.</div><div><b>La réalité</b>La vraie atmosphère se refroidit d’environ 6,5 K par kilomètre. C’est l’exercice 7.</div></aside>
+</section>
+
+<section data-title="6. Boltzmann">
+<div>
+<h2>6. Le facteur de Boltzmann</h2>
+<p>La densité particulaire est proportionnelle à \(P\), donc elle suit la même loi. Avec \({M=m\,\mathcal N_A}\) et \({R=k_B\,\mathcal N_A}\) :\[n^*(z)=n_0^*\,e^{-mgz/k_BT}\]</p>
+<p>Au numérateur, \(mgz\) est l’<b>énergie potentielle</b> \(E_p\) d’une molécule. Ce résultat est général :</p>
+<div class="co-key">\[n^*\propto e^{-E_p/k_BT}\]</div>
+<p>C’est une compétition. La pesanteur veut tout mettre en bas. L’agitation thermique veut tout mélanger. \(k_BT\) fixe l’arbitrage :</p>
+<ul><li>\({E_p\ll k_BT}\) : l’agitation gagne, la densité est presque uniforme.</li><li>\({E_p\gg k_BT}\) : il n’y a presque plus personne.</li></ul>
+</div>
+<aside><div><b>Ordre de grandeur</b>À 300 K, \({k_BT=4{,}1\times10^{-21}\ \mathrm J}\), soit environ \(\frac1{40}\) d’électronvolt.</div><div><b>Ailleurs</b>Le même facteur revient en chimie (loi d’Arrhenius) et dans les semi-conducteurs.</div></aside>
+</section>
+
+<section data-title="7. Force sur une paroi">
+<div>
+<h2>7. La force totale sur une paroi</h2>
+<p>La pression change avec la profondeur. On ne peut donc pas écrire \({F=PS}\) d’un coup : on <b>découpe</b>, puis on additionne.</p>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 270" role="img" aria-label="Barrage vertical : la pression de l’eau augmente avec la profondeur, les flèches sont de plus en plus longues vers le bas"><rect x="30" y="50" width="330" height="180" style="fill:#E3EAFB"/><path class="w" d="M30 50H360M30 230H540"/><path class="w" d="M360 30H392L430 230H360Z" style="fill:#D5DCE7"/><path class="v" d="M332 77.7L356 77.7"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(356 77.7) rotate(90)"/><path class="v" d="M308 105.4L356 105.4"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(356 105.4) rotate(90)"/><path class="v" d="M284 133.1L356 133.1"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(356 133.1) rotate(90)"/><path class="v" d="M260 160.8L356 160.8"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(356 160.8) rotate(90)"/><path class="v" d="M236 188.5L356 188.5"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(356 188.5) rotate(90)"/><path class="v" d="M212 216.2L356 216.2"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(356 216.2) rotate(90)"/><path class="ax" d="M484 230V50"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(484 50) rotate(0)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(484 230) rotate(180)"/><text class="it" x="498" y="148" font-size="20">h</text><text class="sm" x="60" y="90" font-weight="700">eau</text><text class="sm" x="420" y="60">air</text></svg></div>
+<p>Pour un barrage vertical de largeur \(L\), avec de l’eau sur une hauteur \(h\) :</p>
+<ol><li><b>Découpe</b> en bandes horizontales de surface \({dS=L\,dz}\) : \(P\) y est constante.</li><li><b>Compte les deux faces.</b> L’air pousse aussi de l’autre côté avec \(P_0\). Il reste \({P-P_0=\mu g(h-z)}\).</li><li><b>Additionne.</b>\[F=\int_0^h\mu g(h-z)\,L\,dz\]</li></ol>
+<div class="co-key">\[F=\frac12\,\mu g\,L\,h^2\]</div>
+</div>
+<aside><div><b>À retenir</b>Si \(P\) est uniforme et la paroi plane : \({F=PS}\). Sinon : une intégrale.</div><div><b class="is-trap">Piège</b>La force ne dépend pas de la longueur du lac derrière le barrage. Seule la hauteur d’eau compte.</div></aside>
+</section>
+
+<section data-title="8. Archimède">
+<div>
+<h2>8. La poussée d’Archimède</h2>
+<p>La pression est plus grande sous un objet qu’<span class="co-nowrap">au-dessus</span>. La résultante pousse donc vers le haut. On admet :</p>
+<div class="co-key">\[\vec\Pi=-\mu_{\mathrm{fluide}}\,V_{\mathrm{im}}\,\vec g\]</div>
+<p>\(V_{\mathrm{im}}\) est le <b>volume immergé</b>. La poussée est l’opposé du poids du fluide déplacé.</p>
+<ul><li>Objet entièrement plongé : il monte si \(\mu_{\mathrm{objet}}&lt;\mu_{\mathrm{fluide}}\).</li><li>Objet qui flotte : son poids est égal à la poussée, donc \({\mu_{\mathrm{objet}}V=\mu_{\mathrm{fluide}}V_{\mathrm{im}}}\).</li></ul>
+</div>
+<aside><div><b class="is-trap">Piège</b>C’est la masse volumique du <b>fluide</b> dans la poussée, et celle de l’<b>objet</b> dans le poids.</div></aside>
+</section>
+
+<section data-title="9. En Python">
+<div>
+<h2>9. L’atmosphère réelle, en Python</h2>
+<p>Quand \(T\) dépend de \(z\), on avance par petits pas avec la méthode d’Euler : \(P(z+dz)\approx P(z)-\dfrac{Mg}{R\,T(z)}\,P(z)\,dz\).</p>
+<pre>import numpy as np
+import matplotlib.pyplot as plt
+
+M, g, R = 0.029, 9.8, 8.31
+dz, N = 10, 1100   # jusqu'à 11 km
+z = dz * np.arange(N + 1)
+T = 288 - 6.5e-3 * z
+P = np.zeros(N + 1)
+P[0] = 1.013e5
+for i in range(N):
+    dP = -M*g/(R*T[i]) * P[i]
+    P[i+1] = P[i] + dP*dz
+
+plt.plot(P / 1e5, z / 1e3)
+plt.xlabel("P (bar)")
+plt.ylabel("z (km)")
+plt.show()</pre>
+</div>
+<aside><div><b>Pour vérifier</b>Mets \(T\) constante : la courbe doit suivre l’exponentielle. C’est le meilleur test d’un programme.</div></aside>
+</section>
+
+<section data-title="La méthode">
+<div>
+<h2>La méthode pour un problème de statique</h2>
+<ol><li><b>L’axe.</b> <span class="co-nowrap">Dessine-le</span>, avec son origine et son sens.</li><li><b>L’équation.</b> \({\dfrac{dP}{dz}=-\mu g}\) si l’axe monte.</li><li><b>La masse volumique.</b> Constante : \({P+\mu gz}\) est constante. Gaz : \({\mu=\dfrac{PM}{RT}}\), puis on sépare les variables.</li><li><b>La constante.</b> Utilise un point où tu connais \(P\) : une surface libre, le sol.</li><li><b>Une force ?</b> Découpe en bandes où \(P\) est constante, et pense à l’air de l’autre côté.</li></ol>
+</div>
+<aside><div><b>Le contrôle</b>\(P\) doit diminuer quand on monte. Sinon, il y a une erreur de signe.</div></aside>
+</section>
+
+</div>
+
+<div data-course-panel="summary">
+<div class="co-bar"><div><h2>La fiche</h2><p>Cache les formules, <span class="co-nowrap">dis-les</span> de tête, puis vérifie.</p></div><button type="button" class="in-button" data-course-hide>Tout cacher</button></div>
+<div class="co-rows">
+<div><div><b>Force de pression</b><small>\(\vec n\) va du fluide vers la surface</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({d\vec F=P\,dS\,\vec n}\)</span></button></div>
+<div><div><b>Équivalent volumique</b><small>Force de pression par unité de volume</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({-\overrightarrow{\mathrm{grad}}\,P}\)</span></button></div>
+<div><div><b>Équation fondamentale</b><small>Axe \(z\) vers le haut</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\dfrac{dP}{dz}=-\mu g}\)</span></button></div>
+<div><div><b>Forme locale</b><small>Sans choisir d’axe</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\overrightarrow{\mathrm{grad}}\,P=\mu\,\vec g}\)</span></button></div>
+<div><div><b>Fluide incompressible</b><small>Homogène</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({P+\mu gz=}\) constante</span></button></div>
+<div><div><b>Pression à la profondeur \(h\)</b><small>Sous une surface libre</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({P=P_0+\mu gh}\)</span></button></div>
+<div><div><b>Dans l’eau</b><small>Ordre de grandeur</small></div><button type="button" class="co-formula" aria-pressed="false"><span>1 bar de plus tous les 10 m</span></button></div>
+<div><div><b>Masse volumique d’un gaz parfait</b><small>À remplacer avant d’intégrer</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\mu=\dfrac{PM}{RT}}\)</span></button></div>
+<div><div><b>Atmosphère isotherme</b><small>\(z\) vers le haut</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({P=P_0\,e^{-Mgz/RT}}\)</span></button></div>
+<div><div><b>Hauteur caractéristique</b><small>Environ 8 km pour l’air</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({H=\dfrac{RT}{Mg}}\)</span></button></div>
+<div><div><b>Facteur de Boltzmann</b><small>\(E_p\) : énergie potentielle d’une molécule</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({n^*\propto e^{-E_p/k_BT}}\)</span></button></div>
+<div><div><b>Force sur un barrage</b><small>Largeur \(L\), hauteur d’eau \(h\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({F=\dfrac12\,\mu g\,L\,h^2}\)</span></button></div>
+<div><div><b>Poussée d’Archimède</b><small>\(V_{\mathrm{im}}\) : volume immergé</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\vec\Pi=-\mu_{\mathrm{fluide}}V_{\mathrm{im}}\,\vec g}\)</span></button></div>
+</div>
+<p class="co-traps"><b>Les 3 pièges.</b> Le signe dépend du sens de l’axe. Dans un gaz, \(\mu\) n’est pas constante. Sur une paroi verticale, \(P\) varie : il faut intégrer.</p>
+</div>
+
+<div data-course-panel="easy">
+<h2>Exercices faciles</h2><p class="co-muted">Cherche d’abord seul. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>1. Un plongeur à 25 mètres</h3>
+<p>Un plongeur descend à 25 m dans la mer (\({\mu=1025\ \mathrm{kg\cdot m^{-3}}}\)). En surface, \({P_0=1{,}0\ \mathrm{bar}}\). On prend \({g=9{,}8\ \mathrm{m\cdot s^{-2}}}\).</p>
+<ol><li>Calcule la pression à 25 m.</li><li>Il gonfle à cette profondeur un ballon de 2,0 L. Quel serait son volume en surface, à la même température ?</li><li>Pourquoi un plongeur ne <span class="co-nowrap">doit-il</span> jamais remonter en bloquant sa respiration ?</li></ol></div>
+<div><details><summary>Indice</summary><p>\({P=P_0+\mu gh}\). Puis \(PV\) reste constant, car \(n\) et \(T\) ne changent pas.</p></details>
+<details><summary>Correction</summary><ol><li>\(P=1{,}0\times10^5+1025\times9{,}8\times25=3{,}5\times10^5\ \mathrm{Pa}\), soit 3,5 bar.</li><li>\(V=2{,}0\times\dfrac{3{,}5}{1{,}0}=7{,}0\ \mathrm L\).</li><li>L’air de ses poumons ferait pareil : son volume serait multiplié par 3,5.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>2. Eau et huile dans un tube en U</h3>
+<div class="co-fig is-plain"><svg viewBox="0 0 400 250" style="max-width:400px" role="img" aria-label="Tube en U : huile à gauche au-dessus de l’eau, eau à droite. A et B sont à la même altitude"><path d="M100 130V190Q100 226 136 226H264Q300 226 300 190V60H260V178Q260 186 252 186H148Q140 186 140 178V130Z" style="fill:#DCE6FB"/><rect x="100" y="48" width="40" height="82" style="fill:#F6E3B8"/><path class="w" d="M100 22V190Q100 226 136 226H264Q300 226 300 190V22M140 22V178Q140 186 148 186H252Q260 186 260 178V22M100 48H140M100 130H140M260 60H300"/><path class="dash" d="M140 130H340"/><circle cx="120" cy="130" r="3.5" fill="#121E35"/><circle cx="280" cy="130" r="3.5" fill="#121E35"/><text class="it" x="146" y="122" font-size="19">A</text><text class="it" x="238" y="122" font-size="19">B</text><path class="ax" d="M72 48V130"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(72 48) rotate(0)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(72 130) rotate(180)"/><text class="it" x="40" y="96" font-size="20">h<tspan font-size="70%" dy="5">h</tspan></text><path class="ax" d="M326 60V130"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(326 60) rotate(0)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(326 130) rotate(180)"/><text class="it" x="338" y="102" font-size="20">h<tspan font-size="70%" dy="5">e</tspan></text><text class="sm" x="120" y="16" text-anchor="middle">huile</text><text class="sm" x="280" y="16" text-anchor="middle">eau</text></svg></div>
+<p>Un tube en U ouvert contient de l’eau. On verse dans la branche de gauche 10 cm d’huile (\({\mu_h=900\ \mathrm{kg\cdot m^{-3}}}\)). Les liquides ne se mélangent pas.</p>
+<ol><li>Compare les pressions en A et en B, à la même altitude dans l’eau.</li><li>Écris ces deux pressions en fonction des hauteurs.</li><li>Calcule la hauteur d’eau \(h_e\) <span class="co-nowrap">au-dessus</span> de B.</li><li>Quelle est la différence de niveau entre les deux surfaces libres ?</li></ol></div>
+<div><details><summary>Indice</summary><p>A est à la frontière huile-eau. B est dans l’autre branche, à la même altitude.</p></details>
+<details><summary>Correction</summary><ol><li>\({P_A=P_B}\) : même liquide au repos, même altitude.</li><li>\({P_A=P_0+\mu_hgh_h}\) et \({P_B=P_0+\mu_egh_e}\).</li><li>\(h_e=\dfrac{\mu_h}{\mu_e}\,h_h=0{,}90\times10=9{,}0\ \mathrm{cm}\).</li><li>1,0 cm : la surface de l’huile est plus haute.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>3. Le baromètre</h3>
+<p>On retourne un tube plein de mercure (\(\mu=1{,}36\times10^4\ \mathrm{kg\cdot m^{-3}}\)) sur une cuve. Le mercure redescend et s’arrête à une hauteur \(h\). Au-dessus, il n’y a presque rien : \({P\approx0}\).</p>
+<ol><li>Exprime \(h\) en fonction de \(P_0\).</li><li>Calcule \(h\) pour \({P_0=1{,}013\ \mathrm{bar}}\).</li><li>Quelle hauteur <span class="co-nowrap">faudrait-il</span> avec de l’eau ?</li><li><span class="co-nowrap">Peut-on</span> aspirer de l’eau avec une paille de 12 m de haut ?</li></ol></div>
+<div><details><summary>Indice</summary><p>La pression à la surface libre de la cuve est \(P_0\). Elle est la même dans le tube, à la même altitude.</p></details>
+<details><summary>Correction</summary><ol><li>\({P_0=0+\mu gh}\), donc \({h=\dfrac{P_0}{\mu g}}\).</li><li>\({h=0{,}76\ \mathrm m}\).</li><li>13,6 fois plus : 10,3 m.</li><li>Non. Même avec le vide complet en haut, l’eau s’arrête à 10,3 m. C’est l’atmosphère qui la pousse, ce n’est pas la bouche qui la tire.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>4. Au sommet du Toubkal</h3>
+<p>Le Toubkal culmine à 4167 m. On suppose l’atmosphère isotherme à 273 K, avec \({P_0=1{,}0\ \mathrm{bar}}\) au niveau de la mer, \({M=29\ \mathrm{g\cdot mol^{-1}}}\) et \({g=9{,}8\ \mathrm{m\cdot s^{-2}}}\).</p>
+<ol><li>Calcule la hauteur caractéristique \(H\).</li><li>Quelle est la pression au sommet ?</li><li>Au sommet, combien de molécules de dioxygène <span class="co-nowrap">respire-t-on</span> par rapport au niveau de la mer ?</li><li>À quelle altitude la pression <span class="co-nowrap">est-elle</span> divisée par 2 ?</li></ol></div>
+<div><details><summary>Indice</summary><p>\({P=P_0e^{-z/H}}\). À température égale, \(n^*\) est proportionnelle à \(P\).</p></details>
+<details><summary>Correction</summary><ol><li>\(H=\dfrac{8{,}31\times273}{0{,}029\times9{,}8}=8{,}0\times10^3\ \mathrm m\).</li><li>\(P=e^{-4167/7980}=0{,}59\ \mathrm{bar}\).</li><li>59 % : il en manque 4 sur 10 à chaque inspiration.</li><li>\({z=H\ln2=5{,}5\ \mathrm{km}}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>5. La partie cachée de l’iceberg</h3>
+<p>La glace a une masse volumique de \({917\ \mathrm{kg\cdot m^{-3}}}\), l’eau de mer de \({1025\ \mathrm{kg\cdot m^{-3}}}\).</p>
+<ol><li>Écris l’équilibre d’un iceberg de volume \(V\) qui flotte.</li><li>Quelle fraction de son volume est sous l’eau ?</li><li>Un glaçon d’eau douce flotte dans un verre d’eau douce plein à ras bord. Il fond. Le verre <span class="co-nowrap">déborde-t-il</span> ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Pour le glaçon, compare la masse d’eau qu’il déplace et sa propre masse.</p></details>
+<details><summary>Correction</summary><ol><li>\({\mu_{\mathrm{glace}}\,V\,g=\mu_{\mathrm{mer}}\,V_{\mathrm{im}}\,g}\).</li><li>\(\dfrac{V_{\mathrm{im}}}{V}=\dfrac{917}{1025}=0{,}89\) : presque 90 %.</li><li>Non. Le glaçon déplace un volume d’eau de même masse que lui. En fondant, il occupe exactement ce volume.</li></ol></details></div></article>
+
+</div>
+
+<div data-course-panel="advanced">
+<h2>Exercices avancés</h2><p class="co-muted">Les mêmes idées, avec plus d’étapes. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>6. Un barrage : la force et l’endroit où elle pousse</h3>
+<p>Un barrage vertical de largeur \({L=100\ \mathrm m}\) retient de l’eau sur \({h=30\ \mathrm m}\). L’autre face est à l’air, à la pression \(P_0\). L’axe \(z\) part du fond et monte. On prend \({g=9{,}8\ \mathrm{m\cdot s^{-2}}}\).</p>
+<ol><li>Écris la pression \(P(z)\) dans l’eau.</li><li>Exprime la force totale exercée par l’eau et par l’air sur le barrage. <span class="co-nowrap">Calcule-la</span>.</li><li>Calcule le moment de cette force par rapport au pied du barrage (l’axe horizontal en \({z=0}\)).</li><li>À quelle hauteur \(z_c\) <span class="co-nowrap">faudrait-il</span> appliquer la force totale pour obtenir le même moment ?</li><li>Pourquoi un barrage <span class="co-nowrap">est-il</span> plus épais en bas ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Une bande à l’altitude \(z\) subit \({dF=\mu g(h-z)L\,dz}\), et son moment vaut \(z\,dF\).</p></details>
+<details><summary>Correction</summary><ol><li>\({P(z)=P_0+\mu g(h-z)}\).</li><li>\(F=\displaystyle\int_0^h\mu g(h-z)L\,dz=\frac12\mu gLh^2=4{,}4\times10^8\ \mathrm N\).</li><li>\(\mathcal M=\displaystyle\int_0^hz\,\mu g(h-z)L\,dz=\mu gL\left(\frac{h^3}{2}-\frac{h^3}{3}\right)\), donc \({\mathcal M=\dfrac16\,\mu gLh^3}\).</li><li>\({z_c=\dfrac{\mathcal M}{F}=\dfrac h3=10\ \mathrm m}\).</li><li>La pression y est la plus forte : la force s’applique au tiers inférieur.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>7. Une atmosphère qui se refroidit</h3>
+<p>On suppose maintenant \({T(z)=T_0-az}\), avec \({T_0=288\ \mathrm K}\) et \({a=6{,}5\ \mathrm{K\cdot km^{-1}}}\). L’air est un gaz parfait, avec \({M=29\ \mathrm{g\cdot mol^{-1}}}\) et \({g=9{,}8\ \mathrm{m\cdot s^{-2}}}\).</p>
+<ol><li>Écris l’équation différentielle vérifiée par \(P(z)\).</li><li>Montre que\[P=P_0\left(1-\frac{az}{T_0}\right)^{\beta}\]avec \({\beta=\dfrac{Mg}{Ra}}\). Calcule \(\beta\).</li><li>Calcule \(P/P_0\) en haut du Toubkal (4167 m).</li><li>Compare avec le modèle isotherme à 288 K. Pourquoi l’écart <span class="co-nowrap">a-t-il</span> ce signe ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Sépare les variables : \(\dfrac{dP}{P}=-\dfrac{Mg}{R}\,\dfrac{dz}{T_0-az}\).</p></details>
+<details><summary>Correction</summary><ol><li>\(\dfrac{dP}{dz}=-\dfrac{Mg}{R\,(T_0-az)}\,P\).</li><li>On intègre : \({\ln\dfrac{P}{P_0}=\dfrac{Mg}{Ra}\,\ln\dfrac{T_0-az}{T_0}}\). Avec \({a=6{,}5\times10^{-3}\ \mathrm{K\cdot m^{-1}}}\), \({\beta=5{,}3}\).</li><li>\({1-\dfrac{az}{T_0}=0{,}906}\), donc \(\dfrac{P}{P_0}=0{,}906^{5{,}26}=0{,}595\).</li><li>Isotherme : \({e^{-Mgz/RT_0}=0{,}610}\). L’air plus froid est plus dense : la pression y diminue plus vite.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>8. Mesurer la constante de Boltzmann au microscope</h3>
+<p>En 1908, Jean Perrin observe de petits grains de résine dans l’eau à 20 °C. Ce sont des sphères de rayon \({a=0{,}212\ \mathrm{\mu m}}\) et de masse volumique \({1{,}21\times10^3\ \mathrm{kg\cdot m^{-3}}}\). À l’équilibre, le nombre de grains par unité de volume est divisé par 2 quand on monte de \(30\ \mathrm{\mu m}\). On prend \({g=9{,}8\ \mathrm{m\cdot s^{-2}}}\).</p>
+<ol><li>Quelles forces agissent sur un grain, en dehors des chocs des molécules ? Écris leur somme.</li><li><span class="co-nowrap">Déduis-en</span> l’énergie potentielle \(E_p(z)\) d’un grain.</li><li>Écris la densité de grains \(n^*(z)\).</li><li>Exprime \(k_B\) en fonction de la hauteur \(h_{1/2}\) où \(n^*\) est divisée par 2, puis <span class="co-nowrap">calcule-la</span>.</li><li><span class="co-nowrap">Déduis-en</span> une valeur de \(\mathcal N_A\). Conclus.</li></ol></div>
+<div><details><summary>Indice</summary><p>N’oublie pas la poussée d’Archimède : elle réduit la masse apparente à \({\frac43\pi a^3(\mu_g-\mu_e)}\).</p></details>
+<details><summary>Correction</summary><ol><li>Le poids et la poussée d’Archimède. Leur somme vaut \({-m'g\,\vec u_z}\), avec \(m'=\frac43\pi a^3(\mu_g-\mu_e)=8{,}4\times10^{-18}\ \mathrm{kg}\).</li><li>\({E_p=m'gz}\), nulle en \({z=0}\).</li><li>\(n^*(z)=n_0^*\,e^{-m'gz/k_BT}\).</li><li>\({\dfrac{m'g\,h_{1/2}}{k_BT}=\ln2}\), donc \(k_B=\dfrac{m'g\,h_{1/2}}{T\ln2}=1{,}2\times10^{-23}\ \mathrm{J\cdot K^{-1}}\).</li><li>\(\mathcal N_A=\dfrac{R}{k_B}=6{,}9\times10^{23}\ \mathrm{mol^{-1}}\). L’ordre de grandeur est le bon : on a compté les molécules sans les voir.</li></ol></details></div></article>
+
+</div>

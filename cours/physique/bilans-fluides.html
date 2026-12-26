@@ -1,0 +1,202 @@
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<!-- Bilans dynamiques et thermodynamiques. PSI, programme officiel de physique, partie 1.4.
+     Texte, formules en LaTeX entre \( \) ou \[ \], figures en SVG. Le reste est fait par /course.js. -->
+<div data-course-panel="course">
+<p data-course-lead>Une éolienne, un réacteur d’avion, une lance à incendie : le fluide ne fait que passer. Comment écrire les lois de Newton pour quelque chose qui n’est jamais le même ? Avec une seule astuce, toujours la même. Si tu la maîtrises, tu maîtrises ce chapitre.</p>
+
+<section data-title="1. L'astuce">
+<div>
+<h2>1. Du système ouvert au système fermé</h2>
+<p>La machine est un <b>système ouvert</b>, délimité par une surface de contrôle fixe : le fluide y entre et en sort. Mais les lois de la physique parlent de <b>systèmes fermés</b>. On en fabrique donc un :</p>
+<div class="co-fig"><svg viewBox="0 0 420 330" role="img" aria-label="Le même système fermé à l’instant t et à l’instant t plus dt"><text class="sm" x="20" y="22" font-weight="700">à l’instant t</text><path d="M20 70H130Q150 42 210 42T290 70H400V102H290Q270 130 210 130T130 102H20Z" fill="none" style="fill:#EEF1F7;stroke:none"/><path d="M92 70H130Q150 42 210 42T290 70H290V102H290Q270 130 210 130T130 102H92Z" fill="none" style="fill:#DCD0F5;stroke:none"/><path class="w" d="M20 70H130Q150 42 210 42T290 70H400M20 102H130Q150 130 210 130T290 102H400"/><path class="dash" d="M130 60V112M290 60V112"/><text class="sm" x="210" y="92" text-anchor="middle" font-weight="700">machine</text><text class="it vt" x="98" y="92" font-size="18">δm<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan></text><path class="w" d="M28 86L72 86" style="stroke-width:2.2"/><path class="w" d="M-6 9L0 0L6 9" transform="translate(72 86) rotate(90)" style="stroke-width:2.2"/><path class="w" d="M350 86L394 86" style="stroke-width:2.2"/><path class="w" d="M-6 9L0 0L6 9" transform="translate(394 86) rotate(90)" style="stroke-width:2.2"/><text class="sm" x="20" y="182" font-weight="700">à l’instant t + dt</text><path d="M20 230H130Q150 202 210 202T290 230H400V262H290Q270 290 210 290T130 262H20Z" fill="none" style="fill:#EEF1F7;stroke:none"/><path d="M130 230H130Q150 202 210 202T290 230H336V262H290Q270 290 210 290T130 262H130Z" fill="none" style="fill:#DCD0F5;stroke:none"/><path class="w" d="M20 230H130Q150 202 210 202T290 230H400M20 262H130Q150 290 210 290T290 262H400"/><path class="dash" d="M130 220V272M290 220V272"/><text class="sm" x="210" y="252" text-anchor="middle" font-weight="700">machine</text><text class="it vt" x="298" y="252" font-size="18">δm<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">2</tspan></text><path class="w" d="M28 246L72 246" style="stroke-width:2.2"/><path class="w" d="M-6 9L0 0L6 9" transform="translate(72 246) rotate(90)" style="stroke-width:2.2"/><path class="w" d="M350 246L394 246" style="stroke-width:2.2"/><path class="w" d="M-6 9L0 0L6 9" transform="translate(394 246) rotate(90)" style="stroke-width:2.2"/></svg></div>
+<ul><li>À l’instant \(t\) : le fluide dans la machine, <b>plus</b> la masse \(\delta m_1\) qui va entrer pendant \(dt\).</li><li>À l’instant \({t+dt}\) : le fluide dans la machine, <b>plus</b> la masse \(\delta m_2\) qui vient de sortir.</li></ul>
+<p>C’est la même matière. En régime <b>permanent</b>, le contenu de la machine ne change pas, et \({\delta m_1=\delta m_2=D_m\,dt}\). Pour toute grandeur extensive \(X\), de valeur massique \(x\) :</p>
+<div class="co-key">\[\frac{dX}{dt}=D_m\,(x_{\text{sortie}}-x_{\text{entrée}})\]</div>
+<p>Tout le chapitre est là. Remplace \(X\) par la quantité de mouvement, l’énergie ou l’entropie.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Les jurys le demandent souvent : <b>définis le système fermé</b> et dis « régime permanent », avec un schéma aux deux instants.</div><div><b>Hors programme</b>Les théorèmes généraux d’Euler et de Reynolds. On refait toujours le bilan.</div></aside>
+</section>
+
+<section data-title="2. Bernoulli">
+<div>
+<h2>2. La relation de Bernoulli</h2>
+<p>Le long d’une ligne de courant :</p>
+<div class="co-key">\[P+\frac12\rho v^2+\rho gz=\text{constante}\]</div>
+<p>Il faut <b>quatre</b> conditions : écoulement <b>parfait</b>, <b>stationnaire</b>, <b>incompressible</b> et <b>homogène</b>, dans un référentiel galiléen. Si l’écoulement est aussi <b>irrotationnel</b>, la constante est la même dans tout le fluide.</p>
+<details><summary>Voir la démonstration</summary><p>Un tube de courant fin, entre les sections 1 et 2. On suit la masse \({\delta m=\rho\,\delta V}\) qui entre et qui sort pendant \(dt\).</p><p>Variation d’énergie mécanique : \(\delta m\left(\dfrac{v_2^2-v_1^2}{2}+g(z_2-z_1)\right)\).</p><p>Travail des forces de pression : \({P_1\,\delta V-P_2\,\delta V}\). Écoulement parfait et incompressible : les forces intérieures ne travaillent pas.</p><p>On égalise et on divise par \(\delta V\).</p></details>
+<p>C’est une conservation de l’énergie. Là où le fluide va <b>vite</b>, la pression est <b>basse</b>.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Cite les hypothèses avant la formule. Un point facile, souvent perdu.</div><div><b>Au repos</b>\({v=0}\) : on retrouve la statique des fluides.</div></aside>
+</section>
+
+<section data-title="3. Trois usages">
+<div>
+<h2>3. Trois applications à savoir refaire</h2>
+<h3>Le trou dans le réservoir</h3>
+<p>Surface libre et jet sont à \(P_0\). La surface descend si lentement que sa vitesse est négligeable. Le jet sort à :</p>
+<div class="co-key">\[v=\sqrt{2gh}\]</div>
+<p>C’est la formule de <b>Torricelli</b> : la même vitesse qu’une chute libre de hauteur \(h\).</p>
+<h3>L’effet Venturi</h3>
+<div class="co-fig"><svg viewBox="0 0 420 230" role="img" aria-label="Tuyau de Venturi : la pression baisse dans l’étranglement"><path d="M20 120H110Q150 120 170 138H250Q270 120 310 120H400V200H310Q270 200 250 182H170Q150 200 110 200H20Z" fill="none" style="fill:#DCE6FB;stroke:none"/><path class="w" d="M20 120H62M78 120H110Q150 120 170 138H202M218 138H250Q270 120 310 120H400M20 200H110Q150 200 170 182H250Q270 200 310 200H400"/><path d="M62 52h16V124h-16Z" fill="none" style="fill:#DCE6FB;stroke:none"/><path class="w" d="M62 30V120M78 30V120"/><path class="v" d="M62 52h16"/><path d="M202 100h16V142h-16Z" fill="none" style="fill:#DCE6FB;stroke:none"/><path class="w" d="M202 30V138M218 30V138"/><path class="v" d="M202 100h16"/><path class="v" d="M26 160L62 160" style="stroke:#2451C6;stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(62 160) rotate(90)" style="stroke:#2451C6;stroke-width:2.6"/><path class="v" d="M186 152L246 152" style="stroke:#2451C6;stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(246 152) rotate(90)" style="stroke:#2451C6;stroke-width:2.6"/><text class="it" x="74" y="184" font-size="20">S<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan></text><text class="it" x="200" y="174" font-size="16">S<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">2</tspan></text><text class="it" x="88" y="62" font-size="20">P<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan></text><text class="it vt" x="228" y="110" font-size="20">P<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">2</tspan></text></svg></div>
+<p>Dans l’étranglement, la section diminue, donc la vitesse augmente, donc la pression <b>baisse</b>. On mesure \({P_1-P_2}\), on en tire le débit : c’est un <b>débitmètre</b>.</p>
+<div class="co-key">\[v_1=\sqrt{\frac{2(P_1-P_2)}{\rho\left[(S_1/S_2)^2-1\right]}}\]</div>
+<h3>Le tube de Pitot</h3>
+<p>Il mesure la vitesse d’un avion. En A, face à l’écoulement, le fluide est arrêté : la pression monte. En B, sur le côté, la vitesse est celle de l’écoulement :</p>
+<div class="co-fig"><svg viewBox="0 0 420 210" role="img" aria-label="Tube de Pitot : point d’arrêt A à l’avant, prise de pression B sur le côté"><path class="v" d="M14 24H400" style="stroke:#2451C6;stroke-width:1.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(60 24) rotate(90)" style="stroke:#2451C6;stroke-width:1.6"/><path class="v" d="M14 60H400" style="stroke:#2451C6;stroke-width:1.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(60 60) rotate(90)" style="stroke:#2451C6;stroke-width:1.6"/><path class="v" d="M14 150H400" style="stroke:#2451C6;stroke-width:1.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(60 150) rotate(90)" style="stroke:#2451C6;stroke-width:1.6"/><path class="v" d="M14 186H400" style="stroke:#2451C6;stroke-width:1.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(60 186) rotate(90)" style="stroke:#2451C6;stroke-width:1.6"/><path class="v" d="M14 105H112" style="stroke:#2451C6;stroke-width:1.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(60 105) rotate(90)" style="stroke:#2451C6;stroke-width:1.6"/><path d="M400 78H140Q114 82 114 105Q114 128 140 132H400" fill="#fff" stroke="#121E35" stroke-width="2.4"/><path class="w" d="M118 105H396"/><circle cx="114" cy="105" r="6" fill="var(--tone)"/><circle cx="262" cy="78" r="6" fill="var(--tone)"/><text class="it vt" x="90" y="134" font-size="20">A</text><text class="it vt" x="254" y="48" font-size="20">B</text><text class="it" x="20" y="94" font-size="20" style="fill:#2451C6">v</text><path d="M20 79.6h12.4m-4 -3l4 3l-4 3" fill="none" style="stroke:#2451C6;stroke-width:1.4"/><text class="sm" x="276" y="126" font-weight="700">P</text><text class="sm" x="287" y="130" font-weight="700" style="font-size:11px">A</text><text class="sm" x="276" y="98" font-weight="700">P</text><text class="sm" x="287" y="102" font-weight="700" style="font-size:11px">B</text></svg></div>
+<div class="co-key">\[v=\sqrt{\frac{2(P_A-P_B)}{\rho}}\]</div>
+</div>
+<aside><div><b>Le trou se vide</b>\(h\) diminue, donc ce n’est pas vraiment stationnaire. On l’accepte si le trou est bien plus petit que la surface : <span class="co-nowrap">dis-le</span>.</div><div><b>Pour l’air</b>Incompressible tant que \(v\) reste bien en dessous de 340 <span class="co-nowrap">m/s</span>.</div></aside>
+</section>
+
+<section data-title="4. Avec une machine">
+<div>
+<h2>4. Quand il y a une pompe ou des pertes</h2>
+<p>Une pompe ajoute de l’énergie, la viscosité en prend. Par kilogramme de fluide :</p>
+<div class="co-key">\[\left[\frac P\rho+\frac{v^2}{2}+gz\right]_1^2=w_u-w_{\text{pertes}}\]</div>
+<p>\(w_u\) est le <b>travail utile massique</b> reçu : positif pour une pompe, négatif pour une turbine. La puissance est :</p>
+<div class="co-key">\[\mathcal P_u=D_m\,w_u\]</div>
+</div>
+<aside><div><b>Une turbine idéale</b>Barrage de hauteur \(h\) : \({\mathcal P=\rho\,g\,h\,D_v}\).</div><div><b>Sans machine ni perte</b>On retrouve Bernoulli.</div></aside>
+</section>
+
+<section data-title="5. Quantité de mouvement">
+<div>
+<h2>5. Le bilan de quantité de mouvement</h2>
+<div class="co-key">\[\sum\vec F_{\mathrm{ext}}=D_m\,(\vec v_2-\vec v_1)\]</div>
+<p>\(\sum\vec F_{\mathrm{ext}}\) contient tout ce qui agit sur le système fermé : la paroi, la pression aux deux bouts, le poids.</p>
+<p>Pour un coude, la <b>force du fluide sur le tuyau</b> est l’opposé de la force du tuyau sur le fluide.</p>
+<div class="co-fig"><svg viewBox="0 0 360 280" style="max-width:330px" role="img" aria-label="Coude à angle droit : l’eau entre horizontalement et sort vers le haut, la force pousse vers l’extérieur"><path d="M30 150H170Q200 150 200 120V30H262V130Q262 212 180 212H30Z" fill="none" style="fill:#DCE6FB;stroke:none"/><path class="w" d="M30 150H170Q200 150 200 120V30M30 212H180Q262 212 262 130V30"/><path class="w" d="M40 181L100 181" style="stroke-width:2.2"/><path class="w" d="M-6 9L0 0L6 9" transform="translate(100 181) rotate(90)" style="stroke-width:2.2"/><text class="it" x="60" y="170" font-size="20">v<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan></text><path d="M60 155.6h12.4m-4 -3l4 3l-4 3" fill="none" style="stroke:#121E35;stroke-width:1.4"/><path class="w" d="M231 96L231 40" style="stroke-width:2.2"/><path class="w" d="M-6 9L0 0L6 9" transform="translate(231 40) rotate(0)" style="stroke-width:2.2"/><text class="it" x="238" y="78" font-size="20">v<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">2</tspan></text><path d="M238 63.6h12.4m-4 -3l4 3l-4 3" fill="none" style="stroke:#121E35;stroke-width:1.4"/><path class="v" d="M240 190L300 250" style="stroke-width:3.4"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(300 250) rotate(135)" style="stroke-width:3.4"/><text class="it vt" x="306" y="246" font-size="20">F</text><path d="M306 226h12.4m-4 -3l4 3l-4 3" fill="none" style="stroke:var(--tone);stroke-width:1.4"/><path class="ax" d="M56 262V222"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(56 220) rotate(0)"/><path class="ax" d="M56 262H98"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(100 262) rotate(90)"/><text class="it" x="36" y="236" font-size="17">y</text><text class="it" x="104" y="268" font-size="17">x</text></svg></div>
+<h3>L’astuce de la pression atmosphérique</h3>
+<p>L’air pousse aussi l’extérieur du tuyau. Comme \(P_0\) uniforme sur une surface fermée ne donne aucune force, remplace partout \(P\) par \({P-P_0}\) : tu trouves directement la force totale sur le tuyau, air compris.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>C’est une équation de <b>vecteurs</b>. Projette. Dans un coude, la vitesse garde sa valeur, mais \({\vec v_2-\vec v_1}\) n’est pas nul.</div><div><b class="is-trap">Piège</b>Pas de Bernoulli s’il y a une hélice, un choc ou un mélange. Le bilan de quantité de mouvement, lui, marche toujours.</div></aside>
+</section>
+
+<section data-title="6. Moment cinétique">
+<div>
+<h2>6. Le bilan de moment cinétique</h2>
+<p>Pour une turbine qui tourne autour d’un axe, on fait le même raisonnement avec \(L_\Delta\) :</p>
+<div class="co-key">\[\Gamma=D_m\,\left(r_2v_{\theta2}-r_1v_{\theta1}\right)\]</div>
+<p>\(\Gamma\) est le couple exercé <b>sur le fluide</b>, et \(v_\theta\) la composante de la vitesse qui tourne autour de l’axe. Le fluide exerce \({-\Gamma}\) sur la roue, et lui donne la puissance \({-\Gamma\omega}\).</p>
+</div>
+<aside><div><b>À comprendre</b>Une turbine prend de l’énergie en <b>redressant</b> l’écoulement : l’eau arrive en tournant et sort sans tourner.</div></aside>
+</section>
+
+<section data-title="7. Énergie, entropie">
+<div>
+<h2>7. Les bilans d’énergie et d’entropie</h2>
+<p>Tu connais déjà les deux principes pour un fluide en écoulement permanent :</p>
+<div class="co-key">\[D_m\left(\Delta h+\Delta e_c+g\,\Delta z\right)=\mathcal P_u+\mathcal P_{\mathrm{th}}\]</div>
+<div class="co-key">\[D_m\,\Delta s=\sum\frac{\mathcal P_{\mathrm{th}}}{T_{\mathrm{ext}}}+\dot S_{\text{créée}}\]\[\dot S_{\text{créée}}\ge0\]</div>
+<p>C’est la version « puissance » du premier et du deuxième principe des machines. \(\dot S_{\text{créée}}\) mesure ce que la machine gaspille.</p>
+</div>
+<aside><div><b>Bernoulli ou premier principe ?</b>Bernoulli : fluide incompressible et parfait. Premier principe : toujours vrai, même pour un gaz qu’on brûle.</div></aside>
+</section>
+
+<section data-title="8. L'éolienne">
+<div>
+<h2>8. L’éolienne et la limite de Betz</h2>
+<p>Le vent arrive à \(v_1\) et repart à \(v_2&lt;v_1\). Il traverse les pales à la vitesse \(v\). Loin devant et loin derrière, la pression est \(P_0\).</p>
+<div class="co-fig"><svg viewBox="0 0 420 230" role="img" aria-label="Tube de courant d’une éolienne : le vent ralentit et le tube s’élargit"><path d="M20 84Q130 80 210 56T400 34V196Q290 194 210 174T20 146Z" fill="none" style="fill:#DCE6FB;stroke:none"/><path class="w" d="M20 84Q130 80 210 56T400 34M20 146Q130 150 210 174T400 196"/><path d="M210 115Q200 86 210 52Q220 86 210 115Q200 144 210 178Q220 144 210 115Z" fill="var(--tone)"/><circle cx="210" cy="115" r="6" fill="#121E35"/><path class="dash" d="M210 115V226"/><path class="v" d="M26 115L106 115" style="stroke:#2451C6;stroke-width:3"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(106 115) rotate(90)" style="stroke:#2451C6;stroke-width:3"/><path class="v" d="M232 115L284 115" style="stroke:#2451C6;stroke-width:3"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(284 115) rotate(90)" style="stroke:#2451C6;stroke-width:3"/><path class="v" d="M350 115L382 115" style="stroke:#2451C6;stroke-width:3"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(382 115) rotate(90)" style="stroke:#2451C6;stroke-width:3"/><text class="it" x="50" y="104" font-size="20" style="fill:#2451C6">v<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan></text><text class="it" x="248" y="104" font-size="20" style="fill:#2451C6">v</text><text class="it" x="352" y="104" font-size="20" style="fill:#2451C6">v<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">2</tspan></text><text class="it vt" x="222" y="164" font-size="20">S</text></svg></div>
+<ul><li>Quantité de mouvement : la force sur l’air est \({-F}\), avec \({F=D_m(v_1-v_2)}\). Elle s’applique à l’endroit des pales, donc \({\mathcal P=F\,v}\).</li><li>Énergie cinétique : \(\mathcal P=\tfrac12D_m\left(v_1^2-v_2^2\right)\).</li></ul>
+<p>On compare les deux : \({v=\dfrac{v_1+v_2}{2}}\). Avec \({D_m=\rho Sv}\) et \({x=v_2/v_1}\) :</p>
+<div class="co-key">\[\mathcal P=\frac12\rho Sv_1^3\times\frac{(1+x)(1-x^2)}{2}\]</div>
+<div class="co-fig co-lab" data-lab="betz">
+<div class="co-row"><label for="coBetz"><b>Vent restant \(v_2/v_1\) :</b></label><output for="coBetz"></output></div>
+<div class="co-row"><input id="coBetz" type="range" min="0" max="10" step="1" value="6"></div>
+<div><svg data-plot="stream" viewBox="0 0 420 300" role="img" aria-label="Tube d’air qui s’élargit en traversant l’éolienne"></svg><p>L’air qui traverse les pales</p></div>
+<div><svg data-plot="power" viewBox="0 0 300 300" role="img" aria-label="Puissance récupérée en fonction du rapport des vitesses"></svg><p>La part de la puissance du vent récupérée</p></div>
+<div class="co-row is-picks"><button type="button" data-q="0">0</button><button type="button" data-q="3">1/3</button><button type="button" data-q="8">0,8</button></div>
+</div>
+<p>Trop freiner le vent, c’est le faire passer à côté. Pas assez, c’est le laisser filer. Le maximum est à \({v_2=\dfrac{v_1}{3}}\) :</p>
+<div class="co-key">\[\mathcal P_{\mathrm{max}}=\frac{16}{27}\times\frac12\rho Sv_1^3\]</div>
+<p>Aucune éolienne ne peut prendre plus de <b>59 %</b> de la puissance du vent : c’est la limite de Betz.</p>
+</div>
+<aside><div><b>Le cube</b>Un vent deux fois plus rapide donne <b>huit</b> fois plus de puissance. Voilà pourquoi on choisit des sites comme Tarfaya ou Tanger.</div><div><b>Ordre de grandeur</b>100 m de diamètre, un vent de 10 <span class="co-nowrap">m/s</span> : au plus 2,8 MW.</div></aside>
+</section>
+
+<section data-title="La méthode">
+<div>
+<h2>La méthode d’un bilan</h2>
+<ol><li><b>La surface de contrôle.</b> <span class="co-nowrap">Dessine-la</span>, avec l’entrée et la sortie.</li><li><b>Le système fermé</b>, à \(t\) et à \({t+dt}\). Écris « régime permanent ».</li><li><b>La grandeur.</b> Une force ? Quantité de mouvement. Un couple ? Moment cinétique. Une puissance ? Énergie.</li><li><b>La variation</b> : \({D_m\times(\text{sortie}-\text{entrée})}\).</li><li><b>Les causes</b> : forces extérieures, moments, puissances. Projette.</li></ol>
+</div>
+<aside><div><b>Dans quel ordre ?</b>Conservation du débit, puis Bernoulli pour les pressions, puis quantité de mouvement pour la force.</div><div><b>Si la machine avance</b><span class="co-nowrap">Place-toi</span> dans le référentiel où l’écoulement est permanent : celui de l’avion.</div></aside>
+</section>
+
+</div>
+
+<div data-course-panel="summary">
+<div class="co-bar"><div><h2>La fiche</h2><p>Cache les formules, <span class="co-nowrap">dis-les</span> de tête, puis vérifie.</p></div><button type="button" class="in-button" data-course-hide>Tout cacher</button></div>
+<div class="co-rows">
+<div><div><b>Bilan en régime permanent</b><small>Grandeur extensive \(X\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\dfrac{dX}{dt}=D_m(x_{\text{sortie}}-x_{\text{entrée}})\)</span></button></div>
+<div><div><b>Bernoulli</b><small>Sur une ligne de courant</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({P+\dfrac12\rho v^2+\rho gz=}\) constante</span></button></div>
+<div><div><b>Bernoulli</b><small>Les hypothèses</small></div><button type="button" class="co-formula" aria-pressed="false"><span>Parfait, stationnaire, incompressible, homogène</span></button></div>
+<div><div><b>Torricelli</b><small>Trou à la profondeur \(h\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({v=\sqrt{2gh}}\)</span></button></div>
+<div><div><b>Tube de Pitot</b><small>Point d’arrêt A</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({v=\sqrt{\dfrac{2(P_A-P_B)}{\rho}}}\)</span></button></div>
+<div><div><b>Avec une pompe</b><small>Par kilogramme</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\Delta\left(\dfrac P\rho+\dfrac{v^2}{2}+gz\right)=w_u-w_{\text{pertes}}\)</span></button></div>
+<div><div><b>Quantité de mouvement</b><small>Régime permanent</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\sum\vec F_{\mathrm{ext}}=D_m(\vec v_2-\vec v_1)}\)</span></button></div>
+<div><div><b>Moment cinétique</b><small>Couple sur le fluide</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\Gamma=D_m(r_2v_{\theta2}-r_1v_{\theta1})\)</span></button></div>
+<div><div><b>Premier principe</b><small>En puissance</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({D_m(\Delta h+\Delta e_c+g\Delta z)=\mathcal P_u+\mathcal P_{\mathrm{th}}}\)</span></button></div>
+<div><div><b>Éolienne</b><small>Vitesse aux pales</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({v=\dfrac{v_1+v_2}{2}}\)</span></button></div>
+<div><div><b>Limite de Betz</b><small>Puissance maximale</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\dfrac{16}{27}\times\dfrac12\rho Sv_1^3}\)</span></button></div>
+</div>
+<p class="co-traps"><b>Les 3 pièges.</b> Cite les hypothèses de Bernoulli. Définis toujours le système fermé. La force sur la paroi est l’<b>opposé</b> de la force sur le fluide.</p>
+</div>
+
+<div data-course-panel="easy">
+<h2>Exercices faciles</h2><p class="co-muted">Cherche d’abord seul. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>1. Un trou dans la citerne</h3>
+<p>Une citerne pleine d’eau a un trou de \(1{,}0\ \mathrm{cm^2}\), à 2,0 m sous la surface.</p>
+<ol><li>Écris les hypothèses, puis Bernoulli entre la surface et le trou.</li><li>Calcule la vitesse du jet.</li><li>Calcule le débit.</li><li>Le liquide est de l’huile, sans viscosité. La vitesse <span class="co-nowrap">change-t-elle</span> ?</li></ol></div>
+<div><details><summary>Indice</summary><p>La pression est \(P_0\) à la surface et dans le jet.</p></details>
+<details><summary>Correction</summary><ol><li>Parfait, incompressible, homogène, presque stationnaire : \({P_0+\rho gh=P_0+\tfrac12\rho v^2}\).</li><li>\({v=\sqrt{2gh}=6{,}3\ \mathrm{m\cdot s^{-1}}}\).</li><li>\({6{,}3\times10^{-4}\ \mathrm{m^3\cdot s^{-1}}}\), soit 0,63 litre par seconde.</li><li>Non : \(\rho\) se simplifie.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>2. Un débitmètre</h3>
+<p>De l’eau coule dans un tuyau horizontal de \(10\ \mathrm{cm^2}\), avec un étranglement de \(5{,}0\ \mathrm{cm^2}\). La pression y est plus basse de 6,0 kPa.</p>
+<ol><li>Quel est le lien entre les deux vitesses ?</li><li>Calcule la vitesse dans le tuyau.</li><li>Calcule le débit.</li></ol></div>
+<div><details><summary>Indice</summary><p>\({v_2=2v_1}\), puis Bernoulli.</p></details>
+<details><summary>Correction</summary><ol><li>\({S_1v_1=S_2v_2}\), donc \({v_2=2v_1}\).</li><li>\(P_1-P_2=\tfrac12\rho(4v_1^2-v_1^2)\), donc \(v_1=\sqrt{\dfrac{2\times6000}{3\times1000}}=2{,}0\ \mathrm{m\cdot s^{-1}}\).</li><li>2,0 litres par seconde.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>3. La vitesse de l’avion</h3>
+<p>Le tube de Pitot d’un petit avion mesure une différence de pression de 2,4 kPa. L’air a une masse volumique de \({1{,}2\ \mathrm{kg\cdot m^{-3}}}\).</p>
+<ol><li>Calcule sa vitesse.</li><li><span class="co-nowrap">Peut-on</span> traiter l’air comme incompressible ?</li><li>Du givre bouche l’entrée du tube. Pourquoi <span class="co-nowrap">est-ce</span> dangereux ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Au point d’arrêt, toute l’énergie cinétique devient de la pression.</p></details>
+<details><summary>Correction</summary><ol><li>\(v=\sqrt{\dfrac{2\times2400}{1{,}2}}=63\ \mathrm{m\cdot s^{-1}}\), soit 228 km/h.</li><li>Oui : c’est moins d’un cinquième de la vitesse du son.</li><li>Le pilote lit une vitesse fausse. Il peut aller trop lentement et décrocher.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>4. Remplir le château d’eau</h3>
+<p>Une pompe monte 10 litres d’eau par seconde dans un réservoir ouvert, 20 m plus haut que le puits.</p>
+<ol><li>Quel travail massique <span class="co-nowrap">faut-il</span> au minimum ?</li><li>Quelle puissance ?</li><li>Le rendement de la pompe est de 70 %. Quelle puissance électrique <span class="co-nowrap">faut-il</span> ?</li><li>Quelle énergie pour remplir \(100\ \mathrm{m^3}\) ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Pression \(P_0\) et vitesse presque nulle aux deux surfaces.</p></details>
+<details><summary>Correction</summary><ol><li>\({w_u=gh=196\ \mathrm{J\cdot kg^{-1}}}\).</li><li>\({D_m\,w_u=1{,}96\ \mathrm{kW}}\).</li><li>2,8 kW.</li><li>\(\dfrac{10^5\times196}{0{,}70}=2{,}8\times10^7\ \mathrm J\), soit 7,8 kWh.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>5. La lance à incendie</h3>
+<p>Une lance projette 10 litres d’eau par seconde à \({30\ \mathrm{m\cdot s^{-1}}}\). Dans le gros tuyau, l’eau est presque immobile.</p>
+<ol><li>Définis le système fermé.</li><li>Quelle force <span class="co-nowrap">faut-il</span> exercer sur l’eau ?</li><li>Quelle force reçoit le pompier ? Dans quel sens ?</li><li>Quelle est la section de la sortie ?</li></ol></div>
+<div><details><summary>Indice</summary><p>\({\vec F=D_m(\vec v_2-\vec v_1)}\), avec \({\vec v_1\approx\vec0}\).</p></details>
+<details><summary>Correction</summary><ol><li>L’eau dans la lance et celle qui va entrer pendant \(dt\) ; puis l’eau dans la lance et celle qui vient de sortir.</li><li>\({10\times30=300\ \mathrm N}\), vers l’avant.</li><li>300 N vers l’arrière, le poids de 30 kg. Il faut parfois être deux.</li><li>\({\dfrac{0{,}010}{30}=3{,}3\ \mathrm{cm^2}}\).</li></ol></details></div></article>
+
+</div>
+
+<div data-course-panel="advanced">
+<h2>Exercices avancés</h2><p class="co-muted">Les mêmes idées, avec plus d’étapes. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>6. La force sur un coude</h3>
+<p>De l’eau traverse un coude horizontal à 90°, de section constante \({S=50\ \mathrm{cm^2}}\), avec un débit de 20 litres par seconde. La pression y dépasse la pression atmosphérique de \({2{,}0\times10^5\ \mathrm{Pa}}\).</p>
+<ol><li>Calcule la vitesse. Pourquoi la pression <span class="co-nowrap">est-elle</span> la même à l’entrée et à la sortie ?</li><li>Écris le bilan de quantité de mouvement.</li><li>Calcule chaque composante de la force sur le coude, air extérieur compris.</li><li>Calcule la force totale. Dans quelle direction <span class="co-nowrap">pousse-t-elle</span> ?</li><li>Quelle partie vient de la pression ? Conclus.</li></ol></div>
+<div><details><summary>Indice</summary><p>Entrée selon \({+\vec u_x}\), sortie selon \({+\vec u_y}\). Prends les pressions relatives.</p></details>
+<details><summary>Correction</summary><ol><li>\({v=4{,}0\ \mathrm{m\cdot s^{-1}}}\). Même section, même vitesse, même hauteur : Bernoulli donne la même pression.</li><li>\(D_mv(\vec u_y-\vec u_x)=pS\,\vec u_x-pS\,\vec u_y-\vec F\), avec \(\vec F\) la force sur le coude.</li><li>\(\vec F=(pS+D_mv)(\vec u_x-\vec u_y)\), soit \({1000+80=1080\ \mathrm N}\) sur chaque axe.</li><li>\(1080\sqrt2=1{,}5\times10^3\ \mathrm N\), vers l’extérieur du virage.</li><li>93 %. Voilà pourquoi on bloque les coudes avec du béton, même quand l’eau coule lentement.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>7. Le réacteur d’avion</h3>
+<p>Un avion vole à \({250\ \mathrm{m\cdot s^{-1}}}\). Son réacteur avale 100 kg d’air par seconde et le rejette à \({600\ \mathrm{m\cdot s^{-1}}}\) par rapport à l’avion. On néglige la masse du carburant. La pression est la même devant et derrière.</p>
+<ol><li>Pourquoi se <span class="co-nowrap">place-t-on</span> dans le référentiel de l’avion ?</li><li>Calcule la poussée.</li><li>Calcule la puissance utile, celle qui fait avancer l’avion.</li><li>Calcule la puissance cinétique donnée à l’air. Quel est le rendement propulsif ?</li><li>Le réacteur brûle 1,0 kg de kérosène par seconde (\({43\ \mathrm{MJ\cdot kg^{-1}}}\)). Quel est le rendement global ? Où va le reste ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Dans le référentiel de l’avion, l’air entre à 250 et sort à 600 <span class="co-nowrap">m/s</span>.</p></details>
+<details><summary>Correction</summary><ol><li>L’écoulement y est permanent. Et il est galiléen, car l’avion va tout droit à vitesse constante.</li><li>\({100\times(600-250)=35\ \mathrm{kN}}\).</li><li>\({35\times250=8{,}8\ \mathrm{MW}}\).</li><li>\(\tfrac12\times100\times(600^2-250^2)=14{,}9\ \mathrm{MW}\), donc 59 %. Le reste part dans le jet.</li><li>\({\dfrac{8{,}75}{43}=20\ \%}\). Le reste sort surtout en chaleur, dans les gaz chauds.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>8. Combien de temps pour vider la citerne ?</h3>
+<p>Une citerne cylindrique de section \({S=1{,}0\ \mathrm{m^2}}\) est remplie sur \({H=2{,}0\ \mathrm m}\). On ouvre un trou de section \({s=1{,}0\ \mathrm{cm^2}}\) au fond.</p>
+<ol><li>Pourquoi <span class="co-nowrap">peut-on</span> utiliser la formule de Torricelli à chaque instant ?</li><li>Écris la conservation du volume entre la surface et le trou.</li><li>Montre que \({\dfrac{dh}{dt}=-\dfrac sS\sqrt{2gh}}\).</li><li>Trouve la durée de la vidange. <span class="co-nowrap">Calcule-la</span>.</li><li>Compare à la durée qu’il faudrait si le débit de départ restait le même.</li></ol></div>
+<div><details><summary>Indice</summary><p>Sépare les variables : \(\dfrac{dh}{\sqrt h}\) d’un côté, \(dt\) de l’autre.</p></details>
+<details><summary>Correction</summary><ol><li>\(s\) est 10 000 fois plus petite que \(S\) : le niveau change très lentement, l’écoulement est presque stationnaire.</li><li>\({-S\dfrac{dh}{dt}=s\,v}\).</li><li>On remplace \({v=\sqrt{2gh}}\).</li><li>\({2\sqrt H=\dfrac sS\sqrt{2g}\;T}\), donc \(T=\dfrac Ss\sqrt{\dfrac{2H}{g}}=6{,}4\times10^3\ \mathrm s\), soit 1 h 46.</li><li>\(\dfrac{SH}{s\sqrt{2gH}}=3{,}2\times10^3\ \mathrm s\) : exactement la moitié. La fin est très lente.</li></ol></details></div></article>
+
+</div>

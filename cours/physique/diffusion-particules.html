@@ -1,0 +1,205 @@
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<!-- Diffusion de particules. PSI, programme officiel de physique, partie 7.2.
+     Texte, formules en LaTeX entre \( \) ou \[ \], figures en SVG. Le reste est fait par /course.js. -->
+<div data-course-panel="course">
+<p data-course-lead>Un morceau de sucre au fond d’un café qu’on ne remue pas. Le sucre finira par être partout, mais il faudra des jours. Ce chapitre explique pourquoi. Bonne nouvelle : si tu connais la conduction thermique, tu sais déjà presque tout.</p>
+
+<section data-title="1. Deux façons de bouger">
+<div>
+<h2>1. Diffusion ou convection ?</h2>
+<p>Des particules (molécules, ions, neutrons) peuvent se déplacer de deux façons :</p>
+<ul><li><b>Convection</b> : le fluide bouge et les emporte. Tu remues ton café.</li><li><b>Diffusion</b> : le fluide est immobile. L’agitation thermique suffit à les étaler, des zones <b>concentrées</b> vers les zones <b>pauvres</b>.</li></ul>
+<p>On note \(n(M,t)\) la <b>densité particulaire</b> : le nombre de particules par \(\mathrm{m^3}\).</p>
+<p>La diffusion n’existe que si \(n\) n’est pas uniforme : le système est <b>hors équilibre</b>. Quand \(n\) devient uniforme, elle s’arrête.</p>
+</div>
+<aside><div><b>L’idée</b>Personne ne pousse les molécules vers la zone vide. Elles vont au hasard, partout. Mais il y en a plus à gauche, donc il en part plus de la gauche.</div><div><b>Hors programme</b>Le modèle microscopique (la marche au hasard).</div></aside>
+</section>
+
+<section data-title="2. Le courant">
+<div>
+<h2>2. Compter les particules qui passent</h2>
+<p>Le <b>flux</b> de particules \(\Phi_N\) à travers une surface est le nombre de particules qui la traversent par seconde. En chaque point, on utilise le <b>vecteur densité de courant</b> \(\vec\jmath_N\), en \({\mathrm{m^{-2}\cdot s^{-1}}}\) :</p>
+<div class="co-key">\[\Phi_N=\iint\vec\jmath_N\cdot d\vec S\]</div>
+<p>Pendant \(dt\), il passe \({\delta N=\Phi_N\,dt}\) particules.</p>
+<p>Si on compte en <b>moles</b>, on remplace \(n\) par la concentration \(C\) en \({\mathrm{mol\cdot m^{-3}}}\), et \(\vec\jmath_N\) s’exprime en \({\mathrm{mol\cdot m^{-2}\cdot s^{-1}}}\). Les équations ne changent pas.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>\(1\ \mathrm{mol\cdot L^{-1}}=10^3\ \mathrm{mol\cdot m^{-3}}\). Convertis avant tout calcul.</div></aside>
+</section>
+
+<section data-title="3. La loi de Fick">
+<div>
+<h2>3. La loi de Fick</h2>
+<p>Le courant va des zones riches vers les zones pauvres :</p>
+<div class="co-key">\[\vec\jmath_N=-D\,\overrightarrow{\mathrm{grad}}\,n\]</div>
+<p>\({D>0}\) est le <b>coefficient de diffusion</b>, en \({\mathrm{m^2\cdot s^{-1}}}\). À une dimension : \({j_N=-D\,\dfrac{\partial n}{\partial x}}\). Comme celle de Fourier, c’est une loi phénoménologique.</p>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th>Milieu</th><th>Ordre de grandeur de \(D\)</th></tr></thead><tbody>
+<tr><td>Dans un gaz</td><td>\({10^{-5}\ \mathrm{m^2\cdot s^{-1}}}\)</td></tr>
+<tr><td>Dans un liquide</td><td>\({10^{-9}\ \mathrm{m^2\cdot s^{-1}}}\)</td></tr>
+<tr><td>Dans un solide</td><td>\({10^{-14}\ \mathrm{m^2\cdot s^{-1}}}\) ou beaucoup moins</td></tr>
+</tbody></table></div>
+</div>
+<aside><div><b>Température</b>\(D\) augmente avec \(T\) : les molécules sont plus agitées. Le thé infuse mieux dans l’eau chaude.</div><div><b>Le signe moins</b>Le même que pour Fourier : du plus vers le moins.</div></aside>
+</section>
+
+<section data-title="4. L'équation">
+<div>
+<h2>4. L’équation de la diffusion</h2>
+<p>La démonstration est la copie de celle de la conduction. On compte les particules dans la tranche de surface \(S\) entre \(x\) et \({x+dx}\), pendant \(dt\).</p>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 250" role="img" aria-label="Tranche entre x et x + dx : plus de particules à gauche qu’à droite, le courant va vers la droite"><rect x="60" y="50" width="480" height="120" fill="#F7F8FB"/><rect x="250" y="50" width="90" height="120" style="fill:var(--tone-bg);stroke:var(--tone);stroke-width:2"/><path class="w" d="M60 50H540M60 170H540"/><circle cx="218.3" cy="73.7" r="3" fill="#121E35"/><circle cx="101.6" cy="113.7" r="3" fill="#121E35"/><circle cx="269.2" cy="65.3" r="3" fill="#121E35"/><circle cx="265" cy="144" r="3" fill="#121E35"/><circle cx="89.6" cy="147.3" r="3" fill="#121E35"/><circle cx="134.9" cy="70.3" r="3" fill="#121E35"/><circle cx="97.1" cy="64.2" r="3" fill="#121E35"/><circle cx="436.6" cy="130.7" r="3" fill="#121E35"/><circle cx="122.8" cy="101.5" r="3" fill="#121E35"/><circle cx="138.5" cy="108.9" r="3" fill="#121E35"/><circle cx="78.5" cy="106" r="3" fill="#121E35"/><circle cx="122.3" cy="64.1" r="3" fill="#121E35"/><circle cx="128" cy="83.8" r="3" fill="#121E35"/><circle cx="189.9" cy="58.4" r="3" fill="#121E35"/><circle cx="362.3" cy="64.5" r="3" fill="#121E35"/><circle cx="164.9" cy="74.9" r="3" fill="#121E35"/><circle cx="115.1" cy="95.8" r="3" fill="#121E35"/><circle cx="473.7" cy="121.9" r="3" fill="#121E35"/><circle cx="452.6" cy="74.8" r="3" fill="#121E35"/><circle cx="81" cy="87.1" r="3" fill="#121E35"/><circle cx="237.2" cy="80.9" r="3" fill="#121E35"/><circle cx="371" cy="141.2" r="3" fill="#121E35"/><circle cx="322.6" cy="71.6" r="3" fill="#121E35"/><circle cx="203.9" cy="83" r="3" fill="#121E35"/><circle cx="338.7" cy="152" r="3" fill="#121E35"/><circle cx="310.9" cy="59.9" r="3" fill="#121E35"/><circle cx="153" cy="58.4" r="3" fill="#121E35"/><circle cx="148" cy="107.2" r="3" fill="#121E35"/><circle cx="325.7" cy="139.6" r="3" fill="#121E35"/><circle cx="328" cy="83.8" r="3" fill="#121E35"/><circle cx="101.7" cy="83" r="3" fill="#121E35"/><circle cx="139.7" cy="132.5" r="3" fill="#121E35"/><circle cx="169.9" cy="157.1" r="3" fill="#121E35"/><circle cx="116.6" cy="85.6" r="3" fill="#121E35"/><circle cx="429.5" cy="86.1" r="3" fill="#121E35"/><circle cx="332.8" cy="130.8" r="3" fill="#121E35"/><circle cx="94.7" cy="129.6" r="3" fill="#121E35"/><circle cx="101.6" cy="155.6" r="3" fill="#121E35"/><circle cx="192.3" cy="71.4" r="3" fill="#121E35"/><circle cx="178.6" cy="69.4" r="3" fill="#121E35"/><circle cx="91.4" cy="79" r="3" fill="#121E35"/><circle cx="209.5" cy="137" r="3" fill="#121E35"/><circle cx="300" cy="76.5" r="3" fill="#121E35"/><circle cx="288.3" cy="155.2" r="3" fill="#121E35"/><circle cx="387.1" cy="160.2" r="3" fill="#121E35"/><circle cx="281.2" cy="74.4" r="3" fill="#121E35"/><circle cx="87.3" cy="60.3" r="3" fill="#121E35"/><circle cx="384.9" cy="130.1" r="3" fill="#121E35"/><circle cx="82.5" cy="71.8" r="3" fill="#121E35"/><circle cx="116.7" cy="144.9" r="3" fill="#121E35"/><circle cx="521.9" cy="155.4" r="3" fill="#121E35"/><circle cx="276.5" cy="85.9" r="3" fill="#121E35"/><circle cx="129.5" cy="143.3" r="3" fill="#121E35"/><circle cx="484.5" cy="108.6" r="3" fill="#121E35"/><circle cx="208.1" cy="72.6" r="3" fill="#121E35"/><circle cx="214.7" cy="145.4" r="3" fill="#121E35"/><circle cx="416.3" cy="145.3" r="3" fill="#121E35"/><circle cx="266.6" cy="86.6" r="3" fill="#121E35"/><circle cx="367" cy="87.8" r="3" fill="#121E35"/><circle cx="145.6" cy="74.8" r="3" fill="#121E35"/><circle cx="226.7" cy="67.5" r="3" fill="#121E35"/><circle cx="126.4" cy="110.4" r="3" fill="#121E35"/><circle cx="68.1" cy="98.7" r="3" fill="#121E35"/><circle cx="346.9" cy="59.1" r="3" fill="#121E35"/><circle cx="182.6" cy="157.9" r="3" fill="#121E35"/><circle cx="210.6" cy="60.3" r="3" fill="#121E35"/><circle cx="377.7" cy="154.2" r="3" fill="#121E35"/><circle cx="175.1" cy="81" r="3" fill="#121E35"/><circle cx="204.8" cy="157" r="3" fill="#121E35"/><circle cx="154.9" cy="81.2" r="3" fill="#121E35"/><circle cx="231.1" cy="157.4" r="3" fill="#121E35"/><circle cx="90.9" cy="107.2" r="3" fill="#121E35"/><circle cx="444.7" cy="137.7" r="3" fill="#121E35"/><circle cx="214.8" cy="86.7" r="3" fill="#121E35"/><circle cx="247.3" cy="84.1" r="3" fill="#121E35"/><circle cx="107" cy="68" r="3" fill="#121E35"/><circle cx="139.1" cy="150" r="3" fill="#121E35"/><circle cx="428.9" cy="156.4" r="3" fill="#121E35"/><circle cx="382.7" cy="77.3" r="3" fill="#121E35"/><circle cx="162.4" cy="140.7" r="3" fill="#121E35"/><circle cx="74.9" cy="115.4" r="3" fill="#121E35"/><circle cx="87.1" cy="116.5" r="3" fill="#121E35"/><circle cx="106.2" cy="134.3" r="3" fill="#121E35"/><circle cx="243.3" cy="156.9" r="3" fill="#121E35"/><circle cx="98.4" cy="94.5" r="3" fill="#121E35"/><circle cx="302.8" cy="91.2" r="3" fill="#121E35"/><circle cx="116.5" cy="161.3" r="3" fill="#121E35"/><circle cx="250.9" cy="141" r="3" fill="#121E35"/><circle cx="68.8" cy="61.5" r="3" fill="#121E35"/><circle cx="371" cy="60.3" r="3" fill="#121E35"/><circle cx="130.5" cy="155.4" r="3" fill="#121E35"/><circle cx="323.6" cy="155.9" r="3" fill="#121E35"/><circle cx="70.9" cy="145.8" r="3" fill="#121E35"/><circle cx="283.9" cy="135.1" r="3" fill="#121E35"/><circle cx="365.9" cy="158.4" r="3" fill="#121E35"/><path class="v" d="M160 110L246 110" style="stroke-width:3"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(246 110) rotate(90)" style="stroke-width:3"/><path class="v" d="M344 110L430 110" style="stroke-width:3"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(430 110) rotate(90)" style="stroke-width:3"/><text class="it vt" x="196" y="36" font-size="20" text-anchor="middle">j<tspan font-size="70%" dy="5">N</tspan><tspan dy="-5" font-style="normal" font-family="KaTeX_Main">(</tspan>x<tspan font-style="normal" font-family="KaTeX_Main">)</tspan></text><text class="it vt" x="400" y="36" font-size="20" text-anchor="middle">j<tspan font-size="70%" dy="5">N</tspan><tspan dy="-5" font-style="normal" font-family="KaTeX_Main">(</tspan>x<tspan font-style="normal" font-family="KaTeX_Main">+</tspan>dx<tspan font-style="normal" font-family="KaTeX_Main">)</tspan></text><path class="ax" d="M60 196H556"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(558 196) rotate(90)"/><text class="it" x="556" y="230" font-size="20">x</text><text class="it" x="250" y="230" font-size="20" text-anchor="middle">x</text><text class="it" x="346" y="230" font-size="20" text-anchor="middle">x<tspan font-style="normal" font-family="KaTeX_Main">+</tspan>dx</text><path class="dash" d="M250 170V200M340 170V200"/></svg></div>
+<ol><li><b>Variation du nombre de particules</b> : \(\dfrac{\partial n}{\partial t}\,S\,dx\,dt\).</li><li><b>Ce qui entre moins ce qui sort</b> :\[\left[j_N(x)-j_N(x+dx)\right]S\,dt=-\frac{\partial j_N}{\partial x}\,S\,dx\,dt\]</li><li><b>Création</b> éventuelle : \(\sigma\,S\,dx\,dt\), avec \(\sigma\) le nombre de particules créées par unité de volume et de temps. Négatif si elles sont absorbées.</li><li><b>Bilan</b>, simplifié par \(S\,dx\,dt\) :\[\frac{\partial n}{\partial t}=-\frac{\partial j_N}{\partial x}+\sigma\]</li><li><b>Fick</b> remplace \(j_N\).</li></ol>
+<div class="co-key">\[\frac{\partial n}{\partial t}=D\,\frac{\partial^2n}{\partial x^2}+\sigma\]</div>
+<p>En trois dimensions, on admet : \({\dfrac{\partial n}{\partial t}=D\,\Delta n+\sigma}\).</p>
+</div>
+<aside><div><b>Irréversible</b>Il y a une dérivée première en temps et une dérivée seconde en espace. Change \(t\) en \({-t}\) : l’équation change. L’encre ne se rassemble jamais toute seule.</div><div><b class="is-trap">Piège</b>Aucune méthode de résolution n’est au programme. Si on te donne une solution, <b><span class="co-nowrap">vérifie-la</span></b> en la remplaçant dans l’équation.</div></aside>
+</section>
+
+<section data-title="5. Le temps">
+<div>
+<h2>5. La diffusion est lente</h2>
+<p>Même analyse dimensionnelle que pour la chaleur :</p>
+<div class="co-key">\[\tau\sim\frac{L^2}{D}\]\[L\sim\sqrt{D\tau}\]</div>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th>Distance</th><th>Dans l’air</th><th>Dans l’eau</th></tr></thead><tbody>
+<tr><td>\(1\ \mathrm{\mu m}\)</td><td>0,1 µs</td><td>1 ms</td></tr>
+<tr><td>1 mm</td><td>0,1 s</td><td>17 min</td></tr>
+<tr><td>10 cm</td><td>17 min</td><td>4 mois</td></tr>
+<tr><td>1 m</td><td>1 jour</td><td>30 ans</td></tr>
+</tbody></table></div>
+<p>Voici une goutte d’encre lâchée dans un tube fin d’eau immobile. La tache s’étale :</p>
+<div class="co-fig co-lab" data-lab="tache">
+<div class="co-row"><label for="coTache"><b>Bouge le temps :</b></label><output for="coTache"></output></div>
+<div class="co-row"><input id="coTache" type="range" min="0" max="10" step="1" value="2"></div>
+<div><svg data-plot="profile" viewBox="0 0 420 300" role="img" aria-label="Concentration en fonction de x : une cloche qui s’élargit et s’aplatit"></svg><p>La concentration le long du tube</p></div>
+<div><svg data-plot="width" viewBox="0 0 300 300" role="img" aria-label="Largeur de la tache en fonction du temps : une racine carrée"></svg><p>La largeur de la tache, selon le temps</p></div>
+<div class="co-row is-picks"><button type="button" data-q="1">1 h</button><button type="button" data-q="4">16 h</button><button type="button" data-q="8">64 h</button></div>
+</div>
+<p>L’aire sous la courbe ne change pas : aucune molécule ne disparaît. Et pour doubler la largeur, il faut <b>quatre</b> fois plus de temps.</p>
+</div>
+<aside><div><b>Dans la vraie vie</b>Une odeur traverse une pièce en quelques secondes. Ce n’est donc pas la diffusion : c’est l’air qui bouge.</div><div><b>Dans ton corps</b>Une cellule fait \(10\ \mathrm{\mu m}\) : l’oxygène y diffuse en moins de 0,1 s. Pour aller des poumons aux pieds, il faut du sang qui circule.</div></aside>
+</section>
+
+<section data-title="6. Stationnaire">
+<div>
+<h2>6. Le régime stationnaire</h2>
+<p>Si rien ne dépend du temps et s’il n’y a pas de création, le flux \(\Phi_N\) est le même partout. Entre deux réservoirs reliés par un tube de longueur \(L\) et de section \(S\) :\[\frac{d^2n}{dx^2}=0\]donc \(n\) est <b>affine</b>, et :</p>
+<div class="co-key">\[\Phi_N=\frac{DS}{L}\,(n_1-n_2)\]</div>
+<p>C’est l’équivalent de la résistance : \({R=\dfrac{L}{DS}}\).</p>
+<p>En géométrie sphérique, \({\Phi_N=-D\,4\pi r^2\,\dfrac{dn}{dr}}\) est constant, donc \(n\) varie comme \(\dfrac1r\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>En sphérique ou en cylindrique, \(n\) n’est pas affine. C’est toujours \(\Phi_N\) qui se conserve, pas \(j_N\).</div></aside>
+</section>
+
+<section data-title="7. Les analogies">
+<div>
+<h2>7. Une seule idée, trois lois</h2>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Phénomène</th><th>Loi</th><th>Ce qui se conserve</th></tr></thead><tbody>
+<tr><td><b>Conduction électrique</b></td><td>Ohm : \({\vec\jmath=-\gamma\,\overrightarrow{\mathrm{grad}}\,V}\)</td><td>La charge</td></tr>
+<tr><td><b>Conduction thermique</b></td><td>Fourier : \({\vec\jmath_Q=-\lambda\,\overrightarrow{\mathrm{grad}}\,T}\)</td><td>L’énergie</td></tr>
+<tr><td><b>Diffusion</b></td><td>Fick : \({\vec\jmath_N=-D\,\overrightarrow{\mathrm{grad}}\,n}\)</td><td>Le nombre de particules</td></tr>
+</tbody></table></div>
+<p>Même recette à chaque fois : un <b>bilan</b> sur une tranche, puis une <b>loi phénoménologique</b>. On obtient une équation de diffusion pour \(T\) et pour \(n\).</p>
+<h3>Les différences</h3>
+<ul><li>La chaleur peut aussi se transmettre dans le vide (rayonnement). Pas les particules par diffusion.</li><li>Dans la conduction électrique, c’est le champ \(\vec E\) qui pousse les charges, et on n’a pas d’équation de diffusion : dans un métal, la charge volumique reste nulle.</li><li>En thermique, \({D=\dfrac{\lambda}{\mu c}}\) vient de deux constantes. Pour les particules, \(D\) est directement dans la loi de Fick.</li></ul>
+</div>
+<aside><div><b>Au concours</b>« Compléter le tableau d’analogies » est une question classique. Apprends les trois lignes.</div></aside>
+</section>
+
+<section data-title="8. En électrochimie">
+<div>
+<h2>8. Pourquoi il y a un palier de diffusion</h2>
+<p>Sur une courbe intensité-potentiel, le courant finit par ne plus augmenter : c’est un <b>palier</b>. La loi de Fick l’explique.</p>
+<p>Près de l’électrode, une couche de liquide d’épaisseur \(\delta\) reste immobile. Les ions y arrivent par diffusion. Au mieux, ils réagissent dès leur arrivée : \({C=0}\) à l’électrode. Le profil est affine :\[j_N=D\,\frac{C_0-0}{\delta}\]</p>
+<p>Chaque ion échange \(z\) électrons, donc l’intensité limite est :</p>
+<div class="co-key">\[I_{\mathrm{lim}}=z\,F\,D\,S\,\frac{C_0}{\delta}\]</div>
+<p>Elle est proportionnelle à la concentration \(C_0\) de la solution.</p>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 290" role="img" aria-label="Concentration près de l’électrode : nulle à l’électrode, elle monte en ligne droite sur l’épaisseur delta puis reste égale à C0"><rect x="60" y="24" width="34" height="216" fill="#D5DCE7"/><rect x="94" y="24" width="190" height="216" style="fill:var(--tone-bg)"/><path class="ax" d="M94 24V240H586"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(94 22) rotate(0)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(588 240) rotate(90)"/><text class="it" x="566" y="272" font-size="20">x</text><text class="it" x="106" y="36" font-size="20">C</text><path class="curve" d="M94 240L284 90H570"/><path class="dash" d="M94 90H284"/><text class="it vt" x="300" y="80" font-size="20">C<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">0</tspan></text><path class="ax" d="M94 262H284"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(94 262) rotate(270)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(284 262) rotate(90)"/><text class="it" x="189" y="286" font-size="20" text-anchor="middle">δ</text><text class="sm" x="30" y="140" text-anchor="middle" style="writing-mode:vertical-rl">électrode</text><text class="sm" x="300" y="200">liquide qui bouge</text></svg></div>
+</div>
+<aside><div><b>Pourquoi agiter</b>Agiter réduit \(\delta\), donc le palier monte.</div><div><b>\(F\)</b>La charge d’une mole d’électrons : \({F=9{,}65\times10^4\ \mathrm{C\cdot mol^{-1}}}\).</div></aside>
+</section>
+
+<section data-title="La méthode">
+<div>
+<h2>La méthode pour un problème de diffusion</h2>
+<ol><li><b>Diffusion ou convection ?</b> Compare la durée réelle à \(L^2/D\).</li><li><b>Géométrie.</b> De quoi dépend \(n\) ? Quelle surface les particules <span class="co-nowrap">traversent-elles</span> ?</li><li><b>Bilan</b> sur une tranche \(dx\), ou entre \(r\) et \({r+dr}\). Ajoute la création ou l’absorption.</li><li><b>Fick.</b></li><li><b>Conditions aux limites.</b> Réservoir : \(n\) imposée. Paroi étanche : \({j_N=0}\). Surface qui absorbe tout : \({n=0}\).</li></ol>
+</div>
+<aside><div><b>Le contrôle</b>\(n\) doit rester positive partout, et le courant doit aller du plus concentré vers le moins concentré.</div></aside>
+</section>
+
+</div>
+
+<div data-course-panel="summary">
+<div class="co-bar"><div><h2>La fiche</h2><p>Cache les formules, <span class="co-nowrap">dis-les</span> de tête, puis vérifie.</p></div><button type="button" class="in-button" data-course-hide>Tout cacher</button></div>
+<div class="co-rows">
+<div><div><b>Flux de particules</b><small>En \({\mathrm{s^{-1}}}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\Phi_N=\displaystyle\iint\vec\jmath_N\cdot d\vec S}\)</span></button></div>
+<div><div><b>Loi de Fick</b><small>Du plus vers le moins</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\vec\jmath_N=-D\,\overrightarrow{\mathrm{grad}}\,n}\)</span></button></div>
+<div><div><b>Unité de \(D\)</b><small>Comme en thermique</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\mathrm{m^2\cdot s^{-1}}}\)</span></button></div>
+<div><div><b>Ordres de grandeur de \(D\)</b><small>Gaz, puis liquide</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({10^{-5}}\), puis \({10^{-9}\ \mathrm{m^2\cdot s^{-1}}}\)</span></button></div>
+<div><div><b>Bilan de particules</b><small>Une dimension</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\dfrac{\partial n}{\partial t}=-\dfrac{\partial j_N}{\partial x}+\sigma}\)</span></button></div>
+<div><div><b>Équation de la diffusion</b><small>Sans création</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\dfrac{\partial n}{\partial t}=D\,\dfrac{\partial^2n}{\partial x^2}}\)</span></button></div>
+<div><div><b>Durée de diffusion</b><small>Sur une distance \(L\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\tau\sim\dfrac{L^2}{D}\)</span></button></div>
+<div><div><b>Régime stationnaire</b><small>Tube de longueur \(L\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\Phi_N=\dfrac{DS}{L}(n_1-n_2)}\)</span></button></div>
+<div><div><b>Les trois lois</b><small>Ohm, Fourier, Fick</small></div><button type="button" class="co-formula" aria-pressed="false"><span>Courant = − coefficient × gradient</span></button></div>
+<div><div><b>Paroi étanche</b><small>Condition aux limites</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({j_N=0}\)</span></button></div>
+<div><div><b>Surface absorbante</b><small>Condition aux limites</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({n=0}\)</span></button></div>
+<div><div><b>Palier de diffusion</b><small>Électrode de surface \(S\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({I_{\mathrm{lim}}=zFDS\,\dfrac{C_0}{\delta}}\)</span></button></div>
+</div>
+<p class="co-traps"><b>Les 3 pièges.</b> La diffusion est très lente à notre échelle : pense à la convection. Les concentrations se convertissent en \({\mathrm{mol\cdot m^{-3}}}\). En sphérique, \(n\) n’est pas affine.</p>
+</div>
+
+<div data-course-panel="easy">
+<h2>Exercices faciles</h2><p class="co-muted">Cherche d’abord seul. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>1. Le sucre dans le café</h3>
+<p>Le sucre est au fond d’une tasse, sous 6,0 cm de café. On ne remue pas. \(D=5{,}0\times10^{-10}\ \mathrm{m^2\cdot s^{-1}}\).</p>
+<ol><li>Combien de temps <span class="co-nowrap">faut-il</span> pour que le sucre arrive en haut par diffusion ?</li><li>Sur quelle distance <span class="co-nowrap">diffuse-t-il</span> en 5 minutes ?</li><li>Pourquoi un tour de cuillère <span class="co-nowrap">suffit-il</span> ?</li><li>Dans l’air, une odeur a \(D=1{,}5\times10^{-5}\ \mathrm{m^2\cdot s^{-1}}\). Combien de temps pour traverser 3,0 m par diffusion ? Commente.</li></ol></div>
+<div><details><summary>Indice</summary><p>\(\tau\sim\dfrac{L^2}{D}\) et \(L\sim\sqrt{D\tau}\).</p></details>
+<details><summary>Correction</summary><ol><li>\(\dfrac{(6{,}0\times10^{-2})^2}{5{,}0\times10^{-10}}=7{,}2\times10^6\ \mathrm s\), environ 83 jours.</li><li>\(\sqrt{5{,}0\times10^{-10}\times300}=0{,}39\ \mathrm{mm}\).</li><li>La cuillère mélange par convection : elle étire le sucre en filets très fins. La diffusion n’a plus qu’une distance minuscule à parcourir.</li><li>\(\dfrac{9{,}0}{1{,}5\times10^{-5}}=6{,}0\times10^5\ \mathrm s\), une semaine. En vrai, on sent l’odeur en quelques secondes : c’est la convection.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>2. Un tube entre deux réservoirs</h3>
+<p>Deux grands réservoirs contiennent de l’eau salée, à \({C_1=0{,}20\ \mathrm{mol\cdot L^{-1}}}\) et \({C_2=0{,}050\ \mathrm{mol\cdot L^{-1}}}\). Un tube de longueur \({L=10\ \mathrm{cm}}\) et de section \({S=1{,}0}\) cm² les relie. \(D=1{,}5\times10^{-9}\ \mathrm{m^2\cdot s^{-1}}\). Régime stationnaire.</p>
+<ol><li>Convertis les concentrations en \({\mathrm{mol\cdot m^{-3}}}\).</li><li>Montre que \(C(x)\) est affine dans le tube, et <span class="co-nowrap">écris-la</span>.</li><li>Calcule la densité de courant, puis le flux.</li><li>Quelle quantité de sel passe en un jour ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Stationnaire et sans création : \({\dfrac{d^2C}{dx^2}=0}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({C_1=200}\) et \({C_2=50\ \mathrm{mol\cdot m^{-3}}}\).</li><li>\(C(x)=C_1-(C_1-C_2)\dfrac xL\).</li><li>\(j_N=D\,\dfrac{C_1-C_2}{L}=2{,}3\times10^{-6}\ \mathrm{mol\cdot m^{-2}\cdot s^{-1}}\), et \(\Phi_N=2{,}3\times10^{-10}\ \mathrm{mol\cdot s^{-1}}\).</li><li>\(2{,}25\times10^{-10}\times86400=1{,}9\times10^{-5}\ \mathrm{mol}\) : presque rien.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>3. Mesurer D avec une évaporation</h3>
+<div class="co-fig is-plain"><svg viewBox="0 0 320 270" style="max-width:300px" role="img" aria-label="Tube vertical avec un liquide au fond. La vapeur monte sur une hauteur H jusqu’à l’air en mouvement"><rect x="121" y="190" width="58" height="60" fill="#DCE6FB"/><path class="w" d="M120 50V250H180V50M120 190H180"/><path class="v" d="M134 170L134 90" style="stroke-width:3"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(134 90) rotate(0)" style="stroke-width:3"/><text class="it vt" x="144" y="136" font-size="19">j<tspan font-size="70%" dy="5">N</tspan></text><path class="ax" d="M220 50V190"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(220 50) rotate(0)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(220 190) rotate(180)"/><text class="it" x="232" y="126" font-size="20">H</text><path class="dash" d="M180 50H226M180 190H226"/><path class="v" d="M60 28L240 28" style="stroke:#2451C6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(240 28) rotate(90)" style="stroke:#2451C6"/><text class="sm" x="276" y="33" text-anchor="middle" style="fill:#2451C6">air</text><text class="it" x="70" y="196" font-size="19">C<tspan font-size="70%" dy="5">s</tspan></text><text class="it" x="56" y="62" font-size="19">C<tspan font-style="normal" font-family="KaTeX_Main"> = 0</tspan></text></svg></div>
+<p>Un tube fin vertical contient de l’acétone, un liquide volatil. La vapeur diffuse dans l’air du tube, sur une hauteur \({H=10\ \mathrm{cm}}\), et est emportée en haut par un courant d’air. Juste <span class="co-nowrap">au-dessus</span> du liquide, \({C_s=10\ \mathrm{mol\cdot m^{-3}}}\). En haut, \({C=0}\). Régime presque stationnaire.</p>
+<ol><li>Exprime la densité de courant de vapeur.</li><li>Le liquide a une masse volumique \(\mu\) et une masse molaire \(M\). Relie la vitesse \(v\) à laquelle son niveau baisse à \(j_N\).</li><li>On mesure une baisse de 1,0 mm en 3 h 25. Données : \({\mu=790\ \mathrm{kg\cdot m^{-3}}}\), \({M=58\ \mathrm{g\cdot mol^{-1}}}\). Calcule \(D\).</li><li>L’ordre de grandeur <span class="co-nowrap">est-il</span> normal ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Pendant \(dt\), le liquide perd \(\dfrac{\mu Sv\,dt}{M}\) moles.</p></details>
+<details><summary>Correction</summary><ol><li>\({j_N=\dfrac{D\,C_s}{H}}\).</li><li>\({\dfrac{\mu v}{M}=j_N}\), donc \({v=\dfrac{M}{\mu}\,j_N}\).</li><li>\(v=\dfrac{10^{-3}}{12300}=8{,}1\times10^{-8}\ \mathrm{m\cdot s^{-1}}\), donc \(j_N=1{,}1\times10^{-3}\ \mathrm{mol\cdot m^{-2}\cdot s^{-1}}\). \(D=\dfrac{j_NH}{C_s}=1{,}1\times10^{-5}\ \mathrm{m^2\cdot s^{-1}}\).</li><li>Oui : dans un gaz, \(D\) est de l’ordre de \({10^{-5}\ \mathrm{m^2\cdot s^{-1}}}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>4. Un palier de diffusion</h3>
+<p>Une électrode de surface \({S=1{,}0}\) cm² plonge dans une solution d’ions \({\mathrm{Cu^{2+}}}\) à \({C_0=0{,}010\ \mathrm{mol\cdot L^{-1}}}\). Chaque ion capte 2 électrons. L’épaisseur de la couche immobile est \({\delta=50\ \mathrm{\mu m}}\). \(D=7{,}0\times10^{-10}\ \mathrm{m^2\cdot s^{-1}}\).</p>
+<ol><li>Quelle est la concentration à l’électrode sur le palier ?</li><li>Calcule la densité de courant d’ions.</li><li>Calcule l’intensité limite.</li><li>On double la concentration, puis on agite deux fois plus fort (\(\delta\) divisée par 2). Que devient \(I_{\mathrm{lim}}\) ?</li></ol></div>
+<div><details><summary>Indice</summary><p>\({I_{\mathrm{lim}}=zFSj_N}\), avec \(C_0\) en \({\mathrm{mol\cdot m^{-3}}}\).</p></details>
+<details><summary>Correction</summary><ol><li>Zéro : les ions réagissent dès qu’ils arrivent.</li><li>\(j_N=\dfrac{7{,}0\times10^{-10}\times10}{50\times10^{-6}}=1{,}4\times10^{-4}\ \mathrm{mol\cdot m^{-2}\cdot s^{-1}}\).</li><li>\(I_{\mathrm{lim}}=2\times9{,}65\times10^4\times10^{-4}\times1{,}4\times10^{-4}=2{,}7\ \mathrm{mA}\).</li><li>Elle est multipliée par 4 : 11 mA.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>5. Compléter les analogies</h3>
+<p>On étudie une barre de longueur \(L\) et de section \(S\), en régime stationnaire, dans trois situations : électrique, thermique, diffusion.</p>
+<ol><li>Écris les trois lois locales.</li><li>Écris les trois résistances.</li><li>Quelle grandeur joue le rôle de la tension dans chaque cas ?</li><li>Trouve la dimension de la diffusivité thermique et du coefficient de diffusion. Compare.</li><li>Cite une différence importante entre conduction électrique et diffusion.</li></ol></div>
+<div><details><summary>Indice</summary><p>Résistance : différence de la grandeur « motrice » divisée par le flux.</p></details>
+<details><summary>Correction</summary><ol><li>\({\vec\jmath=-\gamma\,\overrightarrow{\mathrm{grad}}V}\), \({\vec\jmath_Q=-\lambda\,\overrightarrow{\mathrm{grad}}T}\), \({\vec\jmath_N=-D\,\overrightarrow{\mathrm{grad}}n}\).</li><li>\(\dfrac{L}{\gamma S}\), \(\dfrac{L}{\lambda S}\), \(\dfrac{L}{DS}\).</li><li>\({V_1-V_2}\), \({T_1-T_2}\), \({n_1-n_2}\).</li><li>Les deux : une longueur au carré divisée par un temps, en \({\mathrm{m^2\cdot s^{-1}}}\).</li><li>Les charges sont poussées par un champ électrique. Les particules qui diffusent ne sont poussées par rien : elles s’étalent à cause de l’agitation thermique.</li></ol></details></div></article>
+
+</div>
+
+<div data-course-panel="advanced">
+<h2>Exercices avancés</h2><p class="co-muted">Les mêmes idées, avec plus d’étapes. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>6. Pourquoi les bactéries sont petites</h3>
+<p>Une bactérie sphérique de rayon \(R\) vit dans l’eau. Elle consomme le dioxygène dissous au rythme de \({\mathcal A=20}\) mmol par seconde et par kilogramme de bactérie. Loin d’elle, la concentration est \({C_0=0{,}20\ \mathrm{mol\cdot m^{-3}}}\). \(D=2{,}0\times10^{-9}\ \mathrm{m^2\cdot s^{-1}}\), et la masse volumique de la bactérie est \({\mu=1{,}0\times10^3\ \mathrm{kg\cdot m^{-3}}}\). Régime stationnaire.</p>
+<ol><li>Exprime le nombre de moles \(\Phi\) que la bactérie consomme par seconde.</li><li>Pourquoi le flux qui arrive à travers une sphère de rayon \({r>R}\) ne <span class="co-nowrap">dépend-il</span> pas de \(r\) ?</li><li>Montre que\[C(r)=C_0-\frac{\Phi}{4\pi D\,r}\]</li><li>Exprime la concentration à la surface de la bactérie. Quelle condition <span class="co-nowrap">doit-elle</span> respecter ?</li><li>Calcule le rayon maximal d’une bactérie. Conclus.</li></ol></div>
+<div><details><summary>Indice</summary><p>Le flux <b>entrant</b> est \({\Phi=+D\,4\pi r^2\,\dfrac{dC}{dr}}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({\Phi=\mathcal A\,\mu\,\dfrac43\pi R^3}\).</li><li>Régime stationnaire, et rien n’est consommé dans l’eau.</li><li>\({\dfrac{dC}{dr}=\dfrac{\Phi}{4\pi Dr^2}}\). On intègre, avec \(C\to C_0\) à l’infini.</li><li>\({C(R)=C_0-\dfrac{\mathcal A\mu R^2}{3D}}\), qui doit rester positive.</li><li>\(R_{\mathrm{max}}=\sqrt{\dfrac{3DC_0}{\mathcal A\mu}}=\sqrt{\dfrac{3\times2{,}0\times10^{-9}\times0{,}20}{0{,}020\times10^3}}=7{,}7\ \mathrm{\mu m}\). Au-delà, la diffusion ne suffit plus. Les gros êtres vivants ont besoin de sang et de poumons.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>7. Des neutrons dans un réacteur</h3>
+<p>Dans une plaque d’uranium d’épaisseur \(L\), entre \({x=0}\) et \({x=L}\), les neutrons diffusent avec le coefficient \(D\). Les fissions en créent \(K\,n\) par unité de volume et de temps (\({K>0}\)). On admet que \({n=0}\) aux deux faces.</p>
+<ol><li>Établis l’équation vérifiée par \(n(x,t)\).</li><li>On cherche \(n(x,t)=A\sin\left(\dfrac{\pi x}{L}\right)f(t)\). Vérifie les conditions aux limites et trouve l’équation sur \(f\).</li><li><span class="co-nowrap">Résous-la</span>. À quelle condition le nombre de neutrons <span class="co-nowrap">augmente-t-il</span> ?</li><li>Montre qu’il existe une épaisseur critique \({L_c=\pi\sqrt{\dfrac DK}}\).</li><li>Calcule \(L_c\) pour \({D=22\ \mathrm{m^2\cdot s^{-1}}}\) et \({K=7{,}4\times10^4\ \mathrm{s^{-1}}}\). Explique le résultat physiquement.</li></ol></div>
+<div><details><summary>Indice</summary><p>\({\sigma=Kn}\) dans le bilan. La dérivée seconde de \(\sin\left(\frac{\pi x}{L}\right)\) la redonne, multipliée par \({-\frac{\pi^2}{L^2}}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({\dfrac{\partial n}{\partial t}=D\,\dfrac{\partial^2n}{\partial x^2}+K\,n}\).</li><li>\({\sin0=\sin\pi=0}\) : les conditions sont respectées. On remplace : \({f'=\left(K-\dfrac{D\pi^2}{L^2}\right)f}\).</li><li>\(f(t)=e^{\left(K-D\pi^2/L^2\right)t}\). Il augmente si \({K>\dfrac{D\pi^2}{L^2}}\).</li><li>C’est équivalent à \({L>\pi\sqrt{\dfrac DK}=L_c}\).</li><li>\(L_c=\pi\sqrt{\dfrac{22}{7{,}4\times10^4}}=5{,}4\ \mathrm{cm}\). Dans une plaque trop fine, les neutrons sortent par les faces avant d’avoir provoqué une fission.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>8. La tache qui s’étale</h3>
+<p>À \({t=0}\), on dépose \(N\) particules en \({x=0}\) dans un tube de section \(S\), infini des deux côtés. On donne la solution :\[n(x,t)=\frac{N}{S\sqrt{4\pi Dt}}\;e^{-x^2/4Dt}\]</p>
+<ol><li>Vérifie que c’est bien une solution de l’équation de diffusion.</li><li>Vérifie que le nombre total de particules est constant. On donne \({\displaystyle\int_{-\infty}^{+\infty}e^{-u^2}du=\sqrt\pi}\).</li><li>À quelle distance \(x_{1/2}\) la densité <span class="co-nowrap">est-elle</span> la moitié de sa valeur au centre ?</li><li>Pour de l’encre dans l’eau (\(D=1{,}0\times10^{-9}\ \mathrm{m^2\cdot s^{-1}}\)), calcule \(x_{1/2}\) après 1 heure, puis après 100 heures.</li><li>Calcule la densité de courant. Dans quel sens vont les particules ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Pose \(g=t^{-1/2}\,e^{-x^2/4Dt}\), et exprime ses deux dérivées en fonction de \(g\).</p></details>
+<details><summary>Correction</summary><ol><li>\(\dfrac{\partial g}{\partial t}=\left(-\dfrac{1}{2t}+\dfrac{x^2}{4Dt^2}\right)g\). \({\dfrac{\partial g}{\partial x}=-\dfrac{x}{2Dt}\,g}\), puis \(\dfrac{\partial^2g}{\partial x^2}=\left(-\dfrac{1}{2Dt}+\dfrac{x^2}{4D^2t^2}\right)g\). En multipliant par \(D\), on retrouve la première.</li><li>\(S\displaystyle\int n\,dx\), avec \({u=\dfrac{x}{\sqrt{4Dt}}}\), donne \({\dfrac{N}{\sqrt\pi}\times\sqrt\pi=N}\).</li><li>\({\dfrac{x^2}{4Dt}=\ln2}\), donc \({x_{1/2}=2\sqrt{Dt\ln2}}\).</li><li>1 h : 3,2 mm. 100 h : 3,2 cm. Cent fois plus de temps, dix fois plus loin.</li><li>\({j_N=-D\,\dfrac{\partial n}{\partial x}=\dfrac{x}{2t}\,n}\) : positif à droite, négatif à gauche. Les particules s’éloignent du centre.</li></ol></details></div></article>
+
+</div>

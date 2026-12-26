@@ -1,0 +1,213 @@
+/* A chapter's course, opened from Matières by course.js: the course, its summary sheet and its corrected exercises.
+   Same page, type and subject tones as the other inside pages (agenda.css, inside.css).
+   The base is one column, for phones and older browsers. The page then widens with its own width (container queries),
+   because the menu takes part of the screen. */
+
+#page .co{--co-line:#E2E7EF;--co-grey:#55637A;--co-amber:#9A4F06;--co-green:#1E7A52;container:course/inline-size;display:block;max-width:none;margin:0;color:var(--ag-text)}
+
+/* A course fills the screen: no menu, no search, only its own bar. */
+body:has(#page>.co) :is(#sidebar,.topbar,.studio-bottom-nav){display:none!important}
+body:has(#page>.co) .main{margin:0!important;padding:0!important}
+body:has(#page>.co) #page{max-width:none!important;margin:0!important;padding:0!important;min-height:100vh;background:#F7F8FA}
+
+/* ---- The bar: back to the subject, and the chapter's four steps ----------------------------- */
+#page .co-top{position:sticky;top:0;z-index:6;background:#fff;border-bottom:1px solid var(--co-line)}
+#page .co-top>div{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;max-width:1184px;margin:0 auto;padding:10px 12px}
+#page .co-back{display:inline-flex;align-items:center;gap:6px;min-width:36px;min-height:44px;padding:0;border:0;background:none;color:#2451C6;font-size:15px;font-weight:700}
+#page .co-back span{display:none}
+#page .co-steps{display:flex;flex:1;gap:3px}
+#page .co-step{display:flex;flex:1;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:40px;padding:0 4px;border:0;border-radius:5px;background:#F0F3F8;color:var(--co-grey);font-size:13px;font-weight:600;line-height:1.3;white-space:nowrap}
+#page .co-step:first-child{border-radius:11px 5px 5px 11px}
+#page .co-step:last-child{border-radius:5px 11px 11px 5px}
+#page .co-step em{display:none;font-style:normal}
+#page .co-step span::first-letter{text-transform:uppercase}
+#page .co-step:hover{color:#6B3FBB}
+#page .co-step.is-done{background:#F3EBFF;color:#6B3FBB}
+#page .co-step[aria-pressed=true]{color:#6B3FBB;box-shadow:inset 0 0 0 1.5px var(--tone)}
+#page .co-step[aria-pressed=true]:not(.is-done){background:#fff}
+
+#page .co-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:20px 48px;max-width:1184px;margin:0 auto;padding:24px 16px 56px}
+#page .co-main{min-width:0}
+#page .co-main>header{margin-bottom:36px}
+#page .co h1{margin:0;color:var(--ag-text);font-size:32px!important;font-weight:800!important;line-height:1.12!important;letter-spacing:-.025em!important;text-wrap:balance}
+#page .co h1:focus{outline:0}
+#page .co [data-course-lead]{max-width:34em;margin:14px 0 0;color:var(--co-grey);font-size:17px;line-height:1.65}
+#page .co-print{margin-top:18px}
+
+/* ---- Text --------------------------------------------------------------------------------- */
+#page .co-body{min-width:0;color:var(--ag-text);font-size:16px;line-height:1.65}
+#page .co-body :is(h2,h3){margin:0 0 12px;color:var(--ag-text);font-family:var(--ag-font);font-weight:700;text-wrap:balance}
+#page .co-body h2{font-size:24px;line-height:1.3;letter-spacing:-.015em}
+#page .co-body h3{margin:26px 0 6px;font-size:18px;line-height:1.35;letter-spacing:0}
+#page .co-body p{max-width:68ch;margin:0 0 14px}
+#page .co-body :is(ul,ol){max-width:66ch;margin:0 0 14px;padding-left:1.15em}
+#page .co-body ul{list-style:disc}
+#page .co-body ol{list-style:decimal}
+#page .co-body li{margin:5px 0}
+#page .co-body .co-muted{color:var(--ag-muted)}
+#page .co .katex{font-size:1em}
+#page .co .katex .base{margin-block:3px}
+#page .co .katex .co-mark{font-family:var(--ag-font)}
+#page .co .katex-display{margin:14px 0;padding:5px 3px;overflow-x:auto;overflow-y:hidden}
+#page .co .co-nowrap{white-space:nowrap}
+#page .co-key{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 34px;margin:20px 0;padding:10px;border-radius:16px;background:#F3EBFF}
+#page .co-body details{margin:0 0 14px;padding:0 18px;border:1px solid var(--co-line);border-radius:12px;background:#fff}
+#page .co-body summary{padding:13px 0;font-size:15px;font-weight:700;cursor:pointer}
+#page .co-body details[open]>:last-child{margin-bottom:16px}
+#page .co-body pre{margin:0 0 14px;padding:16px;border:1px solid var(--co-line);border-radius:14px;background:#fff;color:var(--ag-text);font:14px/1.6 ui-monospace,Consolas,monospace;overflow-x:auto}
+#page .co-scroll{margin:18px 0;border:1px solid var(--co-line);border-radius:16px;background:#fff;overflow-x:auto}
+#page .co-body table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45}
+#page .co-body :is(th,td){padding:10px 8px 10px 14px;text-align:left;vertical-align:top}
+#page .co-body th{color:var(--co-grey);font-size:13px;font-weight:600}
+#page .co-body tbody td{border-top:1px solid var(--co-line)}
+#page .co-body .co-tight{font-size:14px}
+/* On a narrow page, a wide table becomes one block per line. */
+#page .co-stack thead{display:none}
+#page .co-stack tr{display:block;padding:10px 14px;border-top:1px solid var(--co-line)}
+#page .co-body .co-stack td{display:block;padding:3px 0;border:0}
+
+/* ---- Figures ------------------------------------------------------------------------------ */
+#page .co-fig{margin:0 0 16px;padding:12px;border:1px solid var(--co-line);border-radius:16px;background:#fff}
+#page .co-fig svg{display:block;width:100%;height:auto;margin:0 auto}
+#page .co-fig.is-plain{padding:0;border:0}
+#page .co-fig.is-plain svg{margin:0}
+#page .co-body svg text{fill:var(--ag-text);font-family:var(--ag-font)}
+#page .co-body svg .it{font-family:KaTeX_Math,Georgia,serif;font-style:italic}
+#page .co-body svg .sm{font-size:14px}
+#page .co-body svg .mu{fill:var(--co-grey)}
+#page .co-body svg .vt{fill:var(--tone)}
+#page .co-body svg .w{fill:none;stroke:var(--ag-text);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#page .co-body svg .v{fill:none;stroke:var(--tone);stroke-width:2;stroke-linecap:round}
+#page .co-body svg .curve{fill:none;stroke:var(--tone);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+#page .co-body svg .curve.is-thin{stroke-width:2.6}
+#page .co-body svg .ax{fill:none;stroke:var(--co-grey);stroke-width:1.4}
+#page .co-body svg .dash{fill:none;stroke:var(--co-grey);stroke-width:1.4;stroke-dasharray:5 5}
+/* The labels of a wide figure stay readable once it is shrunk. */
+#page .co-body svg.is-wide .sm{font-size:23px}
+#page .co-body svg.is-wide .it{font-size:27px}
+
+#page .co-lab{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 16px}
+#page .co-lab svg{max-width:340px}
+#page .co-lab p{margin:0;color:var(--ag-muted);font-size:14.5px}
+#page .co-lab label{margin:0;color:var(--ag-text);font-size:16px;font-weight:700}
+#page .co-lab input{width:100%;height:44px;margin:0;padding:0;accent-color:var(--tone)}
+#page .co-lab output{color:var(--tone);font-size:18px;font-weight:800}
+#page .co-row{display:flex;flex-wrap:wrap;grid-column:1/-1;align-items:center;justify-content:space-between;gap:8px 20px}
+#page .co-row.is-picks{justify-content:flex-start;gap:8px}
+#page .co-row button{min-height:44px;padding:0 14px;border:1px solid var(--co-line);border-radius:11px;background:var(--ag-bg);color:var(--ag-text);font-size:15px;font-weight:700}
+#page .co-row button:hover{border-color:#C3CDDC}
+
+#page .co-bars{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;align-items:center;margin:0 0 16px;font-size:15px}
+#page .co-bars i{display:flex;align-items:center;height:40px;padding:0 12px;border-radius:9px;background:var(--tone);color:#fff;font-style:normal;white-space:nowrap}
+#page .co-bars i:last-child{background:var(--co-amber)}
+
+/* Circuits side by side, each with its formula. */
+#page .co-cards{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:0 0 16px}
+#page .co-cards>div{padding:14px 16px;border:1px solid var(--co-line);border-radius:16px;background:#fff}
+#page .co-cards h3{margin:0 0 4px}
+#page .co-cards svg{display:block;width:100%;height:auto;margin:0 auto}
+#page .co-cards p{margin:8px 0 0}
+
+/* A chain of steps: each box points to the next one. */
+#page .co-body .co-chain{display:flex;flex-wrap:wrap;gap:12px 28px;max-width:none;margin:0 0 18px;padding:0 24px 0 0;list-style:none}
+#page .co-chain li{position:relative;margin:0;padding:8px 12px;border:1px solid var(--co-line);border-radius:12px;background:#fff;font-weight:700;line-height:1.35}
+#page .co-chain li.is-num{border-color:var(--tone);background:var(--tone-bg)}
+#page .co-chain li:not(:last-child)::after{position:absolute;top:50%;left:100%;width:28px;color:var(--co-grey);font-weight:400;text-align:center;transform:translateY(-50%);content:"→"}
+#page .co-chain small{display:block;color:var(--co-grey);font-size:13.5px;font-weight:500}
+
+/* ---- Cours: the plan, then each part with its notes ------------------------------------------ */
+#page .co-toc{display:flex;gap:18px;min-width:0;overflow-x:auto;scrollbar-width:none}
+#page .co-toc[hidden]{display:none}
+#page .co-toc strong{display:none}
+#page .co-toc button{flex:none;min-height:44px;padding:11px 0;border:0;background:none;color:var(--co-grey);font-size:14px;font-weight:500;line-height:1.4;text-align:left}
+#page .co-toc button:hover{color:#6B3FBB}
+#page .co-toc button[aria-current]{color:var(--ag-text);font-weight:700}
+#page .co-body section{display:grid;grid-template-columns:minmax(0,1fr);gap:20px 40px;align-items:start;margin-bottom:48px}
+#page .co-body section>:first-child>:last-child{margin-bottom:0}
+#page .co-body aside{display:flex;flex-direction:column;gap:20px;font-size:15px;line-height:1.55}
+#page .co-body aside b:first-child{display:block;color:#6B3FBB}
+#page .co-body aside b.is-trap{color:var(--co-amber)}
+#page .co-body aside .katex-display{margin:4px 0;padding-left:0;text-align:left}
+#page .co-body aside .katex-display>.katex{text-align:left}
+
+/* ---- Résumé: formulas to hide ---------------------------------------------------------------- */
+#page .co-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin:6px 0 20px}
+#page .co-bar h2{margin:0}
+#page .co-bar p{margin:6px 0 0;color:var(--ag-muted)}
+#page .co-rows{overflow:hidden;margin:0 0 20px;border:1px solid var(--co-line);border-radius:16px;background:#fff}
+#page .co-rows>div{display:grid;grid-template-columns:minmax(0,1fr);gap:6px 28px;align-items:center;padding:12px 14px}
+#page .co-rows>div+div{border-top:1px solid var(--co-line)}
+#page .co-rows small{display:block;color:var(--ag-muted);font-size:14.5px}
+#page .co-formula{width:100%;min-height:58px;padding:8px 18px;border:0;border-radius:12px;background:var(--tone-bg);color:var(--ag-text);font-size:16px;line-height:1.65;text-align:left;overflow-x:auto}
+#page .co-formula::after{display:none;color:var(--co-grey);font-size:15px;font-weight:700;content:"Montrer"}
+#page .co-formula[aria-pressed=true]{background:#EEF1F6}
+#page .co-formula[aria-pressed=true]>span{display:none}
+#page .co-formula[aria-pressed=true]::after{display:inline}
+#page .co-traps b:first-child{color:var(--co-amber)}
+
+/* ---- Exercices ---------------------------------------------------------------------------------- */
+#page .co-exo{margin:0 0 18px;padding:20px 16px;border:1px solid var(--co-line);border-radius:18px;background:#fff}
+#page .co-exo h3{margin:0 0 10px;font-size:20px}
+#page .co-exo details{background:var(--ag-bg)}
+#page .co-exo details:last-child{margin-bottom:0}
+#page .co-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 14px}
+#page .co-trio figure{margin:0;font-weight:800;text-align:center}
+#page .co-trio svg{display:block;width:100%;height:auto}
+#page .co-body .co-trio svg .ax{stroke-width:2.4}
+
+/* ---- End of a step ------------------------------------------------------------------------------- */
+#page .co-end{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:8px;padding-top:24px;border-top:1px solid var(--co-line)}
+#page .co-end>*{justify-content:center;width:100%}
+#page .co-end .in-primary{min-height:48px;padding:0 24px;border-radius:12px;font-size:16px}
+#page .co-end .in-primary[aria-pressed=true]{border-color:var(--co-green);background:var(--co-green)}
+#page .co-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;border:0;background:none;color:var(--ag-blue);font-size:15px;font-weight:700}
+#page .co-link:hover{text-decoration:underline;text-underline-offset:3px}
+#page .co-link.is-quiet{color:var(--co-grey);font-weight:600}
+
+/* ---- Wider pages ----------------------------------------------------------------------------------- */
+@container course (min-width:521px){
+  #page .co-lab{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+  #page .co-lab svg{max-width:none}
+}
+@container course (min-width:601px){
+  #page .co-body{font-size:17px}
+  #page .co .katex{font-size:1.08em}
+  #page .co-key{padding:14px 16px}
+  #page .co-key .katex{font-size:1.4em}
+  #page .co-body :is(ul,ol){padding-left:1.3em}
+  #page .co-body :is(th,td){padding:12px 18px}
+  #page .co-body th{padding:14px 18px 8px}
+  #page .co-body .co-tight{font-size:15px}
+  #page .co-top>div{padding:14px 24px}
+  #page .co-back span{display:inline}
+  #page .co-steps{flex:none}
+  #page .co-step{flex:none;padding:0 16px}
+  #page .co-step em{display:inline}
+  #page .co-wrap{padding:48px 24px 72px}
+  #page .co h1{font-size:44px!important}
+  #page .co-stack thead{display:table-header-group}
+  #page .co-stack tr{display:table-row;padding:0;border-top:0}
+  #page .co-body .co-stack td{display:table-cell;padding:12px 18px;border-top:1px solid var(--co-line)}
+  #page .co-body svg.is-wide .sm{font-size:14px}
+  #page .co-body svg.is-wide .it{font-size:20px}
+  #page .co-rows>div{grid-template-columns:minmax(0,4fr) minmax(0,7fr);padding:10px 20px}
+  #page .co-formula{font-size:17px}
+  #page .co-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #page .co-exo{padding:22px 26px}
+  #page .co-body .co-trio svg .ax{stroke-width:1.4}
+  #page .co-end>*{width:auto}
+  #page .co-link.is-quiet{margin-left:auto}
+}
+@container course (min-width:761px){
+  #page .co-body section{grid-template-columns:minmax(0,1fr) 220px}
+  #page .co-body aside{padding-top:6px}
+  #page .co-body aside .katex-display .katex{font-size:1.2em}
+  #page .co-body aside .is-long .katex-display .katex{font-size:.98em}
+}
+@container course (min-width:981px){
+  #page .co-wrap:has(.co-toc:not([hidden])){grid-template-columns:180px minmax(0,1fr)}
+  #page .co-toc{position:sticky;top:96px;flex-direction:column;align-self:start;gap:0;overflow:visible}
+  #page .co-toc strong{display:block;padding:0 0 10px;font-size:14px;line-height:1.4}
+  #page .co-toc button{min-height:0}
+  #page .co-exo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0 36px;align-items:start}
+}

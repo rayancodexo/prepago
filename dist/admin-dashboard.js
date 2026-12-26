@@ -1,6 +1,6 @@
 // Administration uses server-verified roles. No student workspace data is read.
 (()=>{
- let client=null,enabled=false,generation=0,snapshot=null,catalogue=[],reports=[],contentHealth=null,busy=false,tab='overview',query='',filter='all';
+ let requestId=0,client=null,enabled=false,generation=0,snapshot=null,catalogue=[],reports=[],contentHealth=null,busy=false,tab='overview',query='',filter='all';
  const dialog=document.createElement('dialog');dialog.className='prepago-admin';dialog.setAttribute('aria-labelledby','adminTitle');document.body.append(dialog);
  const statuses={active:'Actif',inactive:'Inactif',expired:'Expiré',cancelled:'Annulé',promo:'Promo',trial:'Essai'};
  const date=v=>v?new Intl.DateTimeFormat('fr-FR',{dateStyle:'medium'}).format(new Date(v)):'—';
@@ -14,12 +14,12 @@
   document.querySelector('#page .account-grid')?.insertAdjacentHTML('afterbegin','<section class="activity-panel admin-account-entry"><span class="tag">Administrateur</span><h2>Administration Prepago</h2><p>Étudiants, accès, annales et codes promo.</p><button type="button" class="primary-btn" data-admin-open>Ouvrir l’administration</button></section>');
  }
  function clear(){window.PrepagoInstagram?.lock();generation++;client=null;enabled=false;snapshot=null;catalogue=[];reports=[];contentHealth=null;busy=false;query='';filter='all';dialog.close();dialog.innerHTML='';controls()}
- function connect(c,isAdmin){clear();client=c;enabled=Boolean(isAdmin);controls()}
+ function connect(c,isAdmin){clear();client=c;enabled=isAdmin===true&&window.top===window.self;controls()}
  async function load(){
-  if(!client||!enabled)return;const g=generation,c=client;
+  if(!client||!enabled)return;const g=generation,request=++requestId,c=client; snapshot=null;catalogue=[];reports=[];contentHealth=null;draw();
   const [a,b,r,h]=await Promise.all([c.rpc('admin_dashboard'),c.from('cnc_exams').select('*').order('year',{ascending:false}).limit(5000),window.PrepagoSupport.adminReports(),fetch('cnc-health.json?v=58').then(res=>res.ok?res.json():null).catch(()=>null)]);
-  if(g!==generation)return;
-  if(a.error||b.error){snapshot=null;catalogue=[];throw a.error||b.error}
+  if(g!==generation||request!==requestId)return;
+  if(!a.data||a.error||b.error){snapshot=null;catalogue=[];throw a.error||b.error||Error('Accès refusé')}
   snapshot=a.data;catalogue=b.data||[];reports=r;contentHealth=h;
  }
  function note(message,error=false){const n=dialog.querySelector('#adminStatus');if(n){n.textContent=message;n.classList.toggle('error',error)}}
@@ -47,14 +47,15 @@
   return `<div class="admin-overview-grid"><section class="admin-panel"><h2>Diagnostics partagés</h2><p>Les étudiants activent ce partage dans Mon compte. Les diagnostics contiennent la page et un code, sans contenu de travail.</p>${diagnostics.slice(0,30).map(r=>`<article class="support-report"><strong class="admin-diagnostic-code">${esc(r.title)}</strong><small> · ${esc(r.page)} · ${date(r.created_at)}</small></article>`).join('')||'<p>Aucun diagnostic reçu.</p>'}</section><section class="admin-panel"><h2>Qualité des annales</h2><p>${papers.length} sujets publiés · ${papers.filter(r=>!r.correction_url&&!r.correction_path).length} corrigés manquants.</p>${contentHealth?`<p>Vérification du ${date(contentHealth.checked_at)} : ${contentHealth.checked_links} liens contrôlés, ${contentHealth.available_links} disponibles, ${contentHealth.broken_links} introuvables et ${contentHealth.unverified_links} à vérifier.</p>${contentHealth.issues.map(r=>`<article class="support-report"><strong>${esc(r.filiere)} · ${esc(r.subject)} · ${r.year}</strong><p>${r.document==='correction'?'Corrigé':'Sujet'} : ${r.status==='broken'?'lien introuvable':'accès non confirmé'}</p></article>`).join('')}`:'<p>Vérification des liens indisponible.</p>'}<button class="secondary-btn" data-admin-tab="content">Voir la couverture des contenus</button></section></div>`;
  }
  function draw(){if(!enabled||!dialog.open)return;dialog.innerHTML=`<header class="admin-heading"><div><span>PREPAGO · ADMINISTRATION</span><h1 id="adminTitle">Piloter Prepago</h1></div><div><button class="secondary-btn" data-admin-refresh>Actualiser</button><button class="secondary-btn" data-admin-close>Fermer</button></div></header><nav class="admin-tabs" aria-label="Administration">${[['overview','Vue d’ensemble'],['students','Étudiants'],['content','Contenus'],['reports','Signalements'],['health','État du service'],['history','Historique'],['instagram','Instagram']].map(([id,label])=>`<button data-admin-tab="${id}" aria-pressed="${tab===id}">${label}</button>`).join('')}<button data-admin-promos>Codes promo</button></nav><p id="adminStatus" role="status"></p><div class="admin-body">${snapshot?({overview,students:accounts,content,reports:reportList,health,history,instagram:()=>'<div id="adminInstagram"></div>'}[tab]||overview)():'Chargement de l’administration…'}</div>`;if(tab==='instagram'&&snapshot)window.PrepagoInstagram?.mount(dialog.querySelector('#adminInstagram'))}
- async function open(){if(!enabled)return;tab='overview';if(!dialog.open)dialog.showModal();draw();try{await load();draw()}catch{note('Impossible de charger l’administration. Vérifie ta connexion et tes droits.',true)}}
+ async function open(){if(!enabled||dialog.open)return;purge();tab='overview';if(!dialog.open)dialog.showModal();draw();try{await load();draw()}catch{note('Impossible de charger l’administration. Vérifie ta connexion et tes droits.',true)}}
  function editAccess(id){
   const a=snapshot?.accounts.find(a=>a.id===id);if(!a||a.role==='admin')return;
   dialog.querySelector('.admin-body').innerHTML=`<section class="admin-panel admin-access-editor"><button class="link-btn" data-admin-tab="students">Retour aux étudiants</button><h2>${esc(a.full_name||'Étudiant')}</h2><p>${esc(a.email)}</p><form id="adminAccessForm" data-user="${a.id}"><div class="admin-filter"><label>Action<select name="status"><option value="active">Accorder / prolonger l’accès</option><option value="inactive">Désactiver l’accès</option><option value="cancelled">Annuler l’accès</option><option value="expired">Marquer expiré</option></select></label><label>Formule<select name="plan"><option value="standard">Prepago</option><option value="ai_plus" ${a.subscription_plan==='ai_plus'?'selected':''}>Prepago AI+ (en préparation)</option></select></label><label>Jours à ajouter<input name="days" type="number" min="1" max="3650" value="30"></label></div><p>Les jours s’ajoutent à l’accès restant. Les données de l’étudiant sont conservées.</p><label>Motif de la modification<input name="reason" minlength="3" maxlength="250" placeholder="Ex. Paiement reçu, accès offert…" required></label><button class="primary-btn" type="submit">Enregistrer l’accès</button></form></section>`;
  }
  dialog.addEventListener('click',async e=>{
-  if(busy)return;
-  if(e.target.closest('[data-admin-close]'))dialog.close();
+  if(busy||!enabled||!dialog.open)return;
+  if(e.target.closest('[data-admin-close]')){dialog.close();purge();return}
+  if(!snapshot&&!e.target.closest('[data-admin-refresh]'))return;
   const t=e.target.closest('[data-admin-tab]');if(t){tab=t.dataset.adminTab;draw()}
   const edit=e.target.closest('[data-admin-access]');if(edit)editAccess(edit.dataset.adminAccess);
   if(e.target.closest('[data-admin-promos]'))window.PrepagoPromos?.open();
@@ -78,7 +79,9 @@
   catch(err){if(g===generation)note(err.code==='40001'?'Le compte a changé. Actualise avant de réessayer.':'Impossible d’enregistrer cet accès. Vérifie les champs et tes droits.',true)}
   finally{if(g===generation){busy=false;if(form.isConnected)form.querySelector('button[type=submit]').disabled=false}}
  });
- dialog.addEventListener('close',()=>window.PrepagoInstagram?.lock());
+ function purge(){generation++;snapshot=null;catalogue=[];reports=[];contentHealth=null;query='';filter='all';busy=false;dialog.replaceChildren();window.PrepagoInstagram?.lock()}
+ dialog.addEventListener('close',()=>{if(!dialog.open)purge()});
+ window.addEventListener('pagehide',()=>{dialog.close();purge()});
  dialog.addEventListener('cancel',e=>{if(busy)e.preventDefault()});
  document.addEventListener('click',e=>{if(e.target.closest('[data-admin-open]'))void open()});
  const accountBase=renderAccount;renderAccount=function(){accountBase();controls()};

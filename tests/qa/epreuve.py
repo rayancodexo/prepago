@@ -38,7 +38,14 @@ with Site() as site:
     goto_page(page, 'epreuve')
     page.wait_for_timeout(700)
     look = page.evaluate("(() => ({title: getComputedStyle(document.querySelector('#page h1')).fontSize, nav: !!document.querySelector('.nav-item[data-page=epreuve][aria-current=page]')}))()")
-    check('Épreuve opens from the sidebar with a 22px title', look['title'] == '22px' and look['nav'], look)
+    check('Épreuve opens from the sidebar with the responsive title size', look['title'] == page.evaluate('''() => {
+        const probe = document.createElement("span");
+        probe.style.fontSize = "var(--text-title)";
+        document.querySelector("#page").append(probe);
+        const size = getComputedStyle(probe).fontSize;
+        probe.remove();
+        return size;
+    }''') and look['nav'], look)
     rows = page.locator('[data-epreuve-paper]')
     check('papers of the student’s filière are listed', rows.count() == 2 and 'barème disponible' in (rows.first.inner_text()), [rows.count(), text(page, '.epreuve-papers')])
     page.evaluate('() => { const el = document.querySelector("[data-epreuve-filter=filiere]"); el.value = ""; el.dispatchEvent(new Event("change", {bubbles: true})); }')
@@ -60,7 +67,7 @@ with Site() as site:
     check('exam opens full screen with the paper', page.locator('.epreuve-focus').is_visible() and page.locator('.epreuve-focus iframe').count() == 1)
     clock = text(page, '#epreuveClock') or ''
     check('big countdown starts at 3 hours', clock in ('3:00:00', '2:59:59', '2:59:58'), clock)
-    check('the running exam is kept in case of reload', page.evaluate(f'!!localStorage.getItem("prepago-epreuve-run-{A}")'))
+    check('the running exam is kept in case of reload', page.evaluate(f'!!sessionStorage.getItem("prepago-epreuve-run-{A}")'))
     page.locator('.epreuve-focus-actions [data-epreuve-pause]').click()
     page.wait_for_timeout(300)
     check('pause hides the paper', page.locator('.epreuve-paused').is_visible() and not page.locator('#epreuvePaper').is_visible())
@@ -128,7 +135,7 @@ with Site() as site:
     page.locator(f'[data-epreuve-paper="{P1["id"]}"]').click()
     page.locator('[data-epreuve-start]').click()
     page.wait_for_timeout(500)
-    page.evaluate(f'''(() => {{ const k = "prepago-epreuve-run-{A}", r = JSON.parse(localStorage.getItem(k)); r.startedAt = Date.now() - r.durationSeconds * 1000 + 2000; localStorage.setItem(k, JSON.stringify(r)); }})()''')
+    page.evaluate(f'''(() => {{ const k = "prepago-epreuve-run-{A}", r = JSON.parse(sessionStorage.getItem(k)); r.startedAt = Date.now() - r.durationSeconds * 1000 + 2000; sessionStorage.setItem(k, JSON.stringify(r)); }})()''')
     page.once('dialog', lambda d: d.accept())
     page.reload(wait_until='load')
     page.wait_for_timeout(1500)

@@ -26,6 +26,7 @@ TOUR = '''() => { const vids = [...document.querySelectorAll('video[data-tour]')
 with Site() as site:
     for vp in ('wide', 'tablet', 'phone'):
         page, problems = site.open('/', vp, {'mode': 'signed-out'}, wait=1200)
+        page.click('.atlas-tour > summary')
         page.locator('[data-tour-box]').scroll_into_view_if_needed()
         page.wait_for_timeout(600)
         t = page.evaluate(TOUR)

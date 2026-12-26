@@ -68,7 +68,14 @@ with Site() as site:
     goto_page(page, 'colle')
     page.wait_for_timeout(500)
     look = page.evaluate("(() => ({title: getComputedStyle(document.querySelector('#page h1')).fontSize, nav: !!document.querySelector('.nav-item[data-page=colle][aria-current=page]')}))()")
-    check('Colle opens from the sidebar with a 22px title', look['title'] == '22px' and look['nav'], look)
+    check('Colle opens from the sidebar with the responsive title size', look['title'] == page.evaluate('''() => {
+        const probe = document.createElement("span");
+        probe.style.fontSize = "var(--text-title)";
+        document.querySelector("#page").append(probe);
+        const size = getComputedStyle(probe).fontSize;
+        probe.remove();
+        return size;
+    }''') and look['nav'], look)
     check('Épreuve is in the sidebar too', page.locator('.nav-item[data-page=epreuve]').count() == 1)
     check('old Colles et DS entry is gone', page.locator('.nav-item[data-page=grades]').count() == 0)
     page.locator('#colleChapterSearch').fill('complexes')

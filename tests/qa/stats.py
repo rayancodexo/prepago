@@ -18,7 +18,7 @@ with Site() as site:
             assert not p.locator('#stats img').count()
             for width in [320,360,375,390,412,430,768,1024,1280,1440,1920]:
                 p.set_viewport_size({'width':width,'height':800})
-                print(width,p.evaluate('''()=>['html','.prepago-admin','#stats'].map(s=>{const x=document.querySelector(s);return x.scrollWidth-x.clientWidth})'''))
+                assert max(p.evaluate('''()=>['html','.prepago-admin','#stats'].map(s=>{const x=document.querySelector(s);return x.scrollWidth-x.clientWidth})''')) <= 0, width
             for n in ['1','7','90','all','custom']:
                 p.select_option('#stats select',n)
                 p.wait_for_selector('#stats .kpis')

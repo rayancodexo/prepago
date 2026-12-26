@@ -237,3 +237,6 @@ body .home .home-exams[data-count="2"] .home-exam-count { font-size: 30px; line-
 @media (max-width: 420px) { .home-exam-row input[type="date"] { width: 132px; } }
 
 /* Keep the countdown card the size it had when it held a title, a date and a link. */
+
+/* Reserve both rows when the set of followed exams changes. */
+#page .plan .plan-card.home-cnc { min-height: 165px; }

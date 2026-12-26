@@ -1,0 +1,21 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const auth=fs.readFileSync('dist/auth.js','utf8');
+const guard=auth.slice(auth.indexOf('async function screenNewPassword'),auth.indexOf('function friendlyError'));
+const area=()=>{const m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)}};
+const ctx={crypto,TextEncoder,AbortController,setTimeout,clearTimeout,localStorage:area(),sessionStorage:area(),pendingEmailKey:'email',confirm:()=>false};
+ctx.window=ctx;vm.runInNewContext(guard,ctx);
+(async()=>{
+ const pass='demo-only-for-tests';
+ const hash=require('node:crypto').createHash('sha1').update(pass).digest('hex').toUpperCase();
+ let count=20;
+ ctx.fetch=async(url,o)=>{assert.equal(url,'https://api.pwnedpasswords.com/range/'+hash.slice(0,5));assert.equal(o.credentials,'omit');assert.equal(o.headers['Add-Padding'],'true');return new Response(hash.slice(5)+':'+count)};
+ await assert.rejects(ctx.screenNewPassword(pass),e=>e.code==='password_exposed');
+ count=0;await ctx.screenNewPassword(pass);
+ ctx.fetch=async()=>{throw Error()};await assert.rejects(ctx.screenNewPassword(pass),e=>e.code==='screen_unavailable');ctx.confirm=()=>true;await ctx.screenNewPassword(pass);
+ const key='prepago-unsynced-A';ctx.localStorage.setItem(key,'draft');ctx.localStorage.setItem('prepago-user-B','other');ctx.migrateTabData('A');assert.equal(ctx.sessionStorage.getItem(key),'draft');assert.equal(ctx.localStorage.getItem(key),null);ctx.clearPrivateCache('A');assert.equal(ctx.sessionStorage.getItem(key),null);assert.equal(ctx.localStorage.getItem('prepago-user-B'),'other');
+ assert.equal(auth.match(/await screenNewPassword\(values.password\)/g).length,3);
+ const sync=auth.slice(auth.indexOf('function scheduleCloudSave'),auth.indexOf('function workspaceIsBusy'));
+ Object.assign(ctx,{currentUser:{id:'A'},accessAllowed:true,syncConflict:false,syncTimer:null,syncChain:Promise.resolve(),syncRevision:null,pendingState:null,syncStatus(){},supabase:{rpc:async()=>({error:true})}});
+ vm.runInNewContext(sync,ctx);ctx.scheduleCloudSave({test:true});await ctx.flushCloudState();assert(ctx.pendingState.test);assert(ctx.sessionStorage.getItem(key));assert.equal(ctx.localStorage.getItem(key),null);
+ console.log('PASS blocked, padded, unavailable, consent, migration, sign-out, isolation and failed sync');
+})().catch(e=>{console.error(e);process.exitCode=1});

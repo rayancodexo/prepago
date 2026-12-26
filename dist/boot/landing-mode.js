@@ -1,0 +1,1 @@
+if (!/(access_token|refresh_token|type=recovery|recovery=1|auth=forgot|error=|code=|token_hash=)/.test(location.hash + location.search) && !['#connexion','#inscription','#dashboard'].includes(location.hash)) document.body.classList.add('landing-view');

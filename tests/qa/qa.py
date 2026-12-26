@@ -99,6 +99,7 @@ class Site:
     def __enter__(self):
         handler = functools.partial(Quiet, directory=DIST)
         socketserver.TCPServer.allow_reuse_address = True
+        socketserver.ThreadingTCPServer.request_queue_size = 128
         self.httpd = socketserver.ThreadingTCPServer(('127.0.0.1', 0), handler)
         self.base = f'http://127.0.0.1:{self.httpd.server_address[1]}'
         threading.Thread(target=self.httpd.serve_forever, daemon=True).start()
@@ -122,6 +123,8 @@ class Site:
 
         def route(r):
             url = r.request.url
+            if url.startswith('https://api.pwnedpasswords.com/range/'):
+                return r.fulfill(status=200, headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'Add-Padding'}, body='0'*35+':0')
             if not url.startswith(self.base):
                 return r.abort()
             if '/vendor/supabase' in url:

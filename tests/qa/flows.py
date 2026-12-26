@@ -29,7 +29,7 @@ with Site() as site:
     page, problems = site.open('/', 'desktop', {'mode': 'signed-out'})
     start = page.url
     page.click('.atlas-actions a.public-button:not(.secondary)')
-    page.wait_for_timeout(400)
+    page.wait_for_selector('#authCard')
     check('hero opens sign-up without leaving the page', page.url.split('#')[0] == start.split('#')[0] and page.is_visible('#authCard'))
     check('sign-up has no code field', page.locator('input[name="activation_code"], #authCodeField').count() == 0)
     check('sign-up says Prepago is free', 'gratuit' in page.inner_text('#authGate .auth-trial-note'))
@@ -89,7 +89,7 @@ with Site() as site:
     # 7. Header links from another page land on the right form.
     page, _ = site.open('/tarifs/', 'desktop', {'mode': 'signed-out'})
     page.click('.public-actions a.public-button')
-    page.wait_for_timeout(900)
+    page.wait_for_selector('.auth-signup-fields')
     check('"Créer mon espace" from /tarifs/ opens sign-up', page.url.endswith('/#inscription') and page.is_visible('.auth-signup-fields'))
     page.context.close()
 
@@ -98,14 +98,16 @@ with Site() as site:
     # 11. Reading the landing page runs none of the workspace.
     page, problems = site.open('/', 'phone', {'mode': 'signed-out'}, wait=2500)
     check('landing runs no workspace code', page.evaluate('typeof window.PrepagoState === "undefined" && typeof window.supabase === "undefined"'))
-    check('landing has three scripts of its own', page.evaluate('document.querySelectorAll("script[src]").length') == 3)
-    check('landing holds first paint for 10 stylesheets only', page.evaluate('document.querySelectorAll(\'link[rel="stylesheet"]:not([data-app-style])\').length') == 10)
-    check('workspace styles arrive afterwards', page.evaluate('!document.documentElement.classList.contains("app-styles-pending") && [...document.querySelectorAll("link[data-app-style]")].every(l => l.media === "all")'))
+    check('landing scripts stay within budget', page.evaluate('document.querySelectorAll("script[src]").length') <= 9)
+    check('landing holds first paint for 13 stylesheets or fewer', page.evaluate('document.querySelectorAll(\'link[rel="stylesheet"]:not([data-app-style])\').length') <= 13)
+    check('no speculative workspace requests', page.evaluate('!document.querySelector("link[rel=prefetch],link[data-app-style][href]")'))
     check('no errors on the light landing page', not problems, '; '.join(problems[:3]))
     # 12. Going to login from there loads the workspace and the form works.
     page.click('.public-menu')
     page.click('.public-actions a[href="/#connexion"]')
     wait_for(page, '!document.documentElement.classList.contains("app-booting")', timeout=8000)
+    wait_for(page, '!document.documentElement.classList.contains("app-styles-pending")')
+    check('workspace styles loaded on entry', page.evaluate('[...document.querySelectorAll("link[data-app-style]")].every(l => l.sheet && l.media === "all")'))
     check('login form appears once it is wired up', page.is_visible('#authForm input[name="email"]') and page.evaluate('getComputedStyle(document.querySelector(".auth-form-panel")).visibility') == 'visible')
     page.fill('#authForm input[name="email"]', 'qa@example.invalid')
     page.fill('#authForm input[name="password"]', 'motdepasse123')

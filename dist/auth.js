@@ -292,6 +292,7 @@ function showApp(profile) {
   document.body.classList.remove('auth-pending');
 }
 
+let saveSequence = 0;
 function scheduleCloudSave(nextState) {
   if (!currentUser || !accessAllowed) return;
   pendingState = nextState;
@@ -304,27 +305,29 @@ function scheduleCloudSave(nextState) {
 function flushCloudState() {
   clearTimeout(syncTimer);
   if (!currentUser || !accessAllowed || !pendingState) return syncChain;
+  // An older failed write must never queue itself behind a newer snapshot.
+  const sequence = ++saveSequence, generation = sessionGeneration;
   const snapshot = pendingState;
   const userId = currentUser.id;
   pendingState = null;
   syncChain = syncChain.then(async () => {
-    if (currentUser?.id !== userId) return;
+    if (generation !== sessionGeneration || currentUser?.id !== userId) return;
     const { data, error } = await supabase.rpc('save_student_state', {
       next_data: snapshot,
       expected_updated_at: syncRevision
     });
-    if (currentUser?.id !== userId) return;
+    if (generation !== sessionGeneration || currentUser?.id !== userId) return;
     if (error) throw error;
     const result = Array.isArray(data) ? data[0] : data;
     if (!result?.saved) { syncConflict = true; throw new Error('state_conflict'); }
     syncRevision = result.server_updated_at;
     window.dispatchEvent(new Event('prepago:xp-synced'));
-    if (currentUser?.id === userId && !pendingState) {
+    if (currentUser?.id === userId && sequence === saveSequence && !pendingState) {
       try { sessionStorage.removeItem(`prepago-unsynced-${userId}`); } catch {}
       syncStatus('Enregistré');
     }
   }).catch(() => {
-    if (currentUser?.id === userId) {
+    if (generation === sessionGeneration && currentUser?.id === userId && sequence === saveSequence && !pendingState) {
       pendingState ||= snapshot;
       syncStatus(syncConflict ? 'Conflit · Voir les options' : 'Non synchronisé · Réessayer');
       void window.PrepagoSupport?.record(syncConflict ? 'sync_conflict' : 'cloud_sync_failure');

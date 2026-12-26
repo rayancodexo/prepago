@@ -1,13 +1,18 @@
-
-(function () {
-  var root = document.documentElement, sheets = [].slice.call(document.querySelectorAll('link[data-app-style]'));
-  root.classList.add('app-booting', 'app-styles-pending');
-  function settle() { if (sheets.every(function (l) { return l.sheet || l.dataset.failed; })) root.classList.remove('app-styles-pending'); }
-  sheets.forEach(function (l) {
-    l.addEventListener('load', function () { l.media = 'all'; settle(); });
-    l.addEventListener('error', function () { l.dataset.failed = '1'; settle(); });
-  });
-  settle();
-  setTimeout(function () { sheets.forEach(function (l) { l.media = 'all'; }); root.classList.remove('app-styles-pending'); }, 6000);
-})();
-
+document.documentElement.classList.add('app-booting');
+window.PrepagoLoadStyles = function () {
+  const root = document.documentElement;
+  const sheets = [...document.querySelectorAll('link[data-app-style]')];
+  root.classList.add('app-styles-pending');
+  let pending = sheets.length;
+  const reveal = () => root.classList.remove('app-styles-pending');
+  const timeout = setTimeout(reveal, 6000);
+  function settled() {
+    if (--pending === 0) { clearTimeout(timeout); reveal(); }
+  }
+  for (const sheet of sheets) {
+    sheet.addEventListener('load', settled, {once:true});
+    sheet.addEventListener('error', settled, {once:true});
+    sheet.media = 'all';
+    sheet.href = sheet.dataset.href;
+  }
+};

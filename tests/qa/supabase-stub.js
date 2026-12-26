@@ -178,6 +178,12 @@
     },
     record_workspace_fault: () => true,
     submit_support_report: () => uid,
+    touch_section: () => null,
+    study_metrics: args => {
+      if (!cfg.admin || cfg.statsError) throw Error('forbidden');
+      const day=args.date_to, p={lo:args.date_from||day,hi:day,total:5,registrations:2,activated:1,existing:1,sessions:3,dau:2,wau:2,mau:2,minutes:45,exams:0,chapters:1,today:2,week:2};
+      return {periods:[p,{...p,sessions:1}],days:[{...p,day}],health:{papers:0,solutions:2},diagnostics:{errors:0,sync:0},tracks:{MP:5},schools:{'<img src=x>':5},features:null};
+    },
     admin_dashboard: () => ({ accounts: [], activity: [] }),
   };
   const client = {

@@ -1,0 +1,28 @@
+#stats{color:#10244b;font-size:14px;line-height:1.5;overflow-wrap:anywhere;min-width:0}
+#stats form,#stats .row{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+#stats label{font-size:12px;font-weight:600}
+#stats :is(input,select){display:block;margin-top:4px;max-width:100%;border:1px solid #ccd7e9;border-radius:9px;background:white;color:inherit;padding:9px;font:inherit;font-size:15px}
+#stats :is(input,select,button){min-height:44px}
+#stats button:disabled{opacity:.55}
+#stats :is(.kpis,.plots){display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));margin:16px 0}
+#stats .plots{grid-template-columns:repeat(auto-fit,minmax(min(100%,345px),1fr))}
+#stats section{background:white;border:1px solid #dce5f3;border-radius:16px;box-shadow:0 3px 9px #12345605;padding:18px;min-width:0;overflow:auto}
+#stats :is(p,small,details){color:#475e7d}
+#stats summary{cursor:pointer;font-weight:600}
+#stats strong{font-size:28px;display:block;font-variant-numeric:tabular-nums;margin:6px 0}
+#stats h3{font-size:16px;margin:0 0 14px}
+#stats .row{justify-content:space-between;margin-top:10px}
+#stats progress{width:100%;height:9px;accent-color:#065cff}
+#stats table{width:100%;text-align:left;font-size:13px}
+#stats td{padding:8px 0;border-bottom:1px solid #edf1fa}
+#stats .bars,#stats .spark{display:flex;align-items:end;gap:2px;height:118px;overflow-x:auto;background:repeating-linear-gradient(#e5eefa 0 1px,transparent 1px 25%);border-bottom:1px solid #ccd9ea}
+#stats .spark{height:22px;background:none;border:0;margin-top:9px}
+#stats .spark:empty{display:none}
+#stats .bars span,#stats .spark i{flex:1;max-width:42px;height:max(2px,var(--v));background:#1767ef;border-radius:4px 4px 0 0}
+#stats .bars span{min-width:4px}
+#stats .spark i{background:#a6c9ff}
+#stats .heat{display:grid;grid-template-columns:36px repeat(24,minmax(12px,1fr));gap:3px}
+#stats .heat i{border-radius:3px}
+#stats .bars span:is(:hover,:focus),#stats .heat i:is(:hover,:focus){background:#10244b!important}
+#stats [role=status]{min-height:22px}
+@media(max-width:520px){#stats section{padding:12px}#stats .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#stats .kpis section{font-size:12px;padding:9px}#stats strong{font-size:21px}}

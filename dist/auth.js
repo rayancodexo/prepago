@@ -867,3 +867,22 @@ try {
   if (recoveryMode) { recoveryCallbackInvalid = true; recoverySessionReady = false; showRecovery(); resetRequestStatus.textContent = friendlyError(error); }
   else { showLogin(); document.body.classList.remove('landing-view'); setStatus(friendlyError(error)); }
 } finally { submit.disabled = false; }
+
+// Count intentional interactions only. Never transmit the clicked content or URL.
+const seenSections = new Set();
+let sectionDay;
+document.addEventListener('click', event => {
+  if (!event.isTrusted || document.hidden || !accessAllowed || !currentUser ||
+      window.PrepagoAccount?.isAdmin || document.body.matches('.landing-view,.auth-pending') ||
+      !event.target.closest('#page,#mainNav,.nav-item,[data-go]')) return;
+  const key = event.target.closest('.weekly-xp-card') ? 'ranking' :
+    event.target.closest('[data-page]')?.dataset.page || event.target.closest('[data-go]')?.dataset.go || currentPage;
+  const area = key === 'projects' ? 'tipe' : key;
+  if (!['overview','subjects','tasks','calendar','focus','cnc','epreuve','colle','tipe','ranking','ai','progress'].includes(area)) return;
+  const date = new Intl.DateTimeFormat('sv-SE',{timeZone:'Africa/Casablanca'}).format(new Date());
+  const tag = sessionGeneration + ':' + date;
+  if (sectionDay !== tag) { seenSections.clear(); sectionDay = tag; }
+  if (seenSections.has(area)) return;
+  seenSections.add(area);
+  Promise.resolve(supabase.rpc('touch_section',{area_key:area})).catch(()=>{});
+}, true);

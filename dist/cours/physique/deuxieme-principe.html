@@ -1,0 +1,201 @@
+<!-- Deuxième principe de la thermodynamique pour un système fermé. PCSI, programme officiel de physique, partie 5.4.
+     Texte, formules en LaTeX entre \( \) ou \[ \], figures en SVG. Le reste est fait par /course.js. -->
+<div data-course-panel="course">
+<p data-course-lead>Un café chaud refroidit. Il ne se réchauffe jamais tout seul, même si l’énergie serait conservée. Le premier principe ne l’interdit pas. Le deuxième, si : il donne le <b>sens</b> du temps.</p>
+
+<section data-title="1. Le problème">
+<div>
+<h2>1. Ce que le premier principe ne dit pas</h2>
+<p>Trois choses qu’on ne voit jamais, et qui respectent pourtant \({\Delta U=W+Q}\) :</p>
+<ul><li>un corps froid qui donne de la chaleur à un corps chaud, tout seul ;</li><li>un gaz qui retourne tout seul dans la moitié de son récipient ;</li><li>une balle posée au sol qui se refroidit et se met à sauter.</li></ul>
+<p>Ces transformations sont <b>irréversibles</b> : le film passé à l’envers est absurde. Une transformation est <b>réversible</b> si on peut la parcourir en sens inverse, en repassant par les mêmes états, pour le système <b>et</b> pour l’extérieur. C’est un cas limite : très lent, sans frottement, sans écart de température.</p>
+</div>
+<aside><div><b>À retenir</b>Premier principe : conservation. Deuxième principe : <b>évolution</b>.</div><div><b class="is-trap">Piège</b>Réversible demande plus que quasi-statique. Un piston qui frotte peut avancer très lentement : quasi-statique, mais irréversible.</div></aside>
+</section>
+
+<section data-title="2. L'énoncé">
+<div>
+<h2>2. L’énoncé</h2>
+<p>Tout système possède une <b>entropie</b> \(S\), en \({\mathrm{J\cdot K^{-1}}}\). C’est une fonction d’état, extensive. Pour un système fermé :</p>
+<div class="co-key">\[\Delta S=S_e+S_c\]\[S_c\ge0\]</div>
+<ul><li>\(S_e\) est l’entropie <b>échangée</b> avec les thermostats :\[S_e=\sum_i\frac{Q_i}{T_i}\]\(Q_i\) est reçu du thermostat à la température \(T_i\).</li><li>\(S_c\) est l’entropie <b>créée</b>. Elle est positive, ou nulle si la transformation est <b>réversible</b>.</li></ul>
+<p>Pour une évolution infinitésimale au contact d’un thermostat à \(T_e\) :\[dS=\delta S_e+\delta S_c\qquad\delta S_e=\frac{\delta Q}{T_e}\]</p>
+<h3>Les cas utiles</h3>
+<ul><li>Adiabatique : \({S_e=0}\), donc \({\Delta S=S_c\ge0}\). L’entropie ne peut pas diminuer.</li><li>Adiabatique <b>et</b> réversible : \({\Delta S=0}\). On dit <b>isentropique</b>.</li><li>Cycle : \({\Delta S=0}\), donc \({S_e=-S_c\le0}\).</li></ul>
+</div>
+<aside><div><b class="is-trap">Piège</b>Dans \(S_e\), c’est la température du <b>thermostat</b>, pas celle du système.</div><div><b>Désordre</b>Boltzmann : \({S=k_B\ln\Omega}\), où \(\Omega\) est le nombre d’états microscopiques possibles. Plus il y a de façons d’être, plus \(S\) est grande.</div><div><b class="is-trap">Piège</b>\(S\) peut diminuer ! L’eau du congélateur perd de l’entropie. C’est \(S_c\) qui ne peut pas être négative.</div></aside>
+</section>
+
+<section data-title="3. Les causes">
+<div>
+<h2>3. Pourquoi une transformation est irréversible</h2>
+<p>La cause est toujours un <b>écart</b> ou un <b>frottement</b>.</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Cause</th><th>Exemple</th><th>Pour s’approcher du réversible</th></tr></thead><tbody>
+<tr><td>Écart de <b>température</b></td><td>Un café dans une pièce froide</td><td>Des petits écarts, l’un après l’autre</td></tr>
+<tr><td>Écart de <b>pression</b></td><td>Une détente dans le vide</td><td>Un piston très lent</td></tr>
+<tr><td>Écart de <b>concentration</b></td><td>Un sirop qui se mélange à l’eau</td><td>Presque impossible</td></tr>
+<tr><td><b>Frottement</b>, effet Joule</td><td>Un frein, une résistance</td><td>Enlever ce qui frotte</td></tr>
+</tbody></table></div>
+<p>Voici deux blocs de même capacité \({C=1{,}0\ \mathrm{kJ\cdot K^{-1}}}\), à 360 K et 280 K. On les met en contact, isolés du reste. Choisis la chaleur \(Q\) qui passe du chaud au froid :</p>
+<div class="co-fig co-lab" data-lab="contact">
+<div class="co-row"><label for="coContact"><b>Bouge \(Q\) :</b></label><output for="coContact"></output></div>
+<div class="co-row"><input id="coContact" type="range" min="0" max="80" step="2" value="16"></div>
+<div><svg data-plot="entropy" viewBox="0 0 420 300" role="img" aria-label="Entropie créée en fonction de la chaleur passée du bloc chaud au bloc froid : une bosse, maximale à 40 kJ"></svg><p>L’entropie créée selon \(Q\)</p></div>
+<div><svg data-plot="blocks" viewBox="0 0 300 300" role="img" aria-label="Températures des deux blocs"></svg><p>La température des deux blocs</p></div>
+<div class="co-row is-picks"><button type="button" data-q="0">Q = 0</button><button type="button" data-q="40">Q = 40 kJ</button><button type="button" data-q="80">Q = 80 kJ</button></div>
+</div>
+<p>Le système monte la bosse et s’arrête au <b>sommet</b> : là où les températures sont égales. Redescendre voudrait dire \(S_c&lt;0\) : interdit.</p>
+</div>
+<aside><div><b>À retenir</b>Pour un système isolé, l’équilibre est l’état d’<b>entropie maximale</b>.</div></aside>
+</section>
+
+<section data-title="4. Les identités">
+<div>
+<h2>4. Les différentielles de U et de H</h2>
+<p>Imagine une transformation réversible. Alors \({\delta W=-P\,dV}\) et \({\delta Q=T\,dS}\). On remplace dans le premier principe :</p>
+<div class="co-key">\[dU=T\,dS-P\,dV\]</div>
+<p>Avec \({H=U+PV}\), on a \({dH=dU+P\,dV+V\,dP}\), donc :</p>
+<div class="co-key">\[dH=T\,dS+V\,dP\]</div>
+<p>Ces relations ne contiennent que des fonctions d’état. Elles sont donc vraies pour <b>toute</b> transformation entre deux états d’équilibre voisins.</p>
+<p>On y lit les définitions <b>thermodynamiques</b> de la température et de la pression :\[T=\left(\frac{\partial U}{\partial S}\right)_V\qquad P=-\left(\frac{\partial U}{\partial V}\right)_S\]</p>
+</div>
+<aside><div><b>À quoi ça sert</b>À trouver \(S\) : isole \(dS\), puis intègre.</div><div><b class="is-trap">Piège</b>\({\delta Q=T\,dS}\) seulement si c’est réversible. L’identité \({dU=T\,dS-P\,dV}\), elle, est toujours vraie.</div></aside>
+</section>
+
+<section data-title="5. Entropie">
+<div>
+<h2>5. L’entropie d’un gaz et d’un liquide</h2>
+<p>L’expression de l’entropie te sera <b>donnée</b>. Tu dois savoir t’en servir, et la retrouver est un bon exercice.</p>
+<h3>Gaz parfait</h3>
+<div class="co-key">\[\Delta S=C_V\ln\frac{T_2}{T_1}+nR\ln\frac{V_2}{V_1}\]\[\Delta S=C_P\ln\frac{T_2}{T_1}-nR\ln\frac{P_2}{P_1}\]</div>
+<details><summary>Les retrouver</summary><p>\(dS=\dfrac{dU}{T}+\dfrac PT\,dV=C_V\,\dfrac{dT}{T}+nR\,\dfrac{dV}{V}\), puis on intègre.</p><p>Avec \(H\) : \(dS=\dfrac{dH}{T}-\dfrac VT\,dP=C_P\,\dfrac{dT}{T}-nR\,\dfrac{dP}{P}\).</p></details>
+<h3>Liquide ou solide</h3>
+<p>\({dS=\dfrac{C\,dT}{T}}\), donc :</p>
+<div class="co-key">\[\Delta S=C\ln\frac{T_2}{T_1}\]</div>
+<h3>Thermostat</h3>
+<p>Sa température \(T_e\) ne change pas. S’il <b>reçoit</b> \(Q'\) : \({\Delta S_{\mathrm{th}}=\dfrac{Q'}{T_e}}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>\(T\) en <b>kelvins</b> dans le logarithme. \(\ln\frac{80}{20}\) avec des degrés Celsius ne veut rien dire.</div><div><b>Lecture</b>Plus chaud : plus d’entropie. Plus de place : plus d’entropie.</div></aside>
+</section>
+
+<section data-title="6. Laplace">
+<div>
+<h2>6. La loi de Laplace</h2>
+<p>Un gaz parfait subit une transformation <b>adiabatique et réversible</b>, avec \(\gamma\) constant. Alors \({\Delta S=0}\), et on en tire :</p>
+<div class="co-key">\[PV^\gamma=\text{constante}\]</div>
+<p>Avec \({PV=nRT}\), deux autres formes :\[TV^{\gamma-1}=\text{constante}\qquad T^\gamma P^{1-\gamma}=\text{constante}\]</p>
+<details><summary>Voir la démonstration</summary><p>\({\Delta S=0}\) donne \({C_V\ln\dfrac{T_2}{T_1}=-nR\ln\dfrac{V_2}{V_1}}\).</p><p>Or \({C_V=\dfrac{nR}{\gamma-1}}\), donc \(\ln\dfrac{T_2}{T_1}=-(\gamma-1)\ln\dfrac{V_2}{V_1}\).</p><p>D’où \(T_2V_2^{\gamma-1}=T_1V_1^{\gamma-1}\).</p></details>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 300" role="img" aria-label="Diagramme de Clapeyron : l’adiabatique réversible est plus raide que l’isotherme qui passe par le même point"><path class="ax" d="M60 24V256H586"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(60 22) rotate(0)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(588 256) rotate(90)"/><text class="it" x="28" y="36" font-size="20">P</text><text class="it" x="566" y="286" font-size="20">V</text><path class="curve" d="M134.3 30.0L139.1 43.5L143.8 55.5L148.5 66.2L153.3 75.8L158.0 84.5L162.7 92.4L167.4 99.6L172.2 106.2L176.9 112.3L181.6 117.9L186.4 123.0L191.1 127.8L195.8 132.3L200.6 136.5L205.3 140.4L210.0 144.0L214.7 147.4L219.5 150.7L224.2 153.7L228.9 156.5L233.7 159.3L238.4 161.8L243.1 164.3L247.8 166.6L252.6 168.8L257.3 170.9L262.0 172.8L266.8 174.7L271.5 176.6L276.2 178.3L281.0 180.0L285.7 181.6L290.4 183.1L295.1 184.6L299.9 186.0L304.6 187.3L309.3 188.6L314.1 189.9L318.8 191.1L323.5 192.2L328.2 193.4L333.0 194.5L337.7 195.5L342.4 196.5L347.2 197.5L351.9 198.4L356.6 199.4L361.4 200.3L366.1 201.1L370.8 201.9L375.5 202.8L380.3 203.5L385.0 204.3L389.7 205.0L394.5 205.8L399.2 206.5L403.9 207.2L408.7 207.8L413.4 208.5L418.1 209.1L422.8 209.7L427.6 210.3L432.3 210.9L437.0 211.4L441.8 212.0L446.5 212.5L451.2 213.1L455.9 213.6L460.7 214.1L465.4 214.6L470.1 215.0L474.9 215.5L479.6 216.0L484.3 216.4L489.1 216.8L493.8 217.3L498.5 217.7L503.2 218.1L508.0 218.5L512.7 218.9L517.4 219.3L522.2 219.6L526.9 220.0L531.6 220.4L536.4 220.7L541.1 221.1L545.8 221.4L550.5 221.8L555.3 222.1L560.0 222.4" style="stroke:#2451C6"/><path class="curve" d="M155.8 30.0L160.3 46.6L164.8 61.4L169.3 74.6L173.8 86.4L178.3 97.0L182.8 106.6L187.3 115.3L191.8 123.2L196.2 130.4L200.7 137.0L205.2 143.1L209.7 148.7L214.2 153.9L218.7 158.7L223.2 163.1L227.7 167.2L232.2 171.1L236.7 174.6L241.2 178.0L245.6 181.1L250.1 184.0L254.6 186.8L259.1 189.4L263.6 191.8L268.1 194.1L272.6 196.3L277.1 198.3L281.6 200.3L286.1 202.1L290.6 203.8L295.0 205.5L299.5 207.1L304.0 208.6L308.5 210.0L313.0 211.3L317.5 212.6L322.0 213.9L326.5 215.0L331.0 216.2L335.5 217.2L340.0 218.3L344.4 219.3L348.9 220.2L353.4 221.1L357.9 222.0L362.4 222.8L366.9 223.6L371.4 224.4L375.9 225.2L380.4 225.9L384.9 226.6L389.4 227.2L393.8 227.9L398.3 228.5L402.8 229.1L407.3 229.7L411.8 230.2L416.3 230.8L420.8 231.3L425.3 231.8L429.8 232.3L434.3 232.8L438.7 233.2L443.2 233.7L447.7 234.1L452.2 234.5L456.7 234.9L461.2 235.3L465.7 235.7L470.2 236.1L474.7 236.4L479.2 236.8L483.7 237.1L488.1 237.4L492.6 237.8L497.1 238.1L501.6 238.4L506.1 238.7L510.6 239.0L515.1 239.2L519.6 239.5L524.1 239.8L528.6 240.0L533.1 240.3L537.5 240.5L542.0 240.8L546.5 241.0L551.0 241.2L555.5 241.5L560.0 241.7"/><circle cx="200" cy="136" r="5.5" fill="#121E35"/><text class="sm" x="320" y="62" font-weight="700" style="fill:#2451C6">isotherme</text><text class="sm vt" x="320" y="94" font-weight="700">adiabatique réversible</text></svg></div>
+<p>Dans le diagramme de Clapeyron, la courbe adiabatique réversible est <b>plus raide</b> que l’isotherme : sa pente est \(\gamma\) fois plus grande.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Trois conditions : gaz <b>parfait</b>, <b>adiabatique</b>, <b>réversible</b>. S’il en manque une, la loi est fausse. Une détente dans le vide est adiabatique, mais pas réversible.</div><div><b>Au brouillon</b>Écris les trois conditions avant la formule. Le correcteur les cherche.</div></aside>
+</section>
+
+<section data-title="7. Les détentes">
+<div>
+<h2>7. Le bilan des deux détentes</h2>
+<p>Les deux sont adiabatiques : \({S_e=0}\), donc \({\Delta S=S_c}\). Le gaz est parfait, donc \(T\) ne change pas.</p>
+<ul><li><b>Joule-Gay Lussac</b> : le volume passe de \(V_1\) à \({V_2>V_1}\).\[S_c=nR\ln\frac{V_2}{V_1}>0\]</li><li><b>Joule-Thomson</b> : la pression passe de \(P_1\) à \(P_2&lt;P_1\).\[S_c=nR\ln\frac{P_1}{P_2}>0\]</li></ul>
+<p>Les deux sont irréversibles. La cause est l’écart de pression.</p>
+</div>
+<aside><div><b>L’idée</b>Le gaz a plus de place. Il y a plus de façons de ranger les molécules : \(S\) augmente.</div></aside>
+</section>
+
+<section data-title="8. Troisième principe">
+<div>
+<h2>8. Le troisième principe</h2>
+<p>Les deux premiers ne parlent que de <b>variations</b>. Le troisième fixe le zéro : l’entropie d’un corps pur parfaitement cristallisé tend vers <b>zéro</b> quand \(T\) tend vers 0 K.</p>
+<p>C’est un principe de <b>référence</b>. Grâce à lui, on peut donner une valeur à \(S\), et pas seulement à \(\Delta S\). Les tables de chimie s’en servent.</p>
+</div>
+<aside><div><b>L’image</b>À 0 K, il n’y a plus qu’une seule façon de ranger le cristal : \({\Omega=1}\), donc \({S=k_B\ln1=0}\).</div></aside>
+</section>
+
+<section data-title="La méthode">
+<div>
+<h2>La méthode pour un bilan d’entropie</h2>
+<ol><li><b>Le système</b> et l’état final : comme pour un bilan d’énergie.</li><li><b>\(\Delta S\)</b> avec l’expression donnée : elle ne dépend que des deux états.</li><li><b>\(Q\)</b> avec le premier principe.</li><li><b>\(S_e\)</b> \({=Q/T_e}\), avec la température du thermostat.</li><li><b>\(S_c\)</b> \({=\Delta S-S_e}\). Vérifie qu’elle est positive.</li><li><b>Conclus.</b> \({S_c=0}\) : réversible. \({S_c>0}\) : irréversible, et dis pourquoi.</li></ol>
+</div>
+<aside><div><b>Le contrôle</b>\(S_c&lt;0\) ? Il y a une erreur de signe sur \(Q\), ou des degrés Celsius cachés quelque part.</div></aside>
+</section>
+
+</div>
+
+<div data-course-panel="summary">
+<div class="co-bar"><div><h2>La fiche</h2><p>Cache les formules, <span class="co-nowrap">dis-les</span> de tête, puis vérifie.</p></div><button type="button" class="in-button" data-course-hide>Tout cacher</button></div>
+<div class="co-rows">
+<div><div><b>Deuxième principe</b><small>Système fermé</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\Delta S=S_e+S_c\qquad S_c\ge0}\)</span></button></div>
+<div><div><b>Entropie échangée</b><small>\(T_i\) : température du thermostat</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({S_e=\displaystyle\sum_i\dfrac{Q_i}{T_i}}\)</span></button></div>
+<div><div><b>Entropie créée</b><small>Réversible, irréversible</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({S_c=0}\), puis \({S_c>0}\)</span></button></div>
+<div><div><b>Isentropique</b><small>Deux conditions suffisent</small></div><button type="button" class="co-formula" aria-pressed="false"><span>Adiabatique et réversible</span></button></div>
+<div><div><b>Causes d’irréversibilité</b><small>Quatre</small></div><button type="button" class="co-formula" aria-pressed="false"><span>Écart de \(T\), de \(P\), de concentration ; frottements</span></button></div>
+<div><div><b>Différentielle de \(U\)</b><small>Toujours vraie</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({dU=T\,dS-P\,dV}\)</span></button></div>
+<div><div><b>Différentielle de \(H\)</b><small>Toujours vraie</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({dH=T\,dS+V\,dP}\)</span></button></div>
+<div><div><b>Gaz parfait, avec \(T\) et \(V\)</b><small>Expression donnée au concours</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\Delta S=C_V\ln\dfrac{T_2}{T_1}+nR\ln\dfrac{V_2}{V_1}\)</span></button></div>
+<div><div><b>Gaz parfait, avec \(T\) et \(P\)</b><small>Expression donnée au concours</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\Delta S=C_P\ln\dfrac{T_2}{T_1}-nR\ln\dfrac{P_2}{P_1}\)</span></button></div>
+<div><div><b>Phase condensée</b><small>Liquide ou solide</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\Delta S=C\ln\dfrac{T_2}{T_1}}\)</span></button></div>
+<div><div><b>Loi de Laplace</b><small>Gaz parfait, adiabatique, réversible</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({PV^\gamma=}\) constante</span></button></div>
+<div><div><b>Laplace avec \(T\) et \(V\)</b><small>Mêmes conditions</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({TV^{\gamma-1}=}\) constante</span></button></div>
+<div><div><b>Laplace avec \(T\) et \(P\)</b><small>Mêmes conditions</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({T^\gamma P^{1-\gamma}=}\) constante</span></button></div>
+<div><div><b>Troisième principe</b><small>Cristal parfait</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(S\to0\) quand \(T\to0\ \mathrm K\)</span></button></div>
+</div>
+<p class="co-traps"><b>Les 3 pièges.</b> \({S_e=Q/T_e}\) avec la température du thermostat. Laplace demande trois conditions. \(S\) d’un système peut diminuer, \(S_c\) jamais.</p>
+</div>
+
+<div data-course-panel="easy">
+<h2>Exercices faciles</h2><p class="co-muted">Cherche d’abord seul. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>1. Un bloc de fer dans un lac</h3>
+<p>On jette un bloc de fer de 1,0 kg à 100 °C dans un lac à 15 °C. Donnée : \({c=0{,}45\ \mathrm{kJ\cdot K^{-1}\cdot kg^{-1}}}\).</p>
+<ol><li>Quelle est la température finale du bloc ?</li><li>Calcule la variation d’entropie du bloc.</li><li>Calcule la chaleur reçue par le bloc, puis l’entropie échangée.</li><li>Calcule l’entropie créée. Conclus.</li></ol></div>
+<div><details><summary>Indice</summary><p>Le lac est un thermostat à 288 K. Pour le bloc, \({\Delta S=mc\ln\dfrac{T_2}{T_1}}\).</p></details>
+<details><summary>Correction</summary><ol><li>15 °C : le lac ne change pas de température.</li><li>\(\Delta S=450\ln\dfrac{288}{373}=-116\ \mathrm{J\cdot K^{-1}}\).</li><li>\(Q=450\times(15-100)=-38{,}3\ \mathrm{kJ}\), donc \(S_e=\dfrac{Q}{288}=-133\ \mathrm{J\cdot K^{-1}}\).</li><li>\(S_c=\Delta S-S_e=+16\ \mathrm{J\cdot K^{-1}}>0\) : irréversible, à cause de l’écart de température. Remarque : l’entropie du bloc a diminué, et c’est normal.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>2. Eau chaude et eau froide</h3>
+<p>On mélange 1,0 kg d’eau à 80 °C et 1,0 kg d’eau à 20 °C dans un récipient calorifugé. Donnée : \({c=4{,}18\ \mathrm{kJ\cdot K^{-1}\cdot kg^{-1}}}\).</p>
+<ol><li>Calcule la température finale.</li><li>Calcule la variation d’entropie de l’ensemble.</li><li>Que vaut l’entropie créée ?</li><li>Pourquoi ne <span class="co-nowrap">voit-on</span> jamais de l’eau tiède se séparer en eau chaude et eau froide ?</li></ol></div>
+<div><details><summary>Indice</summary><p>L’entropie est extensive : additionne les deux variations. Les températures sont en kelvins.</p></details>
+<details><summary>Correction</summary><ol><li>50 °C, soit 323 K : les masses sont égales.</li><li>\(\Delta S=4180\left(\ln\dfrac{323}{353}+\ln\dfrac{323}{293}\right)=36\ \mathrm{J\cdot K^{-1}}\).</li><li>L’ensemble est calorifugé : \({S_e=0}\), donc \({S_c=\Delta S=36\ \mathrm{J\cdot K^{-1}}}\).</li><li>Il faudrait \({S_c=-36\ \mathrm{J\cdot K^{-1}}}\) : interdit par le deuxième principe.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>3. Le moteur diesel n’a pas de bougie</h3>
+<p>Dans un moteur diesel, l’air à 300 K et 1,0 bar est comprimé très vite : son volume est divisé par 20. On suppose la compression adiabatique et réversible, avec \({\gamma=1{,}4}\).</p>
+<ol><li><span class="co-nowrap">A-t-on</span> le droit d’utiliser la loi de Laplace ? Cite les conditions.</li><li>Calcule la température finale.</li><li>Calcule la pression finale.</li><li>Le gazole s’enflamme seul <span class="co-nowrap">au-dessus</span> de 550 K environ. Conclus.</li></ol></div>
+<div><details><summary>Indice</summary><p>\({TV^{\gamma-1}}\) est constante. Pour \(P\), utilise \(PV^\gamma\).</p></details>
+<details><summary>Correction</summary><ol><li>Oui : gaz parfait, adiabatique (très rapide), réversible (supposé).</li><li>\(T_2=300\times20^{0{,}4}=994\ \mathrm K\).</li><li>\({P_2=20^{1{,}4}=66\ \mathrm{bar}}\).</li><li>Il s’enflamme dès qu’on l’injecte. Pas besoin de bougie.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>4. Un gaz qui double de volume</h3>
+<p>Une mole de gaz parfait, à 300 K, double de volume.</p>
+<ol><li>Elle se détend dans le vide (Joule-Gay Lussac). Calcule \(\Delta S\), \(S_e\) et \(S_c\).</li><li>Elle se détend très lentement au contact d’un thermostat à 300 K. Calcule \(\Delta S\).</li><li>Dans ce second cas, calcule \(Q\), \(S_e\) et \(S_c\).</li><li>Pourquoi \(\Delta S\) <span class="co-nowrap">est-elle</span> la même ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Dans les deux cas, \({T_2=T_1}\). Pour la détente lente, \({Q=-W=RT\ln2}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({\Delta S=R\ln2=5{,}8\ \mathrm{J\cdot K^{-1}}}\), \({S_e=0}\), \({S_c=5{,}8\ \mathrm{J\cdot K^{-1}}}\).</li><li>\({\Delta S=R\ln2=5{,}8\ \mathrm{J\cdot K^{-1}}}\).</li><li>\({Q=RT\ln2=1{,}73\ \mathrm{kJ}}\), \({S_e=\dfrac{Q}{T}=5{,}8\ \mathrm{J\cdot K^{-1}}}\), \({S_c=0}\) : réversible.</li><li>\(S\) est une fonction d’état, et les états initial et final sont les mêmes.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>5. Une transformation <span class="co-nowrap">est-elle</span> possible ?</h3>
+<p>Une mole d’air (\({\gamma=1{,}4}\)) est dans un cylindre calorifugé, à 300 K et 1,0 bar. Un élève affirme qu’il l’a comprimée à 2,0 bar.</p>
+<ol><li>Il annonce une température finale de 340 K. Calcule \(\Delta S\). <span class="co-nowrap">Est-ce</span> possible ?</li><li>Il corrige : 386 K. <span class="co-nowrap">Est-ce</span> possible ?</li><li>Quelle est la température finale la plus basse possible ? À quelle transformation <span class="co-nowrap">correspond-elle</span> ?</li></ol></div>
+<div><details><summary>Indice</summary><p>\(\Delta S=\frac72R\ln\dfrac{T_2}{T_1}-R\ln\dfrac{P_2}{P_1}\), et l’air est calorifugé.</p></details>
+<details><summary>Correction</summary><ol><li>\(\Delta S=29{,}1\ln\dfrac{340}{300}-8{,}31\ln2=-2{,}1\ \mathrm{J\cdot K^{-1}}\). Or \({S_e=0}\), donc \(S_c&lt;0\) : impossible.</li><li>\({\Delta S=+1{,}6\ \mathrm{J\cdot K^{-1}}}\) : possible, et irréversible.</li><li>Celle qui donne \({\Delta S=0}\) : \(T_2=300\times2^{0{,}4/1{,}4}=366\ \mathrm K\). C’est la compression adiabatique réversible, avec la loi de Laplace.</li></ol></details></div></article>
+
+</div>
+
+<div data-course-panel="advanced">
+<h2>Exercices avancés</h2><p class="co-muted">Les mêmes idées, avec plus d’étapes. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>6. Chauffer en une fois ou en plusieurs fois</h3>
+<p>On chauffe \({m=1{,}0\ \mathrm{kg}}\) d’eau de \({T_1=300\ \mathrm K}\) à \({T_2=360\ \mathrm K}\). Donnée : \({c=4{,}18\ \mathrm{kJ\cdot K^{-1}\cdot kg^{-1}}}\).</p>
+<ol><li>On la met au contact d’un seul thermostat à 360 K. Calcule l’entropie créée.</li><li>On utilise d’abord un thermostat à 330 K, puis un thermostat à 360 K. Calcule à nouveau \(S_c\).</li><li>On utilise \(N\) thermostats, dont les températures montent régulièrement. Montre que \(S_c\to0\) quand \(N\to\infty\).</li><li>Quel est le lien avec une transformation réversible ?</li></ol></div>
+<div><details><summary>Indice</summary><p>\(\Delta S\) est la même dans les trois cas. Seule \(S_e\) change. Pour \(N\) grand, reconnais une somme qui tend vers une intégrale.</p></details>
+<details><summary>Correction</summary><ol><li>\(\Delta S=mc\ln\dfrac{360}{300}=762\ \mathrm{J\cdot K^{-1}}\) et \(S_e=\dfrac{mc\times60}{360}=697\ \mathrm{J\cdot K^{-1}}\). Donc \({S_c=65\ \mathrm{J\cdot K^{-1}}}\).</li><li>\(S_e=mc\left(\dfrac{30}{330}+\dfrac{30}{360}\right)=728\ \mathrm{J\cdot K^{-1}}\), donc \({S_c=34\ \mathrm{J\cdot K^{-1}}}\) : presque deux fois moins.</li><li>\({S_e=mc\displaystyle\sum_k\frac{\Delta T}{T_k}}\), qui tend vers \({mc\displaystyle\int_{T_1}^{T_2}\frac{dT}{T}=\Delta S}\). Donc \(S_c\to0\).</li><li>L’écart de température entre l’eau et le thermostat devient infiniment petit : la cause d’irréversibilité disparaît.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>7. Le travail maximal entre deux réservoirs d’eau</h3>
+<p>Deux réservoirs contiennent chacun 1,0 kg d’eau, à \({T_1=360\ \mathrm K}\) et \({T_2=280\ \mathrm K}\). Une machine fonctionne entre eux en faisant des cycles, jusqu’à ce que leurs températures soient égales. L’ensemble est calorifugé. On note \({C=4{,}18\ \mathrm{kJ\cdot K^{-1}}}\).</p>
+<ol><li>On note \(T_f\) la température finale. Écris le premier principe pour l’ensemble, et <span class="co-nowrap">déduis-en</span> le travail fourni \({W'=-W}\).</li><li>Écris la variation d’entropie de l’ensemble.</li><li>Montre que \({T_f\ge\sqrt{T_1T_2}}\).</li><li>Calcule le travail maximal qu’on peut récupérer.</li><li>Que vaut \(T_f\) si on met simplement les réservoirs en contact ? Quel travail <span class="co-nowrap">a-t-on</span> perdu ?</li></ol></div>
+<div><details><summary>Indice</summary><p>La machine fait des cycles : ses variations de \(U\) et de \(S\) sont nulles. L’ensemble est calorifugé, donc \({\Delta S=S_c\ge0}\).</p></details>
+<details><summary>Correction</summary><ol><li>\(W=C(T_f-T_1)+C(T_f-T_2)\), donc \(W'=C(T_1+T_2-2T_f)\).</li><li>\(\Delta S=C\ln\dfrac{T_f}{T_1}+C\ln\dfrac{T_f}{T_2}=C\ln\dfrac{T_f^2}{T_1T_2}\).</li><li>\({\Delta S\ge0}\) impose \({T_f^2\ge T_1T_2}\).</li><li>\(W'\) est maximal quand \(T_f\) est minimale : \({T_f=317{,}5\ \mathrm K}\), avec \({S_c=0}\). Donc \(W'_{\mathrm{max}}=4{,}18\times(640-634{,}98)=21\ \mathrm{kJ}\).</li><li>\({T_f=320\ \mathrm K}\) et \({W'=0}\) : on a perdu 21 kJ de travail. C’est le prix de l’irréversibilité.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>8. Retrouver γ avec une bille</h3>
+<div class="co-fig is-plain"><svg viewBox="0 0 320 270" style="max-width:300px" role="img" aria-label="Flacon de volume V0 surmonté d’un tube vertical fermé par une bille"><path d="M148 62V130Q148 142 130 150Q90 168 90 206Q90 250 160 250Q230 250 230 206Q230 168 190 150Q172 142 172 130V60Z" style="fill:var(--tone-bg)"/><path class="w" d="M148 20V130Q148 142 130 150Q90 168 90 206Q90 250 160 250Q230 250 230 206Q230 168 190 150Q172 142 172 130V20"/><circle cx="160" cy="62" r="12" fill="#121E35"/><text class="it" x="142" y="216" font-size="20">V<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">0</tspan></text><path class="v" d="M200 62L200 104"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(200 104) rotate(180)"/><text class="it vt" x="210" y="94" font-size="20">x</text><text class="it" x="116" y="68" font-size="20">m</text><text class="it" x="184" y="34" font-size="20">P<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">0</tspan></text></svg></div>
+<p>Une bille de masse \(m\) ferme exactement un tube vertical de section \(s\), <span class="co-nowrap">au-dessus</span> d’un grand flacon de volume \(V_0\) plein d’air. Elle se déplace sans frottement. À l’équilibre, l’air du flacon est à la pression \(P_e\). On l’écarte de \(x\) vers le bas et on la lâche. L’air du flacon évolue de façon adiabatique et réversible.</p>
+<ol><li>Exprime \(P_e\).</li><li>Montre que, pour un petit déplacement, la pression augmente de \({dP=\gamma P_e\,\dfrac{sx}{V_0}}\).</li><li>Écris l’équation du mouvement de la bille. Montre qu’elle oscille, et donne la période \(T\).</li><li>On mesure \({T=1{,}10\ \mathrm s}\), avec \({m=16{,}6\ \mathrm g}\), \({s=2{,}0}\) cm², \({V_0=10\ \mathrm L}\) et \({P_e=1{,}0\ \mathrm{bar}}\). Calcule \(\gamma\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Différentie \({PV^\gamma=}\) constante : \({\dfrac{dP}{P}+\gamma\,\dfrac{dV}{V}=0}\), avec \({dV=-sx}\).</p></details>
+<details><summary>Correction</summary><ol><li>Équilibre de la bille : \({P_e=P_0+\dfrac{mg}{s}}\).</li><li>\({dP=-\gamma P_e\,\dfrac{dV}{V_0}}\) et \({dV=-sx}\), car le volume diminue quand la bille descend.</li><li>Axe vers le bas : \(m\ddot x=mg+P_0s-(P_e+dP)s=-\dfrac{\gamma P_es^2}{V_0}\,x\). C’est un oscillateur harmonique, de période \({T=2\pi\sqrt{\dfrac{mV_0}{\gamma P_es^2}}}\).</li><li>\(\gamma=\dfrac{4\pi^2mV_0}{P_es^2T^2}=\dfrac{4\pi^2\times0{,}0166\times0{,}010}{10^5\times4{,}0\times10^{-8}\times1{,}21}=1{,}35\). On attend 1,40 pour l’air : l’écart vient surtout des frottements et des fuites.</li></ol></details></div></article>
+
+</div>

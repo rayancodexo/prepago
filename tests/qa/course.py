@@ -88,7 +88,8 @@ with Site() as site:
 
     # ---- From the chapter list ---------------------------------------------------------------
     page, problems = physics(site)
-    check('only chapters with a course show the button', count(page, '[data-course-open]') == 1 and count(page, ROW + ' [data-course-open]') == 1, count(page, '[data-course-open]'))
+    sup = [key for key, _ in courses if ':sup:' in key]
+    check('only chapters with a course show the button', len(sup) == 7 and count(page, '[data-course-open]') == 7 and count(page, ROW + ' [data-course-open]') == 1, count(page, '[data-course-open]'))
     height = page.evaluate("s => document.querySelector(s).getBoundingClientRect().height", ROW)
     check('the row stays short', height <= 96, height)
     before = page.evaluate('state.xp')
@@ -202,22 +203,30 @@ with Site() as site:
     check('MP does not get the PCSI course', count(page, '.in-chapter') > 5 and count(page, '[data-course-open]') == 0)
     page.context.close()
 
-    # ---- The electronics of PSI: four chapters in Spé, with their moving figures ---------------------------
+    # ---- The other chapters, with their moving figures: electronics in Spé, thermodynamics in both years ----
     page, problems = physics(site)
     click(page, '.in-year[data-learning-level=spe]')
     spe = [key for key, _ in courses if ':spe:' in key]
-    check('the second-year list opens its four courses', len(spe) == 4 and count(page, '[data-course-open]') == 4, count(page, '[data-course-open]'))
+    check('the second-year list opens its six courses', len(spe) == 6 and count(page, '[data-course-open]') == 6, count(page, '[data-course-open]'))
     page.context.close()
     # chapter, figure, then (position of the slider, what the figure says)
     MOVES = [
-        ('13d6b2e813', 'gain', [(0, '1 · coupure 500 kHz'), (3, '10 · coupure 91 kHz'), (9, '1 000 · coupure 1,0 kHz')]),
-        ('13d6b2e813', 'hysteresis', [(-9.5, '−9,5 V · sortie à −Vsat'), (1.5, '1,5 V · sortie à −Vsat'), (9.5, '9,5 V · sortie à +Vsat'), (1.5, '1,5 V · sortie à +Vsat')]),
-        ('85f72f7cee', 'wien', [(1, 'A = 2,8 · s’éteint'), (3, 'A = 3 · cas théorique'), (4, 'A = 3,05 · TDH 2,9 %'), (11, 'A = 4,6 · TDH 30 %')]),
-        ('dcc8e69cdc', 'repliement', [(3, '3 kHz · bien affiché'), (8, '8 kHz · tu lis 2 kHz'), (10, '10 kHz · tu lis 0 Hz'), (12, '12 kHz · tu lis 2 kHz')]),
-        ('69af114a65', 'am', [(0, 'm = 0 · porteuse seule'), (5, 'm = 0,5 · enveloppe fidèle'), (10, 'm = 1 · à la limite'), (14, 'm = 1,4 · surmodulation')]),
+        ('spe:physics:13d6b2e813', 'gain', [(0, '1 · coupure 500 kHz'), (3, '10 · coupure 91 kHz'), (9, '1 000 · coupure 1,0 kHz')]),
+        ('spe:physics:13d6b2e813', 'hysteresis', [(-9.5, '−9,5 V · sortie à −Vsat'), (1.5, '1,5 V · sortie à −Vsat'), (9.5, '9,5 V · sortie à +Vsat'), (1.5, '1,5 V · sortie à +Vsat')]),
+        ('spe:physics:85f72f7cee', 'wien', [(1, 'A = 2,8 · s’éteint'), (3, 'A = 3 · cas théorique'), (4, 'A = 3,05 · TDH 2,9 %'), (11, 'A = 4,6 · TDH 30 %')]),
+        ('spe:physics:dcc8e69cdc', 'repliement', [(3, '3 kHz · bien affiché'), (8, '8 kHz · tu lis 2 kHz'), (10, '10 kHz · tu lis 0 Hz'), (12, '12 kHz · tu lis 2 kHz')]),
+        ('spe:physics:69af114a65', 'am', [(0, 'm = 0 · porteuse seule'), (5, 'm = 0,5 · enveloppe fidèle'), (10, 'm = 1 · à la limite'), (14, 'm = 1,4 · surmodulation')]),
+        ('sup:physics:3d9ffae4c9', 'meso', [(0, '10 nm · écart 20 %'), (4, '100 nm · écart 0,6 %'), (8, '1 µm · écart 0,02 %')]),
+        ('sup:physics:a1f779c308', 'atmo', [(100, 'T = 100 K · H = 2,9 km'), (290, 'T = 290 K · H = 8,5 km'), (600, 'T = 600 K · H = 17,5 km')]),
+        ('sup:physics:b8d21b7d9f', 'etapes', [(1, '1 étape · W = 3,00 nRT'), (4, '4 étapes · W = 1,66 nRT'), (30, '30 étapes · W = 1,42 nRT')]),
+        ('sup:physics:6d87721fe5', 'contact', [(0, 'Q = 0 kJ · S créée = 0,0 J/K'), (40, 'Q = 40 kJ · S créée = 15,7 J/K'), (80, 'Q = 80 kJ · S créée = 0,0 J/K')]),
+        ('sup:physics:15ae2cd438', 'andrews', [(86, '0,86 · palier à 0,53 Pc'), (100, '1 · isotherme critique'), (114, '1,14 · plus de palier')]),
+        ('sup:physics:78c0a0cd08', 'otto', [(4, 'a = 4 · r = 43 %'), (10, 'a = 10 · r = 60 %'), (18, 'a = 18 · r = 69 %')]),
+        ('spe:physics:94027aa729', 'barre', [(2, '5 min · le bout droit ne sent rien'), (6, '1 h 30 · la chaleur arrive'), (12, '12 h · régime stationnaire')]),
+        ('spe:physics:a3e32fd4fd', 'tache', [(1, '1 h · largeur 2,7 mm'), (4, '16 h · largeur 11 mm'), (8, '64 h · largeur 21 mm')]),
     ]
     for chapter_id, lab, expected in MOVES:
-        page, problems = course(site, key=f'psi:spe:physics:{chapter_id}')
+        page, problems = course(site, key=f'psi:{chapter_id}')
         moves = [slide(page, lab, n) for n, _ in expected]
         says = [m['says'] for m in moves]
         check(f'{lab}: the figure gives the right values', says == [s for _, s in expected] and not any(m['broken'] for m in moves), says)

@@ -1,0 +1,195 @@
+<!-- Changement de phase d'un corps pur. PCSI, programme officiel de physique, partie 5.5.
+     Texte, formules en LaTeX entre \( \) ou \[ \], figures en SVG. Le reste est fait par /course.js. -->
+<div data-course-panel="course">
+<p data-course-lead>De l’eau qui bout reste à 100 °C, même si le feu est au maximum. Où part l’énergie ? À séparer les molécules. Ce chapitre explique la glace, la vapeur, la cocotte-minute et la bouteille de butane.</p>
+
+<section data-title="1. Les phases">
+<div>
+<h2>1. Les phases et leurs passages</h2>
+<p>Une <b>phase</b> est une zone où les grandeurs intensives sont les mêmes partout, ou varient sans saut. Un corps <b>pur</b> ne contient qu’une seule espèce chimique.</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Phase</th><th>À l’échelle des molécules</th><th>Ce qu’on voit</th></tr></thead><tbody>
+<tr><td><b>Solide</b></td><td>Rangées et liées</td><td>Forme et volume propres</td></tr>
+<tr><td><b>Liquide</b></td><td>En contact, mais mobiles</td><td>Volume propre, pas de forme propre</td></tr>
+<tr><td><b>Gaz</b> (ou vapeur)</td><td>Éloignées, presque libres</td><td>Il remplit tout le récipient</td></tr>
+</tbody></table></div>
+<h3>Les noms à connaître</h3>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 290" role="img" aria-label="Solide vers liquide : fusion. Liquide vers gaz : vaporisation. Solide vers gaz : sublimation. En sens inverse : solidification, liquéfaction, condensation"><rect class="w" x="20" y="122" width="120" height="50" rx="9" style="fill:var(--tone-bg);stroke:var(--tone)"/><text class="sm" x="80" y="154" text-anchor="middle" font-weight="700">Solide</text><rect class="w" x="240" y="122" width="120" height="50" rx="9" style="fill:var(--tone-bg);stroke:var(--tone)"/><text class="sm" x="300" y="154" text-anchor="middle" font-weight="700">Liquide</text><rect class="w" x="460" y="122" width="120" height="50" rx="9" style="fill:var(--tone-bg);stroke:var(--tone)"/><text class="sm" x="520" y="154" text-anchor="middle" font-weight="700">Gaz</text><path class="v" d="M144 138L236 138"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(236 138) rotate(90)"/><path class="v" d="M236 158L144 158" style="stroke:#2451C6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(144 158) rotate(-90)" style="stroke:#2451C6"/><path class="v" d="M364 138L456 138"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(456 138) rotate(90)"/><path class="v" d="M456 158L364 158" style="stroke:#2451C6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(364 158) rotate(-90)" style="stroke:#2451C6"/><text class="sm vt" x="190" y="112" text-anchor="middle">fusion</text><text class="sm vt" x="410" y="112" text-anchor="middle">vaporisation</text><text class="sm" x="190" y="200" text-anchor="middle" style="fill:#2451C6">solidification</text><text class="sm" x="410" y="200" text-anchor="middle" style="fill:#2451C6">liquéfaction</text><path class="v" d="M80 118V48H520V114"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(520 116) rotate(180)"/><text class="sm vt" x="300" y="36" text-anchor="middle">sublimation</text><path class="v" d="M520 176V246H80V180" style="stroke:#2451C6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(80 178) rotate(0)" style="stroke:#2451C6"/><text class="sm" x="300" y="276" text-anchor="middle" style="fill:#2451C6">condensation</text></svg></div>
+</div>
+<aside><div><b>À retenir</b>Vers le gaz, le corps <b>reçoit</b> de la chaleur. Vers le solide, il en <b>donne</b>.</div><div><b>Attention aux mots</b>Beaucoup de gens disent aussi « condensation » pour le passage du gaz au liquide. Précise toujours les deux phases.</div></aside>
+</section>
+
+<section data-title="2. Diagramme (P, T)">
+<div>
+<h2>2. Le diagramme (P, T)</h2>
+<p>Pour chaque pression et chaque température, il dit quelle phase est stable.</p>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 340" role="img" aria-label="Diagramme P, T de l’eau : trois zones, solide, liquide et gaz, séparées par trois courbes qui se rejoignent au point triple. La courbe liquide-gaz s’arrête au point critique C"><path class="ax" d="M60 24V290H586"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(60 22) rotate(0)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(588 290) rotate(90)"/><text class="it" x="28" y="38" font-size="20">P</text><text class="it" x="566" y="324" font-size="20">T</text><path class="curve" d="M64 286C130 280 190 262 226 226"/><path class="curve" d="M226 226L196 30" style="stroke:#2451C6"/><path class="curve" d="M226 226C330 212 420 160 476 72"/><circle cx="226" cy="226" r="6" fill="#121E35"/><circle cx="476" cy="72" r="6" fill="#121E35"/><text class="it" x="488" y="66" font-size="20">C</text><text class="sm" x="238" y="252">point triple</text><text class="sm" x="104" y="150" text-anchor="middle" font-weight="700">solide</text><text class="sm" x="320" y="120" text-anchor="middle" font-weight="700">liquide</text><text class="sm" x="430" y="240" text-anchor="middle" font-weight="700">gaz</text></svg></div>
+<ul><li>Dans une <b>zone</b> : une seule phase. Tu choisis \(P\) et \(T\) librement.</li><li>Sur une <b>courbe</b> : deux phases ensemble. Si tu choisis \(T\), alors \(P\) est imposée. Pour l’équilibre liquide-vapeur, c’est la <b>pression de vapeur saturante</b> \(P_{\mathrm{sat}}(T)\).</li><li>Au <b>point triple</b> : les trois phases ensemble, pour un seul couple \((P,T)\).</li><li>Au <b>point critique</b> C : la courbe liquide-vapeur s’arrête. Au-delà, on passe du liquide au gaz sans voir de changement. On parle de <b>fluide supercritique</b>.</li></ul>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th>Eau</th><th>Température</th><th>Pression</th></tr></thead><tbody>
+<tr><td>Point triple</td><td>273,16 K</td><td>611 Pa</td></tr>
+<tr><td>Ébullition à 1 atm</td><td>100 °C</td><td>1,013 bar</td></tr>
+<tr><td>Point critique</td><td>647 K</td><td>221 bar</td></tr>
+</tbody></table></div>
+</div>
+<aside><div><b>L’eau est spéciale</b>Sa courbe solide-liquide penche vers la <b>gauche</b>. Si on appuie sur la glace, elle peut fondre. C’est parce que la glace est moins dense que l’eau.</div><div><b class="is-trap">Piège</b>L’eau ne bout pas toujours à 100 °C. En haut du Toubkal (environ 0,6 bar), elle bout vers 86 °C.</div></aside>
+</section>
+
+<section data-title="3. L'énergie">
+<div>
+<h2>3. Ce que coûte un changement de phase</h2>
+<p>À l’équilibre entre deux phases, \(T\) et \(P\) sont fixées. La transformation est isobare, donc la chaleur reçue est une variation d’enthalpie. Pour une masse \(m\) :</p>
+<div class="co-key">\[Q=\Delta H=m\,\Delta h_{12}(T)\]</div>
+<p>\(\Delta h_{12}\) est l’<b>enthalpie massique de changement de phase</b> (on dit aussi chaleur latente, notée \(\ell\)). Pour l’eau :</p>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th>Passage</th><th>\(\Delta h\)</th></tr></thead><tbody>
+<tr><td>Fusion, à 0 °C</td><td>\({334\ \mathrm{kJ\cdot kg^{-1}}}\)</td></tr>
+<tr><td>Vaporisation, à 100 °C</td><td>\({2257\ \mathrm{kJ\cdot kg^{-1}}}\)</td></tr>
+</tbody></table></div>
+<p>Vaporiser 1 kg d’eau coûte plus de 5 fois ce qu’il faut pour la chauffer de 0 à 100 °C.</p>
+<p>Dans l’autre sens, le signe change : \({\Delta h_{21}=-\Delta h_{12}}\). Et au point triple :\[\Delta h_{\mathrm{sub}}=\Delta h_{\mathrm{fus}}+\Delta h_{\mathrm{vap}}\]</p>
+<h3>L’entropie</h3>
+<p>Le changement de phase à l’équilibre est réversible et se fait à \(T\) constante, donc \({Q=T\,\Delta S}\) :</p>
+<div class="co-key">\[\Delta s_{12}=\frac{\Delta h_{12}}{T}\]</div>
+<p>La vapeur est plus désordonnée que le liquide : \({\Delta s_{\mathrm{vap}}>0}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>\(T\) est la température du <b>changement de phase</b>, en kelvins.</div><div><b>Dans la vraie vie</b>La sueur te refroidit : en s’évaporant, l’eau prend son énergie à ta peau.</div></aside>
+</section>
+
+<section data-title="4. Diagramme (P, v)">
+<div>
+<h2>4. Les isothermes d’Andrews</h2>
+<p>On prend 1 kg de fluide, à température constante, et on le comprime. On trace \(P\) en fonction du volume massique \(v\).</p>
+<div class="co-fig co-lab" data-lab="andrews">
+<div class="co-row"><label for="coAndrews"><b>Bouge \(T/T_c\) :</b></label><output for="coAndrews"></output></div>
+<div class="co-row"><input id="coAndrews" type="range" min="80" max="120" step="2" value="90"></div>
+<div><svg data-plot="pv" viewBox="0 0 420 300" role="img" aria-label="Isotherme d’Andrews dans le diagramme de Clapeyron, avec la courbe de saturation"></svg><p>L’isotherme, et la courbe de saturation (modèle de Van der Waals)</p></div>
+<div><svg data-plot="pt" viewBox="0 0 300 300" role="img" aria-label="Le même état dans le diagramme pression température"></svg><p>La même température dans le plan \((P,T)\)</p></div>
+<div class="co-row is-picks"><button type="button" data-q="86">0,86</button><button type="button" data-q="100">1</button><button type="button" data-q="114">1,14</button></div>
+</div>
+<p>Sous la température critique, de droite à gauche :</p>
+<ol><li><b>Vapeur seule</b> : \(P\) monte quand on comprime.</li><li><b>Le palier</b> : la première goutte apparaît. \(P\) reste bloquée à \(P_{\mathrm{sat}}(T)\) tant qu’il y a les deux phases.</li><li><b>Liquide seul</b> : la courbe monte presque tout droit, car un liquide est très peu compressible.</li></ol>
+<p>Les bouts des paliers forment la <b>courbe de saturation</b>. À gauche de C, c’est la courbe d’ébullition. À droite, la courbe de rosée. Au-dessus de \(T_c\), il n’y a plus de palier.</p>
+</div>
+<aside><div><b>Le vocabulaire</b><b>Vapeur saturante</b> : en équilibre avec du liquide. <b>Vapeur sèche</b> : seule.</div><div><b class="is-trap">Piège</b>Pendant le palier, comprimer ne change pas \(P\). Ça condense de la vapeur.</div></aside>
+</section>
+
+<section data-title="5. Le titre">
+<div>
+<h2>5. Combien de vapeur ? Le théorème des moments</h2>
+<p>Dans le mélange, le <b>titre en vapeur</b> est la fraction de la masse qui est sous forme de vapeur :\[x=\frac{m_v}{m}\]</p>
+<p>\(v_l\) et \(v_v\) sont les volumes massiques du liquide et de la vapeur saturants : les deux bouts du palier.</p>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 290" role="img" aria-label="Palier liquide-vapeur dans le diagramme P, v. Le point M est entre L et V. Le titre est la longueur LM divisée par LV"><path class="ax" d="M50 24V240H586"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(50 22) rotate(0)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(588 240) rotate(90)"/><text class="it" x="18" y="38" font-size="20">P</text><text class="it" x="568" y="272" font-size="20">v</text><path class="dash" d="M88 240C100 160 128 60 176 56C250 52 330 98 371 130C420 170 470 212 570 230"/><path class="curve" d="M96 24L110 130H371C430 156 500 180 570 192"/><circle cx="110" cy="130" r="6" fill="#121E35"/><circle cx="371" cy="130" r="6" fill="#121E35"/><circle cx="220" cy="130" r="7" fill="var(--tone)"/><text class="it" x="76" y="124" font-size="20">L</text><text class="it" x="376" y="118" font-size="20">V</text><text class="it vt" x="208" y="116" font-size="20">M</text><path class="dash" d="M110 130V240M220 130V240M371 130V240"/><text class="it" x="110" y="272" font-size="20" text-anchor="middle">v<tspan font-size="70%" dy="5">l</tspan></text><text class="it" x="220" y="272" font-size="20" text-anchor="middle">v</text><text class="it" x="371" y="272" font-size="20" text-anchor="middle">v<tspan font-size="70%" dy="5">v</tspan></text></svg></div>
+<div class="co-key">\[x=\frac{v-v_l}{v_v-v_l}=\frac{LM}{LV}\]</div>
+<details><summary>Voir la démonstration</summary><p>Le volume est extensif : \({V=m_l\,v_l+m_v\,v_v}\).</p><p>On divise par \(m\) : \({v=(1-x)\,v_l+x\,v_v}\).</p><p>On isole \(x\).</p></details>
+<p>La même formule marche avec toutes les grandeurs massiques :\[x=\frac{h-h_l}{h_v-h_l}=\frac{s-s_l}{s_v-s_l}\]</p>
+</div>
+<aside><div><b>À retenir</b>M près de L : presque tout est liquide. M près de V : presque tout est vapeur.</div><div><b class="is-trap">Piège</b>\(x\) est une fraction de <b>masse</b>, pas de volume. Avec 1 % de la masse en vapeur, la vapeur peut occuper presque toute la place.</div></aside>
+</section>
+
+<section data-title="6. Le stockage">
+<div>
+<h2>6. Stocker un fluide sans danger</h2>
+<p>On enferme une masse \(m\) dans un réservoir rigide de volume \(V\). Le volume massique \({v=V/m}\) ne changera plus. On chauffe : le point monte à la verticale dans le diagramme \((P,v)\).</p>
+<ul><li>Si \({v>v_c}\) (réservoir peu rempli) : le liquide s’évapore peu à peu. À la fin, il ne reste que de la vapeur. La pression monte doucement.</li><li>Si \(v&lt;v_c\) (réservoir trop rempli) : le liquide se dilate et finit par occuper <b>toute</b> la place. Ensuite, la pression grimpe d’un coup, et le réservoir peut éclater.</li></ul>
+<p>C’est pour ça qu’une bouteille de gaz n’est jamais remplie à ras bord de liquide.</p>
+</div>
+<aside><div><b>L’intérêt du liquide</b>Le même butane prend environ 200 fois moins de place liquide que gazeux à la pression atmosphérique.</div><div><b>Pratique</b>Tant qu’il reste du liquide, la pression dans la bouteille ne baisse pas : elle vaut \(P_{\mathrm{sat}}(T)\).</div></aside>
+</section>
+
+<section data-title="7. Clapeyron">
+<div>
+<h2>7. La formule de Clapeyron</h2>
+<p>Elle relie l’énergie du changement de phase à la <b>pente</b> de la courbe dans le diagramme \((P,T)\). On l’admet :</p>
+<div class="co-key">\[\Delta h_{12}=T\,(v_2-v_1)\,\frac{dP}{dT}\]</div>
+<h3>Pour la vaporisation, loin du point critique</h3>
+<p>Deux approximations : \({v_l\ll v_v}\), et la vapeur est un gaz parfait, donc \({v_v=\dfrac{RT}{MP}}\). On obtient :\[\frac{dP_{\mathrm{sat}}}{dT}=\frac{M\,\Delta h_{\mathrm{vap}}}{R}\,\frac{P_{\mathrm{sat}}}{T^2}\]</p>
+<p>Si \(\Delta h_{\mathrm{vap}}\) est constante, on sépare les variables et on intègre :</p>
+<div class="co-key">\[\ln\frac{P_2}{P_1}=\frac{M\Delta h_{\mathrm{vap}}}{R}\left(\frac1{T_1}-\frac1{T_2}\right)\]</div>
+</div>
+<aside><div><b>Pourquoi l’eau est spéciale</b>Pour la fusion, \({\Delta h_{\mathrm{fus}}>0}\) mais \(v_{\mathrm{liquide}}&lt;v_{\mathrm{glace}}\). Donc \(dP/dT&lt;0\) : la courbe penche à gauche.</div></aside>
+</section>
+
+<section data-title="La méthode">
+<div>
+<h2>La méthode pour un bilan avec changement de phase</h2>
+<ol><li><b>Suppose l’état final</b> : par exemple « toute la glace a fondu ».</li><li><b>Découpe</b> le trajet en étapes simples : chauffer, changer de phase, chauffer encore. \(H\) est une fonction d’état, tu choisis le chemin.</li><li><b>Écris</b> \({\Delta H=0}\) si c’est calorifugé et monobare. Trouve \(T_f\) ou la masse transformée.</li><li><b>Vérifie l’hypothèse.</b> Trouver \(T_f&lt;0\) °C avec de l’eau liquide est absurde. Recommence alors avec un mélange à 0 °C.</li></ol>
+</div>
+<aside><div><b>Vapeur seule ou mélange ?</b>Compare \(v\) à \(v_l\) et \(v_v\), ou bien \(P\) à \(P_{\mathrm{sat}}(T)\). <span class="co-nowrap">Fais-le</span> avant d’écrire \({PV=nRT}\).</div></aside>
+</section>
+
+</div>
+
+<div data-course-panel="summary">
+<div class="co-bar"><div><h2>La fiche</h2><p>Cache les formules, <span class="co-nowrap">dis-les</span> de tête, puis vérifie.</p></div><button type="button" class="in-button" data-course-hide>Tout cacher</button></div>
+<div class="co-rows">
+<div><div><b>Point triple</b><small>Trois phases ensemble</small></div><button type="button" class="co-formula" aria-pressed="false"><span>Un seul couple \((P,T)\). Eau : 273,16 K et 611 Pa</span></button></div>
+<div><div><b>Point critique</b><small>Au-delà, plus de palier</small></div><button type="button" class="co-formula" aria-pressed="false"><span>Eau : 647 K et 221 bar</span></button></div>
+<div><div><b>Pression de vapeur saturante</b><small>Équilibre liquide-vapeur</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(P_{\mathrm{sat}}\) ne dépend que de \(T\)</span></button></div>
+<div><div><b>Chaleur de changement de phase</b><small>Masse \(m\), \(T\) et \(P\) fixées</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({Q=\Delta H=m\,\Delta h_{12}}\)</span></button></div>
+<div><div><b>Entropie de changement de phase</b><small>\(T\) en kelvins</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\Delta s_{12}=\dfrac{\Delta h_{12}}{T}}\)</span></button></div>
+<div><div><b>Eau : fusion</b><small>À 0 °C</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({334\ \mathrm{kJ\cdot kg^{-1}}}\)</span></button></div>
+<div><div><b>Eau : vaporisation</b><small>À 100 °C</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({2257\ \mathrm{kJ\cdot kg^{-1}}}\)</span></button></div>
+<div><div><b>Titre en vapeur</b><small>La définition</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({x=\dfrac{m_v}{m}}\)</span></button></div>
+<div><div><b>Théorème des moments</b><small>Dans le diagramme \((P,v)\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({x=\dfrac{v-v_l}{v_v-v_l}}\)</span></button></div>
+<div><div><b>Moments avec \(h\)</b><small>Marche aussi avec \(s\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({x=\dfrac{h-h_l}{h_v-h_l}}\)</span></button></div>
+<div><div><b>Formule de Clapeyron</b><small>Admise</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\Delta h_{12}=T(v_2-v_1)\dfrac{dP}{dT}\)</span></button></div>
+<div><div><b>Stockage dangereux</b><small>Réservoir trop rempli</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({v=\dfrac Vm&lt;v_c}\)</span></button></div>
+</div>
+<p class="co-traps"><b>Les 3 pièges.</b> Pendant le palier, ni \(T\) ni \(P\) ne changent. Vérifie toujours l’hypothèse sur l’état final. Pas de \({PV=nRT}\) pour un mélange liquide-vapeur : seulement pour la partie vapeur.</p>
+</div>
+
+<div data-course-panel="easy">
+<h2>Exercices faciles</h2><p class="co-muted">Cherche d’abord seul. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>1. Le glaçon dans le verre</h3>
+<p>On met 50 g de glace à 0 °C dans 200 g d’eau à 25 °C. Le verre est calorifugé et on néglige sa capacité. Données : \({c=4{,}18\ \mathrm{kJ\cdot K^{-1}\cdot kg^{-1}}}\), \({\Delta h_{\mathrm{fus}}=334\ \mathrm{kJ\cdot kg^{-1}}}\).</p>
+<ol><li>Quelle énergie <span class="co-nowrap">faut-il</span> pour fondre toute la glace ?</li><li>Quelle énergie l’eau <span class="co-nowrap">peut-elle</span> donner en descendant à 0 °C ?</li><li>Toute la glace <span class="co-nowrap">fond-elle</span> ? Calcule la température finale.</li><li>On met 100 g de glace au lieu de 50 g. Quel est l’état final ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Compare d’abord les deux énergies. Ensuite seulement, écris \({\Delta H=0}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({0{,}050\times334=16{,}7\ \mathrm{kJ}}\).</li><li>\({0{,}200\times4{,}18\times25=20{,}9\ \mathrm{kJ}}\).</li><li>Oui, car \({20{,}9>16{,}7}\). Il reste 4,2 kJ pour chauffer 250 g d’eau : \(T_f=\dfrac{4{,}2}{0{,}250\times4{,}18}=4{,}0\) °C.</li><li>Il faudrait 33,4 kJ : tout ne fond pas. L’état final est un mélange à 0 °C. La masse fondue est \({\dfrac{20{,}9}{334}=63\ \mathrm g}\), et il reste 37 g de glace.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>2. Lire le diagramme du dioxyde de carbone</h3>
+<p>Point triple du \(\mathrm{CO_2}\) : −57 °C et 5,2 bar. Point critique : 31 °C et 74 bar.</p>
+<ol><li><span class="co-nowrap">Peut-on</span> voir du \(\mathrm{CO_2}\) liquide à la pression atmosphérique ?</li><li>La « neige carbonique » est du \(\mathrm{CO_2}\) solide. Que <span class="co-nowrap">devient-elle</span> à l’air libre ?</li><li>Un extincteur à 20 °C contient du \(\mathrm{CO_2}\) sous 57 bar, avec du liquide et de la vapeur. Que vaut \(P_{\mathrm{sat}}\) à 20 °C ?</li><li>En été, l’extincteur est à 40 °C. Que devient la limite entre liquide et vapeur ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Place chaque point sur un diagramme \((P,T)\) dessiné à la main.</p></details>
+<details><summary>Correction</summary><ol><li>Non : 1 bar est sous la pression du point triple. Le liquide n’y est jamais stable.</li><li>Elle se sublime : elle passe directement du solide au gaz.</li><li>57 bar : les deux phases sont ensemble à l’équilibre.</li><li>Elle disparaît : 40 °C dépasse la température critique. C’est un fluide supercritique.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>3. Quel est le titre ?</h3>
+<p>Un récipient fermé de 10 L contient 20 g d’eau à 100 °C. Données à cette température : \(v_l=1{,}04\times10^{-3}\ \mathrm{m^3\cdot kg^{-1}}\) et \({v_v=1{,}67\ \mathrm{m^3\cdot kg^{-1}}}\).</p>
+<ol><li>Calcule le volume massique \(v\) de l’eau.</li><li>Montre que l’eau est sous deux phases. Quelle est la pression ?</li><li>Calcule le titre en vapeur, puis les deux masses.</li><li>Quel volume occupe le liquide ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Compare \(v\) à \(v_l\) et à \(v_v\).</p></details>
+<details><summary>Correction</summary><ol><li>\(v=\dfrac{10\times10^{-3}}{0{,}020}=0{,}50\ \mathrm{m^3\cdot kg^{-1}}\).</li><li>\(v_l&lt;v&lt;v_v\) : on est sur le palier. \(P=P_{\mathrm{sat}}(100\ \text{°C})=1{,}0\ \mathrm{bar}\).</li><li>\(x=\dfrac{0{,}50-0{,}001}{1{,}67-0{,}001}=0{,}30\) : 6 g de vapeur et 14 g de liquide.</li><li>\(0{,}014\times1{,}04\times10^{-3}=1{,}5\times10^{-5}\ \mathrm{m^3}\), soit 15 mL. Presque tout le récipient est rempli de vapeur.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>4. L’eau qui bout</h3>
+<p>On vaporise 1,0 kg d’eau à 100 °C et 1,013 bar, au contact d’une plaque à 400 K. Donnée : \({\Delta h_{\mathrm{vap}}=2257\ \mathrm{kJ\cdot kg^{-1}}}\).</p>
+<ol><li>Quelle chaleur l’eau <span class="co-nowrap">reçoit-elle</span> ?</li><li>Calcule sa variation d’entropie.</li><li>Calcule l’entropie échangée avec la plaque, puis l’entropie créée.</li><li>Quelle devrait être la température de la plaque pour une transformation réversible ?</li></ol></div>
+<div><details><summary>Indice</summary><p>\({\Delta s=\Delta h/T}\) avec la température de l’eau. \({S_e=Q/T_e}\) avec celle de la plaque.</p></details>
+<details><summary>Correction</summary><ol><li>\({Q=\Delta H=2257\ \mathrm{kJ}}\).</li><li>\(\Delta S=\dfrac{2257}{373}=6{,}05\ \mathrm{kJ\cdot K^{-1}}\).</li><li>\(S_e=\dfrac{2257}{400}=5{,}64\ \mathrm{kJ\cdot K^{-1}}\), donc \({S_c=0{,}41\ \mathrm{kJ\cdot K^{-1}}>0}\).</li><li>373 K : il ne faut aucun écart de température. L’ébullition serait alors infiniment lente.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>5. La cocotte-minute</h3>
+<p>Dans une cocotte-minute, la pression monte à 2,0 bar. À 1,0 bar, l’eau bout à 373 K. Données : \({\Delta h_{\mathrm{vap}}=2257\ \mathrm{kJ\cdot kg^{-1}}}\), \({M=18\ \mathrm{g\cdot mol^{-1}}}\).</p>
+<ol><li>À quelle température l’eau <span class="co-nowrap">bout-elle</span> dans la cocotte ?</li><li>Pourquoi les aliments <span class="co-nowrap">cuisent-ils</span> plus vite ?</li><li>Au sommet du Toubkal, \({P=0{,}59\ \mathrm{bar}}\). À quelle température l’eau y <span class="co-nowrap">bout-elle</span> ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Utilise la formule intégrée : \(\ln\dfrac{P_2}{P_1}=\dfrac{M\Delta h_{\mathrm{vap}}}{R}\left(\dfrac1{T_1}-\dfrac1{T_2}\right)\).</p></details>
+<details><summary>Correction</summary><ol><li>\({\dfrac{M\Delta h_{\mathrm{vap}}}{R}=4{,}89\times10^3\ \mathrm K}\). Donc \(\dfrac1{T_2}=\dfrac1{373}-\dfrac{\ln2}{4890}\), et \({T_2=394\ \mathrm K}\), soit 121 °C.</li><li>L’eau est plus chaude, et les réactions de cuisson sont plus rapides.</li><li>\(\dfrac1{T_2}=\dfrac1{373}-\dfrac{\ln0{,}59}{4890}\), donc \({T_2=359\ \mathrm K}\), soit 86 °C.</li></ol></details></div></article>
+
+</div>
+
+<div data-course-panel="advanced">
+<h2>Exercices avancés</h2><p class="co-muted">Les mêmes idées, avec plus d’étapes. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>6. L’eau surfondue</h3>
+<p>De l’eau très pure peut rester liquide sous 0 °C : c’est la surfusion. On a 1,0 kg d’eau liquide à −10 °C, dans un récipient calorifugé. On y jette un petit cristal : une partie de l’eau gèle d’un coup. Données : \({c=4{,}18\ \mathrm{kJ\cdot K^{-1}\cdot kg^{-1}}}\), \({\Delta h_{\mathrm{fus}}=334\ \mathrm{kJ\cdot kg^{-1}}}\).</p>
+<ol><li>Montre que l’état final est un mélange d’eau et de glace à 0 °C.</li><li>Calcule la masse de glace formée.</li><li>Calcule la variation d’entropie de l’eau.</li><li>La transformation <span class="co-nowrap">est-elle</span> réversible ? <span class="co-nowrap">Est-ce</span> que ça t’étonne ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Chemin imaginaire : chauffer toute l’eau de −10 °C à 0 °C, puis geler la masse \(m_g\) à 0 °C.</p></details>
+<details><summary>Correction</summary><ol><li>Pour tout geler, l’eau devrait céder 334 kJ. Il n’en faut que 42 pour la réchauffer à 0 °C. Dès qu’elle atteint 0 °C, eau et glace sont en équilibre et tout s’arrête.</li><li>\({\Delta H=mc\times10-m_g\,\Delta h_{\mathrm{fus}}=0}\), donc \(m_g=\dfrac{41{,}8}{334}=0{,}125\ \mathrm{kg}\).</li><li>\(\Delta S=mc\ln\dfrac{273}{263}-\dfrac{m_g\Delta h_{\mathrm{fus}}}{273}=156{,}0-153{,}1=2{,}9\ \mathrm{J\cdot K^{-1}}\).</li><li>Le récipient est calorifugé : \({S_c=2{,}9\ \mathrm{J\cdot K^{-1}}>0}\), donc irréversible. C’est logique : l’eau surfondue n’était pas dans un état stable.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>7. Vaporiser dans le vide</h3>
+<p>Un flacon rigide de volume \(V\) est vide, et maintenu à 100 °C par un thermostat. On y casse une ampoule qui contient 1,0 g d’eau liquide à 100 °C. Le volume est choisi pour que toute l’eau devienne juste de la vapeur saturante. Données : \({v_v=1{,}67\ \mathrm{m^3\cdot kg^{-1}}}\), \({P_{\mathrm{sat}}=1{,}013\ \mathrm{bar}}\), \({\Delta h_{\mathrm{vap}}=2257\ \mathrm{kJ\cdot kg^{-1}}}\). On néglige \(v_l\).</p>
+<ol><li>Calcule \(V\).</li><li>Calcule \(\Delta H\), puis \(\Delta U\) de l’eau.</li><li>Quelle chaleur l’eau <span class="co-nowrap">reçoit-elle</span> ? Pourquoi <span class="co-nowrap">n’est-ce</span> pas \(\Delta H\) ?</li><li>Calcule l’entropie créée.</li></ol></div>
+<div><details><summary>Indice</summary><p>\(\Delta U\) et \(\Delta S\) ne dépendent que des deux états : <span class="co-nowrap">calcule-les</span> sur le chemin réversible, à \(P_{\mathrm{sat}}\) constante.</p></details>
+<details><summary>Correction</summary><ol><li>\(V=1{,}0\times10^{-3}\times1{,}67=1{,}67\ \mathrm L\).</li><li>\({\Delta H=2257\ \mathrm J}\). \(\Delta U=\Delta H-P_{\mathrm{sat}}V=2257-169=2088\ \mathrm J\).</li><li>Le flacon est rigide et l’eau ne pousse que du vide : \({W=0}\), donc \({Q=\Delta U=2088\ \mathrm J}\). La transformation n’est pas monobare : \(Q\ne\Delta H\).</li><li>\(\Delta S=\dfrac{2257}{373}=6{,}05\ \mathrm{J\cdot K^{-1}}\) et \(S_e=\dfrac{2088}{373}=5{,}60\ \mathrm{J\cdot K^{-1}}\). Donc \({S_c=0{,}45\ \mathrm{J\cdot K^{-1}}}\) : irréversible, à cause de l’écart de pression.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>8. La bouteille de butane</h3>
+<p>Une bouteille de gaz de volume \({V=26\ \mathrm L}\) contient 12 kg de butane à 20 °C. Données à 20 °C : \({P_{\mathrm{sat}}=2{,}1\ \mathrm{bar}}\), \(v_l=1{,}73\times10^{-3}\ \mathrm{m^3\cdot kg^{-1}}\), \({v_v=0{,}19\ \mathrm{m^3\cdot kg^{-1}}}\). Au point critique, \(v_c=4{,}4\times10^{-3}\ \mathrm{m^3\cdot kg^{-1}}\).</p>
+<ol><li>Montre que le butane est sous deux phases. Quelle est la pression ?</li><li>Calcule la masse de vapeur, et le volume du liquide.</li><li>On consomme 6,0 kg de gaz, à 20 °C. Que vaut la pression ? Que vaut le nouveau titre ?</li><li>À partir de quelle masse restante la pression <span class="co-nowrap">commence-t-elle</span> à baisser ?</li><li>Pourquoi <span class="co-nowrap">est-il</span> dangereux de chauffer une bouteille pleine ? Compare \(v\) et \(v_c\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Calcule \({v=V/m}\) dans chaque cas, puis utilise le théorème des moments.</p></details>
+<details><summary>Correction</summary><ol><li>\(v=\dfrac{26\times10^{-3}}{12}=2{,}17\times10^{-3}\ \mathrm{m^3\cdot kg^{-1}}\), entre \(v_l\) et \(v_v\). La pression est donc 2,1 bar.</li><li>\(x=\dfrac{(2{,}17-1{,}73)\times10^{-3}}{0{,}19}=2{,}3\times10^{-3}\) : 28 g de vapeur seulement. Le liquide occupe \({12\times1{,}73=21\ \mathrm L}\).</li><li>Toujours 2,1 bar, car il reste du liquide. \(v=4{,}33\times10^{-3}\ \mathrm{m^3\cdot kg^{-1}}\), donc \({x=1{,}4\ \%}\).</li><li>Quand il n’y a plus de liquide : \({v=v_v}\), donc \(m=\dfrac{26\times10^{-3}}{0{,}19}=0{,}14\ \mathrm{kg}\). Le manomètre ne te prévient qu’à la toute fin.</li><li>\(v&lt;v_c\) : en chauffant, le liquide se dilate jusqu’à remplir la bouteille. Ensuite, la pression monte d’un coup, et la bouteille peut éclater.</li></ol></details></div></article>
+
+</div>

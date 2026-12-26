@@ -1,0 +1,233 @@
+<!-- Descriptions microscopique et macroscopique d'un système à l'équilibre. PCSI, programme officiel de physique, partie 5.1.
+     Texte, formules en LaTeX entre \( \) ou \[ \], figures en SVG. Le reste est fait par /course.js. -->
+<div data-course-panel="course">
+<p data-course-lead>Un verre d’eau contient près de 10 millions de milliards de milliards de molécules. Personne ne peut les suivre une par une. Pourtant, trois nombres suffisent pour décrire l’eau : sa pression, sa température, son volume. Ce chapitre explique ce passage du très petit au mesurable.</p>
+
+<section data-title="1. Trois échelles">
+<div>
+<h2>1. Regarder la matière à trois échelles</h2>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Échelle</th><th>Taille</th><th>Ce qu’on voit</th></tr></thead><tbody>
+<tr><td><b>Microscopique</b></td><td>Autour de \({10^{-10}}\) à \({10^{-9}\ \mathrm m}\)</td><td>Des molécules séparées, en mouvement désordonné</td></tr>
+<tr><td><b>Mésoscopique</b></td><td>Autour de \(1\ \mathrm{\mu m}\)</td><td>Un petit volume, déjà rempli de millions de molécules</td></tr>
+<tr><td><b>Macroscopique</b></td><td>Du millimètre au mètre</td><td>Une matière continue : l’eau du verre</td></tr>
+</tbody></table></div>
+<p>L’échelle mésoscopique est le bon compromis. Le volume est assez petit pour être presque un point, et assez grand pour que ses moyennes soient stables. C’est grâce à elle qu’on parle de la pression ou de la masse volumique <b>en un point</b>.</p>
+<div class="co-fig co-lab" data-lab="meso">
+<div class="co-row"><label for="coMeso"><b>Côté du cube observé :</b></label><output for="coMeso"></output></div>
+<div class="co-row"><input id="coMeso" type="range" min="0" max="8" step="1" value="2"></div>
+<div><svg data-plot="density" viewBox="0 0 420 300" role="img" aria-label="Densité mesurée dans un cube, divisée par la densité moyenne, pour 60 mesures de suite"></svg><p>60 mesures de la densité, divisées par la moyenne</p></div>
+<div><svg data-plot="spread" viewBox="0 0 300 300" role="img" aria-label="Écart relatif typique en fonction du côté du cube"></svg><p>L’écart typique, selon le côté du cube</p></div>
+<div class="co-row is-picks"><button type="button" data-q="0">10 nm</button><button type="button" data-q="4">100 nm</button><button type="button" data-q="8">1 µm</button></div>
+</div>
+<h3>Le libre parcours moyen</h3>
+<p>C’est la distance moyenne parcourue par une molécule entre deux chocs.</p>
+<ul><li>Dans l’air autour de nous : environ \(0{,}1\ \mathrm{\mu m}\).</li><li>Dans un liquide : environ \(0{,}1\ \mathrm{nm}\). Les molécules se touchent presque.</li><li>Dans un très bon vide : des mètres, ou même des kilomètres.</li></ul>
+<h3>Deux façons de décrire un état</h3>
+<ul><li><b>État microscopique</b> : la position et la vitesse de chaque molécule. Pour un gaz de \(N\) atomes, il faut \(6N\) nombres.</li><li><b>État macroscopique</b> : quelques grandeurs mesurables, comme \(P\), \(V\), \(T\) et \(n\).</li></ul>
+</div>
+<aside><div><b>À retenir</b>Une grandeur macroscopique est une <b>moyenne</b> sur un très grand nombre de molécules.</div><div><b>Le symbole</b>\(n^*\) est la <b>densité particulaire</b> : le nombre de molécules par \(\mathrm{m^3}\). Avec \(N\) molécules dans \(V\) : \({n^*=N/V}\).</div></aside>
+</section>
+
+<section data-title="2. Les vitesses">
+<div>
+<h2>2. La vitesse des molécules d’un gaz</h2>
+<p>Dans un gaz au repos, les molécules vont dans tous les sens, avec des vitesses différentes. On admet deux propriétés :</p>
+<ul><li><b>Homogène</b> : la répartition des vitesses est la même partout dans le gaz.</li><li><b>Isotrope</b> : aucune direction n’est favorisée.</li></ul>
+<p>Conséquence : le <b>vecteur</b> vitesse moyen est nul. Il ne dit donc rien sur l’agitation. On utilise la <b>vitesse quadratique moyenne</b> \(u\) : la racine de la moyenne des carrés.</p>
+<div class="co-key">\[u=\sqrt{\langle v^2\rangle}\]</div>
+<p>Aucune direction n’est favorisée, donc :\[\langle v_x^2\rangle=\langle v_y^2\rangle=\langle v_z^2\rangle=\frac{u^2}{3}\]</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>\({\langle\vec v\rangle=\vec 0}\), mais \(\langle v^2\rangle\ne0\). Le gaz est immobile, ses molécules non.</div><div><b>Hors programme</b>La loi exacte de répartition des vitesses (Maxwell).</div></aside>
+</section>
+
+<section data-title="3. La pression cinétique">
+<div>
+<h2>3. D’où vient la pression ?</h2>
+<p>Les molécules cognent la paroi et rebondissent. Chaque choc pousse un peu. Des milliards de milliards de chocs par seconde donnent une force régulière : la <b>pression</b>.</p>
+<div class="co-key">\[P=\frac13\,n^*\,m\,u^2\]</div>
+<p>\(m\) est la masse d’<b>une</b> molécule et \(n^*\) le nombre de molécules par mètre cube.</p>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 250" role="img" aria-label="Paroi à droite. Les molécules situées à moins de u dt de la paroi et qui vont vers elle la touchent pendant dt"><rect x="500" y="24" width="26" height="176" fill="#D5DCE7"/><path class="w" d="M500 24V200"/><path class="dash" d="M270 58H500M270 166H500M270 58V166"/><rect x="270" y="58" width="230" height="108" style="fill:var(--tone-bg);opacity:.6"/><path class="v" d="M300 84L330 84"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(330 84) rotate(90)"/><circle cx="300" cy="84" r="6" fill="var(--tone)"/><path class="v" d="M360 140L390 140"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(390 140) rotate(90)"/><circle cx="360" cy="140" r="6" fill="var(--tone)"/><path class="v" d="M420 96L450 96"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(450 96) rotate(90)"/><circle cx="420" cy="96" r="6" fill="var(--tone)"/><path class="ax" d="M340 112L310 112"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(310 112) rotate(-90)"/><circle cx="340" cy="112" r="6" fill="#121E35"/><path class="ax" d="M390 76L390 46"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(390 46) rotate(0)"/><circle cx="390" cy="76" r="6" fill="#121E35"/><path class="ax" d="M440 140L440 170"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(440 170) rotate(180)"/><circle cx="440" cy="140" r="6" fill="#121E35"/><path class="ax" d="M120 90L150 90"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(150 90) rotate(90)"/><circle cx="120" cy="90" r="6" fill="#121E35"/><path class="ax" d="M180 150L150 150"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(150 150) rotate(-90)"/><circle cx="180" cy="150" r="6" fill="#121E35"/><path class="ax" d="M80 160L80 130"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(80 130) rotate(0)"/><circle cx="80" cy="160" r="6" fill="#121E35"/><path class="ax" d="M220 70L220 100"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(220 100) rotate(180)"/><circle cx="220" cy="70" r="6" fill="#121E35"/><path class="ax" d="M470 118L440 118"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(440 118) rotate(-90)"/><circle cx="470" cy="118" r="6" fill="#121E35"/><path class="ax" d="M270 206H500"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(500 206) rotate(90)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(270 206) rotate(270)"/><text class="it" x="385" y="238" font-size="20" text-anchor="middle">u<tspan font-style="normal" font-family="KaTeX_Main"> </tspan>dt</text><text class="it" x="536" y="116" font-size="20">S</text></svg></div>
+<h3>La démonstration à savoir refaire</h3>
+<p>Le modèle : gaz parfait monoatomique, toutes les molécules ont la même vitesse \(u\). Elles se déplacent dans 6 sens seulement : \(\pm x\), \(\pm y\), \(\pm z\), avec \(\frac16\) des molécules dans chaque sens.</p>
+<ol><li><b>Un choc.</b> La molécule arrive avec \({+mu}\) et repart avec \({-mu}\). Elle donne à la paroi la quantité de mouvement \(2mu\).</li><li><b>Le nombre de chocs</b> sur \(S\) pendant \(dt\). Les molécules qui touchent la paroi sont dans un cylindre de longueur \(u\,dt\). Une sur six va vers la paroi : \({dN=\dfrac16\,n^*S\,u\,dt}\).</li><li><b>La force.</b> \(F=\dfrac{dN\times2mu}{dt}=\dfrac13\,n^*m\,u^2\,S\).</li><li><b>La pression.</b> \({P=\dfrac FS=\dfrac13\,n^*m\,u^2}\).</li></ol>
+</div>
+<aside><div><b>À retenir</b>\(P\) est proportionnelle à la masse des molécules, à leur densité, et au <b>carré</b> de leur vitesse.</div><div><b class="is-trap">Piège</b>Le facteur est \(\frac16\) pour le nombre de molécules, puis 2 pour le rebond. Ensemble : \(\frac13\).</div></aside>
+</section>
+
+<section data-title="4. La température">
+<div>
+<h2>4. La température mesure l’agitation</h2>
+<p>On <b>définit</b> la température cinétique par l’énergie cinétique moyenne d’une molécule. Pour un gaz parfait <b>monoatomique</b> :</p>
+<div class="co-key">\[\langle e_c\rangle=\frac12\,m\,u^2=\frac32\,k_B\,T\]</div>
+<p>\(k_B=1{,}38\times10^{-23}\ \mathrm{J\cdot K^{-1}}\) est la constante de Boltzmann, et \(T\) est en kelvins. On en tire la vitesse :</p>
+<div class="co-key">\[u=\sqrt{\frac{3k_BT}{m}}=\sqrt{\frac{3RT}{M}}\]</div>
+<p>Pour un gaz parfait <b>diatomique</b> (\(\mathrm{N_2}\), \(\mathrm{O_2}\)), la molécule tourne aussi sur elle-même. À température ordinaire, l’énergie cinétique totale, translation et rotation, devient \(\frac52\,k_BT\).</p>
+<h3>On retrouve la loi des gaz parfaits</h3>
+<p>On remplace \(mu^2\) par \(3k_BT\) dans la pression cinétique : \({P=n^*k_BT}\). Avec \({n^*=\dfrac NV}\) et \({N=n\,\mathcal N_A}\) :</p>
+<div class="co-key">\[PV=N\,k_B\,T=n\,R\,T\]</div>
+<p>avec \(R=\mathcal N_A\,k_B=8{,}31\ \mathrm{J\cdot K^{-1}\cdot mol^{-1}}\).</p>
+</div>
+<aside><div><b>Ordre de grandeur</b>Diazote à 300 K : \({u\approx520\ \mathrm{m\cdot s^{-1}}}\). C’est plus que la vitesse du son dans l’air.</div><div><b class="is-trap">Piège</b>Dans \(\sqrt{3RT/M}\), \(M\) est en \({\mathrm{kg\cdot mol^{-1}}}\). Pour \(\mathrm{N_2}\) : 0,028, pas 28.</div><div><b class="is-trap">Piège</b>La formule de \(u\) vient de la <b>translation</b> seule : \({\frac12mu^2=\frac32k_BT}\), même pour un gaz diatomique.</div></aside>
+</section>
+
+<section data-title="5. Le système">
+<div>
+<h2>5. Système, équilibre et variables d’état</h2>
+<p>Avant tout calcul, dis <b>ce que tu étudies</b> : c’est le système. Le reste est le milieu extérieur.</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Système</th><th>Il échange de la matière ?</th><th>Il échange de l’énergie ?</th></tr></thead><tbody>
+<tr><td><b>Ouvert</b></td><td>Matière : oui</td><td>Énergie : oui</td></tr>
+<tr><td><b>Fermé</b></td><td>Matière : non</td><td>Énergie : possible</td></tr>
+<tr><td><b>Isolé</b></td><td>Matière : non</td><td>Énergie : non</td></tr>
+</tbody></table></div>
+<p>Un système est à l’<b>équilibre thermodynamique</b> quand ses grandeurs ne changent plus et qu’il n’échange plus rien avec l’extérieur. Pour un gaz fermé par un piston mobile, cela donne deux équations :</p>
+<ul><li><b>Équilibre mécanique</b> : la somme des forces sur le piston est nulle. On en tire \(P\).</li><li><b>Équilibre thermique</b> : la température est la même des deux côtés d’une paroi qui laisse passer la chaleur. On en tire \(T\).</li></ul>
+<div class="co-fig"><svg viewBox="0 0 400 250" style="max-width:420px" role="img" aria-label="Cylindre vertical fermé par un piston de masse m. Le gaz pousse vers le haut avec P S. Le poids et l’atmosphère poussent vers le bas"><rect x="121" y="112" width="158" height="112" style="fill:var(--tone-bg)"/><path class="w" d="M120 40V225H280V40"/><rect class="w" x="121" y="92" width="158" height="20" style="fill:#D5DCE7"/><path class="v" d="M160 40L160 90" style="stroke:#121E35"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(160 90) rotate(180)" style="stroke:#121E35"/><text class="it" x="130" y="34" font-size="20">P<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">0</tspan><tspan dy="-5">S</tspan></text><path class="v" d="M240 40L240 90" style="stroke:#121E35"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(240 90) rotate(180)" style="stroke:#121E35"/><text class="it" x="250" y="34" font-size="20">mg</text><path class="v" d="M200 180L200 116"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(200 116) rotate(0)"/><text class="it vt" x="212" y="166" font-size="20">PS</text><text class="it" x="140" y="212" font-size="18">P<tspan font-style="normal" font-family="KaTeX_Main">, </tspan>V<tspan font-style="normal" font-family="KaTeX_Main">, </tspan>T<tspan font-style="normal" font-family="KaTeX_Main">, </tspan>n</text></svg></div>
+<p>Sur la figure, le piston de masse \(m\) et de surface \(S\) est à l’équilibre : \({PS=P_0S+mg}\), donc \({P=P_0+\dfrac{mg}{S}}\).</p>
+<h3>Extensif ou intensif ?</h3>
+<p>Coupe le système en deux moitiés identiques.</p>
+<ul><li>La grandeur est divisée par 2 : elle est <b>extensive</b>. Exemples : \(V\), \(n\), \(m\), l’énergie.</li><li>Elle ne change pas : elle est <b>intensive</b>. Exemples : \(P\), \(T\), la masse volumique.</li></ul>
+<p>Le rapport de deux grandeurs extensives est intensif. Pour une grandeur extensive \(A\), on note \({a=A/m}\) la grandeur <b>massique</b> et \({A_m=A/n}\) la grandeur <b>molaire</b>.</p>
+</div>
+<aside><div><b>Réflexe</b>Commence toujours ta copie par « Système : le gaz contenu dans… ». Les rapports de concours le demandent chaque année.</div><div><b class="is-trap">Piège</b>Le système isolé n’est pas le système « calorifugé ». Un gaz calorifugé peut encore recevoir un travail.</div></aside>
+</section>
+
+<section data-title="6. Équation d'état">
+<div>
+<h2>6. L’équation d’état</h2>
+<p>C’est la relation entre \(P\), \(V\), \(T\) et \(n\) à l’équilibre. Deux modèles suffisent presque toujours :</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Modèle</th><th>Équation d’état</th><th>Idée</th></tr></thead><tbody>
+<tr><td><b>Gaz parfait</b></td><td>\({PV=nRT}\)</td><td>Molécules ponctuelles, sans interaction entre elles</td></tr>
+<tr><td><b>Phase condensée</b> incompressible et indilatable</td><td>\({V=\text{constante}}\)</td><td>Liquide ou solide : \(V\) ne dépend ni de \(P\) ni de \(T\)</td></tr>
+</tbody></table></div>
+<h3>Les ordres de grandeur à connaître</h3>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th>Corps</th><th>Volume molaire</th><th>Masse volumique</th></tr></thead><tbody>
+<tr><td>Gaz, 25 °C et 1 bar</td><td>\(25\ \mathrm L\)</td><td>air : \({1{,}2\ \mathrm{kg\cdot m^{-3}}}\)</td></tr>
+<tr><td>Eau liquide</td><td>\(18\ \mathrm{mL}\)</td><td>\({1000\ \mathrm{kg\cdot m^{-3}}}\)</td></tr>
+<tr><td>Métal</td><td>\({\approx10\ \mathrm{mL}}\)</td><td>fer : \({7900\ \mathrm{kg\cdot m^{-3}}}\)</td></tr>
+</tbody></table></div>
+<p>Un gaz est environ 1000 fois moins dense qu’un liquide.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Dans \({PV=nRT}\) : \(P\) en pascals, \(V\) en \(\mathrm{m^3}\), \(T\) en kelvins. \({1\ \mathrm{bar}=10^5\ \mathrm{Pa}}\) et \({1\ \mathrm L=10^{-3}\ \mathrm{m^3}}\).</div><div><b>Pour l’air</b>On le traite comme un gaz parfait de masse molaire \({M=29\ \mathrm{g\cdot mol^{-1}}}\).</div></aside>
+</section>
+
+<section data-title="7. Les gaz réels">
+<div>
+<h2>7. Quand le gaz n’est plus parfait</h2>
+<p>Deux graphiques servent à comparer un vrai gaz au modèle. On trace des <b>isothermes</b> : une courbe par température.</p>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 290" role="img" aria-label="À gauche, isothermes d’un gaz parfait en coordonnées de Clapeyron : des hyperboles. À droite, diagramme d’Amagat : horizontales pour le gaz parfait, courbes pour un gaz réel"><path class="ax" d="M40 24V244H280"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(40 22) rotate(0)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(282 244) rotate(90)"/><text class="it" x="14" y="36" font-size="20">P</text><text class="it" x="262" y="274" font-size="20">V</text><path class="curve" d="M55.6 32.0L59.2 71.9L62.8 99.1L66.4 118.9L70.0 134.0L73.6 145.8L77.2 155.3L80.8 163.2L84.4 169.7L88.0 175.3L91.6 180.1L95.2 184.3L98.9 187.9L102.5 191.2L106.1 194.1L109.7 196.6L113.3 199.0L116.9 201.1L120.5 203.0L124.1 204.8L127.7 206.4L131.3 207.9L134.9 209.2L138.5 210.5L142.1 211.7L145.7 212.8L149.4 213.8L153.0 214.8L156.6 215.7L160.2 216.5L163.8 217.3L167.4 218.1L171.0 218.8L174.6 219.5L178.2 220.1L181.8 220.7L185.4 221.3L189.0 221.9L192.6 222.4L196.2 222.9L199.9 223.4L203.5 223.8L207.1 224.2L210.7 224.7L214.3 225.1L217.9 225.4L221.5 225.8L225.1 226.2L228.7 226.5L232.3 226.8L235.9 227.2L239.5 227.5L243.1 227.8L246.7 228.0L250.4 228.3L254.0 228.6L257.6 228.8L261.2 229.1L264.8 229.3L268.4 229.6L272.0 229.8"/><path class="curve" d="M85.3 32.0L88.4 45.6L91.5 57.6L94.6 68.2L97.7 77.7L100.8 86.2L104.0 93.9L107.1 100.9L110.2 107.2L113.3 113.0L116.4 118.3L119.5 123.3L122.6 127.8L125.7 132.0L128.9 136.0L132.0 139.6L135.1 143.0L138.2 146.2L141.3 149.2L144.4 152.1L147.5 154.7L150.6 157.2L153.7 159.6L156.9 161.8L160.0 164.0L163.1 166.0L166.2 167.9L169.3 169.8L172.4 171.5L175.5 173.2L178.6 174.8L181.8 176.3L184.9 177.7L188.0 179.1L191.1 180.5L194.2 181.7L197.3 183.0L200.4 184.2L203.5 185.3L206.6 186.4L209.8 187.4L212.9 188.5L216.0 189.4L219.1 190.4L222.2 191.3L225.3 192.2L228.4 193.1L231.5 193.9L234.7 194.7L237.8 195.5L240.9 196.2L244.0 196.9L247.1 197.6L250.2 198.3L253.3 199.0L256.4 199.6L259.6 200.3L262.7 200.9L265.8 201.5L268.9 202.1L272.0 202.6" style="stroke:#2451C6"/><text class="it" x="208" y="176" font-size="20" style="fill:#2451C6">T<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">2</tspan></text><text class="it vt" x="70" y="232" font-size="20">T<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan></text><path class="ax" d="M340 24V244H586"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(340 22) rotate(0)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(588 244) rotate(90)"/><text class="it" x="352" y="34" font-size="20">PV</text><text class="it" x="566" y="274" font-size="20">P</text><path class="curve" d="M341.6 137.5L341.6 137.5L341.7 137.5L341.8 137.6L341.8 137.6L341.9 137.6L341.9 137.6L342.0 137.7L342.0 137.7L342.1 137.7L342.2 137.8L342.2 137.8L342.3 137.8L342.4 137.9L342.4 137.9L342.5 137.9L342.6 138.0L342.7 138.0L342.8 138.1L342.8 138.1L342.9 138.1L343.0 138.2L343.1 138.2L343.2 138.3L343.3 138.3L343.4 138.4L343.5 138.4L343.6 138.5L343.7 138.5L343.8 138.6L343.9 138.7L344.1 138.7L344.2 138.8L344.3 138.8L344.4 138.9L344.6 139.0L344.7 139.0L344.9 139.1L345.0 139.2L345.2 139.3L345.3 139.3L345.5 139.4L345.6 139.5L345.8 139.6L346.0 139.7L346.2 139.8L346.3 139.9L346.5 140.0L346.7 140.1L346.9 140.2L347.1 140.3L347.4 140.4L347.6 140.5L347.8 140.6L348.0 140.7L348.3 140.8L348.5 141.0L348.8 141.1L349.0 141.2L349.3 141.3L349.6 141.5L349.9 141.6L350.1 141.8L350.4 141.9L350.7 142.1L351.1 142.3L351.4 142.4L351.7 142.6L352.1 142.8L352.4 142.9L352.8 143.1L353.1 143.3L353.5 143.5L353.9 143.7L354.3 143.9L354.7 144.1L355.1 144.4L355.6 144.6L356.0 144.8L356.5 145.0L356.9 145.3L357.4 145.5L357.9 145.8L358.4 146.1L358.9 146.3L359.5 146.6L360.0 146.9L360.6 147.2L361.1 147.5L361.7 147.8L362.3 148.1L362.9 148.4L363.6 148.8L364.2 149.1L364.9 149.4L365.5 149.8L366.2 150.2L366.9 150.5L367.7 150.9L368.4 151.3L369.1 151.7L369.9 152.1L370.7 152.5L371.5 152.9L372.3 153.3L373.2 153.8L374.0 154.2L374.9 154.7L375.8 155.1L376.7 155.6L377.7 156.1L378.6 156.5L379.6 157.0L380.6 157.5L381.6 158.0L382.6 158.5L383.7 159.0L384.8 159.5L385.9 160.0L387.0 160.5L388.2 161.0L389.4 161.5L390.6 162.0L391.9 162.5L393.2 162.9L394.5 163.4L395.9 163.8L397.3 164.2L398.8 164.6L400.3 165.0L401.9 165.3L403.6 165.7L405.4 165.9L407.2 166.1L409.1 166.3L411.2 166.3L413.4 166.3L415.8 166.2L418.3 166.1L421.1 165.7L424.0 165.3L427.3 164.7L430.9 163.9L434.9 162.9L439.3 161.7L444.2 160.2L449.8 158.3L456.1 156.2L463.3 153.5L471.5 150.4L480.9 146.7L491.9 142.3L504.6 137.0L519.6 130.8L537.3 123.4"/><path class="dash" d="M340 136.7H570"/><path class="curve" d="M342.3 89.1L342.4 89.1L342.5 89.2L342.5 89.2L342.6 89.2L342.7 89.2L342.8 89.2L342.9 89.2L343.0 89.3L343.1 89.3L343.1 89.3L343.2 89.3L343.3 89.3L343.4 89.4L343.6 89.4L343.7 89.4L343.8 89.4L343.9 89.5L344.0 89.5L344.1 89.5L344.3 89.5L344.4 89.6L344.5 89.6L344.7 89.6L344.8 89.7L345.0 89.7L345.1 89.7L345.3 89.8L345.4 89.8L345.6 89.8L345.8 89.9L345.9 89.9L346.1 90.0L346.3 90.0L346.5 90.0L346.7 90.1L346.9 90.1L347.1 90.2L347.3 90.2L347.6 90.3L347.8 90.3L348.0 90.4L348.3 90.4L348.5 90.5L348.8 90.5L349.1 90.6L349.3 90.6L349.6 90.7L349.9 90.8L350.2 90.8L350.5 90.9L350.9 91.0L351.2 91.0L351.5 91.1L351.9 91.2L352.2 91.3L352.6 91.3L353.0 91.4L353.4 91.5L353.8 91.6L354.2 91.7L354.7 91.8L355.1 91.8L355.6 91.9L356.0 92.0L356.5 92.1L357.0 92.2L357.5 92.3L358.1 92.4L358.6 92.6L359.2 92.7L359.7 92.8L360.3 92.9L360.9 93.0L361.6 93.1L362.2 93.3L362.9 93.4L363.6 93.5L364.3 93.6L365.0 93.8L365.8 93.9L366.5 94.1L367.3 94.2L368.2 94.4L369.0 94.5L369.9 94.7L370.8 94.8L371.7 95.0L372.6 95.1L373.6 95.3L374.6 95.5L375.6 95.6L376.7 95.8L377.8 96.0L378.9 96.2L380.0 96.3L381.2 96.5L382.5 96.7L383.7 96.9L385.0 97.0L386.3 97.2L387.7 97.4L389.1 97.6L390.6 97.8L392.1 97.9L393.6 98.1L395.2 98.3L396.9 98.4L398.6 98.6L400.3 98.8L402.1 98.9L404.0 99.1L405.9 99.2L407.9 99.3L409.9 99.4L412.0 99.5L414.2 99.6L416.5 99.7L418.8 99.7L421.3 99.7L423.8 99.7L426.4 99.7L429.1 99.6L431.9 99.5L434.8 99.4L437.9 99.2L441.1 99.0L444.4 98.7L447.9 98.4L451.5 98.0L455.4 97.5L459.4 96.9L463.7 96.2L468.2 95.5L472.9 94.6L478.0 93.5L483.3 92.4L489.1 91.0L495.2 89.5L501.8 87.8L508.9 85.8L516.6 83.5L525.0 81.0L534.1 78.1L544.1 74.8L555.0 71.1" style="stroke:#2451C6"/><path class="dash" d="M340 88.6H570"/></svg></div>
+<ul><li><b>Clapeyron</b> \((V,P)\) : pour un gaz parfait, \({P=nRT/V}\). Ce sont des hyperboles.</li><li><b>Amagat</b> \((P,PV)\) : pour un gaz parfait, \({PV=nRT}\). Ce sont des droites horizontales. Un gaz réel s’en écarte.</li></ul>
+<p>Quand \(P\to0\), toutes les courbes réelles rejoignent la valeur \(nRT\) : <b>à basse pression, tous les gaz sont parfaits</b>. Les molécules sont alors trop loin les unes des autres pour s’attirer.</p>
+<p>Un modèle plus fin est celui de <b>Van der Waals</b>. L’équation te sera donnée. Pour une mole :\[\left(P+\frac{a}{V_m^2}\right)(V_m-b)=RT\]</p>
+<p>\(a\) représente l’attraction entre molécules, et \(b\) le volume qu’elles occupent elles-mêmes.</p>
+</div>
+<aside><div><b>Vérifie</b>Avec \({a=0}\) et \({b=0}\), on retrouve le gaz parfait. Fais toujours ce contrôle sur une équation d’état inconnue.</div></aside>
+</section>
+
+<section data-title="8. Les coefficients">
+<div>
+<h2>8. Les coefficients thermoélastiques</h2>
+<p>Ils disent comment un corps réagit quand on le chauffe ou quand on le comprime.</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Coefficient</th><th>Définition</th><th>Pour un gaz parfait</th></tr></thead><tbody>
+<tr><td><b>Dilatation isobare</b> \(\alpha\)</td><td>\({\alpha=\dfrac1V\left(\dfrac{\partial V}{\partial T}\right)_P}\)</td><td>Gaz parfait : \(\dfrac1T\)</td></tr>
+<tr><td><b>Augmentation de pression isochore</b> \(\beta\)</td><td>\({\beta=\dfrac1P\left(\dfrac{\partial P}{\partial T}\right)_V}\)</td><td>Gaz parfait : \(\dfrac1T\)</td></tr>
+<tr><td><b>Compressibilité isotherme</b> \(\chi_T\)</td><td>\({\chi_T=-\dfrac1V\left(\dfrac{\partial V}{\partial P}\right)_T}\)</td><td>Gaz parfait : \(\dfrac1P\)</td></tr>
+</tbody></table></div>
+<p>Ils ne sont pas indépendants :</p>
+<div class="co-key">\[\alpha=P\,\beta\,\chi_T\]</div>
+<details><summary>Voir la démonstration</summary><p>Pour \(V(T,P)\) : \({dV=\alpha V\,dT-\chi_TV\,dP}\).</p><p>À volume constant, \({dV=0}\), donc \({\alpha\,dT=\chi_T\,dP}\) et \({\left(\dfrac{\partial P}{\partial T}\right)_V=\dfrac{\alpha}{\chi_T}}\).</p><p>Or ce terme vaut \(P\beta\) par définition. D’où \({\alpha=P\beta\chi_T}\).</p></details>
+</div>
+<aside><div><b>À retenir</b>La différentielle :\[\frac{dV}{V}=\alpha\,dT-\chi_T\,dP\]</div><div><b>Ordre de grandeur</b>\(\chi_T\) de l’eau : \({5\times10^{-10}\ \mathrm{Pa^{-1}}}\). D’un gaz à 1 bar : \({10^{-5}\ \mathrm{Pa^{-1}}}\). Un gaz est 20 000 fois plus compressible.</div><div><b>Le signe moins</b>\(V\) diminue quand \(P\) augmente. Le signe rend \(\chi_T\) positif.</div></aside>
+</section>
+
+<section data-title="La méthode">
+<div>
+<h2>La méthode pour un gaz dans un récipient</h2>
+<ol><li><b>Le système.</b> <span class="co-nowrap">Écris-le</span> en une phrase.</li><li><b>L’état initial.</b> \(P_1\), \(V_1\), \(T_1\), en unités SI. Calcule \(n\) avec \({PV=nRT}\).</li><li><b>Ce qui ne change pas.</b> \(n\) si c’est fermé, \(V\) si les parois sont rigides.</li><li><b>L’état final.</b> \(P_2\) par l’équilibre du piston, \(T_2\) par l’équilibre thermique.</li><li><b>La dernière inconnue.</b> \({\dfrac{P_1V_1}{T_1}=\dfrac{P_2V_2}{T_2}}\) si \(n\) n’a pas changé.</li></ol>
+</div>
+<aside><div><b>Le contrôle</b>Une température négative en kelvins, ou un gaz à \({1000\ \mathrm{kg\cdot m^{-3}}}\) : tu as oublié une conversion.</div></aside>
+</section>
+
+</div>
+
+<div data-course-panel="summary">
+<div class="co-bar"><div><h2>La fiche</h2><p>Cache les formules, <span class="co-nowrap">dis-les</span> de tête, puis vérifie.</p></div><button type="button" class="in-button" data-course-hide>Tout cacher</button></div>
+<div class="co-rows">
+<div><div><b>Densité particulaire</b><small>\(N\) molécules dans \(V\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({n^*=\dfrac NV=\dfrac{P}{k_BT}}\)</span></button></div>
+<div><div><b>Vitesse quadratique moyenne</b><small>La définition</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({u=\sqrt{\langle v^2\rangle}}\)</span></button></div>
+<div><div><b>Pression cinétique</b><small>Gaz parfait</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({P=\dfrac13\,n^*m\,u^2}\)</span></button></div>
+<div><div><b>Température cinétique</b><small>Gaz parfait monoatomique</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\dfrac12mu^2=\dfrac32k_BT}\)</span></button></div>
+<div><div><b>Vitesse et température</b><small>\(M\) en \({\mathrm{kg\cdot mol^{-1}}}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({u=\sqrt{\dfrac{3RT}{M}}}\)</span></button></div>
+<div><div><b>Gaz parfait</b><small>Deux écritures</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({PV=nRT=Nk_BT}\)</span></button></div>
+<div><div><b>Phase condensée</b><small>Incompressible et indilatable</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(V\) = constante</span></button></div>
+<div><div><b>Extensif, intensif</b><small>On coupe le système en deux</small></div><button type="button" class="co-formula" aria-pressed="false"><span>Extensif : divisé par 2. Intensif : inchangé</span></button></div>
+<div><div><b>Ouvert, fermé, isolé</b><small>Ce qu’ils échangent</small></div><button type="button" class="co-formula" aria-pressed="false"><span>Matière et énergie ; énergie seule ; rien</span></button></div>
+<div><div><b>Pression sous un piston</b><small>Masse \(m\), surface \(S\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({P=P_0+\dfrac{mg}{S}}\)</span></button></div>
+<div><div><b>Coefficient de dilatation</b><small>À pression constante</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\alpha=\dfrac1V\left(\dfrac{\partial V}{\partial T}\right)_P}\)</span></button></div>
+<div><div><b>Compressibilité isotherme</b><small>Le signe compte</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\chi_T=-\dfrac1V\left(\dfrac{\partial V}{\partial P}\right)_T}\)</span></button></div>
+<div><div><b>Relation entre les trois</b><small>\(\alpha\), \(\beta\), \(\chi_T\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\alpha=P\,\beta\,\chi_T}\)</span></button></div>
+<div><div><b>Libre parcours moyen</b><small>Air ordinaire, puis liquide</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(0{,}1\ \mathrm{\mu m}\), puis \(0{,}1\ \mathrm{nm}\)</span></button></div>
+</div>
+<p class="co-traps"><b>Les 3 pièges.</b> \(T\) toujours en kelvins, jamais en degrés. \(M\) en kilogrammes par mole dans la vitesse. La pression d’un manomètre de pneu est un <b>écart</b> avec l’atmosphère, pas la pression du gaz.</p>
+</div>
+
+<div data-course-panel="easy">
+<h2>Exercices faciles</h2><p class="co-muted">Cherche d’abord seul. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>1. Quelle vitesse pour quelle molécule ?</h3>
+<p>On étudie l’hélium (\({M=4{,}0\ \mathrm{g\cdot mol^{-1}}}\)) et le diazote (\({M=28\ \mathrm{g\cdot mol^{-1}}}\)) à 20 °C.</p>
+<ol><li>Calcule la vitesse quadratique moyenne de chaque gaz.</li><li>Quel est le rapport des deux ? <span class="co-nowrap">Retrouve-le</span> sans calculer les vitesses.</li><li>À quelle température le diazote <span class="co-nowrap">aurait-il</span> la vitesse de l’hélium à 20 °C ?</li><li>À la même température, quel gaz a la plus grande énergie cinétique moyenne de translation ?</li></ol></div>
+<div><details><summary>Indice</summary><p>\({u=\sqrt{3RT/M}}\), avec \({T=293\ \mathrm K}\) et \(M\) en \({\mathrm{kg\cdot mol^{-1}}}\).</p></details>
+<details><summary>Correction</summary><ol><li>Hélium : \(\sqrt{\dfrac{3\times8{,}31\times293}{4{,}0\times10^{-3}}}=1{,}35\times10^3\ \mathrm{m\cdot s^{-1}}\). Diazote : \({5{,}1\times10^2\ \mathrm{m\cdot s^{-1}}}\).</li><li>\(\dfrac{u_{\mathrm{He}}}{u_{N_2}}=\sqrt{\dfrac{28}{4{,}0}}=2{,}6\).</li><li>Il faut le même rapport \(T/M\) : \(T=293\times7{,}0=2{,}1\times10^3\ \mathrm K\).</li><li>Aucun. Elle vaut \(\frac32k_BT\) pour les deux : elle ne dépend que de \(T\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>2. Combien de molécules ?</h3>
+<p>L’air est à 300 K et 1,0 bar.</p>
+<ol><li>Calcule la densité particulaire \(n^*\).</li><li>Combien de molécules y <span class="co-nowrap">a-t-il</span> dans un cube de côté \(1{,}0\ \mathrm{\mu m}\) ? Et de côté 10 nm ?</li><li>Dans un volume qui contient \(N\) molécules en moyenne, l’écart relatif typique est \(1/\sqrt N\). <span class="co-nowrap">Calcule-le</span> pour les deux cubes.</li><li>Lequel des deux peut servir de volume mésoscopique ?</li><li>Estime la distance moyenne entre deux molécules voisines.</li></ol></div>
+<div><details><summary>Indice</summary><p>\({P=n^*k_BT}\). Pour la distance : chaque molécule dispose d’un volume \(1/n^*\).</p></details>
+<details><summary>Correction</summary><ol><li>\(n^*=\dfrac{1{,}0\times10^5}{1{,}38\times10^{-23}\times300}=2{,}4\times10^{25}\ \mathrm{m^{-3}}\).</li><li>\({1\ \mathrm{\mu m^3}=10^{-18}\ \mathrm{m^3}}\) : \({2{,}4\times10^7}\) molécules. Pour 10 nm : \({10^{-24}\ \mathrm{m^3}}\), donc 24 molécules.</li><li>\({2\times10^{-4}}\) pour le premier, soit 0,02 %. Environ 0,2, soit 20 %, pour le second.</li><li>Le cube de \(1\ \mathrm{\mu m}\) : la moyenne y est stable. Dans l’autre, la densité change sans arrêt.</li><li>\(d=(n^*)^{-1/3}=3{,}5\ \mathrm{nm}\), environ dix fois la taille d’une molécule.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>3. Un gaz sous un piston</h3>
+<p>Un cylindre vertical de section \({S=100}\) cm² contient de l’air, fermé par un piston mobile de masse négligeable. Au départ : \({T_0=300\ \mathrm K}\), \({P_0=1{,}0\ \mathrm{bar}}\), hauteur \({h_0=20\ \mathrm{cm}}\). Les parois laissent passer la chaleur. On pose une masse \({m=50\ \mathrm{kg}}\) sur le piston et on attend. Donnée : \({g=9{,}8\ \mathrm{m\cdot s^{-2}}}\).</p>
+<ol><li>Quelle quantité d’air contient le cylindre ?</li><li>Calcule la pression finale.</li><li>Quelle est la température finale ? Pourquoi ?</li><li>Calcule la hauteur finale.</li></ol></div>
+<div><details><summary>Indice</summary><p>Équilibre mécanique pour \(P\), équilibre thermique pour \(T\). L’air est le système fermé.</p></details>
+<details><summary>Correction</summary><ol><li>\({V_0=2{,}0\times10^{-3}\ \mathrm{m^3}}\), donc \(n=\dfrac{P_0V_0}{RT_0}=0{,}080\ \mathrm{mol}\).</li><li>\(P_1=P_0+\dfrac{mg}{S}=10^5+\dfrac{490}{10^{-2}}=1{,}49\times10^5\ \mathrm{Pa}\).</li><li>300 K : à la fin, le gaz est en équilibre thermique avec l’air extérieur.</li><li>\(n\) et \(T\) n’ont pas changé, donc \({P_0h_0=P_1h_1}\) : \({h_1=\dfrac{20}{1{,}49}=13\ \mathrm{cm}}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>4. Le piège du pneu</h3>
+<p>On gonfle un pneu à 20 °C. Le manomètre indique 2,2 bar. Après l’autoroute, l’air du pneu est à 60 °C. Le volume du pneu ne change pas. La pression atmosphérique vaut 1,0 bar.</p>
+<ol><li>Quelle est la vraie pression de l’air au départ ?</li><li>Calcule la vraie pression à chaud.</li><li>Qu’indique le manomètre ?</li><li>Un ami dégonfle le pneu à chaud pour revenir à 2,2 bar. <span class="co-nowrap">Est-ce</span> une bonne idée ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Le manomètre donne l’écart entre la pression du pneu et celle de l’atmosphère.</p></details>
+<details><summary>Correction</summary><ol><li>\({2{,}2+1{,}0=3{,}2\ \mathrm{bar}}\).</li><li>\(V\) et \(n\) constants, donc \(\dfrac PT\) est constant : \(P=3{,}2\times\dfrac{333}{293}=3{,}6\ \mathrm{bar}\).</li><li>2,6 bar.</li><li>Non. Une fois froid, le pneu sera sous-gonflé. La pression conseillée se mesure à froid.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>5. Extensif ou intensif ?</h3>
+<p>On réunit deux ballons identiques. Chacun contient 1,0 mol d’air à 300 K et 1,0 bar.</p>
+<ol><li>Pour l’ensemble, donne \(n\), \(V\), \(P\) et \(T\).</li><li>Quelles grandeurs sont extensives ?</li><li>Le volume molaire <span class="co-nowrap">est-il</span> extensif ou intensif ? <span class="co-nowrap">Calcule-le</span>.</li><li>Calcule la masse volumique de cet air, avec \({M=29\ \mathrm{g\cdot mol^{-1}}}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Une grandeur extensive s’additionne. Exprime la masse volumique avec \(P\), \(M\), \(R\) et \(T\).</p></details>
+<details><summary>Correction</summary><ol><li>\({n=2{,}0\ \mathrm{mol}}\), \({P=1{,}0\ \mathrm{bar}}\), \({T=300\ \mathrm K}\) et \({V=\dfrac{nRT}{P}=50\ \mathrm L}\).</li><li>\(n\) et \(V\) : elles ont doublé. \(P\) et \(T\) sont intensives.</li><li>Intensif : c’est le rapport de deux grandeurs extensives. \({V_m=\dfrac{RT}{P}=25\ \mathrm L}\) par mole.</li><li>\(\mu=\dfrac{M}{V_m}=\dfrac{PM}{RT}=1{,}2\ \mathrm{kg\cdot m^{-3}}\).</li></ol></details></div></article>
+
+</div>
+
+<div data-course-panel="advanced">
+<h2>Exercices avancés</h2><p class="co-muted">Les mêmes idées, avec plus d’étapes. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>6. Pourquoi une bouteille pleine éclate</h3>
+<p>Un liquide remplit entièrement un récipient rigide fermé, à 20 °C et 1,0 bar. On donne, supposés constants :</p>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th></th><th>\(\alpha\) (\({\mathrm{K^{-1}}}\))</th><th>\(\chi_T\) (\({\mathrm{Pa^{-1}}}\))</th></tr></thead><tbody>
+<tr><td>Eau</td><td>\({2{,}1\times10^{-4}}\)</td><td>\({4{,}6\times10^{-10}}\)</td></tr>
+<tr><td>Mercure</td><td>\({1{,}8\times10^{-4}}\)</td><td>\({3{,}9\times10^{-11}}\)</td></tr>
+</tbody></table></div>
+<ol><li>Écris \(dV\) en fonction de \(dT\) et \(dP\).</li><li><span class="co-nowrap">Déduis-en</span> l’augmentation de pression \(\Delta P\) quand la température augmente de \(\Delta T\).</li><li>Calcule \(\Delta P\) pour chaque liquide si \({\Delta T=10\ \mathrm K}\).</li><li>Pourquoi <span class="co-nowrap">laisse-t-on</span> toujours un peu d’air dans une bouteille ou un thermomètre ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Le récipient est rigide : \({dV=0}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({dV=\alpha V\,dT-\chi_TV\,dP}\).</li><li>\({dV=0}\) donne \({dP=\dfrac{\alpha}{\chi_T}\,dT}\), donc \({\Delta P=\dfrac{\alpha}{\chi_T}\,\Delta T}\).</li><li>Eau : \({4{,}6\times10^6\ \mathrm{Pa}}\), soit 46 bar. Mercure : \({4{,}6\times10^7\ \mathrm{Pa}}\), soit 460 bar.</li><li>Un gaz est très compressible : il absorbe la dilatation du liquide presque sans que la pression monte.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>7. Retrouver une équation d’état</h3>
+<p>Pour une mole d’un certain gaz, on mesure\[\alpha=\frac{R}{PV}\qquad\chi_T=\frac{RT}{P^2V}\]</p>
+<ol><li>Écris \(dV\) en fonction de \(T\), \(P\), \(dT\) et \(dP\).</li><li>Reconnais la différentielle d’une fonction simple de \(T\) et \(P\).</li><li><span class="co-nowrap">Déduis-en</span> l’équation d’état, à une constante \(b\) près.</li><li>Quelle est l’unité de \(b\) ? Son sens physique ?</li><li>Ce gaz <span class="co-nowrap">devient-il</span> parfait à basse pression ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Calcule la différentielle de \(\dfrac{RT}{P}\).</p></details>
+<details><summary>Correction</summary><ol><li>\(dV=\alpha V\,dT-\chi_TV\,dP=\dfrac RP\,dT-\dfrac{RT}{P^2}\,dP\).</li><li>\({dV=d\left(\dfrac{RT}{P}\right)}\).</li><li>\({V=\dfrac{RT}{P}+b}\), c’est-à-dire \({P(V-b)=RT}\).</li><li>\(b\) est un volume molaire. C’est le volume occupé par les molécules elles-mêmes : même à très haute pression, \(V\) reste supérieur à \(b\).</li><li>Oui : quand \(P\to0\), \(V\) devient très grand devant \(b\), et \({PV\approx RT}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>8. Du dioxyde de carbone très comprimé</h3>
+<p>Une mole de \(\mathrm{CO_2}\) occupe \({V_m=1{,}0\ \mathrm L}\) à \({T=300\ \mathrm K}\). Pour ce gaz, l’équation de Van der Waals a pour constantes \({a=0{,}364\ \mathrm{Pa\cdot m^6\cdot mol^{-2}}}\) et \(b=4{,}27\times10^{-5}\ \mathrm{m^3\cdot mol^{-1}}\).</p>
+<ol><li>Calcule la pression avec le modèle du gaz parfait.</li><li><span class="co-nowrap">Calcule-la</span> avec Van der Waals.</li><li>Quel est l’écart relatif ? Qui l’emporte ici : l’attraction ou le volume propre ?</li><li>Refais les calculs pour \({V_m=25\ \mathrm L}\). Conclus.</li></ol></div>
+<div><details><summary>Indice</summary><p>\({P=\dfrac{RT}{V_m-b}-\dfrac{a}{V_m^2}}\). Garde 4 chiffres dans les calculs intermédiaires.</p></details>
+<details><summary>Correction</summary><ol><li>\(P=\dfrac{RT}{V_m}=2{,}49\times10^6\ \mathrm{Pa}\), soit 24,9 bar.</li><li>\({\dfrac{RT}{V_m-b}=26{,}0\ \mathrm{bar}}\) et \({\dfrac{a}{V_m^2}=3{,}6\ \mathrm{bar}}\). Donc \({P=22{,}4\ \mathrm{bar}}\).</li><li>Le gaz parfait donne 11 % de trop. L’attraction (−3,6 bar) l’emporte sur le volume propre (+1,1 bar).</li><li>Gaz parfait : 0,997 bar. Van der Waals : 0,993 bar. L’écart tombe à 0,4 % : à basse pression, le gaz est presque parfait.</li></ol></details></div></article>
+
+</div>

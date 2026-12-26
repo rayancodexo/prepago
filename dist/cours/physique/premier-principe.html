@@ -1,0 +1,241 @@
+<!-- Premier principe de la thermodynamique pour un système fermé. PCSI, programme officiel de physique, partie 5.3.
+     Texte, formules en LaTeX entre \( \) ou \[ \], figures en SVG. Le reste est fait par /course.js. -->
+<div data-course-panel="course">
+<p data-course-lead>L’énergie ne se crée pas et ne se perd pas : elle passe d’un système à un autre. Le premier principe est ce compte bancaire. Ce chapitre t’apprend à le tenir : ce qui entre, ce qui sort, ce qui reste.</p>
+
+<section data-title="1. Les transformations">
+<div>
+<h2>1. D’un équilibre à un autre</h2>
+<p>Une <b>transformation</b> fait passer un système d’un état d’équilibre initial à un état d’équilibre final. Entre les deux, le système peut être n’importe comment. Le vocabulaire est précis :</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Mot</th><th>Ce qui est constant</th><th>Quand ?</th></tr></thead><tbody>
+<tr><td><b>Isochore</b></td><td>Le volume \(V\)</td><td>Du début à la fin</td></tr>
+<tr><td><b>Isotherme</b></td><td>La température \(T\) du système</td><td>Du début à la fin</td></tr>
+<tr><td><b>Isobare</b></td><td>La pression \(P\) du système</td><td>Du début à la fin</td></tr>
+<tr><td><b>Monobare</b></td><td>La pression <b>extérieure</b></td><td>Du début à la fin. \({P=P_{\mathrm{ext}}}\) seulement dans les états initial et final</td></tr>
+<tr><td><b>Monotherme</b></td><td>La température <b>extérieure</b></td><td>Du début à la fin. \({T=T_{\mathrm{ext}}}\) seulement dans les états initial et final</td></tr>
+<tr><td><b>Adiabatique</b></td><td>Aucun transfert thermique : \({Q=0}\)</td><td>Du début à la fin</td></tr>
+</tbody></table></div>
+<p>Une transformation est <b>quasi-statique</b> si elle est assez lente pour que le système soit à l’équilibre à chaque instant. Alors \(P\) et \(T\) ont un sens tout le temps, et on peut tracer une courbe.</p>
+</div>
+<aside><div><b>À retenir</b><b>Iso</b> parle du système. <b>Mono</b> parle de l’extérieur.</div><div><b class="is-trap">Piège</b>Une transformation brutale n’est ni isobare ni isotherme : au milieu, la pression du gaz n’existe même pas.</div><div><b>L’état final</b>Il est fixé par l’<b>extérieur</b> : \(P\) par le piston, \(T\) par le thermostat.</div></aside>
+</section>
+
+<section data-title="2. Le travail">
+<div>
+<h2>2. Le travail des forces de pression</h2>
+<p>Un piston avance. L’extérieur pousse avec \(P_{\mathrm{ext}}\). Le travail <b>reçu</b> par le système est :</p>
+<div class="co-key">\[\delta W=-P_{\mathrm{ext}}\,dV\]</div>
+<p>Si le volume diminue, \({W>0}\) : le système reçoit de l’énergie. Les trois cas à connaître :</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Cas</th><th>Travail reçu</th><th>Pourquoi</th></tr></thead><tbody>
+<tr><td><b>Isochore</b></td><td>\({W=0}\)</td><td>Rien ne bouge</td></tr>
+<tr><td><b>Monobare</b></td><td>\({W=-P_{\mathrm{ext}}(V_2-V_1)}\)</td><td>\(P_{\mathrm{ext}}\) sort de l’intégrale</td></tr>
+<tr><td><b>Isotherme quasi-statique</b>, gaz parfait</td><td>\({W=-nRT\ln\dfrac{V_2}{V_1}}\)</td><td>\({P_{\mathrm{ext}}=P=\dfrac{nRT}{V}}\)</td></tr>
+</tbody></table></div>
+<h3>L’aire dans le diagramme de Clapeyron</h3>
+<p>Pour une transformation quasi-statique, \({P_{\mathrm{ext}}=P}\) et \({W=-\displaystyle\int P\,dV}\). Sa valeur absolue est l’<b>aire sous la courbe</b>.</p>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 280" role="img" aria-label="À gauche, l’aire sous la courbe entre V1 et V2 est la valeur absolue du travail. À droite, un cycle parcouru dans le sens horaire"><path d="M90 236L90.0 119.3L93.5 124.0L97.0 128.3L100.5 132.3L104.0 136.0L107.5 139.4L111.0 142.7L114.5 145.7L118.0 148.5L121.5 151.2L125.0 153.6L128.5 156.0L132.0 158.2L135.5 160.3L139.0 162.3L142.5 164.2L146.0 166.0L149.5 167.7L153.0 169.3L156.5 170.9L160.0 172.4L163.5 173.8L167.0 175.1L170.5 176.4L174.0 177.7L177.5 178.9L181.0 180.0L184.5 181.1L188.0 182.2L191.5 183.2L195.0 184.1L198.5 185.1L202.0 186.0L205.5 186.9L209.0 187.7L212.5 188.5L216.0 189.3L219.5 190.1L223.0 190.8L226.5 191.6L230.0 192.2L230 236Z" style="fill:var(--tone-bg)"/><path class="ax" d="M40 24V236H290"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(40 22) rotate(0)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(292 236) rotate(90)"/><text class="it" x="12" y="36" font-size="20">P</text><text class="it" x="272" y="266" font-size="20">V</text><path class="dash" d="M54.0 31.8L57.2 44.5L60.3 55.7L63.5 65.6L66.7 74.5L69.9 82.5L73.0 89.8L76.2 96.4L79.4 102.4L82.5 108.0L85.7 113.1L88.9 117.8L92.1 122.1L95.2 126.2L98.4 129.9L101.6 133.5L104.7 136.8L107.9 139.8L111.1 142.7L114.3 145.5L117.4 148.1L120.6 150.5L123.8 152.8L126.9 155.0L130.1 157.0L133.3 159.0L136.5 160.9L139.6 162.7L142.8 164.4L146.0 166.0L149.1 167.5L152.3 169.0L155.5 170.4L158.7 171.8L161.8 173.1L165.0 174.4L168.2 175.6L171.3 176.7L174.5 177.8L177.7 178.9L180.9 180.0L184.0 181.0L187.2 181.9L190.4 182.8L193.5 183.7L196.7 184.6L199.9 185.5L203.1 186.3L206.2 187.1L209.4 187.8L212.6 188.6L215.7 189.3L218.9 190.0L222.1 190.6L225.3 191.3L228.4 191.9L231.6 192.6L234.8 193.2L237.9 193.7L241.1 194.3L244.3 194.9L247.5 195.4L250.6 195.9L253.8 196.5L257.0 197.0L260.1 197.4L263.3 197.9L266.5 198.4L269.7 198.8L272.8 199.3L276.0 199.7"/><path class="curve" d="M90.0 119.3L93.5 124.0L97.0 128.3L100.5 132.3L104.0 136.0L107.5 139.4L111.0 142.7L114.5 145.7L118.0 148.5L121.5 151.2L125.0 153.6L128.5 156.0L132.0 158.2L135.5 160.3L139.0 162.3L142.5 164.2L146.0 166.0L149.5 167.7L153.0 169.3L156.5 170.9L160.0 172.4L163.5 173.8L167.0 175.1L170.5 176.4L174.0 177.7L177.5 178.9L181.0 180.0L184.5 181.1L188.0 182.2L191.5 183.2L195.0 184.1L198.5 185.1L202.0 186.0L205.5 186.9L209.0 187.7L212.5 188.5L216.0 189.3L219.5 190.1L223.0 190.8L226.5 191.6L230.0 192.2"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(150 167.9) rotate(124)"/><path class="dash" d="M90 119.3V236M230 192.2V236"/><text class="it" x="90" y="266" font-size="20" text-anchor="middle">V<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan></text><text class="it" x="230" y="266" font-size="20" text-anchor="middle">V<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">2</tspan></text><text class="it vt" x="150" y="218" font-size="20" text-anchor="middle"><tspan font-style="normal" font-family="KaTeX_Main">|</tspan>W<tspan font-style="normal" font-family="KaTeX_Main">|</tspan></text><path d="M390 180C380 110 420 60 480 56C540 60 560 110 540 150C520 200 420 216 390 180Z" style="fill:var(--tone-bg)"/><path class="curve" d="M390 180C380 110 420 60 480 56C540 60 560 110 540 150C520 200 420 216 390 180Z"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(482 56) rotate(92)"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(462 199) rotate(266)"/><path class="ax" d="M350 24V236H586"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(350 22) rotate(0)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(588 236) rotate(90)"/><text class="it" x="362" y="36" font-size="20">P</text><text class="it" x="566" y="266" font-size="20">V</text><text class="sm" x="466" y="124" text-anchor="middle" font-weight="700">W &lt; 0</text><text class="sm" x="466" y="150" text-anchor="middle">moteur</text></svg></div>
+<p>Pour un <b>cycle</b>, \(|W|\) est l’aire à l’intérieur. Sens horaire : \(W&lt;0\), c’est un <b>moteur</b>. Sens inverse : \({W>0}\), c’est un <b>récepteur</b>.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>C’est \(P_{\mathrm{ext}}\) dans la formule, pas \(P\). On ne met \(P\) que si la transformation est quasi-statique.</div><div><b>Convention</b>\(W\) et \(Q\) sont toujours <b>reçus</b> par le système. Négatif : le système en donne.</div></aside>
+</section>
+
+<section data-title="3. Une compression">
+<div>
+<h2>3. Lente ou brutale, le travail n’est pas le même</h2>
+<p>On comprime un gaz parfait de \(P_0\) à \(4P_0\), à la température du thermostat. On ajoute les masses en \(N\) fois. À chaque étape, on attend l’équilibre.</p>
+<div class="co-fig co-lab" data-lab="etapes">
+<div class="co-row"><label for="coEtapes"><b>Nombre d’étapes :</b></label><output for="coEtapes"></output></div>
+<div class="co-row"><input id="coEtapes" type="range" min="1" max="30" step="1" value="2"></div>
+<div><svg data-plot="pv" viewBox="0 0 420 300" role="img" aria-label="Pression extérieure en escalier et isotherme : l’aire de l’escalier est le travail reçu"></svg><p>L’aire colorée est le travail reçu</p></div>
+<div><svg data-plot="work" viewBox="0 0 300 300" role="img" aria-label="Travail reçu en fonction du nombre d’étapes"></svg><p>Le travail selon le nombre d’étapes</p></div>
+<div class="co-row is-picks"><button type="button" data-q="1">1 étape</button><button type="button" data-q="4">4 étapes</button><button type="button" data-q="30">30 étapes</button></div>
+</div>
+<p>L’état final est toujours le même. Mais une compression brutale coûte plus de travail. La plus économique est la plus lente : la limite est \(nRT\ln4\).</p>
+</div>
+<aside><div><b>À retenir</b>\(W\) dépend du <b>chemin</b>. Ce n’est pas une variation de quelque chose : on n’écrit jamais \(\Delta W\) ni \(\Delta Q\).</div></aside>
+</section>
+
+<section data-title="4. Le transfert thermique">
+<div>
+<h2>4. Le transfert thermique</h2>
+<p>C’est l’énergie échangée sans travail, à cause d’une différence de température. Trois façons :</p>
+<ul><li><b>Conduction</b> : de proche en proche, sans déplacement de matière. La cuillère dans le thé.</li><li><b>Convection</b> : un fluide se déplace et emporte l’énergie. Le radiateur et l’air.</li><li><b>Rayonnement</b> : par la lumière, même dans le vide. Le Soleil.</li></ul>
+<p>Un <b>thermostat</b> est un système si gros que sa température ne change pas, quoi qu’on lui donne : l’air d’une pièce, un lac, un mélange eau-glace.</p>
+<p>Une transformation est <b>adiabatique</b> dans deux cas : les parois sont calorifugées, ou bien elle est si rapide que la chaleur n’a pas le temps de passer.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Adiabatique ne veut pas dire isotherme. Un gaz qu’on comprime vite sans échange thermique <b>chauffe</b>. Touche une pompe à vélo.</div></aside>
+</section>
+
+<section data-title="5. Le premier principe">
+<div>
+<h2>5. Le premier principe</h2>
+<p>Tout système possède une <b>énergie interne</b> \(U\) : l’énergie d’agitation et d’interaction de ses molécules. C’est une <b>fonction d’état</b>, extensive. Pour un système fermé :</p>
+<div class="co-key">\[\Delta U+\Delta E_m=W+Q\]</div>
+<p>\(E_m\) est l’énergie mécanique macroscopique. Si le système est au repos au début et à la fin, il reste \({\Delta U=W+Q}\). Pour une évolution infinitésimale :</p>
+<div class="co-key">\[dU+dE_m=\delta W+\delta Q\]</div>
+<p>C’est un principe de <b>conservation</b> : l’énergie d’un système isolé ne change pas.</p>
+<h3>Pourquoi « fonction d’état » change tout</h3>
+<p>\(\Delta U\) ne dépend que de l’état initial et de l’état final. Si le vrai chemin est compliqué, calcule \(\Delta U\) sur un chemin simple qui relie les mêmes états. Sur un cycle, \({\Delta U=0}\).</p>
+</div>
+<aside><div><b>Notation</b>Le programme écrit \(Q_e\) : le transfert thermique reçu de l’extérieur. Beaucoup de profs écrivent \(Q\).</div><div><b>\(d\) ou \(\delta\) ?</b>\(d\) pour une fonction d’état (\(dU\)). \(\delta\) pour un petit transfert (\(\delta W\), \(\delta Q\)).</div></aside>
+</section>
+
+<section data-title="6. L'enthalpie">
+<div>
+<h2>6. L’enthalpie : le bon outil à pression constante</h2>
+<p>On définit une deuxième fonction d’état, extensive elle aussi :</p>
+<div class="co-key">\[H=U+PV\]</div>
+<p>Pour une transformation <b>monobare</b>, entre deux états d’équilibre, sans autre travail que celui de la pression :</p>
+<div class="co-key">\[\Delta H=Q\]</div>
+<details><summary>Voir la démonstration</summary><p>\({\Delta U=W+Q}\), avec \({W=-P_{\mathrm{ext}}(V_2-V_1)}\).</p><p>Au début et à la fin, \({P_1=P_2=P_{\mathrm{ext}}}\). Donc \({W=-(P_2V_2-P_1V_1)}\).</p><p>D’où \({Q=\Delta U+\Delta(PV)=\Delta H}\). S’il y a un autre travail \(W_u\) (électrique, par exemple), \({\Delta H=W_u+Q}\).</p></details>
+<h3>Quelle fonction choisir ?</h3>
+<ul><li>Volume constant : \({Q=\Delta U}\).</li><li>Pression extérieure constante : \({Q=\Delta H}\).</li></ul>
+<h3>Les capacités thermiques</h3>
+<p>Elles disent combien d’énergie il faut pour gagner un kelvin :</p>
+<div class="co-key">\[C_V=\left(\frac{\partial U}{\partial T}\right)_V\]\[C_P=\left(\frac{\partial H}{\partial T}\right)_P\]</div>
+</div>
+<aside><div><b class="is-trap">Piège</b>\({\Delta H=Q}\) est faux si le volume est bloqué, ou si la pression extérieure change.</div><div><b>En chimie</b>Une réaction à l’air libre est monobare. C’est pour ça que les chimistes utilisent \(H\).</div></aside>
+</section>
+
+<section data-title="7. Gaz parfait">
+<div>
+<h2>7. Le gaz parfait</h2>
+<p>L’énergie interne d’un gaz parfait monoatomique est l’énergie cinétique de ses atomes : \(U=N\times\frac32k_BT=\frac32nRT\). Elle ne dépend que de \(T\). C’est vrai pour <b>tous</b> les gaz parfaits :</p>
+<ul><li><b>Première loi de Joule</b> : \(U\) ne dépend que de \(T\).</li><li><b>Deuxième loi de Joule</b> : \({H=U+nRT}\) ne dépend que de \(T\).</li></ul>
+<p>Donc, pour <b>toute</b> transformation d’un gaz parfait (avec \(C_V\) et \(C_P\) constantes) :</p>
+<div class="co-key">\[\Delta U=C_V\,\Delta T\]\[\Delta H=C_P\,\Delta T\]</div>
+<p>Comme \({H=U+nRT}\), on obtient la <b>relation de Mayer</b>. On pose aussi \({\gamma=C_P/C_V}\) :</p>
+<div class="co-key">\[C_P-C_V=nR\]</div>
+<p>\[C_V=\frac{nR}{\gamma-1}\qquad C_P=\frac{\gamma\,nR}{\gamma-1}\]</p>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th>Gaz parfait</th><th>\(C_V\)</th><th>\(C_P\)</th><th>\(\gamma\)</th></tr></thead><tbody>
+<tr><td>Monoatomique (He, Ar)</td><td>\(\frac32nR\)</td><td>\(\frac52nR\)</td><td>1,67</td></tr>
+<tr><td>Diatomique (air)</td><td>\(\frac52nR\)</td><td>\(\frac72nR\)</td><td>1,40</td></tr>
+</tbody></table></div>
+</div>
+<aside><div><b class="is-trap">Piège</b>\({\Delta U=C_V\,\Delta T}\) marche même si \(V\) change. C’est \({Q=C_V\,\Delta T}\) qui demande un volume constant.</div><div><b>Pour l’air</b>\({c_P\approx1{,}0\ \mathrm{kJ\cdot K^{-1}\cdot kg^{-1}}}\).</div></aside>
+</section>
+
+<section data-title="8. Liquides et solides">
+<div>
+<h2>8. Les phases condensées</h2>
+<p>Un liquide ou un solide se comprime et se dilate très peu. \(PV\) est minuscule devant \(U\), donc \({H\approx U}\) et \({C_P\approx C_V}\). On note simplement \(C\) :</p>
+<div class="co-key">\[dU\approx dH\approx C\,dT\]</div>
+<p>Pour une masse \(m\), \({C=mc}\), avec \(c\) la <b>capacité thermique massique</b>.</p>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th>Corps</th><th>\(c\) en \({\mathrm{kJ\cdot K^{-1}\cdot kg^{-1}}}\)</th></tr></thead><tbody>
+<tr><td>Eau liquide</td><td>4,18</td></tr>
+<tr><td>Glace</td><td>2,1</td></tr>
+<tr><td>Aluminium</td><td>0,90</td></tr>
+<tr><td>Fer</td><td>0,45</td></tr>
+<tr><td>Cuivre</td><td>0,39</td></tr>
+</tbody></table></div>
+<h3>La calorimétrie</h3>
+<p>Un calorimètre est calorifugé, à la pression atmosphérique. Transformation monobare et adiabatique, donc \({\Delta H=0}\). Comme \(H\) est extensive, on additionne : \({\Delta H_1+\Delta H_2+\Delta H_{\mathrm{cal}}=0}\).</p>
+</div>
+<aside><div><b>À retenir</b>L’eau a une capacité énorme. C’est pour ça que la mer adoucit le climat de Casablanca.</div><div><b>Le calorimètre</b>Il prend aussi de l’énergie. On le compte avec sa capacité, ou sa « valeur en eau ».</div></aside>
+</section>
+
+<section data-title="9. Deux détentes">
+<div>
+<h2>9. Les deux détentes célèbres</h2>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 250" role="img" aria-label="À gauche, Joule-Gay Lussac : un gaz et un compartiment vide séparés par un robinet. À droite, Joule-Thomson : un gaz traverse un bouchon poreux"><rect x="24" y="60" width="100" height="110" style="fill:var(--tone-bg)"/><path class="w" d="M124 104V60H24V170H124V126M124 104H176V60H276V170H176V126H124"/><path class="w" d="M150 92V138"/><text class="sm" x="74" y="122" text-anchor="middle" font-weight="700">gaz</text><text class="sm mu" x="226" y="122" text-anchor="middle">vide</text><text class="sm" x="150" y="214" text-anchor="middle" font-weight="700">Joule-Gay Lussac</text><rect x="330" y="84" width="104" height="62" style="fill:var(--tone-bg)"/><rect x="474" y="84" width="112" height="62" style="fill:#F7F2FE"/><rect x="434" y="84" width="40" height="62" fill="#C3CDDC"/><circle cx="442" cy="96" r="3" fill="#121E35"/><circle cx="456" cy="110" r="3" fill="#121E35"/><circle cx="444" cy="124" r="3" fill="#121E35"/><circle cx="462" cy="136" r="3" fill="#121E35"/><circle cx="464" cy="94" r="3" fill="#121E35"/><path class="w" d="M330 84H586M330 146H586"/><path class="v" d="M346 115L384 115"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(384 115) rotate(90)"/><path class="v" d="M490 115L530 115"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(530 115) rotate(90)"/><text class="it" x="390" y="72" font-size="20" text-anchor="middle">P<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan></text><text class="it" x="530" y="72" font-size="20" text-anchor="middle">P<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">2</tspan></text><text class="sm" x="454" y="214" text-anchor="middle" font-weight="700">Joule-Thomson</text><text class="sm mu" x="454" y="176" text-anchor="middle">bouchon</text></svg></div>
+<h3>Joule-Gay Lussac : dans le vide</h3>
+<p>Un gaz est enfermé à gauche. À droite, le vide. Parois rigides et calorifugées. On ouvre. Le gaz ne pousse rien (\({W=0}\)) et n’échange pas de chaleur (\({Q=0}\)) :</p>
+<div class="co-key">\[\Delta U=0\]</div>
+<h3>Joule-Thomson : à travers un bouchon</h3>
+<p>Un gaz s’écoule lentement, en régime permanent, dans un tuyau calorifugé avec un bouchon poreux. La pression chute de \(P_1\) à \(P_2\) :</p>
+<div class="co-key">\[\Delta H=0\]</div>
+<details><summary>Voir la démonstration de Joule-Thomson</summary><p>On suit une masse \(m\) de gaz. En amont, elle occupe \(V_1\) : le gaz de derrière la pousse et fournit \({+P_1V_1}\). En aval, elle occupe \(V_2\) : elle repousse le gaz de devant et reçoit \({-P_2V_2}\).</p><p>\({Q=0}\), et on néglige l’énergie cinétique. Donc \(U_2-U_1=P_1V_1-P_2V_2\), c’est-à-dire \({H_2=H_1}\).</p></details>
+<h3>À quoi ça sert ?</h3>
+<p>Pour un gaz <b>parfait</b>, \(U\) et \(H\) ne dépendent que de \(T\) : la température ne change pas. Un gaz <b>réel</b> change de température. Ces détentes mesurent donc l’écart au gaz parfait. La seconde sert à liquéfier l’azote et à faire marcher ton frigo.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Dans la détente de Joule-Gay Lussac, on ne peut pas utiliser \({-\int P\,dV}\). Elle n’est pas quasi-statique, et \({P_{\mathrm{ext}}=0}\).</div></aside>
+</section>
+
+<section data-title="La méthode">
+<div>
+<h2>La méthode pour un bilan d’énergie</h2>
+<ol><li><b>Le système.</b> Fermé ? Au repos au début et à la fin ?</li><li><b>La transformation.</b> Les mots de l’énoncé : rigide, calorifugé, lentement, brutalement, à l’air libre.</li><li><b>L’état final.</b> Équilibre mécanique, puis équilibre thermique.</li><li><b>La fonction.</b> \(H\) si c’est monobare, \(U\) sinon.</li><li><b>\(W\)</b> avec \({-\int P_{\mathrm{ext}}\,dV}\), <b>\(\Delta U\)</b> avec \(T\), et <b>\(Q\)</b> par différence.</li></ol>
+</div>
+<aside><div><b>Le contrôle</b>Regarde les signes. Une compression donne \({W>0}\). Un gaz qu’on refroidit donne \(\Delta U&lt;0\).</div></aside>
+</section>
+
+</div>
+
+<div data-course-panel="summary">
+<div class="co-bar"><div><h2>La fiche</h2><p>Cache les formules, <span class="co-nowrap">dis-les</span> de tête, puis vérifie.</p></div><button type="button" class="in-button" data-course-hide>Tout cacher</button></div>
+<div class="co-rows">
+<div><div><b>Travail des forces de pression</b><small>Reçu par le système</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\delta W=-P_{\mathrm{ext}}\,dV}\)</span></button></div>
+<div><div><b>Travail monobare</b><small>\(P_{\mathrm{ext}}\) constante</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({W=-P_{\mathrm{ext}}(V_2-V_1)}\)</span></button></div>
+<div><div><b>Travail isotherme quasi-statique</b><small>Gaz parfait</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({W=-nRT\ln\dfrac{V_2}{V_1}}\)</span></button></div>
+<div><div><b>Premier principe</b><small>Système fermé</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\Delta U+\Delta E_m=W+Q}\)</span></button></div>
+<div><div><b>Enthalpie</b><small>La définition</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({H=U+PV}\)</span></button></div>
+<div><div><b>Transfert thermique</b><small>À volume constant, puis monobare</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({Q_V=\Delta U\qquad Q_P=\Delta H}\)</span></button></div>
+<div><div><b>Capacités thermiques</b><small>Les deux définitions</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(C_V=\left(\dfrac{\partial U}{\partial T}\right)_V\quad C_P=\left(\dfrac{\partial H}{\partial T}\right)_P\)</span></button></div>
+<div><div><b>Lois de Joule</b><small>Gaz parfait</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(U\) et \(H\) ne dépendent que de \(T\)</span></button></div>
+<div><div><b>Relation de Mayer</b><small>Gaz parfait</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({C_P-C_V=nR}\)</span></button></div>
+<div><div><b>Capacités avec \(\gamma\)</b><small>Gaz parfait</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({C_V=\dfrac{nR}{\gamma-1}\qquad C_P=\dfrac{\gamma nR}{\gamma-1}}\)</span></button></div>
+<div><div><b>Phase condensée</b><small>Liquide ou solide</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({dU\approx dH\approx mc\,dT}\)</span></button></div>
+<div><div><b>Joule-Gay Lussac</b><small>Détente dans le vide</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\Delta U=0}\)</span></button></div>
+<div><div><b>Joule-Thomson</b><small>À travers un bouchon poreux</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\Delta H=0}\)</span></button></div>
+<div><div><b>Calorimètre</b><small>Monobare et adiabatique</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\Delta H_{\mathrm{total}}=0}\)</span></button></div>
+</div>
+<p class="co-traps"><b>Les 3 pièges.</b> \(P_{\mathrm{ext}}\) dans le travail, pas \(P\). \(\Delta W\) et \(\Delta Q\) n’existent pas. Adiabatique ne veut pas dire isotherme.</p>
+</div>
+
+<div data-course-panel="easy">
+<h2>Exercices faciles</h2><p class="co-muted">Cherche d’abord seul. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>1. La bouilloire</h3>
+<p>Une bouilloire de 2,0 kW chauffe 1,0 L d’eau de 20 °C à 100 °C. On néglige les pertes. Donnée : \({c=4{,}18\ \mathrm{kJ\cdot K^{-1}\cdot kg^{-1}}}\).</p>
+<ol><li>Quelle fonction d’état <span class="co-nowrap">faut-il</span> utiliser ? Pourquoi ?</li><li>Calcule l’énergie nécessaire.</li><li>Combien de temps <span class="co-nowrap">faut-il</span> ?</li><li>En vrai, il faut 3 min 20 s. Quel est le rendement de la bouilloire ?</li></ol></div>
+<div><details><summary>Indice</summary><p>L’eau est à l’air libre. L’énergie fournie est la puissance multipliée par la durée.</p></details>
+<details><summary>Correction</summary><ol><li>\(H\) : la transformation est monobare, à la pression atmosphérique.</li><li>\(\Delta H=mc\,\Delta T=1{,}0\times4{,}18\times80=334\ \mathrm{kJ}\).</li><li>\({\dfrac{334}{2{,}0}=167\ \mathrm s}\), soit 2 min 47 s.</li><li>Énergie consommée : \({2{,}0\times200=400\ \mathrm{kJ}}\). Rendement : \({\dfrac{334}{400}=84\ \%}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>2. Un mélange dans un calorimètre</h3>
+<p>Un calorimètre de capacité thermique \({C=100\ \mathrm{J\cdot K^{-1}}}\) contient 200 g d’eau. Le tout est à 20 °C. On ajoute 100 g d’eau à 80 °C.</p>
+<ol><li>Écris le bilan d’enthalpie.</li><li>Calcule la température finale.</li><li>Refais le calcul en oubliant le calorimètre. Quelle est l’erreur ?</li><li>On verse maintenant l’eau chaude en premier dans le calorimètre à 20 °C. La température finale <span class="co-nowrap">change-t-elle</span> ?</li></ol></div>
+<div><details><summary>Indice</summary><p>L’ensemble est calorifugé et à pression constante : \({\Delta H=0}\).</p></details>
+<details><summary>Correction</summary><ol><li>\((m_1c+C)(T_f-T_1)+m_2c\,(T_f-T_2)=0\).</li><li>\(T_f=\dfrac{936\times20+418\times80}{936+418}=38{,}5\) °C.</li><li>\(T_f=\dfrac{200\times20+100\times80}{300}=40\) °C : 1,5 °C de trop.</li><li>Non. \(H\) est une fonction d’état : seuls les états initial et final comptent.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>3. Chauffer un gaz de deux façons</h3>
+<p>Une mole d’air (gaz parfait, \({\gamma=1{,}4}\)) passe de 300 K à 350 K.</p>
+<ol><li>Calcule \(\Delta U\) et \(\Delta H\).</li><li>Calcule \(Q\) et \(W\) si le volume est constant.</li><li>Calcule \(Q\) et \(W\) si la transformation est isobare.</li><li>Pourquoi <span class="co-nowrap">faut-il</span> plus de chaleur dans le second cas ?</li></ol></div>
+<div><details><summary>Indice</summary><p>\({C_V=\frac52R}\) et \({C_P=\frac72R}\) pour une mole.</p></details>
+<details><summary>Correction</summary><ol><li>\({\Delta U=\frac52R\,\Delta T=1{,}04\ \mathrm{kJ}}\) et \({\Delta H=\frac72R\,\Delta T=1{,}45\ \mathrm{kJ}}\), quel que soit le chemin.</li><li>\({W=0}\) et \({Q=\Delta U=1{,}04\ \mathrm{kJ}}\).</li><li>\({Q=\Delta H=1{,}45\ \mathrm{kJ}}\) et \({W=\Delta U-Q=-0{,}42\ \mathrm{kJ}}\).</li><li>Le gaz se dilate et repousse l’extérieur. Il faut payer ce travail en plus.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>4. Lente ou brutale ?</h3>
+<p>Une mole de gaz parfait, à 300 K et 1,0 bar, est comprimée jusqu’à 2,0 bar. Les parois laissent passer la chaleur et l’extérieur est à 300 K.</p>
+<ol><li>Quelle est la température finale ? Que vaut \(\Delta U\) ?</li><li>Compression très lente : calcule \(W\) et \(Q\).</li><li>On pose d’un coup la masse sur le piston, et la pression extérieure passe à 2,0 bar : calcule \(W\) et \(Q\).</li><li>Compare.</li></ol></div>
+<div><details><summary>Indice</summary><p>Cas brutal : \({P_{\mathrm{ext}}=P_2}\) pendant toute la transformation, et \({V_1=2V_2}\).</p></details>
+<details><summary>Correction</summary><ol><li>300 K, et \({\Delta U=0}\) : \(U\) ne dépend que de \(T\).</li><li>\(W=RT\ln\dfrac{V_1}{V_2}=RT\ln2=1{,}73\ \mathrm{kJ}\), et \({Q=-1{,}73\ \mathrm{kJ}}\).</li><li>\(W=-P_2(V_2-V_1)=P_2V_2=RT=2{,}49\ \mathrm{kJ}\), et \({Q=-2{,}49\ \mathrm{kJ}}\).</li><li>Mêmes états, mais 44 % de travail en plus. Il part en chaleur vers l’extérieur.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>5. Un gaz s’échappe dans le vide</h3>
+<p>Deux récipients rigides et calorifugés de 10 L communiquent par un robinet. Le premier contient de l’air à 300 K et 4,0 bar. Le second est vide. On ouvre.</p>
+<ol><li>Choisis le système et calcule \(\Delta U\).</li><li>Trouve la température et la pression finales (gaz parfait).</li><li>Un ami écrit : « \({W=-nRT\ln2}\) car le volume double. » Où est l’erreur ?</li><li>Avec un gaz réel, la température baisse un peu. Pourquoi ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Système : le gaz et le vide, ou tout ce qui est dans les deux récipients. Rien ne sort de cet ensemble.</p></details>
+<details><summary>Correction</summary><ol><li>Parois rigides : \({W=0}\). Calorifugées : \({Q=0}\). Donc \({\Delta U=0}\).</li><li>Gaz parfait : \({T=300\ \mathrm K}\). Le volume double, donc \({P=2{,}0\ \mathrm{bar}}\).</li><li>Cette formule demande une transformation quasi-statique avec \({P_{\mathrm{ext}}=P}\). Ici le gaz ne pousse rien : \({P_{\mathrm{ext}}=0}\).</li><li>Les molécules s’attirent. En s’éloignant, elles perdent de l’énergie cinétique, donc \(T\) baisse.</li></ol></details></div></article>
+
+</div>
+
+<div data-course-panel="advanced">
+<h2>Exercices avancés</h2><p class="co-muted">Les mêmes idées, avec plus d’étapes. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>6. Un cycle à trois côtés</h3>
+<p>Une mole d’air (\({\gamma=1{,}4}\)) décrit un cycle quasi-statique. A : \({T_A=300\ \mathrm K}\), \({P_A=1{,}0\ \mathrm{bar}}\). A→B : isochore jusqu’à \(2{,}0\ \mathrm{bar}\). B→C : isotherme jusqu’à \(1{,}0\ \mathrm{bar}\). C→A : isobare.</p>
+<ol><li>Dessine le cycle dans le diagramme de Clapeyron. <span class="co-nowrap">Est-ce</span> un moteur ou un récepteur ?</li><li>Calcule \(T_B\) et \(V_C/V_A\).</li><li>Calcule \(W\) et \(Q\) pour chaque étape.</li><li>Vérifie le premier principe sur le cycle.</li><li>Le rendement est \({-W}\) divisé par la chaleur reçue (étapes où \({Q>0}\)). <span class="co-nowrap">Calcule-le</span>.</li></ol></div>
+<div><details><summary>Indice</summary><p>\(U\) ne dépend que de \(T\). Sur l’isotherme, \({\Delta U=0}\).</p></details>
+<details><summary>Correction</summary><ol><li>On monte tout droit, on descend le long d’une hyperbole, on revient par une horizontale : sens horaire, c’est un moteur.</li><li>\({T_B=2T_A=600\ \mathrm K}\). \({V_C=2V_A}\).</li><li>A→B : \({W=0}\), \(Q=\frac52R\times300=6{,}23\ \mathrm{kJ}\). B→C : \(W=-RT_B\ln2=-3{,}46\ \mathrm{kJ}\), \({Q=+3{,}46\ \mathrm{kJ}}\). C→A : \(W=+R\times300=2{,}49\ \mathrm{kJ}\), \(Q=-\frac72R\times300=-8{,}73\ \mathrm{kJ}\).</li><li>\({W=-0{,}96\ \mathrm{kJ}}\) et \({Q=+0{,}96\ \mathrm{kJ}}\) : la somme est nulle, comme \(\Delta U\).</li><li>Chaleur reçue : \({6{,}23+3{,}46=9{,}69\ \mathrm{kJ}}\). Rendement : \({\dfrac{0{,}96}{9{,}69}=10\ \%}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>7. Une masse tombe sur le piston</h3>
+<p>Un cylindre calorifugé contient de l’air à \({T_0=300\ \mathrm K}\) et \({P_0=1{,}0\ \mathrm{bar}}\) (\({\gamma=1{,}4}\)). On pose d’un coup une masse : la pression extérieure devient \({P_1=xP_0}\). On attend l’équilibre.</p>
+<ol><li>Écris le premier principe avec \(P_1\), \(V_0\) et le volume final \(V_1\).</li><li>Remplace les volumes avec l’équation d’état.</li><li>Montre que\[T_1=T_0\,\frac{1+(\gamma-1)\,x}{\gamma}\]</li><li>Calcule \(T_1\) pour \({x=2{,}0}\).</li><li>On retire la masse d’un coup. Le gaz <span class="co-nowrap">revient-il</span> à 300 K ?</li></ol></div>
+<div><details><summary>Indice</summary><p>\({Q=0}\) et \({\Delta U=\dfrac{nR}{\gamma-1}(T_1-T_0)}\). La pression finale est \(P_1\).</p></details>
+<details><summary>Correction</summary><ol><li>\(\dfrac{nR}{\gamma-1}(T_1-T_0)=-P_1(V_1-V_0)\).</li><li>\({P_1V_1=nRT_1}\) et \(P_1V_0=xP_0V_0=x\,nRT_0\). Donc \(\dfrac{T_1-T_0}{\gamma-1}=xT_0-T_1\).</li><li>On regroupe : \(\dfrac{\gamma}{\gamma-1}\,T_1=T_0\left(\dfrac{1}{\gamma-1}+x\right)\). On multiplie par \({\gamma-1}\).</li><li>\(T_1=300\times\dfrac{1{,}8}{1{,}4}=386\ \mathrm K\).</li><li>Non. La même formule avec \({x=\frac12}\), en partant de 386 K, donne \({386\times\dfrac{1{,}2}{1{,}4}=331\ \mathrm K}\). Le gaz est plus chaud qu’au départ : la transformation n’est pas réversible.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>8. L’air qui rentre dans une bouteille vide</h3>
+<p>Une bouteille rigide et calorifugée de volume \(V\) est vide. L’air extérieur est à \({T_0=293\ \mathrm K}\) et \(P_0\). On ouvre le robinet : l’air entre vite, jusqu’à ce que la pression dedans soit \(P_0\). On referme.</p>
+<ol><li>Le système est l’air qui <b>finit</b> dans la bouteille. Où <span class="co-nowrap">était-il</span> avant ? On note \(V_0\) le volume qu’il occupait.</li><li>Calcule le travail reçu de l’atmosphère.</li><li>Écris le premier principe et montre que \({T_f=\gamma T_0}\).</li><li>Calcule \(T_f\) pour l’air. Commente.</li><li>Ensuite, la bouteille refroidit jusqu’à \(T_0\). Quelle est alors la pression ?</li></ol></div>
+<div><details><summary>Indice</summary><p>L’atmosphère pousse avec \(P_0\) constante et balaie le volume \(V_0\).</p></details>
+<details><summary>Correction</summary><ol><li>En partie dehors : il occupait \(V_0\) à \(T_0\) et \(P_0\). C’est un système fermé.</li><li>\(W=-P_0(0-V_0)=P_0V_0=nRT_0\).</li><li>\({Q=0}\) : \(\dfrac{nR}{\gamma-1}(T_f-T_0)=nRT_0\), donc \(T_f=T_0+(\gamma-1)T_0=\gamma T_0\).</li><li>\({T_f=410\ \mathrm K}\), soit 137 °C, sans aucune flamme ! L’atmosphère a fourni un travail.</li><li>Volume et quantité constants : \(P=P_0\,\dfrac{T_0}{T_f}=\dfrac{P_0}{\gamma}=0{,}71\,P_0\).</li></ol></details></div></article>
+
+</div>

@@ -9,10 +9,18 @@
 
   const COURSES = {
     'psi:sup:physics:ce45f3202d': { file: '/cours/physique/regime-transitoire.html?v=2', extra: 'fiche et 8 exos corrigés' },
+    'psi:sup:physics:3d9ffae4c9': { file: '/cours/physique/descriptions-systeme-equilibre.html?v=1', extra: 'fiche et 8 exos corrigés' },
+    'psi:sup:physics:a1f779c308': { file: '/cours/physique/statique-fluides.html?v=1', extra: 'fiche et 8 exos corrigés' },
+    'psi:sup:physics:b8d21b7d9f': { file: '/cours/physique/premier-principe.html?v=1', extra: 'fiche et 8 exos corrigés' },
+    'psi:sup:physics:6d87721fe5': { file: '/cours/physique/deuxieme-principe.html?v=1', extra: 'fiche et 8 exos corrigés' },
+    'psi:sup:physics:15ae2cd438': { file: '/cours/physique/changement-phase.html?v=1', extra: 'fiche et 8 exos corrigés' },
+    'psi:sup:physics:78c0a0cd08': { file: '/cours/physique/machines-thermiques.html?v=1', extra: 'fiche et 8 exos corrigés' },
     'psi:spe:physics:13d6b2e813': { file: '/cours/physique/stabilite-systeme-lineaire.html?v=1', extra: 'fiche et 8 exos corrigés' },
     'psi:spe:physics:85f72f7cee': { file: '/cours/physique/oscillateurs.html?v=1', extra: 'fiche et 8 exos corrigés' },
     'psi:spe:physics:dcc8e69cdc': { file: '/cours/physique/electronique-numerique.html?v=1', extra: 'fiche et 8 exos corrigés' },
-    'psi:spe:physics:69af114a65': { file: '/cours/physique/modulation-amplitude.html?v=1', extra: 'fiche et 8 exos corrigés' }
+    'psi:spe:physics:69af114a65': { file: '/cours/physique/modulation-amplitude.html?v=1', extra: 'fiche et 8 exos corrigés' },
+    'psi:spe:physics:94027aa729': { file: '/cours/physique/conduction-thermique.html?v=1', extra: 'fiche et 8 exos corrigés' },
+    'psi:spe:physics:a3e32fd4fd': { file: '/cours/physique/diffusion-particules.html?v=1', extra: 'fiche et 8 exos corrigés' }
   };
   const PARTS = {
     course: { tab: 'Cours', todo: 'J’ai fini le cours', done: 'Cours terminé', next: 'le résumé' },
@@ -59,6 +67,16 @@
       const box = node.parentNode, after = box.nextSibling, before = box.previousSibling;
       const end = after?.nodeType === 3 && /^\u00a0?[.,;:?)]+/.exec(after.data)?.[0], opens = before?.nodeType === 3 && before.data.endsWith('(');
       if (!end && !opens) return;
+      const pieces = node.querySelectorAll('.base');
+      if (pieces.length > 2) { // a long formula may wrap: only its last piece keeps the comma
+        if (!end) return;
+        const mark = document.createElement('span');
+        mark.className = 'co-mark';
+        mark.textContent = end;
+        pieces[pieces.length - 1].append(mark);
+        after.data = after.data.slice(end.length);
+        return;
+      }
       const keep = document.createElement('span');
       keep.className = 'co-nowrap';
       box.before(keep);
@@ -220,6 +238,122 @@
         const shape = f => curve(300, p => [22 + p * 258, ey(f(p))]);
         lab.querySelector('[data-plot=envelope]').innerHTML = `<path class="ax" d="M22 30V270M22 206H292"/><path class="curve" d="${shape(p => Math.abs(sent(m, p)))}"/><path class="dash" style="stroke:#121E35" d="${shape(p => sent(m, p))}"/>`;
         return `m = ${fr(m)} · ${m === 0 ? 'porteuse seule' : m < 1 ? 'enveloppe fidèle' : m === 1 ? 'à la limite' : 'surmodulation'}`;
+      });
+    },
+    /* Density of air in a small cube: 60 measures. The spread is 1/√N for N molecules. */
+    meso(lab) {
+      const noise = []; // the same 60 normal draws for every size
+      for (let i = 0, seed = 10; i < 60; i++) {
+        const next = () => { seed = seed * 16807 % 2147483647; return seed / 2147483647; };
+        noise.push(Math.sqrt(-2 * Math.log(next())) * Math.cos(2 * Math.PI * next()));
+      }
+      const spread = side => 1 / Math.sqrt(2.4e25 * (side * 1e-9) ** 3), sx = side => 62 + (Math.log10(side) - 1) * 104, sy = gap => 26 - (Math.log10(gap) + .4) * 56;
+      const percent = gap => fr(gap < .001 ? (gap * 100).toFixed(2) : gap < .1 ? (gap * 100).toFixed(1) : Math.round(gap * 100));
+      slide(lab, index => {
+        const side = 10 ** (1 + index / 4), gap = spread(side), ty = y => 150 - (y - 1) * 200;
+        lab.querySelector('[data-plot=density]').innerHTML = `<path class="ax" d="M44 20V280H410"/>${word(36, ty(1) + 5, '1', 'text-anchor="end"')}${word(36, ty(1.5) + 5, '1,5', 'text-anchor="end"')}${word(36, ty(.5) + 5, '0,5', 'text-anchor="end"')}<path class="dash" d="M44 ${ty(1)}H410"/><path class="curve is-thin" d="M${noise.map((g, i) => `${(50 + i * 6).toFixed(1)} ${ty(1 + g * gap).toFixed(1)}`).join('L')}"/>`;
+        lab.querySelector('[data-plot=spread]').innerHTML = `<path class="ax" d="M62 16V252H290"/>${[[.1, '10 %'], [.01, '1 %'], [.001, '0,1 %']].map(([g, name]) => `<path class="ax" style="stroke:#D5DCE7" d="M62 ${sy(g).toFixed(1)}H286"/>${word(56, sy(g) + 5, name, 'text-anchor="end"')}`).join('')}${[[10, '10 nm'], [100, '100 nm'], [1000, '1 µm']].map(([s, name]) => word(sx(s), 276, name, `text-anchor="${s === 1000 ? 'end' : 'middle'}"`)).join('')}<path class="curve" d="M${sx(10)} ${sy(spread(10)).toFixed(1)}L${sx(1000)} ${sy(spread(1000)).toFixed(1)}"/>${point(sx(side), sy(gap))}`;
+        return `${side < 999 ? `${Math.round(side)} nm` : '1 µm'} · écart ${percent(gap)} %`;
+      });
+    },
+
+    /* Isothermal atmosphere: pressure up to 20 km, and 300 molecules placed with the same law. */
+    atmo(lab) {
+      const TOP = 20, dots = Array.from({ length: 300 }, (_, i) => [(i * .618034) % 1, (i + .5) / 300]);
+      slide(lab, T => {
+        const H = 8.31 * T / (.029 * 9.8) / 1e3, tx = z => 44 + z * 17.8, ty = p => 256 - p * 220;
+        lab.querySelector('[data-plot=curve]').innerHTML = `<path class="ax" d="M44 16V256H410"/>${label(12, 42, `P${low(up('0'))}`)}${[5, 10, 15, 20].map(z => word(z === 20 ? 412 : tx(z), 280, z === 20 ? '20 km' : z, `text-anchor="${z === 20 ? 'end' : 'middle'}"`)).join('')}<path class="curve" d="${curve(120, p => [tx(p * TOP), ty(Math.exp(-p * TOP / H))])}"/>${H < TOP ? `<path class="dash" d="M44 ${ty(Math.exp(-1)).toFixed(1)}H${tx(H).toFixed(1)}V256"/>${point(tx(H), ty(Math.exp(-1)))}${label(tx(H) + 10, 248, 'H')}` : ''}`;
+        const height = u => -H * Math.log(1 - u * (1 - Math.exp(-TOP / H)));
+        lab.querySelector('[data-plot=column]').innerHTML = `<path class="ax" d="M60 12V280H250V12"/>${word(52, 24, '20 km', 'text-anchor="end"')}${word(52, 280, '0', 'text-anchor="end"')}${dots.map(([x, u]) => `<circle cx="${(66 + x * 178).toFixed(1)}" cy="${(277 - height(u) * 13).toFixed(1)}" r="2.6" fill="var(--tone)"/>`).join('')}`;
+        return `T = ${T} K · H = ${fr(H.toFixed(1))} km`;
+      });
+    },
+
+    /* Isothermal compression from P0 to 4 P0 in N steps: each step costs P_ext × ΔV. */
+    etapes(lab) {
+      const tx = v => 44 + v * 340, ty = p => 262 - p * 56, work = n => n * (4 ** (1 / n) - 1), wx = n => 40 + (n - 1) * 8.4, wy = w => 256 - w * 72;
+      slide(lab, n => {
+        const r = 4 ** (1 / n), stairs = Array.from({ length: n }, (_, i) => `L${tx(r ** -i).toFixed(1)} ${ty(r ** (i + 1)).toFixed(1)}L${tx(r ** -(i + 1)).toFixed(1)} ${ty(r ** (i + 1)).toFixed(1)}`).join('');
+        lab.querySelector('[data-plot=pv]').innerHTML = `<path d="M${tx(1)} ${ty(0)}${stairs}L${tx(.25)} ${ty(0)}Z" style="fill:var(--tone-bg)"/><path class="ax" d="M44 16V262H410"/>${label(52, 24, 'P')}${label(396, 284, 'V')}${label(4, ty(1) + 6, `P${low(up('0'))}`, 17)}${label(2, ty(4) + 6, `${up('4')}P${low(up('0'))}`, 17)}<path class="dash" d="M44 ${ty(1)}H${tx(1)}M44 ${ty(4)}H${tx(.25)}"/><path class="curve" style="stroke:${BLUE}" d="${curve(80, p => { const v = 1 - .75 * p; return [tx(v), ty(1 / v)]; })}"/><path class="v" style="stroke-width:2.4" d="M${tx(1)} ${ty(1)}${stairs}"/><text class="sm" style="font-size:16px;fill:${BLUE}" x="140" y="${n === 1 ? 190 : 60}" ${n === 1 ? '' : 'dx="110"'}>isotherme</text>`;
+        lab.querySelector('[data-plot=work]').innerHTML = `<path class="ax" d="M40 16V256H292"/>${label(12, 30, 'W')}<path class="dash" d="M40 ${wy(Math.log(4)).toFixed(1)}H290"/>${label(150, wy(Math.log(4)) + 24, `nRT ${up('ln 4')}`, 17)}${Array.from({ length: 30 }, (_, i) => `<circle cx="${wx(i + 1).toFixed(1)}" cy="${wy(work(i + 1)).toFixed(1)}" r="2.6" fill="#7F8DA6"/>`).join('')}${point(wx(n), wy(work(n)))}${word(288, 280, 'étapes', 'text-anchor="end"')}`;
+        return `${n} étape${n > 1 ? 's' : ''} · W = ${fr(work(n).toFixed(2))} nRT`;
+      });
+    },
+
+    /* Two blocks of 1 kJ/K at 360 K and 280 K: entropy created once the heat Q has moved from hot to cold. */
+    contact(lab) {
+      const created = q => 1e3 * (Math.log((360 - q) / 360) + Math.log((280 + q) / 280)), tx = q => 44 + q * 4.4, ty = s => 250 - s * 13;
+      slide(lab, q => {
+        const s = created(q), part = (a, b, style) => `<path class="curve" style="${style}" d="${curve(60, p => { const x = a + (b - a) * p; return [tx(x), ty(created(x))]; })}"/>`;
+        lab.querySelector('[data-plot=entropy]').innerHTML = `<path class="ax" d="M44 16V250H410"/>${label(10, 32, `S${low('c')}`)}${word(tx(40), 274, '40 kJ', 'text-anchor="middle"')}${word(412, 274, '80 kJ', 'text-anchor="end"')}<path class="dash" d="M${tx(40)} 250V${ty(created(40)).toFixed(1)}"/>${part(0, 40, '')}${part(40, 80, 'stroke:#B9C3D6;stroke-dasharray:3 8')}${word(tx(70), 74, 'interdit', 'text-anchor="middle"')}${point(tx(q), ty(s))}`;
+        const block = (x, T, colour) => `<rect x="${x}" y="${(250 - (T - 240) * 1.6).toFixed(1)}" width="84" height="${((T - 240) * 1.6).toFixed(1)}" rx="8" fill="${colour}"/>${word(x + 42, 274, `${T} K`, 'text-anchor="middle"')}`;
+        lab.querySelector('[data-plot=blocks]').innerHTML = `<path class="ax" d="M30 250H280"/>${block(52, 360 - q, '#E3A27E')}${block(166, 280 + q, '#8FABEA')}`;
+        return `Q = ${q} kJ · S créée = ${fr(s.toFixed(1)).replace('−0,0', '0,0')} J/K`;
+      });
+    },
+
+    /* Van der Waals isotherms in reduced units, with the level of the plateau found by the equal-area rule. */
+    andrews(lab) {
+      const pressure = (t, v) => 8 * t / (3 * v - 1) - 3 / v ** 2;
+      const solve = (f, a, b) => { const rising = f(b) > f(a); for (let i = 0; i < 60; i++) { const m = (a + b) / 2; if (f(m) > 0 === rising) b = m; else a = m; } return (a + b) / 2; };
+      function plateau(t) {
+        const turn = v => (3 * v - 1) ** 2 / (4 * v ** 3) - t, low1 = solve(turn, .334, 1), high1 = solve(turn, 1, 60);
+        const ends = p => [solve(v => pressure(t, v) - p, .3334, low1), solve(v => pressure(t, v) - p, high1, 400)];
+        const area = p => { const [l, g] = ends(p); return 8 * t / 3 * Math.log((3 * g - 1) / (3 * l - 1)) + 3 / g - 3 / l - p * (g - l); };
+        const p = solve(area, Math.max(.01, pressure(t, low1) + 1e-6), pressure(t, high1) - 1e-6);
+        return [p, ...ends(p)];
+      }
+      const table = [];
+      for (let t = 80; t < 100; t++) table.push([t / 100, ...plateau(t / 100)]);
+      const tx = v => 40 + (v - .4) * 78, ty = p => 262 - p * 108, inside = ([x, y]) => x < 408 && y > 16;
+      const path = list => `M${list.filter(inside).map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L')}`;
+      const dome = path([...table.map(([, p, l]) => [tx(l), ty(p)]), [tx(1), ty(1)], ...table.slice().reverse().map(([, p, , g]) => [tx(g), ty(p)])]);
+      slide(lab, value => {
+        const t = value / 100, flat = table.find(row => row[0] === t), points = [];
+        for (let v = .42; v < 5.2; v += v < 1 ? .006 : .03) if (!flat || v < flat[2] || v > flat[3]) points.push([tx(v), ty(pressure(t, v))]); else if (points.length && !points.done) { points.push([tx(flat[2]), ty(flat[1])], [tx(flat[3]), ty(flat[1])]); points.done = true; }
+        lab.querySelector('[data-plot=pv]').innerHTML = `<path class="ax" d="M40 14V262H412"/>${label(14, 30, 'P')}${label(398, 284, 'v')}<path class="dash" d="${dome}"/>${label(tx(1) - 5, ty(1) - 12, 'C')}<circle cx="${tx(1)}" cy="${ty(1)}" r="4.5" fill="#121E35"/><path class="curve" d="${path(points)}"/>`;
+        const px = T => 40 + (T - .78) * 560, line = curve(table.length - 1, p => { const row = table[Math.round(p * (table.length - 1))]; return [px(row[0]), ty(row[1])]; });
+        lab.querySelector('[data-plot=pt]').innerHTML = `<path class="ax" d="M40 14V262H292"/>${label(14, 30, 'P')}${label(278, 284, 'T')}<path class="curve" style="stroke:#7F8DA6" d="${line}L${px(1)} ${ty(1)}"/>${label(px(1) + 8, ty(1) - 6, 'C')}<circle cx="${px(1)}" cy="${ty(1)}" r="4.5" fill="#121E35"/><path class="dash" style="stroke:var(--tone)" d="M${px(t).toFixed(1)} 262V20"/>${flat ? point(px(t), ty(flat[1])) : ''}${word(70, 60, 'liquide')}${word(196, 236, 'gaz')}`;
+        return `${fr(t)} · ${flat ? `palier à ${fr(flat[1].toFixed(2))} Pc` : t === 1 ? 'isotherme critique' : 'plus de palier'}`;
+      });
+    },
+
+    /* Air-standard Otto cycle: 1 bar and 300 K at the start, heated by 1200 K at constant volume. */
+    otto(lab) {
+      const G = 1.4, ratio = a => 1 - a ** (1 - G), rx = a => 40 + (a - 1) * 13, ry = r => 256 - r * 300;
+      slide(lab, a => {
+        const p2 = a ** G, p3 = a * (300 * a ** (G - 1) + 1200) / 300, p4 = p3 / a ** G, tx = v => 70 + v * 310, ty = p => 256 - p / p3 * 216;
+        const adiabat = (from, start, stop) => curve(70, p => { const v = start + (stop - start) * p; return [tx(v), ty(from * (start / v) ** G)]; });
+        const loop = `${adiabat(1, 1, 1 / a)}L${tx(1 / a).toFixed(1)} ${ty(p3).toFixed(1)}${adiabat(p3, 1 / a, 1).replace('M', 'L')}L${tx(1)} ${ty(1).toFixed(1)}Z`;
+        lab.querySelector('[data-plot=cycle]').innerHTML = `<path d="${loop}" style="fill:var(--tone-bg)"/><path class="ax" d="M52 16V256H412"/>${label(28, 26, 'P')}${label(398, 280, 'V')}${word(tx(1 / a) + 14, 44, `${Math.round(p3)} bar`)}<path class="curve" d="${loop}"/>${[[1, 1, '1', 10, 8], [1 / a, p2, '2', -20, 6], [1 / a, p3, '3', -20, 6], [1, p4, '4', 10, -6]].map(([v, p, n, dx, dy]) => `<circle cx="${tx(v).toFixed(1)}" cy="${ty(p).toFixed(1)}" r="4.5" fill="#121E35"/>${label(tx(v) + dx, ty(p) + dy, up(n))}`).join('')}`;
+        lab.querySelector('[data-plot=yield]').innerHTML = `<path class="ax" d="M40 16V256H292"/>${label(12, 30, 'r')}${label(280, 280, 'a')}${[.2, .4, .6].map(r => `<path class="ax" style="stroke:#D5DCE7" d="M40 ${ry(r)}H290"/>${word(290, ry(r) - 5, `${r * 100} %`, 'text-anchor="end"')}`).join('')}<path class="curve" d="${curve(80, p => { const x = 1 + 19 * p; return [rx(x), ry(ratio(x))]; })}"/>${point(rx(a), ry(ratio(a)))}`;
+        return `a = ${a} · r = ${Math.round(100 * ratio(a))} %`;
+      });
+    },
+
+    /* Iron bar of 1 m at 20 °C whose left end is suddenly held at 100 °C: temperature and flux by Fourier series. */
+    barre(lab) {
+      const TIMES = [[0, 't = 0'], [60, '1 min'], [300, '5 min'], [900, '15 min'], [1800, '30 min'], [3600, '1 h'], [5400, '1 h 30'], [7200, '2 h'], [10800, '3 h'], [16200, '4 h 30'], [21600, '6 h'], [32400, '9 h'], [43200, '12 h']];
+      const fade = (n, t) => Math.exp(-((n * Math.PI) ** 2) * 2.3e-5 * t);
+      const heat = (x, t) => { if (!t) return x ? 20 : 100; let sum = 100 - 80 * x; for (let n = 1; n <= 160; n++) sum -= 160 / (n * Math.PI) * Math.sin(n * Math.PI * x) * fade(n, t); return sum; };
+      const flux = (x, t) => { let sum = 1; for (let n = 1; n <= 160; n++) sum += 2 * Math.cos(n * Math.PI * x) * fade(n, t); return sum; };
+      slide(lab, index => {
+        const [t, name] = TIMES[index], tx = x => 52 + x * 344, ty = T => 256 - (T - 10) * 2.4, fx = x => 36 + x * 246, fy = j => 256 - Math.min(j, 9) * 46;
+        lab.querySelector('[data-plot=profile]').innerHTML = `<path class="ax" d="M52 16V256H410"/>${word(44, ty(100) + 5, '100 °C', 'text-anchor="end" textLength="42"')}${word(44, ty(20) + 5, '20 °C', 'text-anchor="end"')}${word(tx(1), 280, '1 m', 'text-anchor="middle"')}<path class="dash" d="M${tx(0)} ${ty(100)}L${tx(1)} ${ty(20)}"/><path class="curve" d="${curve(120, p => [tx(p), ty(heat(p, t))])}"/>`;
+        lab.querySelector('[data-plot=flux]').innerHTML = `<path class="ax" d="M36 16V256H292"/>${label(8, 34, `j${low('Q')}`)}<path class="dash" d="M36 ${fy(1)}H284"/>${t ? `<path class="curve" d="${curve(120, p => [fx(p), fy(flux(p, t))])}"/>` : ''}${word(282, 280, '1 m', 'text-anchor="end"')}`;
+        const end = t ? flux(1, t) : 0;
+        return `${name} · ${!t ? 'on commence' : end < .01 ? 'le bout droit ne sent rien' : end < .95 ? 'la chaleur arrive' : 'régime stationnaire'}`;
+      });
+    },
+
+    /* A drop of ink in still water (D = 1e-9 m²/s): the bell widens like the square root of time. */
+    tache(lab) {
+      const HOURS = [.5, 1, 4, 9, 16, 25, 36, 49, 64, 81, 100], width = h => Math.sqrt(2e-9 * 3600 * h) * 1e3, tx = x => 214 + x * 3.6, ty = c => 250 - c * 218, wx = h => 40 + h * 2.4, wy = w => 256 - w * 8;
+      slide(lab, index => {
+        const hours = HOURS[index], w = width(hours), peak = width(.5) / w;
+        lab.querySelector('[data-plot=profile]').innerHTML = `<path class="ax" d="M18 250H410M214 250V16"/>${label(222, 28, 'C')}${[-40, 40].map(x => word(tx(x), 274, `${fr(x)} mm`, 'text-anchor="middle"')).join('')}<path class="curve" d="${curve(300, p => { const x = -53 + 106 * p; return [tx(x), ty(peak * Math.exp(-x * x / (2 * w * w)))]; })}"/><path class="dash" d="M${tx(-w).toFixed(1)} 250V${ty(peak * .607).toFixed(1)}H${tx(w).toFixed(1)}V250"/>`;
+        lab.querySelector('[data-plot=width]').innerHTML = `<path class="ax" d="M40 16V256H292"/>${[10, 20].map(v => `<path class="ax" style="stroke:#D5DCE7" d="M40 ${wy(v)}H290"/>${word(290, wy(v) - 5, `${v} mm`, 'text-anchor="end"')}`).join('')}${word(280, 280, '100 h', 'text-anchor="end"')}<path class="curve" d="${curve(80, p => [wx(100 * p), wy(width(100 * p))])}"/>${point(wx(hours), wy(w))}`;
+        return `${hours === .5 ? '30 min' : `${hours} h`} · largeur ${fr(w < 10 ? w.toFixed(1) : Math.round(w))} mm`;
       });
     }
   };

@@ -60,3 +60,7 @@ This repository and everything in `dist/` are public. Paid chapters must not be 
 Prepago AI shows a "Bientôt" page to students; admin accounts still see the real workspace to test it. At sign-up, students can pick their prépa (optional) from a list of public CPGE centres (`dist/prepa-picker.js`) or type it if it isn't listed; it is saved in `profiles.prepa`.
 
 Students get in with an activation code, entered at sign-up or on the activation screen. Codes are created in the admin panel inside the workspace (admin accounts only).
+
+## December 2026 release
+
+Read [QA and rollback](QA-REPORT.md), [performance](PERFORMANCE-REPORT.md), [analytics](ANALYTICS.md), [search visibility](SEO-REPORT.md) and [changes](CHANGELOG.md). Supplement npm test with node tests/qa/save-order.cjs, python3 tests/qa/stats.py and python3 tests/qa/public_pages.py. Production uses the migration recorded in ANALYTICS.md.

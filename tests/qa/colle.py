@@ -177,7 +177,7 @@ with Site() as site:
     page.wait_for_timeout(700)
     check('admin sees Modération with the pending count', 'Modération (2)' in (text(page, '.colle-head-actions') or ''), text(page, '.colle-head-actions'))
     page.locator('[data-colle-moderation]').click()
-    page.wait_for_timeout(600)
+    page.wait_for_selector('.colle-mod-card .katex', state='attached', timeout=10000)
     check('pending question listed with its checklist', page.locator('.colle-mod-card').count() == 1 and page.locator('.colle-mod-card .katex').count() > 0)
     page.locator('[data-colle-mod-edit]').click()
     page.wait_for_timeout(400)

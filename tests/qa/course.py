@@ -89,7 +89,7 @@ with Site() as site:
     # ---- From the chapter list ---------------------------------------------------------------
     page, problems = physics(site)
     sup = [key for key, _ in courses if ':sup:' in key]
-    check('only chapters with a course show the button', len(sup) == 17 and count(page, '[data-course-open]') == 17 and count(page, ROW + ' [data-course-open]') == 1, count(page, '[data-course-open]'))
+    check('only chapters with a course show the button', len(sup) == 31 and count(page, '[data-course-open]') == 31 and count(page, ROW + ' [data-course-open]') == 1, count(page, '[data-course-open]'))
     height = page.evaluate("s => document.querySelector(s).getBoundingClientRect().height", ROW)
     check('the row stays short', height <= 96, height)
     before = page.evaluate('state.xp')
@@ -265,6 +265,19 @@ with Site() as site:
         ('spe:physics:8a8b9e51e4', 'interfBrouillage', [(0, 'b = 0 mm · Δp = 0 · franges nettes'), (6, 'b = 0,6 mm · Δp = 0,25 · franges pâles'), (12, 'b = 1,2 mm · Δp = 0,5 · brouillage total'), (18, 'b = 1,8 mm · Δp = 0,75 · presque rien')]),
         ('spe:physics:26366ffaf8', 'reseauPics', [(0, '2 fentes · premier zéro à 180°'), (4, '6 fentes · premier zéro à 60°'), (6, '10 fentes · premier zéro à 36°'), (9, '40 fentes · premier zéro à 9°')]),
         ('spe:physics:831c19c31a', 'mesuresNombre', [(0, 'n = 5 · s = 0,100 s · u = 0,045 s'), (1, 'n = 10 · s = 0,079 s · u = 0,025 s'), (4, 'n = 100 · s = 0,091 s · u = 0,0091 s'), (8, 'n = 2 000 · s = 0,083 s · u = 0,0019 s')]),
+        ('sup:physics:935022c8e1', 'arqsTaille', [(0, '1 kHz · λ = 300 km · ARQS valable'), (2, '1 MHz · λ = 300 m · ARQS valable'), (6, '30 MHz · λ = 10 m · à la limite'), (9, '150 MHz · λ = 2 m · ARQS fausse')]),
+        ('sup:physics:997cc38ddd', 'circuitsEntree', [(3, 'Re = 50 Ω · perte : 50 %'), (7, 'Re = 1 kΩ · perte : 4,8 %'), (9, 'Re = 10 kΩ · perte : 0,50 %'), (0, 'Re = 5 Ω · perte : 91 %')]),
+        ('sup:physics:e7617ecdcc', 'sinusFresnel', [(40, 'ω = 0,40 ω0 · i en avance de 77° · I = 23 % du maximum'), (78, 'ω = 0,78 ω0 · i en avance de 45° · I = 71 % du maximum'), (100, 'ω = 1,00 ω0 · i en phase avec e · I = 100 % du maximum'), (200, 'ω = 2,00 ω0 · i en retard de 72° · I = 32 % du maximum')]),
+        ('sup:physics:e396a71f99', 'filtrageCreneau', [(0, 'fc = 100 f · créneau intact'), (4, 'fc = f · créneau déformé'), (6, 'fc = f/10 · triangle de 0,62 V'), (8, 'fc = f/100 · moyenne, à 0,06 V près')]),
+        ('sup:physics:753a575e87', 'aliAstable', [(0, 'R₁/R₂ = 0,2 · seuils ±0,17 Vsat, T = 0,67 RC'), (2, 'R₁/R₂ = 0,5 · seuils ±0,33 Vsat, T = 1,39 RC'), (4, 'R₁/R₂ = 1 · seuils ±0,50 Vsat, T = 2,20 RC'), (8, 'R₁/R₂ = 5 · seuils ±0,83 Vsat, T = 4,80 RC')]),
+        ('sup:physics:ccb404dfb6', 'optiqueSnell', [(0, 'i₁ = 0° · i₂ = 0°'), (30, 'i₁ = 30° · i₂ = 48,6°'), (41, 'i₁ = 41° · i₂ = 79,8°'), (42, 'i₁ = 42° · réflexion totale'), (60, 'i₁ = 60° · réflexion totale')]),
+        ('sup:physics:15d2df09b9', 'gaussLentille', [(-30, 'OA = −30 cm · image réelle, OA′ = 15 cm · γ = −0,5'), (-10, 'OA = −10 cm · image à l’infini'), (10, 'OA = 10 cm · image réelle, OA′ = 5 cm · γ = 0,5'), (-5, 'OA = −5 cm · image virtuelle, OA′ = −10 cm · γ = 2')]),
+        ('sup:physics:bc30bcbbc4', 'photoNettete', [(0, 'f/2 · net de 2,8 m à 3,2 m'), (1, 'f/2,8 · net de 2,7 m à 3,3 m'), (4, 'f/8 · net de 2,3 m à 4,2 m'), (7, 'f/22 · net de 1,7 m à 14,4 m')]),
+        ('sup:physics:8b6ad36080', 'quantiqueImpacts', [(0, '1 particule · un point, au hasard'), (2, '10 particules · aucun ordre visible'), (5, '100 particules · on devine des bandes'), (10, '5 000 particules · les bandes sont là')]),
+        ('sup:physics:651391bf5e', 'champElecCarte', [(-4, 'q’ = −q · antisymétrie, V = 0 au milieu'), (-2, 'q’ = −0,5 q · le plan du milieu n’a plus rien de spécial'), (0, 'q’ = 0 · une seule charge, équipotentielles sphériques'), (4, 'q’ = +q · symétrie, E = 0 au milieu')]),
+        ('sup:physics:947ae6a8b4', 'dipElecPoint', [(0, 'θ = 0° · V = 1,00 V₀, E = 2,00 E₀'), (60, 'θ = 60° · V = 0,50 V₀, E = 1,32 E₀'), (90, 'θ = 90° · V = 0,00 V₀, E = 1,00 E₀'), (180, 'θ = 180° · V = −1,00 V₀, E = 2,00 E₀')]),
+        ('sup:physics:11ccc4e6d4', 'magnetoFil', [(4, 'r = 0,4 a · courant enlacé : 16 % de I · B = 40 % du maximum'), (10, 'r = 1,0 a · courant enlacé : 100 % de I · B = 100 % du maximum'), (16, 'r = 1,6 a · courant enlacé : 100 % de I · B = 63 % du maximum'), (24, 'r = 2,4 a · courant enlacé : 100 % de I · B = 42 % du maximum')]),
+        ('sup:physics:20af70ecdf', 'dipMagChamp', [(0, 'θ = 0° · B = 2,00 B₀, dans le sens du moment'), (45, 'θ = 45° · B = 1,58 B₀'), (90, 'θ = 90° · B = 1,00 B₀, opposé au moment'), (180, 'θ = 180° · B = 2,00 B₀, dans le sens du moment')]),
     ]
     for chapter_id, lab, expected in MOVES:
         page, problems = course(site, key=f'psi:{chapter_id}')

@@ -1,0 +1,354 @@
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<!-- Champ et potentiel électrostatiques. PCSI, programme officiel de physique, partie 6.1.
+     Texte, formules en LaTeX entre \( \) ou \[ \], figures en SVG. Le reste est fait par /course.js. -->
+<div data-course-panel="course">
+<p data-course-lead>Des charges <b>immobiles</b> remplissent l’espace autour d’elles d’un champ. Tu vas apprendre à lire ce champ avec les symétries, puis à le calculer en quelques lignes avec le théorème de Gauss.</p>
+
+<section data-title="1. Le champ">
+<div>
+<h2>1. De la force de Coulomb au champ</h2>
+<p>Une charge \(q_1\) en \(P\) et une charge \(q_2\) en \(M\) sont immobiles dans le <b>vide</b>, à la distance \(r\). On note \(\vec e_r\) le vecteur unitaire dirigé de \(P\) vers \(M\). La force exercée par \(q_1\) sur \(q_2\) suit la <b>loi de Coulomb</b> :</p>
+<div class="co-key">\[\vec F=\frac{1}{4\pi\varepsilon_0}\,\frac{q_1q_2}{r^2}\,\vec e_r\]</div>
+<p>\({\varepsilon_0=8{,}85\times10^{-12}\ \mathrm{F\cdot m^{-1}}}\) est la <b>permittivité du vide</b>. On retient surtout \({\dfrac{1}{4\pi\varepsilon_0}=9{,}0\times10^9}\) SI. Deux charges de même signe se repoussent, deux charges de signes opposés s’attirent.</p>
+<h3>Le champ d’une charge ponctuelle</h3>
+<p>La force est proportionnelle à \(q_2\). On écrit donc \({\vec F=q_2\,\vec E(M)}\), où \(\vec E\) ne dépend que de la <b>source</b> \(q\) placée en \(P\) :</p>
+<div class="co-key">\[\vec E(M)=\frac{q}{4\pi\varepsilon_0r^2}\,\vec e_r\]</div>
+<p>\(\vec E\) est le <b>champ électrostatique</b>, en \({\mathrm{V\cdot m^{-1}}}\). Il s’éloigne d’une charge positive et se dirige vers une charge négative.</p>
+<h3>Plusieurs charges : la superposition</h3>
+<p>Les champs s’ajoutent, comme des <b>vecteurs</b>. Pour des charges \(q_i\) placées en \(P_i\), avec \({r_i=P_iM}\) :</p>
+<div class="co-key">\[\vec E(M)=\sum_i\frac{q_i}{4\pi\varepsilon_0r_i^2}\,\vec e_i\]</div>
+<p>\(\vec e_i\) est le vecteur unitaire dirigé de \(P_i\) vers \(M\).</p>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th>Où ?</th><th>\(E\) en \({\mathrm{V\cdot m^{-1}}}\)</th></tr></thead><tbody>
+<tr><td>Atmosphère, par beau temps</td><td>\(10^2\)</td></tr>
+<tr><td>Sous un nuage d’orage</td><td>\(10^4\)</td></tr>
+<tr><td>Condensateur : 100 V sur 1 cm</td><td>\(10^4\)</td></tr>
+<tr><td>Air sec, juste avant l’étincelle</td><td>\({3\times10^6}\)</td></tr>
+<tr><td>Atome d’hydrogène, sur l’électron</td><td>\({5\times10^{11}}\)</td></tr>
+</tbody></table></div>
+</div>
+<aside><div><b class="is-trap">Piège</b>On additionne des vecteurs, pas des normes. Entre deux charges égales, au milieu, les deux champs se compensent : \({\vec E=\vec0}\).</div><div><b>Ordre de grandeur</b>Dans l’hydrogène, la force électrique entre le proton et l’électron est \({2\times10^{39}}\) fois plus grande que leur attraction gravitationnelle.</div></aside>
+</section>
+
+<section data-title="2. Les charges">
+<div>
+<h2>2. Décrire une charge étalée</h2>
+<p>Un objet chargé contient des milliards d’électrons en trop, ou en moins. On prend un volume \(d\tau\) très petit pour nous, mais qui contient beaucoup de charges. Il porte la charge \(dq\) :</p>
+<div class="co-key">\[\rho=\frac{dq}{d\tau}\]</div>
+<p>\(\rho\) est la <b>densité volumique de charge</b>, en \({\mathrm{C\cdot m^{-3}}}\). La charge totale est la <b>somme</b> de tous les \(dq\).</p>
+<h3>Objets minces : surface ou ligne</h3>
+<p>Si une dimension est négligeable, on parle de charge par unité de surface. Si deux le sont, de charge par unité de longueur.</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Modèle</th><th>Petite charge</th><th>Unité</th></tr></thead><tbody>
+<tr><td><b>Volumique</b></td><td>\({dq=\rho\,d\tau}\)</td><td>\({\mathrm{C\cdot m^{-3}}}\)</td></tr>
+<tr><td><b>Surfacique</b></td><td>\({dq=\sigma\,dS}\)</td><td>\({\mathrm{C\cdot m^{-2}}}\)</td></tr>
+<tr><td><b>Linéique</b></td><td>\({dq=\lambda\,d\ell}\)</td><td>\({\mathrm{C\cdot m^{-1}}}\)</td></tr>
+</tbody></table></div>
+<h3>Passer d’un modèle à l’autre</h3>
+<p>La règle est simple : les deux modèles portent <b>la même charge</b>.</p>
+<ul><li><b>Couche</b> d’épaisseur \(e\), surface \(S\) : \({\rho\,Se=\sigma S}\).</li><li><b>Fil</b> de section \(s\), longueur \(L\) : \({\rho\,sL=\lambda L}\).</li></ul>
+<div class="co-key">\[\sigma=\rho\,e\]\[\lambda=\rho\,s\]</div>
+<h3>Calculer une charge totale</h3>
+<ul><li><b>Densité uniforme</b> : on multiplie. Segment : \({Q=\lambda L}\). Disque : \({Q=\sigma\pi R^2}\). Boule : \({Q=\frac43\pi R^3\rho}\).</li><li><b>Boule où \(\rho\) dépend de \(r\)</b> : on la découpe en couches minces, d’aire \(4\pi r^2\) et d’épaisseur \(dr\). Une seule intégrale suffit :\[Q=\int_0^R\rho(r)\,4\pi r^2\,dr\]</li></ul>
+</div>
+<aside><div><b class="is-trap">Piège</b>Pour un fil de rayon \(a\) chargé seulement <b>en surface</b>, \({\lambda=2\pi a\,\sigma}\). Repars toujours de la charge d’une longueur \(L\).</div><div><b>Une intégrale ?</b>C’est une somme de petites quantités. Ici : la charge de la première couche, plus celle de la deuxième, etc.</div></aside>
+</section>
+
+<section data-title="3. Les symétries">
+<div>
+<h2>3. Symétries et invariances</h2>
+<p>Avant tout calcul, on regarde les <b>charges</b>. Deux questions donnent presque tout.</p>
+<h3>Question 1 : quels plans passent par M ?</h3>
+<ul><li><b>Plan de symétrie</b>, noté \(\Pi^+\) : chaque charge a pour image, dans ce plan, une charge <b>égale</b>.</li><li><b>Plan d’antisymétrie</b>, noté \(\Pi^-\) : chaque charge a pour image une charge <b>opposée</b>.</li></ul>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 275" role="img" aria-label="À gauche, deux charges égales : le plan du milieu est un plan de symétrie et E est dans ce plan. À droite, deux charges opposées : le plan du milieu est un plan d’antisymétrie et E lui est perpendiculaire"><path class="dash" style="stroke-width:2.4" d="M150 36V226"/><text class="it" x="162" y="50" font-size="20">Π<tspan font-size="75%" dy="-8" font-style="normal" font-family="KaTeX_Main">+</tspan></text><path class="v" d="M150 130L181.609 93.8758" style="stroke:#121E35;stroke-width:2"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(181.609 93.8758) rotate(41.2)" style="stroke:#121E35;stroke-width:2"/><path class="v" d="M150 130L118.391 93.8758" style="stroke:#121E35;stroke-width:2"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(118.391 93.8758) rotate(-41.2)" style="stroke:#121E35;stroke-width:2"/><path class="v" d="M150 130L150 57.7516" style="stroke-width:4"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(150 57.7516) rotate(0.0)" style="stroke-width:4"/><circle cx="80" cy="210" r="15" fill="#C43D3D"/><path d="M73 210h14M80 203v14" style="fill:none;stroke:#fff;stroke-width:3"/><circle cx="220" cy="210" r="15" fill="#C43D3D"/><path d="M213 210h14M220 203v14" style="fill:none;stroke:#fff;stroke-width:3"/><circle cx="150" cy="130" r="5" fill="#121E35"/><text class="it" x="136" y="152" font-size="20" text-anchor="end">M</text><text class="it vt" x="138" y="62" font-size="20" text-anchor="end">E</text><text class="sm" x="150" y="262" text-anchor="middle">E dans le plan</text><path class="dash" style="stroke-width:2.4" d="M450 36V226"/><text class="it" x="462" y="50" font-size="20">Π<tspan font-size="75%" dy="-8" font-style="normal" font-family="KaTeX_Main">−</tspan></text><path class="v" d="M450 130L481.609 93.8758" style="stroke:#121E35;stroke-width:2"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(481.609 93.8758) rotate(41.2)" style="stroke:#121E35;stroke-width:2"/><path class="v" d="M450 130L481.609 166.124" style="stroke:#121E35;stroke-width:2"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(481.609 166.124) rotate(138.8)" style="stroke:#121E35;stroke-width:2"/><path class="v" d="M450 130L513.217 130" style="stroke-width:4"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(513.217 130) rotate(90.0)" style="stroke-width:4"/><circle cx="380" cy="210" r="15" fill="#C43D3D"/><path d="M373 210h14M380 203v14" style="fill:none;stroke:#fff;stroke-width:3"/><circle cx="520" cy="210" r="15" fill="#2451C6"/><path d="M513 210h14" style="fill:none;stroke:#fff;stroke-width:3"/><circle cx="450" cy="130" r="5" fill="#121E35"/><text class="it" x="436" y="152" font-size="20" text-anchor="end">M</text><text class="it vt" x="521.2173095014111" y="138" font-size="20">E</text><text class="sm" x="450" y="262" text-anchor="middle">E perpendiculaire</text></svg></div>
+<p>Si \(M\) est sur un plan de symétrie, \(\vec E(M)\) est <b>dans</b> ce plan. Si \(M\) est sur un plan d’antisymétrie, \(\vec E(M)\) lui est <b>perpendiculaire</b> :</p>
+<div class="co-key">\[M\in\Pi^+\Rightarrow\vec E(M)\in\Pi^+\]\[M\in\Pi^-\Rightarrow\vec E(M)\perp\Pi^-\]</div>
+<p>Hors du plan, les effets ont la symétrie des causes. Soit \(M’\) l’image de \(M\) :</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Plan</th><th>Champ en \(M’\)</th><th>Potentiel en \(M’\)</th></tr></thead><tbody>
+<tr><td><b>Symétrie</b></td><td>image de \(\vec E(M)\)</td><td>\({V(M’)=V(M)}\)</td></tr>
+<tr><td><b>Antisymétrie</b></td><td>opposé de l’image</td><td>\({V(M’)=-V(M)}\)</td></tr>
+</tbody></table></div>
+<p>Un vecteur qui se reflète ainsi, comme une vraie flèche dans un miroir, est dit <b>polaire</b>. \(\vec E\) est un vecteur polaire.</p>
+<h3>Question 2 : quels mouvements ne changent rien ?</h3>
+<ul><li><b>Translation</b> selon \(Oz\) : les charges sont superposables à <span class="co-nowrap">elles-mêmes</span> quand on les décale. Alors \(z\) disparaît.</li><li><b>Rotation</b> autour de \(Oz\) : l’angle \(\theta\) disparaît.</li><li><b>Toutes les rotations</b> autour d’un point \(O\) : seul \(r\) reste.</li></ul>
+<p>Exemple : une boule uniforme. Tout plan contenant \(OM\) est \(\Pi^+\), donc \(\vec E\) est selon \(\vec e_r\). Toutes les rotations sont permises, donc \({\vec E=E(r)\,\vec e_r}\) et \({V=V(r)}\).</p>
+</div>
+<aside><div><b>Au concours</b>Les plans donnent la <b>direction</b> de \(\vec E\). Les invariances donnent les <b>variables</b>. Fais les deux, dans cet ordre.</div><div><b class="is-trap">Piège</b>Pour la direction en \(M\), le plan doit passer <b>par M</b>.</div><div><b>Astuce</b>Deux plans \(\Pi^+\) différents passent par \(M\) ? \(\vec E\) est selon leur intersection. Trois plans sans droite commune ? \({\vec E=\vec0}\).</div></aside>
+</section>
+
+<section data-title="4. Le potentiel">
+<div>
+<h2>4. Circulation et potentiel</h2>
+<p>La <b>circulation</b> de \(\vec E\) de \(A\) à \(B\) est la somme des petits produits scalaires \({\vec E\cdot d\vec\ell}\) le long du chemin :\[\mathcal C_{AB}=\int_A^B\vec E\cdot d\vec\ell\]</p>
+<p>Une charge \(q\) qui suit ce chemin reçoit la force \(q\vec E\). Cette force fournit donc le travail :</p>
+<div class="co-key">\[W_{AB}=\int_A^Bq\,\vec E\cdot d\vec\ell=q\,\mathcal C_{AB}\]</div>
+<h3>Le chemin ne compte pas</h3>
+<p>Prenons le champ d’une charge source \(Q\). Un petit déplacement \(d\vec\ell\) change \(r\) de \({dr=\vec e_r\cdot d\vec\ell}\). Donc :\[\vec E\cdot d\vec\ell=\frac{Q\,dr}{4\pi\varepsilon_0r^2}=-d\left(\frac{Q}{4\pi\varepsilon_0r}\right)\]</p>
+<p>La circulation ne dépend que de l’arrivée et du départ. On définit le <b>potentiel</b> \(V\), en volts, nul à l’infini :</p>
+<div class="co-key">\[V(M)=\frac{Q}{4\pi\varepsilon_0r}\]\[\mathcal C_{AB}=V(A)-V(B)\]</div>
+<p>Avec plusieurs charges, tout s’ajoute : \({V=\displaystyle\sum_i\frac{q_i}{4\pi\varepsilon_0r_i}}\). C’est une somme de <b>nombres</b>, plus facile qu’une somme de vecteurs. Sur un chemin fermé, \(A\) et \(B\) sont confondus : \({\displaystyle\oint\vec E\cdot d\vec\ell=0}\).</p>
+<h3>Le lien avec les circuits</h3>
+<p>C’est le <b>même potentiel</b> qu’en électrocinétique. La tension est \({U_{AB}=V_A-V_B=\displaystyle\int_A^B\vec E\cdot d\vec\ell}\). La loi des mailles vient de là : le long d’une maille, la somme des tensions est nulle. La masse est le point où l’on choisit \({V=0}\).</p>
+<h3>Du potentiel au champ : le gradient</h3>
+<p>Sur un petit déplacement, \({dV=-\vec E\cdot d\vec\ell}\). Mais on a aussi, en coordonnées cartésiennes :\[dV=\frac{\partial V}{\partial x}dx+\frac{\partial V}{\partial y}dy+\frac{\partial V}{\partial z}dz\]</p>
+<p>\(\dfrac{\partial V}{\partial x}\) est une <b>dérivée partielle</b> : on dérive par rapport à \(x\), en gardant \(y\) et \(z\) fixes. On range ces trois dérivées dans un vecteur, le <b>gradient</b> :</p>
+<div class="co-key">\[\overrightarrow{\mathrm{grad}}\,V=\frac{\partial V}{\partial x}\vec e_x+\frac{\partial V}{\partial y}\vec e_y+\frac{\partial V}{\partial z}\vec e_z\]</div>
+<p>Alors \({dV=\overrightarrow{\mathrm{grad}}\,V\cdot d\vec\ell}\) pour tout déplacement. On compare avec \({dV=-\vec E\cdot d\vec\ell}\) :</p>
+<div class="co-key">\[\vec E=-\overrightarrow{\mathrm{grad}}\,V\]</div>
+<p>C’est une relation <b>locale</b> : elle relie \(\vec E\) et \(V\) au même point. Le gradient va vers les \(V\) croissants, donc \(\vec E\) va vers les potentiels <b>décroissants</b>.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>\({V=0}\) en un point ne donne pas \({\vec E=\vec0}\). Ce qui compte, c’est la <b>variation</b> de \(V\) autour du point.</div><div><b>Une constante libre</b>On peut ajouter une constante à \(V\) sans changer \(\vec E\). Seules les différences de potentiel se mesurent.</div><div><b>Unité</b>\(E\) est un potentiel divisé par une longueur : c’est pourquoi on l’exprime en \({\mathrm{V\cdot m^{-1}}}\).</div></aside>
+</section>
+
+<section data-title="5. Les cartes">
+<div>
+<h2>5. Lire et tracer une carte de champ</h2>
+<ul><li><b>Ligne de champ</b> : courbe tangente à \(\vec E\) en chacun de ses points, orientée comme lui.</li><li><b>Tube de champ</b> : l’ensemble des lignes de champ qui s’appuient sur un contour fermé.</li><li><b>Surface équipotentielle</b> : l’ensemble des points où \(V\) a la même valeur.</li></ul>
+<p>Sur une équipotentielle, \({dV=-\vec E\cdot d\vec\ell=0}\). Donc \(\vec E\) est <b>perpendiculaire aux équipotentielles</b>. Si on les trace tous les 10 V, par exemple, elles se serrent là où le champ est intense.</p>
+<p>Voici deux charges, \(q\) positive à gauche et \(q’\) à droite. Change \(q’\) :</p>
+<div class="co-fig co-lab" data-lab="champElecCarte">
+<div class="co-row"><label for="coChampElec"><b>Bouge q’ :</b></label><output for="coChampElec"></output></div>
+<div class="co-row"><input id="coChampElec" type="range" min="-4" max="4" step="1" value="-4"></div>
+<div><svg data-plot="map" viewBox="0 0 420 300" role="img" aria-label="Carte des lignes de champ et des équipotentielles de deux charges ponctuelles"></svg><p>Lignes de champ fléchées. En pointillés, des équipotentielles</p></div>
+<div><svg data-plot="axis" viewBox="0 0 300 300" role="img" aria-label="Potentiel le long de l’axe qui joint les deux charges"></svg><p>Le potentiel sur l’axe des deux charges</p></div>
+<div class="co-row is-picks"><button type="button" data-q="-4">−q</button><button type="button" data-q="0">0</button><button type="button" data-q="4">+q</button></div>
+</div>
+<p>La carte a la symétrie des charges. Avec \({q’=q}\), le plan du milieu est \(\Pi^+\) : les lignes ne le traversent pas, et la courbe de \(V\) est paire. Avec \({q’=-q}\), il est \(\Pi^-\) : les lignes le coupent à angle droit, et la courbe est impaire.</p>
+<h3>Le gradient dans les autres coordonnées</h3>
+<p>Ces deux expressions sont <b>fournies</b> dans les énoncés. En coordonnées cylindriques :\[\overrightarrow{\mathrm{grad}}\,V=\frac{\partial V}{\partial r}\vec e_r+\frac1r\frac{\partial V}{\partial\theta}\vec e_\theta+\frac{\partial V}{\partial z}\vec e_z\]</p>
+<p>En coordonnées sphériques :\[\overrightarrow{\mathrm{grad}}\,V=\frac{\partial V}{\partial r}\vec e_r+\frac1r\frac{\partial V}{\partial\theta}\vec e_\theta+\frac{1}{r\sin\theta}\frac{\partial V}{\partial\varphi}\vec e_\varphi\]</p>
+<p>Si \(V\) ne dépend que de \(r\), il reste dans les deux cas \({E_r=-\dfrac{dV}{dr}}\).</p>
+<h3>Tracer des lignes de champ en Python</h3>
+<p>On part tout près d’une charge positive. On avance d’un petit pas dans la direction de \(\vec E\), et on recommence. C’est la méthode d’Euler.</p>
+<pre>import numpy as np
+import matplotlib.pyplot as plt
+
+charges = [(1, -1, 0), (-1, 1, 0)]      # (q, x, y), sans unité
+
+def champ(x, y):
+    Ex, Ey = 0, 0
+    for q, a, b in charges:
+        r3 = ((x - a)**2 + (y - b)**2)**1.5
+        Ex += q * (x - a) / r3
+        Ey += q * (y - b) / r3
+    return Ex, Ey
+
+pas = 0.01
+for q, a, b in charges:
+    if q &gt; 0:                           # départ des charges +
+        for t in np.linspace(0, 2 * np.pi, 16, endpoint=False):
+            X, Y = [a + 0.05 * np.cos(t)], [b + 0.05 * np.sin(t)]
+            for n in range(1500):
+                Ex, Ey = champ(X[-1], Y[-1])
+                E = np.hypot(Ex, Ey)
+                if E &gt; 1 / 0.04**2:     # arrivée sur une charge
+                    break
+                X.append(X[-1] + pas * Ex / E)
+                Y.append(Y[-1] + pas * Ey / E)
+            plt.plot(X, Y, "b")
+
+plt.axis("scaled")
+plt.xlim(-3, 3)
+plt.ylim(-2, 2)
+plt.show()</pre>
+</div>
+<aside><div><b>À retenir</b>Une ligne de champ électrostatique n’est jamais fermée : \(V\) diminue tout le long. Elle part d’une charge positive ou de l’infini. Elle finit sur une charge négative ou à l’infini.</div><div><b class="is-trap">Piège</b>Deux lignes ne se croisent pas : en un point, \(\vec E\) n’a qu’une direction. Seules exceptions : une charge ponctuelle, ou un point où \({\vec E=\vec0}\).</div><div><b>Dans le code</b>On divise par la norme de \(\vec E\) : chaque pas a la même longueur. Change la liste <b>charges</b> pour une autre carte.</div></aside>
+</section>
+
+<section data-title="6. Le segment">
+<div>
+<h2>6. Un segment uniformément chargé</h2>
+<p>Un segment de longueur \(2a\), de centre \(O\), porte la densité linéique \(\lambda\) uniforme. On cherche \(\vec E\) et \(V\) en \(M\), dans son <b>plan médiateur</b>, à la distance \(r\) de \(O\).</p>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 300" role="img" aria-label="Segment vertical de longueur 2a. Le morceau situé en P crée en M un petit champ dE. Le morceau symétrique compense la partie verticale : le champ total E est horizontal, vers l’extérieur"><path class="dash" d="M110 150H330"/><path class="ax" d="M110 58L330 150"/><path class="dash" d="M110 242L330 150"/><path class="w" style="stroke-width:6;stroke:#C43D3D" d="M110 30V270"/><path class="w" style="stroke-width:9" d="M110 51V65"/><path class="w" d="M226.0 150.0L226.1 146.6L226.2 143.1L226.5 139.7L226.9 136.3L227.4 132.9L228.0 129.5L228.8 126.2L229.6 122.9L230.6 119.6L231.6 116.3L232.8 113.1L234.1 109.9"/><text class="it" x="206" y="142" font-size="20" text-anchor="middle">α</text><path class="v" d="M330 150L407.497 182.408" style="stroke:#121E35;stroke-width:2"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(407.497 182.408) rotate(112.7)" style="stroke:#121E35;stroke-width:2"/><path class="v" d="M330 150L407.497 117.592" style="stroke:#121E35;stroke-width:2"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(407.497 117.592) rotate(67.3)" style="stroke:#121E35;stroke-width:2"/><path class="v" d="M330 150L484.993 150" style="stroke-width:4"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(484.993 150) rotate(90.0)" style="stroke-width:4"/><circle cx="330" cy="150" r="5" fill="#121E35"/><circle cx="110" cy="150" r="5" fill="#121E35"/><text class="it" x="94" y="36" font-size="20" text-anchor="end">+a</text><text class="it" x="94" y="278" font-size="20" text-anchor="end">−a</text><text class="it" x="94" y="158" font-size="20" text-anchor="end">O</text><text class="it" x="94" y="66" font-size="20" text-anchor="end">P</text><text class="it" x="326" y="184" font-size="20" text-anchor="middle">M</text><text class="it" x="226" y="180" font-size="20" text-anchor="middle">r</text><text class="it" x="130" y="34" font-size="20">λ</text><text class="it" x="415.4967096801853" y="202.4077149571684" font-size="20">dE</text><text class="it vt" x="494.9934193603706" y="158" font-size="20">E</text></svg></div>
+<ol><li><b>Symétries.</b> Le plan médiateur est \(\Pi^+\). Le plan qui contient le segment et \(M\) aussi. Donc \({\vec E=E(r)\,\vec e_r}\).</li><li><b>Un petit morceau</b> \({dq=\lambda\,dz}\) en \(P\) donne, selon \(\vec e_r\) :\[dE_r=\frac{\lambda\,dz}{4\pi\varepsilon_0\,PM^2}\cos\alpha\]</li><li><b>Une seule variable</b>, l’angle \(\alpha\). On a \({z=r\tan\alpha}\), donc \({dz=\dfrac{r\,d\alpha}{\cos^2\alpha}}\), et \({PM=\dfrac{r}{\cos\alpha}}\). Il reste :\[dE_r=\frac{\lambda}{4\pi\varepsilon_0r}\cos\alpha\,d\alpha\]</li><li><b>On somme</b> de \(-\alpha_0\) à \(+\alpha_0\), avec \({\sin\alpha_0=\dfrac{a}{\sqrt{a^2+r^2}}}\).</li></ol>
+<div class="co-key">\[\vec E=\frac{\lambda}{2\pi\varepsilon_0r}\,\frac{a}{\sqrt{a^2+r^2}}\,\vec e_r\]\[V=\frac{\lambda}{2\pi\varepsilon_0}\ln\frac{a+\sqrt{a^2+r^2}}{r}\]</div>
+<details><summary>Voir la démonstration pour V</summary><p>On ajoute les potentiels des petits morceaux, avec \({V=0}\) à l’infini. Les deux moitiés donnent la même chose :\[V=2\int_0^a\frac{\lambda\,dz}{4\pi\varepsilon_0\sqrt{r^2+z^2}}\]</p><p>Une primitive de \(\dfrac{1}{\sqrt{r^2+z^2}}\) est \({\ln\left(z+\sqrt{r^2+z^2}\right)}\). On prend la différence entre \(a\) et 0 : c’est le résultat annoncé.</p><p>Contrôle : \({-\dfrac{dV}{dr}}\) redonne bien \(E(r)\).</p></details>
+<p>Deux cas limites à connaître :</p>
+<ul><li><b>Très loin</b> (\({r\gg a}\)) : \({E\approx\dfrac{2a\lambda}{4\pi\varepsilon_0r^2}}\). C’est le champ d’une charge ponctuelle \({q=2a\lambda}\).</li><li><b>Très près</b> (\({r\ll a}\)) : \({E\approx\dfrac{\lambda}{2\pi\varepsilon_0r}}\). C’est le champ d’un <b>fil illimité</b>.</li></ul>
+<p>Quand \({r\to0}\), \(E\) tend vers l’infini. Le champ <b>n’est pas défini sur le segment</b>. C’est le prix du modèle linéique : un vrai fil a une épaisseur.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>N’additionne pas les normes \(dE\). Seule la composante selon \(\vec e_r\) reste, d’où le \(\cos\alpha\).</div><div><b>Au concours</b>Vérifie toujours les deux limites. Elles valent des points et détectent les erreurs.</div></aside>
+</section>
+
+<section data-title="7. Disque et plan">
+<div>
+<h2>7. Du disque au plan illimité</h2>
+<p>Un disque de rayon \(R\) porte la densité \(\sigma\) uniforme. \(M\) est sur son axe, à la cote \(z\). Tous les plans contenant l’axe sont \(\Pi^+\), donc \(\vec E\) est selon \(\vec e_z\).</p>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 275" role="img" aria-label="À gauche, un disque chargé et le point M sur son axe. À droite, le champ sur l’axe pour les rayons R et 4R, et pour le plan illimité : dans les trois cas il saute de la même hauteur en z = 0"><path class="ax" d="M130 190V34"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(130 32)"/><ellipse cx="130" cy="190" rx="104" ry="40" fill="#F9E3E3" stroke="#C43D3D" stroke-width="2.5"/><ellipse cx="130" cy="190" rx="66" ry="27" fill="none" stroke="#C43D3D" stroke-width="7" opacity=".55"/><path class="dash" d="M130 190V84"/><path class="w" d="M130 190H196"/><path class="ax" d="M196 190L130 96"/><path class="v" d="M130 96L130 48" style="stroke-width:4"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(130 48) rotate(0.0)" style="stroke-width:4"/><circle cx="130" cy="96" r="5" fill="#121E35"/><circle cx="130" cy="190" r="5" fill="#121E35"/><text class="it" x="112" y="104" font-size="20" text-anchor="end">M</text><text class="it vt" x="114" y="64" font-size="20" text-anchor="end">E</text><text class="it" x="140" y="42" font-size="20">z</text><text class="it" x="154" y="185" font-size="20" text-anchor="middle">r</text><text class="it" x="130" y="260" font-size="20" text-anchor="middle">σ<tspan font-style="normal" font-family="KaTeX_Main">, rayon </tspan>R</text><path class="ax" d="M284 140H590M440 256V24"/><text class="it" x="580" y="168" font-size="20">z</text><text class="it" x="450" y="34" font-size="20">E</text><path class="curve" style="stroke-width:3" d="M440.0 48.0L442.9 55.3L445.8 62.5L448.6 69.5L451.5 76.0L454.4 82.2L457.3 87.8L460.2 93.0L463.0 97.6L465.9 101.8L468.8 105.5L471.7 108.8L474.6 111.7L477.4 114.3L480.3 116.6L483.2 118.7L486.1 120.5L489.0 122.1L491.8 123.6L494.7 124.9L497.6 126.0L500.5 127.1L503.4 128.0L506.2 128.8L509.1 129.6L512.0 130.3L514.9 130.9L517.8 131.5L520.6 132.0L523.5 132.5L526.4 132.9L529.3 133.3L532.2 133.7L535.0 134.0L537.9 134.3L540.8 134.6L543.7 134.9L546.6 135.2L549.4 135.4L552.3 135.6L555.2 135.8L558.1 136.0L561.0 136.2L563.8 136.3L566.7 136.5L569.6 136.6L572.5 136.8L575.4 136.9L578.2 137.0L581.1 137.1"/><path class="curve" style="stroke-width:3" d="M440.0 232.0L437.1 224.7L434.2 217.5L431.4 210.5L428.5 204.0L425.6 197.8L422.7 192.2L419.8 187.0L417.0 182.4L414.1 178.2L411.2 174.5L408.3 171.2L405.4 168.3L402.6 165.7L399.7 163.4L396.8 161.3L393.9 159.5L391.0 157.9L388.2 156.4L385.3 155.1L382.4 154.0L379.5 152.9L376.6 152.0L373.8 151.2L370.9 150.4L368.0 149.7L365.1 149.1L362.2 148.5L359.4 148.0L356.5 147.5L353.6 147.1L350.7 146.7L347.8 146.3L345.0 146.0L342.1 145.7L339.2 145.4L336.3 145.1L333.4 144.8L330.6 144.6L327.7 144.4L324.8 144.2L321.9 144.0L319.0 143.8L316.2 143.7L313.3 143.5L310.4 143.4L307.5 143.2L304.6 143.1L301.8 143.0L298.9 142.9"/><path class="curve" style="stroke-width:3;stroke:#2451C6" d="M440.0 48.0L442.9 49.8L445.8 51.7L448.6 53.5L451.5 55.3L454.4 57.2L457.3 59.0L460.2 60.8L463.0 62.5L465.9 64.3L468.8 66.0L471.7 67.8L474.6 69.5L477.4 71.2L480.3 72.8L483.2 74.4L486.1 76.0L489.0 77.6L491.8 79.2L494.7 80.7L497.6 82.2L500.5 83.6L503.4 85.1L506.2 86.4L509.1 87.8L512.0 89.1L514.9 90.4L517.8 91.7L520.6 93.0L523.5 94.2L526.4 95.3L529.3 96.5L532.2 97.6L535.0 98.7L537.9 99.7L540.8 100.8L543.7 101.8L546.6 102.7L549.4 103.7L552.3 104.6L555.2 105.5L558.1 106.3L561.0 107.2L563.8 108.0L566.7 108.8L569.6 109.5L572.5 110.3L575.4 111.0L578.2 111.7L581.1 112.4"/><path class="curve" style="stroke-width:3;stroke:#2451C6" d="M440.0 232.0L437.1 230.2L434.2 228.3L431.4 226.5L428.5 224.7L425.6 222.8L422.7 221.0L419.8 219.2L417.0 217.5L414.1 215.7L411.2 214.0L408.3 212.2L405.4 210.5L402.6 208.8L399.7 207.2L396.8 205.6L393.9 204.0L391.0 202.4L388.2 200.8L385.3 199.3L382.4 197.8L379.5 196.4L376.6 194.9L373.8 193.6L370.9 192.2L368.0 190.9L365.1 189.6L362.2 188.3L359.4 187.0L356.5 185.8L353.6 184.7L350.7 183.5L347.8 182.4L345.0 181.3L342.1 180.3L339.2 179.2L336.3 178.2L333.4 177.3L330.6 176.3L327.7 175.4L324.8 174.5L321.9 173.7L319.0 172.8L316.2 172.0L313.3 171.2L310.4 170.5L307.5 169.7L304.6 169.0L301.8 168.3L298.9 167.6"/><path class="dash" style="stroke-width:2.4;stroke:#121E35" d="M440 48H588M292 232H440"/><text class="sm" x="536" y="40" text-anchor="middle">plan</text><text class="sm" x="544" y="90" text-anchor="middle">4R</text><text class="sm vt" x="460" y="131" text-anchor="middle">R</text></svg></div>
+<ol><li><b>Un anneau</b> de rayon \(r\) et de largeur \(dr\) porte \({dq=\sigma\,2\pi r\,dr}\).</li><li>Tous ses points sont à la même distance de \(M\), et sous le même angle, de cosinus \({\dfrac{z}{\sqrt{r^2+z^2}}}\). Donc :\[dE_z=\frac{\sigma\,2\pi r\,dr}{4\pi\varepsilon_0}\,\frac{z}{(r^2+z^2)^{3/2}}\]</li><li>On somme de 0 à \(R\). Une primitive de \(\dfrac{r}{(r^2+z^2)^{3/2}}\) est \({-\dfrac{1}{\sqrt{r^2+z^2}}}\).</li></ol>
+<div class="co-key">\[\vec E=\frac{\sigma}{2\varepsilon_0}\left(\frac{z}{|z|}-\frac{z}{\sqrt{z^2+R^2}}\right)\vec e_z\]</div>
+<p>\(\dfrac{z}{|z|}\) vaut \(+1\) au-dessus du disque, \(-1\) <span class="co-nowrap">au-dessous</span>.</p>
+<h3>Le plan illimité</h3>
+<p>Fais tendre \(R\) vers l’infini. Le second terme disparaît :</p>
+<div class="co-key">\[\vec E=+\frac{\sigma}{2\varepsilon_0}\,\vec e_z\ \text{ si }z&gt;0\]\[\vec E=-\frac{\sigma}{2\varepsilon_0}\,\vec e_z\ \text{ si }z&lt;0\]</div>
+<p>Le champ d’un plan est <b>uniforme</b> de chaque côté. Il ne dépend pas de la distance.</p>
+<h3>La discontinuité</h3>
+<p>Quand on traverse la surface, le champ <b>saute</b>. Pour le disque comme pour le plan :\[E_z(0^+)-E_z(0^-)=\frac{\sigma}{\varepsilon_0}\]</p>
+<p>Le champ n’a donc <b>pas de valeur sur la surface</b>. Encore une fois, c’est le modèle : dans une vraie couche, d’épaisseur non nulle, \(E\) passe très vite, mais sans saut, d’une valeur à l’autre (exercice 6).</p>
+<h3>Deux plans : le condensateur plan</h3>
+<p>Un plan porte \(+\sigma\), un autre, parallèle, \(-\sigma\). On superpose. À l’extérieur, les deux champs se compensent. Entre les plans, ils s’ajoutent :</p>
+<div class="co-key">\[E=\frac{\sigma}{\varepsilon_0}\]</div>
+<p>\(\vec E\) va du plan \(+\) vers le plan \(-\). Pour une distance \(e\), la tension est \({U=Ee}\). Avec des armatures de surface \(S\) et \({Q=\sigma S=CU}\), on trouve \({C=\dfrac{\varepsilon_0S}{e}}\).</p>
+</div>
+<aside><div><b>Ordre de grandeur</b>\({\sigma=1\ \mathrm{\mu C\cdot m^{-2}}}\) sur un plan donne \({E=5{,}6\times10^4\ \mathrm{V\cdot m^{-1}}}\). L’air devient conducteur vers \({3\times10^6}\) : on ne peut pas dépasser environ \({50\ \mathrm{\mu C\cdot m^{-2}}}\) sur un plan.</div><div><b>Quand prendre le plan ?</b>Un disque ressemble à un plan illimité si \({|z|\ll R}\).</div><div><b>Hors programme</b>Les relations de passage générales. Ici, tu lis seulement le saut sur des exemples.</div></aside>
+</section>
+
+<section data-title="8. Gauss">
+<div>
+<h2>8. Le théorème de Gauss</h2>
+<p>Le <b>flux</b> de \(\vec E\) à travers une petite surface est \({d\Phi=\vec E\cdot d\vec S}\). Le vecteur \(d\vec S\) est perpendiculaire à la surface et a pour norme son aire \(dS\). Sur une surface <b>fermée</b> \(\Sigma\), on l’oriente vers l’<b>extérieur</b>, et on fait la somme. On admet :</p>
+<div class="co-key">\[\iint_\Sigma\vec E\cdot d\vec S=\frac{Q_{\mathrm{int}}}{\varepsilon_0}\]</div>
+<p>\(Q_{\mathrm{int}}\) est la charge <b>à l’intérieur</b> de \(\Sigma\). Vérifions sur une charge \(q\), avec une sphère centrée dessus : \({\dfrac{q}{4\pi\varepsilon_0r^2}\times4\pi r^2=\dfrac{q}{\varepsilon_0}}\).</p>
+<p>Conséquence : dans un tube de champ sans charge, le flux se conserve. Là où le tube se resserre, le champ est plus fort.</p>
+<p>On choisit une surface \(\Sigma\) qui passe par \(M\) et qui rend le flux facile :</p>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 290" role="img" aria-label="Surfaces de Gauss. À gauche, un cylindre fermé de rayon r et de hauteur h autour d’un fil chargé : E sort par le côté. À droite, un cylindre traversé par un plan chargé : E sort par les deux bases"><path d="M80 80V215A70 26 0 0 0 220 215V80A70 26 0 0 0 80 80Z" fill="var(--tone-bg)"/><path class="dash" d="M80 215A70 26 0 0 1 220 215"/><path class="w" d="M80 80V215A70 26 0 0 0 220 215V80"/><ellipse cx="150" cy="80" rx="70" ry="26" class="w"/><path class="w" style="stroke-width:5;stroke:#C43D3D" d="M150 20V276"/><path class="ax" d="M150 80H220"/><path class="v" d="M220 150L276 150" style="stroke-width:3"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(276 150) rotate(90.0)" style="stroke-width:3"/><path class="v" d="M80 150L24 150" style="stroke-width:3"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(24 150) rotate(-90.0)" style="stroke-width:3"/><text class="it vt" x="252" y="138" font-size="20" text-anchor="middle">E</text><text class="it vt" x="48" y="138" font-size="20" text-anchor="middle">E</text><text class="it" x="188" y="76" font-size="20" text-anchor="middle">r</text><text class="it" x="134" y="36" font-size="20" text-anchor="end">λ</text><text class="it" x="232" y="206" font-size="20">h</text><path d="M340 170H530L580 120H390Z" fill="#F9E3E3" stroke="#C43D3D" stroke-width="2"/><path d="M420 82V145A40 11 0 0 0 500 145V82A40 11 0 0 0 420 82Z" fill="var(--tone-bg)" opacity=".9"/><path class="w" d="M420 82V145A40 11 0 0 0 500 145V82"/><ellipse cx="460" cy="82" rx="40" ry="11" class="w" style="fill:#fff"/><path class="dash" d="M420 145V170M500 145V170"/><path d="M420 171H500V208A40 11 0 0 1 420 208Z" fill="var(--tone-bg)"/><path class="w" d="M420 171V208A40 11 0 0 0 500 208V171"/><path class="v" d="M460 82L460 30" style="stroke-width:3"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(460 30) rotate(0.0)" style="stroke-width:3"/><path class="v" d="M460 220L460 272" style="stroke-width:3"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(460 272) rotate(180.0)" style="stroke-width:3"/><text class="it vt" x="474" y="50" font-size="20">E</text><text class="it vt" x="474" y="264" font-size="20">E</text><text class="it" x="512" y="90" font-size="20">S</text><text class="it" x="390" y="160" font-size="20">σ</text></svg></div>
+<h3>Le fil rectiligne illimité</h3>
+<p>\(r\) est la distance de \(M\) au fil.</p>
+<ol><li><b>Symétries.</b> Le plan contenant le fil et \(M\), et le plan perpendiculaire au fil en \(M\), sont \(\Pi^+\) : \(\vec E\) est selon \(\vec e_r\). Invariances par translation et par rotation : \({\vec E=E(r)\,\vec e_r}\).</li><li><b>Surface</b> : un cylindre fermé, de rayon \(r\) et de hauteur \(h\).</li><li><b>Flux</b> : nul à travers les bases, car \(\vec E\) leur est parallèle. Sur le côté : \({E(r)\,2\pi rh}\).</li><li><b>Charge</b> : \({Q_{\mathrm{int}}=\lambda h}\).</li></ol>
+<div class="co-key">\[\vec E=\frac{\lambda}{2\pi\varepsilon_0r}\,\vec e_r\]</div>
+<h3>Le cylindre illimité, de rayon R</h3>
+<p>Mêmes symétries, même surface, même flux. Seule la charge change :</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Charge et zone</th><th>Charge intérieure</th><th>Champ</th></tr></thead><tbody>
+<tr><td><b>En surface</b>, dedans (\({r&lt;R}\))</td><td>\({Q_{\mathrm{int}}=0}\)</td><td>\({E=0}\)</td></tr>
+<tr><td><b>En surface</b>, dehors (\({r&gt;R}\))</td><td>\({Q_{\mathrm{int}}=\sigma\,2\pi Rh}\)</td><td>\({E=\dfrac{\sigma R}{\varepsilon_0r}}\)</td></tr>
+<tr><td><b>En volume</b>, dedans</td><td>\({Q_{\mathrm{int}}=\rho\,\pi r^2h}\)</td><td>\({E=\dfrac{\rho r}{2\varepsilon_0}}\)</td></tr>
+<tr><td><b>En volume</b>, dehors</td><td>\({Q_{\mathrm{int}}=\rho\,\pi R^2h}\)</td><td>\({E=\dfrac{\rho R^2}{2\varepsilon_0r}}\)</td></tr>
+</tbody></table></div>
+<p>Dehors, c’est toujours le champ d’un fil placé sur l’axe, avec la même charge par mètre.</p>
+<h3>Le plan illimité</h3>
+<p>Tous les plans perpendiculaires au plan chargé et passant par \(M\) sont \(\Pi^+\), et on peut glisser selon \(x\) et \(y\) : \({\vec E=E(z)\,\vec e_z}\). Le plan chargé est lui aussi \(\Pi^+\), donc \({E(-z)=-E(z)}\).</p>
+<p>\(\Sigma\) est un cylindre de base \(S\), entre \(-z\) et \(+z\). Le flux sort par les deux bases :\[2E(z)S=\frac{\sigma S}{\varepsilon_0}\]</p>
+<p>On retrouve \({E=\dfrac{\sigma}{2\varepsilon_0}}\) pour \({z&gt;0}\), sans aucune intégrale.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Le théorème est toujours vrai, mais il ne donne \(E\) que si la symétrie est très forte. Pour un segment ou un disque, reviens à la somme.</div><div><b class="is-trap">Autre piège</b>\({Q_{\mathrm{int}}=0}\) donne un flux nul. Pour conclure \({\vec E=\vec0}\), il faut en plus la symétrie.</div><div><b>V à l’infini</b>Pour un fil ou un plan illimités, on ne peut pas choisir \({V=0}\) à l’infini. Choisis un autre point de référence.</div></aside>
+</section>
+
+<section data-title="9. Sphère et gravité">
+<div>
+<h2>9. La sphère, puis la gravitation</h2>
+<p>Une sphère de centre \(O\) et de rayon \(R\) porte la charge \(Q\), en surface ou en volume, de façon uniforme. On a vu que \({\vec E=E(r)\,\vec e_r}\). La surface \(\Sigma\) est une sphère de rayon \(r\). Partout, \(\vec E\) lui est perpendiculaire et a la même valeur :</p>
+<div class="co-key">\[4\pi r^2E(r)=\frac{Q_{\mathrm{int}}}{\varepsilon_0}\]</div>
+<ul><li><b>Dehors</b> (\({r&gt;R}\)) : \({Q_{\mathrm{int}}=Q}\) dans les deux cas.</li><li><b>Dedans, charge en surface</b> : \({Q_{\mathrm{int}}=0}\), donc \({\vec E=\vec0}\).</li><li><b>Dedans, charge en volume</b> : \({Q_{\mathrm{int}}=\frac43\pi r^3\rho}\), donc \({\vec E=\dfrac{\rho r}{3\varepsilon_0}\,\vec e_r}\).</li></ul>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 255" role="img" aria-label="Champ en fonction de r pour une sphère chargée. En surface : nul dedans, puis il saute en R et décroît en 1/r². En volume : il monte en ligne droite jusqu’à R, puis décroît en 1/r², sans saut"><path class="ax" d="M56 30V214H296"/><path class="dash" d="M134 214V68"/><text class="it" x="66" y="40" font-size="20">E</text><text class="it" x="284" y="240" font-size="20">r</text><text class="it" x="134" y="240" font-size="20" text-anchor="middle">R</text><path class="curve" d="M56.0 214.0L134.0 214.0"/><path class="curve" d="M134.0 68.0L137.9 81.6L141.8 93.3L145.7 103.6L149.6 112.6L153.5 120.6L157.4 127.6L161.3 133.9L165.2 139.5L169.1 144.6L173.0 149.1L176.9 153.2L180.8 157.0L184.7 160.4L188.6 163.5L192.5 166.3L196.4 168.9L200.3 171.3L204.2 173.6L208.1 175.6L212.0 177.5L215.9 179.3L219.8 180.9L223.7 182.4L227.6 183.8L231.5 185.2L235.4 186.4L239.3 187.6L243.2 188.7L247.1 189.7L251.0 190.6L254.9 191.5L258.8 192.4L262.7 193.2L266.6 194.0L270.5 194.7L274.4 195.4L278.3 196.0L282.2 196.6L286.1 197.2L290.0 197.8"/><text class="sm" x="224" y="70" text-anchor="middle">en surface</text><path class="ax" d="M340 30V214H580"/><path class="dash" d="M418 214V68"/><text class="it" x="350" y="40" font-size="20">E</text><text class="it" x="568" y="240" font-size="20">r</text><text class="it" x="418" y="240" font-size="20" text-anchor="middle">R</text><path class="curve" d="M340.0 214.0L418.0 68.0L418.0 68.0L421.9 81.6L425.8 93.3L429.7 103.6L433.6 112.6L437.5 120.6L441.4 127.6L445.3 133.9L449.2 139.5L453.1 144.6L457.0 149.1L460.9 153.2L464.8 157.0L468.7 160.4L472.6 163.5L476.5 166.3L480.4 168.9L484.3 171.3L488.2 173.6L492.1 175.6L496.0 177.5L499.9 179.3L503.8 180.9L507.7 182.4L511.6 183.8L515.5 185.2L519.4 186.4L523.3 187.6L527.2 188.7L531.1 189.7L535.0 190.6L538.9 191.5L542.8 192.4L546.7 193.2L550.6 194.0L554.5 194.7L558.4 195.4L562.3 196.0L566.2 196.6L570.1 197.2L574.0 197.8"/><text class="sm" x="508" y="70" text-anchor="middle">en volume</text></svg></div>
+<div class="co-key">\[\vec E=\frac{Q}{4\pi\varepsilon_0r^2}\,\vec e_r\ \text{ pour }r&gt;R\]</div>
+<p>Vue de l’extérieur, une distribution à symétrie sphérique est <b>équivalente à une charge ponctuelle</b> \(Q\) placée en \(O\). C’est vrai même si \(\rho\) dépend de \(r\) : le calcul est le même.</p>
+<p>Chargée en surface, la sphère montre encore le saut \(\dfrac{\sigma}{\varepsilon_0}\) en \({r=R}\). En volume, \(E\) est continu.</p>
+<h3>L’analogie avec la gravitation</h3>
+<p>Une masse \(m_1\) attire une masse \(m_2\) avec une force qui a la même forme que celle de Coulomb :\[\vec F=-G\,\frac{m_1m_2}{r^2}\,\vec e_r=m_2\,\vec{\mathcal G}\]</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Électrostatique</th><th>Gravitation</th></tr></thead><tbody>
+<tr><td>charge \(q\), de signe \(+\) ou \(-\)</td><td>masse \(m\), toujours positive</td></tr>
+<tr><td>champ \(\vec E\)</td><td>champ \(\vec{\mathcal G}\), en \({\mathrm{m\cdot s^{-2}}}\)</td></tr>
+<tr><td>\({\dfrac{1}{4\pi\varepsilon_0}}\)</td><td>\({-G}\), avec \({G=6{,}67\times10^{-11}}\) SI</td></tr>
+<tr><td>\({\dfrac{1}{\varepsilon_0}}\)</td><td>\({-4\pi G}\)</td></tr>
+</tbody></table></div>
+<p>On remplace, et on obtient le <b>théorème de Gauss pour la gravitation</b> :</p>
+<div class="co-key">\[\iint_\Sigma\vec{\mathcal G}\cdot d\vec S=-4\pi G\,M_{\mathrm{int}}\]</div>
+<p>Pour un astre de masse \(M\) à symétrie sphérique, \({4\pi r^2\mathcal G(r)=-4\pi GM}\) à l’extérieur. Donc :</p>
+<div class="co-key">\[\vec{\mathcal G}=-\frac{GM}{r^2}\,\vec e_r\]</div>
+<p>L’astre attire comme une <b>masse ponctuelle</b> \(M\) placée en son centre. Voilà pourquoi on traite les planètes comme des points.</p>
+</div>
+<aside><div><b>Le signe moins</b>Une charge positive a un champ qui sort. Une masse a un champ qui entre : la gravitation attire toujours.</div><div><b class="is-trap">Piège</b>L’équivalence est vraie seulement <b>dehors</b>. Dans une boule homogène, le champ est proportionnel à \(r\), et nul au centre.</div></aside>
+</section>
+
+<section data-title="10. L’énergie">
+<div>
+<h2>10. L’énergie d’une charge dans un champ</h2>
+<p>Une charge ponctuelle \(q\) est placée dans un champ <b>extérieur</b> \(\vec E\), de potentiel \(V\), créé par d’autres charges. Pour un petit déplacement, la force \({\vec F=q\vec E}\) travaille de :\[\delta W=q\,\vec E\cdot d\vec\ell=-q\,dV=-d(qV)\]</p>
+<p>En mécanique, l’énergie potentielle est définie par \({\delta W=-dE_p}\). On identifie, avec \({E_p=0}\) là où \({V=0}\) :</p>
+<div class="co-key">\[E_p=q\,V(M)\]</div>
+<h3>La force et le gradient</h3>
+<p>\(q\) est une constante. On multiplie \({\vec E=-\overrightarrow{\mathrm{grad}}\,V}\) par \(q\) :</p>
+<div class="co-key">\[\vec F=-\overrightarrow{\mathrm{grad}}\,E_p\]</div>
+<p>Une force est <b>conservative</b> si elle dérive ainsi d’une énergie potentielle. C’est la même idée qu’avec le travail en mécanique : le travail ne dépend pas du chemin suivi. Les deux définitions disent la même chose. La force électrostatique et le poids sont conservatifs.</p>
+<p>Si seule cette force travaille, l’énergie mécanique \({\frac12mv^2+qV}\) est constante. Un électron part du repos et gagne 1,0 kV de potentiel :\[\frac12mv^2=eU\]</p>
+<p>Alors \({v=\sqrt{\dfrac{2eU}{m}}=1{,}9\times10^7\ \mathrm{m\cdot s^{-1}}}\).</p>
+</div>
+<aside><div><b>L’électronvolt</b>\({1\ \mathrm{eV}=1{,}6\times10^{-19}\ \mathrm J}\) : l’énergie gagnée par un électron accéléré sous 1 V.</div><div><b class="is-trap">Piège</b>Une charge positive va vers les potentiels bas. Un électron va vers les potentiels <b>hauts</b>. Tous deux, partis du repos, vont vers les \(E_p\) basses.</div></aside>
+</section>
+
+<section data-title="La méthode">
+<div>
+<h2>La méthode pour calculer un champ</h2>
+<ol><li><b>Repère.</b> Choisis les coordonnées adaptées : cartésiennes, cylindriques ou sphériques.</li><li><b>Symétries.</b> Les plans \(\Pi^+\) et \(\Pi^-\) qui passent par \(M\) donnent la direction de \(\vec E\).</li><li><b>Invariances.</b> Elles donnent les variables.</li><li><b>Sphère, cylindre ou plan illimités ?</b> Gauss : surface, flux, charge intérieure (sépare dedans et dehors).</li><li><b>Sinon</b>, additionne les petits champs, projetés sur la bonne direction. Ou calcule \(V\), puis \({\vec E=-\overrightarrow{\mathrm{grad}}\,V}\).</li><li><b>Le potentiel.</b> Intègre \({E_r=-\dfrac{dV}{dr}}\). Ajuste la constante : référence, et continuité de \(V\) aux frontières.</li></ol>
+</div>
+<aside><div><b>Le contrôle</b>Très loin d’un objet de taille finie, \(E\) doit devenir \(\dfrac{Q}{4\pi\varepsilon_0r^2}\). Vérifie aussi le sens : \(\vec E\) fuit les charges positives.</div></aside>
+</section>
+
+</div>
+
+<div data-course-panel="summary">
+<div class="co-bar"><div><h2>La fiche</h2><p>Cache les formules, <span class="co-nowrap">dis-les</span> de tête, puis vérifie.</p></div><button type="button" class="in-button" data-course-hide>Tout cacher</button></div>
+<div class="co-rows">
+<div><div><b>Charge ponctuelle : champ</b><small>\({\frac{1}{4\pi\varepsilon_0}=9{,}0\times10^9}\) SI</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\vec E=\dfrac{q}{4\pi\varepsilon_0r^2}\,\vec e_r}\)</span></button></div>
+<div><div><b>Charge ponctuelle : potentiel</b><small>Nul à l’infini</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({V=\dfrac{q}{4\pi\varepsilon_0r}}\)</span></button></div>
+<div><div><b>Densités de charge</b><small>Couche d’épaisseur \(e\), fil de section \(s\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\sigma=\rho e\qquad\lambda=\rho s}\)</span></button></div>
+<div><div><b>Plans passant par M</b><small>Symétrie, puis antisymétrie</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\vec E\in\Pi^+\qquad\vec E\perp\Pi^-}\)</span></button></div>
+<div><div><b>Circulation, travail</b><small>Ne dépend pas du chemin</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\displaystyle\int_A^B\vec E\cdot d\vec\ell=V_A-V_B=\dfrac{W_{AB}}{q}}\)</span></button></div>
+<div><div><b>Champ et potentiel</b><small>Vers les \(V\) décroissants</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\vec E=-\overrightarrow{\mathrm{grad}}\,V}\)</span></button></div>
+<div><div><b>Segment \(2a\)</b><small>Plan médiateur, à la distance \(r\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({E=\dfrac{\lambda}{2\pi\varepsilon_0r}\,\dfrac{a}{\sqrt{a^2+r^2}}}\)</span></button></div>
+<div><div><b>Disque, sur l’axe</b><small>Pour \({z&gt;0}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({E=\dfrac{\sigma}{2\varepsilon_0}\left(1-\dfrac{z}{\sqrt{z^2+R^2}}\right)}\)</span></button></div>
+<div><div><b>Théorème de Gauss</b><small>\(d\vec S\) vers l’extérieur</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\displaystyle\iint_\Sigma\vec E\cdot d\vec S=\dfrac{Q_{\mathrm{int}}}{\varepsilon_0}}\)</span></button></div>
+<div><div><b>Plan illimité</b><small>Saut total \(\sigma/\varepsilon_0\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({E=\dfrac{\sigma}{2\varepsilon_0}}\)</span></button></div>
+<div><div><b>Fil illimité</b><small>Et cylindre, vu de dehors</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({E=\dfrac{\lambda}{2\pi\varepsilon_0r}}\)</span></button></div>
+<div><div><b>Dans une charge uniforme</b><small>Cylindre, puis boule</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({E=\dfrac{\rho r}{2\varepsilon_0}\qquad E=\dfrac{\rho r}{3\varepsilon_0}}\)</span></button></div>
+<div><div><b>Gauss pour la gravitation</b><small>Dehors : \({\mathcal G=-GM/r^2}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\displaystyle\iint_\Sigma\vec{\mathcal G}\cdot d\vec S=-4\pi GM_{\mathrm{int}}}\)</span></button></div>
+<div><div><b>Énergie potentielle, force</b><small>Charge \(q\) dans un champ extérieur</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({E_p=qV\qquad\vec F=-\overrightarrow{\mathrm{grad}}\,E_p}\)</span></button></div>
+</div>
+<p class="co-traps"><b>Les 3 pièges.</b> Les champs s’ajoutent comme des vecteurs, les potentiels comme des nombres. Le théorème de Gauss ne donne \(E\) que si la symétrie est très forte. Le champ n’est pas défini sur une ligne ou une surface chargée, où il diverge ou saute.</p>
+</div>
+
+<div data-course-panel="easy">
+<h2>Exercices faciles</h2><p class="co-muted">Cherche d’abord seul. Ouvre l’indice si tu bloques, puis la correction. Partout : \({\frac{1}{4\pi\varepsilon_0}=9{,}0\times10^9}\) SI et \({\varepsilon_0=8{,}85\times10^{-12}\ \mathrm{F\cdot m^{-1}}}\).</p>
+
+<article class="co-exo"><div><h3>1. Deux charges, deux symétries</h3>
+<p>Deux charges \({q=2{,}0\ \mathrm{nC}}\) sont placées en \(A\) (\({x=-3{,}0\ \mathrm{cm}}\)) et en \(B\) (\({x=+3{,}0\ \mathrm{cm}}\)) sur l’axe \(Ox\). Le point \(M\) est sur l’axe \(Oy\), en \({y=4{,}0\ \mathrm{cm}}\).</p>
+<ol><li>Quelle est la direction de \(\vec E(M)\) ? Justifie sans calcul.</li><li>Calcule \(\vec E(M)\) et \(V(M)\).</li><li>On remplace la charge en \(B\) par \(-q\). Quelle est la nouvelle direction de \(\vec E(M)\) ?</li><li>Calcule alors \(\vec E(M)\) et \(V(M)\).</li><li>Dans ce second cas, quel travail la force électrostatique <span class="co-nowrap">fournit-elle</span> si on amène une charge de l’infini en \(M\) ?</li></ol></div>
+<div><details><summary>Indice</summary><p>\({AM=BM=5{,}0\ \mathrm{cm}}\). Projette avec \({\cos=\frac45}\) ou \(\frac35\).</p></details>
+<details><summary>Correction</summary><ol><li>Le plan médiateur de \([AB]\) et le plan \(xOy\) sont des plans de symétrie passant par \(M\). \(\vec E\) est dans les deux, donc selon \(\vec e_y\).</li><li>Une charge seule donne \({E_1=\dfrac{q}{4\pi\varepsilon_0AM^2}=7{,}2\times10^3\ \mathrm{V\cdot m^{-1}}}\). Donc \({\vec E=2E_1\times\frac45\,\vec e_y}\), de norme \({1{,}2\times10^4\ \mathrm{V\cdot m^{-1}}}\). \({V=2\times\dfrac{q}{4\pi\varepsilon_0AM}=7{,}2\times10^2\ \mathrm V}\).</li><li>Le plan médiateur devient un plan d’antisymétrie : \(\vec E\) lui est perpendiculaire, donc selon \(\vec e_x\).</li><li>\({\vec E=2E_1\times\frac35\,\vec e_x}\), de norme \({8{,}6\times10^3\ \mathrm{V\cdot m^{-1}}}\), dirigé de \(+q\) vers \(-q\). \({V(M)=0}\), alors que \({\vec E\ne\vec0}\).</li><li>\({W=q_0\left(V(\infty)-V(M)\right)=0}\), pour toute charge \(q_0\) et quel que soit le chemin.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>2. Une boule plus chargée au centre</h3>
+<p>Une boule de rayon \({R=5{,}0\ \mathrm{cm}}\) a la densité \({\rho(r)=\rho_0\left(1-\dfrac rR\right)}\), avec \({\rho_0=3{,}0\ \mathrm{\mu C\cdot m^{-3}}}\).</p>
+<ol><li>Montre que sa charge totale est \({Q=\dfrac{\pi\rho_0R^3}{3}}\). Calcule-la.</li><li>Trouve \(E(r)\) dehors, puis dedans.</li><li>En quel point \(E\) <span class="co-nowrap">est-il</span> maximal ?</li><li>La même charge \(Q\) est maintenant étalée dans une fine couche, sous la surface, d’épaisseur \({e=0{,}10\ \mathrm{mm}}\). Calcule \(\rho\) dans la couche, puis la densité \(\sigma\) du modèle surfacique.</li></ol></div>
+<div><details><summary>Indice</summary><p>Une couche entre \(r\) et \({r+dr}\) porte \({\rho(r)\,4\pi r^2dr}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({Q=4\pi\rho_0\displaystyle\int_0^R\left(r^2-\frac{r^3}{R}\right)dr}\). L’intégrale vaut \({\dfrac{R^3}{3}-\dfrac{R^3}{4}=\dfrac{R^3}{12}}\), donc \({Q=\dfrac{\pi\rho_0R^3}{3}}\), soit \({3{,}9\times10^{-10}\ \mathrm C}\).</li><li>Symétrie sphérique, donc Gauss sur une sphère de rayon \(r\). Dehors : \({E=\dfrac{Q}{4\pi\varepsilon_0r^2}}\). Dedans, \({Q_{\mathrm{int}}=4\pi\rho_0\left(\dfrac{r^3}{3}-\dfrac{r^4}{4R}\right)}\), donc \({E=\dfrac{\rho_0}{\varepsilon_0}\left(\dfrac r3-\dfrac{r^2}{4R}\right)}\).</li><li>\({\dfrac{dE}{dr}=0}\) donne \({\dfrac13=\dfrac{r}{2R}}\), donc \({r=\dfrac{2R}{3}=3{,}3\ \mathrm{cm}}\). Dehors, \(E\) ne fait que décroître.</li><li>Le volume de la couche est environ \({4\pi R^2e}\). \({\rho=\dfrac{Q}{4\pi R^2e}=1{,}3\times10^{-4}\ \mathrm{C\cdot m^{-3}}}\), et \({\sigma=\rho e=1{,}3\times10^{-8}\ \mathrm{C\cdot m^{-2}}}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>3. Du potentiel au champ</h3>
+<p>Dans une région vide, \({V(x,y)=\alpha\,(x^2-y^2)}\), avec \({\alpha=50\ \mathrm{V\cdot m^{-2}}}\).</p>
+<ol><li>Calcule les composantes de \(\vec E\).</li><li>Calcule \(\vec E\) et sa norme au point \({x=2{,}0\ \mathrm{cm}}\), \({y=1{,}0\ \mathrm{cm}}\).</li><li>Quelle est l’équipotentielle \({V=0}\) ? Vérifie que \(\vec E\) lui est perpendiculaire au point \({x=y=1{,}0\ \mathrm{cm}}\).</li><li>Autre région, en coordonnées cylindriques : \({V(r)=K\ln\dfrac{r_0}{r}}\), avec \({K=60\ \mathrm V}\). Trouve \(\vec E\). On fournit : \({\overrightarrow{\mathrm{grad}}\,V=\dfrac{dV}{dr}\vec e_r}\) si \(V\) ne dépend que de \(r\).</li><li>Quelle distribution crée ce champ ? Donne sa densité.</li></ol></div>
+<div><details><summary>Indice</summary><p>Pour \(\dfrac{\partial V}{\partial x}\), \(y\) est une constante. Pour la fin, compare avec le champ d’un fil.</p></details>
+<details><summary>Correction</summary><ol><li>\({E_x=-\dfrac{\partial V}{\partial x}=-2\alpha x}\), \({E_y=-\dfrac{\partial V}{\partial y}=+2\alpha y}\), \({E_z=0}\).</li><li>\({E_x=-2{,}0}\) et \({E_y=+1{,}0\ \mathrm{V\cdot m^{-1}}}\), de norme \({\sqrt5=2{,}2\ \mathrm{V\cdot m^{-1}}}\).</li><li>\({x^2=y^2}\) : ce sont les deux plans \({y=x}\) et \({y=-x}\). En \({x=y=1{,}0\ \mathrm{cm}}\), \({\vec E=-\vec e_x+\vec e_y}\) (en \({\mathrm{V\cdot m^{-1}}}\)). Le plan \({y=x}\) contient \({\vec e_x+\vec e_y}\) et \(\vec e_z\). Les deux produits scalaires sont nuls.</li><li>\({V=K\ln r_0-K\ln r}\), donc \({\vec E=-\dfrac{dV}{dr}\vec e_r=\dfrac Kr\,\vec e_r}\).</li><li>C’est la forme \(\dfrac{\lambda}{2\pi\varepsilon_0r}\) : un fil illimité, avec \({\lambda=2\pi\varepsilon_0K=3{,}3\times10^{-9}\ \mathrm{C\cdot m^{-1}}}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>4. Une ligne à 400 kV</h3>
+<p>Au Maroc, les plus grandes lignes électriques sont à 400 kV. On étudie un câble seul, cylindrique et illimité, de rayon \({R=1{,}5\ \mathrm{cm}}\), chargé uniformément <b>en surface</b> (\(\lambda\) par mètre). L’air devient conducteur si \(E\) dépasse \({3{,}0\times10^6\ \mathrm{V\cdot m^{-1}}}\).</p>
+<ol><li>Trouve \(\vec E\) dehors, avec le théorème de Gauss.</li><li>Quelle est la valeur maximale de \(\lambda\) ? Et la densité \(\sigma\) correspondante ?</li><li>Calcule alors la tension entre la surface du câble et un point situé à 10 m de l’axe.</li><li>Sur une telle ligne, la tension entre un câble et le sol monte jusqu’à 327 kV. Pourquoi <span class="co-nowrap">utilise-t-on</span> des faisceaux de plusieurs câbles ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Le champ est le plus fort à la surface. Pour la tension, intègre \(E(r)\) entre \(R\) et 10 m.</p></details>
+<details><summary>Correction</summary><ol><li>\({\vec E=E(r)\,\vec e_r}\). Cylindre fermé de rayon \(r\) et de hauteur \(h\) : \({E(r)\,2\pi rh=\dfrac{\lambda h}{\varepsilon_0}}\), donc \({E=\dfrac{\lambda}{2\pi\varepsilon_0r}}\).</li><li>En \({r=R}\) : \({\lambda_{\max}=2\pi\varepsilon_0RE_{\max}}\), soit \({2{,}5\times10^{-6}\ \mathrm{C\cdot m^{-1}}}\). \({\sigma=\dfrac{\lambda}{2\pi R}=\varepsilon_0E_{\max}}\), soit \({2{,}7\times10^{-5}\ \mathrm{C\cdot m^{-2}}}\).</li><li>\({U=\displaystyle\int_R^d\frac{\lambda\,dr}{2\pi\varepsilon_0r}=RE_{\max}\ln\frac dR}\), avec \({d=10\ \mathrm m}\). Donc \({U=2{,}9\times10^5\ \mathrm V}\).</li><li>Dans ce modèle simple, un câble seul ne supporte que 290 kV environ. Au-delà, l’air s’ionise autour de lui et on perd de l’énergie. Plusieurs câbles côte à côte se partagent la charge : le champ à leur surface baisse.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>5. La pesanteur au sommet du Toubkal</h3>
+<p>La Terre est assimilée à une boule de masse \({M=5{,}97\times10^{24}\ \mathrm{kg}}\) et de rayon \({R=6{,}37\times10^6\ \mathrm m}\), à symétrie sphérique. \({G=6{,}67\times10^{-11}}\) SI. On néglige sa rotation et la masse de la montagne.</p>
+<ol><li>Énonce le théorème de Gauss pour la gravitation. <span class="co-nowrap">Déduis-en</span> le champ dehors.</li><li>Calcule sa norme \(g_0\) au niveau de la mer.</li><li>De quel pourcentage <span class="co-nowrap">baisse-t-elle</span> au sommet du Toubkal, à \({h=4167\ \mathrm m}\) ?</li><li>On suppose la Terre homogène. Trouve la norme du champ à la distance \({r&lt;R}\) du centre.</li><li>De quel pourcentage <span class="co-nowrap">baisse-t-elle</span> au fond d’un puits de même profondeur \(h\) ? Compare.</li></ol></div>
+<div><details><summary>Indice</summary><p>Pour \({h\ll R}\), \({(1+h/R)^{-2}\approx1-2h/R}\). Dans une boule homogène, la masse intérieure est proportionnelle à \(r^3\).</p></details>
+<details><summary>Correction</summary><ol><li>\({\displaystyle\iint_\Sigma\vec{\mathcal G}\cdot d\vec S=-4\pi GM_{\mathrm{int}}}\). Par symétrie, \({\vec{\mathcal G}=\mathcal G(r)\,\vec e_r}\). Sphère de rayon \({r&gt;R}\) : \({4\pi r^2\mathcal G=-4\pi GM}\), donc \({\vec{\mathcal G}=-\dfrac{GM}{r^2}\vec e_r}\).</li><li>\({g_0=\dfrac{GM}{R^2}=9{,}81\ \mathrm{m\cdot s^{-2}}}\).</li><li>\({\dfrac{\Delta g}{g_0}\approx-\dfrac{2h}{R}=-0{,}13}\) %. On trouve \({g=9{,}80\ \mathrm{m\cdot s^{-2}}}\).</li><li>\({M_{\mathrm{int}}=M\dfrac{r^3}{R^3}}\), donc \({4\pi r^2g=4\pi GM\dfrac{r^3}{R^3}}\) et \({g=g_0\dfrac rR}\).</li><li>\({\dfrac{g}{g_0}=1-\dfrac hR}\), soit \({-0{,}065}\) % : deux fois moins qu’en montant. La vraie Terre n’est pas homogène : son centre est plus dense.</li></ol></details></div></article>
+
+</div>
+
+<div data-course-panel="advanced">
+<h2>Exercices avancés</h2><p class="co-muted">Les mêmes idées, avec plus d’étapes. Ouvre l’indice si tu bloques, puis la correction. Partout : \({\frac{1}{4\pi\varepsilon_0}=9{,}0\times10^9}\) SI, \({\varepsilon_0=8{,}85\times10^{-12}\ \mathrm{F\cdot m^{-1}}}\) et \({e=1{,}6\times10^{-19}\ \mathrm C}\).</p>
+
+<article class="co-exo"><div><h3>6. Une couche chargée, et le saut disparaît</h3>
+<p>Une couche illimitée occupe \({-\dfrac a2\lt z\lt\dfrac a2}\). Elle porte la densité volumique uniforme \(\rho\). Application : \({a=2{,}0\ \mathrm{mm}}\) et \({\rho=5{,}0\times10^{-4}\ \mathrm{C\cdot m^{-3}}}\).</p>
+<ol><li>Avec les symétries, donne la direction de \(\vec E\), sa variable, et sa valeur en \({z=0}\).</li><li>Calcule \(\vec E(z)\) dans la couche, puis dehors. \(\vec E\) <span class="co-nowrap">est-il</span> continu ?</li><li>Calcule \(V(z)\) partout, avec \({V(0)=0}\).</li><li>On remplace la couche par un plan de densité \(\sigma\). Donne \(\sigma\), puis compare les deux champs.</li><li>Calcule \(\sigma\), le champ dehors, et la tension entre le centre et une face.</li></ol></div>
+<div><details><summary>Indice</summary><p>Prends un cylindre de base \(S\), entre 0 et \(z\) : le champ est nul sur la base placée en 0.</p></details>
+<details><summary>Correction</summary><ol><li>Tout plan contenant la droite passant par \(M\) et parallèle à \(Oz\) est \(\Pi^+\), et on peut glisser selon \(x\) et \(y\) : \({\vec E=E(z)\,\vec e_z}\). Le plan \({z=0}\) est aussi \(\Pi^+\) : \(\vec E\) y est à la fois dans le plan et selon \(\vec e_z\), donc \({\vec E=\vec0}\). De plus, \({E(-z)=-E(z)}\).</li><li>Pour \({0\le z\le\frac a2}\) : \({E(z)S=\dfrac{\rho Sz}{\varepsilon_0}}\), donc \({E=\dfrac{\rho z}{\varepsilon_0}}\). Pour \({z\ge\frac a2}\), la charge intérieure reste \({\rho S\frac a2}\) : \({E=\dfrac{\rho a}{2\varepsilon_0}}\). En \({z=\frac a2}\), les deux valeurs sont égales : \(\vec E\) est <b>continu</b>. Pour \({z\lt0}\), \(E\) change de signe.</li><li>\({\dfrac{dV}{dz}=-E}\). Dedans : \({V=-\dfrac{\rho z^2}{2\varepsilon_0}}\). Dehors, par continuité en \({|z|=\frac a2}\) : \({V=-\dfrac{\rho a}{2\varepsilon_0}\left(|z|-\dfrac a4\right)}\).</li><li>Même charge pour une surface \(S\) : \({\sigma=\rho a}\). Dehors, \({E=\dfrac{\sigma}{2\varepsilon_0}}\) dans les deux cas. Dedans, la couche fait passer \(E\) d’une valeur à l’autre sur l’épaisseur \(a\). Le plan le fait d’un coup.</li><li>\({\sigma=1{,}0\ \mathrm{\mu C\cdot m^{-2}}}\), \({E=5{,}6\times10^4\ \mathrm{V\cdot m^{-1}}}\), et \({V(0)-V\left(\frac a2\right)=\dfrac{\rho a^2}{8\varepsilon_0}=28\ \mathrm V}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>7. La perle et le plan percé</h3>
+<p>Un plan illimité de densité \({\sigma=1{,}0\ \mathrm{\mu C\cdot m^{-2}}}\) est percé d’un trou circulaire de centre \(O\) et de rayon \({R=10\ \mathrm{cm}}\). Une perle de masse \({m=1{,}0\ \mathrm{mg}}\) et de charge \(-q\), avec \({q=1{,}0\ \mathrm{nC}}\), glisse sans frottement sur un fil isolant tendu le long de l’axe horizontal \(Oz\) du trou.</p>
+<ol><li>Montre que, sur l’axe, \({\vec E=\dfrac{\sigma}{2\varepsilon_0}\,\dfrac{z}{\sqrt{z^2+R^2}}\,\vec e_z}\).</li><li>\(\vec E\) <span class="co-nowrap">saute-t-il</span> en \({z=0}\) ? Pourquoi ?</li><li>Trouve l’énergie potentielle \(E_p(z)\) de la perle, nulle en \(O\).</li><li>On lâche la perle, sans vitesse, en \({z=R}\). Calcule sa vitesse en \(O\).</li><li>On la lâche maintenant très près de \(O\). Montre qu’elle oscille, et calcule la période.</li></ol></div>
+<div><details><summary>Indice</summary><p>Plan percé + disque de même densité = plan entier. Pour la fin, \({z\ll R}\).</p></details>
+<details><summary>Correction</summary><ol><li>Superposition : \({\vec E_{\text{percé}}=\vec E_{\text{plan}}-\vec E_{\text{disque}}}\). Sur l’axe :\[\frac{\sigma}{2\varepsilon_0}\left[\frac{z}{|z|}-\left(\frac{z}{|z|}-\frac{z}{\sqrt{z^2+R^2}}\right)\right]\]Il reste le résultat demandé.</li><li>Non : \({E\to0}\) des deux côtés. Il n’y a pas de charge en \(O\), donc pas de saut.</li><li>\({F_z=-qE_z=-\dfrac{dE_p}{dz}}\), donc \({\dfrac{dE_p}{dz}=\dfrac{q\sigma}{2\varepsilon_0}\dfrac{z}{\sqrt{z^2+R^2}}}\). On intègre : \({E_p=\dfrac{q\sigma}{2\varepsilon_0}\left(\sqrt{z^2+R^2}-R\right)}\).</li><li>Le poids et la réaction du fil sont perpendiculaires au mouvement. L’énergie mécanique se conserve : \({\frac12mv^2=\dfrac{q\sigma R}{2\varepsilon_0}\left(\sqrt2-1\right)}\), donc \({v=2{,}2\ \mathrm{m\cdot s^{-1}}}\).</li><li>Si \({z\ll R}\), \({F_z\approx-\dfrac{q\sigma}{2\varepsilon_0R}\,z}\) : c’est la force d’un ressort de raideur \({k=\dfrac{q\sigma}{2\varepsilon_0R}=5{,}6\times10^{-4}\ \mathrm{N\cdot m^{-1}}}\). Donc \({T=2\pi\sqrt{\dfrac mk}=0{,}26\ \mathrm s}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>8. Sonder le noyau d’or</h3>
+<p>Un noyau d’or est une boule de rayon \({R=7{,}0\times10^{-15}\ \mathrm m}\), de charge \({Q=79e}\) répartie uniformément en volume. Il est fixe. On lance vers son centre une particule alpha, ponctuelle, de charge \(2e\), qui vient de très loin avec l’énergie cinétique \({E_c=5{,}5\ \mathrm{MeV}}\). On ne considère que la force électrostatique.</p>
+<ol><li>Trouve \(E(r)\) dehors et dedans, en fonction de \(Q\), \(R\) et \(r\).</li><li><span class="co-nowrap">Déduis-en</span> \(V(r)\) partout, nul à l’infini.</li><li>Calcule \(E\) et \(V\) à la surface du noyau.</li><li>À quelle distance minimale du centre la particule <span class="co-nowrap">arrive-t-elle</span> ? <span class="co-nowrap">Touche-t-elle</span> le noyau ?</li><li>Quelle énergie <span class="co-nowrap">faudrait-il</span> pour atteindre la surface ? Et le centre ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Dans la boule, \({Q_{\mathrm{int}}=Q\dfrac{r^3}{R^3}}\). Le potentiel est continu en \({r=R}\). Au plus près, la vitesse est nulle.</p></details>
+<details><summary>Correction</summary><ol><li>Gauss sur une sphère de rayon \(r\). Dehors : \({E=\dfrac{Q}{4\pi\varepsilon_0r^2}}\). Dedans : \({E=\dfrac{Qr}{4\pi\varepsilon_0R^3}}\).</li><li>\({\dfrac{dV}{dr}=-E}\). Dehors : \({V=\dfrac{Q}{4\pi\varepsilon_0r}}\). Dedans, \({V=C-\dfrac{Qr^2}{8\pi\varepsilon_0R^3}}\). La continuité en \(R\) donne \(C\) :\[V=\frac{Q}{8\pi\varepsilon_0R}\left(3-\frac{r^2}{R^2}\right)\]</li><li>\({E(R)=2{,}3\times10^{21}\ \mathrm{V\cdot m^{-1}}}\) et \({V(R)=1{,}6\times10^7\ \mathrm V}\), soit 16 millions de volts.</li><li>\({E_c+2eV}\) est constante. Au plus près : \({E_c=2e\,\dfrac{Q}{4\pi\varepsilon_0d}}\), donc \({d=\dfrac{2\times79\,e^2}{4\pi\varepsilon_0E_c}=4{,}1\times10^{-14}\ \mathrm m}\). C’est presque 6 fois \(R\) : elle repart sans toucher le noyau. L’expérience montre donc que le noyau est plus petit que \(d\).</li><li>Surface : \({2eV(R)=33\ \mathrm{MeV}}\). Centre : \({V(0)=\frac32V(R)}\), donc 49 MeV. En réalité, au contact, les forces nucléaires entrent aussi en jeu.</li></ol></details></div></article>
+
+</div>

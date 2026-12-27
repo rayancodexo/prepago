@@ -1,0 +1,268 @@
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<!-- Ondes électromagnétiques dans le vide. PSI, programme officiel de physique, partie 5.3.
+     Texte, formules en LaTeX entre \( \) ou \[ \], figures en SVG. Le reste est fait par /course.js. -->
+<div data-course-panel="course">
+<p data-course-lead>La radio, le Wi-Fi, la lumière du Soleil : c’est <b>la même onde</b>, à des fréquences différentes. Ici, tu la fais sortir des équations de Maxwell. Puis tu l’envoies sur un métal, et tu vois qu’elle le <b>pousse</b>.</p>
+
+<section data-title="1. L'équation">
+<div>
+<h2>1. Maxwell cache une onde</h2>
+<p>On se place dans le vide, loin des sources : ni charges, ni courants. Les équations de Maxwell deviennent :</p>
+<p>\[\mathrm{div}\,\vec E=0\qquad\mathrm{div}\,\vec B=0\]\[\overrightarrow{\mathrm{rot}}\,\vec E=-\frac{\partial\vec B}{\partial t}\]\[\overrightarrow{\mathrm{rot}}\,\vec B=\mu_0\varepsilon_0\,\frac{\partial\vec E}{\partial t}\]</p>
+<p>Un champ \(\vec B\) qui varie crée \(\vec E\). Un champ \(\vec E\) qui varie crée \(\vec B\). Les deux se relancent, et l’onde avance toute seule. Pour le prouver, on élimine \(\vec B\) :</p>
+<ol><li>On prend le rotationnel de <b>Maxwell-Faraday</b> :\[\overrightarrow{\mathrm{rot}}\,(\overrightarrow{\mathrm{rot}}\,\vec E)=-\frac{\partial}{\partial t}\,\overrightarrow{\mathrm{rot}}\,\vec B\]</li><li>À droite, <b>Maxwell-Ampère</b> donne \({-\mu_0\varepsilon_0\,\dfrac{\partial^2\vec E}{\partial t^2}}\).</li><li>À gauche, la formule fournie est \({\overrightarrow{\mathrm{grad}}\,(\mathrm{div}\,\vec E)-\Delta\vec E}\). Comme \({\mathrm{div}\,\vec E=0}\), il reste \({-\Delta\vec E}\).</li></ol>
+<div class="co-key">\[\Delta\vec E=\frac{1}{c^2}\,\frac{\partial^2\vec E}{\partial t^2}\]\[c=\frac{1}{\sqrt{\mu_0\varepsilon_0}}\]</div>
+<p>C’est l’équation de <b>d’Alembert</b>. Le même calcul, en partant de \({\overrightarrow{\mathrm{rot}}\,\vec B}\), donne la même équation pour \(\vec B\). Et \({c=3{,}00\times10^8\ \mathrm{m\cdot s^{-1}}}\) : la lumière est une onde électromagnétique.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Cette équation est fausse là où il y a des charges ou des courants. Écris toujours « dans le vide, sans charges ni courants ».</div><div><b>Rappel</b>En cartésiennes, \({\Delta\vec E}\) s’obtient composante par composante : \(\Delta E_x\), \(\Delta E_y\), \(\Delta E_z\).</div></aside>
+</section>
+
+<section data-title="2. La structure">
+<div>
+<h2>2. L’onde plane progressive et sa structure</h2>
+<p>Une onde est <b>plane</b> si, à chaque instant, les champs sont les mêmes en tout point d’un plan perpendiculaire à une direction fixe. Prenons cette direction selon \(x\). Si l’onde est aussi <b>progressive</b> vers les \(x\) croissants, elle ne dépend que de \({t-\dfrac xc}\).</p>
+<p>On note \(\vec u\) le vecteur unitaire du sens de propagation. Alors :</p>
+<div class="co-key">\[\vec B=\frac{\vec u\wedge\vec E}{c}\]</div>
+<ul><li>\(\vec E\) et \(\vec B\) sont <b>transverses</b> : perpendiculaires à \(\vec u\).</li><li>\(\vec E\) et \(\vec B\) sont perpendiculaires entre eux, et \({(\vec u,\vec E,\vec B)}\) est un trièdre <b>direct</b>.</li><li>Leurs normes vérifient \({E=cB}\) à chaque instant : ils sont <b>en phase</b>.</li></ul>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 262" role="img" aria-label="Onde plane progressive à un instant donné : E oscille dans le plan vertical, B dans le plan horizontal, en phase, et l’onde avance vers la droite"><path class="ax" d="M30 160H566"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(568 160) rotate(90)"/><path class="v" style="stroke-width:1.3" d="M83.3 160V110.0"/><path class="v" style="stroke:#2451C6;stroke-width:1.3" d="M83.3 160L60.3 191.0"/><path class="v" style="stroke-width:1.3" d="M106.7 160V73.4"/><path class="v" style="stroke:#2451C6;stroke-width:1.3" d="M106.7 160L66.8 213.7"/><path class="v" style="stroke-width:1.3" d="M130.0 160V60.0"/><path class="v" style="stroke:#2451C6;stroke-width:1.3" d="M130.0 160L84.0 222.0"/><path class="v" style="stroke-width:1.3" d="M153.3 160V73.4"/><path class="v" style="stroke:#2451C6;stroke-width:1.3" d="M153.3 160L113.5 213.7"/><path class="v" style="stroke-width:1.3" d="M176.7 160V110.0"/><path class="v" style="stroke:#2451C6;stroke-width:1.3" d="M176.7 160L153.7 191.0"/><path class="v" style="stroke-width:1.3" d="M223.3 160V210.0"/><path class="v" style="stroke:#2451C6;stroke-width:1.3" d="M223.3 160L246.3 129.0"/><path class="v" style="stroke-width:1.3" d="M246.7 160V246.6"/><path class="v" style="stroke:#2451C6;stroke-width:1.3" d="M246.7 160L286.5 106.3"/><path class="v" style="stroke-width:1.3" d="M270.0 160V260.0"/><path class="v" style="stroke:#2451C6;stroke-width:1.3" d="M270.0 160L316.0 98.0"/><path class="v" style="stroke-width:1.3" d="M293.3 160V246.6"/><path class="v" style="stroke:#2451C6;stroke-width:1.3" d="M293.3 160L333.2 106.3"/><path class="v" style="stroke-width:1.3" d="M316.7 160V210.0"/><path class="v" style="stroke:#2451C6;stroke-width:1.3" d="M316.7 160L339.7 129.0"/><path class="v" style="stroke-width:1.3" d="M363.3 160V110.0"/><path class="v" style="stroke:#2451C6;stroke-width:1.3" d="M363.3 160L340.3 191.0"/><path class="v" style="stroke-width:1.3" d="M386.7 160V73.4"/><path class="v" style="stroke:#2451C6;stroke-width:1.3" d="M386.7 160L346.8 213.7"/><path class="v" style="stroke-width:1.3" d="M410.0 160V60.0"/><path class="v" style="stroke:#2451C6;stroke-width:1.3" d="M410.0 160L364.0 222.0"/><path class="v" style="stroke-width:1.3" d="M433.3 160V73.4"/><path class="v" style="stroke:#2451C6;stroke-width:1.3" d="M433.3 160L393.5 213.7"/><path class="v" style="stroke-width:1.3" d="M456.7 160V110.0"/><path class="v" style="stroke:#2451C6;stroke-width:1.3" d="M456.7 160L433.7 191.0"/><path class="curve" style="stroke:#2451C6" d="M60.0 160.0L59.9 164.9L59.8 169.7L59.8 174.5L59.8 179.2L59.9 183.7L60.1 188.1L60.5 192.4L61.0 196.4L61.6 200.3L62.5 203.8L63.5 207.1L64.8 210.2L66.3 212.9L68.0 215.2L70.0 217.3L72.3 219.0L74.8 220.3L77.6 221.2L80.6 221.8L84.0 222.0L87.6 221.8L91.6 221.2L95.8 220.3L100.3 219.0L105.0 217.3L110.0 215.2L115.3 212.9L120.8 210.2L126.5 207.1L132.5 203.8L138.6 200.3L145.0 196.4L151.5 192.4L158.1 188.1L164.9 183.7L171.8 179.2L178.8 174.5L185.8 169.7L192.9 164.9L200.0 160.0L207.1 155.1L214.2 150.3L221.2 145.5L228.2 140.8L235.1 136.3L241.9 131.9L248.5 127.6L255.0 123.6L261.4 119.7L267.5 116.2L273.5 112.9L279.2 109.8L284.7 107.1L290.0 104.8L295.0 102.7L299.7 101.0L304.2 99.7L308.4 98.8L312.4 98.2L316.0 98.0L319.4 98.2L322.4 98.8L325.2 99.7L327.7 101.0L330.0 102.7L332.0 104.8L333.7 107.1L335.2 109.8L336.5 112.9L337.5 116.2L338.4 119.7L339.0 123.6L339.5 127.6L339.9 131.9L340.1 136.3L340.2 140.8L340.2 145.5L340.2 150.3L340.1 155.1L340.0 160.0L339.9 164.9L339.8 169.7L339.8 174.5L339.8 179.2L339.9 183.7L340.1 188.1L340.5 192.4L341.0 196.4L341.6 200.3L342.5 203.8L343.5 207.1L344.8 210.2L346.3 212.9L348.0 215.2L350.0 217.3L352.3 219.0L354.8 220.3L357.6 221.2L360.6 221.8L364.0 222.0L367.6 221.8L371.6 221.2L375.8 220.3L380.3 219.0L385.0 217.3L390.0 215.2L395.3 212.9L400.8 210.2L406.5 207.1L412.5 203.8L418.6 200.3L425.0 196.4L431.5 192.4L438.1 188.1L444.9 183.7L451.8 179.2L458.8 174.5L465.8 169.7L472.9 164.9L480.0 160.0"/><path class="curve" d="M60.0 160.0L63.5 152.2L67.0 144.4L70.5 136.7L74.0 129.1L77.5 121.7L81.0 114.6L84.5 107.8L88.0 101.2L91.5 95.1L95.0 89.3L98.5 84.0L102.0 79.1L105.5 74.7L109.0 70.9L112.5 67.6L116.0 64.9L119.5 62.8L123.0 61.2L126.5 60.3L130.0 60.0L133.5 60.3L137.0 61.2L140.5 62.8L144.0 64.9L147.5 67.6L151.0 70.9L154.5 74.7L158.0 79.1L161.5 84.0L165.0 89.3L168.5 95.1L172.0 101.2L175.5 107.8L179.0 114.6L182.5 121.7L186.0 129.1L189.5 136.7L193.0 144.4L196.5 152.2L200.0 160.0L203.5 167.8L207.0 175.6L210.5 183.3L214.0 190.9L217.5 198.3L221.0 205.4L224.5 212.2L228.0 218.8L231.5 224.9L235.0 230.7L238.5 236.0L242.0 240.9L245.5 245.3L249.0 249.1L252.5 252.4L256.0 255.1L259.5 257.2L263.0 258.8L266.5 259.7L270.0 260.0L273.5 259.7L277.0 258.8L280.5 257.2L284.0 255.1L287.5 252.4L291.0 249.1L294.5 245.3L298.0 240.9L301.5 236.0L305.0 230.7L308.5 224.9L312.0 218.8L315.5 212.2L319.0 205.4L322.5 198.3L326.0 190.9L329.5 183.3L333.0 175.6L336.5 167.8L340.0 160.0L343.5 152.2L347.0 144.4L350.5 136.7L354.0 129.1L357.5 121.7L361.0 114.6L364.5 107.8L368.0 101.2L371.5 95.1L375.0 89.3L378.5 84.0L382.0 79.1L385.5 74.7L389.0 70.9L392.5 67.6L396.0 64.9L399.5 62.8L403.0 61.2L406.5 60.3L410.0 60.0L413.5 60.3L417.0 61.2L420.5 62.8L424.0 64.9L427.5 67.6L431.0 70.9L434.5 74.7L438.0 79.1L441.5 84.0L445.0 89.3L448.5 95.1L452.0 101.2L455.5 107.8L459.0 114.6L462.5 121.7L466.0 129.1L469.5 136.7L473.0 144.4L476.5 152.2L480.0 160.0"/><text class="it vt" x="170" y="72" font-size="20" text-anchor="start">E</text><text class="it" x="50" y="240" font-size="20" text-anchor="start" style="fill:#2451C6">B</text><text class="it" x="556" y="196" font-size="20" text-anchor="start">x</text><path class="v" d="M500.0 120.0L556.0 120.0" style="stroke:#121E35;stroke-width:2.5"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(556.0 120.0) rotate(90.0)" style="stroke:#121E35;stroke-width:2.5"/><text class="it" x="520" y="104" font-size="20" text-anchor="start">c</text><path class="ax" d="M130 50V26M410 50V26"/><path class="v" d="M262.0 34.0L132.0 34.0" style="stroke:#66738C;stroke-width:1.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(132.0 34.0) rotate(-90.0)" style="stroke:#66738C;stroke-width:1.6"/><path class="v" d="M278.0 34.0L408.0 34.0" style="stroke:#66738C;stroke-width:1.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(408.0 34.0) rotate(90.0)" style="stroke:#66738C;stroke-width:1.6"/><text class="it" x="270" y="24" font-size="20" text-anchor="middle">λ</text></svg></div>
+<details><summary>Voir la démonstration</summary><p><b>Transverse.</b> Tout ne dépend que de \(x\) et \(t\). \({\mathrm{div}\,\vec E=0}\) donne \({\dfrac{\partial E_x}{\partial x}=0}\). Maxwell-Ampère projetée sur \(x\) donne \({\dfrac{\partial E_x}{\partial t}=0}\). Donc \(E_x\) est une constante. Ce n’est pas une onde : on la prend nulle. Même chose pour \(B_x\).</p><p><b>Lien entre les champs.</b> On prend \({\vec E=f\!\left(t-\dfrac xc\right)\vec e_y}\). Maxwell-Faraday sur \(z\) : \[\frac{\partial E_y}{\partial x}=-\frac{\partial B_z}{\partial t}\]</p><p>Or \({\dfrac{\partial E_y}{\partial x}=-\dfrac1c\,f'}\), donc \({\dfrac{\partial B_z}{\partial t}=\dfrac1c\,f'}\) et \({B_z=\dfrac{E_y}{c}}\), sans la constante. C’est bien \({\dfrac{\vec e_x\wedge\vec E}{c}}\). Un champ selon \(z\) se traite pareil, et on additionne.</p></details>
+</div>
+<aside><div><b class="is-trap">Piège</b>\({\vec B=\dfrac{\vec u\wedge\vec E}{c}}\) est vraie pour <b>une</b> onde plane progressive. Elle est fausse pour la somme de deux ondes de sens opposés.</div><div><b>Le contrôle</b>\({\vec E\wedge\vec B}\) doit pointer dans le sens de propagation.</div><div><b>Ordre de grandeur</b>\({E=1\ \mathrm{V\cdot m^{-1}}}\) donne \({B=3{,}3\ \mathrm{nT}}\). C’est minuscule à côté du champ terrestre (50 µT).</div></aside>
+</section>
+
+<section data-title="3. Monochromatique">
+<div>
+<h2>3. L’onde plane monochromatique</h2>
+<p>Une seule fréquence : c’est l’onde plane progressive <b>monochromatique</b> (OPPM), aussi appelée harmonique. Avec le <b>vecteur d’onde</b> \({\vec k=k\,\vec u}\) :</p>
+<div class="co-key">\[\vec E=\vec E_0\cos(\omega t-\vec k\cdot\vec r+\varphi)\]\[k=\frac\omega c=\frac{2\pi}{\lambda}\]\[\lambda=cT=\frac cf\]</div>
+<p>La relation \({k=\omega/c}\) vient de d’Alembert : on remplace, et il reste \({-k^2=-\omega^2/c^2}\). Toutes les fréquences vont à la vitesse \(c\) : le vide n’est <b>pas dispersif</b>.</p>
+<h3>En complexes</h3>
+<p>On écrit \({\underline{\vec E}=\underline{\vec E_0}\,e^{j(\omega t-\vec k\cdot\vec r)}}\). Les dérivées deviennent des produits :</p>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th>Opérateur</th><th>Il devient</th></tr></thead><tbody>
+<tr><td>\(\dfrac{\partial}{\partial t}\)</td><td>\({j\omega}\)</td></tr>
+<tr><td>\(\mathrm{div}\)</td><td>\({-j\vec k\,\cdot}\)</td></tr>
+<tr><td>\(\overrightarrow{\mathrm{rot}}\)</td><td>\({-j\vec k\,\wedge}\)</td></tr>
+<tr><td>\(\Delta\)</td><td>\({-k^2}\)</td></tr>
+</tbody></table></div>
+<p>Maxwell-Faraday donne \({-j\vec k\wedge\underline{\vec E}=-j\omega\,\underline{\vec B}}\). La structure se retrouve en une ligne :</p>
+<div class="co-key">\[\underline{\vec B}=\frac{\vec k\wedge\underline{\vec E}}{\omega}\]</div>
+</div>
+<aside><div><b>Un modèle idéal</b>Une OPPM remplit tout l’espace et dure toujours : elle n’existe pas vraiment. Mais une onde réelle est une somme d’OPPM.</div><div><b>Lire le sens</b>\({\omega t-kx}\) : vers les \(x\) croissants. \({\omega t+kx}\) : vers les \(x\) décroissants.</div><div><b class="is-trap">Piège</b>Le signe des opérateurs dépend de la convention. Avec \({e^{j(\omega t-kx)}}\), c’est \({-j\vec k}\).</div></aside>
+</section>
+
+<section data-title="4. Le spectre">
+<div>
+<h2>4. Le spectre : une onde, mille usages</h2>
+<p>Seule la fréquence change. Les limites entre les domaines sont des ordres de grandeur :</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Domaine</th><th>Longueur d’onde dans le vide</th><th>Une application</th></tr></thead><tbody>
+<tr><td><b>Ondes radio</b></td><td>plus de 1 m</td><td>Radio FM (3 m)</td></tr>
+<tr><td><b>Micro-ondes</b></td><td>1 mm à 1 m</td><td>Wi-Fi, téléphone, radar, four</td></tr>
+<tr><td><b>Infrarouge</b></td><td>0,8 µm à 1 mm</td><td>Télécommande, caméra thermique</td></tr>
+<tr><td><b>Visible</b></td><td>0,4 µm (violet) à 0,8 µm (rouge)</td><td>Éclairage, photo</td></tr>
+<tr><td><b>Ultraviolet</b></td><td>10 nm à 0,4 µm</td><td>Désinfection de l’eau</td></tr>
+<tr><td><b>Rayons X</b></td><td>10 pm à 10 nm</td><td>Radiographie</td></tr>
+<tr><td><b>Rayons gamma</b></td><td>moins de 10 pm</td><td>Traitement de tumeurs</td></tr>
+</tbody></table></div>
+<p>Pour changer de colonne : \({f=\dfrac c\lambda}\). Au milieu du visible, \({\lambda=0{,}5}\) µm donne \({f=6\times10^{14}\ \mathrm{Hz}}\).</p>
+</div>
+<aside><div><b>À retenir</b>Grande fréquence, petite longueur d’onde. Du rouge au violet, \(f\) augmente.</div><div><b>Repère</b>\({\lambda=1\ \mathrm m}\) correspond à \({f=300\ \mathrm{MHz}}\).</div></aside>
+</section>
+
+<section data-title="5. L'énergie">
+<div>
+<h2>5. L’énergie transportée</h2>
+<p>Le <b>vecteur de Poynting</b> \(\vec\Pi\) donne la puissance qui traverse une surface unité, en \({\mathrm{W\cdot m^{-2}}}\). Avec \({\vec B=\dfrac{\vec u\wedge\vec E}{c}}\), on trouve pour une onde plane progressive :</p>
+<div class="co-key">\[\vec\Pi=\frac{\vec E\wedge\vec B}{\mu_0}=\varepsilon_0c\,E^2\,\vec u\]</div>
+<p>L’énergie va dans le sens de l’onde. La densité d’énergie se partage en deux parts égales, électrique et magnétique, car \({\dfrac{B^2}{2\mu_0}=\dfrac{\varepsilon_0E^2}{2}}\) :</p>
+<p>\[u=\frac{\varepsilon_0E^2}{2}+\frac{B^2}{2\mu_0}=\varepsilon_0E^2\]</p>
+<p>Donc \({\vec\Pi=u\,c\,\vec u}\) : l’énergie avance à la vitesse \(c\). Un récepteur ne suit pas les oscillations de la lumière. Il mesure une moyenne dans le temps. Pour une OPPM polarisée rectilignement (partie 7), d’amplitude \(E_0\), la moyenne du cosinus carré vaut ½ :</p>
+<div class="co-key">\[\langle\Pi\rangle=\frac{\varepsilon_0c\,E_0^2}{2}\]</div>
+<p>La puissance moyenne reçue par une surface \(S\) face à l’onde est \({\mathcal P=\langle\Pi\rangle\,S}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>\(\vec\Pi\) est un <b>produit</b> de champs. Repasse en réels avant de multiplier.</div><div><b>Au concours</b>Certains sujets notent \(\vec R\) le vecteur de Poynting. Ne confonds pas \(u\), la densité d’énergie, et \(\vec u\), la direction.</div></aside>
+</section>
+
+<section data-title="6. Les photons">
+<div>
+<h2>6. Compter les photons</h2>
+<p>La lumière arrive par grains : les <b>photons</b>. Chacun porte l’énergie d’<b>Einstein-Planck</b>, avec \({h=6{,}63\times10^{-34}\ \mathrm{J\cdot s}}\) :</p>
+<div class="co-key">\[E_{\mathrm{ph}}=h\nu=\frac{hc}{\lambda}\]</div>
+<p>Pendant \(dt\), la surface \(S\) reçoit l’énergie \({\langle\Pi\rangle\,S\,dt}\). Elle reçoit aussi \(dN\) photons, donc l’énergie \({h\nu\,dN}\). Les deux comptes sont égaux :</p>
+<div class="co-key">\[\frac{dN}{dt}=\frac{\langle\Pi\rangle\,S}{h\nu}\]</div>
+<p>Par unité de surface, le flux de photons vaut \({\dfrac{\langle\Pi\rangle}{h\nu}}\), en \({\mathrm{m^{-2}\cdot s^{-1}}}\).</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Source</th><th>Puissance \(\langle\Pi\rangle\)</th><th>Flux de photons</th></tr></thead><tbody>
+<tr><td><b>Laser He-Ne</b>, 1 mW sur 1 mm², à 633 nm</td><td>\({1\times10^3\ \mathrm{W\cdot m^{-2}}}\)</td><td>\({3\times10^{21}\ \mathrm{m^{-2}\cdot s^{-1}}}\)</td></tr>
+<tr><td><b>Soleil</b>, au-dessus de l’atmosphère</td><td>\({1{,}4\times10^3\ \mathrm{W\cdot m^{-2}}}\)</td><td>\({3\times10^{21}\ \mathrm{m^{-2}\cdot s^{-1}}}\)</td></tr>
+<tr><td><b>Soleil</b>, au sol par ciel clair</td><td>\({1\times10^3\ \mathrm{W\cdot m^{-2}}}\)</td><td>\({3\times10^{21}\ \mathrm{m^{-2}\cdot s^{-1}}}\)</td></tr>
+</tbody></table></div>
+<p>Pour le Soleil, on a compté des photons de 500 nm. Ce sont des ordres de grandeur.</p>
+</div>
+<aside><div><b>Pourquoi on ne voit pas les grains</b>Même un petit laser de 1 mW envoie \(3\times10^{15}\) photons par seconde. Le flux paraît continu.</div><div><b>Danger</b>Un laser de 1 mW éclaire autant que le Soleil, et l’œil concentre tout en un point. Ne regarde jamais le faisceau.</div></aside>
+</section>
+
+<section data-title="7. Polarisation">
+<div>
+<h2>7. La polarisation et la loi de Malus</h2>
+<p>Place-toi en un point et regarde l’onde venir vers toi. La <b>polarisation</b> est la courbe que décrit la pointe de \(\vec E\) au cours du temps. Pour une OPPM selon \(x\) :\[E_y=E_{0y}\cos(\omega t-kx)\]\[E_z=E_{0z}\cos(\omega t-kx+\varphi)\]</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>État</th><th>Condition</th></tr></thead><tbody>
+<tr><td><b>Rectiligne</b> : un segment</td><td>\({\varphi=0}\) ou \(\pi\), ou une seule composante</td></tr>
+<tr><td><b>Circulaire</b> : un cercle</td><td>\({\varphi=\pm\dfrac\pi2}\) et \({E_{0y}=E_{0z}}\)</td></tr>
+<tr><td><b>Elliptique</b> : une ellipse</td><td>Tous les autres cas</td></tr>
+</tbody></table></div>
+<p>En polarisation <b>rectiligne</b>, \(\vec E\) garde une direction fixe. C’est le cas qui sert dans la suite.</p>
+<h3>La loi de Malus</h3>
+<p>Un <b>polariseur</b> idéal laisse passer la composante de \(\vec E\) parallèle à son axe, et arrête l’autre. On en met deux à la suite. Le second s’appelle l’<b>analyseur</b>. Leurs axes font un angle \(\theta\).</p>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 256" role="img" aria-label="À gauche, l’analyseur ne garde que la projection E0 cos θ du champ. À droite, l’éclairement transmis suit cosinus carré : nul à 90 degrés"><path class="dash" d="M150 240V24"/><path class="dash" d="M120.4 235.2L276.0 49.9"/><path class="v" d="M150.0 200.0L150.0 70.0" style="stroke:#2451C6;stroke-width:3"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(150.0 70.0) rotate(0.0)" style="stroke:#2451C6;stroke-width:3"/><path class="v" d="M150.0 200.0L214.0 123.7" style="stroke:var(--tone);stroke-width:3"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(214.0 123.7) rotate(40.0)" style="stroke:var(--tone);stroke-width:3"/><path class="dash" d="M150 70L214.0 123.7"/><path class="ax" d="M150.0 148.0L151.8 148.0L153.6 148.1L155.4 148.3L157.2 148.5L159.0 148.8L160.8 149.1L162.6 149.5L164.3 150.0L166.1 150.5L167.8 151.1L169.5 151.8L171.2 152.5L172.8 153.3L174.4 154.1L176.0 155.0L177.6 155.9L179.1 156.9L180.6 157.9L182.0 159.0L183.4 160.2"/><text class="it" x="164" y="136" font-size="20" text-anchor="start">θ</text><text class="it" x="140" y="100" font-size="20" text-anchor="end" style="fill:#2451C6">E<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">0</tspan></text><text class="it vt" x="226.01250394579353" y="145.7128684516495" font-size="20" text-anchor="start">E<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">0</tspan><tspan dy="-5" font-style="normal" font-family="KaTeX_Main">cos</tspan>θ</text><text class="sm" x="140" y="34" text-anchor="end" font-weight="700">polariseur</text><text class="sm" x="290" y="46" text-anchor="middle" font-weight="700">analyseur</text><path class="ax" d="M372 36V216H588"/><path class="curve" d="M372.0 66.0L373.7 66.1L375.3 66.4L377.0 66.9L378.7 67.6L380.3 68.6L382.0 69.7L383.7 71.0L385.3 72.5L387.0 74.2L388.7 76.0L390.3 78.1L392.0 80.3L393.7 82.7L395.3 85.3L397.0 88.0L398.7 90.8L400.3 93.8L402.0 96.9L403.7 100.2L405.3 103.5L407.0 107.0L408.7 110.5L410.3 114.1L412.0 117.8L413.7 121.6L415.3 125.4L417.0 129.3L418.7 133.2L420.3 137.1L422.0 141.0L423.7 144.9L425.3 148.8L427.0 152.7L428.7 156.6L430.3 160.4L432.0 164.2L433.7 167.9L435.3 171.5L437.0 175.0L438.7 178.5L440.3 181.8L442.0 185.1L443.7 188.2L445.3 191.2L447.0 194.0L448.7 196.7L450.3 199.3L452.0 201.7L453.7 203.9L455.3 206.0L457.0 207.8L458.7 209.5L460.3 211.0L462.0 212.3L463.7 213.4L465.3 214.4L467.0 215.1L468.7 215.6L470.3 215.9L472.0 216.0L473.7 215.9L475.3 215.6L477.0 215.1L478.7 214.4L480.3 213.4L482.0 212.3L483.7 211.0L485.3 209.5L487.0 207.8L488.7 206.0L490.3 203.9L492.0 201.7L493.7 199.3L495.3 196.7L497.0 194.0L498.7 191.2L500.3 188.2L502.0 185.1L503.7 181.8L505.3 178.5L507.0 175.0L508.7 171.5L510.3 167.9L512.0 164.2L513.7 160.4L515.3 156.6L517.0 152.7L518.7 148.8L520.3 144.9L522.0 141.0L523.7 137.1L525.3 133.2L527.0 129.3L528.7 125.4L530.3 121.6L532.0 117.8L533.7 114.1L535.3 110.5L537.0 107.0L538.7 103.5L540.3 100.2L542.0 96.9L543.7 93.8L545.3 90.8L547.0 88.0L548.7 85.3L550.3 82.7L552.0 80.3L553.7 78.1L555.3 76.0L557.0 74.2L558.7 72.5L560.3 71.0L562.0 69.7L563.7 68.6L565.3 67.6L567.0 66.9L568.7 66.4L570.3 66.1L572.0 66.0"/><text class="it" x="384" y="46" font-size="20" text-anchor="start">I</text><text class="it" x="588" y="206" font-size="20" text-anchor="start">θ</text><text class="sm" x="372.0" y="242" text-anchor="middle" font-weight="700">0°</text><text class="sm" x="472.0" y="242" text-anchor="middle" font-weight="700">90°</text><text class="sm" x="572.0" y="242" text-anchor="middle" font-weight="700">180°</text><path class="dash" d="M372 66H572"/><text class="it" x="366" y="74" font-size="20" text-anchor="end">I<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">0</tspan></text></svg></div>
+<p>Il arrive un champ d’amplitude \(E_0\). Il sort sa projection \({E_0\cos\theta}\). L’éclairement \(I\), proportionnel au carré de l’amplitude, suit donc :</p>
+<div class="co-key">\[I=I_0\cos^2\theta\]</div>
+<p>\(I_0\) est l’éclairement <b>juste avant l’analyseur</b>. À \({\theta=90^\circ}\), rien ne passe : les polariseurs sont <b>croisés</b>.</p>
+</div>
+<aside><div><b>Lumière naturelle</b>La direction de \(\vec E\) y change au hasard, très vite. La moyenne de \({\cos^2\theta}\) vaut ½ : un polariseur idéal en laisse passer la moitié.</div><div><b class="is-trap">Piège</b>Malus s’applique à une lumière <b>déjà polarisée rectilignement</b>.</div><div><b>En TP</b>Une <b>lame à retard</b> ajoute un déphasage entre deux directions perpendiculaires. Une demi-onde (\(\pi\)) tourne une polarisation rectiligne. Une <span class="co-nowrap">quart d’onde</span> (\(\pi/2\)) peut la rendre circulaire.</div></aside>
+</section>
+
+<section data-title="8. Le miroir">
+<div>
+<h2>8. L’onde arrive sur un métal parfait</h2>
+<p>Le vide occupe \({x&lt;0}\). Un <b>conducteur parfait</b> occupe \({x&gt;0}\) : les champs de l’onde y sont nuls. L’onde arrive perpendiculairement à la surface :\[\vec E_i=E_0\cos(\omega t-kx)\,\vec e_y\]\[\vec B_i=\frac{E_0}{c}\cos(\omega t-kx)\,\vec e_z\]</p>
+<h3>Pourquoi une onde réfléchie ?</h3>
+<p>La composante <b>tangentielle</b> de \(\vec E\) est continue. Dans le métal, elle est nulle. Juste devant, en \({x=0}\), le champ total doit donc être nul. L’onde incidente seule ne le peut pas : il existe une autre onde, qui repart. Pour annuler \({E_0\cos(\omega t)}\) à <b>chaque instant</b>, il lui faut la même pulsation, la même direction et l’amplitude opposée :</p>
+<div class="co-key">\[\vec E_r=-E_0\cos(\omega t+kx)\,\vec e_y\]\[\vec B_r=+\frac{E_0}{c}\cos(\omega t+kx)\,\vec e_z\]</div>
+<p>Pour \(\vec B_r\), on utilise la structure avec \({\vec u=-\vec e_x}\) : deux signes moins, donc un plus.</p>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 262" role="img" aria-label="Onde incidente vers la droite avec E vers le haut, onde réfléchie vers la gauche avec E vers le bas. B pointe vers le lecteur dans les deux cas"><rect x="430" y="20" width="150" height="200" fill="#D5DCE7"/><path class="w" d="M430 20V220"/><text class="sm" x="505" y="100" text-anchor="middle" font-weight="700">métal</text><text class="sm" x="505" y="130" text-anchor="middle" font-weight="700">parfait</text><path class="v" d="M80.0 122.0L142.0 122.0" style="stroke:#121E35;stroke-width:2.5"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(142.0 122.0) rotate(90.0)" style="stroke:#121E35;stroke-width:2.5"/><path class="v" d="M80.0 122.0L80.0 56.0" style="stroke:var(--tone);stroke-width:3"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(80.0 56.0) rotate(0.0)" style="stroke:var(--tone);stroke-width:3"/><circle cx="80" cy="122" r="9" style="fill:#fff;stroke:#2451C6;stroke-width:2.5"/><circle cx="80" cy="122" r="3" style="fill:#2451C6"/><text class="it vt" x="68" y="78" font-size="20" text-anchor="end">E<tspan font-size="70%" dy="5">i</tspan></text><text class="it" x="66" y="156" font-size="20" text-anchor="end" style="fill:#2451C6">B<tspan font-size="70%" dy="5">i</tspan></text><path class="v" d="M320.0 122.0L258.0 122.0" style="stroke:#121E35;stroke-width:2.5"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(258.0 122.0) rotate(-90.0)" style="stroke:#121E35;stroke-width:2.5"/><path class="v" d="M320.0 122.0L320.0 188.0" style="stroke:var(--tone);stroke-width:3"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(320.0 188.0) rotate(180.0)" style="stroke:var(--tone);stroke-width:3"/><circle cx="320" cy="122" r="9" style="fill:#fff;stroke:#2451C6;stroke-width:2.5"/><circle cx="320" cy="122" r="3" style="fill:#2451C6"/><text class="it vt" x="334" y="188" font-size="20" text-anchor="start">E<tspan font-size="70%" dy="5">r</tspan></text><text class="it" x="334" y="108" font-size="20" text-anchor="start" style="fill:#2451C6">B<tspan font-size="70%" dy="5">r</tspan></text><text class="sm" x="112" y="30" text-anchor="middle" font-weight="700">incidente</text><text class="sm" x="300" y="30" text-anchor="middle" font-weight="700">réfléchie</text><path class="ax" d="M30 220H590"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(592 220) rotate(90)"/><text class="it" x="584" y="250" font-size="20" text-anchor="middle">x</text><text class="it" x="430" y="250" font-size="20" text-anchor="middle"><tspan font-style="normal" font-family="KaTeX_Main">0</tspan></text></svg></div>
+<h3>Le courant de surface</h3>
+<p>En \({x=0}\), les deux champs magnétiques s’ajoutent : \({\vec B(0^-)=\dfrac{2E_0}{c}\cos(\omega t)\,\vec e_z}\). Dans le métal, \({\vec B=\vec0}\). Ce saut demande un courant en surface. La relation de passage, du vide (1) vers le métal (2), s’écrit \({\vec B_2-\vec B_1=\mu_0\,\vec\jmath_s\wedge\vec n_{12}}\) avec \({\vec n_{12}=\vec e_x}\) :</p>
+<div class="co-key">\[\vec\jmath_s=\frac{2E_0}{\mu_0c}\cos(\omega t)\,\vec e_y\]</div>
+<p>Ce courant crée l’onde réfléchie. Et comme \(\vec E\) n’a pas de composante normale, il n’y a pas de charge en surface.</p>
+<h3>Le coefficient de réflexion</h3>
+<p>C’est le rapport des puissances moyennes. Ici, les amplitudes sont égales :</p>
+<div class="co-key">\[R=\frac{\langle\Pi_r\rangle}{\langle\Pi_i\rangle}=\frac{E_0^2}{E_0^2}=1\]</div>
+<p>Tout repart : un conducteur parfait est un miroir parfait.</p>
+<details><summary>Vérifier le signe du courant</summary><p>\({\vec B_2-\vec B_1=-\dfrac{2E_0}{c}\cos(\omega t)\,\vec e_z}\). On cherche \({\vec\jmath_s=j_s\,\vec e_y}\). Or \({\vec e_y\wedge\vec e_x=-\vec e_z}\), donc \({\mu_0\,\vec\jmath_s\wedge\vec e_x=-\mu_0j_s\,\vec e_z}\).</p><p>On identifie : \({j_s=\dfrac{2E_0}{\mu_0c}\cos(\omega t)}\), avec le signe plus.</p></details>
+</div>
+<aside><div><b>À retenir</b>\(\vec E\) se retourne, \(\vec B\) ne se retourne pas. Sinon, le trièdre ne serait plus direct.</div><div><b class="is-trap">Piège</b>En amplitude, le coefficient pour \(\vec E\) est \({-1}\). En puissance, il vaut \(+1\).</div><div><b>Le modèle</b>Il est bon si l’épaisseur de peau est très petite devant \(\lambda\). C’est vrai pour un métal en micro-ondes.</div></aside>
+</section>
+
+<section data-title="9. Onde stationnaire">
+<div>
+<h2>9. Devant le miroir, l’onde ne voyage plus</h2>
+<p>On additionne les deux ondes, avec \({\cos a-\cos b=-2\sin\dfrac{a+b}{2}\sin\dfrac{a-b}{2}}\) et la formule de \({\cos a+\cos b}\) :</p>
+<div class="co-key">\[\vec E=2E_0\sin(kx)\sin(\omega t)\,\vec e_y\]\[\vec B=\frac{2E_0}{c}\cos(kx)\cos(\omega t)\,\vec e_z\]</div>
+<p>Le temps et l’espace sont séparés : c’est une onde <b>stationnaire</b>. Fais passer le temps :</p>
+<div class="co-fig co-lab" data-lab="emVideMiroir">
+<div class="co-row"><label for="coEmVide"><b>Bouge le temps :</b></label><output for="coEmVide"></output></div>
+<div class="co-row"><input id="coEmVide" type="range" min="0" max="16" step="1" value="3"></div>
+<div><svg data-plot="field" viewBox="0 0 420 300" role="img" aria-label="Champs E et cB devant le métal à l’instant choisi. Les points noirs sont les nœuds de E"></svg><p>Les champs devant le métal. Points noirs : nœuds de \(\vec E\)</p></div>
+<div><svg data-plot="energy" viewBox="0 0 300 300" role="img" aria-label="Part électrique et part magnétique de l’énergie au cours d’une période"></svg><p>L’énergie : part électrique en violet, magnétique en bleu</p></div>
+<div class="co-row is-picks"><button type="button" data-q="0">t = 0</button><button type="button" data-q="2">T/8</button><button type="button" data-q="4">T/4</button></div>
+</div>
+<ul><li><b>Nœuds de \(\vec E\)</b> : \({x=-n\,\dfrac\lambda2}\), avec \(n\) entier. Le premier est sur le métal.</li><li><b>Nœuds de \(\vec B\)</b> : au milieu, à \({\dfrac\lambda4}\) du métal, puis tous les \({\dfrac\lambda2}\).</li><li>\(\vec E\) et \(\vec B\) sont décalés d’un quart de période : quand l’un est maximal, l’autre est nul partout.</li></ul>
+<p>\(\vec\Pi\) contient \({\sin(\omega t)\cos(\omega t)=\dfrac{\sin(2\omega t)}{2}}\), de moyenne nulle :</p>
+<div class="co-key">\[\langle\vec\Pi\rangle=\vec0\]</div>
+<p>L’onde réfléchie rapporte autant d’énergie que l’onde incidente en amène.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Ici, \({E=cB}\) est <b>faux</b>. Ce n’est pas une onde progressive.</div><div><b>Mesurer \(\lambda\)</b>Deux nœuds voisins sont distants de \(\lambda/2\), pas de \(\lambda\).</div><div><b>L’énergie</b>Entre deux nœuds voisins de \(\vec E\), l’énergie passe de la forme électrique à la forme magnétique, puis revient.</div></aside>
+</section>
+
+<section data-title="10. La pression">
+<div>
+<h2>10. La lumière pousse</h2>
+<p>Le courant de surface baigne dans le champ magnétique de l’onde. Il subit donc une <b>force de Laplace</b>. Sur une surface \(dS\) :</p>
+<div class="co-key">\[d\vec F=\frac12\,\vec\jmath_s\wedge\vec B(0^-)\,dS\]</div>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 230" role="img" aria-label="Le courant de surface vers le haut et le champ B vers le lecteur donnent une force dirigée vers le métal"><rect x="330" y="20" width="230" height="190" fill="#D5DCE7"/><path class="w" d="M330 20V210"/><text class="sm" x="470" y="190" text-anchor="middle" font-weight="700">métal</text><circle cx="262" cy="62" r="9" style="fill:#fff;stroke:#2451C6;stroke-width:2.5"/><circle cx="262" cy="62" r="3" style="fill:#2451C6"/><circle cx="262" cy="168" r="9" style="fill:#fff;stroke:#2451C6;stroke-width:2.5"/><circle cx="262" cy="168" r="3" style="fill:#2451C6"/><path class="v" d="M330.0 150.0L330.0 62.0" style="stroke:var(--tone);stroke-width:3"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(330.0 62.0) rotate(0.0)" style="stroke:var(--tone);stroke-width:3"/><text class="it vt" x="318" y="56" font-size="20" text-anchor="end">j<tspan font-size="70%" dy="5">s</tspan></text><text class="it" x="244" y="70" font-size="20" text-anchor="end" style="fill:#2451C6">B</text><path class="v" d="M330.0 112.0L440.0 112.0" style="stroke:#121E35;stroke-width:4"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(440.0 112.0) rotate(90.0)" style="stroke:#121E35;stroke-width:4"/><text class="it" x="452" y="118" font-size="20" text-anchor="start">dF</text><path class="v" d="M50.0 96.0L140.0 96.0" style="stroke:#121E35;stroke-width:2.5"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(140.0 96.0) rotate(90.0)" style="stroke:#121E35;stroke-width:2.5"/><path class="v" d="M140.0 140.0L50.0 140.0" style="stroke:#121E35;stroke-width:2.5"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(50.0 140.0) rotate(-90.0)" style="stroke:#121E35;stroke-width:2.5"/><text class="sm" x="100" y="80" text-anchor="middle" font-weight="700">incidente</text><text class="sm" x="100" y="170" text-anchor="middle" font-weight="700">réfléchie</text></svg></div>
+<p>Pourquoi ½ ? Dans la fine couche où circule le courant, \(\vec B\) passe de \({\vec B(0^-)}\) à zéro. En moyenne, le courant ne voit que la moitié du champ. On remplace :\[d\vec F=\frac{2E_0^2}{\mu_0c^2}\cos^2(\omega t)\,dS\,\vec e_x=2\varepsilon_0E_0^2\cos^2(\omega t)\,dS\,\vec e_x\]</p>
+<p>La force est perpendiculaire à la surface et va vers le métal : c’est une pression. Sa moyenne est la <b>pression de radiation</b> :</p>
+<div class="co-key">\[p=\varepsilon_0E_0^2=\frac{2\langle\Pi_i\rangle}{c}\]</div>
+<p>Le Soleil, au-dessus de l’atmosphère, appuie sur un miroir avec \({9\times10^{-6}\ \mathrm{Pa}}\). C’est dix milliards de fois moins que l’air. Mais dans l’espace, cela suffit à pousser une voile.</p>
+<details><summary>D’où vient le ½, avec un calcul</summary><p>Dans la couche, le courant volumique \({\vec\jmath=j\,\vec e_y}\) vérifie Maxwell-Ampère (le courant de déplacement est négligeable dans un très bon conducteur) : \({\mu_0j=-\dfrac{\partial B}{\partial x}}\).</p><p>La force par unité de surface est la somme des \({jB\,dx}\) :\[\int jB\,dx=-\frac{1}{\mu_0}\int\frac{\partial B}{\partial x}\,B\,dx=\frac{B(0^-)^2}{2\mu_0}\]</p><p>Et \({j_s=\dfrac{B(0^-)}{\mu_0}}\), donc c’est \({\dfrac12\,j_s\,B(0^-)}\).</p></details>
+</div>
+<aside><div><b class="is-trap">Piège</b>Le champ à utiliser est le champ <b>total</b> en \({0^-}\), soit \({2E_0/c}\), pas celui de l’onde incidente seule.</div><div><b>L’unité</b>\({\mathrm{W\cdot m^{-2}}}\) divisé par \({\mathrm{m\cdot s^{-1}}}\) donne \({\mathrm{J\cdot m^{-3}}}\), c’est-à-dire des pascals.</div></aside>
+</section>
+
+<section data-title="La méthode">
+<div>
+<h2>La méthode pour une onde dans le vide</h2>
+<ol><li><b>Lis l’onde.</b> Direction de \(\vec E\) : la polarisation. Signe devant \(kx\) : le sens, donc \(\vec u\).</li><li><b>Une seule onde progressive ?</b> Écris \({\vec B=\dfrac{\vec u\wedge\vec E}{c}}\). Sinon, fais-le pour chaque onde, puis additionne.</li><li><b>Un métal parfait ?</b> Écris \({\vec E_{\mathrm{tan}}=\vec0}\) à la surface. <span class="co-nowrap">Déduis-en</span> \(\vec E_r\), puis \(\vec B_r\).</li><li><b>Le courant ?</b> Relation de passage sur le champ \(\vec B\) <b>total</b>.</li><li><b>L’énergie ?</b> Repasse en réels, calcule \(\vec\Pi\), puis sa moyenne. Pour les photons, divise par \(h\nu\).</li><li><b>La force ?</b> Laplace sur \(\vec\jmath_s\), avec le ½, puis la moyenne.</li></ol>
+</div>
+<aside><div><b>Le contrôle</b>Une onde réfléchie doit transporter son énergie loin du métal : vérifie le sens de \({\vec E_r\wedge\vec B_r}\).</div></aside>
+</section>
+
+</div>
+
+<div data-course-panel="summary">
+<div class="co-bar"><div><h2>La fiche</h2><p>Cache les formules, <span class="co-nowrap">dis-les</span> de tête, puis vérifie.</p></div><button type="button" class="in-button" data-course-hide>Tout cacher</button></div>
+<div class="co-rows">
+<div><div><b>Équation de d’Alembert</b><small>Vide, sans charges ni courants</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\Delta\vec E=\dfrac{1}{c^2}\,\dfrac{\partial^2\vec E}{\partial t^2}}\)</span></button></div>
+<div><div><b>Vitesse de la lumière</b><small>\({3{,}00\times10^8\ \mathrm{m\cdot s^{-1}}}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({c=\dfrac{1}{\sqrt{\mu_0\varepsilon_0}}}\)</span></button></div>
+<div><div><b>Structure</b><small>Onde plane progressive</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\vec B=\dfrac{\vec u\wedge\vec E}{c}}\)</span></button></div>
+<div><div><b>Onde monochromatique</b><small>Relation de dispersion</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({k=\dfrac\omega c=\dfrac{2\pi}{\lambda}}\)</span></button></div>
+<div><div><b>Vecteur de Poynting</b><small>Onde plane progressive</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\vec\Pi=\varepsilon_0c\,E^2\,\vec u}\)</span></button></div>
+<div><div><b>Puissance moyenne</b><small>Par unité de surface</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\langle\Pi\rangle=\dfrac{\varepsilon_0c\,E_0^2}{2}}\)</span></button></div>
+<div><div><b>Énergie d’un photon</b><small>Einstein-Planck</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({E_{\mathrm{ph}}=h\nu=\dfrac{hc}{\lambda}}\)</span></button></div>
+<div><div><b>Photons par seconde</b><small>Sur une surface \(S\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\dfrac{dN}{dt}=\dfrac{\langle\Pi\rangle\,S}{h\nu}}\)</span></button></div>
+<div><div><b>Loi de Malus</b><small>Lumière polarisée rectilignement</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({I=I_0\cos^2\theta}\)</span></button></div>
+<div><div><b>Champ réfléchi</b><small>Métal parfait en \({x=0}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\vec E_r=-E_0\cos(\omega t+kx)\,\vec e_y}\)</span></button></div>
+<div><div><b>Courant de surface</b><small>Même direction que \(\vec E_i\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\vec\jmath_s=\dfrac{2E_0}{\mu_0c}\cos(\omega t)\,\vec e_y}\)</span></button></div>
+<div><div><b>Coefficient de réflexion</b><small>En puissance</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({R=1}\)</span></button></div>
+<div><div><b>Onde stationnaire</b><small>Nœuds tous les \(\lambda/2\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\vec E=2E_0\sin(kx)\sin(\omega t)\,\vec e_y}\)</span></button></div>
+<div><div><b>Pression de radiation</b><small>Conducteur parfait</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({p=\varepsilon_0E_0^2=\dfrac{2\langle\Pi_i\rangle}{c}}\)</span></button></div>
+</div>
+<p class="co-traps"><b>Les 3 pièges.</b> La relation \({E=cB}\) est fausse pour une onde stationnaire. Dans la loi de Malus, \(I_0\) est l’éclairement juste avant l’analyseur. Dans la force de Laplace, il faut le ½ et le champ \(\vec B\) total.</p>
+</div>
+
+<div data-course-panel="easy">
+<h2>Exercices faciles</h2><p class="co-muted">Cherche d’abord seul. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>1. Lire une onde Wi-Fi</h3>
+<p>Loin de la borne, l’onde est presque plane : \({\vec E=E_0\cos(\omega t-kz)\,\vec e_x}\), avec \({f=2{,}4\ \mathrm{GHz}}\) et \({E_0=3{,}0\ \mathrm{V\cdot m^{-1}}}\). On donne \({\varepsilon_0=8{,}85\times10^{-12}\ \mathrm{F\cdot m^{-1}}}\).</p>
+<ol><li>Donne le sens de propagation et la polarisation.</li><li>Calcule \(\lambda\) et \(k\). Quel est le domaine ?</li><li>Écris \(\vec B\). Calcule son amplitude.</li><li>Calcule la puissance moyenne par unité de surface.</li></ol></div>
+<div><details><summary>Indice</summary><p>Ici, \({\vec u=\vec e_z}\), et \({\vec e_z\wedge\vec e_x=\vec e_y}\).</p></details>
+<details><summary>Correction</summary><ol><li>Vers les \(z\) croissants. Polarisation rectiligne selon \(\vec e_x\).</li><li>\({\lambda=\dfrac cf=12{,}5\ \mathrm{cm}}\) et \({k=\dfrac{2\pi}{\lambda}=50\ \mathrm{rad\cdot m^{-1}}}\). Ce sont des micro-ondes.</li><li>\({\vec B=\dfrac{E_0}{c}\cos(\omega t-kz)\,\vec e_y}\), avec \({\dfrac{E_0}{c}=1{,}0\times10^{-8}\ \mathrm T}\).</li><li>\({\langle\Pi\rangle=\dfrac{\varepsilon_0cE_0^2}{2}=1{,}2\times10^{-2}\ \mathrm{W\cdot m^{-2}}}\), soit 12 mW par m².</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>2. Le laser du lycée</h3>
+<p>Un laser He-Ne émet \({\mathcal P=1{,}0\ \mathrm{mW}}\) à \({\lambda=633\ \mathrm{nm}}\). Le faisceau est un cylindre de diamètre 1,0 mm. On le suppose uniforme et polarisé rectilignement.</p>
+<ol><li>Calcule \(\langle\Pi\rangle\). Compare au Soleil au sol, \({1{,}0\ \mathrm{kW\cdot m^{-2}}}\).</li><li><span class="co-nowrap">Déduis-en</span> les amplitudes \(E_0\) et \(B_0\).</li><li>Calcule l’énergie d’un photon.</li><li>Combien de photons <span class="co-nowrap">sortent-ils</span> par seconde ?</li></ol></div>
+<div><details><summary>Indice</summary><p>La section vaut \({\pi d^2/4}\). Pour \(E_0\), inverse la formule de \(\langle\Pi\rangle\).</p></details>
+<details><summary>Correction</summary><ol><li>\({S=7{,}9\times10^{-7}\ \mathrm{m^2}}\), donc \({\langle\Pi\rangle=\dfrac{\mathcal P}{S}=1{,}3\ \mathrm{kW\cdot m^{-2}}}\) : un peu plus que le Soleil.</li><li>\({E_0=\sqrt{\dfrac{2\langle\Pi\rangle}{\varepsilon_0c}}=9{,}8\times10^2\ \mathrm{V\cdot m^{-1}}}\) et \({B_0=\dfrac{E_0}{c}=3{,}3}\) µT.</li><li>\({\dfrac{hc}{\lambda}=3{,}1\times10^{-19}\ \mathrm J}\), environ 2 eV.</li><li>\({\dfrac{dN}{dt}=\dfrac{\mathcal P}{h\nu}=3{,}2\times10^{15}\ \mathrm{s^{-1}}}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>3. Du Soleil à Mars</h3>
+<p>Au-dessus de l’atmosphère terrestre, le Soleil donne \({\langle\Pi\rangle=1{,}36\ \mathrm{kW\cdot m^{-2}}}\). La Terre est à \({D=1{,}50\times10^{11}\ \mathrm m}\) du Soleil, Mars à \({D'=2{,}28\times10^{11}\ \mathrm m}\). Le Soleil rayonne de la même façon dans toutes les directions.</p>
+<ol><li>Calcule la puissance totale rayonnée par le Soleil.</li><li>Calcule \(\langle\Pi\rangle\) près de Mars.</li><li>Un panneau de \({2{,}0\ \mathrm{m^2}}\) fait face au Soleil près de la Terre. Combien de photons <span class="co-nowrap">reçoit-il</span> par seconde, si on les compte tous à 500 nm ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Le vide n’absorbe rien. Toute la puissance traverse chaque sphère centrée sur le Soleil.</p></details>
+<details><summary>Correction</summary><ol><li>\({\mathcal P=4\pi D^2\,\langle\Pi\rangle=3{,}8\times10^{26}\ \mathrm W}\).</li><li>\({\langle\Pi'\rangle=\langle\Pi\rangle\left(\dfrac{D}{D'}\right)^2=5{,}9\times10^2\ \mathrm{W\cdot m^{-2}}}\), moins de la moitié.</li><li>Un photon : \({h\nu=\dfrac{hc}{\lambda}=4{,}0\times10^{-19}\ \mathrm J}\). Donc \({\dfrac{dN}{dt}=\dfrac{1360\times2{,}0}{4{,}0\times10^{-19}}=6{,}8\times10^{21}\ \mathrm{s^{-1}}}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>4. Le troisième polariseur</h3>
+<p>Une lumière d’éclairement \(I_0\) est polarisée rectilignement, selon l’axe d’un premier polariseur idéal. Un deuxième polariseur est croisé avec le premier.</p>
+<ol><li>Quel éclairement <span class="co-nowrap">sort-il</span> ?</li><li>Entre les deux, on glisse un troisième polariseur. Son axe fait l’angle \(\theta\) avec le premier. Exprime l’éclairement de sortie.</li><li>Pour quel \(\theta\) <span class="co-nowrap">est-il</span> maximal ? Combien <span class="co-nowrap">vaut-il</span> alors ?</li><li>Que <span class="co-nowrap">vaut-il</span> pour \({\theta=30^\circ}\) ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Applique Malus deux fois. Le deuxième angle est \({90^\circ-\theta}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({\cos^2 90^\circ=0}\) : rien ne sort.</li><li>Après celui du milieu : \({I_0\cos^2\theta}\), polarisé selon son axe. Après le dernier : \[I=I_0\cos^2\theta\,\sin^2\theta=\frac{I_0}{4}\sin^2(2\theta)\]</li><li>\({\theta=45^\circ}\), et \({I=\dfrac{I_0}{4}}\). Un filtre de plus, et la lumière revient !</li><li>\({\sin^2 60^\circ=\dfrac34}\), donc \({I=\dfrac{3I_0}{16}=0{,}19\,I_0}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>5. Mesurer une longueur d’onde avec une plaque</h3>
+<p>Un émetteur de micro-ondes éclaire une plaque métallique, en incidence normale. Une petite sonde mesure la moyenne de \(E^2\) devant la plaque. Entre le premier minimum, sur la plaque, et le onzième, il y a 14,2 cm.</p>
+<ol><li>Pourquoi <span class="co-nowrap">trouve-t-on</span> des minimums réguliers ?</li><li>Calcule \(\lambda\) et \(f\).</li><li>À quelle distance de la plaque <span class="co-nowrap">faut-il</span> mettre la sonde pour le premier maximum ?</li><li>Que <span class="co-nowrap">mesurerait-on</span> sans la plaque ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Onze minimums, cela fait dix intervalles de \(\lambda/2\).</p></details>
+<details><summary>Correction</summary><ol><li>L’onde réfléchie se superpose à l’onde incidente. L’onde est stationnaire : \(\langle E^2\rangle\) varie comme \(\sin^2(kx)\).</li><li>\({10\,\dfrac\lambda2=14{,}2\ \mathrm{cm}}\), donc \({\lambda=2{,}84\ \mathrm{cm}}\) et \({f=\dfrac c\lambda=10{,}6\ \mathrm{GHz}}\).</li><li>Au premier ventre de \(\vec E\) : \({\dfrac\lambda4=7{,}1\ \mathrm{mm}}\).</li><li>L’onde serait progressive : la même valeur partout, sans minimum.</li></ol></details></div></article>
+
+</div>
+
+<div data-course-panel="advanced">
+<h2>Exercices avancés</h2><p class="co-muted">Les mêmes idées, avec plus d’étapes. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>6. La réflexion, en complexes</h3>
+<p>Un conducteur parfait occupe \({z&gt;0}\). Il reçoit \({\underline{\vec E_i}=E_0\,e^{j(\omega t-kz)}\,\vec e_x}\), avec \(E_0\) réel et \({E_0=100\ \mathrm{V\cdot m^{-1}}}\). On donne \({\mu_0=4\pi\times10^{-7}\ \mathrm{H\cdot m^{-1}}}\) et \({\varepsilon_0=8{,}85\times10^{-12}\ \mathrm{F\cdot m^{-1}}}\).</p>
+<ol><li>Cherche l’onde réfléchie sous la forme \({\underline{\vec E_r}=\underline r\,E_0\,e^{j(\omega t+kz)}\,\vec e_x}\). Trouve \(\underline r\) et le coefficient \(R\) en puissance.</li><li>Exprime \(\underline{\vec B_i}\) et \(\underline{\vec B_r}\).</li><li>Exprime le champ \(\vec E\) total réel. Progressive ou stationnaire ?</li><li>Trouve le courant surfacique \(\vec\jmath_s\). Calcule son amplitude.</li><li>Calcule la pression de radiation moyenne.</li></ol></div>
+<div><details><summary>Indice</summary><p>\({e^{-jkz}-e^{jkz}=-2j\sin(kz)}\). Pour le courant, \({\vec n_{12}=\vec e_z}\).</p></details>
+<details><summary>Correction</summary><ol><li>\(\vec E\) tangentiel est nul en \({z=0}\) : \({1+\underline r=0}\), donc \({\underline r=-1}\) et \({R=|\underline r|^2=1}\).</li><li>\({\underline{\vec B_i}=\dfrac{E_0}{c}e^{j(\omega t-kz)}\,\vec e_y}\). Pour l’autre, \({\vec u=-\vec e_z}\) : \({\underline{\vec B_r}=\dfrac{E_0}{c}e^{j(\omega t+kz)}\,\vec e_y}\).</li><li>\({\underline{\vec E}=-2jE_0\sin(kz)\,e^{j\omega t}\,\vec e_x}\), donc \({\vec E=2E_0\sin(kz)\sin(\omega t)\,\vec e_x}\). Elle est stationnaire.</li><li>\({\vec B(0^-)=\dfrac{2E_0}{c}\cos(\omega t)\,\vec e_y}\). On écrit \({-\vec B(0^-)=\mu_0\,\vec\jmath_s\wedge\vec e_z}\), et \({\vec e_x\wedge\vec e_z=-\vec e_y}\). Donc \({\vec\jmath_s=\dfrac{2E_0}{\mu_0c}\cos(\omega t)\,\vec e_x}\), d’amplitude \({0{,}53\ \mathrm{A\cdot m^{-1}}}\).</li><li>\({p=\left\langle\dfrac12\,j_sB\right\rangle=\varepsilon_0E_0^2=8{,}9\times10^{-8}\ \mathrm{Pa}}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>7. Une voile poussée par le Soleil</h3>
+<p>Une sonde de masse \({m=310\ \mathrm{kg}}\) porte une voile de surface \({S=196\ \mathrm{m^2}}\), face au Soleil. La voile est un conducteur parfait. À la distance \({D=1{,}50\times10^{11}\ \mathrm m}\), \({\langle\Pi\rangle=1{,}36\ \mathrm{kW\cdot m^{-2}}}\). Le Soleil y attire tout objet avec l’accélération \({g_S=5{,}9\times10^{-3}\ \mathrm{m\cdot s^{-2}}}\).</p>
+<ol><li>Pour une onde d’amplitude \(E_0\), établis la pression de radiation à partir de la force de Laplace.</li><li><span class="co-nowrap">Exprime-la</span> avec \(\langle\Pi\rangle\). Calcule la force sur la voile.</li><li>Calcule l’accélération due à la lumière. Quelle vitesse <span class="co-nowrap">donne-t-elle</span> en un an, si elle reste constante ?</li><li>Compare cette force à l’attraction du Soleil. Le rapport <span class="co-nowrap">dépend-il</span> de \(D\) ?</li><li>Quelle masse par unité de surface <span class="co-nowrap">faudrait-il</span> pour que les deux se compensent ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Les deux forces varient comme \(1/D^2\). Un an vaut \({3{,}16\times10^7\ \mathrm s}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({j_s=\dfrac{2E_0}{\mu_0c}\cos(\omega t)}\) et \({B(0^-)=\dfrac{2E_0}{c}\cos(\omega t)}\). Donc \(\dfrac{dF}{dS}=\dfrac12j_sB=2\varepsilon_0E_0^2\cos^2(\omega t)\), de moyenne \({p=\varepsilon_0E_0^2}\).</li><li>\({p=\dfrac{2\langle\Pi\rangle}{c}=9{,}1\times10^{-6}\ \mathrm{Pa}}\) et \({F=pS=1{,}8\times10^{-3}\ \mathrm N}\).</li><li>\({a=\dfrac Fm=5{,}7\times10^{-6}\ \mathrm{m\cdot s^{-2}}}\). En un an : \({1{,}8\times10^2\ \mathrm{m\cdot s^{-1}}}\), sans carburant.</li><li>\({\dfrac{a}{g_S}=9{,}7\times10^{-4}}\) : mille fois moins. \(\langle\Pi\rangle\) et \(g_S\) varient toutes les deux comme \({1/D^2}\) : le rapport ne dépend pas de \(D\).</li><li>\({\dfrac mS=\dfrac{2\langle\Pi\rangle}{c\,g_S}=1{,}5\times10^{-3}\ \mathrm{kg\cdot m^{-2}}}\), soit 1,5 g par m², tout compris. Une feuille de papier pèse 80 g par m².</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>8. Où va l’énergie de l’onde stationnaire ?</h3>
+<p>Devant un conducteur parfait qui occupe \({x&gt;0}\), on a \({\vec E=2E_0\sin(kx)\sin(\omega t)\,\vec e_y}\) et \({\vec B=\dfrac{2E_0}{c}\cos(kx)\cos(\omega t)\,\vec e_z}\).</p>
+<ol><li>Vérifie que \(\vec E\) et \(\vec B\) respectent Maxwell-Faraday.</li><li>Montre que \(u=\varepsilon_0E_0^2\,[1+\cos(2kx)\cos(2\omega t)]\).</li><li>Calcule \(\vec\Pi\), puis \(\langle\vec\Pi\rangle\).</li><li>Vérifie la conservation locale \({\dfrac{\partial u}{\partial t}+\dfrac{\partial\Pi}{\partial x}=0}\).</li><li>En quels points \(\vec\Pi\) <span class="co-nowrap">est-il</span> nul à chaque instant ? Que <span class="co-nowrap">peux-tu</span> dire de l’énergie entre deux points voisins ?</li></ol></div>
+<div><details><summary>Indice</summary><p>\({4\sin^2a\,\sin^2b=(1-\cos2a)(1-\cos2b)}\), et \({\omega=kc}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({\dfrac{\partial E_y}{\partial x}=2kE_0\cos(kx)\sin(\omega t)}\), et \({-\dfrac{\partial B_z}{\partial t}=\dfrac{2\omega E_0}{c}\cos(kx)\sin(\omega t)}\). C’est égal, car \({\omega/c=k}\).</li><li>\({u=\dfrac{\varepsilon_0E^2}{2}+\dfrac{B^2}{2\mu_0}=2\varepsilon_0E_0^2\,A}\), avec \(A=\sin^2(kx)\sin^2(\omega t)+\cos^2(kx)\cos^2(\omega t)\). On développe : \({A=\dfrac{1+\cos(2kx)\cos(2\omega t)}{2}}\), d’où le résultat.</li><li>\(\vec\Pi=\dfrac{E_yB_z}{\mu_0}\,\vec e_x=\varepsilon_0cE_0^2\sin(2kx)\sin(2\omega t)\,\vec e_x\), de moyenne nulle.</li><li>\(\dfrac{\partial u}{\partial t}=-2\omega\varepsilon_0E_0^2\cos(2kx)\sin(2\omega t)\) et \(\dfrac{\partial\Pi}{\partial x}=2kc\,\varepsilon_0E_0^2\cos(2kx)\sin(2\omega t)\). La somme est nulle, car \({\omega=kc}\).</li><li>Si \({\sin(2kx)=0}\) : \({x=-n\,\dfrac\lambda4}\), les nœuds de \(\vec E\) et ceux de \(\vec B\). Rien ne traverse ces plans : l’énergie reste entre deux plans voisins. Elle va de l’un vers l’autre, puis revient.</li></ol></details></div></article>
+
+</div>

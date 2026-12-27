@@ -218,7 +218,7 @@ with Site() as site:
     page, problems = physics(site)
     click(page, '.in-year[data-learning-level=spe]')
     spe = [key for key, _ in courses if ':spe:' in key]
-    check('the second-year list opens its ten courses', len(spe) == 10 and count(page, '[data-course-open]') == 10, count(page, '[data-course-open]'))
+    check('the second-year list opens its 26 courses', len(spe) == 26 and count(page, '[data-course-open]') == 26, count(page, '[data-course-open]'))
     page.context.close()
     # chapter, figure, then (position of the slider, what the figure says)
     MOVES = [
@@ -249,6 +249,22 @@ with Site() as site:
         ('spe:physics:099aa62cdc', 'convergent', [(0, 'v = 1 m/s · a = 3 m/s²'), (50, 'v = 2,5 m/s · a = 7,5 m/s²'), (100, 'v = 4 m/s · a = 12 m/s²')]),
         ('spe:physics:71c12f098a', 'tuyau', [(50, 'R = 50 % · débit 6 %'), (80, 'R = 80 % · débit 41 %'), (100, 'R = 100 % · débit 100 %')]),
         ('spe:physics:55bd7a9b80', 'betz', [(0, 'v2/v1 = 0 · 50 % du vent'), (3, 'v2/v1 = 0,33 · 59 % du vent'), (8, 'v2/v1 = 0,8 · 32 % du vent')]),
+        ('spe:physics:609ea0d7cb', 'drudeDerive', [(5, 'τ = 5 fs · v = 0,09 mm/s'), (25, 'τ = 25 fs · v = 0,44 mm/s'), (40, 'τ = 40 fs · v = 0,70 mm/s'), (50, 'τ = 50 fs · v = 0,88 mm/s')]),
+        ('spe:physics:ea34a973ae', 'condoPlaques', [(0, 'e = 1 mm, C = 177 pF · énergie ÷ 2 (Q) ou × 2 (U)'), (2, 'e = 2 mm, C = 89 pF · énergie de départ'), (3, 'e = 3 mm, C = 59 pF · énergie × 1,5 (Q) ou ÷ 1,5 (U)'), (5, 'e = 6 mm, C = 30 pF · énergie × 3 (Q) ou ÷ 3 (U)')]),
+        ('spe:physics:cedf432ead', 'maxwellPeau', [(0, '50 Hz · δ = 9,3 mm'), (4, '1 kHz · δ = 2,1 mm'), (7, '10 kHz · δ = 0,66 mm'), (10, '100 kHz · δ = 0,21 mm')]),
+        ('spe:physics:6194442399', 'laplaceSpire', [(0, 'θ = 0° · équilibre stable'), (90, 'θ = 90° · Γ = −1,00 mB, retour vers 0°'), (-30, 'θ = −30° · Γ = +0,50 mB, retour vers 0°'), (180, 'θ = 180° · équilibre instable')]),
+        ('spe:physics:5964538735', 'inductionRails', [(0, 'B = 0 · pas de courant, pas de frein'), (2, 'B = 0,2 T · vitesse limite 31 m/s'), (5, 'B = 0,5 T · vitesse limite 5,0 m/s'), (10, 'B = 1,0 T · vitesse limite 1,3 m/s')]),
+        ('spe:physics:1c80ab20a4', 'ferroEntrefer', [(0, 'e = 0 mm · B = 1,26 T · L = 126 mH'), (1, 'e = 0,1 mm · B = 0,63 T · L = 63 mH'), (5, 'e = 0,5 mm · B = 0,21 T · L = 21 mH'), (10, 'e = 1 mm · B = 0,11 T · L = 11 mH')]),
+        ('spe:physics:2f37e7d306', 'convStatLigne', [(0, 'U = 20 kV · 1000 A · pertes 10,0 MW'), (3, 'U = 60 kV · 333 A · pertes 1,1 MW'), (5, 'U = 120 kV · 167 A · pertes 278 kW'), (7, 'U = 225 kV · 89 A · pertes 79 kW')]),
+        ('spe:physics:08391cc37e', 'electromecaAngle', [(-50, 'Couple demandé : −50 % · α = −30°, alternateur'), (0, 'Couple demandé : 0 % · α = 0°, à vide'), (80, 'Couple demandé : 80 % · α = 53°, moteur'), (110, 'Couple demandé : 110 % · décrochage')]),
+        ('spe:physics:df06ea3866', 'convElecHacheur', [(2, 'α = 0,10 · ⟨u⟩ = 4,8 V · Δi = 0,43 A'), (10, 'α = 0,50 · ⟨u⟩ = 24,0 V · Δi = 1,20 A'), (15, 'α = 0,75 · ⟨u⟩ = 36,0 V · Δi = 0,90 A'), (18, 'α = 0,90 · ⟨u⟩ = 43,2 V · Δi = 0,43 A')]),
+        ('spe:physics:b7a0dc3f7a', 'melde', [(10, '10 Hz · résonance, 1 fuseau · ventre 25 mm'), (15, '15 Hz · hors résonance · ventre 2,0 mm'), (18, '18 Hz · hors résonance · ventre 3,4 mm'), (30, '30 Hz · résonance, 3 fuseaux · ventre 25 mm')]),
+        ('spe:physics:4f52c91dea', 'sonoresInterface', [(0, 'Z2/Z1 = 0,01 · 4 % de la puissance passe'), (5, 'Z2/Z1 = 1 · 100 % de la puissance passe'), (8, 'Z2/Z1 = 10 · 33 % de la puissance passe'), (10, 'Z2/Z1 = 100 · 4 % de la puissance passe')]),
+        ('spe:physics:91ad30dcbb', 'emVideMiroir', [(0, 't = 0 · E est nul partout'), (2, 't = T/8 · énergie électrique 50 %'), (3, 't = 3T/16 · énergie électrique 85 %'), (4, 't = T/4 · B est nul partout')]),
+        ('spe:physics:ef3caae59e', 'dispPlasma', [(2, 'ω = 0,6 ωp · δ = 1,25 c/ωp · pas de propagation'), (4, 'ω = 0,95 ωp · δ = 3,20 c/ωp · pas de propagation'), (6, 'ω = 1,25 ωp · vφ = 1,67 c · vg = 0,60 c'), (10, 'ω = 3 ωp · vφ = 1,06 c · vg = 0,94 c')]),
+        ('spe:physics:8a8b9e51e4', 'interfBrouillage', [(0, 'b = 0 mm · Δp = 0 · franges nettes'), (6, 'b = 0,6 mm · Δp = 0,25 · franges pâles'), (12, 'b = 1,2 mm · Δp = 0,5 · brouillage total'), (18, 'b = 1,8 mm · Δp = 0,75 · presque rien')]),
+        ('spe:physics:26366ffaf8', 'reseauPics', [(0, '2 fentes · premier zéro à 180°'), (4, '6 fentes · premier zéro à 60°'), (6, '10 fentes · premier zéro à 36°'), (9, '40 fentes · premier zéro à 9°')]),
+        ('spe:physics:831c19c31a', 'mesuresNombre', [(0, 'n = 5 · s = 0,100 s · u = 0,045 s'), (1, 'n = 10 · s = 0,079 s · u = 0,025 s'), (4, 'n = 100 · s = 0,091 s · u = 0,0091 s'), (8, 'n = 2 000 · s = 0,083 s · u = 0,0019 s')]),
     ]
     for chapter_id, lab, expected in MOVES:
         page, problems = course(site, key=f'psi:{chapter_id}')

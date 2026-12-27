@@ -1,0 +1,241 @@
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<!-- Conversion électromagnétique statique. PSI, programme officiel de physique, partie 4.1.
+     Texte, formules en LaTeX entre \( \) ou \[ \], figures en SVG. Le reste est fait par /course.js. -->
+<div data-course-panel="course">
+<p data-course-lead>Le courant sort de la centrale à quelques milliers de volts. Il voyage à 225 000 volts. Il arrive chez toi à 220 volts. Entre les trois, une machine sans aucune pièce mobile : deux bobines et un anneau de fer. C’est le <b>transformateur</b>. Deux lois suffisent, à condition de bien placer les signes.</p>
+
+<section data-title="1. Deux bobines">
+<div>
+<h2>1. Deux bobines, un anneau de fer</h2>
+<p>On enroule deux bobines sur le même <b>tore ferromagnétique</b>. Le <b>primaire</b> (\(N_1\) spires) reçoit l’énergie de la source. Le <b>secondaire</b> (\(N_2\) spires) la donne à la charge.</p>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 300" role="img" aria-label="Deux bobinages sur un anneau de fer. Les courants i1 et i2 entrent par les bornes marquées d’un point et créent un flux dans le même sens"><circle cx="300" cy="150" r="100" fill="none" stroke="#D5DCE7" stroke-width="50"/><circle class="w" cx="300" cy="150" r="125"/><circle class="w" cx="300" cy="150" r="75"/><circle class="dash" cx="300" cy="150" r="100"/><path class="w" d="M186.0 91.9L233.6 122.1M179.2 107.7L230.5 131.3M174.6 124.3L228.6 140.8M172.3 141.4L228.0 150.5M172.3 158.6L228.7 160.1M174.6 175.7L230.7 169.6M179.2 192.3L234.0 178.7M65 91.9H186.0M65 206.7H188.6" style="stroke-width:3;stroke:var(--tone)"/><circle class="w" cx="65" cy="91.9" r="4" style="fill:#fff"/><circle class="w" cx="65" cy="206.7" r="4" style="fill:#fff"/><path class="w" d="M414.0 91.9L367.8 125.9M424.5 120.1L371.6 142.4M428.0 150.0L371.4 159.3M424.5 179.9L367.3 175.7M535 91.9H414.0M535 206.7H411.4" style="stroke-width:3;stroke:#2451C6"/><circle class="w" cx="535" cy="91.9" r="4" style="fill:#fff"/><circle class="w" cx="535" cy="206.7" r="4" style="fill:#fff"/><circle cx="164" cy="76" r="5" fill="#121E35"/><circle cx="436" cy="76" r="5" fill="#121E35"/><path class="v" d="M100 91.9L128 91.9"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(128 91.9) rotate(90)"/><text class="it vt" x="108" y="78" font-size="20">i<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan></text><path class="v" d="M500 91.9L472 91.9" style="stroke:#2451C6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(472 91.9) rotate(270)" style="stroke:#2451C6"/><text class="it" x="480" y="78" font-size="20">i<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">2</tspan></text><path class="v" d="M65 196L65 106"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(65 106) rotate(0)"/><text class="it vt" x="26" y="157" font-size="20">u<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan></text><path class="v" d="M535 196L535 106" style="stroke:#2451C6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(535 106) rotate(0)" style="stroke:#2451C6"/><text class="it" x="548" y="157" font-size="20">u<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">2</tspan></text><path class="w" d="M257.7 59.4A100 100 0 0 1 346.9 61.7" style="stroke-width:3"/><path class="w" d="M-6 9L0 0L6 9" transform="translate(346.9 61.7) rotate(118)" style="stroke-width:3"/><text class="it" x="300" y="112" font-size="20" text-anchor="middle">φ</text><text class="it" x="238" y="160" font-size="20">N<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan></text><text class="it" x="362" y="160" font-size="20" text-anchor="end">N<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">2</tspan></text></svg></div>
+<p>Aucun fil ne relie les deux bobines. L’énergie passe par le champ magnétique :</p>
+<ol><li>la tension \(u_1\), variable, impose un flux variable dans le fer ;</li><li>le fer guide ce flux jusqu’à la deuxième bobine ;</li><li>le flux variable y crée une tension \(u_2\), par <b>induction</b>.</li></ol>
+<h3>Le couplage parfait</h3>
+<p>Le fer canalise les lignes de champ. On suppose qu’il n’y a <b>aucune fuite</b> : le même flux \(\varphi\) traverse chaque spire des deux bobines. On suppose aussi que le fer est <b>linéaire</b> : \({B=\mu_0\mu_rH}\), sans saturation.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>En régime continu établi, le flux ne varie plus, donc \({u_2=0}\). Il faut un régime <b>variable</b>.</div><div><b>Les flux totaux</b>\(\varphi\) traverse <b>une</b> spire. La bobine 1 reçoit \(N_1\varphi\), la bobine 2 reçoit \(N_2\varphi\).</div></aside>
+</section>
+
+<section data-title="2. Les points">
+<div>
+<h2>2. Les bornes homologues</h2>
+<p>Le sens d’enroulement ne se voit pas sur un schéma. On le code avec un <b>point</b> sur une borne de chaque bobine.</p>
+<div class="co-key"><span>Deux bornes sont <b>homologues</b> si des courants qui entrent par ces bornes créent des flux <b>de même sens</b> dans le fer.</span></div>
+<p>Dans le cours, sauf indication contraire, on choisit toujours les mêmes flèches :</p>
+<ul><li>les courants \(i_1\) et \(i_2\) <b>entrent</b> par les bornes marquées ;</li><li>les flèches de \(u_1\) et \(u_2\) <b>pointent vers</b> les bornes marquées.</li></ul>
+<p>Chaque bobine est alors en <b>convention récepteur</b>. Et un courant positif crée, dans les deux cas, un flux positif.</p>
+</div>
+<aside><div><b>Le bon réflexe</b>Sur ton schéma, dessine les points <b>avant</b> les flèches. Sans points, le signe d’une tension n’a pas de sens.</div></aside>
+</section>
+
+<section data-title="3. Les tensions">
+<div>
+<h2>3. La loi des tensions</h2>
+<p>On néglige la résistance des fils. La loi de Faraday donne la f.é.m. de chaque bobine :\[e_1=-N_1\frac{d\varphi}{dt}\]\[e_2=-N_2\frac{d\varphi}{dt}\]</p>
+<p>En convention récepteur, une bobine sans résistance vérifie \({u=-e}\). Donc :\[u_1=N_1\frac{d\varphi}{dt}\]\[u_2=N_2\frac{d\varphi}{dt}\]</p>
+<p>Le flux est le même. On divise :</p>
+<div class="co-key">\[\frac{u_2}{u_1}=\frac{N_2}{N_1}=m\]</div>
+<p>\(m\) est le <b>rapport de transformation</b>. Si \({m>1}\), le transformateur est <b>élévateur</b>. Si \({m&lt;1}\), il est <b>abaisseur</b>.</p>
+<h3>Quelle est la taille du champ ?</h3>
+<p>En régime sinusoïdal, pour une section de fer \(S\) et une tension efficace \(U_1\) :\[U_1=\frac{N_1\,\omega\,B_{\mathrm{max}}\,S}{\sqrt2}\]</p>
+<p>C’est donc la <b>tension</b> qui fixe le champ, pas la charge. Avec 220 V, 50 Hz, \({S=15\ \mathrm{cm^2}}\) et \({N_1=550}\) spires : \({B_{\mathrm{max}}=1{,}2\ \mathrm T}\). Le fer sature un peu plus haut, vers 1,5 à 2 T.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Si \(u_2\) pointe vers la borne <b>non</b> marquée, alors \({u_2=-m\,u_1}\).</div></aside>
+</section>
+
+<section data-title="4. Les courants">
+<div>
+<h2>4. La loi des intensités</h2>
+<p>On applique le théorème d’Ampère au cercle moyen du tore (en pointillés sur la figure), de longueur \(\ell\). Les deux bobines l’enlacent, avec le même signe grâce aux points :\[H\ell=N_1i_1+N_2i_2\]</p>
+<p>Or \({H=\dfrac{B}{\mu_0\mu_r}}\). La tension garde \(B\) à une valeur finie. Et la perméabilité du fer est très grande. Dans le modèle <b>parfait</b>, \(\mu_r\) tend vers l’infini, donc \(H\) tend vers 0 :</p>
+<div class="co-key">\[N_1i_1+N_2i_2=0\]\[\frac{i_2}{i_1}=-\frac{N_1}{N_2}=-\frac1m\]</div>
+<h3>D’où vient le signe moins ?</h3>
+<p>Le courant du secondaire s’oppose à l’effet du courant du primaire. C’est la <b>loi de Lenz</b>. Quand \(i_1\) entre par son point, le courant réel du secondaire <b>sort</b> par le sien.</p>
+<p>Et si le secondaire est ouvert ? \({i_2=0}\), donc \({i_1=0}\) : un transformateur parfait à vide ne consomme rien.</p>
+</div>
+<aside><div><b>Ordre de grandeur</b>\({B=1{,}2\ \mathrm T}\), \({\mu_r=5000}\), \({\ell=40\ \mathrm{cm}}\) : \({H\ell=76\ \mathrm A}\). Avec 550 spires, cela fait 0,14 A au primaire. C’est ce petit courant qu’on néglige.</div><div><b>Hors programme</b>L’inductance magnétisante, qui décrit ce petit courant.</div></aside>
+</section>
+
+<section data-title="5. Les signes">
+<div>
+<h2>5. La puissance et les signes</h2>
+<p>On multiplie les deux lois :\[u_2i_2=(m\,u_1)\left(-\frac{i_1}{m}\right)=-u_1i_1\]</p>
+<div class="co-key">\[u_1i_1+u_2i_2=0\]</div>
+<p>À chaque instant, toute la puissance reçue au primaire est donnée au secondaire. Si la tension <b>monte</b>, le courant <b>baisse</b> d’autant.</p>
+<h3>L’autre flèche</h3>
+<p>Beaucoup de sujets dessinent \(i_2\) dans l’autre sens. Il <b>sort</b> alors par la borne marquée, et le signe change :</p>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 234" role="img" aria-label="Le même transformateur avec deux choix de flèche. À gauche i2 entre par la borne marquée et vaut moins i1 sur m. À droite i2 sort par la borne marquée et vaut plus i1 sur m"><path class="w" d="M122 62a13.75 13.75 0 0 1 0 27.5a13.75 13.75 0 0 1 0 27.5a13.75 13.75 0 0 1 0 27.5a13.75 13.75 0 0 1 0 27.5"/><path class="w" d="M178 62a13.75 13.75 0 0 0 0 27.5a13.75 13.75 0 0 0 0 27.5a13.75 13.75 0 0 0 0 27.5a13.75 13.75 0 0 0 0 27.5"/><path class="w" d="M145 62V172M155 62V172"/><path class="w" d="M34 62H122M34 172H122M178 62H266M178 172H266"/><circle class="w" cx="34" cy="62" r="4" style="fill:#fff"/><circle class="w" cx="34" cy="172" r="4" style="fill:#fff"/><circle class="w" cx="266" cy="62" r="4" style="fill:#fff"/><circle class="w" cx="266" cy="172" r="4" style="fill:#fff"/><circle cx="108" cy="80" r="5" fill="#121E35"/><circle cx="192" cy="80" r="5" fill="#121E35"/><path class="v" d="M34 162L34 74"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(34 74) rotate(0)"/><text class="it vt" x="44" y="126" font-size="20">u<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan></text><path class="v" d="M266 162L266 74" style="stroke:#2451C6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(266 74) rotate(0)" style="stroke:#2451C6"/><text class="it" x="256" y="126" font-size="20" text-anchor="end">u<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">2</tspan></text><path class="v" d="M62 62L88 62"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(88 62) rotate(90)"/><text class="it vt" x="66" y="46" font-size="20">i<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan></text><path class="v" d="M240 62L212 62" style="stroke:#2451C6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(212 62) rotate(270)" style="stroke:#2451C6"/><text class="it" x="218" y="46" font-size="20">i<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">2</tspan></text><text class="it" x="150" y="216" font-size="20" text-anchor="middle">i<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">2</tspan><tspan dy="-5" font-style="normal" font-family="KaTeX_Main"> = −</tspan>i<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan><tspan dy="-5" font-style="normal" font-family="KaTeX_Main">/</tspan>m</text><path class="w" d="M422 62a13.75 13.75 0 0 1 0 27.5a13.75 13.75 0 0 1 0 27.5a13.75 13.75 0 0 1 0 27.5a13.75 13.75 0 0 1 0 27.5"/><path class="w" d="M478 62a13.75 13.75 0 0 0 0 27.5a13.75 13.75 0 0 0 0 27.5a13.75 13.75 0 0 0 0 27.5a13.75 13.75 0 0 0 0 27.5"/><path class="w" d="M445 62V172M455 62V172"/><path class="w" d="M334 62H422M334 172H422M478 62H566M478 172H566"/><circle class="w" cx="334" cy="62" r="4" style="fill:#fff"/><circle class="w" cx="334" cy="172" r="4" style="fill:#fff"/><circle class="w" cx="566" cy="62" r="4" style="fill:#fff"/><circle class="w" cx="566" cy="172" r="4" style="fill:#fff"/><circle cx="408" cy="80" r="5" fill="#121E35"/><circle cx="492" cy="80" r="5" fill="#121E35"/><path class="v" d="M334 162L334 74"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(334 74) rotate(0)"/><text class="it vt" x="344" y="126" font-size="20">u<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan></text><path class="v" d="M566 162L566 74" style="stroke:#2451C6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(566 74) rotate(0)" style="stroke:#2451C6"/><text class="it" x="556" y="126" font-size="20" text-anchor="end">u<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">2</tspan></text><path class="v" d="M362 62L388 62"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(388 62) rotate(90)"/><text class="it vt" x="366" y="46" font-size="20">i<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan></text><path class="v" d="M512 62L540 62" style="stroke:#2451C6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(540 62) rotate(90)" style="stroke:#2451C6"/><text class="it" x="518" y="46" font-size="20">i<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">2</tspan></text><text class="it" x="450" y="216" font-size="20" text-anchor="middle">i<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">2</tspan><tspan dy="-5" font-style="normal" font-family="KaTeX_Main"> = </tspan>i<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan><tspan dy="-5" font-style="normal" font-family="KaTeX_Main">/</tspan>m</text><path class="dash" d="M300 20V226"/></svg></div>
+<p>À gauche, le secondaire est en convention récepteur. À droite, il est en convention générateur. La physique est la même.</p>
+</div>
+<aside><div><b>Le contrôle</b>Un doute sur un signe ? Fais le bilan de puissance. Le secondaire doit <b>donner</b> ce que le primaire reçoit.</div><div><b>En valeurs efficaces</b>Plus de signe : \({U_2=mU_1}\) et \({I_2=I_1/m}\).</div></aside>
+</section>
+
+<section data-title="6. L'impédance">
+<div>
+<h2>6. Le transfert d’impédance</h2>
+<p>On branche une impédance \(\underline Z\) au secondaire. Que voit la source, de l’autre côté ?</p>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 232" role="img" aria-label="À gauche une impédance Z branchée au secondaire. À droite ce que voit la source : une impédance Z sur m carré"><path class="w" d="M122 62a13.75 13.75 0 0 1 0 27.5a13.75 13.75 0 0 1 0 27.5a13.75 13.75 0 0 1 0 27.5a13.75 13.75 0 0 1 0 27.5"/><path class="w" d="M178 62a13.75 13.75 0 0 0 0 27.5a13.75 13.75 0 0 0 0 27.5a13.75 13.75 0 0 0 0 27.5a13.75 13.75 0 0 0 0 27.5"/><path class="w" d="M145 62V172M155 62V172"/><path class="w" d="M34 62H122M34 172H122M178 62H300M178 172H300"/><circle class="w" cx="34" cy="62" r="4" style="fill:#fff"/><circle class="w" cx="34" cy="172" r="4" style="fill:#fff"/><circle cx="108" cy="80" r="5" fill="#121E35"/><circle cx="192" cy="80" r="5" fill="#121E35"/><path class="w" d="M300 62V172"/><rect class="w" x="289" y="90" width="22" height="54" style="fill:#fff"/><text class="it" x="322" y="125" font-size="20"><tspan text-decoration="underline">Z</tspan></text><path class="v" d="M34 162L34 74"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(34 74) rotate(0)"/><text class="it vt" x="44" y="126" font-size="20">u<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan></text><path class="v" d="M62 62L88 62"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(88 62) rotate(90)"/><text class="it vt" x="66" y="46" font-size="20">i<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan></text><path class="v" d="M262 162L262 74" style="stroke:#2451C6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(262 74) rotate(0)" style="stroke:#2451C6"/><text class="it" x="252" y="126" font-size="20" text-anchor="end">u<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">2</tspan></text><path class="v" d="M250 62L222 62" style="stroke:#2451C6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(222 62) rotate(270)" style="stroke:#2451C6"/><text class="it" x="226" y="46" font-size="20">i<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">2</tspan></text><text x="386" y="127" font-size="30" text-anchor="middle" style="font-family:KaTeX_Main,serif">=</text><path class="w" d="M428 62H520V172H428"/><circle class="w" cx="428" cy="62" r="4" style="fill:#fff"/><circle class="w" cx="428" cy="172" r="4" style="fill:#fff"/><rect class="w" x="509" y="90" width="22" height="54" style="fill:var(--tone-bg);stroke:var(--tone)"/><text class="it vt" x="537" y="125" font-size="20"><tspan text-decoration="underline">Z</tspan><tspan font-style="normal" font-family="KaTeX_Main">/</tspan>m<tspan font-size="70%" dy="-8" font-style="normal" font-family="KaTeX_Main">2</tspan></text><path class="v" d="M428 162L428 74"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(428 74) rotate(0)"/><text class="it vt" x="438" y="126" font-size="20">u<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan></text><path class="v" d="M456 62L482 62"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(482 62) rotate(90)"/><text class="it vt" x="460" y="46" font-size="20">i<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan></text><text class="sm" x="150" y="216" text-anchor="middle">ce qui est branché</text><text class="sm" x="488" y="216" text-anchor="middle">ce que voit la source</text></svg></div>
+<p>Comme \(i_2\) entre par la borne marquée, la charge impose \({\underline u_2=-\underline Z\,\underline i_2}\). On remplace avec les deux lois :\[\frac{\underline u_1}{\underline i_1}=\frac{\underline u_2/m}{-m\,\underline i_2}=\frac{1}{m^2}\left(-\frac{\underline u_2}{\underline i_2}\right)\]</p>
+<div class="co-key">\[\underline Z_{\text{vue}}=\frac{\underline Z}{m^2}\]</div>
+<p>Dans l’autre sens, on multiplie. Une source \((\underline e_g,\underline Z_g)\) branchée au primaire est vue du secondaire comme une source de f.é.m. \(m\,\underline e_g\) et d’impédance \(m^2\underline Z_g\).</p>
+<details><summary>Voir la démonstration</summary><p>Au primaire : \({\underline u_1=\underline e_g-\underline Z_g\,\underline i_1}\).</p><p>On multiplie par \(m\), avec \({\underline i_1=-m\,\underline i_2}\) : \({\underline u_2=m\,\underline e_g-m^2\underline Z_g\,(-\underline i_2)}\).</p><p>\({-\underline i_2}\) est le courant qui sort vers la charge. On lit une source de Thévenin.</p></details>
+<h3>À quoi ça sert ?</h3>
+<p>À l’<b>adaptation d’impédance</b>. Une source de résistance \(R_g\) donne sa puissance maximale à une charge égale à \(R_g\). Si ta charge \(R\) est trop petite, un transformateur la fait paraître plus grande : il suffit que \({R/m^2=R_g}\).</p>
+</div>
+<aside><div><b>Pour ne pas se tromper</b>L’impédance est plus grande du côté où il y a <b>le plus de spires</b> : tension forte, courant faible.</div></aside>
+</section>
+
+<section data-title="7. Les pertes">
+<div>
+<h2>7. Le transformateur réel</h2>
+<p>Tu dois savoir citer ses défauts et leurs remèdes, pas les modéliser.</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Défaut</th><th>Cause</th><th>Remède</th></tr></thead><tbody>
+<tr><td><b>Pertes cuivre</b></td><td>Effet Joule dans les bobinages</td><td>Des fils plus gros</td></tr>
+<tr><td><b>Pertes fer : hystérésis</b></td><td>À chaque période, le fer parcourt un cycle et absorbe de l’énergie</td><td>Un matériau <b>doux</b>, au cycle étroit : fer avec un peu de silicium</td></tr>
+<tr><td><b>Pertes fer : Foucault</b></td><td>Le champ variable induit des courants dans le fer</td><td>Un noyau <b>feuilleté</b> et un matériau peu conducteur</td></tr>
+<tr><td><b>Fuites</b></td><td>Quelques lignes de champ quittent le fer</td><td>Un circuit fermé, des bobines l’une sur l’autre</td></tr>
+<tr><td><b>Saturation</b></td><td>\(B\) trop grand : le fer n’est plus linéaire</td><td>Assez de spires, assez de section</td></tr>
+</tbody></table></div>
+<h3>Pourquoi des tôles ?</h3>
+<p>Les courants de Foucault tournent dans des plans perpendiculaires à \(\vec B\). Des tôles fines, vernies et <b>parallèles à</b> \(\vec B\), coupent leurs boucles :</p>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 232" role="img" aria-label="Coupe du noyau, champ B perpendiculaire à la figure. Dans un bloc massif les courants de Foucault font de grandes boucles. Dans des tôles isolées ils restent enfermés dans chaque tôle"><rect class="w" x="40" y="20" width="220" height="140" style="fill:#EEF1F6"/><rect class="v" x="52" y="32" width="196" height="116" rx="20"/><rect class="v" x="82" y="52" width="136" height="76" rx="20"/><rect class="v" x="112" y="72" width="76" height="36" rx="18"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(156 32) rotate(90)"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(156 52) rotate(90)"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(156 72) rotate(90)"/><rect class="w" x="340" y="20" width="220" height="20" style="fill:#EEF1F6"/><rect class="v" x="350" y="25" width="200" height="10" rx="5" style="stroke-width:1.5"/><rect class="w" x="340" y="40" width="220" height="20" style="fill:#EEF1F6"/><rect class="v" x="350" y="45" width="200" height="10" rx="5" style="stroke-width:1.5"/><rect class="w" x="340" y="60" width="220" height="20" style="fill:#EEF1F6"/><rect class="v" x="350" y="65" width="200" height="10" rx="5" style="stroke-width:1.5"/><rect class="w" x="340" y="80" width="220" height="20" style="fill:#EEF1F6"/><rect class="v" x="350" y="85" width="200" height="10" rx="5" style="stroke-width:1.5"/><rect class="w" x="340" y="100" width="220" height="20" style="fill:#EEF1F6"/><rect class="v" x="350" y="105" width="200" height="10" rx="5" style="stroke-width:1.5"/><rect class="w" x="340" y="120" width="220" height="20" style="fill:#EEF1F6"/><rect class="v" x="350" y="125" width="200" height="10" rx="5" style="stroke-width:1.5"/><rect class="w" x="340" y="140" width="220" height="20" style="fill:#EEF1F6"/><rect class="v" x="350" y="145" width="200" height="10" rx="5" style="stroke-width:1.5"/><text class="sm" x="150" y="190" text-anchor="middle" font-weight="700">bloc massif</text><text class="sm" x="150" y="216" text-anchor="middle">grandes boucles</text><text class="sm" x="450" y="190" text-anchor="middle" font-weight="700">tôles isolées</text><text class="sm" x="450" y="216" text-anchor="middle">petites boucles</text><circle class="w" cx="300" cy="62" r="11" style="fill:#fff"/><circle cx="300" cy="62" r="3" fill="#121E35"/><text class="it" x="300" y="104" font-size="20" text-anchor="middle">B</text></svg></div>
+<p>Le silicium aide deux fois : il rétrécit le cycle et il rend le fer moins conducteur. À haute fréquence, on prend des <b>ferrites</b>, presque isolantes.</p>
+</div>
+<aside><div><b>Ordre de grandeur</b>Le rendement dépasse 99 % pour les gros transformateurs du réseau. Il est plus faible pour les petits.</div><div><b class="is-trap">Piège</b>Les pertes fer existent <b>même à vide</b>. Elles dépendent de la tension et de la fréquence, pas du courant de la charge.</div></aside>
+</section>
+
+<section data-title="8. Haute tension">
+<div>
+<h2>8. Pourquoi transporter sous haute tension ?</h2>
+<p>Une ligne de résistance totale \(r\) doit livrer une puissance \(P\), sous une tension efficace \(U\) à l’arrivée. Le <b>facteur de puissance</b> de la charge est \(\cos\varphi_c\), où \(\varphi_c\) est le déphasage entre la tension et le courant :\[P=UI\cos\varphi_c\]</p>
+<p>Le courant est donc imposé, et la ligne chauffe : \({P_J=rI^2}\).</p>
+<div class="co-key">\[P_J=\frac{r\,P^2}{U^2\cos^2\varphi_c}\]</div>
+<p>Dix fois plus de tension, c’est <b>cent</b> fois moins de pertes. Voici 20 MW livrés par une ligne de 10 Ω, avec \({\cos\varphi_c=1}\) :</p>
+<div class="co-fig co-lab" data-lab="convStatLigne">
+<div class="co-row"><label for="coConvStat"><b>Change la tension :</b></label><output for="coConvStat"></output></div>
+<div class="co-row"><input id="coConvStat" type="range" min="0" max="7" step="1" value="2"></div>
+<div><svg data-plot="loss" viewBox="0 0 420 300" role="img" aria-label="Pertes dans la ligne en fonction de la tension : elles chutent comme un sur U au carré"></svg><p>Les pertes selon la tension à l’arrivée</p></div>
+<div><svg data-plot="power" viewBox="0 0 300 300" role="img" aria-label="Puissance envoyée et puissance reçue : la différence est perdue dans la ligne"></svg><p>En violet, ce que la ligne transforme en chaleur</p></div>
+<div class="co-row is-picks"><button type="button" data-q="0">20 kV</button><button type="button" data-q="3">60 kV</button><button type="button" data-q="7">225 kV</button></div>
+</div>
+<p>On élève donc la tension au départ, puis on l’abaisse près des villes :</p>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 206" role="img" aria-label="De la centrale à la ville : un transformateur élévateur de 5 à 60 kilovolts, une ligne de résistance r, puis un transformateur abaisseur vers 220 volts"><path class="w" d="M70 90H129M191 90H270M330 90H409M471 90H528"/><circle class="w" cx="46" cy="90" r="24" style="fill:#fff"/><path class="w" d="M34 90C38 78 43 78 46 90S54 102 58 90"/><circle class="w" cx="149" cy="90" r="20"/><circle class="w" cx="171" cy="90" r="20"/><circle class="w" cx="429" cy="90" r="20"/><circle class="w" cx="451" cy="90" r="20"/><rect class="w" x="270" y="79" width="60" height="22" style="fill:var(--tone-bg);stroke:var(--tone)"/><text class="it vt" x="300" y="66" font-size="20" text-anchor="middle">r</text><path class="w" d="M528 86L554 62L580 86V116H528Z" style="fill:#fff"/><text class="sm" x="46" y="150" text-anchor="middle" font-weight="700">5 kV</text><text class="sm" x="300" y="150" text-anchor="middle" font-weight="700">60 kV</text><text class="sm" x="550" y="150" text-anchor="middle" font-weight="700">220 V</text><text class="sm" x="46" y="40" text-anchor="middle">centrale</text><text class="sm" x="554" y="40" text-anchor="middle">ville</text><text class="sm" x="160" y="190" text-anchor="middle">élévateur</text><text class="sm" x="440" y="190" text-anchor="middle">abaisseur</text><text class="sm" x="300" y="190" text-anchor="middle">ligne</text><path class="dash" d="M160 118V168M440 118V168"/></svg></div>
+</div>
+<aside><div><b class="is-trap">Piège</b>N’écris pas \({P_J=U^2/r}\). \(U\) est la tension de la charge, pas la tension <b>aux bornes de la ligne</b>, qui vaut \(rI\).</div><div><b>Au Maroc</b>Les lignes de transport sont à 60, 150, 225 et 400 kV.</div></aside>
+</section>
+
+<section data-title="9. cos φ">
+<div>
+<h2>9. L’intérêt d’un bon facteur de puissance</h2>
+<p>Regarde encore la formule : \(\cos\varphi_c\) est au carré, au dénominateur. À puissance \(P\) et tension \(U\) données :\[I=\frac{P}{U\cos\varphi_c}\]</p>
+<p>Un mauvais \(\cos\varphi_c\) demande plus de courant pour le <b>même</b> service. Les pertes montent dans la ligne et dans les bobinages.</p>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th>\(\cos\varphi_c\)</th><th>Courant</th><th>Pertes en ligne</th></tr></thead><tbody>
+<tr><td>1</td><td>× 1</td><td>× 1</td></tr>
+<tr><td>0,9</td><td>× 1,11</td><td>× 1,23</td></tr>
+<tr><td>0,7</td><td>× 1,43</td><td>× 2,04</td></tr>
+<tr><td>0,5</td><td>× 2</td><td>× 4</td></tr>
+</tbody></table></div>
+<p>Les moteurs sont inductifs : le courant est en retard sur la tension. On ajoute un <b>condensateur en parallèle</b> pour ramener \(\cos\varphi_c\) près de 1.</p>
+</div>
+<aside><div><b>Hors programme</b>La puissance réactive et le triphasé.</div></aside>
+</section>
+
+<section data-title="10. Isolement">
+<div>
+<h2>10. Le transformateur d’isolement</h2>
+<p>Un transformateur avec \({m=1}\) ne change ni la tension ni le courant efficaces. Alors, à quoi <span class="co-nowrap">sert-il</span> ? À <b>supprimer tout contact électrique</b> entre deux circuits.</p>
+<p>Le neutre du réseau est relié à la terre. Si tu touches la phase, le courant traverse ton corps et revient par le sol. Après un transformateur d’isolement, le secondaire n’est relié à rien. Si tu touches <b>un</b> fil, le courant n’a pas de chemin de retour.</p>
+<ul><li><b>Sécurité</b> : prise pour rasoir, bloc opératoire, atelier.</li><li><b>Mesures</b> : on peut relier la masse de l’oscilloscope à un point quelconque du circuit isolé, sans <span class="co-nowrap">court-circuit</span> par la terre.</li><li><b>Signal</b> : une composante continue ne passe pas.</li></ul>
+</div>
+<aside><div><b class="is-trap">Piège</b>Toucher <b>les deux</b> fils du secondaire reste mortel. L’isolement ne protège que du contact avec un seul fil.</div><div><b>Et si m ≠ 1 ?</b>Tout transformateur à deux bobinages séparés isole aussi.</div></aside>
+</section>
+
+<section data-title="La méthode">
+<div>
+<h2>La méthode pour un problème de transformateur</h2>
+<ol><li><b>Les points, puis les flèches.</b> Note qui pointe vers le point, et qui entre par le point.</li><li><b>Les deux lois.</b> \({u_2=\pm m\,u_1}\) et \({i_2=\pm i_1/m}\), avec les signes lus sur ton schéma.</li><li><b>Fais disparaître le transformateur.</b> Ramène la charge au primaire (\(\underline Z/m^2\)) ou la source au secondaire (\({m\,\underline e_g}\), \(m^2\underline Z_g\)).</li><li><b>Résous</b> le circuit simple qui reste.</li><li><b>Les pertes en ligne.</b> D’abord \({I=\dfrac{P}{U\cos\varphi_c}}\), ensuite \(rI^2\).</li></ol>
+</div>
+<aside><div><b>Le contrôle</b>La puissance donnée par le secondaire égale la puissance reçue par le primaire. Et le côté haute tension a le petit courant.</div></aside>
+</section>
+
+</div>
+
+<div data-course-panel="summary">
+<div class="co-bar"><div><h2>La fiche</h2><p>Cache les formules, <span class="co-nowrap">dis-les</span> de tête, puis vérifie.</p></div><button type="button" class="in-button" data-course-hide>Tout cacher</button></div>
+<div class="co-rows">
+<div><div><b>Bornes homologues</b><small>Les courants entrent par les points</small></div><button type="button" class="co-formula" aria-pressed="false"><span>flux de même sens dans le fer</span></button></div>
+<div><div><b>Tensions des bobines</b><small>Sans résistance, sans fuite</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({u_1=N_1\dfrac{d\varphi}{dt}}\) et \({u_2=N_2\dfrac{d\varphi}{dt}}\)</span></button></div>
+<div><div><b>Rapport de transformation</b><small>Flèches vers les points</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({m=\dfrac{N_2}{N_1}=\dfrac{u_2}{u_1}}\)</span></button></div>
+<div><div><b>Théorème d’Ampère</b><small>Sur le cercle moyen du tore</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({H\ell=N_1i_1+N_2i_2}\)</span></button></div>
+<div><div><b>Loi des intensités</b><small>\({\mu_r\to\infty}\), \(i_1\) et \(i_2\) entrent par les points</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({N_1i_1+N_2i_2=0}\), \({\dfrac{i_2}{i_1}=-\dfrac1m}\)</span></button></div>
+<div><div><b>Si \(i_2\) sort par le point</b><small>Secondaire en convention générateur</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\dfrac{i_2}{i_1}=+\dfrac1m}\)</span></button></div>
+<div><div><b>Puissance</b><small>À chaque instant, deux conventions récepteur</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({u_1i_1+u_2i_2=0}\)</span></button></div>
+<div><div><b>Charge vue du primaire</b><small>Même argument</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\underline Z_{\text{vue}}=\dfrac{\underline Z}{m^2}}\)</span></button></div>
+<div><div><b>Source vue du secondaire</b><small>Thévenin</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({m\,\underline e_g}\) et \({m^2\,\underline Z_g}\)</span></button></div>
+<div><div><b>Champ dans le fer</b><small>Fixé par la tension</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({U_1=\dfrac{N_1\omega B_{\mathrm{max}}S}{\sqrt2}}\)</span></button></div>
+<div><div><b>Pertes en ligne</b><small>\(U\) à l’arrivée</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({P_J=\dfrac{r\,P^2}{U^2\cos^2\varphi_c}}\)</span></button></div>
+<div><div><b>Réduire les pertes fer</b><small>Hystérésis, puis Foucault</small></div><button type="button" class="co-formula" aria-pressed="false"><span>matériau doux, tôles isolées</span></button></div>
+<div><div><b>Isolement</b><small>\({m=1}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>aucun contact électrique entre les circuits</span></button></div>
+</div>
+<p class="co-traps"><b>Les 3 pièges.</b> Le signe de \(i_2/i_1\) dépend de la flèche de \(i_2\) par rapport au point. L’impédance se divise par \(m^2\), pas par \(m\). Les pertes en ligne se calculent avec \(rI^2\), jamais avec \(U^2/r\).</p>
+</div>
+
+<div data-course-panel="easy">
+<h2>Exercices faciles</h2><p class="co-muted">Cherche d’abord seul. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>1. L’alimentation d’une lampe</h3>
+<p>Un transformateur parfait alimente une lampe de 22 W sous 11 V, à partir du secteur (220 V, 50 Hz). Le primaire a 1000 spires. La lampe est une résistance.</p>
+<ol><li>Calcule \(m\), puis \(N_2\).</li><li>Calcule les courants efficaces \(I_2\) et \(I_1\).</li><li>Quelle résistance voit le secteur ?</li><li>On branche par erreur le primaire sur une batterie de 12 V. Que vaut \(u_2\) une fois le régime établi ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Commence par la lampe : elle fixe \(I_2\). La puissance est la même au primaire.</p></details>
+<details><summary>Correction</summary><ol><li>\({m=\dfrac{11}{220}=0{,}050}\), donc \({N_2=50}\).</li><li>\({I_2=\dfrac{22}{11}=2{,}0\ \mathrm A}\) et \({I_1=mI_2=0{,}10\ \mathrm A}\).</li><li>La lampe vaut \({R=5{,}5\ \Omega}\). Vue du primaire : \({\dfrac{5{,}5}{0{,}050^2}=2{,}2\ \mathrm{k\Omega}}\). On vérifie : \({\dfrac{220}{0{,}10}=2{,}2\ \mathrm{k\Omega}}\).</li><li>Zéro : le flux ne varie plus. Seule la résistance du fil limite alors \(i_1\), et le primaire peut brûler.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>2. Trois schémas, trois signes</h3>
+<p>\({N_1=400}\) et \({N_2=100}\). La flèche de \(u_1\) pointe vers la borne marquée du primaire, et \(i_1\) entre par cette borne. Le secondaire est dessiné de trois façons :</p>
+<ul><li><b>A</b> : \(u_2\) pointe vers la borne marquée, \(i_2\) entre par cette borne.</li><li><b>B</b> : \(u_2\) pointe vers la borne marquée, \(i_2\) sort par cette borne.</li><li><b>C</b> : \(u_2\) pointe vers la borne non marquée, \(i_2\) entre par cette borne non marquée.</li></ul>
+<ol><li>Donne \(u_2/u_1\) dans chaque cas.</li><li>Donne \(i_2/i_1\) dans chaque cas.</li><li>Dans chaque cas, \({u_2i_2}\) <span class="co-nowrap">est-elle</span> la puissance reçue ou donnée par le secondaire ? Vérifie le bilan.</li></ol></div>
+<div><details><summary>Indice</summary><p>Pars du cas A, celui du cours. Retourner une flèche change un signe, et un seul.</p></details>
+<details><summary>Correction</summary><ol><li>A : \({+\frac14}\). B : \({+\frac14}\). C : \({-\frac14}\).</li><li>A : \({-4}\). B : \({+4}\). C : \({+4}\), car entrer par l’autre borne, c’est sortir par la borne marquée.</li><li>A et C : convention récepteur, donc puissance <b>reçue</b>, et \({u_2i_2=-u_1i_1}\). B : convention générateur, donc puissance <b>donnée</b>, et \({u_2i_2=+u_1i_1}\). Dans les trois cas, le secondaire donne ce que le primaire reçoit.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>3. L’ampli et le <span class="co-nowrap">haut-parleur</span></h3>
+<p>Un ampli se comporte comme une source de f.é.m. efficace \({E=20\ \mathrm V}\) et de résistance \({R_g=800\ \Omega}\). Le <span class="co-nowrap">haut-parleur</span> est une résistance \({R=8{,}0\ \Omega}\).</p>
+<ol><li>On branche le <span class="co-nowrap">haut-parleur</span> directement. Calcule la puissance qu’il reçoit.</li><li>Montre que la puissance reçue par une charge \(R'\) est maximale pour \({R'=R_g}\).</li><li>On intercale un transformateur parfait. Quel rapport \(m\) <span class="co-nowrap">choisis-tu</span> ?</li><li>Calcule la nouvelle puissance. Conclus.</li></ol></div>
+<div><details><summary>Indice</summary><p>\({P=\dfrac{R'E^2}{(R'+R_g)^2}}\). Dérive par rapport à \(R'\).</p></details>
+<details><summary>Correction</summary><ol><li>\({I=\dfrac{20}{808}=24{,}8\ \mathrm{mA}}\), donc \({P=RI^2=4{,}9\ \mathrm{mW}}\).</li><li>\({\dfrac{dP}{dR'}=E^2\,\dfrac{R_g-R'}{(R'+R_g)^3}}\) : positive avant \(R_g\), négative après. C’est bien un maximum.</li><li>\({\dfrac{R}{m^2}=R_g}\), donc \({m=\sqrt{\dfrac{8{,}0}{800}}=0{,}10}\). Un abaisseur, par exemple 500 et 50 spires.</li><li>\({P=\dfrac{E^2}{4R_g}=0{,}125\ \mathrm W}\). Le transformateur ne perd rien : tout arrive au <span class="co-nowrap">haut-parleur</span>, soit 25 fois plus.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>4. Le transformateur qui chauffe</h3>
+<p>On mesure les puissances d’un petit transformateur réel, toujours branché sur 220 V. À vide, il consomme 12 W. En charge, il reçoit 432 W et la charge reçoit 400 W. On néglige les pertes cuivre à vide.</p>
+<ol><li>D’où viennent les 12 W consommés à vide ?</li><li>Calcule le rendement en charge.</li><li>Calcule les pertes cuivre en charge.</li><li>On divise par deux les courants. La charge reçoit alors 200 W. Estime le nouveau rendement.</li></ol></div>
+<div><details><summary>Indice</summary><p>Les pertes fer dépendent de la tension, pas du courant de la charge. Les pertes cuivre varient comme \(I^2\).</p></details>
+<details><summary>Correction</summary><ol><li>Des pertes fer : hystérésis et courants de Foucault. Le champ varie dans le noyau, même sans charge.</li><li>\({\eta=\dfrac{400}{432}=92{,}6\ \%}\).</li><li>Pertes totales : 32 W. Pertes fer : toujours 12 W. Il reste \({20\ \mathrm W}\) dans le cuivre.</li><li>Cuivre : \({\dfrac{20}{4}=5\ \mathrm W}\). Fer : 12 W. \({\eta=\dfrac{200}{217}=92{,}2\ \%}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>5. Une main sur le fil</h3>
+<p>Le secteur a pour tension efficace 220 V, et son neutre est relié à la terre. Le corps d’une personne, avec ses chaussures et le sol, a une résistance de \({2{,}0\ \mathrm{k\Omega}}\). On estime qu’un courant de 30 mA à travers le corps est déjà dangereux.</p>
+<ol><li>Elle touche la phase du secteur. Calcule le courant. <span class="co-nowrap">Est-ce</span> dangereux ?</li><li>On place un transformateur d’isolement, \({m=1}\). Elle touche un seul fil du secondaire. Que vaut le courant ?</li><li>Elle touche les deux fils du secondaire. On garde \({2{,}0\ \mathrm{k\Omega}}\). Conclus.</li><li>Quelqu’un relie un fil du secondaire à la terre. La protection <span class="co-nowrap">existe-t-elle</span> encore ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Dessine la boucle suivie par le courant. Si elle ne se ferme pas, le courant est nul.</p></details>
+<details><summary>Correction</summary><ol><li>\({I=\dfrac{220}{2000}=0{,}11\ \mathrm A}\), soit 110 mA. Oui, très dangereux.</li><li>Zéro dans le modèle idéal : le secondaire n’est pas relié à la terre, la boucle est ouverte.</li><li>La boucle est fermée par le corps : encore 110 mA. L’isolement ne protège pas dans ce cas.</li><li>Non. Si elle touche l’autre fil, le courant revient par la terre, comme avec le secteur.</li></ol></details></div></article>
+
+</div>
+
+<div data-course-panel="advanced">
+<h2>Exercices avancés</h2><p class="co-muted">Les mêmes idées, avec plus d’étapes. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>6. Du barrage à la ville</h3>
+<p>Un barrage alimente une ville à 50 km. La ligne a deux fils d’aluminium (\({\gamma=3{,}5\times10^7\ \mathrm{S\cdot m^{-1}}}\)), de section 150 mm² chacun. La ville demande \({P=10\ \mathrm{MW}}\). La tension efficace à l’arrivée de la ligne est \({U=60\ \mathrm{kV}}\). La ligne est une résistance pure. Les transformateurs sont parfaits.</p>
+<ol><li>Calcule la résistance totale \(r\) de la ligne.</li><li>Avec \({\cos\varphi_c=1}\), calcule le courant, les pertes, puis le rendement de la ligne.</li><li>L’alternateur donne 5,0 kV. Quel rapport \(m\) <span class="co-nowrap">faut-il</span> au départ ? Et à l’arrivée, pour obtenir 220 V ?</li><li>Sans transformateur, la ville recevrait 10 MW sous 5,0 kV. Quelle section de fil <span class="co-nowrap">faudrait-il</span> pour garder les mêmes pertes ?</li><li>La ville a maintenant \({\cos\varphi_c=0{,}80}\), avec les mêmes \(P\) et \(U\). Calcule les pertes.</li></ol></div>
+<div><details><summary>Indice</summary><p>Le courant fait l’aller et le retour : 100 km de fil. Avec \({\cos\varphi_c=1}\), les tensions efficaces \(U\) et \(rI\) s’ajoutent.</p></details>
+<details><summary>Correction</summary><ol><li>\({r=\dfrac{2L}{\gamma S}=\dfrac{1{,}0\times10^5}{3{,}5\times10^7\times1{,}5\times10^{-4}}=19\ \Omega}\).</li><li>\({I=\dfrac PU=167\ \mathrm A}\). \({P_J=rI^2=0{,}53\ \mathrm{MW}}\). \({\eta=\dfrac{10}{10{,}53}=95\ \%}\).</li><li>Au départ, il faut \({U+rI=60+3{,}2=63{,}2\ \mathrm{kV}}\), donc \({m=\dfrac{63{,}2}{5{,}0}=12{,}6}\). À l’arrivée : \({m'=\dfrac{220}{60\,000}=3{,}7\times10^{-3}}\).</li><li>\(U\) est divisée par 12, donc \(I\) est multiplié par 12. Il faut diviser \(r\) par 144 : une section de \({216\ \mathrm{cm^2}}\). Impossible en pratique.</li><li>On divise par \({0{,}80^2=0{,}64}\) : \({P_J=0{,}83\ \mathrm{MW}}\), soit 56 % de pertes en plus.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>7. La ferme au bout de la piste</h3>
+<p>Une source idéale de tension efficace \({E=220\ \mathrm V}\) alimente une ferme, de résistance \({R=10\ \Omega}\), par une ligne de résistance totale \({r=2{,}0\ \Omega}\).</p>
+<ol><li>Sans transformateur, calcule le courant, la puissance reçue par la ferme et le rendement.</li><li>On place un transformateur parfait de rapport \(m\) au départ de la ligne, et un autre de rapport \(1/m\) à l’arrivée. Quelle résistance la ferme <span class="co-nowrap">montre-t-elle</span> à la ligne ?</li><li>Montre que la source voit \({R_{\text{vue}}=R+\dfrac{r}{m^2}}\).</li><li>Avec \({m=10}\), calcule le courant de la source, la puissance reçue par la ferme et les pertes.</li><li>Écris le rendement en fonction de \(R\), \(r\) et \(m\). Que <span class="co-nowrap">devient-il</span> quand \(m\) est grand ? Pourquoi ne <span class="co-nowrap">prend-on</span> pas \(m\) énorme ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Avance de la ferme vers la source. À chaque transformateur, divise par le carré de <b>son</b> rapport.</p></details>
+<details><summary>Correction</summary><ol><li>\({I=\dfrac{220}{12}=18{,}3\ \mathrm A}\), \({RI^2=3{,}4\ \mathrm{kW}}\), \({\eta=\dfrac{R}{R+r}=83\ \%}\).</li><li>Le rapport est \(1/m\) : \({\dfrac{R}{(1/m)^2}=m^2R}\).</li><li>La ligne s’ajoute en série : \({r+m^2R}\). Le premier transformateur divise le tout par \(m^2\) : \({R+\dfrac r{m^2}}\).</li><li>\({R_{\text{vue}}=10{,}02\ \Omega}\), donc \({I_1=22{,}0\ \mathrm A}\). Dans la ligne : 2,2 A. Pertes : \({2{,}0\times2{,}2^2=9{,}6\ \mathrm W}\). Courant dans la ferme : \({22{,}0\ \mathrm A}\), donc \({RI^2=4{,}8\ \mathrm{kW}}\).</li><li>\({\eta=\dfrac{R}{R+r/m^2}}\), qui tend vers 1. Ici, 99,8 %. Mais une tension très haute exige une isolation coûteuse, et les vrais transformateurs ont leurs propres pertes.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>8. Le moteur de l’atelier</h3>
+<p>Un moteur se comporte comme une résistance \({R=6{,}0\ \Omega}\) en série avec une inductance \(L\), telle que \({L\omega=8{,}0\ \Omega}\) à 50 Hz. Il fonctionne sous 220 V efficaces. La ligne a une résistance \({r=0{,}50\ \Omega}\).</p>
+<ol><li>Calcule le courant efficace, le facteur de puissance et la puissance moyenne reçue par le moteur.</li><li>Calcule les pertes dans la ligne.</li><li>On ajoute un condensateur \(C\) en parallèle sur le moteur. Montre que l’ensemble se comporte comme une résistance pure si \({C=\dfrac{L}{R^2+L^2\omega^2}}\). <span class="co-nowrap">Calcule-la</span>.</li><li>La tension du moteur reste 220 V. Calcule le nouveau courant dans la ligne et les nouvelles pertes.</li><li>La puissance reçue par le moteur <span class="co-nowrap">a-t-elle</span> changé ? Conclus.</li></ol></div>
+<div><details><summary>Indice</summary><p>Avec un montage en parallèle, additionne les admittances. Annule la partie imaginaire.</p></details>
+<details><summary>Correction</summary><ol><li>\({Z=\sqrt{36+64}=10\ \Omega}\), donc \({I=22\ \mathrm A}\). \({\cos\varphi_c=\dfrac RZ=0{,}60}\). \({P=220\times22\times0{,}60=2{,}9\ \mathrm{kW}}\).</li><li>\({rI^2=0{,}50\times22^2=242\ \mathrm W}\).</li><li>\({\underline Y=\dfrac{R-jL\omega}{R^2+L^2\omega^2}+jC\omega}\). La partie imaginaire est nulle si \({C=\dfrac{L}{R^2+L^2\omega^2}}\). Ici \({L=25\ \mathrm{mH}}\), donc \({C=2{,}5\times10^{-4}\ \mathrm F}\), soit environ 250 µF.</li><li>\({\underline Y=\dfrac{R}{R^2+L^2\omega^2}=0{,}060\ \mathrm S}\), donc \({I'=13{,}2\ \mathrm A}\). Pertes : \({rI'^2=87\ \mathrm W}\).</li><li>Non : même tension, même courant dans le moteur, et le condensateur ne consomme rien en moyenne. Le service est le même, mais les pertes sont multipliées par \({0{,}60^2=0{,}36}\).</li></ol></details></div></article>
+
+</div>

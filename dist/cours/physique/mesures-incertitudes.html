@@ -1,0 +1,289 @@
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<!-- Mesures et incertitudes. PSI, programme officiel de physique, partie 2.1 (formation expérimentale).
+     Texte, formules en LaTeX entre \( \) ou \[ \], figures en SVG. Le reste est fait par /course.js. -->
+<div data-course-panel="course">
+<p data-course-lead>Une mesure sans incertitude ne prouve rien. Tu trouves <i>g</i> = 9,6 au lieu de 9,8 : <span class="co-nowrap">est-ce</span> une erreur, ou <span class="co-nowrap">est-ce</span> normal ? Ici, tu apprends à répondre avec un nombre. Un seul exemple nous suit partout : un pendule et un chronomètre.</p>
+
+<section data-title="1. La variabilité">
+<div>
+<h2>1. Mesurer deux fois, trouver deux valeurs</h2>
+<p>Tu chronomètres dix périodes d’un pendule, à la main. Tu recommences dix fois. Voici les résultats, en secondes :</p>
+<p>20,12 ; 19,98 ; 20,05 ; 20,17 ; 19,94 ; 20,08 ; 20,01 ; 20,11 ; 19,90 ; 20,04.</p>
+<p>Même pendule, même chronomètre, et pourtant les valeurs changent. C’est la <b>variabilité</b> de la mesure. Elle vient de quatre endroits :</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Source</th><th>Exemple avec le pendule</th></tr></thead><tbody>
+<tr><td><b>L’opérateur</b></td><td>Tu appuies un peu trop tôt ou un peu trop tard</td></tr>
+<tr><td><b>L’environnement</b></td><td>Un courant d’air, la température qui change</td></tr>
+<tr><td><b>L’instrument</b></td><td>L’affichage du chronomètre s’arrête au centième</td></tr>
+<tr><td><b>La méthode</b></td><td>La formule \({T=2\pi\sqrt{\ell/g}}\) suppose de petites oscillations</td></tr>
+</tbody></table></div>
+<p>L’<b>incertitude-type</b> \(u(x)\) mesure cette variabilité : c’est l’<b>écart-type</b> des valeurs qu’on pourrait raisonnablement trouver pour \(x\). Elle a la même unité que \(x\). L’incertitude-type <b>relative</b> \(\dfrac{u(x)}{|x|}\) n’a pas d’unité.</p>
+</div>
+<aside><div><b>À retenir</b>Un résultat de mesure, c’est trois choses : une valeur, une incertitude, une unité.</div><div><b>L’astuce</b>On chronomètre dix périodes, pas une. L’incertitude sur \(T\) est alors divisée par 10.</div></aside>
+</section>
+
+<section data-title="2. L'erreur">
+<div>
+<h2>2. L’erreur a deux visages</h2>
+<p>L’<b>erreur</b> est l’écart entre la valeur mesurée et la valeur vraie. On ne la connaît jamais, car on ne connaît pas la valeur vraie. On la sépare en deux parties :</p>
+<ul><li>La <b>composante aléatoire</b> change à chaque mesure, dans un sens ou dans l’autre. On la réduit en répétant la mesure.</li><li>La <b>composante systématique</b> est la même à chaque mesure. Répéter ne sert à rien. Il faut trouver sa cause, puis corriger.</li></ul>
+<div class="co-fig"><div class="co-trio"><figure><svg viewBox="0 0 200 150" role="img" aria-label="Impacts serrés autour du centre"><circle cx="100" cy="75" r="66" style="fill:#F7F8FA;stroke:#C3CDDC;stroke-width:1.5"/><circle cx="100" cy="75" r="44" style="fill:#fff;stroke:#C3CDDC;stroke-width:1.5"/><circle cx="100" cy="75" r="22" style="fill:#EEF1F6;stroke:#C3CDDC;stroke-width:1.5"/><path class="w" d="M92 75H108M100 67V83"/><circle cx="98.9" cy="69.8" r="5" style="fill:var(--tone)"/><circle cx="113.5" cy="75.1" r="5" style="fill:var(--tone)"/><circle cx="92.6" cy="70.9" r="5" style="fill:var(--tone)"/><circle cx="99.1" cy="71.8" r="5" style="fill:var(--tone)"/><circle cx="92.8" cy="72.4" r="5" style="fill:var(--tone)"/><circle cx="104.5" cy="80.8" r="5" style="fill:var(--tone)"/><circle cx="105.0" cy="74.1" r="5" style="fill:var(--tone)"/><circle cx="93.6" cy="85.1" r="5" style="fill:var(--tone)"/></svg>Idéal</figure><figure><svg viewBox="0 0 200 150" role="img" aria-label="Impacts dispersés, mais centrés en moyenne"><circle cx="100" cy="75" r="66" style="fill:#F7F8FA;stroke:#C3CDDC;stroke-width:1.5"/><circle cx="100" cy="75" r="44" style="fill:#fff;stroke:#C3CDDC;stroke-width:1.5"/><circle cx="100" cy="75" r="22" style="fill:#EEF1F6;stroke:#C3CDDC;stroke-width:1.5"/><path class="w" d="M92 75H108M100 67V83"/><circle cx="95.2" cy="52.4" r="5" style="fill:var(--tone)"/><circle cx="158.6" cy="75.2" r="5" style="fill:var(--tone)"/><circle cx="68.1" cy="57.0" r="5" style="fill:var(--tone)"/><circle cx="95.9" cy="61.2" r="5" style="fill:var(--tone)"/><circle cx="69.0" cy="63.8" r="5" style="fill:var(--tone)"/><circle cx="119.5" cy="100.3" r="5" style="fill:var(--tone)"/><circle cx="121.7" cy="71.2" r="5" style="fill:var(--tone)"/><circle cx="72.1" cy="118.9" r="5" style="fill:var(--tone)"/></svg>Dispersé</figure><figure><svg viewBox="0 0 200 150" role="img" aria-label="Impacts serrés, mais tous décalés du même côté"><circle cx="100" cy="75" r="66" style="fill:#F7F8FA;stroke:#C3CDDC;stroke-width:1.5"/><circle cx="100" cy="75" r="44" style="fill:#fff;stroke:#C3CDDC;stroke-width:1.5"/><circle cx="100" cy="75" r="22" style="fill:#EEF1F6;stroke:#C3CDDC;stroke-width:1.5"/><path class="w" d="M92 75H108M100 67V83"/><circle cx="134.9" cy="47.8" r="5" style="fill:var(--tone)"/><circle cx="149.5" cy="53.1" r="5" style="fill:var(--tone)"/><circle cx="128.6" cy="48.9" r="5" style="fill:var(--tone)"/><circle cx="135.1" cy="49.8" r="5" style="fill:var(--tone)"/><circle cx="128.8" cy="50.4" r="5" style="fill:var(--tone)"/><circle cx="140.5" cy="58.8" r="5" style="fill:var(--tone)"/><circle cx="141.0" cy="52.1" r="5" style="fill:var(--tone)"/><circle cx="129.6" cy="63.1" r="5" style="fill:var(--tone)"/></svg>Décalé</figure></div></div>
+<p>Ici, le centre de la cible est la valeur vraie. Au milieu, l’erreur est surtout aléatoire. À droite, elle est surtout systématique.</p>
+<p>Exemples d’erreurs systématiques : une balance mal réglée à zéro, une règle usée au bout, un frottement oublié dans le modèle.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Erreur et incertitude sont deux mots différents. L’erreur est un écart inconnu. L’incertitude est une largeur que tu sais estimer.</div><div><b>Au labo</b>Dans la vraie vie, tu ne vois pas le centre de la cible. Une série très serrée peut donc être fausse.</div></aside>
+</section>
+
+<section data-title="3. Type A">
+<div>
+<h2>3. Type A : tu as répété la mesure</h2>
+<p>Une évaluation de <b>type A</b> est <b>statistique</b>. Tu as \(n\) mesures \(x_1,\dots,x_n\) faites dans les mêmes conditions. La meilleure estimation est la moyenne \(\bar x\). L’écart-type expérimental \(s\) dit comment les mesures se dispersent :</p>
+<div class="co-key">\[\bar x=\frac1n\sum_{i=1}^nx_i\]\[s=\sqrt{\frac{1}{n-1}\sum_{i=1}^n(x_i-\bar x)^2}\]</div>
+<p>La moyenne varie moins qu’une mesure seule. Son incertitude-type est :</p>
+<div class="co-key">\[u(\bar x)=\frac{s}{\sqrt n}\]</div>
+<details><summary>Voir la démonstration</summary><p>Les \(n\) mesures sont indépendantes, de même variance \(\sigma^2\). Les variances s’ajoutent : la somme des \(x_i\) a pour variance \(n\sigma^2\).</p><p>On divise la somme par \(n\), donc la variance par \(n^2\) : la moyenne a pour variance \({\dfrac{\sigma^2}{n}}\), et pour écart-type \({\dfrac{\sigma}{\sqrt n}}\).</p><p>On ne connaît pas \(\sigma\). On le remplace par son estimation \(s\).</p></details>
+<p>Pour nos dix mesures : \({\bar x=20{,}040\ \mathrm s}\), \({s=0{,}084\ \mathrm s}\), donc \({u=\dfrac{0{,}084}{\sqrt{10}}=0{,}027\ \mathrm s}\).</p>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 234" role="img" aria-label="Les dix mesures sur un axe. La bande large, plus ou moins s, couvre la plupart des mesures. La bande étroite, plus ou moins u, entoure la moyenne"><rect x="160.9" y="66" width="278.2" height="100" style="fill:var(--tone-bg)"/><rect x="255.9" y="66" width="88.1" height="100" style="fill:var(--tone);opacity:.28"/><path class="w" d="M300.0 66V166"/><path class="ax" d="M30 166H574"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(576.0 166.0) rotate(90)"/><circle cx="432.0" cy="134.0" r="6" style="fill:var(--tone)"/><circle cx="201.0" cy="134.0" r="6" style="fill:var(--tone)"/><circle cx="316.5" cy="134.0" r="6" style="fill:var(--tone)"/><circle cx="514.5" cy="134.0" r="6" style="fill:var(--tone)"/><circle cx="135.0" cy="134.0" r="6" style="fill:var(--tone)"/><circle cx="366.0" cy="134.0" r="6" style="fill:var(--tone)"/><circle cx="250.5" cy="134.0" r="6" style="fill:var(--tone)"/><circle cx="415.5" cy="134.0" r="6" style="fill:var(--tone)"/><circle cx="69.0" cy="134.0" r="6" style="fill:var(--tone)"/><circle cx="300.0" cy="134.0" r="6" style="fill:var(--tone)"/><path class="ax" d="M69.0 166V173"/><text class="sm" x="69" y="196" text-anchor="middle">19,90</text><path class="ax" d="M234.0 166V173"/><text class="sm" x="234" y="196" text-anchor="middle">20,00</text><path class="ax" d="M399.0 166V173"/><text class="sm" x="399" y="196" text-anchor="middle">20,10</text><path class="ax" d="M564.0 166V173"/><text class="sm" x="564" y="196" text-anchor="middle">20,20</text><text class="sm" x="300" y="224" text-anchor="middle">dix périodes, en secondes</text><path class="w" d="M160.9 24H439.1"/><path class="w" d="M-6 9L0 0L6 9" transform="translate(160.9 24.0) rotate(-90)"/><path class="w" d="M-6 9L0 0L6 9" transform="translate(439.1 24.0) rotate(90)"/><text class="it" x="451" y="31" font-size="20" ><tspan font-style="normal" font-family="KaTeX_Main">±</tspan>s</text><path class="w" d="M255.9 52H344.1"/><path class="w" d="M-6 9L0 0L6 9" transform="translate(255.9 52.0) rotate(-90)"/><path class="w" d="M-6 9L0 0L6 9" transform="translate(344.1 52.0) rotate(90)"/><text class="it" x="356" y="59" font-size="20" ><tspan font-style="normal" font-family="KaTeX_Main">±</tspan>u</text></svg></div>
+<p>On divise par 10 : \({T=2{,}0040\ \mathrm s}\), avec \({u(T)=0{,}0027\ \mathrm s}\).</p>
+<h3>Combien de mesures <span class="co-nowrap">faut-il</span> ?</h3>
+<div class="co-fig co-lab" data-lab="mesuresNombre">
+<div class="co-row"><label for="coMesures"><b>Bouge le nombre de mesures :</b></label><output for="coMesures"></output></div>
+<div class="co-row"><input id="coMesures" type="range" min="0" max="8" step="1" value="1"></div>
+<div><svg data-plot="histogram" viewBox="0 0 420 300" role="img" aria-label="Histogramme des mesures simulées, avec leur moyenne et son incertitude-type"></svg><p>L’histogramme de \(n\) mesures simulées</p></div>
+<div><svg data-plot="uncertainty" viewBox="0 0 300 300" role="img" aria-label="Incertitude-type de la moyenne en fonction du nombre de mesures"></svg><p>\(u\) en secondes, selon \(n\). En pointillés, la courbe théorique</p></div>
+<div class="co-row is-picks"><button type="button" data-q="1">10</button><button type="button" data-q="4">100</button><button type="button" data-q="7">1 000</button></div>
+</div>
+<p>\(s\) se stabilise : c’est la dispersion de ta façon de mesurer. \(u\), elle, continue de baisser. Mais pour la diviser par 10, il faut <b>100 fois</b> plus de mesures.</p>
+</div>
+<aside><div><b>Pourquoi \({n-1}\) ?</b>Les écarts sont calculés par rapport à la moyenne de ces mêmes mesures. Ils sont donc un peu trop petits. Diviser par \({n-1}\) corrige ce défaut.</div><div><b class="is-trap">Piège</b>\(s\) décrit <b>une</b> mesure. \({s/\sqrt n}\) décrit la <b>moyenne</b>. N’oublie pas la racine.</div><div><b>En Python</b><code>np.std(x, ddof=1)</code> divise par \({n-1}\). Sans <code>ddof=1</code>, Python divise par \(n\).</div></aside>
+</section>
+
+<section data-title="4. Type B">
+<div>
+<h2>4. Type B : tu n’as qu’une seule mesure</h2>
+<p>Une évaluation de <b>type B</b> n’est <b>pas statistique</b>. Tu utilises ce que tu sais : la graduation, la notice, ton bon sens. Tu cherches la <b>demi-largeur</b> \(\Delta\) : tu es sûr que la valeur est entre \({x-\Delta}\) et \({x+\Delta}\). Si aucune valeur de cet intervalle n’est favorisée&nbsp;:</p>
+<div class="co-key">\[u(x)=\frac{\Delta}{\sqrt3}\]</div>
+<details><summary>Voir la démonstration</summary><p>L’écart \(\varepsilon\) est réparti uniformément entre \(-\Delta\) et \(\Delta\) : sa densité de probabilité vaut \(\dfrac{1}{2\Delta}\).</p><p>Sa moyenne est nulle, et sa variance est :\[u^2=\int_{-\Delta}^{\Delta}\frac{\varepsilon^2}{2\Delta}\,d\varepsilon=\frac{\Delta^2}{3}\]</p></details>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Situation</th><th>Demi-largeur \(\Delta\)</th><th>Incertitude-type</th></tr></thead><tbody>
+<tr><td><b>Règle</b> graduée en mm, une lecture</td><td>une demi-graduation : 0,5&nbsp;mm</td><td>0,29 mm</td></tr>
+<tr><td><b>Affichage</b> au centième de seconde</td><td>un demi-digit : 0,005 s</td><td>0,0029 s</td></tr>
+<tr><td><b>Résistance</b> de 470 Ω à 5 %</td><td>la tolérance : 23,5 Ω</td><td>14 Ω</td></tr>
+</tbody></table></div>
+<p>Pour notre pendule, la longueur va du point d’attache au centre de la bille. On l’estime à 3 mm près : \({\ell=0{,}996\ \mathrm m}\) et \({u(\ell)=\dfrac{3}{\sqrt3}=1{,}7\ \mathrm{mm}}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>\(\Delta\) est une <b>demi</b>-largeur. Un affichage au centième donne \({\Delta=0{,}005}\), pas 0,01.</div><div><b>Lis la notice</b>Si elle donne directement une incertitude-type, ne divise pas par \(\sqrt3\).</div></aside>
+</section>
+
+<section data-title="5. Composer">
+<div>
+<h2>5. L’incertitude-type composée</h2>
+<p>Tu ne mesures pas \(g\) directement. Tu le calcules avec \(\ell\) et \(T\). Leurs incertitudes se <b>propagent</b> jusqu’au résultat. Si \(x_1\) et \(x_2\) sont mesurées de façon <b>indépendante</b> :</p>
+<div class="co-key">\[y=x_1\pm x_2\]\[u(y)=\sqrt{u(x_1)^2+u(x_2)^2}\]</div>
+<div class="co-key">\[y=x_1x_2\ \text{ ou }\ \frac{x_1}{x_2}\]\[\frac{u(y)}{|y|}=\sqrt{\left(\frac{u(x_1)}{x_1}\right)^2+\left(\frac{u(x_2)}{x_2}\right)^2}\]</div>
+<p>Pour une somme ou une différence, on combine les incertitudes. Pour un produit ou un quotient, on combine les incertitudes <b>relatives</b>.</p>
+<details><summary>Voir la démonstration</summary><p><b>Somme.</b> Les petits écarts s’ajoutent : \({\delta y=\delta_1\pm\delta_2}\). On élève au carré, puis on prend la moyenne : \({\overline{\delta y^2}=\overline{\delta_1^2}+\overline{\delta_2^2}\pm2\,\overline{\delta_1\delta_2}}\). Les écarts sont indépendants et de moyenne nulle, donc le dernier terme est nul.</p><p><b>Produit.</b> \((x_1+\delta_1)(x_2+\delta_2)\approx x_1x_2+x_2\delta_1+x_1\delta_2\). On divise par \({y=x_1x_2}\) : \({\dfrac{\delta y}{y}\approx\dfrac{\delta_1}{x_1}+\dfrac{\delta_2}{x_2}}\). C’est une somme d’écarts relatifs.</p><p><b>Quotient.</b> Même calcul, avec un signe moins. Il disparaît avec le carré.</p></details>
+<h3>Deux cas simples</h3>
+<ul><li>Une constante exacte \(k\) ne fait que multiplier : \({u(kx)=|k|\,u(x)}\).</li><li>Un carré n’est pas un produit de deux mesures indépendantes, car \(x\) se trompe deux fois <b>dans le même sens</b> : \({\dfrac{u(x^2)}{x^2}=2\,\dfrac{u(x)}{|x|}}\).</li></ul>
+<h3>Qui est responsable ?</h3>
+<p>Pour le pendule, \({g=\dfrac{4\pi^2\ell}{T^2}=9{,}791\ \mathrm{m\cdot s^{-2}}}\). On compare les deux contributions relatives :</p>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th>Contribution</th><th>Valeur</th><th>Part du carré</th></tr></thead><tbody>
+<tr><td>\({2\,\dfrac{u(T)}{T}}\)</td><td>0,27 %</td><td>71 %</td></tr>
+<tr><td>\(\dfrac{u(\ell)}{\ell}\)</td><td>0,17 %</td><td>29 %</td></tr>
+</tbody></table></div>
+<p>\(\dfrac{u(g)}{g}=\sqrt{0{,}27^2+0{,}17^2}=0{,}32\ \%\), donc \({u(g)=0{,}031\ \mathrm{m\cdot s^{-2}}}\). Pour faire mieux, améliore d’abord la mesure de \(T\).</p>
+</div>
+<aside><div><b>À retenir</b>Les carrés écrasent les petits. Une contribution 3 fois plus petite qu’une autre est presque négligeable.</div><div><b class="is-trap">Piège</b>Dans une différence, les incertitudes s’<b>ajoutent</b> en carrés. Elles ne se retranchent jamais.</div><div><b>Type A et type B ensemble</b>Deux causes indépendantes sur la même grandeur :\[u=\sqrt{u_A^2+u_B^2}\]</div></aside>
+</section>
+
+<section data-title="6. Simuler">
+<div>
+<h2>6. Laisser le hasard faire le calcul</h2>
+<p>Autre idée : Python refait l’expérience 100 000 fois. À chaque fois, il tire au hasard un \(T\) et un \(\ell\) possibles, puis il calcule \(g\). L’écart-type de tous ces \(g\) est \(u(g)\). C’est une simulation <b>Monte-Carlo</b>.</p>
+<pre>import numpy as np
+
+rng = np.random.default_rng(1)
+N = 100000
+T = rng.normal(2.0040, 0.0027, N)
+L = rng.uniform(0.993, 0.999, N)
+g = 4 * np.pi**2 * L / T**2
+
+print(np.mean(g))
+print(np.std(g, ddof=1))</pre>
+<p>Le programme affiche 9.791 et 0.031 (arrondis ici). On retrouve le résultat de la formule.</p>
+<ul><li><code>rng.normal(m, u, N)</code> : loi normale. À utiliser après un type A.</li><li><code>rng.uniform(m - D, m + D, N)</code> : loi uniforme de demi-largeur \(\Delta\). À utiliser après un type B.</li></ul>
+</div>
+<aside><div><b>L’avantage</b>La méthode marche pour n’importe quelle formule, même compliquée. Pas besoin de dériver.</div><div><b class="is-trap">Piège</b>Augmenter <code>N</code> ne rend pas ta mesure meilleure. Tu connais seulement mieux \(u(g)\).</div></aside>
+</section>
+
+<section data-title="7. Écrire le résultat">
+<div>
+<h2>7. Intervalle de confiance et écriture</h2>
+<p>Quand beaucoup de petites causes indépendantes s’ajoutent, les mesures suivent souvent une <b>loi normale</b>. L’écart-type donne alors un <b>intervalle de confiance</b> :</p>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 294" role="img" aria-label="Loi normale centrée sur la valeur mesurée m : 68 pour cent des cas entre m moins u et m plus u, 95 pour cent entre m moins 2u et m plus 2u"><path d="M124.0 178.3L130.0 175.3L135.9 171.9L141.9 168.1L147.9 164.1L153.8 159.7L159.8 155.0L165.8 150.0L171.7 144.7L177.7 139.1L183.7 133.2L189.6 127.1L195.6 120.8L201.6 114.4L207.5 107.9L213.5 101.3L219.5 94.8L225.4 88.3L231.4 81.9L237.4 75.8L243.3 70.0L249.3 64.5L255.3 59.4L261.2 54.8L267.2 50.7L273.2 47.3L279.1 44.4L285.1 42.3L291.1 40.8L297.0 40.1L303.0 40.1L308.9 40.8L314.9 42.3L320.9 44.4L326.8 47.3L332.8 50.7L338.8 54.8L344.7 59.4L350.7 64.5L356.7 70.0L362.6 75.8L368.6 81.9L374.6 88.3L380.5 94.8L386.5 101.3L392.5 107.9L398.4 114.4L404.4 120.8L410.4 127.1L416.3 133.2L422.3 139.1L428.3 144.7L434.2 150.0L440.2 155.0L446.2 159.7L452.1 164.1L458.1 168.1L464.1 171.9L470.0 175.3L476.0 178.3L476.0 200L124.0 200Z" style="fill:var(--tone-bg)"/><path d="M212.0 103.0L215.0 99.7L218.0 96.4L220.9 93.1L223.9 89.9L226.9 86.7L229.9 83.5L232.9 80.4L235.9 77.3L238.8 74.3L241.8 71.4L244.8 68.6L247.8 65.8L250.8 63.2L253.8 60.6L256.7 58.2L259.7 55.9L262.7 53.7L265.7 51.7L268.7 49.8L271.7 48.1L274.6 46.5L277.6 45.1L280.6 43.8L283.6 42.8L286.6 41.9L289.6 41.1L292.5 40.6L295.5 40.2L298.5 40.0L301.5 40.0L304.5 40.2L307.5 40.6L310.4 41.1L313.4 41.9L316.4 42.8L319.4 43.8L322.4 45.1L325.4 46.5L328.3 48.1L331.3 49.8L334.3 51.7L337.3 53.7L340.3 55.9L343.3 58.2L346.2 60.6L349.2 63.2L352.2 65.8L355.2 68.6L358.2 71.4L361.2 74.3L364.1 77.3L367.1 80.4L370.1 83.5L373.1 86.7L376.1 89.9L379.1 93.1L382.0 96.4L385.0 99.7L388.0 103.0L388.0 200L212.0 200Z" style="fill:var(--tone);opacity:.28"/><path class="curve" d="M27.2 198.7L31.8 198.5L36.4 198.2L41.0 197.9L45.5 197.6L50.1 197.2L54.7 196.7L59.3 196.2L63.9 195.6L68.5 195.0L73.0 194.2L77.6 193.4L82.2 192.5L86.8 191.5L91.4 190.4L96.0 189.1L100.6 187.7L105.1 186.2L109.7 184.5L114.3 182.7L118.9 180.7L123.5 178.6L128.1 176.3L132.7 173.8L137.2 171.1L141.8 168.2L146.4 165.1L151.0 161.8L155.6 158.4L160.2 154.7L164.7 150.9L169.3 146.9L173.9 142.7L178.5 138.3L183.1 133.8L187.7 129.2L192.3 124.4L196.8 119.5L201.4 114.6L206.0 109.6L210.6 104.5L215.2 99.4L219.8 94.4L224.3 89.4L228.9 84.5L233.5 79.7L238.1 75.1L242.7 70.6L247.3 66.3L251.9 62.2L256.4 58.4L261.0 54.9L265.6 51.8L270.2 48.9L274.8 46.4L279.4 44.3L284.0 42.6L288.5 41.4L293.1 40.5L297.7 40.1L302.3 40.1L306.9 40.5L311.5 41.4L316.0 42.6L320.6 44.3L325.2 46.4L329.8 48.9L334.4 51.8L339.0 54.9L343.6 58.4L348.1 62.2L352.7 66.3L357.3 70.6L361.9 75.1L366.5 79.7L371.1 84.5L375.7 89.4L380.2 94.4L384.8 99.4L389.4 104.5L394.0 109.6L398.6 114.6L403.2 119.5L407.7 124.4L412.3 129.2L416.9 133.8L421.5 138.3L426.1 142.7L430.7 146.9L435.3 150.9L439.8 154.7L444.4 158.4L449.0 161.8L453.6 165.1L458.2 168.2L462.8 171.1L467.3 173.8L471.9 176.3L476.5 178.6L481.1 180.7L485.7 182.7L490.3 184.5L494.9 186.2L499.4 187.7L504.0 189.1L508.6 190.4L513.2 191.5L517.8 192.5L522.4 193.4L527.0 194.2L531.5 195.0L536.1 195.6L540.7 196.2L545.3 196.7L549.9 197.2L554.5 197.6L559.0 197.9L563.6 198.2L568.2 198.5L572.8 198.7"/><path class="ax" d="M20 200H580"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(582.0 200.0) rotate(90)"/><text class="sm" x="300" y="158" text-anchor="middle" font-weight="700">68 %</text><path class="ax" d="M124 200V207"/><text class="it" x="124" y="230" font-size="20" text-anchor="middle">m<tspan font-style="normal" font-family="KaTeX_Main">−2</tspan>u</text><path class="ax" d="M212 200V207"/><text class="it" x="212" y="230" font-size="20" text-anchor="middle">m<tspan font-style="normal" font-family="KaTeX_Main">−</tspan>u</text><path class="ax" d="M300 200V207"/><text class="it" x="300" y="230" font-size="20" text-anchor="middle">m</text><path class="ax" d="M388 200V207"/><text class="it" x="388" y="230" font-size="20" text-anchor="middle">m<tspan font-style="normal" font-family="KaTeX_Main">+</tspan>u</text><path class="ax" d="M476 200V207"/><text class="it" x="476" y="230" font-size="20" text-anchor="middle">m<tspan font-style="normal" font-family="KaTeX_Main">+2</tspan>u</text><path class="w" d="M124.0 254H476.0"/><path class="w" d="M-6 9L0 0L6 9" transform="translate(124.0 254.0) rotate(-90)"/><path class="w" d="M-6 9L0 0L6 9" transform="translate(476.0 254.0) rotate(90)"/><text class="sm" x="300" y="284" text-anchor="middle" font-weight="700">95 %</text></svg></div>
+<p>Avec \({m\pm3u}\), on monte à 99,7 %.</p>
+<p>L’<b>incertitude élargie</b> \(U\) est la demi-largeur de l’intervalle choisi. Le plus souvent, on prend 95 %&nbsp;:</p>
+<div class="co-key">\[U(x)=2\,u(x)\]</div>
+<h3>Les chiffres significatifs</h3>
+<ol><li>Garde un ou deux chiffres significatifs pour l’incertitude.</li><li>Arrête la valeur à la <b>même décimale</b>.</li><li>Dis ce que tu écris : \(u\), ou \(U\) avec son niveau de confiance.</li></ol>
+<p>Pour le pendule : \({g=9{,}791\ \mathrm{m\cdot s^{-2}}}\), avec \({u(g)=0{,}031\ \mathrm{m\cdot s^{-2}}}\). Ou bien, à 95 % de confiance&nbsp;:\[g=(9{,}79\pm0{,}06)\ \mathrm{m\cdot s^{-2}}\]</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>\({g=9{,}790923\pm0{,}06}\) n’a pas de sens. Les derniers chiffres sont du bruit.</div><div><b>Pendant le calcul</b>Garde plus de chiffres. Tu arrondis seulement à la fin.</div><div><b>Avec peu de mesures</b>Avec dix mesures, \(s\) est connu à 25 % près environ. Un troisième chiffre sur \(u\) serait donc inutile.</div></aside>
+</section>
+
+<section data-title="8. Comparer">
+<div>
+<h2>8. Deux valeurs <span class="co-nowrap">sont-elles</span> compatibles ?</h2>
+<p>Deux mesures ne sont jamais égales. La bonne question : leur écart <span class="co-nowrap">est-il</span> grand <b>devant son incertitude</b> ? L’incertitude-type de la différence \({m_1-m_2}\) vient du paragraphe 5. On calcule l’<b>écart normalisé</b> :</p>
+<div class="co-key">\[z=\frac{|m_1-m_2|}{\sqrt{u(m_1)^2+u(m_2)^2}}\]</div>
+<ul><li>Si \({z\le2}\), les deux valeurs sont <b>compatibles</b>.</li><li>Si \(z&gt;2\), elles sont <b>incompatibles</b> : il faut chercher pourquoi.</li></ul>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 226" role="img" aria-label="À gauche, deux résultats dont les courbes se recouvrent : z vaut 1. À droite, deux courbes bien séparées : z vaut 4"><path class="ax" d="M20 150H280M310 150H590"/><path class="curve" d="M64.0 149.3L66.4 149.1L68.8 148.7L71.2 148.2L73.6 147.6L76.0 146.8L78.4 145.7L80.7 144.4L83.1 142.8L85.5 140.7L87.9 138.3L90.3 135.3L92.7 131.8L95.1 127.8L97.5 123.2L99.8 118.1L102.2 112.4L104.6 106.1L107.0 99.5L109.4 92.5L111.8 85.3L114.2 78.1L116.5 71.0L118.9 64.2L121.3 57.9L123.7 52.4L126.1 47.6L128.5 44.0L130.9 41.4L133.3 40.2L135.6 40.2L138.0 41.4L140.4 44.0L142.8 47.6L145.2 52.4L147.6 57.9L150.0 64.2L152.3 71.0L154.7 78.1L157.1 85.3L159.5 92.5L161.9 99.5L164.3 106.1L166.7 112.4L169.0 118.1L171.4 123.2L173.8 127.8L176.2 131.8L178.6 135.3L181.0 138.3L183.4 140.7L185.8 142.8L188.1 144.4L190.5 145.7L192.9 146.8L195.3 147.6L197.7 148.2L200.1 148.7L202.5 149.1L204.8 149.3" style="stroke:var(--tone)"/><path class="dash" d="M134.4 150V40"/><path class="curve" d="M95.2 149.3L97.5 149.1L99.9 148.7L102.3 148.2L104.7 147.6L107.1 146.8L109.5 145.7L111.9 144.4L114.2 142.8L116.6 140.7L119.0 138.3L121.4 135.3L123.8 131.8L126.2 127.8L128.6 123.2L131.0 118.1L133.3 112.4L135.7 106.1L138.1 99.5L140.5 92.5L142.9 85.3L145.3 78.1L147.7 71.0L150.0 64.2L152.4 57.9L154.8 52.4L157.2 47.6L159.6 44.0L162.0 41.4L164.4 40.2L166.7 40.2L169.1 41.4L171.5 44.0L173.9 47.6L176.3 52.4L178.7 57.9L181.1 64.2L183.5 71.0L185.8 78.1L188.2 85.3L190.6 92.5L193.0 99.5L195.4 106.1L197.8 112.4L200.2 118.1L202.5 123.2L204.9 127.8L207.3 131.8L209.7 135.3L212.1 138.3L214.5 140.7L216.9 142.8L219.3 144.4L221.6 145.7L224.0 146.8L226.4 147.6L228.8 148.2L231.2 148.7L233.6 149.1L236.0 149.3" style="stroke:#2451C6"/><path class="dash" d="M165.6 150V40"/><text class="sm" x="150" y="186" text-anchor="middle" font-weight="700">z = 1</text><text class="sm" x="150" y="214" text-anchor="middle">compatibles</text><path class="curve" d="M317.4 149.3L319.8 149.1L322.1 148.7L324.5 148.2L326.9 147.6L329.3 146.8L331.7 145.7L334.1 144.4L336.5 142.8L338.9 140.7L341.2 138.3L343.6 135.3L346.0 131.8L348.4 127.8L350.8 123.2L353.2 118.1L355.6 112.4L357.9 106.1L360.3 99.5L362.7 92.5L365.1 85.3L367.5 78.1L369.9 71.0L372.3 64.2L374.6 57.9L377.0 52.4L379.4 47.6L381.8 44.0L384.2 41.4L386.6 40.2L389.0 40.2L391.4 41.4L393.7 44.0L396.1 47.6L398.5 52.4L400.9 57.9L403.3 64.2L405.7 71.0L408.1 78.1L410.4 85.3L412.8 92.5L415.2 99.5L417.6 106.1L420.0 112.4L422.4 118.1L424.8 123.2L427.2 127.8L429.5 131.8L431.9 135.3L434.3 138.3L436.7 140.7L439.1 142.8L441.5 144.4L443.9 145.7L446.2 146.8L448.6 147.6L451.0 148.2L453.4 148.7L455.8 149.1L458.2 149.3" style="stroke:var(--tone)"/><path class="dash" d="M387.8 150V40"/><path class="curve" d="M441.8 149.3L444.2 149.1L446.6 148.7L449.0 148.2L451.4 147.6L453.8 146.8L456.1 145.7L458.5 144.4L460.9 142.8L463.3 140.7L465.7 138.3L468.1 135.3L470.5 131.8L472.8 127.8L475.2 123.2L477.6 118.1L480.0 112.4L482.4 106.1L484.8 99.5L487.2 92.5L489.6 85.3L491.9 78.1L494.3 71.0L496.7 64.2L499.1 57.9L501.5 52.4L503.9 47.6L506.3 44.0L508.6 41.4L511.0 40.2L513.4 40.2L515.8 41.4L518.2 44.0L520.6 47.6L523.0 52.4L525.4 57.9L527.7 64.2L530.1 71.0L532.5 78.1L534.9 85.3L537.3 92.5L539.7 99.5L542.1 106.1L544.4 112.4L546.8 118.1L549.2 123.2L551.6 127.8L554.0 131.8L556.4 135.3L558.8 138.3L561.1 140.7L563.5 142.8L565.9 144.4L568.3 145.7L570.7 146.8L573.1 147.6L575.5 148.2L577.9 148.7L580.2 149.1L582.6 149.3" style="stroke:#2451C6"/><path class="dash" d="M512.2 150V40"/><text class="sm" x="450" y="186" text-anchor="middle" font-weight="700">z = 4</text><text class="sm" x="450" y="214" text-anchor="middle">incompatibles</text></svg></div>
+<p>Le seuil 2 est une <b>convention</b>. Elle vient de la loi normale : deux mesures correctes ne donnent \(z&gt;2\) que dans 5 % des cas.</p>
+<p>Le pendule était à Rabat, où \({g=9{,}80\ \mathrm{m\cdot s^{-2}}}\) (valeur de référence, incertitude négligeable) : \({z=\dfrac{9{,}80-9{,}791}{0{,}031}=0{,}3}\). C’est compatible.</p>
+<h3>Si c’est incompatible</h3>
+<ul><li>Une erreur <b>systématique</b> a été oubliée.</li><li>Une <b>incertitude</b> a été sous-estimée.</li><li>Le <b>modèle</b> est faux, ou utilisé hors de son domaine.</li><li>Une faute : lecture, unité, calcul.</li><li>La malchance : 1 fois sur 20. Dans ce cas, recommence.</li></ul>
+</div>
+<aside><div><b class="is-trap">Piège</b>Compatible ne veut pas dire précis. Avec une énorme incertitude, tout devient compatible.</div><div><b>Au concours</b>Ne dis pas « les valeurs sont proches ». Calcule \(z\), compare à 2, conclus.</div></aside>
+</section>
+
+<section data-title="9. La droite">
+<div>
+<h2>9. La régression linéaire</h2>
+<p>Au lieu d’une seule longueur, on en prend six. Pour chacune, on mesure \(T\) avec \({u(T)=0{,}02\ \mathrm s}\) :</p>
+<div class="co-scroll"><table class="co-tight"><tbody>
+<tr><td>\(\ell\) (m)</td><td>0,10</td><td>0,30</td><td>0,50</td><td>0,70</td><td>0,90</td><td>1,10</td></tr>
+<tr><td>\(T\) (s)</td><td>0,64</td><td>1,12</td><td>1,43</td><td>1,65</td><td>1,92</td><td>2,11</td></tr>
+</tbody></table></div>
+<p>Le modèle \({T=2\pi\sqrt{\ell/g}}\) n’est pas une droite. On choisit donc d’autres axes :</p>
+<div class="co-key">\[T^2=\frac{4\pi^2}{g}\,\ell\]</div>
+<p>On trace \({y=T^2}\) en fonction de \({x=\ell}\). Un logiciel cherche la droite \({y=ax+b}\) la plus proche des points. Il donne \({a=4{,}03\ \mathrm{s^2\cdot m^{-1}}}\) et \({b=0{,}01\ \mathrm{s^2}}\). Alors \({g=\dfrac{4\pi^2}{a}=9{,}80\ \mathrm{m\cdot s^{-2}}}\).</p>
+<h3>La droite <span class="co-nowrap">est-elle</span> acceptable ?</h3>
+<p>Le logiciel trouve <b>toujours</b> une droite, même si le modèle est faux. C’est à toi de valider :</p>
+<ul><li><b>Avec les barres d’incertitude</b> : la droite doit passer par les barres, ou tout près.</li><li><b>Avec les écarts normalisés</b> : pour chaque point, \[z_i=\frac{y_i-(ax_i+b)}{u(y_i)}\]Presque tous doivent être entre −2 et 2, avec des signes répartis au hasard.</li></ul>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 386" role="img" aria-label="À gauche, T au carré selon la longueur : les écarts normalisés restent entre moins 2 et 2. À droite, T selon la longueur : les écarts normalisés dessinent une arche et vont de moins 6 à 5"><path class="ax" d="M46 30V170H278"/><text class="it" x="56" y="36" font-size="20" >T<tspan font-size="70%" dy="-8" font-style="normal" font-family="KaTeX_Main">2</tspan></text><text class="it" x="268" y="196" font-size="20" >ℓ</text><path class="curve is-thin" d="M46.0 169.7L270.2 44.6"/><path class="w" d="M65.5 159.6V158.2"/><circle cx="65.5" cy="158.9" r="4" style="fill:#121E35"/><path class="w" d="M104.5 137.3V134.9"/><circle cx="104.5" cy="136.1" r="4" style="fill:#121E35"/><path class="w" d="M143.5 116.3V113.2"/><circle cx="143.5" cy="114.8" r="4" style="fill:#121E35"/><path class="w" d="M182.5 98.3V94.7"/><circle cx="182.5" cy="96.5" r="4" style="fill:#121E35"/><path class="w" d="M221.5 72.5V68.4"/><circle cx="221.5" cy="70.5" r="4" style="fill:#121E35"/><path class="w" d="M260.5 52.1V47.5"/><circle cx="260.5" cy="49.8" r="4" style="fill:#121E35"/><rect x="46" y="269" width="232" height="32" style="fill:var(--tone-bg)"/><path class="ax" d="M46 225V345M46 285H278"/><text class="it" x="56" y="232" font-size="20" >z</text><path class="v" d="M65.5 285V286.7"/><circle cx="65.5" cy="286.7" r="5" style="fill:var(--tone)"/><path class="v" d="M104.5 285V278.9"/><circle cx="104.5" cy="278.9" r="5" style="fill:var(--tone)"/><path class="v" d="M143.5 285V282.3"/><circle cx="143.5" cy="282.3" r="5" style="fill:var(--tone)"/><path class="v" d="M182.5 285V298.1"/><circle cx="182.5" cy="298.1" r="5" style="fill:var(--tone)"/><path class="v" d="M221.5 285V279.8"/><circle cx="221.5" cy="279.8" r="5" style="fill:var(--tone)"/><path class="v" d="M260.5 285V284.0"/><circle cx="260.5" cy="284.0" r="5" style="fill:var(--tone)"/><text class="sm" x="40" y="274" text-anchor="end">2</text><text class="sm" x="40" y="308" text-anchor="end">−2</text><path class="ax" d="M346 30V170H578"/><text class="it" x="356" y="36" font-size="20" >T</text><text class="it" x="568" y="196" font-size="20" >ℓ</text><path class="curve is-thin" d="M346.0 136.3L570.2 47.9"/><path class="w" d="M365.5 136.5V134.4"/><circle cx="365.5" cy="135.4" r="4" style="fill:#121E35"/><path class="w" d="M404.5 110.6V108.4"/><circle cx="404.5" cy="109.5" r="4" style="fill:#121E35"/><path class="w" d="M443.5 93.9V91.7"/><circle cx="443.5" cy="92.8" r="4" style="fill:#121E35"/><path class="w" d="M482.5 82.0V79.8"/><circle cx="482.5" cy="80.9" r="4" style="fill:#121E35"/><path class="w" d="M521.5 67.4V65.2"/><circle cx="521.5" cy="66.3" r="4" style="fill:#121E35"/><path class="w" d="M560.5 57.1V55.0"/><circle cx="560.5" cy="56.1" r="4" style="fill:#121E35"/><rect x="346" y="269" width="232" height="32" style="fill:var(--tone-bg)"/><path class="ax" d="M346 225V345M346 285H578"/><text class="it" x="356" y="232" font-size="20" >z</text><path class="v" d="M365.5 285V335.5"/><circle cx="365.5" cy="335.5" r="5" style="fill:var(--tone)"/><path class="v" d="M404.5 285V257.4"/><circle cx="404.5" cy="257.4" r="5" style="fill:var(--tone)"/><path class="v" d="M443.5 285V247.4"/><circle cx="443.5" cy="247.4" r="5" style="fill:var(--tone)"/><path class="v" d="M482.5 285V273.3"/><circle cx="482.5" cy="273.3" r="5" style="fill:var(--tone)"/><path class="v" d="M521.5 285V279.2"/><circle cx="521.5" cy="279.2" r="5" style="fill:var(--tone)"/><path class="v" d="M560.5 285V317.2"/><circle cx="560.5" cy="317.2" r="5" style="fill:var(--tone)"/><text class="sm" x="340" y="274" text-anchor="end">2</text><text class="sm" x="340" y="308" text-anchor="end">−2</text><text class="sm" x="162" y="374" text-anchor="middle" font-weight="700">Points au hasard</text><text class="sm" x="462" y="374" text-anchor="middle" font-weight="700">Points en arche</text></svg></div>
+<p>À gauche, on valide. À droite, on a tracé \(T\) en fonction de \(\ell\) : la droite semble correcte de loin, mais les écarts vont de −6 à 5 et forment une arche. Le modèle affine est faux.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Un coefficient \(r^2\) proche de 1 ne valide rien. Pour la mauvaise droite, \({r^2=0{,}975}\).</div><div><b>Sur la figure</b>Les barres d’incertitude sont presque invisibles. C’est là que les écarts normalisés sont utiles.</div><div><b>D’où vient \(u(y)\) ?</b>Du carré : \({u(T^2)=2T\,u(T)}\).</div></aside>
+</section>
+
+<section data-title="10. En Python">
+<div>
+<h2>10. L’incertitude sur la pente, avec Python</h2>
+<p><code>np.polyfit</code> donne \(a\) et \(b\). Pour leurs incertitudes, on utilise encore Monte-Carlo. On déplace chaque point au hasard, selon son incertitude. On refait la droite. On recommence 10 000 fois. L’écart-type des pentes est \(u(a)\).</p>
+<pre>import numpy as np
+import matplotlib.pyplot as plt
+
+L = np.array([0.10, 0.30, 0.50, 0.70, 0.90, 1.10])
+T = np.array([0.64, 1.12, 1.43, 1.65, 1.92, 2.11])
+y = T**2
+uy = 2 * T * 0.02
+
+a, b = np.polyfit(L, y, 1)
+z = (y - (a * L + b)) / uy
+
+rng = np.random.default_rng(1)
+N = 10000
+A = np.zeros(N)
+B = np.zeros(N)
+for i in range(N):
+    yi = rng.normal(y, uy)
+    A[i], B[i] = np.polyfit(L, yi, 1)
+ua = np.std(A, ddof=1)
+ub = np.std(B, ddof=1)
+print(a, ua)
+print(b, ub)
+
+plt.errorbar(L, y, yerr=uy, fmt="o")
+plt.plot(L, a * L + b)
+plt.show()</pre>
+<p>Résultat : \({a=4{,}027\ \mathrm{s^2\cdot m^{-1}}}\) avec \({u(a)=0{,}075}\), et \({b=0{,}012\ \mathrm{s^2}}\) avec \({u(b)=0{,}037}\).</p>
+<ul><li>\(g\) est un quotient, avec la même incertitude relative que \(a\) : \({u(g)=9{,}80\times\dfrac{0{,}075}{4{,}03}=0{,}18\ \mathrm{m\cdot s^{-2}}}\).</li><li>\(b\) est compatible avec 0 : \({z=0{,}3}\). Le modèle prévoit bien une droite qui passe par l’origine.</li></ul>
+</div>
+<aside><div><b>Lis la boucle</b><code>rng.normal(y, uy)</code> tire d’un coup les six points. Chacun a sa propre incertitude.</div><div><b>Pourquoi garder \(b\) ?</b>Si \(b\) n’est pas compatible avec 0, tu viens de détecter une erreur systématique.</div></aside>
+</section>
+
+<section data-title="La méthode">
+<div>
+<h2>La méthode pour traiter une mesure</h2>
+<ol><li><b>Liste les sources</b> : opérateur, environnement, instrument, méthode.</li><li><b>Évalue chaque \(u\).</b> Mesure répétée : \({s/\sqrt n}\). Mesure unique : \({\Delta/\sqrt3}\).</li><li><b>Compose.</b> Somme ou différence : incertitudes. Produit ou quotient : incertitudes relatives. Formule compliquée : Monte-Carlo.</li><li><b>Compare les contributions.</b> La plus grande dit quoi améliorer.</li><li><b>Écris</b> : un ou deux chiffres pour l’incertitude, la même décimale pour la valeur, l’unité.</li><li><b>Compare</b> avec \(z\), puis conclus. Si \(z&gt;2\), propose une cause.</li></ol>
+</div>
+<aside><div><b>Le contrôle</b>\(u\) a l’unité de la grandeur. Pour une bonne mesure, l’incertitude relative est petite devant 1. Une incertitude composée est toujours plus grande que chacune de ses contributions.</div></aside>
+</section>
+
+</div>
+
+<div data-course-panel="summary">
+<div class="co-bar"><div><h2>La fiche</h2><p>Cache les formules, <span class="co-nowrap">dis-les</span> de tête, puis vérifie.</p></div><button type="button" class="in-button" data-course-hide>Tout cacher</button></div>
+<div class="co-rows">
+<div><div><b>Moyenne</b><small>De \(n\) mesures</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\bar x=\dfrac1n\displaystyle\sum_{i=1}^nx_i}\)</span></button></div>
+<div><div><b>Écart-type expérimental</b><small>La dispersion d’une mesure</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({s=\sqrt{\dfrac{1}{n-1}\displaystyle\sum_{i=1}^n(x_i-\bar x)^2}}\)</span></button></div>
+<div><div><b>Type A</b><small>Mesure répétée</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({u(\bar x)=\dfrac{s}{\sqrt n}}\)</span></button></div>
+<div><div><b>Type B</b><small>Mesure unique, demi-largeur \(\Delta\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({u(x)=\dfrac{\Delta}{\sqrt3}}\)</span></button></div>
+<div><div><b>Deux causes</b><small>Sur la même grandeur</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({u=\sqrt{u_A^2+u_B^2}}\)</span></button></div>
+<div><div><b>Somme ou différence</b><small>\({y=x_1\pm x_2}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({u(y)=\sqrt{u(x_1)^2+u(x_2)^2}}\)</span></button></div>
+<div><div><b>Produit ou quotient</b><small>Avec les incertitudes relatives</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\dfrac{u(y)}{|y|}=\sqrt{\left(\dfrac{u(x_1)}{x_1}\right)^2+\left(\dfrac{u(x_2)}{x_2}\right)^2}}\)</span></button></div>
+<div><div><b>Carré</b><small>Même mesure utilisée deux fois</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\dfrac{u(x^2)}{x^2}=2\,\dfrac{u(x)}{|x|}}\)</span></button></div>
+<div><div><b>Loi normale</b><small>Niveaux de confiance</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({m\pm u}\) : 68 % ; \({m\pm2u}\) : 95 %</span></button></div>
+<div><div><b>Incertitude élargie</b><small>À 95 %</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({U(x)=2\,u(x)}\)</span></button></div>
+<div><div><b>Écart normalisé</b><small>Compatibles si \({z\le2}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({z=\dfrac{|m_1-m_2|}{\sqrt{u(m_1)^2+u(m_2)^2}}}\)</span></button></div>
+<div><div><b>Point et droite</b><small>Entre −2 et 2, signes au hasard</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({z_i=\dfrac{y_i-(ax_i+b)}{u(y_i)}}\)</span></button></div>
+<div><div><b>Monte-Carlo</b><small>Incertitude sur un résultat</small></div><button type="button" class="co-formula" aria-pressed="false"><span>Tirer au hasard, recalculer, prendre l’écart-type</span></button></div>
+</div>
+<p class="co-traps"><b>Les 3 pièges.</b> L’incertitude de la moyenne est \({s/\sqrt n}\), pas \(s\). Répéter la mesure ne réduit pas une erreur systématique. Un \(r^2\) proche de 1 ne valide pas un modèle.</p>
+</div>
+
+<div data-course-panel="easy">
+<h2>Exercices faciles</h2><p class="co-muted">Cherche d’abord seul. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>1. Huit fois la même lentille</h3>
+<p>En TP, un groupe mesure huit fois la distance focale d’une lentille, en refaisant la mise au point à chaque fois. En cm : 12,4 ; 12,7 ; 12,5 ; 12,3 ; 12,6 ; 12,8 ; 12,5 ; 12,2.</p>
+<ol><li>Type A ou type B ?</li><li>Calcule la moyenne et l’écart-type expérimental \(s\).</li><li>Calcule l’incertitude-type de la moyenne.</li><li>Écris le résultat à 95 % de confiance.</li><li>Combien de mesures <span class="co-nowrap">faudrait-il</span> pour atteindre \({u=0{,}020\ \mathrm{cm}}\) ?</li></ol></div>
+<div><details><summary>Indice</summary><p>La somme des carrés des écarts à la moyenne vaut \({0{,}28\ \mathrm{cm^2}}\).</p></details>
+<details><summary>Correction</summary><ol><li>Type A : la mesure est répétée, on fait des statistiques.</li><li>\({\bar f=\dfrac{100{,}0}{8}=12{,}50\ \mathrm{cm}}\) et \({s=\sqrt{\dfrac{0{,}28}{7}}=0{,}20\ \mathrm{cm}}\).</li><li>\({u=\dfrac{0{,}20}{\sqrt8}=0{,}071\ \mathrm{cm}}\).</li><li>\({U=2u=0{,}14\ \mathrm{cm}}\), donc \({f=(12{,}50\pm0{,}14)\ \mathrm{cm}}\).</li><li>\({\sqrt n=\dfrac{s}{u}=10}\), donc \({n=100}\). C’est long : mieux vaut améliorer la mise au point.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>2. Lire un appareil</h3>
+<p>Chaque grandeur n’est mesurée qu’une seule fois.</p>
+<ol><li>Une longueur est la différence de deux lectures sur une règle graduée en mm, chacune à une demi-graduation près. Calcule son incertitude-type.</li><li>Un voltmètre affiche 6,42 V. La notice dit : précision ±(0,5 % de la lecture + 2 digits). Un digit vaut 0,01 V. Calcule \(\Delta\), puis \(u\).</li><li>Une résistance porte l’indication 470 Ω, 5 %. Calcule son incertitude-type.</li></ol></div>
+<div><details><summary>Indice</summary><p>Trouve toujours la demi-largeur, puis divise par \(\sqrt3\). Une longueur demande deux lectures.</p></details>
+<details><summary>Correction</summary><ol><li>Une lecture : \({\dfrac{0{,}5}{\sqrt3}=0{,}29\ \mathrm{mm}}\). Une différence de deux lectures : \({0{,}29\times\sqrt2=0{,}41\ \mathrm{mm}}\).</li><li>\({\Delta=0{,}005\times6{,}42+0{,}02=0{,}052\ \mathrm V}\), donc \({u=\dfrac{0{,}052}{\sqrt3}=0{,}030\ \mathrm V}\).</li><li>\({\Delta=23{,}5\ \Omega}\), donc \({u=14\ \Omega}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>3. Quel appareil changer ?</h3>
+<p>On mesure une résistance avec la loi d’Ohm. On lit \({U=5{,}00\ \mathrm V}\) avec \({u(U)=0{,}02\ \mathrm V}\), et \({I=25{,}0\ \mathrm{mA}}\) avec \({u(I)=0{,}4\ \mathrm{mA}}\).</p>
+<ol><li>Calcule \(R\).</li><li>Calcule les deux incertitudes relatives. Laquelle domine ?</li><li>Calcule \(u(R)\) et écris le résultat.</li><li>Tu as de l’argent pour un seul appareil deux fois plus précis. Lequel <span class="co-nowrap">achètes-tu</span> ? Donne le nouveau \(u(R)\) dans les deux cas.</li></ol></div>
+<div><details><summary>Indice</summary><p>\(R\) est un quotient : on combine les incertitudes relatives.</p></details>
+<details><summary>Correction</summary><ol><li>\({R=\dfrac UI=\dfrac{5{,}00}{0{,}0250}=200\ \Omega}\).</li><li>\({\dfrac{u(U)}{U}=0{,}4\ \%}\) et \({\dfrac{u(I)}{I}=1{,}6\ \%}\). C’est l’intensité qui domine.</li><li>\({\dfrac{u(R)}{R}=\sqrt{0{,}4^2+1{,}6^2}=1{,}65\ \%}\), donc \({u(R)=3{,}3\ \Omega}\). Résultat : \({R=200{,}0\ \Omega}\) avec \({u(R)=3{,}3\ \Omega}\).</li><li>Meilleur voltmètre : \({200\times\sqrt{0{,}2^2+1{,}6^2}\ \%=3{,}2\ \Omega}\). Meilleur ampèremètre : \({200\times\sqrt{0{,}4^2+0{,}8^2}\ \%=1{,}8\ \Omega}\). On achète l’ampèremètre.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>4. Bien écrire</h3>
+<p>Un compte rendu contient trois résultats, avec leurs incertitudes-types :</p><ul><li>\({R=217{,}483\ \Omega}\) et \({u(R)=3{,}274\ \Omega}\) ;</li><li>\({\lambda=589{,}3162\ \mathrm{nm}}\) et \({u(\lambda)=0{,}0412\ \mathrm{nm}}\) ;</li><li>\({C=4{,}7132\ \mathrm{\mu F}}\) et \({u(C)=0{,}0968\ \mathrm{\mu F}}\).</li></ul>
+<ol><li>Réécris chaque résultat avec deux chiffres significatifs pour \(u\).</li><li>Donne l’intervalle de confiance à 95 % pour \(R\).</li><li>Un élève écrit : « La vraie valeur de \(R\) est forcément dans cet intervalle. » Que <span class="co-nowrap">réponds-tu</span> ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Arrondis d’abord l’incertitude, puis la valeur à la même décimale.</p></details>
+<details><summary>Correction</summary><ol><li>\({R=217{,}5\ \Omega}\), \({u=3{,}3\ \Omega}\). \({\lambda=589{,}316\ \mathrm{nm}}\), \({u=0{,}041\ \mathrm{nm}}\). \({C=4{,}713\ \mathrm{\mu F}}\), \({u=0{,}097\ \mathrm{\mu F}}\).</li><li>\({U=2\times3{,}27=6{,}5\ \Omega}\) : de 210,9 à 224,0 Ω.</li><li>Non. Si les écarts suivent une loi normale, on se trompe environ 1 fois sur 20. Et une erreur systématique oubliée peut tout décaler.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>5. La glace qui fond</h3>
+<p>Trois binômes d’une classe de Fès mesurent l’enthalpie de fusion de la glace, en \({\mathrm{kJ\cdot kg^{-1}}}\). A : 318, avec \({u=9}\). B : 338, avec \({u=6}\). C : 356, avec \({u=6}\). La référence est 334, d’incertitude négligeable.</p>
+<ol><li>A et B <span class="co-nowrap">sont-ils</span> compatibles entre eux ?</li><li>Compare chaque binôme à la référence.</li><li>C a pris sa glace directement au congélateur, et a supposé qu’elle était à 0 °C. Dans quel sens cela <span class="co-nowrap">fausse-t-il</span> le résultat ? Estime la température de la glace. Pour la glace, \({c=2{,}1\ \mathrm{kJ\cdot K^{-1}\cdot kg^{-1}}}\).</li><li>Répéter dix fois l’expérience <span class="co-nowrap">aurait-il</span> aidé C ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Avec une référence d’incertitude négligeable, le dénominateur de \(z\) est juste \(u\). Une glace trop froide doit d’abord se réchauffer.</p></details>
+<details><summary>Correction</summary><ol><li>\({z=\dfrac{20}{\sqrt{9^2+6^2}}=1{,}8}\) : oui.</li><li>A : \({\dfrac{16}{9}=1{,}8}\), compatible. B : \({\dfrac46=0{,}7}\), compatible. C : \({\dfrac{22}{6}=3{,}7}\), incompatible.</li><li>La glace prend de la chaleur pour se réchauffer jusqu’à 0 °C, puis pour fondre. Le résultat est trop grand. L’excès de \({22\ \mathrm{kJ\cdot kg^{-1}}}\) correspond à \({\dfrac{22}{2{,}1}\approx10}\) °C : la glace était vers −10 °C.</li><li>Non. C’est une erreur systématique : elle est la même à chaque essai.</li></ol></details></div></article>
+
+</div>
+
+<div data-course-panel="advanced">
+<h2>Exercices avancés</h2><p class="co-muted">Les mêmes idées, avec plus d’étapes. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>6. Deux huiles d’olive</h3>
+<p>À Meknès, un laboratoire contrôle un flacon d’huile. On pèse un bécher vide, \({m_1=42{,}31\ \mathrm g}\). On y verse \({V=25{,}00\ \mathrm{mL}}\) d’huile et on pèse encore : \({m_2=65{,}14\ \mathrm g}\). Notices : balance ±0,01 g, pipette ±0,04 mL. Les deux erreurs de pesée sont supposées indépendantes.</p>
+<ol><li>Calcule la masse d’huile \(m\) et \(u(m)\).</li><li>Calcule la masse volumique \(\rho\).</li><li>Compare les contributions de \(m\) et de \(V\), puis calcule \(u(\rho)\).</li><li>Un second flacon, mesuré avec une autre pipette du même modèle, donne \({0{,}9180\ \mathrm{g\cdot mL^{-1}}}\) avec la même incertitude. <span class="co-nowrap">Est-ce</span> la même huile ?</li><li>On remplace les pipettes par deux éprouvettes à ±0,5 mL. On trouve les mêmes valeurs. <span class="co-nowrap">Peut-on</span> encore conclure ?</li></ol></div>
+<div><details><summary>Indice</summary><p>\(m\) est une différence, \(\rho\) est un quotient. Traite-les dans cet ordre.</p></details>
+<details><summary>Correction</summary><ol><li>\({m=22{,}83\ \mathrm g}\). Une pesée : \({\dfrac{0{,}01}{\sqrt3}=0{,}0058\ \mathrm g}\). Deux pesées : \({u(m)=0{,}0058\sqrt2=0{,}0082\ \mathrm g}\).</li><li>\({\rho=\dfrac{22{,}83}{25{,}00}=0{,}9132\ \mathrm{g\cdot mL^{-1}}}\).</li><li>\({\dfrac{u(m)}{m}=0{,}036\ \%}\) et \({\dfrac{u(V)}{V}=\dfrac{0{,}04}{25\sqrt3}=0{,}092\ \%}\). La pipette domine. Au total 0,099 %, donc \({u(\rho)=0{,}0009\ \mathrm{g\cdot mL^{-1}}}\).</li><li>\({z=\dfrac{0{,}9180-0{,}9132}{0{,}0009\sqrt2}=3{,}8}\) : incompatibles. Les deux huiles sont différentes, sauf si leur température a changé entre les deux mesures.</li><li>\({\dfrac{u(V)}{V}=\dfrac{0{,}5}{25\sqrt3}=1{,}15\ \%}\), donc \({u(\rho)=0{,}011}\) et \({z=0{,}3}\). Les valeurs deviennent compatibles, mais seulement parce que la mesure est mauvaise. On ne peut plus rien distinguer.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>7. L’ultrason en retard</h3>
+<p>Un émetteur envoie une salve d’ultrasons vers un récepteur placé à la distance \(d\). On lit le retard \(t\) sur l’oscilloscope, avec \({u(t)=0{,}010\ \mathrm{ms}}\). L’incertitude sur \(d\) est négligeable.</p><div class="co-scroll"><table class="co-tight"><tbody><tr><td>\(d\) (m)</td><td>0,20</td><td>0,40</td><td>0,60</td><td>0,80</td><td>1,00</td></tr><tr><td>\(t\) (ms)</td><td>0,62</td><td>1,20</td><td>1,78</td><td>2,34</td><td>2,94</td></tr></tbody></table></div><p>Une régression \({t=ad+b}\) et une simulation Monte-Carlo donnent \({a=2{,}890\ \mathrm{ms\cdot m^{-1}}}\), \({u(a)=0{,}016}\), \({b=0{,}042\ \mathrm{ms}}\) et \({u(b)=0{,}010\ \mathrm{ms}}\). À la température de la salle, la célérité attendue est \({346{,}3\ \mathrm{m\cdot s^{-1}}}\), avec \({u=0{,}6\ \mathrm{m\cdot s^{-1}}}\).</p>
+<ol><li>Calcule les cinq écarts normalisés. La droite <span class="co-nowrap">est-elle</span> validée ?</li><li><span class="co-nowrap">Déduis-en</span> la célérité \(c\) et son incertitude-type.</li><li><span class="co-nowrap">Est-elle</span> compatible avec la valeur attendue ?</li><li>\(b\) <span class="co-nowrap">est-il</span> compatible avec 0 ? Propose une cause.</li><li>Et si on calcule \({c=d/t}\) avec le dernier point seul ?</li><li>Écris les deux lignes de la boucle Python qui tirent cinq retards, puis refont la droite.</li></ol></div>
+<div><details><summary>Indice</summary><p>\({c=1/a}\) a la même incertitude relative que \(a\). Attention aux millisecondes.</p></details>
+<details><summary>Correction</summary><ol><li>La droite donne 0,620 ; 1,198 ; 1,776 ; 2,354 ; 2,932 ms. Donc \({z=0}\) ; 0,2 ; 0,4 ; −1,4 ; 0,8. Tous sont entre −2 et 2, sans tendance : oui.</li><li>\({c=\dfrac{1}{2{,}890\times10^{-3}}=346{,}0\ \mathrm{m\cdot s^{-1}}}\) et \({u(c)=346\times\dfrac{0{,}016}{2{,}890}=1{,}9\ \mathrm{m\cdot s^{-1}}}\).</li><li>\({z=\dfrac{0{,}3}{\sqrt{1{,}9^2+0{,}6^2}}=0{,}15}\) : oui.</li><li>\({z=\dfrac{0{,}042}{0{,}010}=4{,}2}\) : non. Il y a un retard fixe d’environ 0,04 ms. Il peut venir de l’électronique, ou de capteurs placés un peu en retrait dans leur boîtier.</li><li>\({c=\dfrac{1{,}00}{2{,}94\times10^{-3}}=340\ \mathrm{m\cdot s^{-1}}}\), avec \({u(c)=340\times\dfrac{0{,}010}{2{,}94}=1{,}2}\). Alors \({z=4{,}7}\) : incompatible. Le retard fixe fausse ce calcul. La pente, elle, n’en dépend pas.</li><li><code>ti = rng.normal(t, 0.010)</code> puis <code>A[i], B[i] = np.polyfit(d, ti, 1)</code>.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>8. Une chute trop lente</h3>
+<p>On lâche une bille sans vitesse d’une hauteur \({h=2{,}000\ \mathrm m}\), avec \({u(h)=5\ \mathrm{mm}}\). On chronomètre la chute à la main, 25 fois. Moyenne : \({t=0{,}690\ \mathrm s}\). Écart-type expérimental : \({s=0{,}040\ \mathrm s}\). Les frottements sont négligeables.</p>
+<ol><li>Montre que \({g=\dfrac{2h}{t^2}}\), puis calcule \(g\).</li><li>Calcule \(u(t)\), puis \(u(g)\).</li><li>Compare à \({9{,}80\ \mathrm{m\cdot s^{-2}}}\).</li><li>Un élève propose de faire 1000 mesures. Bonne idée ?</li><li>La personne arrête le chronomètre trop tard. On mesure ce retard à part : \({\tau=0{,}050\ \mathrm s}\), avec \({u(\tau)=0{,}010\ \mathrm s}\). Corrige \(t\), puis \(g\) et son incertitude. Conclus.</li></ol></div>
+<div><details><summary>Indice</summary><p>\(\dfrac{u(t^2)}{t^2}=2\,\dfrac{u(t)}{t}\). Le temps corrigé \({t-\tau}\) est une différence.</p></details>
+<details><summary>Correction</summary><ol><li>Chute libre : \({h=\frac12gt^2}\). Donc \({g=\dfrac{2\times2{,}000}{0{,}690^2}=8{,}40\ \mathrm{m\cdot s^{-2}}}\).</li><li>\({u(t)=\dfrac{0{,}040}{5}=0{,}008\ \mathrm s}\). Contributions relatives : \({2\,\dfrac{u(t)}{t}=2{,}3\ \%}\) et \({\dfrac{u(h)}{h}=0{,}25\ \%}\), négligeable. \({u(g)=0{,}20\ \mathrm{m\cdot s^{-2}}}\).</li><li>\({z=\dfrac{9{,}80-8{,}40}{0{,}196}=7{,}1}\) : incompatible.</li><li>Non. \(u(t)\) baisserait, mais la moyenne resterait trop grande. L’erreur est systématique, et \(z\) augmenterait encore.</li><li>\({t-\tau=0{,}640\ \mathrm s}\), avec \({u=\sqrt{0{,}008^2+0{,}010^2}=0{,}013\ \mathrm s}\). Alors \({g=9{,}77\ \mathrm{m\cdot s^{-2}}}\) et \({u(g)=0{,}39\ \mathrm{m\cdot s^{-2}}}\), donc \({z=0{,}1}\) : compatible. L’incertitude a augmenté, mais le résultat est enfin honnête.</li></ol></details></div></article>
+
+</div>

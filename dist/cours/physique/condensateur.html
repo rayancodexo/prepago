@@ -1,0 +1,219 @@
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<!-- Condensateur. PSI, programme officiel de physique, partie 3.2.
+     Texte, formules en LaTeX entre \( \) ou \[ \], figures en SVG. Le reste est fait par /course.js. -->
+<div data-course-panel="course">
+<p data-course-lead>Tu utilises des condensateurs dans les circuits depuis la PCSI. Mais <b>d’où vient</b> leur capacité, et <b>où se cache</b> l’énergie ? Deux plaques de métal suffisent pour répondre. À la fin, tu verras que le vide lui-même peut contenir de l’énergie.</p>
+
+<section data-title="1. L'influence">
+<div>
+<h2>1. L’influence électrostatique</h2>
+<p>Frotte une tige de verre avec de la soie : elle devient positive. Approche-la d’une boule de métal <b>neutre</b>, suspendue à un fil isolant, sans la toucher. La boule est attirée !</p>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 230" role="img" aria-label="Une tige chargée positivement approche d’une boule de métal neutre : les charges négatives viennent du côté de la tige, les positives s’éloignent, et la boule est attirée"><g transform="translate(48 14)"><path class="w" d="M340 -8H460" style="stroke-width:4"/><path class="w" d="M400 -8V46"/><rect x="24" y="92" width="190" height="36" rx="18" style="fill:var(--tone-bg);stroke:var(--tone);stroke-width:2"/><path d="M43.0 110.0h10M48.0 105.0v10" fill="none" style="stroke:var(--tone);stroke-width:2.4"/><path d="M73.0 110.0h10M78.0 105.0v10" fill="none" style="stroke:var(--tone);stroke-width:2.4"/><path d="M103.0 110.0h10M108.0 105.0v10" fill="none" style="stroke:var(--tone);stroke-width:2.4"/><path d="M133.0 110.0h10M138.0 105.0v10" fill="none" style="stroke:var(--tone);stroke-width:2.4"/><path d="M163.0 110.0h10M168.0 105.0v10" fill="none" style="stroke:var(--tone);stroke-width:2.4"/><path d="M191.0 110.0h10M196.0 105.0v10" fill="none" style="stroke:var(--tone);stroke-width:2.4"/><circle class="w" cx="400" cy="110" r="64" style="fill:#EEF1F6"/><path d="M362.9 71.7h10" fill="none" style="stroke:#2451C6;stroke-width:2.4"/><path d="M427.1 71.7h10M432.1 66.7v10" fill="none" style="stroke:var(--tone);stroke-width:2.4"/><path d="M349.7 88.9h10" fill="none" style="stroke:#2451C6;stroke-width:2.4"/><path d="M440.3 88.9h10M445.3 83.9v10" fill="none" style="stroke:var(--tone);stroke-width:2.4"/><path d="M345.0 110.0h10" fill="none" style="stroke:#2451C6;stroke-width:2.4"/><path d="M445.0 110.0h10M450.0 105.0v10" fill="none" style="stroke:var(--tone);stroke-width:2.4"/><path d="M349.7 131.1h10" fill="none" style="stroke:#2451C6;stroke-width:2.4"/><path d="M440.3 131.1h10M445.3 126.1v10" fill="none" style="stroke:var(--tone);stroke-width:2.4"/><path d="M362.9 148.3h10" fill="none" style="stroke:#2451C6;stroke-width:2.4"/><path d="M427.1 148.3h10M432.1 143.3v10" fill="none" style="stroke:var(--tone);stroke-width:2.4"/><path class="v" d="M330 110L262 110" style="stroke:#121E35;stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(262 110) rotate(-90)" style="stroke:#121E35;stroke-width:2.6"/><text class="sm" x="119" y="162" text-anchor="middle" font-weight="700">tige chargée</text><text class="sm" x="400" y="206" text-anchor="middle" font-weight="700">boule de métal neutre</text><text class="sm" x="296" y="92" text-anchor="middle">attirée</text></g></svg></div>
+<p>Dans un métal, des électrons sont libres de bouger. La tige les attire. Voici ce qui se passe :</p>
+<ul><li>Les électrons viennent du côté de la tige : cette face devient <b>négative</b>.</li><li>Il manque des électrons de l’autre côté : cette face devient <b>positive</b>.</li><li>La charge totale de la boule reste <b>nulle</b>. Les charges se sont seulement déplacées.</li></ul>
+<p>C’est l’<b>influence électrostatique</b> : un corps chargé modifie la répartition des charges d’un conducteur voisin, sans contact. Si tu éloignes la tige, tout redevient comme avant.</p>
+<p>Pourquoi une attraction ? La face négative est plus <b>proche</b> de la tige que la face positive. L’attraction gagne sur la répulsion.</p>
+<h3>De l’influence au condensateur</h3>
+<p>Place maintenant deux plaques de métal face à face, très proches. Si l’une porte \({+Q}\) sur sa face intérieure, elle attire la charge \({-Q}\) sur la face d’en face. Les deux charges se tiennent l’une l’autre : on peut en accumuler beaucoup.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>L’influence ne <b>charge</b> pas la boule. Elle <b>sépare</b> des charges qui étaient déjà là.</div><div><b>Ce qu’on te demande</b>Une description avec des mots et un schéma. Aucune théorie des conducteurs en équilibre n’est exigible.</div></aside>
+</section>
+
+<section data-title="2. La capacité">
+<div>
+<h2>2. Condensateur et capacité</h2>
+<p>Un <b>condensateur</b> est formé de deux conducteurs proches, les <b>armatures</b>, séparés par un isolant. Elles portent des charges opposées, \({+Q}\) et \({-Q}\).</p>
+<div class="co-fig"><svg viewBox="0 0 420 210" style="max-width:440px" role="img" aria-label="Condensateur plan : deux plaques de surface S distantes de e, charges +Q en haut et −Q en bas, champ uniforme de la plaque positive vers la négative"><path class="w" d="M70 184L130 150H360L300 184Z" style="fill:#DCE6FB"/><path class="v" d="M130 76L130 164" style="stroke:#121E35;stroke-width:1.8"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(130 164) rotate(180)" style="stroke:#121E35;stroke-width:1.8"/><path class="v" d="M170 76L170 164" style="stroke:#121E35;stroke-width:1.8"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(170 164) rotate(180)" style="stroke:#121E35;stroke-width:1.8"/><path class="v" d="M210 76L210 164" style="stroke:#121E35;stroke-width:1.8"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(210 164) rotate(180)" style="stroke:#121E35;stroke-width:1.8"/><path class="v" d="M250 76L250 164" style="stroke:#121E35;stroke-width:1.8"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(250 164) rotate(180)" style="stroke:#121E35;stroke-width:1.8"/><path class="v" d="M290 76L290 164" style="stroke:#121E35;stroke-width:1.8"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(290 164) rotate(180)" style="stroke:#121E35;stroke-width:1.8"/><path class="w" d="M70 74L130 40H360L300 74Z" style="fill:#F3EBFF"/><path d="M135.0 58.0h10M140.0 53.0v10" fill="none" style="stroke:var(--tone);stroke-width:2.4"/><path d="M175.0 58.0h10M180.0 53.0v10" fill="none" style="stroke:var(--tone);stroke-width:2.4"/><path d="M250.0 58.0h10M255.0 53.0v10" fill="none" style="stroke:var(--tone);stroke-width:2.4"/><path d="M290.0 58.0h10M295.0 53.0v10" fill="none" style="stroke:var(--tone);stroke-width:2.4"/><path d="M145.0 169.0h10" fill="none" style="stroke:#2451C6;stroke-width:2.4"/><path d="M185.0 169.0h10" fill="none" style="stroke:#2451C6;stroke-width:2.4"/><path d="M225.0 169.0h10" fill="none" style="stroke:#2451C6;stroke-width:2.4"/><path d="M265.0 169.0h10" fill="none" style="stroke:#2451C6;stroke-width:2.4"/><text class="it " x="218" y="65" font-size="20" text-anchor="middle">S</text><text class="it " x="312" y="128" font-size="20" text-anchor="middle">E</text><path d="M305 109h14m-4 -3l4 3l-4 3" fill="none" style="stroke:#121E35;stroke-width:1.4"/><path class="ax" d="M52 76V182M46 76h12M46 182h12"/><text class="it " x="34" y="135" font-size="20" text-anchor="middle">e</text><text class="it vt" x="384" y="54" font-size="20" text-anchor="middle"><tspan font-style="normal" font-family="KaTeX_Main">+</tspan>Q</text><text class="it" x="384" y="164" font-size="20" text-anchor="middle" style="fill:#2451C6"><tspan font-style="normal" font-family="KaTeX_Main">−</tspan>Q</text></svg></div>
+<p>La charge est proportionnelle à la tension \({U=V_+-V_-}\) entre les armatures. Le coefficient est la <b>capacité</b> \(C\), en farads (F) :</p>
+<div class="co-key">\[Q=C\,U\]</div>
+<p>\(C\) est positive. Elle dépend de la <b>géométrie</b> et de l’<b>isolant</b>, pas de \(Q\) ni de \(U\).</p>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th>Condensateur</th><th>Capacité typique</th></tr></thead><tbody>
+<tr><td>Deux plaques de 100 cm², à 1 mm dans l’air</td><td>0,1 nF</td></tr>
+<tr><td>Petit composant de TP</td><td>1 nF à 1 µF</td></tr>
+<tr><td>Condensateur chimique</td><td>1 µF à 10 mF</td></tr>
+</tbody></table></div>
+</div>
+<aside><div><b class="is-trap">Piège</b>« La charge du condensateur » est \(Q\), celle d’<b>une</b> armature. La charge totale des deux est nulle.</div><div><b>En électricité</b>Si \(i\) arrive sur l’armature de charge \(q\) : \({i=\dfrac{dq}{dt}=C\,\dfrac{du}{dt}}\).</div></aside>
+</section>
+
+<section data-title="3. Le champ">
+<div>
+<h2>3. Le champ du condensateur plan</h2>
+<p>Deux plaques parallèles, de surface \(S\), à la distance \(e\). Les charges se répartissent sur les faces en regard avec la densité surfacique \({\sigma=\dfrac QS}\), en \({\mathrm{C\cdot m^{-2}}}\).</p>
+<p><b>Hypothèse</b> : \(e\) est très petit devant les dimensions des plaques. On <b>néglige les effets de bord</b>. Chaque plaque se comporte alors comme un plan infini uniformément chargé.</p>
+<h3>Étape 1 : une seule plaque</h3>
+<p>Le champ d’un plan infini de densité \(\sigma\) est perpendiculaire au plan. Il a la même valeur partout, de chaque côté :\[E_{\text{plan}}=\frac{|\sigma|}{2\varepsilon_0}\]Il s’éloigne d’un plan positif et va vers un plan négatif.</p>
+<details><summary>Voir la démonstration</summary><p>Plan \({x=0}\). La distribution est invariante par translation selon \(y\) et \(z\) : le champ ne dépend que de \(x\).</p><p>Tout plan contenant l’axe \((Mx)\) est un plan de symétrie : \({\vec E=E(x)\,\vec e_x}\). Le plan \({x=0}\) est aussi un plan de symétrie : \({E(-x)=-E(x)}\).</p><p>Surface de Gauss : un cylindre d’axe \((Ox)\), de section \(A\), fermé en \(-x\) et en \(x\), avec \({x>0}\). Le flux est nul à travers le côté. Il vaut \(E(x)A\) à travers chaque bout.</p><p>Théorème de Gauss : \({2E(x)A=\dfrac{\sigma A}{\varepsilon_0}}\), donc \({E(x)=\dfrac{\sigma}{2\varepsilon_0}}\).</p></details>
+<h3>Étape 2 : les deux plaques</h3>
+<p>On additionne les deux champs. C’est le <b>principe de superposition</b>.</p>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 300" role="img" aria-label="Champ de chaque plaque et somme : entre les plaques les deux champs s’ajoutent, dehors ils se compensent"><rect x="250" y="34" width="180" height="250" fill="#F7F8FA"/><path d="M250 34V284" fill="none" style="stroke:var(--tone);stroke-width:5"/><path d="M430 34V284" fill="none" style="stroke:#2451C6;stroke-width:5"/><text class="it vt" x="250" y="24" font-size="20" text-anchor="middle"><tspan font-style="normal" font-family="KaTeX_Main">+</tspan>σ</text><text class="it" x="430" y="24" font-size="20" text-anchor="middle" style="fill:#2451C6"><tspan font-style="normal" font-family="KaTeX_Main">−</tspan>σ</text><path class="v" d="M230 82L174 82" style="stroke:var(--tone);stroke-width:2.4"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(174 82) rotate(-90)" style="stroke:var(--tone);stroke-width:2.4"/><path class="v" d="M312 82L368 82" style="stroke:var(--tone);stroke-width:2.4"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(368 82) rotate(90)" style="stroke:var(--tone);stroke-width:2.4"/><path class="v" d="M450 82L506 82" style="stroke:var(--tone);stroke-width:2.4"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(506 82) rotate(90)" style="stroke:var(--tone);stroke-width:2.4"/><path class="v" d="M174 162L230 162" style="stroke:#2451C6;stroke-width:2.4"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(230 162) rotate(90)" style="stroke:#2451C6;stroke-width:2.4"/><path class="v" d="M312 162L368 162" style="stroke:#2451C6;stroke-width:2.4"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(368 162) rotate(90)" style="stroke:#2451C6;stroke-width:2.4"/><path class="v" d="M506 162L450 162" style="stroke:#2451C6;stroke-width:2.4"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(450 162) rotate(-90)" style="stroke:#2451C6;stroke-width:2.4"/><path class="v" d="M284 242L396 242" style="stroke:#121E35;stroke-width:3.4"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(396 242) rotate(90)" style="stroke:#121E35;stroke-width:3.4"/><text class="it " x="202" y="249" font-size="20" text-anchor="middle"><tspan font-style="normal" font-family="KaTeX_Main">0</tspan></text><text class="it " x="478" y="249" font-size="20" text-anchor="middle"><tspan font-style="normal" font-family="KaTeX_Main">0</tspan></text><text class="sm" x="12" y="88" text-anchor="start">plaque +</text><text class="sm" x="12" y="168" text-anchor="start">plaque −</text><text class="sm" x="12" y="248" text-anchor="start" font-weight="700">total</text></svg></div>
+<p><b>Dehors</b>, les deux champs sont opposés : le total est nul. <b>Entre les plaques</b>, ils ont le même sens : ils s’ajoutent.</p>
+<div class="co-key">\[E=\frac{\sigma}{\varepsilon_0}=\frac{Q}{\varepsilon_0S}\]</div>
+<p>Le champ est <b>uniforme</b> entre les plaques et va de la plaque positive vers la plaque négative.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>\(\dfrac{\sigma}{2\varepsilon_0}\) pour <b>une</b> plaque. \(\dfrac{\sigma}{\varepsilon_0}\) entre <b>les deux</b>. Le facteur 2 est l’erreur la plus fréquente.</div><div><b>Les bords</b>En vrai, les lignes de champ se courbent au bord des plaques, et le champ y est plus faible. C’est ce qu’on néglige.</div><div><b>La constante</b>\({\varepsilon_0=8{,}85\times10^{-12}\ \mathrm{F\cdot m^{-1}}}\), la permittivité du vide. Pour l’air, on prend la même.</div></aside>
+</section>
+
+<section data-title="4. La formule de C">
+<div>
+<h2>4. La capacité du condensateur plan</h2>
+<p>Il reste à relier le champ à la tension. L’axe \(x\) va de la plaque positive (\({x=0}\)) à la plaque négative (\({x=e}\)).</p>
+<ol><li><b>Champ et potentiel</b> : \({\vec E=-\overrightarrow{\mathrm{grad}}\,V}\) donne \({E=-\dfrac{dV}{dx}}\).</li><li><b>On intègre</b> : le champ est uniforme, donc \({V(0)-V(e)=E\,e}\), c’est-à-dire \({U=E\,e}\).</li><li><b>On remplace</b> \(E\) par \(\dfrac{Q}{\varepsilon_0S}\) : \({U=\dfrac{Q\,e}{\varepsilon_0S}}\).</li><li><b>On identifie</b> avec \({Q=CU}\).</li></ol>
+<div class="co-key">\[C=\frac{\varepsilon_0S}{e}\]</div>
+<p>Pour une grande capacité, il faut une <b>grande surface</b> et une <b>petite distance</b>.</p>
+<p>Avec \({S=1\ \mathrm{m^2}}\) et \({e=1\ \mathrm{mm}}\), on trouve seulement \({C=8{,}9\ \mathrm{nF}}\). Pour atteindre 1 F avec la même distance, il faudrait un carré de plus de 10 km de côté !</p>
+</div>
+<aside><div><b>Au concours</b>« Établir la capacité » veut dire : hypothèse, champ, tension, puis \(C\). Les quatre étapes rapportent des points.</div><div><b>Unités</b>\({U=E\,e}\) : le champ est en \({\mathrm{V\cdot m^{-1}}}\). 9 V sur 1 mm font déjà \({9\times10^3\ \mathrm{V\cdot m^{-1}}}\).</div></aside>
+</section>
+
+<section data-title="5. Les isolants">
+<div>
+<h2>5. Le rôle des isolants</h2>
+<p>On remplit tout l’espace entre les plaques avec un isolant : verre, plastique, papier. L’expérience montre que la capacité <b>augmente</b>.</p>
+<p>On l’<b>affirme</b> ainsi : dans les formules, l’isolant remplace \(\varepsilon_0\) par sa permittivité \({\varepsilon=\varepsilon_0\,\varepsilon_r}\).</p>
+<div class="co-key">\[C=\frac{\varepsilon_0\,\varepsilon_r\,S}{e}\]</div>
+<p>\(\varepsilon_r\) est la <b>permittivité relative</b>. Elle n’a pas d’unité et vaut au moins 1.</p>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th>Isolant</th><th>\(\varepsilon_r\) (ordre de grandeur)</th></tr></thead><tbody>
+<tr><td>Vide</td><td>1 (exactement)</td></tr>
+<tr><td>Air</td><td>1,0006</td></tr>
+<tr><td>Polypropylène (plastique)</td><td>2,2</td></tr>
+<tr><td>Verre, mica</td><td>5 à 7</td></tr>
+<tr><td>Eau pure</td><td>80</td></tr>
+</tbody></table></div>
+<p>Dans un condensateur, l’isolant a donc trois rôles :</p>
+<ul><li>il <b>multiplie</b> la capacité par \(\varepsilon_r\) ;</li><li>il empêche les armatures de se <b>toucher</b>, même à quelques micromètres ;</li><li>s’il est bien choisi, il supporte un champ <b>plus fort</b> que l’air.</li></ul>
+<p>Au-delà d’un certain champ, tout isolant laisse passer une étincelle : on dit qu’il <b>claque</b>. Pour l’air, la limite est d’environ \({3\times10^6\ \mathrm{V\cdot m^{-1}}}\), soit 3 kV par millimètre.</p>
+</div>
+<aside><div><b>À la même charge</b>Le champ dans l’isolant est \({E=\dfrac{\sigma}{\varepsilon_0\varepsilon_r}}\) : il est divisé par \(\varepsilon_r\).</div><div><b>Hors programme</b>L’explication à l’échelle des molécules (la polarisation). Affirme \({\varepsilon=\varepsilon_0\varepsilon_r}\), c’est tout.</div></aside>
+</section>
+
+<section data-title="6. L'énergie">
+<div>
+<h2>6. L’énergie, et où elle se trouve</h2>
+<p>Pour charger le condensateur, le circuit fournit la puissance \({p=u\,i}\). On remplace \(i\) par \(C\,\dfrac{du}{dt}\), et on reconnaît une dérivée :\[p=C\,u\,\frac{du}{dt}=\frac{d}{dt}\left(\frac12Cu^2\right)\]</p>
+<p>Un condensateur déchargé n’a pas d’énergie. À la tension \(U\), il contient donc :</p>
+<div class="co-key">\[\mathcal E=\frac12CU^2=\frac{Q^2}{2C}\]</div>
+<div class="co-fig"><svg viewBox="0 0 420 280" style="max-width:400px" role="img" aria-label="Tension en fonction de la charge : une droite. L’aire du triangle sous la droite est l’énergie stockée QU/2"><path d="M60 240L330 60V240Z" style="fill:var(--tone-bg)"/><path class="ax" d="M60 20V240H400"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(60 18)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(402 240) rotate(90)"/><path class="curve" d="M60 240L330 60"/><path class="dash" d="M60 60H330V240"/><text class="it " x="36" y="66" font-size="20" text-anchor="middle">U</text><text class="it " x="330" y="266" font-size="20" text-anchor="middle">Q</text><text class="it " x="396" y="266" font-size="20" text-anchor="middle">q</text><text class="it " x="38" y="28" font-size="20" text-anchor="middle">u</text><text class="it vt" x="250" y="196" font-size="22" text-anchor="middle">QU<tspan font-style="normal" font-family="KaTeX_Main">/2</tspan></text><circle cx="330" cy="60" r="6" fill="var(--tone)"/></svg></div>
+<p>L’aire sous la droite \({u=\dfrac qC}\) est cette énergie : un triangle, donc \({\mathcal E=\dfrac{QU}{2}}\).</p>
+<h3>L’énergie est dans le champ</h3>
+<p>Pour le condensateur plan dans le vide, on remplace \({C=\dfrac{\varepsilon_0S}{e}}\) et \({U=E\,e}\) :\[\mathcal E=\frac12\,\frac{\varepsilon_0S}{e}\,(E\,e)^2=\frac{\varepsilon_0E^2}{2}\times S\,e\]</p>
+<p>\(S\,e\) est le volume entre les plaques, là où il y a du champ. L’énergie par unité de volume, en \({\mathrm{J\cdot m^{-3}}}\), est donc :</p>
+<div class="co-key">\[u_e=\frac{\varepsilon_0E^2}{2}\]</div>
+<p>C’est la <b>densité volumique d’énergie électrique</b>. On l’a trouvée pour le condensateur plan. On <b>admet</b> qu’elle est vraie pour tout champ électrique dans le vide, même non uniforme.</p>
+<p>Dans un isolant, le même calcul donne \({u_e=\dfrac{\varepsilon_0\varepsilon_rE^2}{2}}\).</p>
+</div>
+<aside><div><b>Ordre de grandeur</b>Dans l’air, juste avant l’étincelle : \({u_e=40\ \mathrm{J\cdot m^{-3}}}\). C’est peu.</div><div><b>Un flash photo</b>100 µF sous 300 V : 4,5 J, libérés en une milliseconde environ.</div><div><b class="is-trap">Piège</b>\(E\) est le champ, \(\mathcal E\) est l’énergie, \(e\) est l’épaisseur. Écris-les bien différemment.</div></aside>
+</section>
+
+<section data-title="7. Q ou U fixée">
+<div>
+<h2>7. On écarte les plaques, avec ou sans la pile</h2>
+<p>Si \(e\) augmente, \(C\) diminue. Et l’énergie ? Tout dépend du branchement :</p>
+<ul><li><b>Pile débranchée</b> : les charges ne peuvent pas partir. \(Q\) est constante.</li><li><b>Pile branchée</b> : la pile impose la tension. \(U\) est constante.</li></ul>
+<p>Voici un condensateur de 200 cm² dans l’air. On le charge sous 500 V avec \({e=2\ \mathrm{mm}}\). Puis on change \(e\) :</p>
+<div class="co-fig co-lab" data-lab="condoPlaques">
+<div class="co-row"><label for="coCondo"><b>Écarte les plaques :</b></label><output for="coCondo"></output></div>
+<div class="co-row"><input id="coCondo" type="range" min="0" max="5" step="1" value="3"></div>
+<div><svg data-plot="plates" viewBox="0 0 420 300" role="img" aria-label="Le même condensateur à charge fixée et à tension fixée : charges et champ pour l’écart choisi"></svg><p>Plus les flèches sont serrées, plus le champ est fort</p></div>
+<div><svg data-plot="energy" viewBox="0 0 300 300" role="img" aria-label="Énergie stockée selon l’écart, à charge fixée et à tension fixée"></svg><p>L’énergie, comparée à celle du départ</p></div>
+<div class="co-row is-picks"><button type="button" data-q="0">1 mm</button><button type="button" data-q="2">2 mm (départ)</button><button type="button" data-q="5">6 mm</button></div>
+</div>
+<p>Par exemple, si \(e\) <b>double</b> :</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Grandeur</th><th>Pile débranchée</th><th>Pile branchée</th></tr></thead><tbody>
+<tr><td><b>Capacité</b> \({C=\varepsilon_0S/e}\)</td><td>\(Q\) fixée : divisée par 2</td><td>\(U\) fixée : divisée par 2</td></tr>
+<tr><td><b>Champ</b></td><td>\(Q\) fixée : \({E=\dfrac{Q}{\varepsilon_0S}}\), inchangé</td><td>\(U\) fixée : \({E=\dfrac Ue}\), divisé par 2</td></tr>
+<tr><td><b>Énergie</b></td><td>\(Q\) fixée : \({\mathcal E=\dfrac{Q^2}{2C}}\), doublée</td><td>\(U\) fixée : \({\mathcal E=\dfrac12CU^2}\), divisée par 2</td></tr>
+</tbody></table></div>
+<p>À \(Q\) fixée, l’énergie en plus vient de <b>toi</b> : les plaques s’attirent, et tu dois tirer pour les séparer. Le champ est le même, mais il occupe un volume deux fois plus grand.</p>
+<p>À \(U\) fixée, tu tires aussi. Mais des charges <b>retournent dans la pile</b>, et lui rendent plus d’énergie que tu n’en fournis.</p>
+</div>
+<aside><div><b>Le bon réflexe</b>\(Q\) fixée : utilise \(\dfrac{Q^2}{2C}\). \(U\) fixée : utilise \(\dfrac12CU^2\). Une seule grandeur varie, et la réponse est immédiate.</div><div><b class="is-trap">Piège</b>Avec la pile branchée, le bilan d’énergie a <b>trois</b> termes : le condensateur, l’opérateur et la pile.</div></aside>
+</section>
+
+<section data-title="La méthode">
+<div>
+<h2>La méthode pour un problème de condensateur</h2>
+<ol><li><b>Les hypothèses.</b> \(e\) petit devant la taille des plaques : effets de bord négligés, champ uniforme.</li><li><b>Le champ.</b> Pose \({\pm Q}\), puis \({\sigma=Q/S}\) et \({E=\sigma/\varepsilon_0}\) entre les plaques.</li><li><b>La tension.</b> \({U=E\,e}\). S’il y a plusieurs couches, additionne les tensions.</li><li><b>La capacité.</b> \({C=Q/U}\) : la charge doit disparaître du résultat.</li><li><b>L’énergie.</b> <span class="co-nowrap">Demande-toi</span> d’abord ce qui est fixé, \(Q\) ou \(U\). Puis choisis la bonne formule.</li></ol>
+</div>
+<aside><div><b>Le contrôle</b>\(C\) augmente si \(S\) augmente, et diminue si \(e\) augmente. Vérifie aussi que \({u_e\times S\,e}\) redonne \({\frac12CU^2}\).</div><div><b>Au concours</b>L’épreuve de physique 2 du CNC PSI 2015 suit ce chemin : champ, capacité, énergie, isolant, puis un capteur de niveau.</div></aside>
+</section>
+
+</div>
+
+<div data-course-panel="summary">
+<div class="co-bar"><div><h2>La fiche</h2><p>Cache les formules, <span class="co-nowrap">dis-les</span> de tête, puis vérifie.</p></div><button type="button" class="in-button" data-course-hide>Tout cacher</button></div>
+<div class="co-rows">
+<div><div><b>Influence</b><small>Un corps chargé près d’un métal neutre</small></div><button type="button" class="co-formula" aria-pressed="false"><span>Les charges se séparent, le total reste nul</span></button></div>
+<div><div><b>Capacité</b><small>\(C\) en farads</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({Q=C\,U}\)</span></button></div>
+<div><div><b>Densité de charge</b><small>En \({\mathrm{C\cdot m^{-2}}}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\sigma=\dfrac QS}\)</span></button></div>
+<div><div><b>Une seule plaque</b><small>Plan infini chargé</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({E=\dfrac{|\sigma|}{2\varepsilon_0}}\)</span></button></div>
+<div><div><b>Entre deux plaques</b><small>Sans effets de bord. Dehors : 0</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({E=\dfrac{\sigma}{\varepsilon_0}}\)</span></button></div>
+<div><div><b>Tension</b><small>Champ uniforme</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({U=E\,e}\)</span></button></div>
+<div><div><b>Condensateur plan</b><small>Dans le vide ou dans l’air</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({C=\dfrac{\varepsilon_0S}{e}}\)</span></button></div>
+<div><div><b>Avec un isolant</b><small>\({\varepsilon_r\ge1}\), sans unité</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({C=\dfrac{\varepsilon_0\varepsilon_rS}{e}}\)</span></button></div>
+<div><div><b>Énergie stockée</b><small>En joules</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\mathcal E=\dfrac12CU^2=\dfrac{Q^2}{2C}}\)</span></button></div>
+<div><div><b>Densité d’énergie électrique</b><small>En \({\mathrm{J\cdot m^{-3}}}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({u_e=\dfrac{\varepsilon_0E^2}{2}}\)</span></button></div>
+<div><div><b>Pile débranchée</b><small>On écarte : l’énergie augmente</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(Q\) est constante</span></button></div>
+<div><div><b>Pile branchée</b><small>On écarte : l’énergie diminue</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(U\) est constante</span></button></div>
+</div>
+<p class="co-traps"><b>Les 3 pièges.</b> Le champ vaut \(\sigma/2\varepsilon_0\) pour une plaque, mais \(\sigma/\varepsilon_0\) entre les deux. La charge du condensateur est celle d’une seule armature. Avant de parler d’énergie, il faut savoir si \(Q\) ou \(U\) est constante.</p>
+</div>
+
+<div data-course-panel="easy">
+<h2>Exercices faciles</h2><p class="co-muted">Cherche d’abord seul. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>1. Ton premier condensateur</h3>
+<p>Deux plaques carrées de 10 cm de côté sont face à face dans l’air, à \({e=1{,}0\ \mathrm{mm}}\). On applique \({U=100\ \mathrm V}\). \({\varepsilon_0=8{,}85\times10^{-12}\ \mathrm{F\cdot m^{-1}}}\).</p>
+<ol><li><span class="co-nowrap">A-t-on</span> le droit de négliger les effets de bord ?</li><li>Calcule la capacité.</li><li>Calcule la charge \(Q\) et la densité \(\sigma\).</li><li>Calcule le champ de deux façons.</li><li>Calcule l’énergie stockée de deux façons.</li></ol></div>
+<div><details><summary>Indice</summary><p>Pour le champ : \(\dfrac Ue\) et \(\dfrac{\sigma}{\varepsilon_0}\). Pour l’énergie : \(\dfrac12CU^2\) et \(u_e\) fois le volume.</p></details>
+<details><summary>Correction</summary><ol><li>Oui : \(e\) est 100 fois plus petit que le côté.</li><li>\(C=\dfrac{8{,}85\times10^{-12}\times1{,}0\times10^{-2}}{1{,}0\times10^{-3}}=8{,}9\times10^{-11}\ \mathrm F\), soit 89 pF.</li><li>\({Q=CU=8{,}9\ \mathrm{nC}}\), et \({\sigma=\dfrac QS=8{,}9\times10^{-7}\ \mathrm{C\cdot m^{-2}}}\).</li><li>\({\dfrac Ue=1{,}0\times10^5\ \mathrm{V\cdot m^{-1}}}\). Et \(\dfrac{\sigma}{\varepsilon_0}\) donne la même valeur.</li><li>\({\dfrac12CU^2=4{,}4\times10^{-7}\ \mathrm J}\). Avec le champ : \({u_e=4{,}4\times10^{-2}\ \mathrm{J\cdot m^{-3}}}\), et le volume est \({1{,}0\times10^{-5}\ \mathrm{m^3}}\). On retrouve \({4{,}4\times10^{-7}\ \mathrm J}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>2. La boulette qui change d’avis</h3>
+<p>Une boulette d’aluminium neutre pend au bout d’un fil isolant. On approche une règle en plastique chargée <b>négativement</b>. La boulette vient vers la règle, la touche, puis s’en écarte brusquement.</p>
+<ol><li>Avant le contact, où sont les charges dans la boulette ? Fais un schéma.</li><li>Quelle est alors sa charge totale ?</li><li>Pourquoi <span class="co-nowrap">est-elle</span> attirée ?</li><li>Que se <span class="co-nowrap">passe-t-il</span> au contact ? Pourquoi <span class="co-nowrap">s’écarte-t-elle</span> ?</li><li>Avec une règle positive, la boulette neutre <span class="co-nowrap">serait-elle</span> repoussée dès le début ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Seuls les électrons bougent dans le métal. La règle les repousse.</p></details>
+<details><summary>Correction</summary><ol><li>Les électrons fuient la règle. La face proche est positive, la face éloignée est négative.</li><li>Zéro : les charges sont seulement séparées, par influence.</li><li>La face positive est plus proche de la règle : l’attraction est plus forte que la répulsion.</li><li>Des électrons passent de la règle à la boulette. Elle devient négative, comme la règle : elles se repoussent.</li><li>Non. Les électrons viendraient vers la règle, et la face proche serait négative. Un conducteur neutre est toujours attiré.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>3. Fabriquer un condensateur de 1 µF</h3>
+<p>On veut fabriquer un condensateur de \({1{,}0\ \mathrm{\mu F}}\). L’isolant est un film de polypropylène : \({\varepsilon_r=2{,}2}\), épaisseur \({e=5{,}0\ \mathrm{\mu m}}\). On limite le champ à \({1{,}0\times10^8\ \mathrm{V\cdot m^{-1}}}\).</p>
+<ol><li>Calcule la surface nécessaire.</li><li>Le film a une largeur de 2,0 cm. Quelle longueur <span class="co-nowrap">faut-il</span> ? Comment loger tout cela dans un petit composant ?</li><li>Quelle est la tension maximale ?</li><li>Calcule l’énergie stockée à cette tension.</li><li>Avec de l’air à la place du film, même épaisseur, quelle serait la tension maximale ? L’air claque à \({3{,}0\times10^6\ \mathrm{V\cdot m^{-1}}}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>\({C=\dfrac{\varepsilon_0\varepsilon_rS}{e}}\) et \({U_{\max}=E_{\max}\,e}\).</p></details>
+<details><summary>Correction</summary><ol><li>\(S=\dfrac{Ce}{\varepsilon_0\varepsilon_r}=\dfrac{1{,}0\times10^{-6}\times5{,}0\times10^{-6}}{8{,}85\times10^{-12}\times2{,}2}=0{,}26\ \mathrm{m^2}\).</li><li>\(\dfrac{0{,}257}{0{,}020}=13\ \mathrm m\). On enroule les couches sur <span class="co-nowrap">elles-mêmes</span>.</li><li>\({U_{\max}=1{,}0\times10^8\times5{,}0\times10^{-6}=5{,}0\times10^2\ \mathrm V}\).</li><li>\({\mathcal E=\dfrac12CU^2=0{,}13\ \mathrm J}\).</li><li>\({3{,}0\times10^6\times5{,}0\times10^{-6}=15\ \mathrm V}\) seulement. Le film augmente \(C\) <b>et</b> la tension permise.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>4. Un nuage d’orage</h3>
+<p>Le bas d’un nuage d’orage est plat et chargé négativement. Sa surface est \({S=10\ \mathrm{km^2}}\) et son altitude \({e=1{,}0\ \mathrm{km}}\). Le champ entre le nuage et le sol vaut \({2{,}0\times10^4\ \mathrm{V\cdot m^{-1}}}\). Le sol est conducteur. On modélise le tout par un condensateur plan.</p>
+<ol><li>Quel est le signe de la charge du sol sous le nuage ? Pourquoi ?</li><li>Calcule la capacité.</li><li>Calcule la tension entre le nuage et le sol, puis la charge.</li><li>Calcule l’énergie stockée, en joules puis en <span class="co-nowrap">kilowatts-heures</span>.</li><li>Critique le modèle.</li></ol></div>
+<div><details><summary>Indice</summary><p>\({1\ \mathrm{km^2}=10^6\ \mathrm{m^2}}\) et \({1\ \mathrm{kWh}=3{,}6\times10^6\ \mathrm J}\).</p></details>
+<details><summary>Correction</summary><ol><li>Positive. Par influence, le nuage négatif repousse les électrons du sol.</li><li>\(C=\dfrac{8{,}85\times10^{-12}\times1{,}0\times10^7}{1{,}0\times10^3}=8{,}9\times10^{-8}\ \mathrm F\), soit 89 nF.</li><li>\({U=E\,e=2{,}0\times10^7\ \mathrm V}\), et \({Q=CU=1{,}8\ \mathrm C}\).</li><li>\({\mathcal E=\dfrac12CU^2=1{,}8\times10^7\ \mathrm J}\), soit 4,9 kWh.</li><li>Le nuage mesure environ 3 km de côté, pour une distance de 1 km. Les effets de bord ne sont pas négligeables : on a seulement un ordre de grandeur.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>5. On glisse une plaque de verre</h3>
+<p>Un condensateur plan dans l’air a pour surface \({S=200}\) cm² et pour épaisseur \({e=2{,}0\ \mathrm{mm}}\). On le charge sous \({U_0=500\ \mathrm V}\). Puis on glisse entre les armatures une plaque de verre, avec \({\varepsilon_r=5{,}0}\), qui remplit tout l’espace.</p>
+<ol><li>Calcule la capacité \(C_0\), la charge \(Q_0\) et l’énergie \(\mathcal E_0\) avant le verre.</li><li>La pile a été <b>débranchée</b> avant d’introduire le verre. Que deviennent la charge, la tension, le champ et l’énergie ?</li><li>Même question si la pile est restée <b>branchée</b>.</li><li>Dans le cas débranché, où est partie l’énergie ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Dans les deux cas, \(C\) est multipliée par 5. Débranchée : \(Q\) constante. Branchée : \(U\) constante.</p></details>
+<details><summary>Correction</summary><ol><li>\({C_0=\dfrac{\varepsilon_0S}{e}=89\ \mathrm{pF}}\), \({Q_0=C_0U_0=44\ \mathrm{nC}}\), \({\mathcal E_0=11\ \mathrm{\mu J}}\).</li><li>\(Q\) ne change pas : 44 nC. \({U=\dfrac QC}\) est divisée par 5 : 100 V. \({E=\dfrac Ue=5{,}0\times10^4\ \mathrm{V\cdot m^{-1}}}\), au lieu de \(2{,}5\times10^5\). \({\mathcal E=\dfrac{Q^2}{2C}=2{,}2\ \mathrm{\mu J}}\).</li><li>\(U\) reste à 500 V et \(E\) ne change pas. \(Q\) est multipliée par 5 : \({0{,}22\ \mathrm{\mu C}}\). \({\mathcal E=\dfrac12CU^2=55\ \mathrm{\mu J}}\).</li><li>Le condensateur <b>attire</b> le verre vers l’intérieur. Il faut le retenir pour le poser doucement : l’opérateur reçoit les \({8{,}9\ \mathrm{\mu J}}\).</li></ol></details></div></article>
+</div>
+
+<div data-course-panel="advanced">
+<h2>Exercices avancés</h2><p class="co-muted">Les mêmes idées, avec plus d’étapes. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>6. Mesurer le niveau d’une cuve d’huile</h3>
+<div class="co-fig is-plain"><svg viewBox="0 0 390 242" style="max-width:360px" role="img" aria-label="Deux plaques verticales plongées dans une cuve : huile sur la hauteur h, air au-dessus"><path class="w" d="M60 30V230H320V30" style="stroke:#8793A8"/><rect x="62" y="140" width="256" height="88" fill="#F6E3B8"/><path d="M160 40V228" fill="none" style="stroke:var(--tone);stroke-width:5"/><path d="M220 40V228" fill="none" style="stroke:#2451C6;stroke-width:5"/><path class="ax" d="M160 24H220M160 18v12M220 18v12"/><text class="it " x="190" y="16" font-size="18" text-anchor="middle">e</text><path class="ax" d="M290 140V228M284 140h12M284 228h12"/><text class="it " x="276" y="190" font-size="20" text-anchor="middle">h</text><path class="ax" d="M344 40V228M338 40h12M338 228h12"/><text class="it " x="364" y="140" font-size="20" text-anchor="middle">H</text><text class="sm" x="190" y="100" text-anchor="middle">air</text><text class="sm" x="190" y="190" text-anchor="middle">huile</text></svg></div>
+<p>Dans un moulin à huile d’olive, deux plaques verticales plongent dans une cuve. Hauteur \({H=1{,}0\ \mathrm m}\), largeur \({L=10\ \mathrm{cm}}\), écart \({e=5{,}0\ \mathrm{mm}}\). L’huile (\({\varepsilon_r=3{,}1}\)) monte entre les plaques jusqu’à la hauteur \(h\). Au-dessus, il y a de l’air. On néglige les effets de bord.</p>
+<ol><li>La tension \(U\) est la même partout entre les deux plaques. Exprime le champ dans l’air et dans l’huile.</li><li>Exprime la charge \(Q\) de la plaque positive. Déduis-en\[C(h)=\frac{\varepsilon_0L}{e}\left[H+(\varepsilon_r-1)\,h\right]\]</li><li>Calcule \(C\) pour la cuve vide, puis pour la cuve pleine.</li><li>On mesure 400 pF. Quel est le niveau d’huile ?</li><li>L’appareil distingue deux capacités qui diffèrent de 1,0 pF. Quelle est la plus petite variation de niveau visible ?</li><li>Retrouve \(C(h)\) avec l’énergie du champ.</li></ol></div>
+<div><details><summary>Indice</summary><p>Le champ est le même dans les deux zones, mais pas \(\sigma\) : \({\sigma=\varepsilon_0E}\) dans l’air, \({\sigma=\varepsilon_0\varepsilon_rE}\) dans l’huile.</p></details>
+<details><summary>Correction</summary><ol><li>\({E=\dfrac Ue}\) dans les deux zones.</li><li>\(Q=\varepsilon_0\dfrac Ue\,L(H-h)+\varepsilon_0\varepsilon_r\dfrac Ue\,Lh\). On divise par \(U\), et on regroupe les termes en \(h\). Les deux zones se comportent comme deux condensateurs en parallèle.</li><li>Vide : \({C(0)=\dfrac{\varepsilon_0LH}{e}=177\ \mathrm{pF}}\). Pleine : \({3{,}1\times177=549\ \mathrm{pF}}\).</li><li>\(C\) augmente de \({549-177=372\ \mathrm{pF}}\) par mètre. Donc \({h=\dfrac{400-177}{372}=0{,}60\ \mathrm m}\).</li><li>\(\dfrac{1{,}0}{372}=2{,}7\times10^{-3}\ \mathrm m\), soit 2,7 mm.</li><li>\(\mathcal E=\dfrac{\varepsilon_0}{2}\left(\dfrac Ue\right)^2Le\,(H-h)+\dfrac{\varepsilon_0\varepsilon_r}{2}\left(\dfrac Ue\right)^2Le\,h\). On identifie avec \(\dfrac12CU^2\) : c’est la même expression.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>7. La force entre les plaques</h3>
+<p>Un condensateur plan dans l’air a pour surface \({S=400}\) cm². On le charge sous \({U_1=1{,}0\ \mathrm{kV}}\) avec \({e_1=1{,}0\ \mathrm{mm}}\), puis on <b>débranche</b> la source. Un opérateur écarte lentement les plaques jusqu’à \({e_2=3{,}0\ \mathrm{mm}}\).</p>
+<ol><li>Calcule la charge \(Q\), puis la tension finale.</li><li>Vérifie que l’air ne claque pas (limite : \({3{,}0\times10^6\ \mathrm{V\cdot m^{-1}}}\)).</li><li>Calcule l’énergie au début et à la fin. <span class="co-nowrap">Déduis-en</span> le travail de l’opérateur.</li><li>L’opérateur exerce une force \(F\) constante. Montre que \({F=\dfrac{Q^2}{2\varepsilon_0S}}\) et calcule-la. Pourquoi ce facteur 2 ?</li><li>On recommence avec la source <b>branchée</b>. Calcule la variation d’énergie du condensateur, l’énergie reçue de la source, puis le travail de l’opérateur.</li></ol></div>
+<div><details><summary>Indice</summary><p>Question 5 : la source fournit \({U\,\Delta Q}\), et ici \(\Delta Q\) est négatif. Le bilan est \({\Delta\mathcal E=W_{\text{op}}+U\,\Delta Q}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({C_1=\dfrac{\varepsilon_0S}{e_1}=354\ \mathrm{pF}}\), donc \({Q=3{,}5\times10^{-7}\ \mathrm C}\). \(Q\) est constante et \(C\) est divisée par 3 : \({U_2=3{,}0\ \mathrm{kV}}\).</li><li>\({E=\dfrac{U_1}{e_1}=\dfrac{U_2}{e_2}=1{,}0\times10^6\ \mathrm{V\cdot m^{-1}}}\) : trois fois moins que la limite.</li><li>\({\mathcal E_1=\dfrac12C_1U_1^2=1{,}8\times10^{-4}\ \mathrm J}\), et \({\mathcal E_2=3\,\mathcal E_1=5{,}3\times10^{-4}\ \mathrm J}\). Le mouvement est lent, sans énergie cinétique : \({W_{\text{op}}=\mathcal E_2-\mathcal E_1=3{,}5\times10^{-4}\ \mathrm J}\).</li><li>\(\mathcal E=\dfrac{Q^2e}{2\varepsilon_0S}\), donc \({F\,(e_2-e_1)=\dfrac{Q^2}{2\varepsilon_0S}(e_2-e_1)}\). On trouve \({F=0{,}18\ \mathrm N}\). Le 2 vient du champ : une plaque subit seulement le champ \(\dfrac{\sigma}{2\varepsilon_0}\) de <b>l’autre</b>.</li><li>\(C\) est divisée par 3, donc \({\Delta\mathcal E=-\dfrac23\mathcal E_1=-1{,}2\times10^{-4}\ \mathrm J}\). \({\Delta Q=-\dfrac23Q}\), et la source fournit \({U_1\,\Delta Q=-2{,}4\times10^{-4}\ \mathrm J}\) : en réalité, elle reçoit. Donc \({W_{\text{op}}=\Delta\mathcal E-U_1\,\Delta Q=+1{,}2\times10^{-4}\ \mathrm J}\). Il faut encore tirer.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>8. La couche d’air qui détruit l’isolant</h3>
+<div class="co-fig is-plain"><svg viewBox="0 0 360 212" style="max-width:340px" role="img" aria-label="Une fine couche d’air d’épaisseur a au-dessus de l’isolant, entre les deux plaques distantes de e"><rect x="60" y="50" width="240" height="24" fill="#EAF0FC"/><rect x="60" y="74" width="240" height="96" fill="#F6E3B8"/><path d="M60 47H300" fill="none" style="stroke:var(--tone);stroke-width:6"/><path d="M60 173H300" fill="none" style="stroke:#2451C6;stroke-width:6"/><text class="sm" x="180" y="68" text-anchor="middle">air</text><text class="sm" x="180" y="128" text-anchor="middle">isolant</text><text class="it vt" x="180" y="34" font-size="20" text-anchor="middle"><tspan font-style="normal" font-family="KaTeX_Main">+</tspan>Q</text><text class="it" x="180" y="200" font-size="20" text-anchor="middle" style="fill:#2451C6"><tspan font-style="normal" font-family="KaTeX_Main">−</tspan>Q</text><path class="ax" d="M318 50V74M312 50h12M312 74h12M36 50V170M30 50h12M30 170h12"/><text class="it " x="338" y="68" font-size="20" text-anchor="middle">a</text><text class="it " x="18" y="116" font-size="20" text-anchor="middle">e</text></svg></div>
+<p>Un condensateur haute tension a pour surface \({S=50}\) cm² et pour écart \({e=1{,}00\ \mathrm{mm}}\). Son isolant a \({\varepsilon_r=5{,}0}\). Mal collé, il laisse une couche d’air d’épaisseur \({a=0{,}10\ \mathrm{mm}}\) sous une armature. La tension est \({U=2{,}0\ \mathrm{kV}}\). L’air claque à \({3{,}0\times10^6\ \mathrm{V\cdot m^{-1}}}\), l’isolant à \({2{,}0\times10^7\ \mathrm{V\cdot m^{-1}}}\).</p>
+<ol><li>Sans défaut, quel serait le champ dans l’isolant ? <span class="co-nowrap">Est-ce</span> sans danger ?</li><li>Avec le défaut, exprime les champs \(E_a\) (air) et \(E_i\) (isolant) avec \({\sigma=Q/S}\). Lequel est le plus fort ?</li><li>Exprime \(U\), puis montre que\[C=\frac{\varepsilon_0S}{a+\dfrac{e-a}{\varepsilon_r}}\]</li><li>Vérifie les cas \({a=0}\) et \({a=e}\). Calcule \(C\) avec et sans défaut.</li><li>Calcule \(E_a\) et \(E_i\). Conclus.</li><li>Quelle tension maximale <span class="co-nowrap">peut-on</span> appliquer avec ce défaut ? Comment l’éviter ?</li></ol></div>
+<div><details><summary>Indice</summary><p>\(\sigma\) est la même pour les deux couches. Les tensions s’ajoutent : \({U=E_a\,a+E_i\,(e-a)}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({\dfrac Ue=2{,}0\times10^6\ \mathrm{V\cdot m^{-1}}}\) : dix fois moins que la limite de l’isolant. Aucun danger.</li><li>\({E_a=\dfrac{\sigma}{\varepsilon_0}}\) et \({E_i=\dfrac{\sigma}{\varepsilon_0\varepsilon_r}}\). Le champ est 5 fois plus fort dans l’air.</li><li>\(U=\dfrac{\sigma}{\varepsilon_0}\left(a+\dfrac{e-a}{\varepsilon_r}\right)\), et \({C=\dfrac{\sigma S}{U}}\).</li><li>\({a=0}\) : \({C=\dfrac{\varepsilon_0\varepsilon_rS}{e}}\), l’isolant seul. \({a=e}\) : \({C=\dfrac{\varepsilon_0S}{e}}\), l’air seul. Ici \({a+\dfrac{e-a}{\varepsilon_r}=0{,}28\ \mathrm{mm}}\), donc \({C=158\ \mathrm{pF}}\), contre 221 pF sans défaut.</li><li>\(E_a=\dfrac{2{,}0\times10^3}{0{,}28\times10^{-3}}=7{,}1\times10^6\ \mathrm{V\cdot m^{-1}}\) et \({E_i=1{,}4\times10^6\ \mathrm{V\cdot m^{-1}}}\). L’isolant résiste, mais l’<b>air claque</b>. Les étincelles abîment peu à peu l’isolant.</li><li>\({U_{\max}=3{,}0\times10^6\times0{,}28\times10^{-3}=8{,}4\times10^2\ \mathrm V}\). On chasse l’air, et on remplit les vides avec de l’huile ou de la résine.</li></ol></details></div></article>
+
+</div>

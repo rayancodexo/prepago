@@ -1,0 +1,406 @@
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<!-- Matrices et déterminants. PCSI, programme officiel de mathématiques, partie 3.3.
+     Texte, formules en LaTeX entre \( \) ou \[ \], figures en SVG. Le reste est fait par /course.js. -->
+<div data-course-panel="course">
+<p data-course-lead>Une application linéaire est un objet abstrait. Dès que tu choisis des bases, elle devient un tableau de nombres : sa <b>matrice</b>. Avec un bon choix, ce tableau devient très simple. Et un seul nombre, le <b>déterminant</b>, dit si elle est bijective.</p>
+
+<section data-title="1. La matrice">
+<div>
+<h2>1. La matrice d’une application linéaire</h2>
+<p>Dans tout le chapitre, \(\mathbb K\) est \(\mathbb R\) ou \(\mathbb C\). Les espaces \(E\), \(F\), \(G\) sont des \(\mathbb K\)-espaces vectoriels de dimension finie non nulle.</p>
+<h3>Une famille de vecteurs</h3>
+<p>Soit \({e=(e_1,\dots,e_n)}\) une base de \(E\) et \({(x_1,\dots,x_p)}\) des vecteurs de \(E\). La <b>matrice de la famille</b> dans la base \(e\) est la matrice \({(a_{i,j})}\) de \({\mathcal M_{n,p}(\mathbb K)}\) telle que, pour tout \(j\) :\[x_j=\sum_{i=1}^{n}a_{i,j}\,e_i\]</p>
+<p>En clair : la <b>colonne</b> \(j\) contient les coordonnées de \(x_j\).</p>
+<h3>Une application linéaire</h3>
+<p>Soit \({u\in\mathcal L(E,F)}\), \({e=(e_1,\dots,e_p)}\) une base de \(E\) et \({f=(f_1,\dots,f_n)}\) une base de \(F\). La <b>matrice de \(u\)</b> dans le couple \({(e,f)}\) est la matrice de la famille \({(u(e_1),\dots,u(e_p))}\) dans la base \(f\). On la note \({\mathrm{Mat}_{e,f}(u)}\). Elle est dans \({\mathcal M_{n,p}(\mathbb K)}\).</p>
+<p>Exemple : \({u(x,y,z)=(x+2z,\;3x-y)}\), de \(\mathbb R^3\) dans \(\mathbb R^2\), avec les bases canoniques.</p>
+<div class="co-fig"><svg viewBox="0 0 460 210" style="max-width:440px" role="img" aria-label="Les colonnes de la matrice sont u(e1) = (1, 3), u(e2) = (0, -1) et u(e3) = (2, 0), écrites dans la base f"><g transform="translate(-10 0)"><rect x="116" y="56" width="68" height="112" rx="8" style="fill:var(--tone);fill-opacity:.16"/><text class="it" x="150" y="38" font-size="20" style="fill:var(--tone)"  text-anchor="middle">u(e<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan><tspan dy="-5">​</tspan>)</text><text class="it" x="230" y="38" font-size="20" style="fill:var(--tone)"  text-anchor="middle">u(e<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">2</tspan><tspan dy="-5">​</tspan>)</text><text class="it" x="310" y="38" font-size="20" style="fill:var(--tone)"  text-anchor="middle">u(e<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">3</tspan><tspan dy="-5">​</tspan>)</text><text x="150" y="100" font-size="22" text-anchor="middle" style="fill:var(--tone)">1</text><text x="230" y="100" font-size="22" text-anchor="middle" style="fill:#121E35">0</text><text x="310" y="100" font-size="22" text-anchor="middle" style="fill:#121E35">2</text><text x="150" y="148" font-size="22" text-anchor="middle" style="fill:var(--tone)">3</text><text x="230" y="148" font-size="22" text-anchor="middle" style="fill:#121E35">−1</text><text x="310" y="148" font-size="22" text-anchor="middle" style="fill:#121E35">0</text><path class="w" d="M112 60H104V164H112M348 60H356V164H348"/><text class="it" x="376" y="100" font-size="20" style="fill:#B8620E"  >f<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan><tspan dy="-5">​</tspan></text><text class="it" x="376" y="148" font-size="20" style="fill:#B8620E"  >f<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">2</tspan><tspan dy="-5">​</tspan></text><text class="sm" x="150" y="196" text-anchor="middle">u(1, 0, 0) = (1, 3)</text></g></svg></div>
+<p>Pour un <b>endomorphisme</b> \(v\) de \(E\), on prend la même base au départ et à l’arrivée. On note \(\mathrm{Mat}_e(v)\). C’est une matrice carrée.</p>
+<h3>Exemple : une similitude du plan</h3>
+<p>\(\mathbb C\) est un \(\mathbb R\)-espace vectoriel de base \({(1,i)}\). Soit \({a,b\in\mathbb R}\) et \({v:z\mapsto(a+ib)z}\). On a \({v(1)=a+ib}\) et \({v(i)=-b+ia}\). Donc :</p>
+<div class="co-key">\[\mathrm{Mat}_{(1,i)}(v)=\begin{pmatrix}a&amp;-b\\b&amp;a\end{pmatrix}\]</div>
+<h3>Des formes linéaires</h3>
+<p>Une forme linéaire \(\varphi\) sur \(E\) arrive dans \(\mathbb K\), de base \((1)\). Sa matrice est une <b>ligne</b> : \({(\varphi(e_1)\;\cdots\;\varphi(e_p))}\). Pour une famille de \(q\) formes linéaires, on empile les \(q\) lignes. On obtient une matrice de \({\mathcal M_{q,p}(\mathbb K)}\).</p>
+</div>
+<aside><div><b>À retenir</b>Colonne \(j\) : l’image du \(j\)-ième vecteur de base, écrite dans la base d’arrivée.</div><div><b class="is-trap">Piège</b>\({\mathrm{Mat}_{e,f}(u)}\) a \(\dim F\) lignes et \(\dim E\) colonnes. L’arrivée donne les lignes.</div></aside>
+</section>
+
+<section data-title="2. Le dictionnaire">
+<div>
+<h2>2. Le dictionnaire entre applications et matrices</h2>
+<h3>L’image d’un vecteur</h3>
+<p>Soit \({A=\mathrm{Mat}_{e,f}(u)}\). Soit \(X\) la colonne des coordonnées de \(x\) dans \(e\), et \(Y\) celle de \(u(x)\) dans \(f\). Alors :</p>
+<div class="co-key">\[Y=AX\]</div>
+<p>En effet \({u(x)=\sum_j x_j\,u(e_j)}\). On mélange donc les colonnes de \(A\) avec les coefficients \(x_j\), et c’est exactement \(AX\).</p>
+<h3>Rien ne se perd</h3>
+<p>Les bases \(e\) et \(f\) sont fixées. L’application \({u\mapsto\mathrm{Mat}_{e,f}(u)}\) est un <b>isomorphisme d’espaces vectoriels</b> de \({\mathcal L(E,F)}\) sur \({\mathcal M_{n,p}(\mathbb K)}\) :\[\mathrm{Mat}_{e,f}(\lambda u+\mu v)=\lambda\,\mathrm{Mat}_{e,f}(u)+\mu\,\mathrm{Mat}_{e,f}(v)\]</p>
+<p>Elle est bijective, car une application linéaire est déterminée, de façon unique, par les images des vecteurs d’une base. Et on peut choisir ces images comme on veut, donc toute matrice est atteinte.</p>
+<h3>La composée devient un produit</h3>
+<p>Soit \({u\in\mathcal L(E,F)}\), \({v\in\mathcal L(F,G)}\), et \({e,f,g}\) des bases de \({E,F,G}\) :</p>
+<div class="co-key">\[\mathrm{Mat}_{e,g}(v\circ u)=\mathrm{Mat}_{f,g}(v)\;\mathrm{Mat}_{e,f}(u)\]</div>
+<details><summary>Voir la démonstration</summary><p>Soit \({A=\mathrm{Mat}_{e,f}(u)}\) et \({B=\mathrm{Mat}_{f,g}(v)}\). La colonne \(j\) de \(BA\) est \({B\,C_j}\), où \(C_j\) est la colonne \(j\) de \(A\).</p><p>\(C_j\) contient les coordonnées de \(u(e_j)\) dans \(f\). Donc \({B\,C_j}\) contient celles de \(v(u(e_j))\) dans \(g\). C’est la colonne \(j\) de \({\mathrm{Mat}_{e,g}(v\circ u)}\).</p></details>
+<p>Pour les endomorphismes de \(E\), avec une seule base \(e\) :\[\mathrm{Mat}_e(v\circ u)=\mathrm{Mat}_e(v)\,\mathrm{Mat}_e(u)\]\[\mathrm{Mat}_e(\mathrm{id}_E)=I_n\qquad\mathrm{Mat}_e(u^k)=\mathrm{Mat}_e(u)^k\]</p>
+<p>L’application \({u\mapsto\mathrm{Mat}_e(u)}\) respecte donc \({+}\), \({\circ}\) et l’élément neutre. On dit que c’est un <b>isomorphisme d’espaces vectoriels et d’anneaux</b> de \(\mathcal L(E)\) sur \(\mathcal M_n(\mathbb K)\).</p>
+<h3>Bijectif veut dire inversible</h3>
+<p>On suppose \({\dim E=\dim F}\). Alors \(u\) est un isomorphisme si, et seulement si, \({\mathrm{Mat}_{e,f}(u)}\) est inversible. Dans ce cas :</p>
+<div class="co-key">\[\mathrm{Mat}_{f,e}(u^{-1})=\bigl(\mathrm{Mat}_{e,f}(u)\bigr)^{-1}\]</div>
+<details><summary>Voir la démonstration</summary><p>Si \(u\) est bijective, on traduit \({u^{-1}\circ u=\mathrm{id}_E}\) et \({u\circ u^{-1}=\mathrm{id}_F}\). Avec \({A=\mathrm{Mat}_{e,f}(u)}\) et \({B=\mathrm{Mat}_{f,e}(u^{-1})}\), on lit \({BA=I_n}\) et \({AB=I_n}\).</p><p>Si \(A\) est inversible, soit \({v\in\mathcal L(F,E)}\) l’application de matrice \({A^{-1}}\) dans \({(f,e)}\). Les matrices de \({v\circ u}\) et de \({u\circ v}\) sont \(I_n\). Donc \({v\circ u=\mathrm{id}_E}\) et \({u\circ v=\mathrm{id}_F}\).</p></details>
+<p>Exemple : si \({a+ib\neq0}\), la réciproque de \({z\mapsto(a+ib)z}\) est \({z\mapsto\frac{a-ib}{a^2+b^2}z}\). On lit sans calcul :\[\begin{pmatrix}a&amp;-b\\b&amp;a\end{pmatrix}^{-1}=\frac1{a^2+b^2}\begin{pmatrix}a&amp;b\\-b&amp;a\end{pmatrix}\]</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>L’ordre ne change pas : \({v\circ u}\) donne \(BA\). La matrice de \(u\), appliquée en premier, est <b>à droite</b>.</div><div><b>Le contrôle</b>La base du milieu, \(f\), doit être la même dans les deux matrices.</div></aside>
+</section>
+
+<section data-title="3. Noyau, image, rang">
+<div>
+<h2>3. Noyau, image et rang d’une matrice</h2>
+<p>On identifie \({\mathcal M_{n,1}(\mathbb K)}\) et \(\mathbb K^n\) : un vecteur de \(\mathbb K^n\) s’écrit en colonne.</p>
+<p>Soit \({A\in\mathcal M_{n,p}(\mathbb K)}\). L’application linéaire <b>canoniquement associée</b> à \(A\) est \({X\mapsto AX}\), de \(\mathbb K^p\) dans \(\mathbb K^n\). Sa matrice dans les bases canoniques est \(A\).</p>
+<p>Le noyau, l’image et le rang de \(A\) sont ceux de cette application :</p>
+<div class="co-key">\[\mathrm{Ker}\,A=\{X\in\mathbb K^p\mid AX=0\}\]\[\mathrm{Im}\,A=\{AX\mid X\in\mathbb K^p\}\]\[\mathrm{rg}\,A=\dim(\mathrm{Im}\,A)\]</div>
+<ul><li><b>Les colonnes engendrent l’image</b>, car \({AX=x_1C_1+\cdots+x_pC_p}\). Donc \({\mathrm{rg}\,A}\) est le rang de la famille des colonnes.</li><li><b>Les lignes donnent un système d’équations du noyau</b> : chaque ligne de \({AX=0}\) est une équation.</li></ul>
+<h3>Exemple complet</h3>
+\[A=\begin{pmatrix}1&amp;1&amp;2\\1&amp;2&amp;3\\2&amp;1&amp;3\end{pmatrix}\]
+<p>On voit que \({C_3=C_1+C_2}\). Les colonnes \(C_1\) et \(C_2\) ne sont pas proportionnelles. Donc \({\mathrm{rg}\,A=2}\) et \({\mathrm{Im}\,A=\mathrm{Vect}(C_1,C_2)}\).</p>
+<p>La relation \({C_1+C_2-C_3=0}\) dit que \({(1,1,-1)}\) est dans le noyau. Le théorème du rang donne \({\dim\mathrm{Ker}\,A=3-2=1}\). Donc \({\mathrm{Ker}\,A=\mathrm{Vect}((1,1,-1))}\).</p>
+<h3>Un seul mot, un seul nombre</h3>
+<p>Toutes les notions de rang sont d’accord, <b>quelles que soient les bases</b> choisies :</p>
+<ul><li>le rang d’une famille de vecteurs est le rang de sa matrice dans une base ;</li><li>le rang de \({u\in\mathcal L(E,F)}\) est le rang de \({\mathrm{Mat}_{e,f}(u)}\).</li></ul>
+<details><summary>Pourquoi ?</summary><p>L’application qui à un vecteur de \(F\) associe sa colonne de coordonnées dans \(f\) est un isomorphisme de \(F\) sur \(\mathbb K^n\). Un isomorphisme conserve le rang d’une famille.</p><p>Le rang de \({(u(e_1),\dots,u(e_p))}\), qui est \(\mathrm{rg}(u)\), est donc celui des colonnes de la matrice.</p></details>
+</div>
+<aside><div><b>Le réflexe</b>Une relation entre les colonnes, c’est un vecteur du noyau. Lis ses coefficients.</div><div><b class="is-trap">Piège</b>Pour \(A\) de taille \({(n,p)}\), le noyau est dans \(\mathbb K^p\) et l’image dans \(\mathbb K^n\).</div></aside>
+</section>
+
+<section data-title="4. Matrices inversibles">
+<div>
+<h2>4. Reconnaître une matrice inversible</h2>
+<p>Soit \({A\in\mathcal M_n(\mathbb K)}\), une matrice <b>carrée</b>. Ces quatre phrases sont équivalentes :</p>
+<ul><li>\(A\) est inversible ;</li><li>\({\mathrm{Ker}\,A=\{0\}}\) ;</li><li>les colonnes de \(A\) engendrent \(\mathbb K^n\) ;</li><li>\({\mathrm{rg}\,A=n}\).</li></ul>
+<p>C’est la traduction d’un théorème connu : entre deux espaces de <b>même dimension finie</b>, injective, surjective et bijective veulent dire la même chose.</p>
+<h3>Un seul côté suffit</h3>
+<p>Soit \({A,B\in\mathcal M_n(\mathbb K)}\) avec \({AB=I_n}\) <b>ou</b> \({BA=I_n}\). Alors \(A\) est inversible et \({A^{-1}=B}\).</p>
+<details><summary>Voir la démonstration</summary><p>Si \({BA=I_n}\) : quand \({AX=0}\), on a \({X=BAX=0}\). Donc \({\mathrm{Ker}\,A=\{0\}}\) et \(A\) est inversible. On multiplie \({BA=I_n}\) à droite par \({A^{-1}}\) : \({B=A^{-1}}\).</p><p>Si \({AB=I_n}\) : tout \({Y\in\mathbb K^n}\) s’écrit \({Y=A(BY)}\). Donc \({\mathrm{Im}\,A=\mathbb K^n}\) et \(A\) est inversible. On multiplie à gauche par \({A^{-1}}\).</p></details>
+<h3>Le cas triangulaire</h3>
+<p>Une matrice triangulaire est inversible si, et seulement si, <b>aucun</b> de ses coefficients diagonaux n’est nul. Son inverse est alors triangulaire <b>du même type</b>.</p>
+<details><summary>Voir la démonstration</summary><p>Soit \(T\) triangulaire supérieure, \(u\) l’application associée, et \({F_k=\mathrm{Vect}(e_1,\dots,e_k)}\), avec \({F_0=\{0\}}\). La forme de \(T\) dit que \(u(F_k)\subset F_k\) pour tout \(k\).</p><p>Si aucun \({t_{k,k}}\) n’est nul, le système \({TX=0}\) se résout en remontant : \({x_n=0}\), puis \({x_{n-1}=0}\), etc. Donc \({\mathrm{Ker}\,T=\{0\}}\) et \(T\) est inversible.</p><p>Si \({t_{k,k}=0}\), alors \({u(F_k)\subset F_{k-1}}\). La dimension baisse, donc \(u\) n’est pas injective sur \(F_k\). \(T\) n’est pas inversible.</p><p>Quand \(T\) est inversible, \(u(F_k)\) est inclus dans \(F_k\) et de même dimension. Donc \({u(F_k)=F_k}\), puis \({u^{-1}(F_k)=F_k}\). La matrice \({T^{-1}}\) de \({u^{-1}}\) est triangulaire supérieure.</p><p>Pour une triangulaire inférieure, on applique ce résultat à la transposée.</p></details>
+</div>
+<aside><div><b class="is-trap">Piège</b>Il faut une matrice carrée. Ici \({AB=I_1}\), mais \(A\) n’est pas inversible :\[A=\begin{pmatrix}1&amp;0\end{pmatrix}\quad B=\begin{pmatrix}1\\0\end{pmatrix}\]</div><div><b>Au concours</b>Une relation comme \({A^2-3A=I_n}\) s’écrit \({A(A-3I_n)=I_n}\). Un seul côté suffit : \({A^{-1}=A-3I_n}\).</div></aside>
+</section>
+
+<section data-title="5. Systèmes et rang">
+<div>
+<h2>5. Systèmes linéaires et calcul du rang</h2>
+<p>Soit \({A\in\mathcal M_{n,p}(\mathbb K)}\) et \({B\in\mathbb K^n}\). Le système \({AX=B}\) a \(n\) équations et \(p\) inconnues. On le relit avec le noyau et l’image.</p>
+<ul><li><b>Système homogène \({AX=0}\).</b> L’ensemble des solutions est \({\mathrm{Ker}\,A}\).</li><li><b>Système \({AX=B}\).</b> Il est compatible si, et seulement si, \({B\in\mathrm{Im}\,A}\).</li><li><b>Structure.</b> Si \(X_0\) est une solution, les solutions sont les \({X_0+Y}\), avec \({Y\in\mathrm{Ker}\,A}\).</li><li><b>Système de Cramer.</b> C’est le cas où \(A\) est carrée et inversible. Il y a une unique solution : \({X=A^{-1}B}\).</li></ul>
+<h3>Le théorème du rang, version matrices</h3>
+<p>Le <b>rang d’un système homogène</b> est le rang de la famille de ses équations, donc des lignes de \(A\). C’est aussi le rang de \(A\) :</p>
+<div class="co-key">\[\mathrm{rg}({}^tA)=\mathrm{rg}(A)\]\[\dim(\mathrm{Ker}\,A)=p-\mathrm{rg}(A)\]</div>
+<p>Autrement dit : les solutions d’un système homogène à \(p\) inconnues, de rang \(r\), forment un sous-espace de \(\mathbb K^p\) de dimension \({p-r}\).</p>
+<h3>Ce que les opérations conservent</h3>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th>Opérations</th><th>Noyau</th><th>Image</th><th>Rang</th></tr></thead><tbody>
+<tr><td>sur les lignes</td><td><b>conservé</b></td><td>peut changer</td><td><b>conservé</b></td></tr>
+<tr><td>sur les colonnes</td><td>peut changer</td><td><b>conservée</b></td><td><b>conservé</b></td></tr>
+</tbody></table></div>
+<details><summary>Voir les démonstrations</summary><p><b>Les opérations.</b> Sur les lignes, on remplace \(A\) par \(QA\) avec \(Q\) inversible. Or \({QAX=0}\) équivaut à \({AX=0}\) : le noyau est conservé. Par le théorème du rang, le rang aussi.</p><p>Sur les colonnes, on remplace \(A\) par \(AQ\). Quand \(X\) parcourt \(\mathbb K^p\), \(QX\) parcourt aussi tout \(\mathbb K^p\). Donc \({\mathrm{Im}(AQ)=\mathrm{Im}\,A}\), et le rang est conservé.</p><p><b>La transposée.</b> On échelonne \(A\) par des opérations sur les lignes. Soit \(R\) le résultat et \(r\) son nombre de pivots.</p><p>Le système \({RX=0}\) a \(r\) inconnues principales et \({p-r}\) paramètres. Donc \({\dim\mathrm{Ker}\,A=\dim\mathrm{Ker}\,R=p-r}\), et \({\mathrm{rg}\,A=r}\).</p><p>Les opérations conservent aussi le sous-espace engendré par les lignes. Les \(r\) lignes non nulles de \(R\) sont échelonnées, donc libres. Le rang des lignes de \(A\), qui est \(\mathrm{rg}({}^tA)\), vaut donc \(r\).</p></details>
+<h3>Calculer un rang avec Gauss</h3>
+<p>On échelonne, puis on compte les <b>pivots</b>. Avec la matrice de la partie 3 :\[\begin{aligned}\begin{pmatrix}1&amp;1&amp;2\\1&amp;2&amp;3\\2&amp;1&amp;3\end{pmatrix}&amp;\to\begin{pmatrix}1&amp;1&amp;2\\0&amp;1&amp;1\\0&amp;-1&amp;-1\end{pmatrix}\\&amp;\to\begin{pmatrix}1&amp;1&amp;2\\0&amp;1&amp;1\\0&amp;0&amp;0\end{pmatrix}\end{aligned}\]</p>
+<p>Il y a deux pivots, donc le rang est \(2\). Pour le rang d’une application linéaire, échelonne sa matrice dans des bases quelconques.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Après des opérations sur les lignes, ne lis pas l’image sur la matrice finale. Les pivots donnent les numéros des colonnes : prends ces colonnes dans la matrice <b>de départ</b>.</div><div><b>À retenir</b>\({\mathrm{rg}\,A}\) est au plus égal au nombre de lignes et au nombre de colonnes.</div></aside>
+</section>
+
+<section data-title="6. Changer de base">
+<div>
+<h2>6. Changer de base</h2>
+<p>Soit \(e\) et \(e'\) deux bases de \(E\). La <b>matrice de passage</b> de \(e\) à \(e'\), notée \(P_e^{e'}\), est la matrice de la famille \(e'\) dans la base \(e\). Ses colonnes sont les vecteurs de la nouvelle base, écrits dans l’ancienne.</p>
+<p>C’est aussi \({\mathrm{Mat}_{e',e}(\mathrm{id}_E)}\). Elle est donc <b>inversible</b>, et :</p>
+<div class="co-key">\[\bigl(P_e^{e'}\bigr)^{-1}=P_{e'}^{e}\]</div>
+<h3>Pour un vecteur</h3>
+<p>Soit \(X\) et \(X'\) les colonnes de coordonnées de \(x\) dans \(e\) et dans \(e'\). Avec \({P=P_e^{e'}}\) :</p>
+<div class="co-key">\[X=P\,X'\]\[X'=P^{-1}X\]</div>
+<p>Exemple dans \(\mathbb R^2\) : \({e'_1=(2,1)}\) et \({e'_2=(-1,1)}\). Le vecteur \({x=(3,3)}\) vaut \({2e'_1+e'_2}\).\[P=\begin{pmatrix}2&amp;-1\\1&amp;1\end{pmatrix}\qquad P^{-1}=\frac13\begin{pmatrix}1&amp;1\\-1&amp;2\end{pmatrix}\]\[X'=P^{-1}\begin{pmatrix}3\\3\end{pmatrix}=\begin{pmatrix}2\\1\end{pmatrix}\]</p>
+<div class="co-fig"><svg viewBox="0 0 440 280" style="max-width:460px" role="img" aria-label="Le vecteur x = (3, 3) est la somme de 2 fois e prime 1 et de e prime 2"><path class="ax" style="stroke:#D5DCE7" d="M286.0 272.0L432.0 199.0M148.0 272.0L432.0 130.0M52.0 272.0L8.0 228.0M10.0 272.0L432.0 61.0M190.0 272.0L8.0 90.0M8.0 204.0L400.0 8.0M328.0 272.0L64.0 8.0M8.0 135.0L262.0 8.0M432.0 238.0L202.0 8.0M8.0 66.0L124.0 8.0M432.0 100.0L340.0 8.0"/><path class="dash" d="M314 120L268 74L84 166"/><path class="dash" d="M222 166L314 120"/><path d="M130.0 212.0L176.0 212.0" style="fill:none;stroke:#121E35;stroke-width:3"/><path d="M-6 9L0 0L6 9" transform="translate(176.0 212.0) rotate(90.0)" style="fill:none;stroke:#121E35;stroke-width:3"/><path d="M130.0 212.0L130.0 166.0" style="fill:none;stroke:#121E35;stroke-width:3"/><path d="M-6 9L0 0L6 9" transform="translate(130.0 166.0) rotate(0.0)" style="fill:none;stroke:#121E35;stroke-width:3"/><path d="M130.0 212.0L222.0 166.0" style="fill:none;stroke:var(--tone);stroke-width:3"/><path d="M-6 9L0 0L6 9" transform="translate(222.0 166.0) rotate(63.4)" style="fill:none;stroke:var(--tone);stroke-width:3"/><path d="M130.0 212.0L84.0 166.0" style="fill:none;stroke:var(--tone);stroke-width:3"/><path d="M-6 9L0 0L6 9" transform="translate(84.0 166.0) rotate(-45.0)" style="fill:none;stroke:var(--tone);stroke-width:3"/><path d="M130.0 212.0L268.0 74.0" style="fill:none;stroke:#B8620E;stroke-width:3"/><path d="M-6 9L0 0L6 9" transform="translate(268.0 74.0) rotate(45.0)" style="fill:none;stroke:#B8620E;stroke-width:3"/><text class="it" x="162" y="238" font-size="20" paint-order="stroke" stroke="#fff" stroke-width="6">e<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan><tspan dy="-5">​</tspan></text><text class="it" x="140" y="160" font-size="20" paint-order="stroke" stroke="#fff" stroke-width="6">e<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">2</tspan><tspan dy="-5">​</tspan></text><text class="it" x="224" y="194" font-size="20" style="fill:var(--tone)"  paint-order="stroke" stroke="#fff" stroke-width="6">e′<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan><tspan dy="-5">​</tspan></text><text class="it" x="52" y="170" font-size="20" style="fill:var(--tone)"  paint-order="stroke" stroke="#fff" stroke-width="6">e′<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">2</tspan><tspan dy="-5">​</tspan></text><text class="it" x="280" y="76" font-size="22" style="fill:#B8620E"  paint-order="stroke" stroke="#fff" stroke-width="6">x</text><circle cx="314" cy="120" r="4" fill="#121E35"/><text class="it" x="322" y="144" font-size="18" paint-order="stroke" stroke="#fff" stroke-width="6"><tspan font-style="normal" font-family="KaTeX_Main">2</tspan>e′<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan><tspan dy="-5">​</tspan></text></svg></div>
+<h3>Pour une application linéaire</h3>
+<p>Soit \({u\in\mathcal L(E,F)}\). On passe de \(e\) à \(e'\) dans \(E\), avec \({P=P_e^{e'}}\), et de \(f\) à \(f'\) dans \(F\), avec \({Q=P_f^{f'}}\). Soit \({A=\mathrm{Mat}_{e,f}(u)}\) et \({A'=\mathrm{Mat}_{e',f'}(u)}\) :</p>
+<div class="co-key">\[A'=Q^{-1}A\,P\]</div>
+<div class="co-fig"><svg viewBox="0 0 420 240" style="max-width:440px" role="img" aria-label="De E avec la base e prime à F avec la base f prime : P monte, A traverse, Q moins un descend"><text class="it" x="80" y="58" font-size="22" text-anchor="middle">E</text><text class="sm" x="80" y="78" text-anchor="middle">base e</text><text class="it" x="340" y="58" font-size="22" text-anchor="middle">F</text><text class="sm" x="340" y="78" text-anchor="middle">base f</text><text class="it" x="80" y="204" font-size="22" text-anchor="middle">E</text><text class="sm" x="80" y="224" text-anchor="middle">base e′</text><text class="it" x="340" y="204" font-size="22" text-anchor="middle">F</text><text class="sm" x="340" y="224" text-anchor="middle">base f′</text><path d="M124.0 58.0L296.0 58.0" style="fill:none;stroke:var(--tone);stroke-width:3"/><path d="M-6 9L0 0L6 9" transform="translate(296.0 58.0) rotate(90.0)" style="fill:none;stroke:var(--tone);stroke-width:3"/><path d="M124.0 204.0L296.0 204.0" style="fill:none;stroke:#B8620E;stroke-width:3"/><path d="M-6 9L0 0L6 9" transform="translate(296.0 204.0) rotate(90.0)" style="fill:none;stroke:#B8620E;stroke-width:3"/><path d="M80.0 180.0L80.0 92.0" style="fill:none;stroke:var(--tone);stroke-width:3"/><path d="M-6 9L0 0L6 9" transform="translate(80.0 92.0) rotate(0.0)" style="fill:none;stroke:var(--tone);stroke-width:3"/><path d="M340.0 92.0L340.0 180.0" style="fill:none;stroke:var(--tone);stroke-width:3"/><path d="M-6 9L0 0L6 9" transform="translate(340.0 180.0) rotate(180.0)" style="fill:none;stroke:var(--tone);stroke-width:3"/><text class="it" x="210" y="46" font-size="22" style="fill:var(--tone)"  text-anchor="middle">A</text><text class="it" x="210" y="192" font-size="22" style="fill:#B8620E"  text-anchor="middle">A′</text><text class="it" x="52" y="142" font-size="22" style="fill:var(--tone)"  text-anchor="middle">P</text><text class="it" x="356" y="142" font-size="22" style="fill:var(--tone)"  >Q</text><text x="376" y="134" font-size="16" style="fill:var(--tone)">−1</text><text class="sm" x="210" y="232" text-anchor="middle">A′ = Q⁻¹ A P</text></svg></div>
+<p>La figure se lit comme un trajet. Pour aller de \({(E,e')}\) à \({(F,f')}\), tu peux passer par le haut : \(P\), puis \(A\), puis \({Q^{-1}}\).</p>
+<details><summary>Voir la démonstration</summary><p>Pour tout vecteur \(x\), on a \({Y=AX}\), \({X=PX'}\) et \({Y=QY'}\). Donc \({QY'=APX'}\), puis \({Y'=Q^{-1}AP\,X'}\).</p><p>C’est vrai pour toute colonne \(X'\). La matrice de \(u\) dans \({(e',f')}\) est donc \({Q^{-1}AP}\).</p></details>
+<h3>Pour un endomorphisme</h3>
+<p>Il n’y a qu’une base à changer, donc \({Q=P}\) :</p>
+<div class="co-key">\[A'=P^{-1}A\,P\]</div>
+</div>
+<aside><div><b class="is-trap">Piège</b>\(P\) a pour colonnes les <b>nouveaux</b> vecteurs, mais \({X=PX'}\) donne les <b>anciennes</b> coordonnées.</div><div><b>Le contrôle</b>Plutôt que \({A'=P^{-1}AP}\), vérifie \({AP=PA'}\). Il n’y a pas d’inverse à calculer.</div></aside>
+</section>
+
+<section data-title="7. Une base simple">
+<div>
+<h2>7. Trouver une base où la matrice est simple</h2>
+<p>Une matrice simple a beaucoup de zéros. Le noyau et l’image te donnent souvent les bons vecteurs.</p>
+<h3>Exemple 1 : un projecteur</h3>
+<p>Soit \(p\) l’endomorphisme de \(\mathbb R^2\) de matrice \({A=\frac13\begin{pmatrix}2&amp;2\\1&amp;1\end{pmatrix}}\) dans la base canonique. On calcule \({A^2=A}\) : \(p\) est un <b>projecteur</b>.</p>
+<p>On lit \({\mathrm{Im}\,p=\mathrm{Vect}((2,1))}\) et \({\mathrm{Ker}\,p=\mathrm{Vect}((-1,1))}\). Ce sont les droites de la figure de la partie 6. Dans la base \({(e'_1,e'_2)}\), on a \({p(e'_1)=e'_1}\) et \({p(e'_2)=0}\) :\[A'=\begin{pmatrix}1&amp;0\\0&amp;0\end{pmatrix}\]</p>
+<h3>Exemple 2 : un endomorphisme de carré nul</h3>
+<p>Soit \(v\) de matrice \({N=\begin{pmatrix}2&amp;-4\\1&amp;-2\end{pmatrix}}\). On a \({N^2=0}\) et \({N\neq0}\). On choisit \(e'_2\) <b>hors du noyau</b>, puis \({e'_1=v(e'_2)}\). Avec \({e'_2=(1,0)}\), on a \({e'_1=(2,1)}\).</p>
+<p>Alors \({v(e'_1)=0}\) et \({v(e'_2)=e'_1}\). Ces deux vecteurs ne sont pas proportionnels : c’est une base. Dans cette base :\[N'=\begin{pmatrix}0&amp;1\\0&amp;0\end{pmatrix}\]</p>
+<h3>Exemple 3 : un couple de bases</h3>
+<p>Quand tu peux choisir <b>deux</b> bases, c’est encore plus simple. Reprends la matrice \(A\) de la partie 3, de rang \(2\), et l’application \(u\) associée.</p>
+<ul><li>Au départ : \({e'=(e_1,e_2,k)}\), où \({k=(1,1,-1)}\) engendre \({\mathrm{Ker}\,u}\).</li><li>À l’arrivée : \({f'=(u(e_1),u(e_2),w)}\), avec \({w=(0,0,1)}\) pour compléter la base.</li></ul>
+\[\mathrm{Mat}_{e',f'}(u)=\begin{pmatrix}1&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;0\end{pmatrix}\]
+<h3>Matrices semblables</h3>
+<p>Deux matrices \({A,B\in\mathcal M_n(\mathbb K)}\) sont <b>semblables</b> s’il existe \({P\in\mathrm{GL}_n(\mathbb K)}\) telle que :</p>
+<div class="co-key">\[B=P^{-1}A\,P\]</div>
+<p>Le sens géométrique : elles représentent <b>le même endomorphisme</b> dans deux bases. Une matrice \(P\) inversible est en effet toujours une matrice de passage : ses colonnes forment une base de \(\mathbb K^n\).</p>
+<ul><li>\(A\) est semblable à elle-même. Si \(A\) est semblable à \(B\), alors \(B\) est semblable à \(A\).</li><li>Si \(A\) est semblable à \(B\), et \(B\) à \(C\), alors \(A\) est semblable à \(C\).</li><li>Si \({B=P^{-1}AP}\), alors \({B^k=P^{-1}A^kP}\) pour tout \({k\in\mathbb N}\).</li></ul>
+</div>
+<aside><div><b>Au concours</b>« Montre que \(A\) est semblable à \(T\) » veut dire : trouve une base où l’endomorphisme associé à \(A\) a pour matrice \(T\). Lis les colonnes de \(T\) pour savoir quoi chercher.</div><div><b class="is-trap">Piège</b>Deux matrices semblables ont le même rang. La réciproque est fausse. \(I_2\) et \(2I_2\) ont le même rang, mais \(I_2\) n’est semblable qu’à elle<span class="co-nowrap">-même</span> : \({P^{-1}I_2P=I_2}\).</div></aside>
+</section>
+
+<section data-title="8. Le déterminant">
+<div>
+<h2>8. Le déterminant : une aire avec un signe</h2>
+<p>Deux vecteurs \({u,v}\) du plan dessinent un parallélogramme. On compte son aire avec un signe : \({+}\) si on tourne de \(u\) vers \(v\) dans le sens direct, \({-}\) sinon. C’est l’<b>aire algébrique</b>. Elle a trois propriétés :</p>
+<ul><li>elle est linéaire par rapport à \(u\), et par rapport à \(v\) ;</li><li>elle est nulle si le parallélogramme est plat ;</li><li>elle vaut \(1\) pour le carré unité.</li></ul>
+<p>Ici \({u=(2,1)}\) est fixe et \({v=(1,y)}\) bouge.</p>
+<div class="co-fig co-lab" data-lab="matDetArea">
+<div class="co-row"><label for="mdY"><b>Bouge \(y\) :</b></label><output for="mdY"></output></div>
+<div class="co-row"><input id="mdY" type="range" min="0" max="10" step="1" value="8"></div>
+<div><svg data-plot="area" viewBox="0 0 420 300" role="img" aria-label="Parallélogramme construit sur u et v pour la valeur de y choisie"></svg><p>Bleu : aire positive. Orange : aire négative</p></div>
+<div><svg data-plot="line" viewBox="0 0 300 300" role="img" aria-label="Le déterminant en fonction de y est une droite"></svg><p>Le déterminant en fonction de \(y\)</p></div>
+<div class="co-row is-picks"><button type="button" data-q="8">Sens direct</button><button type="button" data-q="5">Plat</button><button type="button" data-q="1">Sens indirect</button></div>
+</div>
+<p>Dans l’espace, trois vecteurs dessinent un <b>parallélépipède</b>. Son volume algébrique a les mêmes trois propriétés. Il est nul si les vecteurs sont coplanaires.</p>
+<div class="co-fig"><svg viewBox="0 0 440 240" style="max-width:400px" role="img" aria-label="Parallélépipède construit sur trois vecteurs u, v, w"><path d="M120 196L270 220L298 108L148 84Z" style="fill:var(--tone);fill-opacity:.12"/><path d="M270 220L332 168L360 56L298 108Z" style="fill:var(--tone);fill-opacity:.24"/><path d="M148 84L298 108L360 56L210 32Z" style="fill:var(--tone);fill-opacity:.06"/><path class="dash" d="M332 168L182 144M182 144L210 32"/><path class="w" d="M148 84L298 108L360 56L210 32ZM270 220L332 168M332 168L360 56M270 220L298 108"/><path d="M120.0 196.0L270.0 220.0" style="fill:none;stroke:var(--tone);stroke-width:3"/><path d="M-6 9L0 0L6 9" transform="translate(270.0 220.0) rotate(99.1)" style="fill:none;stroke:var(--tone);stroke-width:3"/><path d="M120.0 196.0L182.0 144.0" style="fill:none;stroke:#B8620E;stroke-width:3"/><path d="M-6 9L0 0L6 9" transform="translate(182.0 144.0) rotate(50.0)" style="fill:none;stroke:#B8620E;stroke-width:3"/><path d="M120.0 196.0L148.0 84.0" style="fill:none;stroke:var(--tone);stroke-width:3"/><path d="M-6 9L0 0L6 9" transform="translate(148.0 84.0) rotate(14.0)" style="fill:none;stroke:var(--tone);stroke-width:3"/><text class="it" x="178" y="230" font-size="22" style="fill:var(--tone)"  >u</text><text class="it" x="164" y="186" font-size="22" style="fill:#B8620E"  >v</text><text class="it" x="108" y="132" font-size="22" style="fill:var(--tone)"  >w</text></svg></div>
+<h3>La définition</h3>
+<p><b>Théorème (admis).</b> Pour tout \(n\geqslant1\), il existe une <b>unique</b> application \({f_n:\mathcal M_n(\mathbb K)\to\mathbb K}\) telle que :</p>
+<ol><li>\(f_n\) est linéaire par rapport à chacune des lignes de sa variable ;</li><li>\({f_n(A)=0}\) pour toute \({A\in\mathcal M_n(\mathbb K)}\) telle que \({\mathrm{rg}(A)&lt;n}\) ;</li><li>\({f_n(I_n)=1}\).</li></ol>
+<p>Le nombre \(f_n(A)\) est le <b>déterminant</b> de \(A\). On le note \(\det_n(A)\), \(\det(A)\), ou avec des barres verticales.</p>
+<p>« Linéaire par rapport à une ligne » veut dire : les autres lignes ne bougent pas. Par exemple :\[\begin{vmatrix}a+\lambda a'&amp;b+\lambda b'\\c&amp;d\end{vmatrix}=\begin{vmatrix}a&amp;b\\c&amp;d\end{vmatrix}+\lambda\begin{vmatrix}a'&amp;b'\\c&amp;d\end{vmatrix}\]</p>
+<p>En taille 1, \({\det(a)=a}\). En taille 2 :</p>
+<div class="co-key">\[\begin{vmatrix}a&amp;b\\c&amp;d\end{vmatrix}=ad-bc\]</div>
+<p>Contrôle : \({ad-bc}\) est linéaire en \({(a,b)}\) et en \({(c,d)}\), nul si les lignes sont proportionnelles, et égal à \(1\) pour \(I_2\). Par unicité, c’est le déterminant.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>\(\det\) n’est pas linéaire en \(A\). En général \({\det(A+B)\neq\det A+\det B}\). Par exemple \({\det(I_2+I_2)=4}\), et non \(2\).</div><div><b>À retenir</b>Le déterminant n’existe que pour une matrice <b>carrée</b>.</div></aside>
+</section>
+
+<section data-title="9. Les opérations">
+<div>
+<h2>9. Calculer avec des opérations sur les lignes</h2>
+<div class="co-trio"><figure><svg viewBox="0 0 200 200" role="img" aria-label="Le parallélogramme construit sur u et v"><path d="M30 160L96 160L126 80L60 80Z" style="fill:var(--tone);fill-opacity:.18"/><path class="dash" d="M30 160L60 80H126L96 160"/><path d="M30.0 160.0L96.0 160.0" style="fill:none;stroke:var(--tone);stroke-width:4"/><path d="M-6 9L0 0L6 9" transform="translate(96.0 160.0) rotate(90.0)" style="fill:none;stroke:var(--tone);stroke-width:4"/><path d="M30.0 160.0L60.0 80.0" style="fill:none;stroke:#B8620E;stroke-width:4"/><path d="M-6 9L0 0L6 9" transform="translate(60.0 80.0) rotate(20.6)" style="fill:none;stroke:#B8620E;stroke-width:4"/><text class="it" x="60" y="186" font-size="24" style="fill:var(--tone)"  >u</text><text class="it" x="26" y="116" font-size="24" style="fill:#B8620E"  >v</text></svg>Aire \(S\)</figure><figure><svg viewBox="0 0 200 200" role="img" aria-label="On ajoute à v un multiple de u : la base et la hauteur ne changent pas"><path d="M30 160L96 160L176 80L110 80Z" style="fill:var(--tone);fill-opacity:.18"/><path class="dash" d="M30 160L60 80H126L96 160"/><path d="M30.0 160.0L96.0 160.0" style="fill:none;stroke:var(--tone);stroke-width:4"/><path d="M-6 9L0 0L6 9" transform="translate(96.0 160.0) rotate(90.0)" style="fill:none;stroke:var(--tone);stroke-width:4"/><path d="M30.0 160.0L110.0 80.0" style="fill:none;stroke:#B8620E;stroke-width:4"/><path d="M-6 9L0 0L6 9" transform="translate(110.0 80.0) rotate(45.0)" style="fill:none;stroke:#B8620E;stroke-width:4"/><text class="it" x="60" y="186" font-size="24" style="fill:var(--tone)"  >u</text><text class="it" x="92" y="68" font-size="24" style="fill:#B8620E"  >v + λu</text></svg>Aire \(S\)</figure><figure><svg viewBox="0 0 200 200" role="img" aria-label="On multiplie u par 2 : l’aire double"><path d="M30 160L162 160L192 80L60 80Z" style="fill:var(--tone);fill-opacity:.18"/><path class="dash" d="M96 160L126 80"/><path d="M30.0 160.0L162.0 160.0" style="fill:none;stroke:var(--tone);stroke-width:4"/><path d="M-6 9L0 0L6 9" transform="translate(162.0 160.0) rotate(90.0)" style="fill:none;stroke:var(--tone);stroke-width:4"/><path d="M30.0 160.0L60.0 80.0" style="fill:none;stroke:#B8620E;stroke-width:4"/><path d="M-6 9L0 0L6 9" transform="translate(60.0 80.0) rotate(20.6)" style="fill:none;stroke:#B8620E;stroke-width:4"/><text class="it" x="90" y="186" font-size="24" style="fill:var(--tone)"  ><tspan font-style="normal" font-family="KaTeX_Main">2</tspan>u</text><text class="it" x="26" y="116" font-size="24" style="fill:#B8620E"  >v</text></svg>Aire \(2S\)</figure></div>
+<p>Soit \({A\in\mathcal M_n(\mathbb K)}\) et \(A'\) la matrice obtenue après une opération.</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Opération</th><th>Effet</th></tr></thead><tbody>
+<tr><td>Ajouter à une ligne une combinaison linéaire <b>des autres</b></td><td>\({\det(A')=\det(A)}\)</td></tr>
+<tr><td>Multiplier <b>une</b> ligne par \({\lambda\in\mathbb K}\)</td><td>\({\det(A')=\lambda\det(A)}\)</td></tr>
+<tr><td>Échanger deux lignes</td><td>\({\det(A')=-\det(A)}\)</td></tr>
+</tbody></table></div>
+<details><summary>Voir la démonstration</summary><p><b>Multiplier.</b> C’est la linéarité par rapport à cette ligne.</p><p><b>Ajouter.</b> On remplace \(L_i\) par \({L_i+\sum_{k\neq i}\lambda_kL_k}\). Par linéarité, \(\det(A')=\det(A)+\sum_{k\neq i}\lambda_k\det(A_k)\), où \(A_k\) a la ligne \(L_k\) aux places \(i\) et \(k\). Ses deux lignes égales donnent \({\mathrm{rg}(A_k)&lt;n}\), donc \({\det(A_k)=0}\).</p><p><b>Échanger.</b> On part des lignes \({(L_i,L_j)}\) et on fait trois ajouts :\[\begin{aligned}(L_i,L_j)&amp;\to(L_i+L_j,L_j)\\&amp;\to(L_i+L_j,-L_i)\\&amp;\to(L_j,-L_i)\end{aligned}\]Le déterminant n’a pas changé. On multiplie la deuxième ligne par \({-1}\) : on obtient \({(L_j,L_i)}\) et le signe change.</p></details>
+<p>Si on multiplie toute la matrice par \(\lambda\), on multiplie \(n\) lignes :</p>
+<div class="co-key">\[\det(\lambda A)=\lambda^n\det(A)\]</div>
+<h3>Le but : une matrice triangulaire</h3>
+<p>Le déterminant d’une matrice <b>triangulaire</b> est le produit de ses coefficients diagonaux. La preuve est dans la partie 11. Exemple, avec \({L_2\leftarrow L_2-2L_1}\), \({L_3\leftarrow L_3-3L_1}\), puis \({L_3\leftarrow L_3+2L_2}\) :\[\begin{aligned}\begin{vmatrix}1&amp;2&amp;3\\2&amp;5&amp;7\\3&amp;4&amp;1\end{vmatrix}&amp;=\begin{vmatrix}1&amp;2&amp;3\\0&amp;1&amp;1\\0&amp;-2&amp;-8\end{vmatrix}\\&amp;=\begin{vmatrix}1&amp;2&amp;3\\0&amp;1&amp;1\\0&amp;0&amp;-6\end{vmatrix}=-6\end{aligned}\]</p>
+<p>Les mêmes règles sont vraies pour les <b>colonnes</b> (partie 10).</p>
+<h3>En Python : rang et déterminant</h3>
+<p>Le même pivot donne les deux résultats. Un échange change le signe. Le déterminant est le produit des pivots.</p>
+<pre>import numpy as np
+
+def rang_det(M):
+    A = np.array(M, dtype=float)
+    n, p = A.shape
+    r, d = 0, 1.0                 # rang, déterminant
+    for j in range(p):
+        if r == n:
+            break
+        k = r + np.argmax(abs(A[r:, j]))
+        if abs(A[k, j]) &lt; 1e-10:  # pas de pivot ici
+            continue
+        if k != r:
+            A[[r, k]] = A[[k, r]]
+            d = -d
+        d = d * A[r, j]
+        for i in range(r + 1, n):
+            A[i] = A[i] - A[i, j] / A[r, j] * A[r]
+        r = r + 1
+    if n != p:
+        return r, None            # pas de déterminant
+    return r, d if r == n else 0.0
+
+print(rang_det([[1, 1, 2], [1, 2, 3], [2, 1, 3]]))
+print(rang_det([[1, 2, 3], [2, 5, 7], [3, 4, 1]]))</pre>
+<p>Le programme trouve le rang \(2\) et le déterminant \(0\), puis le rang \(3\) et un déterminant égal à \({-6}\), aux arrondis près.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>\({L_1\leftarrow2L_1-L_2}\) <b>double</b> le déterminant. La ligne modifiée doit garder le coefficient \(1\).</div><div><b class="is-trap">Piège</b>Fais les opérations l’une après l’autre. Avec \({L_1\leftarrow L_1-L_2}\) et \({L_2\leftarrow L_2-L_1}\) « en même temps », tu obtiens toujours \(0\).</div></aside>
+</section>
+
+<section data-title="10. Les propriétés">
+<div>
+<h2>10. Inversibilité, produit, transposée</h2>
+<p>Soit \({A,B\in\mathcal M_n(\mathbb K)}\).</p>
+<div class="co-key">\[A\text{ inversible}\iff\det(A)\neq0\]\[\det(AB)=\det(A)\det(B)\]\[\det({}^tA)=\det(A)\]</div>
+<p>Donc, si \(A\) est inversible :\[\det(A^{-1})=\frac1{\det(A)}\]</p>
+<details><summary>Démonstration : inversibilité</summary><p>Si \(A\) n’est pas inversible, \({\mathrm{rg}(A)&lt;n}\), donc \({\det(A)=0}\).</p><p>Si \(A\) est inversible, des opérations sur les lignes la transforment en \(I_n\). Chacune multiplie le déterminant par un nombre <b>non nul</b>. À la fin, on trouve \({\det(I_n)=1\neq0}\). Donc \({\det(A)\neq0}\).</p></details>
+<details><summary>Démonstration : produit</summary><p><b>Si \({\det(B)=0}\).</b> Alors \({\mathrm{rg}(B)&lt;n}\), et \({\mathrm{rg}(AB)\leqslant\mathrm{rg}(B)&lt;n}\). Les deux membres sont nuls.</p><p><b>Si \({\det(B)\neq0}\).</b> On pose \({f(A)=\dfrac{\det(AB)}{\det(B)}}\).</p><ul><li>La ligne \(i\) de \(AB\) est \(L_iB\), où \(L_i\) est la ligne \(i\) de \(A\). Donc \(f\) est linéaire par rapport à chaque ligne de \(A\).</li><li>Si \({\mathrm{rg}(A)&lt;n}\), alors \({\mathrm{rg}(AB)\leqslant\mathrm{rg}(A)&lt;n}\), donc \({f(A)=0}\).</li><li>\({f(I_n)=1}\).</li></ul><p>Par unicité, \({f=\det}\).</p></details>
+<details><summary>Démonstration : transposée</summary><p>Si \(A\) n’est pas inversible, \({}^tA\) non plus : les deux déterminants sont nuls.</p><p>Si \(A\) est inversible, c’est un produit de matrices d’opérations : \({A=M_1M_2\cdots M_k}\). Celles d’un échange ou d’une dilatation sont symétriques. Celle d’un ajout a pour transposée une matrice d’ajout, et les deux ont pour déterminant \(1\). Donc \({\det({}^tM_i)=\det(M_i)}\) pour tout \(i\).</p><p>Comme \({{}^tA={}^tM_k\cdots{}^tM_1}\), la formule du produit donne \({\det({}^tA)=\det(A)}\).</p></details>
+<p>Grâce à la transposée, tout ce qui est vrai pour les lignes l’est pour les <b>colonnes</b> : linéarité et opérations.</p>
+<p>Deux matrices semblables ont le même déterminant :\[\det(P^{-1}AP)=\frac{\det(A)\det(P)}{\det(P)}=\det(A)\]</p>
+</div>
+<aside><div><b>Exemple express</b>Si \(A\) est de taille 3 et \({\det A=2}\) :\[\det(-A)=(-1)^3\times2=-2\]\[\det(A^4)=2^4=16\]</div><div><b class="is-trap">Piège</b>Même déterminant ne veut pas dire semblables. \(I_2\) et \(\begin{pmatrix}1&amp;1\\0&amp;1\end{pmatrix}\) ont pour déterminant \(1\), mais ne sont pas semblables.</div></aside>
+</section>
+
+<section data-title="11. Développer">
+<div>
+<h2>11. Développer suivant une ligne ou une colonne</h2>
+<p>Soit \({A=(a_{i,j})\in\mathcal M_n(\mathbb K)}\), avec \(n\geqslant2\). On note \({A_{i,j}}\) la matrice obtenue en supprimant la ligne \(i\) et la colonne \(j\). Pour toute colonne \(j\) :</p>
+<div class="co-key">\[\det(A)=\sum_{i=1}^{n}(-1)^{i+j}\,a_{i,j}\,\det(A_{i,j})\]</div>
+<p>C’est le <b>développement de Laplace</b> suivant la colonne \(j\). Par transposition, on peut aussi développer suivant n’importe quelle ligne \(i\) :</p>
+<div class="co-key">\[\det(A)=\sum_{j=1}^{n}(-1)^{i+j}\,a_{i,j}\,\det(A_{i,j})\]</div>
+<p>Les signes forment un damier, avec \({+}\) en haut à gauche :\[\begin{pmatrix}+&amp;-&amp;+\\-&amp;+&amp;-\\+&amp;-&amp;+\end{pmatrix}\]</p>
+<details><summary>Voir la démonstration</summary><p><b>Une colonne simple.</b> Soit \({M\in\mathcal M_{n-1}(\mathbb K)}\). On pose \(g(M)=\begin{vmatrix}1&amp;0\\0&amp;M\end{vmatrix}\) : un \(1\) en haut à gauche, des zéros à côté et dessous, et \(M\) dans le coin. \(g\) est linéaire en chaque ligne de \(M\). Elle est nulle si \({\mathrm{rg}(M)&lt;n-1}\). Elle vaut \(1\) si \({M=I_{n-1}}\). Par unicité, \({g(M)=\det(M)}\).</p><p><b>Cas général.</b> La colonne \(j\) de \(A\) est \({\sum_i a_{i,j}E_i}\), où \(E_i\) est la colonne avec un \(1\) à la ligne \(i\). Par linéarité, \({\det(A)=\sum_i a_{i,j}D_i}\), où \(D_i\) est le déterminant obtenu en remplaçant la colonne \(j\) par \(E_i\).</p><p>On amène la ligne \(i\) en haut avec \({i-1}\) échanges de voisines, et la colonne \(j\) à gauche avec \({j-1}\) échanges. Le signe est \({(-1)^{i+j-2}=(-1)^{i+j}}\). Le \(1\) est maintenant en haut à gauche. Des opérations sur les colonnes annulent le reste de la première ligne. Il reste \({\det(A_{i,j})}\).</p></details>
+<h3>Une définition par récurrence</h3>
+<p>Cette formule ramène la taille \(n\) à la taille \({n-1}\). On peut donc <b>construire</b> le déterminant ainsi : \({\det_1(a)=a}\), puis on définit \(\det_n\) à partir de \({\det_{n-1}}\) avec la formule. Une récurrence sur \(n\) montre que les trois propriétés sont vraies. C’est ce qui justifie l’existence.</p>
+<h3>En taille 3</h3>
+<p>On développe suivant la première colonne :\[\begin{aligned}\begin{vmatrix}a&amp;b&amp;c\\d&amp;e&amp;f\\g&amp;h&amp;i\end{vmatrix}&amp;=a\begin{vmatrix}e&amp;f\\h&amp;i\end{vmatrix}-d\begin{vmatrix}b&amp;c\\h&amp;i\end{vmatrix}\\&amp;\quad+g\begin{vmatrix}b&amp;c\\e&amp;f\end{vmatrix}\end{aligned}\]</p>
+<p>En ordonnant : \({aei+bfg+cdh-ceg-afh-bdi}\).</p>
+<h3>Les matrices triangulaires</h3>
+<p>Si \(T\) est triangulaire, supérieure ou inférieure :</p>
+<div class="co-key">\[\det(T)=t_{1,1}\,t_{2,2}\cdots t_{n,n}\]</div>
+<p>Preuve par récurrence. Si \(T\) est supérieure, sa première colonne n’a que \({t_{1,1}}\) : on développe, et il reste une matrice triangulaire supérieure plus petite. Si \(T\) est inférieure, on transpose.</p>
+<h3>Choisir la bonne ligne</h3>
+<p>Développe là où il y a le plus de zéros. Ici, la ligne 2 :\[\begin{vmatrix}2&amp;1&amp;3\\0&amp;4&amp;0\\1&amp;5&amp;-1\end{vmatrix}=+4\begin{vmatrix}2&amp;3\\1&amp;-1\end{vmatrix}=-20\]</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>La règle de Sarrus, avec les diagonales, ne marche qu’en taille 3. Ne l’utilise jamais en taille 4.</div><div><b>Le réflexe</b>Fais d’abord des opérations pour créer des zéros. Développe ensuite.</div></aside>
+</section>
+
+<section data-title="12. Trois formules">
+<div>
+<h2>12. Comatrice, Cramer et Vandermonde</h2>
+<h3>La comatrice</h3>
+<p>Soit \({A\in\mathcal M_n(\mathbb K)}\), avec \(n\geqslant2\). Le <b>cofacteur</b> de la place \({(i,j)}\) est \({(-1)^{i+j}\det(A_{i,j})}\). La <b>comatrice</b> \(\mathrm{Com}(A)\) est la matrice des cofacteurs. On note \({\widetilde A={}^t\mathrm{Com}(A)}\) sa transposée, la <b>matrice complémentaire</b>.</p>
+<div class="co-key">\[A\;{}^t\mathrm{Com}(A)={}^t\mathrm{Com}(A)\;A=\det(A)\,I_n\]</div>
+<p>Si \(A\) est inversible, on divise par \(\det(A)\) :</p>
+<div class="co-key">\[A^{-1}=\frac1{\det(A)}\;{}^t\mathrm{Com}(A)\]</div>
+<details><summary>Voir la démonstration</summary><p>Le coefficient \({(i,k)}\) de \({A\,{}^t\mathrm{Com}(A)}\) est \(S=\sum_j a_{i,j}(-1)^{k+j}\det(A_{k,j})\).</p><p>Si \({k=i}\), c’est le développement de \(\det(A)\) suivant la ligne \(i\).</p><p>Si \({k\neq i}\), c’est le développement, suivant la ligne \(k\), du déterminant de la matrice où on a remplacé la ligne \(k\) de \(A\) par sa ligne \(i\). Elle a deux lignes égales, donc \({S=0}\).</p><p>L’autre égalité s’obtient de la même façon avec les colonnes.</p></details>
+<p>En taille 2, si \({ad-bc\neq0}\) :\[\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}^{-1}=\frac1{ad-bc}\begin{pmatrix}d&amp;-b\\-c&amp;a\end{pmatrix}\]</p>
+<h3>Les formules de Cramer</h3>
+<p>Soit \({A\in\mathrm{GL}_n(\mathbb K)}\) et \({B\in\mathbb K^n}\). L’unique solution de \({AX=B}\) est donnée par :</p>
+<div class="co-key">\[x_j=\frac{\det(A_j)}{\det(A)}\]</div>
+<p>Ici \(A_j\) est la matrice \(A\) dont on a remplacé la <b>colonne \(j\)</b> par \(B\).</p>
+<details><summary>Voir la démonstration</summary><p>On a \({B=\sum_k x_kC_k}\). Par linéarité par rapport à la colonne \(j\), \({\det(A_j)=\sum_k x_kd_k}\), où \(d_k\) est le déterminant de \(A\) avec \(C_k\) à la place \(j\).</p><p>Si \({k\neq j}\), deux colonnes sont égales et \({d_k=0}\). Si \({k=j}\), on a \({d_j=\det(A)}\). Donc \({\det(A_j)=x_j\det(A)}\).</p></details>
+<p>Exemple : \({2x+y=4}\) et \({x+3y=7}\). Le déterminant est \(5\).\[x=\frac15\begin{vmatrix}4&amp;1\\7&amp;3\end{vmatrix}=1\qquad y=\frac15\begin{vmatrix}2&amp;4\\1&amp;7\end{vmatrix}=2\]</p>
+<h3>Le déterminant de Vandermonde</h3>
+<p>Pour \(n\geqslant2\) et \({x_1,\dots,x_n\in\mathbb K}\) :</p>
+<div class="co-key">\[\begin{vmatrix}1&amp;x_1&amp;\cdots&amp;x_1^{n-1}\\[4pt]1&amp;x_2&amp;\cdots&amp;x_2^{n-1}\\[4pt]\vdots&amp;\vdots&amp;&amp;\vdots\\[4pt]1&amp;x_n&amp;\cdots&amp;x_n^{n-1}\end{vmatrix}=\prod_{1\leqslant i&lt;j\leqslant n}(x_j-x_i)\]</div>
+<p>Il est non nul si, et seulement si, les \(x_i\) sont <b>deux à deux distincts</b>.</p>
+<details><summary>Voir la démonstration</summary><p>Récurrence sur \(n\). Pour \({n=2}\), on trouve \({x_2-x_1}\).</p><p>Soit \(n\geqslant3\). On fait \({C_k\leftarrow C_k-x_1C_{k-1}}\) pour \({k=n}\), puis \({n-1}\), jusqu’à \(2\), dans cet ordre. La première ligne devient \({(1,0,\dots,0)}\). Pour \(i\geqslant2\) et \(k\geqslant2\), le coefficient \({(i,k)}\) devient \(x_i^{k-1}-x_1x_i^{k-2}=(x_i-x_1)x_i^{k-2}\).</p><p>On développe suivant la première ligne, puis on sort le facteur \({(x_i-x_1)}\) de chaque ligne. Il reste le déterminant de Vandermonde de \({x_2,\dots,x_n}\) :\[V(x_1,\dots,x_n)=\prod_{i=2}^{n}(x_i-x_1)\;V(x_2,\dots,x_n)\]On conclut avec l’hypothèse de récurrence.</p></details>
+<p>Exemple : pour \({(1,2,4)}\), on trouve \({(2-1)(4-1)(4-2)=6}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>N’oublie pas la transposée dans \({A^{-1}}\). Et vérifie toujours en calculant \({A\,A^{-1}}\).</div><div><b>Quand s’en servir ?</b>Comatrice et Cramer sont utiles en taille 2, avec des paramètres, ou en théorie. Pour une grande matrice de nombres, le pivot de Gauss est bien plus rapide.</div></aside>
+</section>
+
+<section data-title="13. Familles et endomorphismes">
+<div>
+<h2>13. Déterminant d’une famille, d’un endomorphisme</h2>
+<h3>Une famille de vecteurs</h3>
+<p>Soit \(E\) de dimension \(n\geqslant1\) et \(e\) une base de \(E\). Le déterminant de \(n\) vecteurs dans la base \(e\) est celui de leur matrice dans \(e\). On le note \({\det_e(x_1,\dots,x_n)}\).</p>
+<div class="co-key">\[(x_1,\dots,x_n)\text{ base}\iff\det\nolimits_e(x_1,\dots,x_n)\neq0\]</div>
+<p>Dans \(\mathbb R^2\) avec la base canonique, c’est l’<b>aire orientée</b> du parallélogramme. Dans \(\mathbb R^3\), c’est le <b>volume orienté</b> du parallélépipède.</p>
+<p>L’application \({\det_e:E^n\to\mathbb K}\) est :</p>
+<ul><li><b>linéaire par rapport à chaque variable</b> ;</li><li><b>alternée</b> : elle s’annule dès que deux des vecteurs sont égaux ;</li><li>telle que \({\det_e(e)=1}\).</li></ul>
+<p><b>Théorème.</b> Si \({f:E^n\to\mathbb K}\) est linéaire par rapport à chaque variable et alternée, il existe \({\lambda\in\mathbb K}\) tel que \({f=\lambda\det_e}\). On trouve \({\lambda=f(e)}\).</p>
+<details><summary>Voir la démonstration</summary><p>On pose \({g=f+(1-f(e))\det_e}\). Alors \(g\) est linéaire par rapport à chaque variable, alternée, et \({g(e)=1}\).</p><p>Si la famille est liée, un vecteur est combinaison linéaire des autres. On développe par linéarité : chaque terme contient deux vecteurs égaux. Donc \(g\) est nulle.</p><p>À une matrice \(A\), on associe la famille des vecteurs dont les coordonnées dans \(e\) sont les <b>lignes</b> de \(A\), puis la valeur de \(g\). Cette application vérifie les trois propriétés de la partie 8. Par unicité, elle vaut \({\det(A)=\det({}^tA)}\). Donc \({g=\det_e}\), puis \({f=f(e)\det_e}\).</p></details>
+<p>Pour deux bases \(e\) et \(e'\), on prend \({f=\det_e}\) et on compare à \(\det_{e'}\) :</p>
+<div class="co-key">\[\det\nolimits_e=\det\nolimits_e(e')\times\det\nolimits_{e'}\]</div>
+<p>Le facteur \(\det_e(e')\) est \(\det(P_e^{e'})\). Il n’est jamais nul.</p>
+<h3>Un endomorphisme</h3>
+<p>Soit \({u\in\mathcal L(E)}\). Le <b>déterminant de \(u\)</b> est le déterminant de sa matrice dans une base \(e\) de \(E\) :\[\det(u)=\det(\mathrm{Mat}_e(u))\]</p>
+<p>Il <b>ne dépend pas de la base</b> : dans une autre base, la matrice est semblable, donc le déterminant est le même. Pour \({u,v\in\mathcal L(E)}\) et \({\lambda\in\mathbb K}\) :</p>
+<div class="co-key">\[\det(v\circ u)=\det(v)\det(u)\]\[u\in\mathrm{GL}(E)\iff\det(u)\neq0\]\[\det(\lambda u)=\lambda^n\det(u)\]</div>
+<p>Si \(u\) est un automorphisme, \({\det(u^{-1})=\dfrac1{\det(u)}}\).</p>
+<p>Exemple : la similitude \({z\mapsto(a+ib)z}\) a pour déterminant \({a^2+b^2=|a+ib|^2}\). Elle multiplie donc les aires par ce nombre.</p>
+</div>
+<aside><div><b>À retenir</b>Le déterminant d’un endomorphisme ne dépend pas de la base. Celui d’une famille en dépend : écris toujours \(\det_e\).</div><div><b class="is-trap">Piège</b>\(\det(u)\) n’a de sens que pour un <b>endo</b>morphisme. Pour \({u\in\mathcal L(E,F)}\) avec \({E\neq F}\), le résultat dépendrait des bases.</div></aside>
+</section>
+
+<section data-title="La méthode">
+<div>
+<h2>La méthode pour tous les exercices</h2>
+<ol><li><b>Traduire :</b> choisis les bases, puis écris les images en colonnes.</li><li><b>Noyau et image :</b> cherche une relation entre les colonnes, puis utilise le théorème du rang.</li><li><b>Un rang :</b> échelonne et compte les pivots.</li><li><b>Une matrice semblable à trouver :</b> lis ses colonnes, cherche les vecteurs \(e'_j\), vérifie que c’est une base, puis écris \(P\).</li><li><b>Un déterminant :</b> crée des zéros, factorise une ligne ou une colonne, puis développe.</li><li><b>Bijectif ou non ?</b> En dimension finie, avec un endomorphisme, calcule \(\det\) ou le noyau. Un seul suffit.</li></ol>
+</div>
+<aside><div><b>Le contrôle</b>Pour un changement de base, vérifie \({AP=PA'}\). Pour un noyau, calcule \(AX\). Pour un inverse, calcule \({A\,A^{-1}}\).</div><div><b>Gain de temps</b>Tu veux juste savoir si une famille de \(n\) vecteurs est une base en dimension \(n\) ? Calcule un seul déterminant.</div></aside>
+</section>
+</div>
+
+<div data-course-panel="summary">
+<div class="co-bar"><div><h2>La fiche</h2><p>Cache les formules, dis-les de tête, puis vérifie.</p></div><button type="button" class="in-button" data-course-hide>Tout cacher</button></div>
+<div class="co-rows">
+<div><div><b>Matrice de \(u\)</b><small>Dans le couple de bases \({(e,f)}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>Colonne \(j\) : coordonnées de \(u(e_j)\) dans \(f\)</span></button></div>
+<div><div><b>Image d’un vecteur, composée</b><small>\(A\) pour \(u\), \(B\) pour \(v\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({Y=AX\qquad v\circ u\to BA}\)</span></button></div>
+<div><div><b>Image et noyau de \(A\)</b><small>Colonnes et lignes</small></div><button type="button" class="co-formula" aria-pressed="false"><span>Les colonnes engendrent \({\mathrm{Im}\,A}\). Les lignes sont les équations de \({\mathrm{Ker}\,A}\).</span></button></div>
+<div><div><b>Théorème du rang</b><small>\(A\) a \(p\) colonnes</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\dim(\mathrm{Ker}\,A)+\mathrm{rg}(A)=p}\)<br>\({\mathrm{rg}({}^tA)=\mathrm{rg}(A)}\)</span></button></div>
+<div><div><b>\(A\) carrée est inversible</b><small>Quatre conditions équivalentes</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\mathrm{Ker}\,A=\{0\}}\), \({\mathrm{Im}\,A=\mathbb K^n}\), \({\mathrm{rg}\,A=n}\), \({\det A\neq0}\)</span></button></div>
+<div><div><b>Opérations et rang</b><small>Ce qui est conservé</small></div><button type="button" class="co-formula" aria-pressed="false"><span>Lignes : noyau et rang. Colonnes : image et rang.</span></button></div>
+<div><div><b>Changement de base, vecteur</b><small>\({P=P_e^{e'}}\), colonnes : la nouvelle base</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({X=PX'}\)</span></button></div>
+<div><div><b>Changement de base, application</b><small>\(P\) au départ, \(Q\) à l’arrivée</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({A'=Q^{-1}AP}\)<br>Endomorphisme : \({A'=P^{-1}AP}\)</span></button></div>
+<div><div><b>Opérations et déterminant</b><small>Ajout, produit d’une ligne par \(\lambda\), échange</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\det A\), \(\quad\lambda\det A\), \({\quad-\det A}\)</span></button></div>
+<div><div><b>Règles de calcul</b><small>\({A,B}\) de taille \(n\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\det(AB)=\det A\,\det B}\)<br>\(\det({}^tA)=\det A\qquad\det(\lambda A)=\lambda^n\det A\)</span></button></div>
+<div><div><b>Développement</b><small>Suivant la colonne \(j\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\det A=\displaystyle\sum_{i=1}^n(-1)^{i+j}a_{i,j}\det(A_{i,j})\)</span></button></div>
+<div><div><b>Comatrice</b><small>\({\det A\neq0}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({A^{-1}=\dfrac1{\det A}\,{}^t\mathrm{Com}(A)}\)</span></button></div>
+<div><div><b>Cramer</b><small>\(A_j\) : \(B\) à la place de la colonne \(j\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({x_j=\dfrac{\det A_j}{\det A}}\)</span></button></div>
+<div><div><b>Vandermonde</b><small>Lignes \({(1,x_i,\dots,x_i^{n-1})}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\displaystyle\prod_{i&lt;j}(x_j-x_i)\)</span></button></div>
+<div><div><b>Déterminants dans \(E\)</b><small>Famille, puis endomorphisme</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\det_e=\det_e(e')\,\det_{e'}}\)<br>\({\det(v\circ u)=\det v\,\det u}\)</span></button></div>
+</div>
+<p class="co-traps"><b>Les 3 pièges.</b> \(P\) contient les nouveaux vecteurs, mais \(PX'\) donne les anciennes coordonnées. Les opérations sur les lignes conservent le noyau, pas l’image. Le déterminant est linéaire par rapport à chaque ligne, pas par rapport à la matrice.</p>
+</div>
+
+<div data-course-panel="easy">
+<h2>Exercices faciles</h2><p class="co-muted">Cherche d’abord seul. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>1. Des polynômes en colonnes</h3>
+<p>Soit \(u\) l’endomorphisme de \(\mathbb R_2[X]\) défini par \({u(P)=(X+1)P'-P}\). On note \({e=(1,X,X^2)}\).</p>
+<ol><li>Écris \({A=\mathrm{Mat}_e(u)}\).</li><li>Calcule \({u(3X^2-X+2)}\) avec un produit matriciel.</li><li>Trouve le rang, une base de l’image et une base du noyau de \(u\).</li><li>Calcule \({\mathrm{Mat}_e(u\circ u)}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Calcule \(u(1)\), \(u(X)\) et \(u(X^2)\). Pour le noyau, cherche une relation entre les colonnes.</p></details>
+<details><summary>Correction</summary><ol><li>\({u(1)=-1}\), \({u(X)=(X+1)-X=1}\) et \({u(X^2)=2X(X+1)-X^2=X^2+2X}\). On écrit les coordonnées en colonnes :\[A=\begin{pmatrix}-1&amp;1&amp;0\\0&amp;0&amp;2\\0&amp;0&amp;1\end{pmatrix}\]</li><li>Les coordonnées de \({3X^2-X+2}\) sont \({(2,-1,3)}\), dans l’ordre \({1,X,X^2}\) :\[A\begin{pmatrix}2\\-1\\3\end{pmatrix}=\begin{pmatrix}-3\\6\\3\end{pmatrix}\]Donc \({u(3X^2-X+2)=3X^2+6X-3}\).</li><li>On a \({C_1=-C_2}\), et \({C_2,C_3}\) ne sont pas proportionnelles. Donc \({\mathrm{rg}(u)=2}\), et une base de \({\mathrm{Im}\,u}\) est \({(1,X^2+2X)}\).<br>La relation \({C_1+C_2=0}\) dit que \({u(1+X)=0}\). Or \({\dim\mathrm{Ker}\,u=3-2=1}\). Une base du noyau est donc \({(X+1)}\).</li><li>C’est \(A^2\) :\[A^2=\begin{pmatrix}1&amp;-1&amp;2\\0&amp;0&amp;2\\0&amp;0&amp;1\end{pmatrix}\]</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>2. Rang, noyau et système</h3>
+<p>Soit \({A\in\mathcal M_{3,4}(\mathbb R)}\) :\[A=\begin{pmatrix}1&amp;2&amp;0&amp;1\\2&amp;4&amp;1&amp;4\\1&amp;2&amp;1&amp;3\end{pmatrix}\]</p>
+<ol><li>Calcule \(\mathrm{rg}(A)\) avec l’algorithme de Gauss.</li><li>Donne une base de \({\mathrm{Ker}\,A}\).</li><li>Donne une base de \({\mathrm{Im}\,A}\), puis une équation de \({\mathrm{Im}\,A}\).</li><li>Résous \({AX=B}\) pour \({B=(1,3,2)}\), puis pour \({B=(1,0,0)}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Question 3 : prends dans \(A\) les colonnes qui contiennent les pivots. Un vecteur \({(a,b,c)}\) est dans l’image s’il en est combinaison.</p></details>
+<details><summary>Correction</summary><ol><li>\({L_2\leftarrow L_2-2L_1}\), \({L_3\leftarrow L_3-L_1}\), puis \({L_3\leftarrow L_3-L_2}\) :\[A\to\begin{pmatrix}1&amp;2&amp;0&amp;1\\0&amp;0&amp;1&amp;2\\0&amp;0&amp;1&amp;2\end{pmatrix}\]\[\to\begin{pmatrix}1&amp;2&amp;0&amp;1\\0&amp;0&amp;1&amp;2\\0&amp;0&amp;0&amp;0\end{pmatrix}\]Il y a deux pivots : \({\mathrm{rg}(A)=2}\).</li><li>Les opérations sur les lignes conservent le noyau. On résout \({x+2y+t=0}\) et \({z+2t=0}\). Donc \({x=-2y-t}\) et \({z=-2t}\) :\[\begin{pmatrix}x\\y\\z\\t\end{pmatrix}=y\begin{pmatrix}-2\\1\\0\\0\end{pmatrix}+t\begin{pmatrix}-1\\0\\-2\\1\end{pmatrix}\]Ces deux vecteurs engendrent \({\mathrm{Ker}\,A}\) et ne sont pas proportionnels : c’est une base. On retrouve \({4-2=2}\).</li><li>Les pivots sont dans les colonnes 1 et 3. \({C_1=(1,2,1)}\) et \({C_3=(0,1,1)}\) sont dans l’image, non proportionnelles, et le rang est \(2\) : c’est une base de \({\mathrm{Im}\,A}\).<br>Les deux vérifient \({a-b+c=0}\). Cette équation définit un plan de \(\mathbb R^3\), de dimension \(2\) comme \({\mathrm{Im}\,A}\). Donc :\[\mathrm{Im}\,A=\{(a,b,c)\in\mathbb R^3\mid a-b+c=0\}\]</li><li>Pour \({(1,3,2)}\) : \({1-3+2=0}\), le système est compatible. On voit que \({B=C_1+C_3}\), donc \({X_0=(1,0,1,0)}\) est une solution. Les solutions sont les\[\begin{pmatrix}1\\0\\1\\0\end{pmatrix}+y\begin{pmatrix}-2\\1\\0\\0\end{pmatrix}+t\begin{pmatrix}-1\\0\\-2\\1\end{pmatrix}\]avec \({y,t\in\mathbb R}\).<br>Pour \({(1,0,0)}\) : \({1-0+0\neq0}\). Il n’y a aucune solution.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>3. Une base bien choisie</h3>
+<p>Soit \(u\) l’endomorphisme de \(\mathbb R^2\) de matrice \({A=\begin{pmatrix}4&amp;-2\\3&amp;-1\end{pmatrix}}\) dans la base canonique \(e\). On pose \({e'_1=(1,1)}\) et \({e'_2=(2,3)}\).</p>
+<ol><li>Montre que \({e'=(e'_1,e'_2)}\) est une base de \(\mathbb R^2\). Écris \({P=P_e^{e'}}\) et \({P^{-1}}\).</li><li>Quelles sont les coordonnées de \({(4,5)}\) dans \(e'\) ?</li><li>Calcule \(u(e'_1)\) et \(u(e'_2)\). Déduis-en \({A'=\mathrm{Mat}_{e'}(u)}\).</li><li>Calcule \(\det(u)\) de deux façons. \(u\) est<span class="co-nowrap">-il</span> un automorphisme ?</li><li>Calcule \(A^n\) pour \({n\in\mathbb N}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Question 5 : \({A=PA'P^{-1}}\), et une matrice diagonale se met facilement à la puissance \(n\).</p></details>
+<details><summary>Correction</summary><ol><li>\(\det_e(e'_1,e'_2)=\begin{vmatrix}1&amp;2\\1&amp;3\end{vmatrix}=1\neq0\), donc \(e'\) est une base.\[P=\begin{pmatrix}1&amp;2\\1&amp;3\end{pmatrix}\qquad P^{-1}=\begin{pmatrix}3&amp;-2\\-1&amp;1\end{pmatrix}\]</li><li>\(X'=P^{-1}\begin{pmatrix}4\\5\end{pmatrix}=\begin{pmatrix}2\\1\end{pmatrix}\). En effet \({2e'_1+e'_2=(4,5)}\).</li><li>\({u(e'_1)=(2,2)=2e'_1}\) et \({u(e'_2)=(2,3)=e'_2}\). Donc :\[A'=P^{-1}AP=\begin{pmatrix}2&amp;0\\0&amp;1\end{pmatrix}\]</li><li>Avec \(A\) : \({\det(u)=-4+6=2}\). Avec \(A'\) : \({\det(u)=2\times1=2}\). C’est non nul, donc \(u\) est un automorphisme.</li><li>\({A^n=PA'^nP^{-1}}\), avec \(A'^n=\begin{pmatrix}2^n&amp;0\\0&amp;1\end{pmatrix}\) :\[A^n=\begin{pmatrix}2^n&amp;2\\2^n&amp;3\end{pmatrix}\begin{pmatrix}3&amp;-2\\-1&amp;1\end{pmatrix}\]\[A^n=\begin{pmatrix}3\cdot2^n-2&amp;2-2^{n+1}\\3\cdot2^n-3&amp;3-2^{n+1}\end{pmatrix}\]Contrôle : pour \({n=0}\) on trouve \(I_2\), et pour \({n=1}\) on trouve \(A\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>4. Trois façons de calculer</h3>
+<ol><li>Calcule, en développant suivant une colonne bien choisie :\[D=\begin{vmatrix}1&amp;2&amp;0&amp;1\\3&amp;1&amp;0&amp;2\\4&amp;5&amp;2&amp;7\\0&amp;1&amp;0&amp;1\end{vmatrix}\]</li><li>Soit \({a\in\mathbb R}\) et \(M_a=\begin{pmatrix}a&amp;1&amp;1\\1&amp;a&amp;1\\1&amp;1&amp;a\end{pmatrix}\). Calcule \(\det(M_a)\) sous forme factorisée.</li><li>Pour quels \(a\) la matrice \(M_a\) est-elle inversible ? Donne son rang dans tous les cas.</li><li>Calcule \(\det(3M_0)\), \(\det(M_0^2)\) et \({\det(M_0^{-1})}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Question 2 : la somme de chaque ligne vaut \({a+2}\). Commence par \({C_1\leftarrow C_1+C_2+C_3}\).</p></details>
+<details><summary>Correction</summary><ol><li>La colonne 3 n’a qu’un coefficient non nul, \(2\), à la place \({(3,3)}\). Son signe est \({(-1)^{6}=+1}\) :\[D=2\begin{vmatrix}1&amp;2&amp;1\\3&amp;1&amp;2\\0&amp;1&amp;1\end{vmatrix}\]On développe suivant la dernière ligne :\[D=2\left(-\begin{vmatrix}1&amp;1\\3&amp;2\end{vmatrix}+\begin{vmatrix}1&amp;2\\3&amp;1\end{vmatrix}\right)\]\[D=2(1-5)=-8\]</li><li>Après \({C_1\leftarrow C_1+C_2+C_3}\), la colonne 1 vaut \({(a+2,a+2,a+2)}\). On factorise, puis \({L_2\leftarrow L_2-L_1}\) et \({L_3\leftarrow L_3-L_1}\) :\[\begin{aligned}\det(M_a)&amp;=(a+2)\begin{vmatrix}1&amp;1&amp;1\\1&amp;a&amp;1\\1&amp;1&amp;a\end{vmatrix}\\&amp;=(a+2)\begin{vmatrix}1&amp;1&amp;1\\0&amp;a-1&amp;0\\0&amp;0&amp;a-1\end{vmatrix}\\&amp;=(a+2)(a-1)^2\end{aligned}\]</li><li>\(M_a\) est inversible si, et seulement si, \({a\neq1}\) et \({a\neq-2}\). Son rang est alors \(3\).<br>Si \({a=1}\), les trois lignes sont égales et non nulles : le rang est \(1\).<br>Si \({a=-2}\), le déterminant est nul, donc le rang est au plus \(2\). Les lignes \({(-2,1,1)}\) et \({(1,-2,1)}\) ne sont pas proportionnelles : le rang est \(2\).</li><li>\({\det(M_0)=2\times(-1)^2=2}\). La taille est 3, donc :\[\det(3M_0)=3^3\times2=54\]\[\det(M_0^2)=2^2=4\qquad\det(M_0^{-1})=\frac12\]</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>5. Comatrice et Cramer</h3>
+<p>Soit \(A=\begin{pmatrix}1&amp;1&amp;0\\0&amp;1&amp;1\\1&amp;0&amp;2\end{pmatrix}\).</p>
+<ol><li>Calcule \(\det(A)\). Les colonnes de \(A\) forment<span class="co-nowrap">-elles</span> une base de \(\mathbb R^3\) ? Quel est le volume du parallélépipède construit sur ces colonnes ?</li><li>Calcule \(\mathrm{Com}(A)\), puis \({A^{-1}}\).</li><li>Résous \({AX=B}\) pour \({B=(3,3,3)}\).</li><li>Retrouve la deuxième inconnue avec une formule de Cramer.</li></ol></div>
+<div><details><summary>Indice</summary><p>Neuf petits déterminants de taille 2, avec le damier des signes. Ensuite, transpose.</p></details>
+<details><summary>Correction</summary><ol><li>On développe suivant la première colonne :\[\det(A)=\begin{vmatrix}1&amp;1\\0&amp;2\end{vmatrix}+\begin{vmatrix}1&amp;0\\1&amp;1\end{vmatrix}=2+1=3\]C’est non nul : les colonnes forment une base. Le volume orienté est \(3\), donc le volume est \(3\).</li><li>Avec les signes du damier :\[\mathrm{Com}(A)=\begin{pmatrix}2&amp;1&amp;-1\\-2&amp;2&amp;1\\1&amp;-1&amp;1\end{pmatrix}\]\[A^{-1}=\frac13\begin{pmatrix}2&amp;-2&amp;1\\1&amp;2&amp;-1\\-1&amp;1&amp;1\end{pmatrix}\]Contrôle : la première ligne de \(A\) fois la première colonne de \({}^t\mathrm{Com}(A)\) donne \({2+1+0=3}\).</li><li>\(A\) est inversible, donc la solution est unique :\[X=A^{-1}B=\frac13\begin{pmatrix}3\\6\\3\end{pmatrix}=\begin{pmatrix}1\\2\\1\end{pmatrix}\]</li><li>On remplace la colonne 2 par \(B\), et on développe suivant la première colonne :\[\begin{vmatrix}1&amp;3&amp;0\\0&amp;3&amp;1\\1&amp;3&amp;2\end{vmatrix}=\begin{vmatrix}3&amp;1\\3&amp;2\end{vmatrix}+\begin{vmatrix}3&amp;0\\3&amp;1\end{vmatrix}\]Ce déterminant vaut \({3+3=6}\). Donc \({x_2=\dfrac63=2}\). C’est bien la même valeur.</li></ol></details></div></article>
+</div>
+
+<div data-course-panel="advanced">
+<h2>Exercices avancés</h2><p class="co-muted">Des questions liées, comme au concours. Prends une feuille et avance dans l’ordre.</p>
+
+<article class="co-exo"><div><h3>6. Un cube nul, une base simple</h3>
+<p>Soit \(E\) un \(\mathbb R\)-espace vectoriel de dimension 3. Soit \({u\in\mathcal L(E)}\) tel que \({u^3=0}\) et \({u^2\neq0}\).</p>
+<ol><li>Justifie qu’il existe \({x\in E}\) tel que \({u^2(x)\neq0}\). Montre que \({e'=(u^2(x),u(x),x)}\) est une base de \(E\).</li><li>Écris \({N=\mathrm{Mat}_{e'}(u)}\). Donne \(\det(u)\), \(\mathrm{rg}(u)\) et \({\mathrm{Ker}\,u}\).</li><li>Calcule \({\det(\mathrm{id}_E+u)}\). Montre que \({(\mathrm{id}_E+u)^{-1}=\mathrm{id}_E-u+u^2}\).</li><li>Soit \(A=\begin{pmatrix}1&amp;0&amp;-1\\1&amp;-1&amp;-1\\0&amp;1&amp;0\end{pmatrix}\). Montre que \(A\) est semblable à \(N\) et donne une matrice \(P\) telle que \({P^{-1}AP=N}\).</li><li>Montre que \(N\) est semblable à \({}^tN\). Déduis-en que \(A\) est semblable à \({}^tA\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Question 1 : applique \(u^2\), puis \(u\), à une combinaison nulle. Question 5 : que devient la matrice si tu écris la base \(e'\) à l’envers ?</p></details>
+<details><summary>Correction</summary><ol><li>\(u^2\) n’est pas l’application nulle, donc un tel \(x\) existe.<br>Soit \({\alpha,\beta,\gamma\in\mathbb R}\) avec \(\alpha u^2(x)+\beta u(x)+\gamma x=0\). On applique \(u^2\) : comme \({u^3=0}\) (donc \({u^4=0}\)), il reste \({\gamma u^2(x)=0}\), et \({\gamma=0}\).<br>On applique \(u\) à ce qui reste : \({\beta u^2(x)=0}\), donc \({\beta=0}\). Enfin \({\alpha u^2(x)=0}\) donne \({\alpha=0}\).<br>La famille est libre et a \(3\) vecteurs, avec \({\dim E=3}\) : c’est une base.</li><li>\({u(u^2(x))=0}\), \({u(u(x))=u^2(x)}\) et \({u(x)=u(x)}\). On lit les colonnes :\[N=\begin{pmatrix}0&amp;1&amp;0\\0&amp;0&amp;1\\0&amp;0&amp;0\end{pmatrix}\]\(N\) est triangulaire de diagonale nulle : \({\det(u)=0}\). Ses deux dernières colonnes sont libres et la première est nulle : \({\mathrm{rg}(u)=2}\). Donc \({\dim\mathrm{Ker}\,u=1}\). Comme \(u^2(x)\) est dans le noyau et n’est pas nul, \({\mathrm{Ker}\,u=\mathrm{Vect}(u^2(x))}\).</li><li>La matrice de \({\mathrm{id}_E+u}\) dans \(e'\) est \({I_3+N}\), triangulaire avec des \(1\) sur la diagonale. Donc \({\det(\mathrm{id}_E+u)=1}\), et c’est un automorphisme. On développe :\[\begin{aligned}(\mathrm{id}_E+u)&amp;\circ(\mathrm{id}_E-u+u^2)\\&amp;=\mathrm{id}_E+u^3=\mathrm{id}_E\end{aligned}\]On compose à gauche par \({(\mathrm{id}_E+u)^{-1}}\) : c’est la formule demandée.</li><li>On calcule :\[A^2=\begin{pmatrix}1&amp;-1&amp;-1\\0&amp;0&amp;0\\1&amp;-1&amp;-1\end{pmatrix}\qquad A^3=0\]L’endomorphisme de \(\mathbb R^3\) associé à \(A\) vérifie donc les hypothèses. On prend \({x=(1,0,0)}\) : \({Ax=(1,1,0)}\) et \({A^2x=(1,0,1)\neq0}\).<br>D’après 1 et 2, sa matrice dans la base \({(A^2x,Ax,x)}\) est \(N\). La formule de changement de base donne \({P^{-1}AP=N}\) avec :\[P=\begin{pmatrix}1&amp;1&amp;1\\0&amp;1&amp;0\\1&amp;0&amp;0\end{pmatrix}\]Contrôle : \(AP=PN=\begin{pmatrix}0&amp;1&amp;1\\0&amp;0&amp;1\\0&amp;1&amp;0\end{pmatrix}\).</li><li>Dans la base \({(x,u(x),u^2(x))}\), on a \({x\mapsto u(x)}\), \({u(x)\mapsto u^2(x)}\) et \({u^2(x)\mapsto0}\). La matrice de \(u\) y est donc :\[\begin{pmatrix}0&amp;0&amp;0\\1&amp;0&amp;0\\0&amp;1&amp;0\end{pmatrix}={}^tN\]\(N\) et \({}^tN\) représentent le même endomorphisme : elles sont semblables.<br>On transpose \({A=PNP^{-1}}\) : \({{}^tA={}^t(P^{-1})\;{}^tN\;{}^tP}\). Or \({}^t(P^{-1})=({}^tP)^{-1}\). Donc \({}^tA\) est semblable à \({}^tN\).<br>Ainsi \(A\) est semblable à \(N\), \(N\) à \({}^tN\), et \({}^tN\) à \({}^tA\). Donc \(A\) est semblable à \({}^tA\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>7. Un polynôme qui passe par des points</h3>
+<p>Soit \(n\geqslant1\) et \({a_0,\dots,a_n}\) des réels <b>deux à deux distincts</b>. On pose \({\varphi(P)=(P(a_0),\dots,P(a_n))}\), pour \({P\in\mathbb R_n[X]}\).</p>
+<ol><li>Montre que \(\varphi\) est linéaire et écris sa matrice dans les bases canoniques de \(\mathbb R_n[X]\) et de \({\mathbb R^{n+1}}\).</li><li>Montre que \(\varphi\) est un isomorphisme.</li><li>Déduis-en : pour tous réels \({b_0,\dots,b_n}\), il existe un unique \({P\in\mathbb R_n[X]}\) tel que \({P(a_i)=b_i}\) pour tout \(i\). Trouve \({P\in\mathbb R_2[X]}\) tel que \({P(0)=1}\), \({P(1)=3}\) et \({P(2)=9}\).</li><li>Soit \({a,b,c\in\mathbb R}\). Calcule sous forme factorisée :\[\Delta=\begin{vmatrix}1&amp;a&amp;a^3\\1&amp;b&amp;b^3\\1&amp;c&amp;c^3\end{vmatrix}\]</li><li>Soit \({F=\mathrm{Vect}(1,X,X^3)}\) et \({\psi:F\to\mathbb R^3}\) définie par \({\psi(P)=(P(a),P(b),P(c))}\). À quelle condition \(\psi\) est<span class="co-nowrap">-elle</span> un isomorphisme ? Que se passe-t<span class="co-nowrap">-il</span> pour \({(-1,0,1)}\) ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Question 4 : \({L_2\leftarrow L_2-L_1}\) et \({L_3\leftarrow L_3-L_1}\), puis \({b^3-a^3=(b-a)(b^2+ab+a^2)}\).</p></details>
+<details><summary>Correction</summary><ol><li>Pour \({P,Q\in\mathbb R_n[X]}\) et \({\lambda\in\mathbb R}\), \((P+\lambda Q)(a_i)=P(a_i)+\lambda Q(a_i)\) pour tout \(i\). Donc \(\varphi\) est linéaire.<br>\({\varphi(X^k)=(a_0^k,\dots,a_n^k)}\) donne la colonne de \(X^k\) :\[V=\begin{pmatrix}1&amp;a_0&amp;\cdots&amp;a_0^n\\[4pt]1&amp;a_1&amp;\cdots&amp;a_1^n\\[4pt]\vdots&amp;\vdots&amp;&amp;\vdots\\[4pt]1&amp;a_n&amp;\cdots&amp;a_n^n\end{pmatrix}\]</li><li>\(V\) est une matrice de Vandermonde, de taille \({n+1}\) :\[\det(V)=\prod_{0\leqslant i&lt;j\leqslant n}(a_j-a_i)\]Les \(a_i\) sont deux à deux distincts, donc aucun facteur n’est nul. \(V\) est inversible, donc \(\varphi\) est un isomorphisme.</li><li>\(\varphi\) est bijective : \({(b_0,\dots,b_n)}\) a un unique antécédent dans \(\mathbb R_n[X]\). C’est exactement le résultat.<br>Exemple : \({P=\alpha X^2+\beta X+\gamma}\). On a \({\gamma=1}\), puis \({\alpha+\beta=2}\) et \({4\alpha+2\beta=8}\). Donc \({\alpha=2}\) et \({\beta=0}\) :\[P=2X^2+1\]</li><li>Après \({L_2\leftarrow L_2-L_1}\) et \({L_3\leftarrow L_3-L_1}\), on développe suivant la première colonne et on factorise les lignes :\[\begin{aligned}\Delta&amp;=\begin{vmatrix}b-a&amp;b^3-a^3\\c-a&amp;c^3-a^3\end{vmatrix}\\&amp;=(b-a)(c-a)\begin{vmatrix}1&amp;b^2+ab+a^2\\1&amp;c^2+ac+a^2\end{vmatrix}\end{aligned}\]Le dernier déterminant vaut \({c^2-b^2+a(c-b)}\), donc :\[\Delta=(b-a)(c-a)(c-b)(a+b+c)\]</li><li>\({(1,X,X^3)}\) est libre, donc c’est une base de \(F\). La matrice de \(\psi\) dans cette base et la base canonique de \(\mathbb R^3\) a pour déterminant \(\Delta\). Donc \(\psi\) est un isomorphisme si, et seulement si, \({a,b,c}\) sont deux à deux distincts <b>et</b> \({a+b+c\neq0}\).<br>Pour \({(-1,0,1)}\), la somme est nulle : \(\psi\) n’est pas injective. En effet \({X^3-X}\) est dans \(F\), n’est pas nul, et s’annule en \({-1}\), \(0\) et \(1\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>8. Un déterminant de taille n</h3>
+<p>Pour \(n\geqslant1\), soit \({A_n\in\mathcal M_n(\mathbb R)}\) la matrice avec des \(3\) sur la diagonale, des \(1\) juste au-dessus, des \(2\) juste au-dessous et des \(0\) ailleurs. On note \({D_n=\det(A_n)}\). Par exemple :\[A_4=\begin{pmatrix}3&amp;1&amp;0&amp;0\\2&amp;3&amp;1&amp;0\\0&amp;2&amp;3&amp;1\\0&amp;0&amp;2&amp;3\end{pmatrix}\]</p>
+<ol><li>Calcule \(D_1\) et \(D_2\). Montre que \({D_n=3D_{n-1}-2D_{n-2}}\) pour \(n\geqslant3\).</li><li>Déduis-en \(D_n\) pour tout \(n\geqslant1\).</li><li>Soit \(n\geqslant2\) et \({B=(0,\dots,0,1)}\) dans \(\mathbb R^n\). Montre que \({A_nX=B}\) a une unique solution \({(x_1,\dots,x_n)}\).</li><li>Exprime \(x_n\) avec \(D_n\) et \({D_{n-1}}\). Quelle est sa limite quand \({n\to+\infty}\) ?</li><li>Calcule \(x_1\) en fonction de \(n\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Question 1 : développe suivant la première ligne, puis suivant la première colonne. Questions 4 et 5 : formules de Cramer.</p></details>
+<details><summary>Correction</summary><ol><li>\({D_1=3}\) et \({D_2=9-2=7}\).<br>Soit \(n\geqslant3\). On développe suivant la première ligne, qui n’a que \(3\) et \(1\) :\[D_n=3D_{n-1}-1\times\Delta_n\]\(\Delta_n\) s’obtient en supprimant la ligne 1 et la colonne 2. Sa première colonne est \({(2,0,\dots,0)}\). On développe suivant cette colonne : \({\Delta_n=2D_{n-2}}\). Donc \({D_n=3D_{n-1}-2D_{n-2}}\).</li><li>C’est une récurrence linéaire d’ordre 2. L’équation caractéristique \({r^2-3r+2=0}\) a pour racines \(1\) et \(2\). Donc \({D_n=\alpha+\beta2^n}\).<br>\({\alpha+2\beta=3}\) et \({\alpha+4\beta=7}\) donnent \({\beta=2}\) et \({\alpha=-1}\) :\[D_n=2^{n+1}-1\]</li><li>\({D_n=2^{n+1}-1&gt;0}\), donc \(A_n\) est inversible. Le système est de Cramer : il a une unique solution.</li><li>On remplace la dernière colonne de \(A_n\) par \(B\). On développe suivant cette colonne : il reste \({(-1)^{2n}D_{n-1}}\). Donc :\[x_n=\frac{D_{n-1}}{D_n}=\frac{2^n-1}{2^{n+1}-1}\]On divise en haut et en bas par \({2^{n+1}}\) :\[x_n=\frac{\frac12-2^{-n-1}}{1-2^{-n-1}}\xrightarrow[n\to+\infty]{}\frac12\]</li><li>On remplace la première colonne par \(B\). On développe suivant cette colonne : le \(1\) est à la place \({(n,1)}\), donc le signe est \({(-1)^{n+1}}\).<br>Il reste la matrice \(A_n\) sans sa ligne \(n\) ni sa colonne \(1\). Elle est triangulaire inférieure, et sa diagonale est faite des \(1\) placés au-dessus de la diagonale de \(A_n\). Son déterminant vaut \(1\). Donc :\[x_1=\frac{(-1)^{n+1}}{2^{n+1}-1}\]Contrôle pour \({n=2}\) : \({3x_1+x_2=-\frac37+\frac37=0}\) et \({2x_1+3x_2=-\frac27+\frac97=1}\).</li></ol></details></div></article>
+</div>

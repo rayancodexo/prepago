@@ -1,0 +1,342 @@
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<!-- Développements limités, calcul asymptotique. PCSI, programme officiel de mathématiques, partie 3.1.
+     Texte, formules en LaTeX entre \( \) ou \[ \], figures en SVG. Le reste est fait par /course.js. -->
+<div data-course-panel="course">
+<p data-course-lead>Près d’un point, une fonction compliquée ressemble à un polynôme. Ce chapitre t’apprend à trouver ce polynôme, à contrôler l’erreur, et à t’en servir pour une limite, une tangente ou une suite.</p>
+
+<section data-title="1. Comparer deux suites">
+<div>
+<h2>1. Comparer deux suites</h2>
+<p>\((u_n)\) et \((v_n)\) sont à valeurs réelles ou complexes. On suppose \({v_n\ne0}\) pour \(n\) assez grand. Tout se lit sur le quotient \(\dfrac{u_n}{v_n}\).</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Relation</th><th>Définition</th><th>En simple</th></tr></thead><tbody>
+<tr><td><b>Domination</b><br>\({u_n=O(v_n)}\)</td><td>\(\left(\dfrac{u_n}{v_n}\right)\) est bornée à partir d’un certain rang</td><td>\(u_n\) ne dépasse pas l’ordre de grandeur de \(v_n\)</td></tr>
+<tr><td><b>Négligeabilité</b><br>\({u_n=o(v_n)}\)</td><td>\({\dfrac{u_n}{v_n}\to0}\)</td><td>\(u_n\) est minuscule devant \(v_n\)</td></tr>
+<tr><td><b>Équivalence</b><br>\({u_n\sim v_n}\)</td><td>\({\dfrac{u_n}{v_n}\to1}\)</td><td>même taille, à un pourcentage près qui tend vers 0</td></tr>
+</tbody></table></div>
+<p>Avec des quantificateurs, \({u_n=O(v_n)}\) s’écrit : \({\exists M\ge0,}\) \({\exists N\in\mathbb N,}\) \({\forall n\ge N,}\) \({|u_n|\le M|v_n|}\).</p>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 232" role="img" aria-label="Le quotient u sur v : borné pour O, il tend vers 0 pour o, il tend vers 1 pour l’équivalence"><path class="ax" d="M26 218V46M18 210H194"/><path class="dash"  d="M26.0 69.4L192.0 69.4"/><circle cx="38.6" cy="80.1" r="5" fill="var(--tone)"/><circle cx="51.2" cy="168.9" r="5" fill="var(--tone)"/><circle cx="63.8" cy="165.4" r="5" fill="var(--tone)"/><circle cx="76.4" cy="78.8" r="5" fill="var(--tone)"/><circle cx="89.0" cy="138.3" r="5" fill="var(--tone)"/><circle cx="101.6" cy="186.4" r="5" fill="var(--tone)"/><circle cx="114.2" cy="95.8" r="5" fill="var(--tone)"/><circle cx="126.8" cy="106.3" r="5" fill="var(--tone)"/><circle cx="139.4" cy="190.1" r="5" fill="var(--tone)"/><circle cx="152.0" cy="125.5" r="5" fill="var(--tone)"/><circle cx="164.6" cy="83.4" r="5" fill="var(--tone)"/><circle cx="177.2" cy="175.2" r="5" fill="var(--tone)"/><text class="sm" x="106" y="30" text-anchor="middle">O : borné</text><path class="ax" d="M226 218V46M218 210H394"/><circle cx="238.6" cy="65.6" r="5" fill="var(--tone)"/><circle cx="251.2" cy="132.6" r="5" fill="var(--tone)"/><circle cx="263.8" cy="156.3" r="5" fill="var(--tone)"/><circle cx="276.4" cy="168.5" r="5" fill="var(--tone)"/><circle cx="289.0" cy="176.1" r="5" fill="var(--tone)"/><circle cx="301.6" cy="181.2" r="5" fill="var(--tone)"/><circle cx="314.2" cy="184.9" r="5" fill="var(--tone)"/><circle cx="326.8" cy="187.8" r="5" fill="var(--tone)"/><circle cx="339.4" cy="190.0" r="5" fill="var(--tone)"/><circle cx="352.0" cy="191.8" r="5" fill="var(--tone)"/><circle cx="364.6" cy="193.3" r="5" fill="var(--tone)"/><circle cx="377.2" cy="194.6" r="5" fill="var(--tone)"/><text class="sm" x="306" y="30" text-anchor="middle">o : tend vers 0</text><path class="ax" d="M426 218V46M418 210H594"/><path class="dash"  d="M426.0 134.0L592.0 134.0"/><circle cx="438.6" cy="198.6" r="5" fill="var(--tone)"/><circle cx="451.2" cy="101.7" r="5" fill="var(--tone)"/><circle cx="463.8" cy="155.5" r="5" fill="var(--tone)"/><circle cx="476.4" cy="117.9" r="5" fill="var(--tone)"/><circle cx="489.0" cy="146.9" r="5" fill="var(--tone)"/><circle cx="501.6" cy="123.2" r="5" fill="var(--tone)"/><circle cx="514.2" cy="143.2" r="5" fill="var(--tone)"/><circle cx="526.8" cy="125.9" r="5" fill="var(--tone)"/><circle cx="539.4" cy="141.2" r="5" fill="var(--tone)"/><circle cx="552.0" cy="127.5" r="5" fill="var(--tone)"/><circle cx="564.6" cy="139.9" r="5" fill="var(--tone)"/><circle cx="577.2" cy="128.6" r="5" fill="var(--tone)"/><text class="sm" x="506" y="30" text-anchor="middle">∼ : tend vers 1</text><text class="sm" x="420" y="142" text-anchor="end">1</text></svg></div>
+<p><b>Exemple.</b> Soit \({u_n=3n^2+5n}\). Alors \({5n=o(n^2)}\), \({u_n=O(n^2)}\) et \({u_n\sim3n^2}\).</p>
+<h3>Les liens entre les trois</h3>
+<div class="co-key">\[u_n\sim v_n\iff u_n-v_n=o(v_n)\]</div>
+<p>En effet, \({\dfrac{u_n-v_n}{v_n}=\dfrac{u_n}{v_n}-1}\). On écrit donc aussi \({u_n=v_n+o(v_n)}\).</p>
+<ul><li>\({u_n=o(v_n)}\) entraîne \({u_n=O(v_n)}\).</li><li>\({u_n\sim v_n}\) entraîne \({u_n=O(v_n)}\) et \({v_n=O(u_n)}\).</li><li>\({u_n=O(1)}\) veut dire : suite bornée. \({u_n=o(1)}\) veut dire : \({u_n\to0}\).</li></ul>
+</div>
+<aside><div><b class="is-trap">Piège</b>Équivalent ne veut pas dire proche. \({n^2+n\sim n^2}\), mais la différence vaut \(n\) et tend vers \(+\infty\).</div><div><b class="is-trap">Piège</b>N’écris jamais \({u_n\sim0}\). Un quotient par 0 n’existe pas.</div></aside>
+</section>
+
+<section data-title="2. Les règles">
+<div>
+<h2>2. Ce que tu as le droit de faire</h2>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Autorisé</th><th>Interdit en général</th></tr></thead><tbody>
+<tr><td><b>Multiplier, diviser</b> des équivalents</td><td><b>Ajouter, soustraire</b> des équivalents</td></tr>
+<tr><td>Élever à une puissance <b>fixe</b> \(\alpha\) (termes strictement positifs si \(\alpha\) est réel)</td><td>Élever à une puissance qui <b>dépend de \(n\)</b></td></tr>
+<tr><td>\({o(v_n)+o(v_n)=o(v_n)}\)<br>\({w_n\,o(v_n)=o(w_nv_n)}\), avec \({w_n\ne0}\)</td><td><b>Composer</b> à gauche : \({u_n\sim v_n}\) ne donne ni \({e^{u_n}\sim e^{v_n}}\) ni \({\ln u_n\sim\ln v_n}\)</td></tr>
+</tbody></table></div>
+<p>Les trois relations sont <b>transitives</b>. Par exemple, si \({u_n=o(v_n)}\) et \({v_n\sim w_n}\), alors \({u_n=o(w_n)}\).</p>
+<p><b>Pour une somme,</b> écris les égalités avec des \(o\), puis ajoute-les.</p>
+<h3>Ce qui passe d’une suite à l’autre</h3>
+<p>Si \({u_n\sim v_n}\) :</p>
+<ul><li><b>Limite :</b> si \(v_n\) a une limite (finie ou infinie), \(u_n\) a la même.</li><li><b>Signe :</b> deux suites réelles équivalentes ont le même signe à partir d’un certain rang.</li></ul>
+<p>Pour \({\ell\ne0}\), \({u_n\sim\ell}\) équivaut à \({u_n\to\ell}\).</p>
+<h3>Un équivalent par encadrement</h3>
+<div class="co-key"><p>Suites réelles. Si \({u_n\le v_n\le w_n}\) pour \(n\) assez grand et si \({u_n\sim w_n}\), alors \({v_n\sim u_n}\).</p></div>
+<details><summary>Voir la démonstration</summary><p>Pour \(n\) assez grand, \({0\le v_n-u_n\le w_n-u_n}\). Or \({w_n-u_n=o(u_n)}\). Donc \({\left|\dfrac{v_n-u_n}{u_n}\right|\le\left|\dfrac{w_n-u_n}{u_n}\right|\to0}\). Ainsi \({v_n-u_n=o(u_n)}\), c’est-à-dire \({v_n\sim u_n}\).</p></details>
+<p><b>Exemple.</b> Soit \({H_n=1+\dfrac12+\dots+\dfrac1n}\). De \({\ln(1+x)\le x}\), on tire :</p>
+<ul><li>pour \({k\ge1}\) : \({\ln(k+1)-\ln k\le\dfrac1k}\) (prends \({x=\frac1k}\)).</li><li>pour \({k\ge2}\) : \({\dfrac1k\le\ln k-\ln(k-1)}\) (prends \({x=-\frac1k}\)).</li></ul>
+<p>On additionne : \({\ln(n+1)\le H_n\le1+\ln n}\). Les deux bornes sont équivalentes à \(\ln n\), donc \({H_n\sim\ln n}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>\({n+1\sim n}\), mais \({\dfrac{e^{n+1}}{e^n}=e}\). Pour des suites réelles, \({e^{u_n}\sim e^{v_n}}\) équivaut à \({u_n-v_n\to0}\).</div><div><b class="is-trap">Piège</b>\({1+\dfrac1n\sim1}\), mais \({\left(1+\dfrac1n\right)^n\to e}\). Passe par \(\exp\) et \(\ln\).</div><div><b>Cas utile</b>Si \({u_n\sim v_n}\), avec \({v_n\to+\infty}\), alors \({\ln u_n\sim\ln v_n}\), car \({\ln u_n-\ln v_n\to0}\) et \({\ln v_n\to+\infty}\).</div></aside>
+</section>
+
+<section data-title="3. Et les fonctions">
+<div>
+<h2>3. La même chose pour les fonctions</h2>
+<p>Soit \({a\in\overline{\mathbb R}}\) : un réel, \(+\infty\) ou \(-\infty\). On suppose que \(g\) ne s’annule pas au voisinage de \(a\), sauf peut-être en \(a\). Alors, quand \({x\to a}\), \({x\ne a}\) :</p>
+<div class="co-key">\[f(x)\underset{x\to a}{=}o(g(x))\iff\frac{f(x)}{g(x)}\to0\]\[f(x)\underset{x\to a}{\sim}g(x)\iff\frac{f(x)}{g(x)}\to1\]</div>
+<p>De même, \({f(x)\underset{x\to a}{=}O(g(x))}\) si \(\dfrac fg\) est bornée au voisinage de \(a\). Toutes les règles des parties 1 et 2 restent vraies.</p>
+<p><b>Se ramener en 0.</b> Si \(a\) est un réel non nul, pose \({x=a+h}\) et étudie \({h\mapsto f(a+h)}\) quand \({h\to0}\). En \(\pm\infty\), pose \({h=\dfrac1x}\).</p>
+<h3>Les équivalents à connaître en 0</h3>
+<div class="co-key"><p>\(\sin x\), \(\tan x\), \(\arcsin x\), \(\arctan x\), \(\sinh x\), \({e^x-1}\) et \({\ln(1+x)}\) sont tous équivalents à \(x\) en 0.</p>\[1-\cos x\sim\frac{x^2}2\]\[(1+x)^\alpha-1\sim\alpha x\quad(\alpha\ne0)\]</div>
+<p>Presque tous viennent du nombre dérivé : si \({f'(a)\ne0}\), alors \({f(x)-f(a)\sim f'(a)(x-a)}\). Pour le cosinus, \({1-\cos x=2\sin^2\dfrac x2}\).</p>
+<p>Tu peux remplacer \(x\) par une suite \({u_n\to0}\) qui ne s’annule pas : \({\sin\dfrac1n\sim\dfrac1n}\).</p>
+<h3>Les croissances comparées avec le symbole \(o\)</h3>
+<p>Les exposants \(\alpha\), \(\beta\), \(\gamma\) sont des réels.</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Où</th><th>Résultat</th><th>Condition</th></tr></thead><tbody>
+<tr><td><b>Suites</b></td><td>\({\ln^\beta(n)=o(n^\alpha)}\)<br>\({n^\alpha=o(e^{\gamma n})}\)</td><td>\({\alpha&gt;0}\), tout \(\beta\)<br>\({\gamma&gt;0}\), tout \(\alpha\)</td></tr>
+<tr><td><b>En \(+\infty\)</b></td><td>\({\ln^\beta(x)=o(x^\alpha)}\)<br>\({x^\alpha=o(e^{\gamma x})}\)</td><td>\({\alpha&gt;0}\), tout \(\beta\)<br>\({\gamma&gt;0}\), tout \(\alpha\)</td></tr>
+<tr><td><b>En \(0^+\)</b></td><td>\({x^\alpha=o\left(|\ln x|^\beta\right)}\)<br>\({|\ln x|^\beta=o(x^{\alpha})}\)</td><td>\({\alpha&gt;0}\), tout \(\beta\)<br>\({\alpha&lt;0}\), tout \(\beta\)</td></tr>
+</tbody></table></div>
+<p>Si l’exposant est négatif, tout se renverse : \({e^{\gamma n}=o(n^\alpha)}\) pour \({\gamma&lt;0}\), et \({n^\alpha=o(\ln^\beta(n))}\) pour \({\alpha&lt;0}\). En bref, l’exponentielle décide d’abord, puis la puissance, puis le logarithme.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Précise toujours le point. En \(+\infty\), \({x=o(x^2)}\). En 0, c’est l’inverse : \({x^2=o(x)}\).</div><div><b>Pourquoi \(|\ln x|\) ?</b>Près de 0, \({\ln x&lt;0}\). La puissance \(\ln^\beta(x)\) n’a de sens que pour \(\beta\) entier. La valeur absolue règle le problème.</div></aside>
+</section>
+
+<section data-title="4. L’idée du DL">
+<div>
+<h2>4. Le développement limité</h2>
+<p>Soit \(I\) un intervalle non réduit à un point et \(a\) un réel de \(I\) ou une de ses bornes. Soit \(f\) définie sur \(I\), sauf peut-être en \(a\), à valeurs réelles ou complexes. Soit \({n\in\mathbb N}\).</p>
+<p>\(f\) admet un <b>développement limité à l’ordre \(n\) en \(a\)</b>, noté DL\(_n(a)\), s’il existe des nombres \({a_0,\dots,a_n}\) tels que :</p>
+<div class="co-key">\[f(a+h)\underset{h\to0}{=}a_0+a_1h+\dots+a_nh^n+o(h^n)\]</div>
+<div class="co-fig co-lab" data-lab="dlTaylor">
+<div class="co-row"><label for="coDl"><b>Change l’ordre \(n\) :</b></label><output for="coDl"></output></div>
+<div class="co-row"><input id="coDl" type="range" min="0" max="8" step="1" value="2"></div>
+<div><svg data-plot="graph" viewBox="0 0 420 300" role="img" aria-label="Courbe de ln(1+x) et de son polynôme d’ordre n"></svg><p>\({f(x)=\ln(1+x)}\) en bleu, son polynôme \(P_n\) en orange.</p></div>
+<div><svg data-plot="rest" viewBox="0 0 300 300" role="img" aria-label="Quotient de l’erreur par x puissance n, qui tend vers 0 en 0"></svg><p>L’erreur divisée par \(x^n\) : elle tend vers 0 en 0, à tout ordre.</p></div>
+<div class="co-row is-picks"><button type="button" data-q="1">Tangente</button><button type="button" data-q="3">Ordre 3</button><button type="button" data-q="8">Ordre 8</button></div>
+</div>
+<h3>Unicité, troncature, parité</h3>
+<ul><li><b>Unicité.</b> Si un DL\(_n(a)\) existe, ses coefficients sont uniques.</li><li><b>Troncature.</b> Pour \({p\le n}\), on obtient le DL\(_p(a)\) en effaçant les termes de degré supérieur à \(p\).</li><li><b>Parité.</b> Si \(I\) est symétrique par rapport à 0, le DL en 0 d’une fonction paire n’a que des puissances paires. Celui d’une fonction impaire n’a que des puissances impaires.</li></ul>
+<details><summary>Voir les démonstrations</summary><p><b>Unicité.</b> Avec deux DL, on soustrait : \({c_0+c_1h+\dots+c_nh^n=o(h^n)}\). Supposons les \(c_k\) non tous nuls. Soit \(p\) le plus petit indice avec \({c_p\ne0}\). On divise par \(h^p\) : \({c_p+c_{p+1}h+\dots+c_nh^{n-p}=o(h^{n-p})}\). Quand \({h\to0}\), le membre de gauche tend vers \(c_p\), celui de droite vers 0. Donc \({c_p=0}\) : contradiction.</p><p><b>Parité.</b> \(f(-h)\) a pour coefficients \({(-1)^ka_k}\). Si \(f\) est paire, \({f(-h)=f(h)}\), donc \({(-1)^ka_k=a_k}\) par unicité. Les \(a_k\) d’indice impair sont nuls. Même idée si \(f\) est impaire.</p></details>
+<h3>L’ordre 1, c’est la dérivabilité</h3>
+<div class="co-key"><p>Si \(f\) est définie en \(a\), alors \(f\) est dérivable en \(a\) si et seulement si elle vérifie, pour un nombre \(a_1\),</p>\[f(a+h)=f(a)+a_1h+o(h)\]</div>
+<p>Dans ce cas, \({a_1=f'(a)}\).</p>
+<h3>Estimer le reste</h3>
+<p>Écrire \({\cos x=1-\dfrac{x^2}2+o(x^2)}\) est juste, mais pauvre. L’ordre 4 (partie 6) permet de dire mieux&nbsp;:</p>
+<div class="co-key">\[\cos x=1-\frac{x^2}2+\beta(x)\,x^4\]</div>
+<p>Ici, \(\beta\) est une fonction <b>continue en 0</b>, avec \({\beta(0)=\dfrac1{24}}\). Donc le reste est un \(O(x^4)\), avec une taille connue : environ \(\dfrac{x^4}{24}\).</p>
+<p>En général, un DL à l’ordre \({n+1}\) donne une erreur \({\beta(h)\,h^{n+1}}\) à l’ordre \(n\), avec \(\beta\) continue en 0 et \({\beta(0)=a_{n+1}}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Un DL est <b>local</b>. Pour \({x&gt;1}\), monter l’ordre éloigne \(P_n\) de \(\ln(1+x)\). </div><div><b class="is-trap">Piège</b>Un DL\(_2\) ne donne pas \(f''(a)\). Prends \({f(x)=x^3\sin\dfrac1x}\) et \({f(0)=0}\) : \({f(x)=o(x^2)}\), mais \(f\) n’est pas deux fois dérivable en 0.</div><div><b>Si \(f\) n’est pas définie en \(a\)</b>Un DL\(_0(a)\) dit que \({f\to a_0}\). On prolonge alors \(f\) par \({f(a)=a_0}\).</div></aside>
+</section>
+
+<section data-title="5. Taylor-Young">
+<div>
+<h2>5. Primitiver un DL, puis Taylor-Young</h2>
+<h3>Primitiver</h3>
+<p>Soit \(f\) dérivable sur l’intervalle \(I\) et \({a\in I}\). Si \({f'(a+h)=b_0+b_1h+\dots+b_nh^n+o(h^n)}\), alors :</p>
+<div class="co-key">\[\begin{aligned}f(a+h)=f(a)&amp;+b_0h+\frac{b_1}2h^2+\cdots\\&amp;+\frac{b_n}{n+1}h^{n+1}+o(h^{n+1})\end{aligned}\]</div>
+<p>On primitive chaque terme, on gagne un ordre. <b>N’oublie pas \(f(a)\).</b></p>
+<details><summary>Voir la démonstration</summary><p>En séparant partie réelle et partie imaginaire, on se ramène à \(f\) réelle. On pose \({r(h)=f(a+h)-f(a)-\sum\limits_{k=0}^n\dfrac{b_k}{k+1}h^{k+1}}\). Alors \({r(0)=0}\) et \({r'(h)=o(h^n)}\).</p><p>Soit \({\eta&gt;0}\). Il existe \({\delta&gt;0}\) tel que \({|r'(t)|\le\eta|t|^n}\) dès que \({|t|\le\delta}\) et \({a+t\in I}\). Soit \(h\) avec \({|h|\le\delta}\) et \({a+h\in I}\). Entre 0 et \(h\), on a \({|r'(t)|\le\eta|h|^n}\). L’inégalité des accroissements finis donne \({|r(h)|\le\eta|h|^{n+1}}\). Donc \({r(h)=o(h^{n+1})}\).</p></details>
+<h3>La formule de Taylor-Young</h3>
+<p>Soit \(f\) de classe \(\mathcal C^n\) sur l’intervalle \(I\), à valeurs réelles ou complexes, et \({a\in I}\). Alors \(f\) admet un DL\(_n(a)\) :</p>
+<div class="co-key">\[f(a+h)\underset{h\to0}{=}\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}\,h^k+o(h^n)\]</div>
+<details><summary>Voir la démonstration</summary><p>Récurrence sur \(n\). Pour \({n=0}\), c’est la continuité de \(f\) en \(a\).</p><p>Supposons le résultat vrai au rang \({n-1}\), avec \({n\ge1}\). Si \(f\) est \(\mathcal C^n\), alors \(f'\) est \(\mathcal C^{n-1}\), donc \({f'(a+h)=\sum\limits_{k=0}^{n-1}\dfrac{f^{(k+1)}(a)}{k!}h^k+o(h^{n-1})}\). On primitive : le terme en \(h^{k+1}\) a pour coefficient \({\dfrac{f^{(k+1)}(a)}{(k+1)\,k!}=\dfrac{f^{(k+1)}(a)}{(k+1)!}}\). C’est la formule au rang \(n\).</p></details>
+<p><b>Exemple.</b> Le DL\(_2(4)\) de la racine carrée. \({f(4)=2}\), \({f'(4)=\dfrac14}\), \({f''(4)=-\dfrac1{32}}\). Donc</p>\[\sqrt{4+h}=2+\frac h4-\frac{h^2}{64}+o(h^2)\]
+<p>Avec \({h=0{,}1}\), on trouve \(2{,}024844\), au lieu de \({\sqrt{4{,}1}\approx2{,}024846}\).</p>
+<p><b>Dans l’autre sens.</b> Si \(f\) est \(\mathcal C^n\) et si tu connais son DL\(_n(a)\), tu lis \({f^{(k)}(a)=k!\,a_k}\) pour \({k\le n}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>On primitive un DL, mais on ne le <b>dérive</b> pas sans justification. Il faut savoir que \(f'\) admet un DL, par exemple parce que \(f\) est \(\mathcal C^n\).</div></aside>
+</section>
+
+<section data-title="6. Les DL usuels">
+<div>
+<h2>6. Les DL à savoir par cœur</h2>
+<p>Ils sont tous en 0. Les fonctions sont \(\mathcal C^\infty\) près de 0, donc ces DL existent à tout ordre.</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Fonction</th><th>Développement en 0</th></tr></thead><tbody>
+<tr><td>\(e^x\)</td><td>\({1+x+\dfrac{x^2}{2!}+\dots+\dfrac{x^n}{n!}+o(x^n)}\)</td></tr>
+<tr><td>\(\cosh x\)</td><td>\({1+\dfrac{x^2}{2!}+\dots+\dfrac{x^{2p}}{(2p)!}+o(x^{2p+1})}\)</td></tr>
+<tr><td>\(\sinh x\)</td><td>\({x+\dfrac{x^3}{3!}+\dots+\dfrac{x^{2p+1}}{(2p+1)!}+o(x^{2p+2})}\)</td></tr>
+<tr><td>\(\cos x\)</td><td>\({1-\dfrac{x^2}{2!}+\dots+\dfrac{(-1)^px^{2p}}{(2p)!}+o(x^{2p+1})}\)</td></tr>
+<tr><td>\(\sin x\)</td><td>\({x-\dfrac{x^3}{3!}+\dots+\dfrac{(-1)^px^{2p+1}}{(2p+1)!}+o(x^{2p+2})}\)</td></tr>
+<tr><td>\(\dfrac1{1+x}\)</td><td>\({1-x+x^2-\dots+(-1)^nx^n+o(x^n)}\)</td></tr>
+<tr><td>\(\ln(1+x)\)</td><td>\({x-\dfrac{x^2}2+\dfrac{x^3}3-\dots+\dfrac{(-1)^{n-1}x^n}n+o(x^n)}\)</td></tr>
+<tr><td>\((1+x)^\alpha\)<br>\({\alpha\in\mathbb R}\)</td><td>\({1+\alpha x+\dfrac{\alpha(\alpha-1)}2x^2+\dots}\) \({+\dfrac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}x^n+o(x^n)}\)</td></tr>
+<tr><td>\(\arctan x\)</td><td>\({x-\dfrac{x^3}3+o(x^3)}\)</td></tr>
+<tr><td>\(\tan x\)</td><td>\({x+\dfrac{x^3}3+o(x^3)}\)</td></tr>
+</tbody></table></div>
+<p>Deux cas de \((1+x)^\alpha\) reviennent sans arrêt :</p>
+<div class="co-key">\[\sqrt{1+x}=1+\frac x2-\frac{x^2}8+o(x^2)\]\[\frac1{\sqrt{1+x}}=1-\frac x2+\frac{3x^2}8+o(x^2)\]</div>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 300" role="img" aria-label="La courbe de sinus et ses polynômes d’ordre 1, 3 et 5 en 0, qui la suivent de plus en plus loin"><path class="ax" d="M10 150H590M300 292V10"/><path class="dash" style="stroke-width:2.4" d="M179.1 278.7L420.9 21.3"/><path class="curve is-thin" style="stroke:#7F8DA6" d="M106.4 21.1L109.6 34.2L112.9 46.8L116.1 58.8L119.4 70.3L122.6 81.3L125.9 91.8L129.2 101.7L132.4 111.1L135.7 120.1L138.9 128.6L142.2 136.5L145.4 144.1L148.7 151.2L151.9 157.8L155.2 164.0L158.4 169.8L161.7 175.1L164.9 180.1L168.2 184.6L171.5 188.8L174.7 192.6L178.0 196.0L181.2 199.1L184.5 201.8L187.7 204.2L191.0 206.3L194.2 208.0L197.5 209.4L200.7 210.5L204.0 211.4L207.3 211.9L210.5 212.2L213.8 212.2L217.0 212.0L220.3 211.5L223.5 210.8L226.8 209.8L230.0 208.7L233.3 207.3L236.5 205.8L239.8 204.0L243.1 202.1L246.3 200.0L249.6 197.8L252.8 195.4L256.1 192.9L259.3 190.2L262.6 187.4L265.8 184.5L269.1 181.5L272.3 178.5L275.6 175.3L278.8 172.1L282.1 168.8L285.4 165.4L288.6 162.1L291.9 158.6L295.1 155.2L298.4 151.7L301.6 148.3L304.9 144.8L308.1 141.4L311.4 137.9L314.6 134.6L317.9 131.2L321.2 127.9L324.4 124.7L327.7 121.5L330.9 118.5L334.2 115.5L337.4 112.6L340.7 109.8L343.9 107.1L347.2 104.6L350.4 102.2L353.7 100.0L356.9 97.9L360.2 96.0L363.5 94.2L366.7 92.7L370.0 91.3L373.2 90.2L376.5 89.2L379.7 88.5L383.0 88.0L386.2 87.8L389.5 87.8L392.7 88.1L396.0 88.6L399.3 89.5L402.5 90.6L405.8 92.0L409.0 93.7L412.3 95.8L415.5 98.2L418.8 100.9L422.0 104.0L425.3 107.4L428.5 111.2L431.8 115.4L435.1 119.9L438.3 124.9L441.6 130.2L444.8 136.0L448.1 142.2L451.3 148.8L454.6 155.9L457.8 163.5L461.1 171.4L464.3 179.9L467.6 188.9L470.8 198.3L474.1 208.2L477.4 218.7L480.6 229.7L483.9 241.2L487.1 253.2L490.4 265.8L493.6 278.9"/><path class="curve is-thin" style="stroke:#B8620E" d="M50.6 278.8L54.2 264.9L57.8 252.5L61.4 241.4L65.0 231.6L68.5 222.9L72.1 215.3L75.7 208.7L79.3 203.1L82.9 198.4L86.5 194.4L90.1 191.2L93.7 188.7L97.3 186.8L100.8 185.5L104.4 184.7L108.0 184.4L111.6 184.4L115.2 184.8L118.8 185.6L122.4 186.6L126.0 187.8L129.5 189.3L133.1 190.9L136.7 192.6L140.3 194.4L143.9 196.3L147.5 198.2L151.1 200.1L154.7 202.0L158.3 203.8L161.8 205.6L165.4 207.3L169.0 208.9L172.6 210.3L176.2 211.7L179.8 212.9L183.4 213.9L187.0 214.7L190.6 215.4L194.1 215.9L197.7 216.2L201.3 216.3L204.9 216.2L208.5 215.9L212.1 215.4L215.7 214.7L219.3 213.7L222.8 212.6L226.4 211.2L230.0 209.7L233.6 207.9L237.2 206.0L240.8 203.9L244.4 201.6L248.0 199.1L251.6 196.5L255.1 193.7L258.7 190.8L262.3 187.7L265.9 184.5L269.5 181.2L273.1 177.8L276.7 174.2L280.3 170.7L283.9 167.0L287.4 163.3L291.0 159.5L294.6 155.7L298.2 151.9L301.8 148.1L305.4 144.3L309.0 140.5L312.6 136.7L316.1 133.0L319.7 129.3L323.3 125.8L326.9 122.2L330.5 118.8L334.1 115.5L337.7 112.3L341.3 109.2L344.9 106.3L348.4 103.5L352.0 100.9L355.6 98.4L359.2 96.1L362.8 94.0L366.4 92.1L370.0 90.3L373.6 88.8L377.2 87.4L380.7 86.3L384.3 85.3L387.9 84.6L391.5 84.1L395.1 83.8L398.7 83.7L402.3 83.8L405.9 84.1L409.4 84.6L413.0 85.3L416.6 86.1L420.2 87.1L423.8 88.3L427.4 89.7L431.0 91.1L434.6 92.7L438.2 94.4L441.7 96.2L445.3 98.0L448.9 99.9L452.5 101.8L456.1 103.7L459.7 105.6L463.3 107.4L466.9 109.1L470.5 110.7L474.0 112.2L477.6 113.4L481.2 114.4L484.8 115.2L488.4 115.6L492.0 115.6L495.6 115.3L499.2 114.5L502.7 113.2L506.3 111.3L509.9 108.8L513.5 105.6L517.1 101.6L520.7 96.9L524.3 91.3L527.9 84.7L531.5 77.1L535.0 68.4L538.6 58.6L542.2 47.5L545.8 35.1L549.4 21.2"/><path class="curve" d="M17.9 84.9L22.0 85.7L26.0 86.8L30.1 88.2L34.1 89.9L38.2 91.8L42.3 93.9L46.3 96.3L50.4 98.9L54.4 101.8L58.5 104.8L62.5 108.1L66.6 111.5L70.7 115.1L74.7 118.8L78.8 122.7L82.8 126.7L86.9 130.8L91.0 135.0L95.0 139.2L99.1 143.5L103.1 147.8L107.2 152.1L111.3 156.4L115.3 160.7L119.4 164.9L123.4 169.1L127.5 173.2L131.6 177.2L135.6 181.1L139.7 184.8L143.7 188.4L147.8 191.8L151.8 195.1L155.9 198.1L160.0 201.0L164.0 203.6L168.1 206.0L172.1 208.2L176.2 210.1L180.3 211.8L184.3 213.1L188.4 214.3L192.4 215.1L196.5 215.7L200.6 216.0L204.6 216.0L208.7 215.7L212.7 215.1L216.8 214.3L220.8 213.2L224.9 211.8L229.0 210.1L233.0 208.2L237.1 206.1L241.1 203.7L245.2 201.0L249.3 198.2L253.3 195.1L257.4 191.9L261.4 188.5L265.5 184.9L269.6 181.1L273.6 177.2L277.7 173.3L281.7 169.2L285.8 165.0L289.9 160.8L293.9 156.5L298.0 152.2L302.0 147.8L306.1 143.5L310.1 139.2L314.2 135.0L318.3 130.8L322.3 126.7L326.4 122.8L330.4 118.9L334.5 115.1L338.6 111.5L342.6 108.1L346.7 104.9L350.7 101.8L354.8 99.0L358.9 96.3L362.9 93.9L367.0 91.8L371.0 89.9L375.1 88.2L379.2 86.8L383.2 85.7L387.3 84.9L391.3 84.3L395.4 84.0L399.4 84.0L403.5 84.3L407.6 84.9L411.6 85.7L415.7 86.9L419.7 88.2L423.8 89.9L427.9 91.8L431.9 94.0L436.0 96.4L440.0 99.0L444.1 101.9L448.2 104.9L452.2 108.2L456.3 111.6L460.3 115.2L464.4 118.9L468.4 122.8L472.5 126.8L476.6 130.9L480.6 135.1L484.7 139.3L488.7 143.6L492.8 147.9L496.9 152.2L500.9 156.5L505.0 160.8L509.0 165.0L513.1 169.2L517.2 173.3L521.2 177.3L525.3 181.2L529.3 184.9L533.4 188.5L537.5 191.9L541.5 195.2L545.6 198.2L549.6 201.1L553.7 203.7L557.7 206.1L561.8 208.2L565.9 210.1L569.9 211.8L574.0 213.2L578.0 214.3L582.1 215.1"/><circle cx="300.0" cy="150.0" r="5" fill="#121E35"/><text class="sm" x="203" y="279" >ordre 1</text><text class="sm" x="484" y="279" text-anchor="end">ordre 3</text><text class="sm" x="533" y="38" text-anchor="end">ordre 5</text><text class="it" x="557" y="248" font-size="27" text-anchor="middle">sin</text></svg></div>
+<h3>D’où viennent-ils ?</h3>
+<ul><li><b>exp, sinh, cosh, sin, cos, \((1+x)^\alpha\) :</b> Taylor-Young. Par exemple, \({\exp^{(k)}(0)=1}\) pour tout \(k\).</li><li><b>\(\dfrac1{1+x}\) :</b> la somme géométrique donne même le reste exact, \({\dfrac{(-1)^{n+1}x^{n+1}}{1+x}}\).</li><li><b>\(\ln(1+x)\) :</b> on primitive le précédent, avec \({\ln1=0}\).</li><li><b>arctan :</b> on primitive \({\dfrac1{1+x^2}=1-x^2+o(x^2)}\).</li><li><b>tan :</b> \({\tan x=x+o(x)}\), donc \({\tan'x=1+\tan^2x=1+x^2+o(x^2)}\). On primitive, avec \({\tan0=0}\).</li></ul>
+<p><b>Valeurs complexes.</b> Taylor-Young s’applique à \({t\mapsto e^{it}}\) : \({e^{it}=1+it-\dfrac{t^2}2+o(t^2)}\). Partie réelle et partie imaginaire redonnent cos et sin.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Dans \(\ln(1+x)\), pas de factorielle : on divise par \(k\), pas par \(k!\).</div><div><b>Un ordre gratuit</b>\(\cos\) est paire, donc son terme en \(x^{2p+1}\) est nul. C’est pourquoi le reste est un \(o(x^{2p+1})\).</div></aside>
+</section>
+
+<section data-title="7. Calculer un DL">
+<div>
+<h2>7. Calculer : somme, produit, quotient, composée</h2>
+<p>On travaille en 0, avec des DL <b>au même ordre \(n\)</b>. À chaque étape, on jette tout ce qui dépasse \(x^n\).</p>
+<h3>Combinaison linéaire</h3>
+<p>On additionne les polynômes :</p>
+\[e^x-\sin x=1+\frac{x^2}2+\frac{x^3}3+o(x^3)\]
+<h3>Produit</h3>
+<p>On multiplie les polynômes et on ne garde que les degrés au plus \(n\). À l’ordre 2 :</p>
+\[\begin{aligned}\frac{e^x}{1+x}&amp;=\left(1+x+\tfrac{x^2}2\right)\left(1-x+x^2\right)+o(x^2)\\&amp;=1+\frac{x^2}2+o(x^2)\end{aligned}\]
+<h3>Composée</h3>
+<p>Pour \(g(u(x))\), vérifie d’abord que \({u(x)\to0}\). Puis remplace. Exemple : \({e^{\sin x}}\) à l’ordre 3, avec \({u=\sin x=x-\dfrac{x^3}6+o(x^3)}\).</p>
+<ul><li>\({u^2=x^2+o(x^3)}\) et \({u^3=x^3+o(x^3)}\).</li><li>Comme \({u\sim x}\), on a \({o(u^3)=o(x^3)}\).</li></ul>
+\[\begin{aligned}e^{\sin x}&amp;=1+u+\tfrac{u^2}2+\tfrac{u^3}6+o(u^3)\\&amp;=1+x+\frac{x^2}2+o(x^3)\end{aligned}\]
+<h3>Quotient</h3>
+<p>Mets le terme dominant du dénominateur en facteur pour faire apparaître \({\dfrac1{1+u}}\) avec \({u\to0}\). Exemple : \({\dfrac1{\cos x}}\) à l’ordre 4.</p>
+<p>Ici \({u=-\dfrac{x^2}2+\dfrac{x^4}{24}+o(x^4)}\) et \({u^2=\dfrac{x^4}4+o(x^4)}\), donc</p>
+\[\frac1{\cos x}=1-u+u^2+o(u^2)=1+\frac{x^2}2+\frac{5x^4}{24}+o(x^4)\]
+<h3>Quand le calcul devient trop lourd : Python</h3>
+<pre>from sympy import symbols, series, limit
+from sympy import exp, sin, cos, tan
+
+x = symbols('x')
+print(series(exp(sin(x)), x, 0, 5))
+print(series(1/cos(x), x, 0, 7))
+print(limit((tan(sin(x)) - sin(tan(x)))/x**7, x, 0))</pre>
+<p>La dernière ligne affiche \(\dfrac1{30}\). À la main, il faudrait tous les DL à l’ordre 7. Dans <code>series</code>, le nombre 5 donne un reste \(O(x^5)\), donc un DL à l’ordre 4.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>\({e^{\cos x}}\) : ici \({\cos x\to1}\), pas 0. Écris \({e\times e^{\cos x-1}}\), puis pose \({u=\cos x-1}\).</div><div><b>Hors programme</b>La division selon les puissances croissantes. Factorise et utilise \(\frac1{1+u}\).</div></aside>
+</section>
+
+<section data-title="8. Limites, bon ordre">
+<div>
+<h2>8. La forme normalisée : limites, signe, bon ordre</h2>
+<p>On met en facteur la plus petite puissance de \(h\) qui a un coefficient non nul :</p>
+<div class="co-key">\[f(a+h)=h^p\bigl(a_0+a_1h+\dots+a_nh^n+o(h^n)\bigr)\]\[a_0\ne0\]</div>
+<ul><li><b>Un équivalent :</b> \({f(a+h)\underset{h\to0}{\sim}a_0h^p}\).</li><li><b>Le signe</b> (\(f\) réelle) : près de \(a\), pour \({h\ne0}\), \(f(a+h)\) a le signe de \(a_0h^p\).</li></ul>
+<h3>Calculer une limite</h3>
+<p>Quelle est la limite en 0 de \({\dfrac{\tan x-\sin x}{x^3}}\) ?</p>
+<p>\({\tan x-\sin x=\left(\dfrac13+\dfrac16\right)x^3+o(x^3)\sim\dfrac{x^3}2}\). La limite est \(\dfrac12\).</p>
+<h3>Prévoir l’ordre</h3>
+<p>Quel ordre faut-il pour \({(1-\cos x)\sin x}\) à l’ordre 5 ? Les formes normalisées répondent :</p>
+<ul><li>\({1-\cos x=x^2\left(\dfrac12-\dfrac{x^2}{24}+o(x^2)\right)}\) : cosinus à l’ordre 4 ;</li><li>\({\sin x=x\left(1-\dfrac{x^2}6+o(x^2)\right)}\) : sinus à l’ordre 3 seulement.</li></ul>
+<p>On a \(x^3\) en facteur, donc deux ordres suffisent dans chaque parenthèse :</p>
+\[(1-\cos x)\sin x=\frac{x^3}2-\frac{x^5}8+o(x^5)\]
+<p>Pour un quotient, diviser par \(x^p\) fait <b>perdre</b> \(p\) ordres. Pour \(\dfrac{\ln(1+x)}x\) à l’ordre 2, il faut \(\ln(1+x)\) à l’ordre 3.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Si tous les termes s’annulent, tu n’as pas trouvé 0. Tu as trouvé \(o(x^n)\) : recommence à un ordre plus grand.</div><div><b>Formes \(1^\infty\)</b>Écris \({u^v=e^{v\ln u}}\), puis fais le DL de \(v\ln u\).</div></aside>
+</section>
+
+<section data-title="9. Tangente, asymptote">
+<div>
+<h2>9. L’allure d’une courbe</h2>
+<h3>Près d’un point</h3>
+<p>Soit \(f\) réelle avec, pour un entier \({p\ge2}\) et \({a_p\ne0}\) :</p>
+<div class="co-key">\[f(a+h)=a_0+a_1h+a_ph^p+o(h^p)\]</div>
+<ul><li>Si \(f\) n’est pas définie en \(a\), on la <b>prolonge par continuité</b> avec \({f(a)=a_0}\).</li><li>La fonction (prolongée) est <b>dérivable</b> en \(a\), et \({f'(a)=a_1}\).</li><li>La <b>tangente</b> est \({y=a_0+a_1(x-a)}\).</li><li>L’écart avec la tangente est équivalent à \(a_ph^p\) : son signe donne la <b>position</b>.</li></ul>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 254" role="img" aria-label="Position de la courbe et de sa tangente : au-dessus, au-dessous, ou traversée quand p est impair"><path class="v" style="stroke:#B8620E;stroke-width:3" d="M15.9 157.4L184.1 98.6"/><path class="curve" d="M20.0 100.8L22.3 103.1L24.6 105.4L26.9 107.5L29.2 109.6L31.6 111.6L33.9 113.5L36.2 115.2L38.5 116.9L40.8 118.5L43.2 120.0L45.5 121.5L47.8 122.8L50.1 124.0L52.4 125.1L54.8 126.2L57.1 127.1L59.4 128.0L61.7 128.8L64.0 129.4L66.4 130.0L68.7 130.5L71.0 130.9L73.3 131.2L75.6 131.4L78.0 131.5L80.3 131.5L82.6 131.5L84.9 131.3L87.2 131.1L89.6 130.7L91.9 130.3L94.2 129.7L96.5 129.1L98.8 128.4L101.2 127.6L103.5 126.7L105.8 125.7L108.1 124.6L110.4 123.4L112.8 122.1L115.1 120.8L117.4 119.3L119.7 117.7L122.0 116.1L124.4 114.4L126.7 112.5L129.0 110.6L131.3 108.6L133.6 106.5L136.0 104.3L138.3 102.0L140.6 99.6L142.9 97.1L145.2 94.5L147.6 91.9L149.9 89.1L152.2 86.2L154.5 83.3L156.8 80.3L159.2 77.1L161.5 73.9L163.8 70.6L166.1 67.2L168.4 63.7L170.8 60.1L173.1 56.4L175.4 52.6L177.7 48.7L180.0 44.8"/><circle cx="100.0" cy="128.0" r="6" fill="#121E35"/><text class="sm" x="100" y="26" text-anchor="middle"><tspan class="it">p</tspan> pair</text><text class="sm" x="100" y="240" text-anchor="middle"><tspan class="it">a<tspan style="font-size:70%" dy="5">p</tspan></tspan><tspan dy="-5"> &gt; 0</tspan></text><path class="v" style="stroke:#B8620E;stroke-width:3" d="M215.9 157.4L384.1 98.6"/><path class="curve" d="M220.0 211.2L222.3 207.3L224.6 203.4L226.9 199.6L229.2 195.9L231.6 192.3L233.9 188.8L236.2 185.4L238.5 182.1L240.8 178.9L243.2 175.7L245.5 172.7L247.8 169.8L250.1 166.9L252.4 164.1L254.8 161.5L257.1 158.9L259.4 156.4L261.7 154.0L264.0 151.7L266.4 149.5L268.7 147.4L271.0 145.4L273.3 143.5L275.6 141.6L278.0 139.9L280.3 138.3L282.6 136.7L284.9 135.2L287.2 133.9L289.6 132.6L291.9 131.4L294.2 130.3L296.5 129.3L298.8 128.4L301.2 127.6L303.5 126.9L305.8 126.3L308.1 125.7L310.4 125.3L312.8 124.9L315.1 124.7L317.4 124.5L319.7 124.5L322.0 124.5L324.4 124.6L326.7 124.8L329.0 125.1L331.3 125.5L333.6 126.0L336.0 126.6L338.3 127.2L340.6 128.0L342.9 128.9L345.2 129.8L347.6 130.9L349.9 132.0L352.2 133.2L354.5 134.5L356.8 136.0L359.2 137.5L361.5 139.1L363.8 140.8L366.1 142.5L368.4 144.4L370.8 146.4L373.1 148.5L375.4 150.6L377.7 152.9L380.0 155.2"/><circle cx="300.0" cy="128.0" r="6" fill="#121E35"/><text class="sm" x="300" y="26" text-anchor="middle"><tspan class="it">p</tspan> pair</text><text class="sm" x="300" y="240" text-anchor="middle"><tspan class="it">a<tspan style="font-size:70%" dy="5">p</tspan></tspan><tspan dy="-5"> &lt; 0</tspan></text><path class="v" style="stroke:#B8620E;stroke-width:3" d="M415.9 157.4L584.1 98.6"/><path class="curve" d="M420.0 224.6L422.3 218.0L424.6 211.7L426.9 205.8L429.2 200.2L431.6 194.8L433.9 189.8L436.2 185.1L438.5 180.6L440.8 176.4L443.2 172.5L445.5 168.8L447.8 165.3L450.1 162.1L452.4 159.0L454.8 156.2L457.1 153.6L459.4 151.2L461.7 148.9L464.0 146.8L466.4 144.9L468.7 143.1L471.0 141.4L473.3 139.9L475.6 138.5L478.0 137.1L480.3 135.9L482.6 134.8L484.9 133.7L487.2 132.7L489.6 131.8L491.9 130.9L494.2 130.1L496.5 129.2L498.8 128.4L501.2 127.6L503.5 126.8L505.8 125.9L508.1 125.1L510.4 124.2L512.8 123.3L515.1 122.3L517.4 121.2L519.7 120.1L522.0 118.9L524.4 117.5L526.7 116.1L529.0 114.6L531.3 112.9L533.6 111.1L536.0 109.2L538.3 107.1L540.6 104.8L542.9 102.4L545.2 99.8L547.6 97.0L549.9 93.9L552.2 90.7L554.5 87.2L556.8 83.5L559.2 79.6L561.5 75.4L563.8 70.9L566.1 66.2L568.4 61.2L570.8 55.8L573.1 50.2L575.4 44.3L577.7 38.0L580.0 31.4"/><circle cx="500.0" cy="128.0" r="6" fill="#121E35"/><text class="sm" x="500" y="26" text-anchor="middle"><tspan class="it">p</tspan> impair</text><text class="sm" x="500" y="240" text-anchor="middle"><tspan class="it">a<tspan style="font-size:70%" dy="5">p</tspan></tspan><tspan dy="-5"> &gt; 0</tspan></text></svg></div>
+<p><b>Exemple.</b> \({f(x)=\dfrac{\ln(1+x)}x}\) pour \({x&gt;-1}\), \({x\ne0}\). On divise le DL\(_3\) de \(\ln(1+x)\) par \(x\) :</p>
+\[f(x)=1-\frac x2+\frac{x^2}3+o(x^2)\]
+<p>On prolonge par \({f(0)=1}\). Alors \(f\) est dérivable en 0 et \({f'(0)=-\dfrac12}\). La tangente est \({y=1-\dfrac x2}\). Comme \({\dfrac{x^2}3&gt;0}\), la courbe est au-dessus, près du point.</p>
+<h3>Près de l’infini</h3>
+<p>Pose \({h=\dfrac1x}\) et développe. Si, quand \({x\to+\infty}\),</p>
+<div class="co-key">\[f(x)=\alpha x+\beta+\frac{\gamma}{x^k}+o\left(\frac1{x^k}\right)\]</div>
+<p>avec \({k\ge1}\) entier et \({\gamma\ne0}\), alors la droite \({y=\alpha x+\beta}\) est <b>asymptote</b>. Le signe de \(\dfrac\gamma{x^k}\) donne la position. En \(-\infty\), refais l’étude.</p>
+<p><b>Exemple.</b> \({f(x)=\sqrt{x^2+x+1}}\). Pour \({x&gt;0}\), \({f(x)=x\sqrt{1+u}}\) avec \({u=\dfrac1x+\dfrac1{x^2}}\), \({u^2=\dfrac1{x^2}+o\left(\dfrac1{x^2}\right)}\).</p>
+\[\begin{aligned}f(x)&amp;=x\left(1+\frac u2-\frac{u^2}8+o(u^2)\right)\\&amp;=x+\frac12+\frac3{8x}+o\left(\frac1x\right)\end{aligned}\]
+<p>L’asymptote en \(+\infty\) est \({y=x+\dfrac12}\), et la courbe est au-dessus. Pour \({x&lt;0}\), \({\sqrt{x^2}=-x}\) : tout change de signe. L’asymptote est \({y=-x-\dfrac12}\), et la courbe est encore au-dessus, car \({-\dfrac3{8x}&gt;0}\).</p>
+<div class="co-fig"><svg viewBox="0 0 420 276" style="max-width:420px" role="img" aria-label="Courbe de racine de x²+x+1, au-dessus de ses deux asymptotes y = x + 1/2 et y = −x − 1/2"><path class="ax" d="M10 236H410M210 262V10"/><path class="v" style="stroke:#B8620E;stroke-dasharray:7 6" d="M168.6 254.4L403.2 19.8"/><path class="v" style="stroke:#B8620E;stroke-dasharray:7 6" d="M16.8 65.8L210.0 259.0"/><path class="curve" d="M14.5 59.0L17.7 62.1L20.9 65.2L24.1 68.3L27.3 71.4L30.5 74.6L33.8 77.7L37.0 80.8L40.2 83.9L43.4 87.0L46.6 90.0L49.8 93.1L53.0 96.2L56.2 99.3L59.4 102.3L62.6 105.4L65.8 108.5L69.0 111.5L72.3 114.5L75.5 117.6L78.7 120.6L81.9 123.6L85.1 126.6L88.3 129.6L91.5 132.5L94.7 135.5L97.9 138.4L101.1 141.3L104.3 144.2L107.5 147.1L110.8 150.0L114.0 152.8L117.2 155.6L120.4 158.4L123.6 161.1L126.8 163.8L130.0 166.5L133.2 169.1L136.4 171.6L139.6 174.1L142.8 176.5L146.0 178.9L149.3 181.1L152.5 183.3L155.7 185.3L158.9 187.2L162.1 189.0L165.3 190.6L168.5 192.1L171.7 193.3L174.9 194.4L178.1 195.2L181.3 195.8L184.5 196.1L187.8 196.2L191.0 196.0L194.2 195.5L197.4 194.8L200.6 193.9L203.8 192.8L207.0 191.4L210.2 189.9L213.4 188.2L216.6 186.4L219.8 184.4L223.0 182.3L226.3 180.1L229.5 177.8L232.7 175.4L235.9 172.9L239.1 170.4L242.3 167.8L245.5 165.2L248.7 162.5L251.9 159.8L255.1 157.1L258.3 154.3L261.5 151.5L264.8 148.6L268.0 145.8L271.2 142.9L274.4 140.0L277.6 137.0L280.8 134.1L284.0 131.1L287.2 128.2L290.4 125.2L293.6 122.2L296.8 119.2L300.0 116.1L303.3 113.1L306.5 110.1L309.7 107.0L312.9 104.0L316.1 100.9L319.3 97.8L322.5 94.8L325.7 91.7L328.9 88.6L332.1 85.5L335.3 82.4L338.5 79.3L341.8 76.2L345.0 73.1L348.2 70.0L351.4 66.9L354.6 63.7L357.8 60.6L361.0 57.5L364.2 54.4L367.4 51.2L370.6 48.1L373.8 45.0L377.0 41.8L380.3 38.7L383.5 35.5L386.7 32.4L389.9 29.2L393.1 26.1L396.3 22.9"/><text class="it" x="298" y="174" font-size="17" >y = x + 1/2</text><text class="it" x="12" y="204" font-size="17" >y = −x − 1/2</text><text class="it" x="398" y="258" font-size="19" >x</text></svg></div>
+</div>
+<aside><div><b class="is-trap">Piège</b>\({\sqrt{x^2}=|x|}\). En \(-\infty\), c’est \(-x\).</div><div><b>\(p\) impair</b>La courbe traverse sa tangente. On dit que \(a\) est un <b>point d’inflexion</b>.</div></aside>
+</section>
+
+<section data-title="10. Extremum">
+<div>
+<h2>10. Extremum local et ordre 2</h2>
+<p>Soit \(f\) réelle, de classe \(\mathcal C^2\) sur l’intervalle \(I\), et \(a\) un point <b>intérieur</b> à \(I\).</p>
+<div class="co-key"><p><b>Condition nécessaire.</b> Si \(f\) a un minimum local en \(a\), alors \({f'(a)=0}\) et \({f''(a)\ge0}\).</p></div>
+<div class="co-key"><p><b>Condition suffisante.</b> Si \({f'(a)=0}\) et \({f''(a)&gt;0}\), alors \(f\) a un minimum local en \(a\).</p></div>
+<p>Pour un maximum, on change les signes : \({f''(a)\le0}\), puis \({f''(a)&lt;0}\).</p>
+<details><summary>Voir la démonstration</summary><p><b>Nécessaire.</b> \(a\) est intérieur, donc \({f'(a)=0}\). Taylor-Young donne \({f(a+h)-f(a)=\dfrac{h^2}2\bigl(f''(a)+o(1)\bigr)}\). Près de \(a\), cette quantité est positive ou nulle. On divise par \(\dfrac{h^2}2\) et on fait tendre \(h\) vers 0 : \({f''(a)\ge0}\).</p><p><b>Suffisante.</b> Si \({f''(a)&gt;0}\), la parenthèse est strictement positive pour \(h\) assez petit. Donc \({f(a+h)&gt;f(a)}\) pour \({h\ne0}\) assez petit.</p></details>
+<p><b>Exemple.</b> \({f(x)=x^3-3x}\). \({f'(x)=3x^2-3}\) s’annule en \(\pm1\). \({f''(1)=6&gt;0}\) : minimum local. \({f''(-1)=-6&lt;0}\) : maximum local.</p>
+<p><b>Si \({f''(a)=0}\),</b> le test ne dit rien. En 0, \(x^4\) a un minimum et \(x^3\) n’a pas d’extremum. Il faut pousser le DL plus loin.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Le test ne marche pas au bord. Sur \([0,1]\), \({f(x)=x}\) a un minimum en 0 avec \({f'(0)=1}\).</div></aside>
+</section>
+
+<section data-title="11. Plus loin que ∼">
+<div>
+<h2>11. Quatre développements asymptotiques</h2>
+<p>Un équivalent donne le premier terme. Un <b>développement asymptotique</b> en donne plusieurs, chacun négligeable devant le précédent.</p>
+<h3>Une équation qui dépend de \(n\)</h3>
+<p>Pour \({n\ge1}\), \({\tan x=x}\) a une seule solution \(x_n\) dans \({\left]n\pi-\frac\pi2,\,n\pi+\frac\pi2\right[}\). En effet, \({x\mapsto\tan x-x}\) est continue, de dérivée \({\tan^2x\ge0}\), nulle seulement en \(n\pi\). Elle croît strictement de \(-\infty\) à \(+\infty\).</p>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 300" role="img" aria-label="Courbes de tan x et de y = x : une solution par intervalle, de plus en plus proche de l’asymptote verticale"><path class="ax" d="M20 262.0H590M36 292V12"/><path class="curve is-thin" d="M36.0 262.0L39.4 260.5L42.7 259.0L46.0 257.5L49.1 256.0L52.2 254.5L55.0 253.0L57.7 251.5L60.3 250.0L62.6 248.5L64.9 247.0L66.9 245.5L68.8 244.0L70.6 242.5L72.2 241.0L73.7 239.5L75.1 238.0L76.4 236.5L77.6 235.0L78.7 233.5L79.8 232.0L80.7 230.5L81.6 229.0L82.5 227.5L83.3 226.0L84.0 224.5L84.7 223.0L85.4 221.5L86.0 220.0L86.6 218.5L87.1 217.0L87.6 215.5L88.1 214.0L88.6 212.5L89.0 211.0L89.5 209.5L89.9 208.0L90.2 206.5L90.6 205.0L91.0 203.5L91.0 203.5L92.2 197.3L93.3 191.1L94.2 184.9L95.0 178.8L95.7 172.6L96.3 166.4L96.8 160.2L97.3 154.0L97.7 147.8L98.0 141.6L98.4 135.5L98.7 129.3L99.0 123.1L99.2 116.9L99.5 110.7L99.7 104.5L99.9 98.3L100.1 92.1L100.3 86.0L100.4 79.8L100.6 73.6L100.7 67.4L100.9 61.2L101.0 55.0L101.1 48.8L101.2 42.7L101.3 36.5L101.4 30.3L101.5 24.1"/><path class="dash"  d="M105.1 289.3L105.1 24.1"/><path class="curve is-thin" d="M132.4 289.3L134.2 287.1L136.2 284.9L138.4 282.7L140.8 280.5L143.6 278.3L146.7 276.1L150.1 273.9L153.9 271.7L158.1 269.5L162.6 267.3L167.3 265.1L172.2 262.9L177.2 260.7L182.0 258.5L186.7 256.3L191.2 254.1L195.3 251.9L199.0 249.7L202.4 247.5L205.4 245.3L208.1 243.1L210.5 240.9L212.7 238.7L214.6 236.5L216.4 234.3L217.9 232.1L219.3 229.9L220.6 227.7L221.8 225.5L222.8 223.3L223.8 221.1L224.7 218.9L225.5 216.7L226.2 214.5L226.9 212.3L227.5 210.1L228.1 207.9L228.7 205.7L229.2 203.5L229.2 203.5L230.5 197.3L231.5 191.1L232.4 184.9L233.2 178.8L233.9 172.6L234.5 166.4L235.0 160.2L235.5 154.0L235.9 147.8L236.3 141.6L236.6 135.5L236.9 129.3L237.2 123.1L237.5 116.9L237.7 110.7L237.9 104.5L238.1 98.3L238.3 92.1L238.5 86.0L238.7 79.8L238.8 73.6L239.0 67.4L239.1 61.2L239.2 55.0L239.3 48.8L239.4 42.7L239.6 36.5L239.7 30.3L239.7 24.1"/><path class="dash"  d="M243.3 289.3L243.3 24.1"/><path class="curve is-thin" d="M270.6 289.3L272.4 287.1L274.4 284.9L276.6 282.7L279.1 280.5L281.8 278.3L284.9 276.1L288.4 273.9L292.2 271.7L296.3 269.5L300.8 267.3L305.5 265.1L310.4 262.9L315.4 260.7L320.3 258.5L325.0 256.3L329.4 254.1L333.5 251.9L337.2 249.7L340.6 247.5L343.6 245.3L346.3 243.1L348.8 240.9L350.9 238.7L352.8 236.5L354.6 234.3L356.1 232.1L357.6 229.9L358.8 227.7L360.0 225.5L361.0 223.3L362.0 221.1L362.9 218.9L363.7 216.7L364.4 214.5L365.1 212.3L365.8 210.1L366.4 207.9L366.9 205.7L367.4 203.5L367.4 203.5L368.7 197.3L369.8 191.1L370.7 184.9L371.5 178.8L372.1 172.6L372.7 166.4L373.2 160.2L373.7 154.0L374.1 147.8L374.5 141.6L374.8 135.5L375.2 129.3L375.4 123.1L375.7 116.9L375.9 110.7L376.2 104.5L376.4 98.3L376.5 92.1L376.7 86.0L376.9 79.8L377.0 73.6L377.2 67.4L377.3 61.2L377.4 55.0L377.6 48.8L377.7 42.7L377.8 36.5L377.9 30.3L378.0 24.1"/><path class="dash"  d="M381.6 289.3L381.6 24.1"/><path class="curve is-thin" d="M408.9 289.3L410.6 287.1L412.6 284.9L414.8 282.7L417.3 280.5L420.1 278.3L423.1 276.1L426.6 273.9L430.4 271.7L434.5 269.5L439.0 267.3L443.8 265.1L448.7 262.9L453.6 260.7L458.5 258.5L463.2 256.3L467.6 254.1L471.7 251.9L475.5 249.7L478.8 247.5L481.9 245.3L484.6 243.1L487.0 240.9L489.1 238.7L491.1 236.5L492.8 234.3L494.4 232.1L495.8 229.9L497.1 227.7L498.2 225.5L499.3 223.3L500.2 221.1L501.1 218.9L501.9 216.7L502.7 214.5L503.4 212.3L504.0 210.1L504.6 207.9L505.1 205.7L505.6 203.5L505.6 203.5L506.9 197.3L508.0 191.1L508.9 184.9L509.7 178.8L510.4 172.6L511.0 166.4L511.5 160.2L511.9 154.0L512.4 147.8L512.7 141.6L513.1 135.5L513.4 129.3L513.7 123.1L513.9 116.9L514.2 110.7L514.4 104.5L514.6 98.3L514.8 92.1L515.0 86.0L515.1 79.8L515.3 73.6L515.4 67.4L515.5 61.2L515.7 55.0L515.8 48.8L515.9 42.7L516.0 36.5L516.1 30.3L516.2 24.1"/><path class="dash"  d="M519.8 289.3L519.8 24.1"/><path class="v" style="stroke:#B8620E;stroke-width:3" d="M36.0 262.0L568.4 26.1"/><circle cx="233.7" cy="174.4" r="6" fill="#121E35"/><text class="it" x="190" y="176" font-size="27" >x<tspan font-size="70%" dy="5">1</tspan></text><circle cx="375.9" cy="111.4" r="6" fill="#121E35"/><text class="it" x="332" y="113" font-size="27" >x<tspan font-size="70%" dy="5">2</tspan></text><circle cx="515.8" cy="49.4" r="6" fill="#121E35"/><text class="it" x="472" y="51" font-size="27" >x<tspan font-size="70%" dy="5">3</tspan></text><text class="sm" x="395" y="141" >y = x</text></svg></div>
+<ol><li><b>Premier terme.</b> L’encadrement donne \({x_n\sim n\pi}\).</li><li><b>Deuxième.</b> \({x_n-n\pi\in\left]-\frac\pi2,\frac\pi2\right[}\) a pour tangente \(x_n\). Donc \({x_n=n\pi+\arctan x_n}\). Comme \({x_n\to+\infty}\), \({x_n=n\pi+\dfrac\pi2+o(1)}\).</li><li><b>Troisième.</b> Pour \({x&gt;0}\), \({\arctan x=\dfrac\pi2-\arctan\dfrac1x}\). Or \({\arctan\dfrac1{x_n}\sim\dfrac1{x_n}\sim\dfrac1{n\pi}}\).</li></ol>
+<div class="co-key">\[x_n=n\pi+\frac\pi2-\frac1{n\pi}+o\left(\frac1n\right)\]</div>
+<h3>Une suite récurrente</h3>
+<p>\({u_0=1}\) et \({u_{n+1}=u_n+\dfrac1{u_n}}\). Tous les termes sont strictement positifs. L’astuce est d’étudier \({v_n=u_n^2}\) :</p>\[v_{n+1}-v_n=2+\frac1{v_n}\]
+<ul><li>Chaque écart dépasse 2, donc \({v_n\ge2n+1}\).</li><li>Alors \({\dfrac1{v_k}\le\dfrac1{2k}}\) pour \({k\ge1}\). On additionne les écarts : pour \({n\ge1}\), \({v_n\le2n+2+\dfrac12H_n}\).</li></ul>
+<p>Comme \({H_n\sim\ln n}\), on obtient \({v_n=2n+O(\ln n)}\), puis, avec \({\sqrt{1+x}=1+O(x)}\) :</p>
+\[u_n=\sqrt{2n}+O\left(\frac{\ln n}{\sqrt n}\right)\]
+<h3>Une suite d’intégrales</h3>
+<p>\({I_n=\displaystyle\int_0^1\frac{x^n}{1+x}\,dx}\). On intègre \(x^n\) et on dérive \(\dfrac1{1+x}\) (fonctions \(\mathcal C^1\)) :</p>
+\[I_n=\frac1{2(n+1)}+\frac1{n+1}\int_0^1\frac{x^{n+1}}{(1+x)^2}\,dx\]
+<p>La dernière intégrale est entre 0 et \({\displaystyle\int_0^1x^{n+1}dx=\frac1{n+2}}\). Donc \({I_n=\dfrac1{2n}+O\left(\dfrac1{n^2}\right)}\).</p>
+<h3>Une fonction réciproque</h3>
+<p>\({f(x)=x+x^3}\) est une bijection impaire de \(\mathbb R\) sur \(\mathbb R\), \(\mathcal C^\infty\), avec \({f'\ge1}\). Sa réciproque \(g\) est donc impaire et \(\mathcal C^\infty\). D’après Taylor-Young, \({g(y)=ay+by^3+o(y^3)}\).</p>
+<p>On écrit \({x=g(f(x))=a(x+x^3)+bx^3+o(x^3)}\). Par unicité, \({a=1}\) et \({a+b=0}\) :</p>
+\[g(y)=y-y^3+o(y^3)\]
+</div>
+<aside><div><b>La recette</b>Trouve un équivalent. Remets-le dans l’équation. Tu gagnes un terme. Recommence.</div><div><b>Exemple express</b>Pour \({n=3}\), les trois termes donnent \(10{,}889\). La vraie valeur est \({x_3\approx10{,}904}\).</div><div><b>Hors programme</b>La notion générale d’échelle de comparaison. Seuls des exemples simples sont demandés.</div></aside>
+</section>
+
+<section data-title="La méthode">
+<div>
+<h2>La méthode pour tous les exercices</h2>
+<ol><li><b>Se ramener en 0 :</b> pose \({h=x-a}\), ou \({h=\frac1x}\) à l’infini.</li><li><b>Un équivalent suffit ?</b> Pour un produit ou un quotient, oui. Pour une somme, passe au DL.</li><li><b>Prévoir l’ordre :</b> repère les facteurs \(h^p\), avec la forme normalisée.</li><li><b>Développer :</b> garde le même ordre partout, vérifie \({u\to0}\) avant de composer, écris le \(o\).</li><li><b>Garder le premier terme utile :</b> il donne la limite, le signe ou la position.</li><li><b>Conclure en français :</b> prolongement, tangente, asymptote, extremum. Dis bien « près de \(a\) ».</li></ol>
+</div>
+<aside><div><b>Le contrôle</b>Vérifie la parité, puis teste une petite valeur, par exemple \({x=0{,}1}\), à la calculatrice.</div><div><b>Au concours</b>Cite Taylor-Young avec son hypothèse : \(f\) de classe \(\mathcal C^n\) sur un intervalle qui contient \(a\).</div></aside>
+</section>
+</div>
+
+<div data-course-panel="summary">
+<div class="co-bar"><div><h2>La fiche</h2><p>Cache les formules, dis-les de tête, puis vérifie.</p></div><button type="button" class="in-button" data-course-hide>Tout cacher</button></div>
+<div class="co-rows">
+<div><div><b>Les trois relations</b><small>\({v_n\ne0}\) pour \(n\) assez grand</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(O\) : \(\dfrac{u_n}{v_n}\) bornée. \(o\) : \({\dfrac{u_n}{v_n}\to0}\). \(\sim\) : \({\dfrac{u_n}{v_n}\to1}\).</span></button></div>
+<div><div><b>Équivalent et reste</b><small>Pour ajouter, passe par les \(o\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({u_n\sim v_n\iff u_n=v_n+o(v_n)}\)</span></button></div>
+<div><div><b>Croissances comparées</b><small>En \(+\infty\), \({\alpha&gt;0}\), \({\gamma&gt;0}\), tout \(\beta\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\ln^\beta(x)=o(x^\alpha)}\) et \({x^\alpha=o(e^{\gamma x})}\)</span></button></div>
+<div><div><b>Taylor-Young</b><small>\(f\) de classe \(\mathcal C^n\) sur \(I\), \({a\in I}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({f(a+h)=\sum\limits_{k=0}^n\dfrac{f^{(k)}(a)}{k!}h^k+o(h^n)}\)</span></button></div>
+<div><div><b>Exponentielle</b><small>En 0</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({e^x=1+x+\dfrac{x^2}2+\dots+\dfrac{x^n}{n!}+o(x^n)}\)</span></button></div>
+<div><div><b>Cosinus et sinus</b><small>En 0. Sans les signes « \(-\) » : \(\cosh\) et \(\sinh\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\begin{aligned}\cos x&amp;=1-\tfrac{x^2}2+\tfrac{x^4}{24}+o(x^5)\\[4pt]\sin x&amp;=x-\tfrac{x^3}6+\tfrac{x^5}{120}+o(x^6)\end{aligned}}\)</span></button></div>
+<div><div><b>Inverse et logarithme</b><small>En 0, puis les signes alternent</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\tfrac1{1+x}=1-x+x^2-x^3+o(x^3)}\)<br>\({\ln(1+x)=x-\tfrac{x^2}2+\tfrac{x^3}3+o(x^3)}\)</span></button></div>
+<div><div><b>Puissance</b><small>En 0, \({\alpha\in\mathbb R}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({(1+x)^\alpha=1+\alpha x+\dfrac{\alpha(\alpha-1)}2x^2+o(x^2)}\)</span></button></div>
+<div><div><b>Tangente et arctangente</b><small>En 0, à l’ordre 3</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\begin{aligned}\tan x&amp;=x+\tfrac{x^3}3+o(x^3)\\[4pt]\arctan x&amp;=x-\tfrac{x^3}3+o(x^3)\end{aligned}}\)</span></button></div>
+<div><div><b>Forme normalisée</b><small>\({a_0\ne0}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({f(a+h)=h^p\bigl(a_0+\dots+o(h^n)\bigr)}\)<br>\({f(a+h)\sim a_0h^p}\), même signe près de \(a\)</span></button></div>
+<div><div><b>Primitiver</b><small>\(f\) dérivable sur \(I\), DL\(_n(a)\) de \(f'\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>Chaque \(b_kh^k\) devient \(\dfrac{b_k}{k+1}h^{k+1}\). On ajoute \(f(a)\), on gagne un ordre.</span></button></div>
+<div><div><b>Tangente et position</b><small>\(f\) réelle, \({p\ge2}\), \({a_p\ne0}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({f(a+h)=a_0+a_1h+a_ph^p+o(h^p)}\)<br>Tangente \({y=a_0+a_1(x-a)}\), position : signe de \(a_ph^p\)</span></button></div>
+<div><div><b>Asymptote</b><small>En \(\pm\infty\), \({k\ge1}\), \({\gamma\ne0}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({f(x)=\alpha x+\beta+\gamma x^{-k}+o(x^{-k})}\)<br>Droite \({y=\alpha x+\beta}\), position : signe de \(\gamma x^{-k}\)</span></button></div>
+<div><div><b>Minimum local, ordre 2</b><small>\(f\) de classe \(\mathcal C^2\), \(a\) <b>intérieur</b> à \(I\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>Nécessaire : \({f'(a)=0}\), \({f''(a)\ge0}\)<br>Suffisant : \({f'(a)=0}\), \({f''(a)&gt;0}\)</span></button></div>
+</div>
+<p class="co-traps"><b>Les 3 pièges.</b> On n’ajoute pas des équivalents, on ajoute des DL. Avant de composer, on vérifie que ce qu’on remplace tend vers 0. Un DL à l’ordre 2 ne prouve pas que la fonction est deux fois dérivable.</p>
+</div>
+
+<div data-course-panel="easy">
+<h2>Exercices faciles</h2><p class="co-muted">Cherche d’abord seul. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>1. Comparer des suites</h3>
+<ol><li>Donne un équivalent simple de \({a_n=\dfrac{3n^2-n\ln n}{2n^5+1}}\), \({b_n=\sqrt{n+1}-\sqrt n}\) et \({c_n=\left(e^{1/n}-1\right)\tan\dfrac2n}\).</li><li>Range ces suites pour que chacune soit négligeable devant la suivante : \({n\ln n}\), \({e^{-n}}\), \({\sqrt n}\), \({(1{,}01)^n}\), \({\dfrac1{\ln n}}\), \({n^{-2}}\), \({\ln^5n}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Pour \(b_n\), mets \(\sqrt n\) en facteur, ou multiplie par la quantité conjuguée.</p></details>
+<details><summary>Correction</summary><ol><li>\({n\ln n=o(n^2)}\), donc le numérateur est équivalent à \(3n^2\). Le dénominateur est équivalent à \(2n^5\). Par quotient, \({a_n\sim\dfrac3{2n^3}}\).<br>\({b_n=\sqrt n\left(\sqrt{1+\dfrac1n}-1\right)}\). Or \({\dfrac1n\to0}\) et \({\sqrt{1+x}-1\sim\dfrac x2}\) en 0. Donc \({b_n\sim\sqrt n\times\dfrac1{2n}=\dfrac1{2\sqrt n}}\).<br>\({\dfrac1n\to0}\) et \({\dfrac2n\to0}\), donc \({e^{1/n}-1\sim\dfrac1n}\) et \({\tan\dfrac2n\sim\dfrac2n}\). Par produit, \({c_n\sim\dfrac2{n^2}}\).</li><li>D’abord les suites qui tendent vers 0 : \(e^{-n}\), puis \(n^{-2}\), puis \(\dfrac1{\ln n}\). Ensuite \(\ln^5n\), \(\sqrt n\), \(n\ln n\), et enfin \({(1{,}01)^n=e^{n\ln1{,}01}}\), avec \({\ln1{,}01&gt;0}\). Tout vient des croissances comparées.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>2. Quatre DL à la main</h3>
+<p>Calcule le développement limité :</p>
+<ol><li>de \({e^x\cos x}\) en 0, à l’ordre 3 ;</li><li>de \({\dfrac1{1+x+x^2}}\) en 0, à l’ordre 3 ;</li><li>de \({\ln(\cos x)}\) en 0, à l’ordre 4 ;</li><li>de \({\dfrac1x}\) en 2, à l’ordre 2.</li></ol></div>
+<div><details><summary>Indice</summary><p>Questions 2 et 3 : trouve un \(u\) qui tend vers 0. Question 4 : pose \({x=2+h}\) et mets 2 en facteur.</p></details>
+<details><summary>Correction</summary><ol><li>\({\left(1+x+\dfrac{x^2}2+\dfrac{x^3}6\right)\left(1-\dfrac{x^2}2\right)+o(x^3)}\). En \(x^2\) : \({\dfrac12-\dfrac12=0}\). En \(x^3\) : \({\dfrac16-\dfrac12=-\dfrac13}\).\[e^x\cos x=1+x-\frac{x^3}3+o(x^3)\]</li><li>\({u=x+x^2\to0}\), \({u^2=x^2+2x^3+o(x^3)}\), \({u^3=x^3+o(x^3)}\), et \({o(u^3)=o(x^3)}\) car \({u\sim x}\). On calcule \({1-u+u^2-u^3+o(x^3)}\). En \(x^2\) : \({-1+1=0}\). En \(x^3\) : \({2-1=1}\).\[\frac1{1+x+x^2}=1-x+x^3+o(x^3)\]</li><li>\({\cos x=1+u}\) avec \({u=-\dfrac{x^2}2+\dfrac{x^4}{24}+o(x^4)\to0}\) et \({u^2=\dfrac{x^4}4+o(x^4)}\). Comme \({u\sim-\dfrac{x^2}2}\), \({o(u^2)=o(x^4)}\). Donc \({\ln(1+u)=u-\dfrac{u^2}2+o(x^4)}\), et \({\dfrac1{24}-\dfrac18=-\dfrac1{12}}\).\[\ln(\cos x)=-\frac{x^2}2-\frac{x^4}{12}+o(x^4)\]</li><li>\({\dfrac1{2+h}=\dfrac12\times\dfrac1{1+h/2}}\), et \({\dfrac h2\to0}\) :\[\frac1{2+h}=\frac12-\frac h4+\frac{h^2}8+o(h^2)\]</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>3. Trois limites et un signe</h3>
+<ol><li>Trouve la limite en 0 de \({\dfrac{\sin x-x\cos x}{x(1-\cos x)}}\).</li><li>Trouve la limite de \({\left(\cos\dfrac1n\right)^{n^2}}\).</li><li>Trouve la limite en \(+\infty\) de \({x-x^2\ln\left(1+\dfrac1x\right)}\).</li><li>Donne un équivalent en 0 de \({\varphi(x)=e^x-\dfrac1{1-x}}\). Quel est le signe de \(\varphi\) près de 0 ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Question 1 : le dénominateur est équivalent à \(\dfrac{x^3}2\), donc il faut l’ordre 3 en haut. Question 2 : passe par l’exponentielle.</p></details>
+<details><summary>Correction</summary><ol><li>\({\sin x-x\cos x=x-\dfrac{x^3}6-x+\dfrac{x^3}2+o(x^3)}\), équivalent à \(\dfrac{x^3}3\). Le dénominateur est équivalent à \({x\times\dfrac{x^2}2}\). La limite est \(\dfrac23\).</li><li>Pour \({n\ge1}\), \({\cos\dfrac1n&gt;0}\), et la suite vaut \({\exp\left(n^2\ln\cos\dfrac1n\right)}\). Or \({\cos\dfrac1n-1\to0}\), donc \({\ln\cos\dfrac1n\sim\cos\dfrac1n-1\sim-\dfrac1{2n^2}}\). L’exposant tend vers \(-\dfrac12\). Comme \(\exp\) est continue, la limite est \(e^{-1/2}\).</li><li>\({\dfrac1x\to0}\), donc \({\ln\left(1+\dfrac1x\right)=\dfrac1x-\dfrac1{2x^2}+o\left(\dfrac1{x^2}\right)}\). Alors \({x-x^2\ln\left(1+\dfrac1x\right)=x-x+\dfrac12+o(1)}\). La limite est \(\dfrac12\).</li><li>\({e^x=1+x+\dfrac{x^2}2+o(x^2)}\) et \({\dfrac1{1-x}=1+x+x^2+o(x^2)}\). Donc \({\varphi(x)=-\dfrac{x^2}2+o(x^2)\sim-\dfrac{x^2}2}\). Deux fonctions équivalentes ont le même signe près du point : \({\varphi(x)&lt;0}\) pour \(x\) proche de 0, \({x\ne0}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>4. Prolonger, dériver, placer la tangente</h3>
+<p>Soit \({f(x)=\dfrac x{e^x-1}}\) pour \({x\ne0}\).</p>
+<ol><li>À quel ordre faut-il développer \(e^x\) pour avoir \(f\) à l’ordre 2 en 0 ?</li><li>Calcule le DL\(_2(0)\) de \(f\).</li><li>Montre que \(f\) se prolonge par continuité en 0, et que ce prolongement est dérivable en 0.</li><li>Donne la tangente au point d’abscisse 0, et la position de la courbe près de ce point.</li></ol></div>
+<div><details><summary>Indice</summary><p>Écris \({e^x-1=x(1+\cdots)}\). On perd un ordre en divisant par \(x\).</p></details>
+<details><summary>Correction</summary><ol><li>\({e^x-1}\) a \(x\) en facteur. Il faut l’ordre 3.</li><li>\({e^x-1=x(1+u)}\), avec \({u=\dfrac x2+\dfrac{x^2}6+o(x^2)\to0}\) et \({u^2=\dfrac{x^2}4+o(x^2)}\). Donc \({f(x)=\dfrac1{1+u}=1-u+u^2+o(x^2)}\) :\[f(x)=1-\frac x2+\frac{x^2}{12}+o(x^2)\]</li><li>\({f(x)\to1}\) : on pose \({f(0)=1}\). Le prolongement a un DL à l’ordre 1 en 0, avec \({a_0=f(0)}\). Il est donc dérivable en 0, et \({f'(0)=-\dfrac12}\).</li><li>La tangente est \({y=1-\dfrac x2}\). L’écart est \({f(x)-\left(1-\dfrac x2\right)\sim\dfrac{x^2}{12}&gt;0}\) : la courbe est au-dessus de sa tangente, près du point.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>5. Extremum et asymptote</h3>
+<p>Soit \({f(x)=x\,e^{2/x}}\) pour \({x\ne0}\).</p>
+<ol><li>Trouve le point critique de \(f\).</li><li>Avec la dérivée seconde, dis si c’est un minimum ou un maximum local.</li><li>Trouve l’asymptote à la courbe en \(+\infty\) et en \(-\infty\), et la position de la courbe.</li></ol></div>
+<div><details><summary>Indice</summary><p>Question 3 : \({\dfrac2x\to0}\), donc développe l’exponentielle à l’ordre 2.</p></details>
+<details><summary>Correction</summary><ol><li>\(f\) est \(\mathcal C^\infty\) sur \({]{-\infty},0[}\) et sur \({]0,+\infty[}\), et \({f'(x)=\left(1-\dfrac2x\right)e^{2/x}}\). Le seul point critique est \({x=2}\).</li><li>\({f''(x)=\left[\dfrac2{x^2}-\dfrac2{x^2}\left(1-\dfrac2x\right)\right]e^{2/x}=\dfrac4{x^3}\,e^{2/x}}\). \(f\) est \(\mathcal C^2\) sur l’intervalle \(]0,+\infty[\), 2 est intérieur, \({f'(2)=0}\) et \({f''(2)=\dfrac e2&gt;0}\). C’est un minimum local, de valeur \({f(2)=2e}\).</li><li>Quand \({x\to\pm\infty}\), \({e^{2/x}=1+\dfrac2x+\dfrac2{x^2}+o\left(\dfrac1{x^2}\right)}\). Donc\[f(x)=x+2+\frac2x+o\left(\frac1x\right)\]La droite \({y=x+2}\) est asymptote en \(+\infty\) et en \(-\infty\). L’écart est équivalent à \(\dfrac2x\) : la courbe est au-dessus en \(+\infty\) et au-dessous en \(-\infty\).</li></ol></details></div></article>
+</div>
+
+<div data-course-panel="advanced">
+<h2>Exercices avancés</h2><p class="co-muted">Les mêmes idées, avec plus d’étapes. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>6. Une réciproque, en 0 et à l’infini</h3>
+<p>Soit \({f(x)=x+\sinh x}\) sur \(\mathbb R\).</p>
+<ol><li>Montre que \(f\) est une bijection de \(\mathbb R\) sur \(\mathbb R\). On note \(g\) sa réciproque. Montre que \(g\) est impaire et de classe \(\mathcal C^\infty\).</li><li>Donne le DL\(_5(0)\) de \(f\), puis celui de \(g\).</li><li>Place la courbe de \(g\) par rapport à sa tangente en 0.</li><li>On pose \({x=g(y)}\). Montre que \({x\to+\infty}\) quand \({y\to+\infty}\), que \({y\sim\dfrac{e^x}2}\), puis que \({g(y)=\ln(2y)+o(1)}\).</li><li>Montre que, quand \({y\to+\infty}\),\[g(y)=\ln(2y)-\frac{\ln y}y+o\left(\frac{\ln y}y\right)\]</li></ol></div>
+<div><details><summary>Indice</summary><p>Question 2 : écris \({g(f(x))=x}\) et identifie. Question 5 : multiplie \({y=x+\sinh x}\) par 2 pour isoler \({e^x=2y-2x+e^{-x}}\).</p></details>
+<details><summary>Correction</summary><ol><li>\(f\) est \(\mathcal C^\infty\) et \({f'(x)=1+\cosh x\ge2}\). Elle est continue, strictement croissante, et tend vers \(\pm\infty\) en \(\pm\infty\) : c’est une bijection de \(\mathbb R\) sur \(\mathbb R\). \(f'\) ne s’annule pas, donc \(g\) est \(\mathcal C^\infty\). Enfin, \(f\) est impaire : \({f(-g(y))=-y}\), donc \({g(-y)=-g(y)}\).</li><li>\({f(x)=2x+\dfrac{x^3}6+\dfrac{x^5}{120}+o(x^5)}\). \(g\) est \(\mathcal C^\infty\) et impaire. D’après Taylor-Young, \({g(y)=ay+by^3+cy^5+o(y^5)}\).<br>Avec \({y=f(x)\sim2x}\) : \({y^3=8x^3+3\times4x^2\times\dfrac{x^3}6+o(x^5)}\), soit \({8x^3+2x^5+o(x^5)}\), et \({y^5=32x^5+o(x^5)}\). On remplace dans \({g(f(x))=x}\). Par unicité :<br>\({2a=1}\), \({\dfrac a6+8b=0}\), \({\dfrac a{120}+2b+32c=0}\).<br>Donc \({a=\dfrac12}\), \({b=-\dfrac1{96}}\), \({c=\dfrac1{1920}}\) :\[g(y)=\frac y2-\frac{y^3}{96}+\frac{y^5}{1920}+o(y^5)\]</li><li>La tangente est \({z=\dfrac y2}\). L’écart est équivalent à \(-\dfrac{y^3}{96}\). La courbe est au-dessus de sa tangente à gauche de 0, au-dessous à droite. Elle la traverse : 0 est un point d’inflexion.</li><li>\(g\) est une bijection strictement croissante de \(\mathbb R\) sur \(\mathbb R\), donc \({g(y)\to+\infty}\). En \(+\infty\), \({\sinh x=\dfrac{e^x}2-\dfrac{e^{-x}}2\sim\dfrac{e^x}2}\) et \({x=o(e^x)}\). Donc \({y=\dfrac{e^x}2+o(e^x)\sim\dfrac{e^x}2}\). Ainsi \({2y\,e^{-x}\to1}\). On prend le logarithme : \({\ln(2y)-x\to0}\).</li><li>\({y=x+\dfrac{e^x-e^{-x}}2}\) donne \({e^x=2y\left(1-\dfrac xy+\dfrac{e^{-x}}{2y}\right)}\). D’après la question 4, \({x=\ln(2y)+o(1)\sim\ln y}\), donc \({\dfrac xy\sim\dfrac{\ln y}y\to0}\). De plus, \({\dfrac{e^{-x}}{2y}=o\left(\dfrac1y\right)}\). Donc\[x=\ln(2y)+\ln(1+u)\]\[u=-\frac{\ln y}y+o\left(\frac{\ln y}y\right)\]Comme \({\ln(1+u)=u+o(u)}\) quand \({u\to0}\), on obtient la formule.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>7. L’équation \({x^n+x=1}\)</h3>
+<p>Pour \({n\ge2}\), on pose \({f_n(x)=x^n+x-1}\) sur \([0,1]\).</p>
+<ol><li>Montre que \(f_n\) s’annule en un seul point \(x_n\), et que \({0&lt;x_n&lt;1}\).</li><li>Trouve le signe de \(f_{n+1}(x_n)\). Déduis-en que \((x_n)\) est croissante, puis qu’elle tend vers 1.</li><li>On pose \({y_n=1-x_n}\) et \({z_n=-\ln y_n}\). Montre que \({ny_n\sim z_n}\).</li><li>Déduis-en que \({z_n\sim\ln n}\), puis que \({x_n=1-\dfrac{\ln n}n+o\left(\dfrac{\ln n}n\right)}\).</li><li>Montre que \({ny_n=z_n+o(1)}\) et que \({z_n=\ln n-\ln(\ln n)+o(1)}\). Déduis-en un développement de \(x_n\) avec un reste \(o\left(\dfrac1n\right)\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Question 3 : \({(1-y_n)^n=y_n}\), puis prends le logarithme. Question 4 : si deux suites équivalentes tendent vers \(+\infty\), leurs logarithmes sont équivalents.</p></details>
+<details><summary>Correction</summary><ol><li>\(f_n\) est continue sur \([0,1]\), et strictement croissante comme somme de \(x^n\) et de \({x-1}\). \({f_n(0)=-1&lt;0}\) et \({f_n(1)=1&gt;0}\). D’après le théorème des valeurs intermédiaires et la stricte monotonie, il y a un seul zéro, et il n’est ni 0 ni 1.</li><li>Comme \({x_n-1=-x_n^n}\), \({f_{n+1}(x_n)=x_n^{n+1}-x_n^n=x_n^n(x_n-1)&lt;0}\). Et \({f_{n+1}(x_{n+1})=0}\). Or \(f_{n+1}\) est strictement croissante, donc \({x_n&lt;x_{n+1}}\).<br>\((x_n)\) est croissante et majorée par 1, donc elle converge vers \({\ell\le1}\). Si \({\ell&lt;1}\), alors \({0\le x_n^n\le\ell^n\to0}\), donc \({x_n=1-x_n^n\to1}\) : contradiction. Donc \({\ell=1}\).</li><li>\({y_n\in{]0,1[}}\) et \({y_n\to0}\), donc \({z_n\to+\infty}\). L’équation s’écrit \({(1-y_n)^n=y_n}\), soit \({n\ln(1-y_n)=\ln y_n=-z_n}\). Or \({\ln(1-y_n)\sim-y_n}\), donc \({ny_n\sim z_n}\).</li><li>\({z_n\to+\infty}\), donc \({\ln(ny_n)\sim\ln z_n}\). Or \({\ln(ny_n)=\ln n-z_n}\). Et \({\ln z_n=o(z_n)}\) par croissances comparées. Donc \({\ln n-z_n=o(z_n)}\), c’est-à-dire \({z_n\sim\ln n}\).<br>Ainsi \({y_n\sim\dfrac{z_n}n\sim\dfrac{\ln n}n}\), ce qui donne le résultat.</li><li>\({\ln(1-y_n)=-y_n+O(y_n^2)}\), donc \({z_n=ny_n+O(ny_n^2)}\). Or \({ny_n^2\sim\dfrac{\ln^2n}n\to0}\). Donc \({ny_n=z_n+o(1)}\).<br>Ensuite, \({ny_n\sim z_n\sim\ln n}\), donc \({\dfrac{ny_n}{\ln n}\to1}\) et \({\ln(ny_n)=\ln(\ln n)+o(1)}\). Avec \({z_n=\ln n-\ln(ny_n)}\), on obtient \({z_n=\ln n-\ln(\ln n)+o(1)}\).<br>Donc \({y_n=\dfrac{\ln n-\ln(\ln n)}n+o\left(\dfrac1n\right)}\), et\[x_n=1-\frac{\ln n}n+\frac{\ln(\ln n)}n+o\left(\frac1n\right)\]</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>8. Une suite qui tend lentement vers 0</h3>
+<p>Soit \({u_0=1}\) et \({u_{n+1}=u_n\,e^{-u_n}}\). On pose \({H_n=\sum\limits_{k=1}^n\dfrac1k}\).</p>
+<ol><li>Montre que \({0&lt;u_n\le1}\) pour tout \(n\), et que \((u_n)\) décroît vers 0.</li><li>Soit \({\varphi(x)=\dfrac{e^x-1}x}\) pour \({x\ne0}\). Donne son DL\(_1(0)\). Montre que \({1\le\varphi(x)\le1+x}\) pour tout \({x\in{]0,1]}}\).</li><li>Exprime \({\dfrac1{u_{n+1}}-\dfrac1{u_n}}\) avec \(\varphi\). Déduis-en que, pour \({n\ge1}\), \({n+1\le\dfrac1{u_n}\le n+1+H_n}\).</li><li>Trouve un équivalent de \(u_n\).</li><li>On pose \({S_n=\sum\limits_{k=0}^{n}u_k}\). Exprime \(S_n\) avec \(u_{n+1}\), et déduis-en \({S_n=\ln n+o(1)}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Question 2 : étudie \({x\mapsto1+x+x^2-e^x}\) sur \([0,1]\). Question 5 : que vaut \({\ln u_{k+1}-\ln u_k}\) ?</p></details>
+<details><summary>Correction</summary><ol><li>\({u_0=1}\). Si \({0&lt;u_n\le1}\), alors \({0&lt;e^{-u_n}&lt;1}\), donc \({0&lt;u_{n+1}&lt;u_n\le1}\). Par récurrence, la suite est strictement décroissante, à valeurs dans \(]0,1]\). Elle converge vers un \({\ell\ge0}\). La fonction \({x\mapsto xe^{-x}}\) est continue, donc \({\ell=\ell e^{-\ell}}\), d’où \({\ell=0}\).</li><li>\({e^x-1=x+\dfrac{x^2}2+o(x^2)}\), donc \({\varphi(x)=1+\dfrac x2+o(x)}\).<br>Minoration : \({e^x\ge1+x}\), donc \({\varphi(x)\ge1}\) pour \({x&gt;0}\).<br>Majoration : soit \({\psi(x)=1+x+x^2-e^x}\) sur \([0,1]\). \({\psi'(x)=1+2x-e^x}\) et \({\psi''(x)=2-e^x}\). Donc \(\psi'\) croît sur \([0,\ln2]\), puis décroît sur \([\ln2,1]\). Or \({\psi'(0)=0}\) et \({\psi'(1)=3-e&gt;0}\), donc \({\psi'\ge0}\). Comme \({\psi(0)=0}\), \({\psi\ge0}\). Donc \({e^x-1\le x+x^2}\), et on divise par \({x&gt;0}\).</li><li>\({\dfrac1{u_{n+1}}-\dfrac1{u_n}=\dfrac{e^{u_n}-1}{u_n}=\varphi(u_n)}\). D’après la question 2, cet écart est entre 1 et \({1+u_n}\).<br>On additionne pour \(k\) de 0 à \({n-1}\), avec \({\dfrac1{u_0}=1}\) : \({\dfrac1{u_n}\ge n+1}\), donc \({u_k\le\dfrac1{k+1}}\) pour tout \(k\). Puis \({\dfrac1{u_n}\le n+1+\sum\limits_{k=0}^{n-1}u_k}\), et \({\sum\limits_{k=0}^{n-1}u_k\le\sum\limits_{k=0}^{n-1}\dfrac1{k+1}=H_n}\).</li><li>\({H_n\sim\ln n=o(n)}\). Les deux bornes sont équivalentes à \(n\), donc \({\dfrac1{u_n}\sim n}\) et \({u_n\sim\dfrac1n}\).</li><li>\({\ln u_{k+1}=\ln u_k-u_k}\), donc \({u_k=\ln u_k-\ln u_{k+1}}\). On additionne pour \(k\) de 0 à \(n\) : \({S_n=\ln u_0-\ln u_{n+1}=-\ln u_{n+1}}\). Or \({u_{n+1}\sim\dfrac1{n+1}\sim\dfrac1n}\), donc \({nu_{n+1}\to1}\) et \({\ln n+\ln u_{n+1}\to0}\). Ainsi \({S_n=\ln n+o(1)}\).</li></ol></details></div></article>
+</div>

@@ -1,0 +1,348 @@
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<!-- Intégration des fonctions continues sur un segment. PCSI, programme officiel de mathématiques, partie 3.5.
+     Texte, formules en LaTeX entre \( \) ou \[ \], figures en SVG. Le reste est fait par /course.js. -->
+<div data-course-panel="course">
+<p data-course-lead>Tu sais calculer une intégrale avec une primitive. Mais qu’est-ce qu’une intégrale ? C’est une aire, coincée entre des rectangles. On construit cette aire, puis on retrouve toutes les techniques de calcul, cette fois avec leurs preuves.</p>
+
+<section data-title="1. En escalier">
+<div>
+<h2>1. Les fonctions en escalier</h2>
+<p>Dans tout le chapitre, \({\mathbb K=\mathbb R}\) ou \(\mathbb C\), et \([a,b]\) est un segment avec \({a&lt;b}\).</p>
+<ul><li>Une <b>subdivision</b> de \([a,b]\) est une suite finie \({a=a_0&lt;a_1&lt;\dots&lt;a_n=b}\). Elle coupe le segment en \(n\) morceaux.</li><li>Son <b>pas</b> est la longueur du plus grand morceau : \({\max\limits_{1\le k\le n}(a_k-a_{k-1})}\).</li></ul>
+<p>\({\varphi:[a,b]\to\mathbb K}\) est <b>en escalier</b> s’il existe une subdivision telle que \(\varphi\) soit constante sur chaque intervalle <b>ouvert</b> \(]a_{k-1},a_k[\). On dit que cette subdivision est <b>adaptée</b> à \(\varphi\). Aux points \(a_k\), la valeur est libre.</p>
+<p>On note \(\mathcal E([a,b],\mathbb K)\) l’ensemble des fonctions en escalier et \(\mathcal C([a,b],\mathbb K)\) celui des fonctions continues.</p>
+<p>Ces deux ensembles sont des <b>espaces vectoriels</b> sur \(\mathbb K\). Ils sont aussi stables par <b>produit</b> et par <b>module</b> \({f\mapsto|f|}\). Pour deux fonctions en escalier, on réunit les points des deux subdivisions : les deux fonctions sont alors constantes sur les mêmes morceaux.</p>
+<h3>Leur intégrale</h3>
+<p>Si \(\varphi\) vaut \(c_k\) sur \(]a_{k-1},a_k[\), on additionne des aires de rectangles, comptées avec leur signe :</p>
+<div class="co-key">\[\int_{[a,b]}\varphi=\sum_{k=1}^n(a_k-a_{k-1})\,c_k\]</div>
+<p>On note aussi \({\int_a^b\varphi}\) ou \({\int_a^b\varphi(t)\,dt}\).</p>
+<details><summary>Pourquoi le résultat ne dépend pas de la subdivision</summary><p>Ajoute un point \(c\) dans \(]a_{k-1},a_k[\). Le terme \({(a_k-a_{k-1})c_k}\) devient \({(c-a_{k-1})c_k+(a_k-c)c_k}\) : c’est le même nombre. Donc ajouter des points ne change rien.</p><p>Deux subdivisions adaptées donnent alors le même résultat que leur réunion. Elles donnent donc le même résultat entre elles.</p></details>
+<div class="co-fig"><svg viewBox="0 0 420 220" style="max-width:480px" role="img" aria-label="Fonction en escalier : 2 sur ]0,1[, puis moins 1 sur ]1,3[, puis 1 sur ]3,4[. Les aires au-dessus de l’axe comptent en plus, celles en dessous en moins"><rect x="50" y="44" width="80" height="92" fill="var(--tone)" fill-opacity=".16"/><rect x="130" y="136" width="160" height="46" fill="#B8620E" fill-opacity=".16"/><rect x="290" y="90" width="80" height="46" fill="var(--tone)" fill-opacity=".16"/><path class="ax" d="M24 136H404M50 206V14"/><path class="ax" d="M-5 8L0 0L5 8" transform="translate(50 14) rotate(0)"/><path class="ax" d="M-5 8L0 0L5 8" transform="translate(404 136) rotate(90)"/><path class="dash" d="M130 44V182M290 182V90M370 90V136"/><path class="curve" d="M54 44H126"/><path class="curve" d="M134 182H286"/><path class="curve" d="M294 90H366"/><circle cx="50" cy="90" r="4.5" fill="#121E35"/><circle cx="130" cy="90" r="4.5" fill="#121E35"/><circle cx="290" cy="136" r="4.5" fill="#121E35"/><circle cx="370" cy="90" r="4.5" fill="#121E35"/><text class="sm" x="40.0" y="49.0" text-anchor="end">2</text><text class="sm" x="40.0" y="95.0" text-anchor="end">1</text><text class="sm" x="40.0" y="187.0" text-anchor="end">−1</text><text class="sm" x="140.0" y="154.0" text-anchor="middle">1</text><text class="sm" x="281.0" y="128.0" text-anchor="middle">3</text><text class="sm" x="380.0" y="154.0" text-anchor="middle">4</text><text class="sm" x="90.0" y="96.0" text-anchor="middle">+2</text><text class="sm" x="210.0" y="164.0" text-anchor="middle">−2</text><text class="sm" x="330.0" y="118.0" text-anchor="middle">+1</text><text class="it" x="392.0" y="126.0" font-size="18">t</text><text class="it vt" x="150.0" y="52.0" font-size="20">φ</text></svg></div>
+<p><b>Exemple.</b> Ici \({\int_0^4\varphi=1\times2+2\times(-1)+1\times1=1}\) et \({\int_0^4|\varphi|=2+2+1=5}\).</p>
+<p>Avec la formule de la somme, on vérifie quatre propriétés : <b>linéarité</b>, <b>additivité</b> (on coupe \([a,b]\) en un point), <b>positivité</b> (si \({\varphi\ge0}\), alors \({\int\varphi\ge0}\)) et <b>inégalité triangulaire</b> :</p>\[\left|\int_{[a,b]}\varphi\right|\le\int_{[a,b]}|\varphi|\]
+</div>
+<aside><div><b>À retenir</b>Changer \(\varphi\) en un nombre fini de points ne change pas son intégrale. Un point a une largeur nulle.</div><div><b class="is-trap">Piège</b>Une fonction en escalier prend un nombre <b>fini</b> de valeurs, sur un <b>segment</b>. La partie entière est en escalier sur \([0,5]\), mais on ne le dit pas sur \(\mathbb R\) entier.</div></aside>
+</section>
+
+<section data-title="2. L’approximation">
+<div>
+<h2>2. Approcher une fonction continue</h2>
+<p><b>Théorème.</b> Soit \({f:[a,b]\to\mathbb K}\) <b>continue</b> sur le <b>segment</b> \([a,b]\). Alors :</p>
+<div class="co-key">\[\forall\varepsilon&gt;0,\ \exists\varphi\in\mathcal E([a,b],\mathbb K),\]\[\forall t\in[a,b],\ |f(t)-\varphi(t)|\le\varepsilon\]</div>
+<p>En mots simples : un escalier peut suivre la courbe d’aussi près que tu veux, partout à la fois.</p>
+<p><b>Idée de la preuve.</b> On part de \(a\) et on construit l’escalier vers la droite. On regarde jusqu’où on peut aller. La borne supérieure dit : jusqu’à \(b\).</p>
+<details><summary>Voir la démonstration</summary><p>Soit \({\varepsilon&gt;0}\). On note \(\Gamma\) l’ensemble des \({c\in[a,b]}\) pour lesquels il existe \(\varphi\) en escalier sur \([a,c]\) avec \({|f-\varphi|\le\varepsilon}\) sur \([a,c]\).</p><p>\(\Gamma\) contient \(a\) (on prend \({\varphi(a)=f(a)}\)) et il est majoré par \(b\). Il a donc une borne supérieure \({\gamma\in[a,b]}\).</p><p><b>\(\gamma\) est dans \(\Gamma\).</b> Si \({\gamma=a}\), c’est vu. Sinon, \(f(t)\) tend vers \(f(\gamma)\) quand \(t\) tend vers \(\gamma\) par la gauche. Il existe donc \({\eta&gt;0}\), avec \({\gamma-\eta\ge a}\), tel que \({|f(t)-f(\gamma)|\le\varepsilon}\) sur \([\gamma-\eta,\gamma]\). Par définition de la borne supérieure, il existe \({c\in\Gamma}\) avec \({\gamma-\eta&lt;c\le\gamma}\). On garde l’escalier trouvé sur \([a,c]\), et on lui donne la valeur \(f(\gamma)\) sur \(]c,\gamma]\). Il convient sur \([a,\gamma]\).</p><p><b>\(\gamma\) est égal à \(b\).</b> Supposons \({\gamma&lt;b}\). Par la limite à droite en \(\gamma\), il existe \({\eta&gt;0}\), avec \({\gamma+\eta\le b}\), tel que \({|f(t)-f(\gamma)|\le\varepsilon}\) sur \([\gamma,\gamma+\eta]\). On prolonge l’escalier par la valeur \(f(\gamma)\) sur \(]\gamma,\gamma+\eta]\). Alors \({\gamma+\eta\in\Gamma}\), ce qui contredit la définition de \(\gamma\).</p><p>Donc \({b=\gamma\in\Gamma}\) : c’est le théorème.</p></details>
+<h3>Encadrer une fonction réelle</h3>
+<p>Si \({\mathbb K=\mathbb R}\), on prend un escalier \(\varphi_0\) à \(\frac\varepsilon2\) près. On pose \({\varphi=\varphi_0-\frac\varepsilon2}\) et \({\psi=\varphi_0+\frac\varepsilon2}\). Ces deux fonctions en escalier vérifient :</p>
+<div class="co-key">\[\varphi\le f\le\psi\qquad 0\le\psi-\varphi\le\varepsilon\]</div>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 292" role="img" aria-label="La courbe de f reste entre deux fonctions en escalier phi et psi, séparées partout de epsilon"><rect x="44.0" y="87.1" width="66.3" height="47.6" fill="#B8620E" fill-opacity=".12"/><rect x="110.3" y="67.9" width="191.0" height="47.6" fill="#B8620E" fill-opacity=".12"/><rect x="301.2" y="113.7" width="84.5" height="47.6" fill="#B8620E" fill-opacity=".12"/><rect x="385.7" y="124.3" width="165.2" height="47.6" fill="#B8620E" fill-opacity=".12"/><rect x="550.9" y="94.7" width="17.7" height="47.6" fill="#B8620E" fill-opacity=".12"/><path class="ax" d="M26 252H586M44 268V14"/><path class="ax" d="M-5 8L0 0L5 8" transform="translate(44 14) rotate(0)"/><path class="ax" d="M-5 8L0 0L5 8" transform="translate(586 252) rotate(90)"/><path class="w" style="stroke:#B8620E;stroke-width:2.6" d="M44.0 87.1H110.3"/><path class="w" d="M44.0 134.7H110.3"/><path class="w" style="stroke:#B8620E;stroke-width:2.6" d="M110.3 67.9H301.2"/><path class="w" d="M110.3 115.5H301.2"/><path class="w" style="stroke:#B8620E;stroke-width:2.6" d="M301.2 113.7H385.7"/><path class="w" d="M301.2 161.3H385.7"/><path class="w" style="stroke:#B8620E;stroke-width:2.6" d="M385.7 124.3H550.9"/><path class="w" d="M385.7 171.9H550.9"/><path class="w" style="stroke:#B8620E;stroke-width:2.6" d="M550.9 94.7H568.6"/><path class="w" d="M550.9 142.3H568.6"/><path class="dash" d="M110.3 252V134.7M301.2 252V161.3M385.7 252V171.9M550.9 252V171.9M568.6 252V142.3"/><path class="curve" d="M44.0 133.8L47.3 131.1L50.6 128.6L53.8 126.0L57.1 123.4L60.4 120.9L63.7 118.4L67.0 116.0L70.2 113.6L73.5 111.2L76.8 108.8L80.1 106.6L83.3 104.3L86.6 102.1L89.9 100.0L93.2 97.9L96.5 95.9L99.7 93.9L103.0 92.0L106.3 90.2L109.6 88.4L112.9 86.7L116.1 85.1L119.4 83.5L122.7 82.0L126.0 80.6L129.2 79.3L132.5 78.0L135.8 76.8L139.1 75.7L142.4 74.7L145.6 73.7L148.9 72.9L152.2 72.1L155.5 71.4L158.8 70.8L162.0 70.3L165.3 69.9L168.6 69.5L171.9 69.2L175.2 69.1L178.4 69.0L181.7 68.9L185.0 69.0L188.3 69.2L191.5 69.4L194.8 69.7L198.1 70.1L201.4 70.6L204.7 71.2L207.9 71.8L211.2 72.5L214.5 73.3L217.8 74.2L221.1 75.1L224.3 76.1L227.6 77.2L230.9 78.3L234.2 79.5L237.4 80.8L240.7 82.1L244.0 83.5L247.3 85.0L250.6 86.5L253.8 88.0L257.1 89.6L260.4 91.3L263.7 93.0L267.0 94.7L270.2 96.5L273.5 98.3L276.8 100.1L280.1 102.0L283.3 103.9L286.6 105.9L289.9 107.8L293.2 109.8L296.5 111.7L299.7 113.7L303.0 115.7L306.3 117.8L309.6 119.8L312.9 121.8L316.1 123.8L319.4 125.8L322.7 127.8L326.0 129.8L329.3 131.8L332.5 133.7L335.8 135.6L339.1 137.5L342.4 139.4L345.6 141.3L348.9 143.1L352.2 144.9L355.5 146.6L358.8 148.3L362.0 150.0L365.3 151.6L368.6 153.1L371.9 154.7L375.2 156.1L378.4 157.5L381.7 158.9L385.0 160.1L388.3 161.3L391.5 162.5L394.8 163.6L398.1 164.6L401.4 165.6L404.7 166.4L407.9 167.2L411.2 168.0L414.5 168.6L417.8 169.2L421.1 169.7L424.3 170.1L427.6 170.4L430.9 170.7L434.2 170.8L437.4 170.9L440.7 170.9L444.0 170.8L447.3 170.7L450.6 170.4L453.8 170.1L457.1 169.6L460.4 169.1L463.7 168.5L467.0 167.9L470.2 167.1L473.5 166.2L476.8 165.3L480.1 164.3L483.4 163.2L486.6 162.0L489.9 160.8L493.2 159.5L496.5 158.1L499.7 156.6L503.0 155.0L506.3 153.4L509.6 151.7L512.9 150.0L516.1 148.1L519.4 146.2L522.7 144.3L526.0 142.3L529.3 140.2L532.5 138.1L535.8 135.9L539.1 133.7L542.4 131.4L545.6 129.0L548.9 126.7L552.2 124.3L555.5 121.8L558.8 119.3L562.0 116.8L565.3 114.3L568.6 111.7"/><text class="it" x="196.0" y="56.0" font-size="20" style="fill:#B8620E">ψ</text><text class="it" x="196.0" y="144.0" font-size="20">φ</text><text class="it vt" x="578.0" y="122.0" font-size="20">f</text><path class="w" d="M451 128V168M447 133L451 127L455 133M447 163L451 169L455 163"/><text class="it" x="462.0" y="150.0" font-size="20">ε</text><text class="it" x="40.0" y="284.0" font-size="18">a</text><text class="it" x="562.0" y="284.0" font-size="18">b</text></svg></div>
+</div>
+<aside><div><b class="is-trap">Piège</b>Il faut un segment. Sur \(]0,1]\), la fonction \({t\mapsto\frac1t}\) est continue mais pas bornée. Aucun escalier ne reste près d’elle.</div><div><b>À retenir</b>La courbe est serrée entre un escalier dessous et un escalier dessus. Toute la définition de l’intégrale est dans ce dessin.</div><div><b>Hors programme</b>Certains livres passent par la « continuité uniforme ». Tu n’en as pas besoin.</div></aside>
+</section>
+
+<section data-title="3. L’intégrale">
+<div>
+<h2>3. L’intégrale d’une fonction continue</h2>
+<h3>Cas réel</h3>
+<p>Soit \({f\in\mathcal C([a,b],\mathbb R)}\). On compare toutes les aires d’escaliers <b>sous</b> \(f\) et toutes les aires d’escaliers <b>au-dessus</b> de \(f\). Par définition :</p>
+<div class="co-key">\[\int_{[a,b]}f=\sup\left\{\int_{[a,b]}\varphi\ ;\ \varphi\in\mathcal E([a,b],\mathbb R),\ \varphi\le f\right\}\]\[=\inf\left\{\int_{[a,b]}\psi\ ;\ \psi\in\mathcal E([a,b],\mathbb R),\ f\le\psi\right\}\]</div>
+<p>On note aussi \({\int_a^bf}\) ou \({\int_a^bf(t)\,dt}\).</p>
+<p><b>Preuve que les deux bornes existent et sont égales.</b></p>
+<ol><li>Il existe des escaliers sous \(f\) et au-dessus, d’après la partie 2.</li><li>Si \({\varphi\le f\le\psi}\), alors \({\int\varphi\le\int\psi}\). Donc le \(\sup\) et l’\(\inf\) existent, et \({\sup\le\inf}\).</li><li>Soit \({\varepsilon&gt;0}\). On choisit \(\varphi\) et \(\psi\) avec \({0\le\psi-\varphi\le\varepsilon}\). Alors \({0\le\inf-\sup\le\int\psi-\int\varphi\le\varepsilon(b-a)}\).</li><li>C’est vrai pour tout \({\varepsilon&gt;0}\), donc \({\sup=\inf}\).</li></ol>
+<div class="co-fig co-lab" data-lab="integEncadre">
+<div class="co-row"><label for="coIntegEncadre"><b>Change \(n\) :</b></label><output for="coIntegEncadre"></output></div>
+<div class="co-row"><input id="coIntegEncadre" type="range" min="0" max="11" step="1" value="3"></div>
+<div><svg data-plot="area" viewBox="0 0 420 300" role="img" aria-label="La courbe de t au carré, les rectangles dessous et les rectangles dessus"></svg><p>\({f(t)=t^2}\) : rectangles dessous (bleu), ce que ceux de dessus ajoutent (orange)</p></div>
+<div><svg data-plot="bounds" viewBox="0 0 300 300" role="img" aria-label="Les deux aires se rapprochent de un tiers quand n grandit"></svg><p>Les deux aires se rejoignent en \(\frac13\)</p></div>
+<div class="co-row is-picks"><button type="button" data-q="0">1</button><button type="button" data-q="3">4</button><button type="button" data-q="7">10</button><button type="button" data-q="11">50</button></div>
+</div>
+<p>Avec \(n\) morceaux égaux, \({f(t)=t^2}\) est croissante sur \([0,1]\). Les rectangles dessous et dessus donnent :</p>\[\frac{(n-1)(2n-1)}{6n^2}\le\int_0^1t^2\,dt\le\frac{(n+1)(2n+1)}{6n^2}\]
+<p>Les deux côtés tendent vers \(\frac13\). Donc \({\int_0^1t^2\,dt=\frac13}\), sans aucune primitive.</p>
+<h3>Cas complexe</h3>
+<p>Si \(f\) est à valeurs dans \(\mathbb C\), on intègre la partie réelle et la partie imaginaire :</p>
+<div class="co-key">\[\int_{[a,b]}f=\int_{[a,b]}\operatorname{Re}f+i\int_{[a,b]}\operatorname{Im}f\]</div>
+</div>
+<aside><div><b>Le sens du dessin</b>Dans le cas réel, \({\int_a^bf}\) est l’<b>aire algébrique</b> entre la courbe et l’axe : en plus au-dessus de l’axe, en moins en dessous.</div><div><b>Dans le calcul</b>On a utilisé \({\sum_{k=1}^nk^2=\dfrac{n(n+1)(2n+1)}6}\).</div></aside>
+</section>
+
+<section data-title="4. Les propriétés">
+<div>
+<h2>4. Les propriétés de l’intégrale</h2>
+<p>Ici \(f\) et \(g\) sont continues sur \([a,b]\), avec \({a&lt;b}\), et \(\lambda\), \(\mu\) sont dans \(\mathbb K\).</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Propriété</th><th>Condition</th><th>Énoncé</th></tr></thead><tbody>
+<tr><td><b>Linéarité</b></td><td></td><td>\(\displaystyle\int_a^b(\lambda f+\mu g)=\lambda\int_a^bf+\mu\int_a^bg\)</td></tr>
+<tr><td><b>Additivité</b></td><td>\({a&lt;c&lt;b}\)</td><td>\(\displaystyle\int_a^bf=\int_a^cf+\int_c^bf\)</td></tr>
+<tr><td><b>Positivité</b></td><td>\(f\) réelle, \({f\ge0}\)</td><td>\(\displaystyle\int_a^bf\ge0\)</td></tr>
+<tr><td><b>Croissance</b></td><td>\(f\), \(g\) réelles, \({f\le g}\)</td><td>\(\displaystyle\int_a^bf\le\int_a^bg\)</td></tr>
+<tr><td><b>Inégalité triangulaire</b></td><td></td><td>\(\displaystyle\left|\int_a^bf\right|\le\int_a^b|f|\)</td></tr>
+</tbody></table></div>
+<p>On les prouve d’abord pour les escaliers, puis on approche. En effet, si \({|f-\varphi|\le\varepsilon}\) sur \([a,b]\), les deux intégrales sont proches à \({2\varepsilon(b-a)}\) près au plus. La dernière ligne donne une majoration très utile :</p>
+<div class="co-key">\[\left|\int_a^bf\right|\le(b-a)\,\sup_{[a,b]}|f|\]</div>
+<details><summary>Voir l’inégalité triangulaire</summary><p><b>Cas réel.</b> \({-|f|\le f\le|f|}\). Par croissance, \({-\int|f|\le\int f\le\int|f|}\).</p><p><b>Cas complexe.</b> On écrit \({\int f=re^{i\theta}}\), avec \({r=\left|\int f\right|}\). Alors \({r=\int e^{-i\theta}f}\). Ce nombre est réel, donc \({r=\int\operatorname{Re}(e^{-i\theta}f)}\). Or \({\operatorname{Re}(e^{-i\theta}f)\le|f|}\). Donc \({r\le\int|f|}\).</p></details>
+<h3>Quand l’intégrale est nulle</h3>
+<p>Si \(f\) est réelle, <b>continue</b> et <b>de signe constant</b> sur \([a,b]\) (\({a&lt;b}\)) :</p>
+<div class="co-key">\[\int_a^bf=0\iff f=0\text{ sur }[a,b]\]</div>
+<details><summary>Voir la démonstration</summary><p>Un sens est évident. Pour l’autre, on suppose \({f\ge0}\) (sinon on prend \(-f\)) et \(f\) non nulle. Il existe \({c\in[a,b]}\) avec \({f(c)&gt;0}\).</p><p>Par continuité, il existe un segment \({[\alpha,\beta]\subset[a,b]}\), avec \({\alpha&lt;\beta}\), où \({f\ge\frac{f(c)}2}\). Alors \({\int_a^bf\ge\int_\alpha^\beta f\ge(\beta-\alpha)\frac{f(c)}2&gt;0}\).</p></details>
+<h3>Les bornes dans n’importe quel ordre</h3>
+<p>On pose \({\int_a^bf=-\int_b^af}\) si \({b&lt;a}\), et \({\int_a^af=0}\). Pour \(f\) continue sur un intervalle \(I\), la <b>relation de Chasles</b> est vraie pour tous \(a\), \(b\), \(c\) de \(I\) :</p>
+<div class="co-key">\[\int_a^bf=\int_a^cf+\int_c^bf\]</div>
+<p>La linéarité reste vraie aussi. L’inégalité triangulaire devient \({\left|\int_a^bf\right|\le\left|\int_a^b|f|\right|}\).</p>
+<h3>La valeur moyenne</h3>
+<p>La <b>valeur moyenne</b> de \(f\) (en escalier ou continue) sur \([a,b]\) est :</p>
+<div class="co-key">\[\mu=\frac1{b-a}\int_a^bf(t)\,dt\]</div>
+<div class="co-fig"><svg viewBox="0 0 420 214" style="max-width:480px" role="img" aria-label="L’aire sous une arche de sinus est égale à l’aire du rectangle de hauteur 2 sur pi"><path fill="var(--tone)" fill-opacity=".14" d="M50.0 176.0L52.8 172.3L55.7 168.7L58.5 165.0L61.3 161.4L64.1 157.7L67.0 154.1L69.8 150.5L72.6 146.9L75.4 143.3L78.3 139.8L81.1 136.2L83.9 132.7L86.8 129.3L89.6 125.8L92.4 122.4L95.2 119.1L98.1 115.7L100.9 112.4L103.7 109.2L106.5 106.0L109.4 102.9L112.2 99.8L115.0 96.7L117.9 93.7L120.7 90.8L123.5 87.9L126.3 85.1L129.2 82.3L132.0 79.6L134.8 77.0L137.7 74.4L140.5 72.0L143.3 69.5L146.1 67.2L149.0 64.9L151.8 62.7L154.6 60.6L157.4 58.6L160.3 56.6L163.1 54.8L165.9 53.0L168.8 51.3L171.6 49.6L174.4 48.1L177.2 46.7L180.1 45.3L182.9 44.0L185.7 42.9L188.5 41.8L191.4 40.8L194.2 39.9L197.0 39.1L199.9 38.3L202.7 37.7L205.5 37.2L208.3 36.8L211.2 36.4L214.0 36.2L216.8 36.0L219.6 36.0L222.5 36.0L225.3 36.2L228.1 36.4L231.0 36.8L233.8 37.2L236.6 37.7L239.4 38.3L242.3 39.1L245.1 39.9L247.9 40.8L250.7 41.8L253.6 42.9L256.4 44.0L259.2 45.3L262.1 46.7L264.9 48.1L267.7 49.6L270.5 51.3L273.4 53.0L276.2 54.8L279.0 56.6L281.8 58.6L284.7 60.6L287.5 62.7L290.3 64.9L293.2 67.2L296.0 69.5L298.8 72.0L301.6 74.4L304.5 77.0L307.3 79.6L310.1 82.3L313.0 85.1L315.8 87.9L318.6 90.8L321.4 93.7L324.3 96.7L327.1 99.8L329.9 102.9L332.7 106.0L335.6 109.2L338.4 112.4L341.2 115.7L344.1 119.1L346.9 122.4L349.7 125.8L352.5 129.3L355.4 132.7L358.2 136.2L361.0 139.8L363.8 143.3L366.7 146.9L369.5 150.5L372.3 154.1L375.2 157.7L378.0 161.4L380.8 165.0L383.6 168.7L386.5 172.3L389.3 176.0Z"/><rect x="50" y="86.9" width="339.3" height="89.1" fill="#B8620E" fill-opacity=".12" stroke="#B8620E" stroke-width="2.4"/><path class="ax" d="M26 176H408M50 196V16"/><path class="ax" d="M-5 8L0 0L5 8" transform="translate(50 16) rotate(0)"/><path class="ax" d="M-5 8L0 0L5 8" transform="translate(408 176) rotate(90)"/><path class="curve" d="M50.0 176.0L52.8 172.3L55.7 168.7L58.5 165.0L61.3 161.4L64.1 157.7L67.0 154.1L69.8 150.5L72.6 146.9L75.4 143.3L78.3 139.8L81.1 136.2L83.9 132.7L86.8 129.3L89.6 125.8L92.4 122.4L95.2 119.1L98.1 115.7L100.9 112.4L103.7 109.2L106.5 106.0L109.4 102.9L112.2 99.8L115.0 96.7L117.9 93.7L120.7 90.8L123.5 87.9L126.3 85.1L129.2 82.3L132.0 79.6L134.8 77.0L137.7 74.4L140.5 72.0L143.3 69.5L146.1 67.2L149.0 64.9L151.8 62.7L154.6 60.6L157.4 58.6L160.3 56.6L163.1 54.8L165.9 53.0L168.8 51.3L171.6 49.6L174.4 48.1L177.2 46.7L180.1 45.3L182.9 44.0L185.7 42.9L188.5 41.8L191.4 40.8L194.2 39.9L197.0 39.1L199.9 38.3L202.7 37.7L205.5 37.2L208.3 36.8L211.2 36.4L214.0 36.2L216.8 36.0L219.6 36.0L222.5 36.0L225.3 36.2L228.1 36.4L231.0 36.8L233.8 37.2L236.6 37.7L239.4 38.3L242.3 39.1L245.1 39.9L247.9 40.8L250.7 41.8L253.6 42.9L256.4 44.0L259.2 45.3L262.1 46.7L264.9 48.1L267.7 49.6L270.5 51.3L273.4 53.0L276.2 54.8L279.0 56.6L281.8 58.6L284.7 60.6L287.5 62.7L290.3 64.9L293.2 67.2L296.0 69.5L298.8 72.0L301.6 74.4L304.5 77.0L307.3 79.6L310.1 82.3L313.0 85.1L315.8 87.9L318.6 90.8L321.4 93.7L324.3 96.7L327.1 99.8L329.9 102.9L332.7 106.0L335.6 109.2L338.4 112.4L341.2 115.7L344.1 119.1L346.9 122.4L349.7 125.8L352.5 129.3L355.4 132.7L358.2 136.2L361.0 139.8L363.8 143.3L366.7 146.9L369.5 150.5L372.3 154.1L375.2 157.7L378.0 161.4L380.8 165.0L383.6 168.7L386.5 172.3L389.3 176.0"/><circle cx="124.5" cy="86.9" r="4.5" fill="#121E35"/><circle cx="314.8" cy="86.9" r="4.5" fill="#121E35"/><text class="it" text-anchor="end" x="42.0" y="92.9" font-size="20">μ</text><text class="it" x="384.3" y="198.0" font-size="19">π</text><text class="sm" x="38.0" y="196.0" text-anchor="middle">0</text><text class="sm" x="219.6" y="130.0" text-anchor="middle">même aire</text><text class="it vt" x="292.0" y="46.0" font-size="18"><tspan font-style="normal" font-family="KaTeX_Main">sin </tspan>t</text></svg></div>
+<p>C’est la hauteur du rectangle qui a la même aire. <b>Exemple :</b> pour \(\sin\) sur \([0,\pi]\), \({\mu=\frac2\pi\approx0{,}64}\).</p>
+<p>Si \(f\) est réelle et continue, sa valeur moyenne est atteinte : il existe \({c\in[a,b]}\) tel que \({f(c)=\mu}\). En effet, \({\min f\le\mu\le\max f}\), et on utilise les valeurs intermédiaires.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Les deux hypothèses comptent. \({\int_{-\pi}^\pi\sin=0}\) : le signe change. Un escalier nul partout sauf en un point a une intégrale nulle : il n’est pas continu.</div><div><b class="is-trap">Piège</b>Positivité, croissance : vérifie \({a\le b}\). Si les bornes sont à l’envers, les inégalités se retournent.</div><div><b>Le contrôle</b>La valeur moyenne est toujours entre le minimum et le maximum. Tu détectes vite une erreur de calcul.</div></aside>
+</section>
+
+<section data-title="5. Sommes de Riemann">
+<div>
+<h2>5. Les sommes de Riemann</h2>
+<p>On coupe \([a,b]\) en \(n\) morceaux égaux et on additionne \(n\) rectangles.</p>
+<p><b>Théorème.</b> Si \({f\in\mathcal C([a,b],\mathbb K)}\), alors :</p>
+<div class="co-key">\[\frac{b-a}n\sum_{k=0}^{n-1}f\left(a+k\,\frac{b-a}n\right)\xrightarrow[n\to+\infty]{}\int_a^bf(t)\,dt\]</div>
+<p>On l’admet pour \(f\) seulement continue. On le prouve pour \(f\) de classe \(\mathcal C^1\), avec en plus une vitesse :</p>
+<details open><summary>Voir la démonstration pour \(f\) de classe \(\mathcal C^1\)</summary><p>On pose \({h=\frac{b-a}n}\), \({t_k=a+kh}\) et \({M=\sup\limits_{[a,b]}|f'|}\). Ce nombre existe, car \(f'\) est continue sur un segment.</p><p>Sur \([t_k,t_{k+1}]\), l’inégalité des accroissements finis (chapitre sur la dérivation) donne \({|f(t)-f(t_k)|\le M(t-t_k)}\). Donc :</p>\[\left|\int_{t_k}^{t_{k+1}}f(t)\,dt-h\,f(t_k)\right|\]\[\le\int_{t_k}^{t_{k+1}}M(t-t_k)\,dt=\frac{Mh^2}2\]<p>On additionne les \(n\) morceaux. L’erreur totale est au plus \({\dfrac{nMh^2}2=\dfrac{M(b-a)^2}{2n}}\), qui tend vers 0.</p></details>
+<p>On peut aussi faire aller \(k\) de \(1\) à \(n\) : la limite est la même. La différence vaut \({\frac{b-a}n(f(b)-f(a))}\) et tend vers 0.</p>
+<h3>S’en servir pour une limite</h3>
+<p>Sur \([0,1]\), la forme à reconnaître est \({\dfrac1n\sum f\left(\dfrac kn\right)}\).</p>
+<p><b>Exemple.</b> \({S_n=\sum\limits_{k=1}^n\dfrac1{n+k}}\). On met \(n\) en facteur en bas :</p>\[S_n=\frac1n\sum_{k=1}^n\frac1{1+\frac kn}\longrightarrow\int_0^1\frac{dt}{1+t}=\ln2\]
+</div>
+<aside><div><b>Le réflexe</b>Une somme de \(n\) termes et une limite ? Force un \(\frac1n\) devant, puis fais apparaître \(\frac kn\) partout.</div><div><b class="is-trap">Piège</b>Écris que \(f\) est <b>continue</b> sur le segment. Sans cette phrase, ta limite n’est pas justifiée.</div></aside>
+</section>
+
+<section data-title="6. Le théorème central">
+<div>
+<h2>6. Le théorème fondamental</h2>
+<p>\(I\) est un <b>intervalle</b>, \({f:I\to\mathbb K}\) est <b>continue</b> et \({a\in I}\).</p>
+<p><b>Théorème.</b> La fonction \({F:x\mapsto\int_a^xf(t)\,dt}\) est dérivable sur \(I\) et :</p>
+<div class="co-key">\[\forall x\in I,\ F'(x)=f(x)\]</div>
+<p><b>Preuve.</b> Soit \({x_0\in I}\) et \({\varepsilon&gt;0}\). Par continuité, il existe \({\eta&gt;0}\) tel que \({|f(t)-f(x_0)|\le\varepsilon}\) pour tout \({t\in I}\) avec \({|t-x_0|\le\eta}\). Prenons \({x\in I}\), \({x\ne x_0}\), \({|x-x_0|\le\eta}\). Par Chasles :</p>\[\frac{F(x)-F(x_0)}{x-x_0}-f(x_0)\]\[=\frac1{x-x_0}\int_{x_0}^x\bigl(f(t)-f(x_0)\bigr)\,dt\]
+<p>Le module du membre de droite est au plus \({\dfrac{\varepsilon|x-x_0|}{|x-x_0|}=\varepsilon}\). Donc le taux d’accroissement tend vers \(f(x_0)\).</p>
+<h3>Les conséquences</h3>
+<ul><li><b>Toute fonction continue sur un intervalle possède une primitive.</b> On l’avait admis, c’est maintenant prouvé.</li><li>\(F\) est <b>l’unique</b> primitive de \(f\) sur \(I\) qui s’annule en \(a\).</li><li>Pour <b>toute</b> primitive \(G\) de \(f\) sur \(I\) :</li></ul>
+<div class="co-key">\[\forall x\in I,\ G(x)=G(a)+\int_a^xf(t)\,dt\]</div>
+<p>En effet, \({G-F}\) a une dérivée nulle sur l’intervalle \(I\). Elle est constante, égale à \(G(a)\). On retrouve \({\int_a^bf=G(b)-G(a)}\).</p>
+<h3>Des bornes qui bougent</h3>
+<p>Soit \(u\) et \(v\) dérivables sur un intervalle \(J\), à valeurs dans \(I\). On écrit \({\int_{u(x)}^{v(x)}f=F(v(x))-F(u(x))}\), puis on dérive :</p>\[\frac d{dx}\int_{u(x)}^{v(x)}f(t)\,dt=v'(x)f(v(x))-u'(x)f(u(x))\]
+<h3>L’inégalité des accroissements finis</h3>
+<p>Si \(f\) est de classe \(\mathcal C^1\) sur \([a,b]\), alors \({f(b)-f(a)=\int_a^bf'}\). On majore cette intégrale :</p>
+<div class="co-key">\[\left|\int_a^bf'\right|=|f(b)-f(a)|\le(b-a)\,\sup_{[a,b]}|f'|\]</div>
+<p>Elle est vraie aussi pour \(f\) à valeurs complexes. <b>Exemple :</b> pour tous réels \({x&lt;y}\), \({|e^{iy}-e^{ix}|\le y-x}\), car \({|ie^{it}|=1}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Dans l’inégalité, c’est \(f'\) qui est sous l’intégrale. Avec \(f\), ce serait faux : prends \({f=1}\), l’intégrale vaut \({b-a}\) mais \({f'=0}\).</div><div><b class="is-trap">Piège</b>L’<b>égalité</b> \({f(b)-f(a)=(b-a)f'(c)}\) est fausse en complexe : \({e^{2i\pi}-e^{0}=0}\), mais \(ie^{it}\) ne s’annule jamais. L’inégalité, elle, reste vraie.</div><div><b>Au concours</b>Pour étudier \({x\mapsto\int_{u(x)}^{v(x)}f}\), passe par une primitive \(F\). Ne cherche pas à la calculer.</div></aside>
+</section>
+
+<section data-title="7. Parties et Taylor">
+<div>
+<h2>7. Par parties, puis Taylor</h2>
+<p>Soit \(u\) et \(v\) de classe \(\mathcal C^1\) sur \([a,b]\). On intègre \({(uv)'=u'v+uv'}\) :</p>
+<div class="co-key">\[\int_a^bu'v=\bigl[uv\bigr]_a^b-\int_a^buv'\]</div>
+<p><b>Exemple.</b> Dans \({\int_0^1\arctan t\,dt}\), on intègre \(1\) et on dérive \(\arctan\) :</p>\[\bigl[t\arctan t\bigr]_0^1-\int_0^1\frac t{1+t^2}\,dt=\frac\pi4-\frac{\ln2}2\]
+<h3>Taylor avec reste intégral</h3>
+<p>Soit \({n\in\mathbb N}\), \(f\) de classe \(\mathcal C^{n+1}\) sur un intervalle \(I\) et \({a\in I}\). Pour tout \({x\in I}\) :</p>
+<div class="co-key">\[f(x)=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k\]\[+\int_a^x\frac{(x-t)^n}{n!}f^{(n+1)}(t)\,dt\]</div>
+<details><summary>Voir la démonstration</summary><p>Par récurrence sur \(n\). Pour \({n=0}\), c’est \({f(x)=f(a)+\int_a^xf'}\).</p><p>Supposons la formule vraie au rang \(n\), et \(f\) de classe \(\mathcal C^{n+2}\). On intègre le reste par parties : on intègre \({t\mapsto\frac{(x-t)^n}{n!}}\) en \({-\frac{(x-t)^{n+1}}{(n+1)!}}\), et on dérive \(f^{(n+1)}\), de classe \(\mathcal C^1\). Le reste devient :</p>\[\frac{(x-a)^{n+1}}{(n+1)!}f^{(n+1)}(a)\]\[+\int_a^x\frac{(x-t)^{n+1}}{(n+1)!}f^{(n+2)}(t)\,dt\]<p>C’est la formule au rang \({n+1}\).</p></details>
+<h3>L’inégalité de Taylor-Lagrange</h3>
+<p>Mêmes hypothèses. On majore le reste. Si \({|f^{(n+1)}|\le M}\) entre \(a\) et \(x\), alors :</p>
+<div class="co-key">\[\left|f(x)-\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k\right|\le M\,\frac{|x-a|^{n+1}}{(n+1)!}\]</div>
+<p><b>Exemple.</b> Avec \({f=\exp}\), \({a=0}\), \({x=1}\) et \({M=e\le3}\) :</p>\[\left|e-\sum_{k=0}^6\frac1{k!}\right|\le\frac3{7!}&lt;6\times10^{-4}\]
+<h3>Local ou global ?</h3>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Formule</th><th>Nature</th><th>Hypothèse</th><th>Elle sert à</th></tr></thead><tbody>
+<tr><td><b>Taylor-Young</b></td><td>locale : quand \({x\to a}\)</td><td>\(f\) de classe \(\mathcal C^n\)</td><td>une limite, un équivalent</td></tr>
+<tr><td><b>Reste intégral</b></td><td>globale : \(x\) fixé dans \(I\)</td><td>\(f\) de classe \(\mathcal C^{n+1}\)</td><td>une égalité exacte, un signe</td></tr>
+<tr><td><b>Taylor-Lagrange</b></td><td>globale : \(x\) fixé dans \(I\)</td><td>\(f\) de classe \(\mathcal C^{n+1}\)</td><td>une erreur chiffrée</td></tr>
+</tbody></table></div>
+</div>
+<aside><div><b class="is-trap">Piège</b>Taylor-Young ne dit rien pour \({x=1}\) si \({a=0}\) : un \({o(x^n)}\) n’est pas une erreur chiffrée.</div><div><b>Exemple express</b>\({\left|\cos x-1+\dfrac{x^2}2\right|\le\dfrac{x^4}{24}}\) pour tout réel \(x\). On écrit l’inégalité avec \({n=3}\), car \({\cos^{(3)}(0)=0}\).</div><div><b>Au concours</b>Écris « \(u\) et \(v\) sont de classe \(\mathcal C^1\) » avant chaque intégration par parties.</div></aside>
+</section>
+
+<section data-title="8. Changer de variable">
+<div>
+<h2>8. Le changement de variable</h2>
+<p>Soit \({\varphi:I\to\mathbb R}\) de classe \(\mathcal C^1\) sur l’intervalle \(I\), et \(f\) <b>continue sur \(\varphi(I)\)</b>. Pour tous \(a\), \(b\) dans \(I\) :</p>
+<div class="co-key">\[\int_{\varphi(a)}^{\varphi(b)}f(x)\,dx=\int_a^bf\bigl(\varphi(t)\bigr)\varphi'(t)\,dt\]</div>
+<p><b>Preuve.</b> \(\varphi(I)\) est un intervalle, donc \(f\) y a une primitive \(F\) (partie 6). La dérivée de \(F\circ\varphi\) est \({(f\circ\varphi)\,\varphi'}\), qui est continue. Les deux membres valent \({F(\varphi(b))-F(\varphi(a))}\).</p>
+<p><b>Exemple.</b> \({A=\int_0^1\dfrac{dt}{1+e^t}}\). On pose \({x=e^t}\), de classe \(\mathcal C^1\), donc \({dx=e^t\,dt=x\,dt}\) :</p>\[A=\int_1^e\frac{dx}{x(1+x)}=\left[\ln\frac x{1+x}\right]_1^e=\ln\frac{2e}{1+e}\]
+<h3>Symétries et période</h3>
+<p>Soit \({a&gt;0}\) et \(f\) continue sur \([-a,a]\). Le changement \({x=-t}\) donne \({\int_{-a}^0f(x)\,dx=\int_0^af(-t)\,dt}\). Donc :</p>
+<div class="co-key">\[f\text{ paire :}\ \int_{-a}^af=2\int_0^af\]\[f\text{ impaire :}\ \int_{-a}^af=0\]</div>
+<p>Soit \(f\) continue sur \(\mathbb R\), de période \({T&gt;0}\). Alors, pour tout réel \(x\) :</p>
+<div class="co-key">\[\int_x^{x+T}f(t)\,dt=\int_0^Tf(t)\,dt\]</div>
+<p>Pourquoi ? La dérivée du membre de gauche est \({f(x+T)-f(x)=0}\). Il est donc constant sur \(\mathbb R\), et on prend \({x=0}\).</p>
+<p><b>Exemple.</b> \({\int_5^{5+2\pi}\cos^2t\,dt=\int_{-\pi}^\pi\cos^2t\,dt=2\int_0^\pi\frac{1+\cos2t}2\,dt=\pi}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Trois choses changent : la fonction, le \(dx\) et les <b>bornes</b>.</div><div><b>À noter</b>\(\varphi\) n’a pas besoin d’être bijective dans cette formule. Mais \(f\) doit être continue sur <b>tout</b> \(\varphi(I)\).</div></aside>
+</section>
+
+<section data-title="9. Fractions">
+<div>
+<h2>9. Primitives des fractions rationnelles</h2>
+<p>C’est la seule famille avec une méthode complète. On travaille sur un intervalle <b>sans pôle</b>.</p>
+<ol><li><b>Diviser</b> le numérateur par le dénominateur si son degré est supérieur ou égal.</li><li><b>Factoriser</b> le dénominateur dans \(\mathbb R[X]\).</li><li><b>Décomposer</b> en éléments simples.</li><li><b>Intégrer</b> chaque morceau.</li></ol>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Élément simple</th><th>Une primitive</th></tr></thead><tbody>
+<tr><td>\(\dfrac1{x-r}\)</td><td>\(\ln|x-r|\)</td></tr>
+<tr><td>\(\dfrac1{(x-r)^m}\), \({m\ge2}\)</td><td>\(-\dfrac1{(m-1)(x-r)^{m-1}}\)</td></tr>
+<tr><td>\(\dfrac{\alpha x+\beta}{x^2+px+q}\), \({\Delta&lt;0}\)</td><td>on fait apparaître \({2x+p}\) : un \(\ln\), plus un \(\arctan\)</td></tr>
+</tbody></table></div>
+<p><b>Exemple 1.</b> Sur \(]2,+\infty[\). On divise, puis on décompose :</p>\[\frac{x^3}{x^2-3x+2}=x+3+\frac{7x-6}{(x-1)(x-2)}\]\[\frac{7x-6}{(x-1)(x-2)}=-\frac1{x-1}+\frac8{x-2}\]
+<p>Une primitive est \({\dfrac{x^2}2+3x-\ln(x-1)+8\ln(x-2)}\).</p>
+<p><b>Exemple 2.</b> Sur \(\mathbb R\), avec \({x^2+2x+5=(x+1)^2+4}\) :</p>\[\frac{x+3}{x^2+2x+5}=\frac12\cdot\frac{2x+2}{x^2+2x+5}+\frac2{(x+1)^2+4}\]
+<p>Une primitive est \({\frac12\ln(x^2+2x+5)+\arctan\dfrac{x+1}2}\).</p>
+</div>
+<aside><div><b>Le réflexe</b>Pour trouver \(\alpha\) dans \(\frac{\alpha}{x-r}\) (pôle simple) : multiplie par \({x-r}\), puis remplace \(x\) par \(r\).</div><div><b class="is-trap">Piège</b>\({\int_0^3\frac{dx}{x-2}}\) n’a pas de sens ici : le pôle 2 est dans le segment. Regarde toujours les pôles avant de calculer.</div></aside>
+</section>
+
+<section data-title="10. Sinus et cosinus">
+<div>
+<h2>10. Intégrer des sinus et des cosinus</h2>
+<h3>Les polynômes : linéariser</h3>
+<p>Pour \({\cos^px\,\sin^qx}\), on utilise les formules d’Euler. On obtient une somme de \(\cos(kx)\) et de \(\sin(kx)\).</p>\[\sin^4x=\left(\frac{e^{ix}-e^{-ix}}{2i}\right)^4=\frac{\cos4x-4\cos2x+3}8\]
+<p>Donc \({\int_0^\pi\sin^4x\,dx=\frac{3\pi}8}\). Si une puissance est <b>impaire</b>, il y a plus rapide : \({\cos^3x=(1-\sin^2x)\cos x}\) a pour primitive \({\sin x-\frac{\sin^3x}3}\).</p>
+<h3>Les fractions : poser \({t=\tan\frac\theta2}\)</h3>
+<p>Chaque point \(e^{i\theta}\) du cercle \(\mathbb U\), sauf \(-1\), s’écrit d’une seule façon avec un réel \(t\). C’est le <b>paramétrage rationnel de \({\mathbb U\setminus\{-1\}}\)</b> :</p>
+<div class="co-key">\[e^{i\theta}=\frac{1+it}{1-it}\qquad t=\tan\frac\theta2\]\[\cos\theta=\frac{1-t^2}{1+t^2}\qquad\sin\theta=\frac{2t}{1+t^2}\qquad d\theta=\frac{2\,dt}{1+t^2}\]</div>
+<div class="co-fig"><svg viewBox="0 0 380 290" style="max-width:420px" role="img" aria-label="Cercle trigonométrique : la droite de pente t issue du point moins 1 recoupe le cercle au point d’angle thêta, et coupe l’axe vertical à la hauteur t"><path class="ax" d="M40 150H346M190 278V18"/><path class="ax" d="M-5 8L0 0L5 8" transform="translate(190 18) rotate(0)"/><path class="ax" d="M-5 8L0 0L5 8" transform="translate(346 150) rotate(90)"/><circle class="w" cx="190" cy="150" r="104"/><path class="curve is-thin" d="M86 150L273.0 33.2"/><path class="w" d="M190 150L235.6 56.5"/><path class="w" style="stroke:#B8620E;stroke-width:4" d="M190 150V85.0"/><path class="v" d="M220.0 150.0L220.0 148.3L219.8 146.7L219.6 145.0L219.3 143.4L218.8 141.7L218.3 140.1L217.7 138.6L217.1 137.0L216.3 135.5L215.4 134.1L214.5 132.7L213.5 131.4L212.4 130.1L211.3 128.9L210.1 127.7L208.8 126.6L207.5 125.6L206.1 124.7L204.6 123.8L203.2 123.0"/><path class="v" d="M126.0 150.0L126.0 148.9L125.9 147.8L125.9 146.7L125.8 145.5L125.6 144.4L125.4 143.3L125.2 142.2L125.0 141.1L124.7 140.1L124.5 139.0L124.1 137.9L123.8 136.8L123.4 135.8L123.0 134.8L122.5 133.7L122.1 132.7L121.6 131.7L121.1 130.7L120.5 129.8L119.9 128.8"/><circle cx="235.6" cy="56.5" r="5.5" fill="#121E35"/><circle cx="86" cy="150" r="5.5" fill="#121E35"/><text class="it vt" x="224.0" y="136.0" font-size="19">θ</text><text class="it vt" x="132.0" y="144.0" font-size="16">θ/2</text><text class="it" x="175.0" y="126.0" font-size="20" style="fill:#B8620E">t</text><text class="sm" x="62.0" y="170.0">−1</text><text class="sm" x="300.0" y="168.0">1</text><text class="it" x="263.6" y="67.5" font-size="20">e<tspan font-size="70%" dy="-7">iθ</tspan></text></svg></div>
+<p>Sur un segment inclus dans \(]-\pi,\pi[\), une fraction en \(\cos\theta\) et \(\sin\theta\) devient une fraction en \(t\). On applique alors la partie 9.</p>
+<p><b>Exemple.</b> \({B=\int_0^{\pi/2}\dfrac{d\theta}{2+\cos\theta}}\). On a \({2+\cos\theta=\dfrac{3+t^2}{1+t^2}}\), et \(t\) va de \(0\) à \(1\) :</p>\[B=\int_0^1\frac{2\,dt}{3+t^2}=\frac2{\sqrt3}\arctan\frac1{\sqrt3}=\frac\pi{3\sqrt3}\]
+<h3>Les intégrales de Wallis</h3>
+<p>Pour \({n\in\mathbb N}\), on pose \({W_n=\int_0^{\pi/2}\sin^nt\,dt}\). Le changement \({t=\frac\pi2-s}\) montre que \({W_n=\int_0^{\pi/2}\cos^nt\,dt}\). De plus :</p>
+<div class="co-key">\[W_0=\frac\pi2\qquad W_1=1\qquad W_{n+2}=\frac{n+1}{n+2}\,W_n\]</div>
+<details open><summary>Voir la démonstration</summary><p>On écrit \({\sin^{n+2}t=\sin^{n+1}t\times\sin t}\). On intègre \(\sin t\) en \(-\cos t\) et on dérive \(\sin^{n+1}t\). Tout est de classe \(\mathcal C^1\), et le crochet est nul :</p>\[W_{n+2}=(n+1)\int_0^{\pi/2}\sin^nt\cos^2t\,dt\]<p>Or \({\cos^2=1-\sin^2}\), donc \({W_{n+2}=(n+1)(W_n-W_{n+2})}\). On isole \(W_{n+2}\).</p></details>
+<p>On avance de 2 en 2, donc on obtient deux formules. Pour tout \({p\in\mathbb N}\) :</p>
+<div class="co-key">\[W_{2p}=\frac{(2p)!}{2^{2p}(p!)^2}\cdot\frac\pi2\]\[W_{2p+1}=\frac{2^{2p}(p!)^2}{(2p+1)!}\]</div>
+<p><b>Exemple.</b> \({W_4=\frac34\times\frac12\times\frac\pi2=\frac{3\pi}{16}}\) et \({W_5=\frac45\times\frac23=\frac8{15}}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>\({\tan\frac\theta2}\) n’existe pas en \({\theta=\pi}\). Pour une intégrale sur \([0,2\pi]\), tu ne peux pas poser \(t\) directement.</div><div><b>Le dessin</b>L’angle vu depuis \(-1\) est la moitié de \(\theta\). La pente de la droite est donc \({\tan\frac\theta2}\).</div><div><b>Le contrôle</b>\({\int_0^\pi\sin^4=2W_4=\frac{3\pi}8}\) : les deux méthodes donnent le même résultat.</div></aside>
+</section>
+
+<section data-title="11. Rectangles, trapèzes">
+<div>
+<h2>11. Calculer une valeur approchée</h2>
+<p>On coupe \([a,b]\) en \(n\) morceaux de largeur \({h=\frac{b-a}n}\). Sur chaque morceau, on remplace la courbe par un segment.</p>
+<ul><li><b>Rectangles :</b> segment horizontal, à la hauteur du point de gauche.</li><li><b>Trapèzes :</b> segment entre les deux points de la courbe.</li></ul>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 262" role="img" aria-label="Avec quatre intervalles, les trapèzes suivent la courbe bien mieux que les rectangles"><path d="M40.0 214V155.5L95.0 155.5V214Z" fill="#B8620E" fill-opacity=".16" stroke="#B8620E" stroke-width="2"/><path d="M95.0 214V95.0L150.0 95.0V214Z" fill="#B8620E" fill-opacity=".16" stroke="#B8620E" stroke-width="2"/><path d="M150.0 214V56.4L205.0 56.4V214Z" fill="#B8620E" fill-opacity=".16" stroke="#B8620E" stroke-width="2"/><path d="M205.0 214V39.7L260.0 39.7V214Z" fill="#B8620E" fill-opacity=".16" stroke="#B8620E" stroke-width="2"/><path class="ax" d="M26 214H280"/><path class="curve is-thin" d="M40.0 155.5L43.7 150.8L47.3 146.2L51.0 141.6L54.7 137.2L58.3 132.9L62.0 128.7L65.7 124.5L69.3 120.5L73.0 116.5L76.7 112.7L80.3 109.0L84.0 105.3L87.7 101.8L91.3 98.3L95.0 95.0L98.7 91.7L102.3 88.6L106.0 85.5L109.7 82.5L113.3 79.7L117.0 76.9L120.7 74.2L124.3 71.7L128.0 69.2L131.7 66.8L135.3 64.5L139.0 62.3L142.7 60.3L146.3 58.3L150.0 56.4L153.7 54.6L157.3 52.9L161.0 51.3L164.7 49.8L168.3 48.4L172.0 47.1L175.7 45.9L179.3 44.8L183.0 43.7L186.7 42.8L190.3 42.0L194.0 41.3L197.7 40.7L201.3 40.1L205.0 39.7L208.7 39.4L212.3 39.2L216.0 39.0L219.7 39.0L223.3 39.0L227.0 39.2L230.7 39.5L234.3 39.8L238.0 40.3L241.7 40.8L245.3 41.4L249.0 42.2L252.7 43.0L256.3 44.0L260.0 45.0"/><text class="sm" x="150.0" y="250.0" text-anchor="middle">Rectangles</text><path d="M334.0 214V155.5L389.0 95.0V214Z" fill="#B8620E" fill-opacity=".16" stroke="#B8620E" stroke-width="2"/><path d="M389.0 214V95.0L444.0 56.4V214Z" fill="#B8620E" fill-opacity=".16" stroke="#B8620E" stroke-width="2"/><path d="M444.0 214V56.4L499.0 39.7V214Z" fill="#B8620E" fill-opacity=".16" stroke="#B8620E" stroke-width="2"/><path d="M499.0 214V39.7L554.0 45.0V214Z" fill="#B8620E" fill-opacity=".16" stroke="#B8620E" stroke-width="2"/><path class="ax" d="M320 214H574"/><path class="curve is-thin" d="M334.0 155.5L337.7 150.8L341.3 146.2L345.0 141.6L348.7 137.2L352.3 132.9L356.0 128.7L359.7 124.5L363.3 120.5L367.0 116.5L370.7 112.7L374.3 109.0L378.0 105.3L381.7 101.8L385.3 98.3L389.0 95.0L392.7 91.7L396.3 88.6L400.0 85.5L403.7 82.5L407.3 79.7L411.0 76.9L414.7 74.2L418.3 71.7L422.0 69.2L425.7 66.8L429.3 64.5L433.0 62.3L436.7 60.3L440.3 58.3L444.0 56.4L447.7 54.6L451.3 52.9L455.0 51.3L458.7 49.8L462.3 48.4L466.0 47.1L469.7 45.9L473.3 44.8L477.0 43.7L480.7 42.8L484.3 42.0L488.0 41.3L491.7 40.7L495.3 40.1L499.0 39.7L502.7 39.4L506.3 39.2L510.0 39.0L513.7 39.0L517.3 39.0L521.0 39.2L524.7 39.5L528.3 39.8L532.0 40.3L535.7 40.8L539.3 41.4L543.0 42.2L546.7 43.0L550.3 44.0L554.0 45.0"/><text class="sm" x="444.0" y="250.0" text-anchor="middle">Trapèzes</text></svg></div>
+<div class="co-key">\[R_n=h\sum_{k=0}^{n-1}f(a+kh)\]\[T_n=h\left(\frac{f(a)+f(b)}2+\sum_{k=1}^{n-1}f(a+kh)\right)\]</div>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Méthode</th><th>Hypothèse</th><th>Erreur</th><th>Si \(n\) double</th></tr></thead><tbody>
+<tr><td><b>Rectangles</b></td><td>\(f\) de classe \(\mathcal C^1\)</td><td>\({\le\dfrac{(b-a)^2}{2n}\sup|f'|}\), en \({O\left(\frac1n\right)}\)</td><td>divisée par 2 environ</td></tr>
+<tr><td><b>Trapèzes</b></td><td>\(f\) de classe \(\mathcal C^2\)</td><td>\({\le\dfrac{(b-a)^3}{12n^2}\sup|f''|}\), en \({O\left(\frac1{n^2}\right)}\)</td><td>divisée par 4 environ</td></tr>
+</tbody></table></div>
+<p>La première ligne vient de la partie 5. La deuxième est <b>admise</b> (l’exercice 8 la démontre).</p>
+<p><b>Exemple.</b> \({\int_0^1\dfrac{4\,dt}{1+t^2}=\pi}\). Voici les erreurs :</p>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th>\(n\)</th><th>Rectangles</th><th>Trapèzes</th></tr></thead><tbody>
+<tr><td>10</td><td>\(9{,}8\times10^{-2}\)</td><td>\(1{,}7\times10^{-3}\)</td></tr>
+<tr><td>100</td><td>\(1{,}0\times10^{-2}\)</td><td>\(1{,}7\times10^{-5}\)</td></tr>
+<tr><td>1000</td><td>\(1{,}0\times10^{-3}\)</td><td>\(1{,}7\times10^{-7}\)</td></tr>
+</tbody></table></div>
+<h3>Couper en deux à chaque étape</h3>
+<p>On passe de \(n\) à \(2n\) morceaux : la subdivision est <b>dichotomique</b>. Les anciens points servent encore. On calcule seulement \(f\) aux \(n\) milieux \(m_k\) :</p>
+<div class="co-key">\[T_{2n}=\frac12\left(T_n+h\sum_{k=0}^{n-1}f(m_k)\right)\]\[m_k=a+\left(k+\tfrac12\right)h\]</div>
+<pre>def trapezes(f, a, b, eps):
+    n, h = 1, b - a
+    T = h * (f(a) + f(b)) / 2
+    while True:
+        # seulement les nouveaux points
+        S = sum(f(a + (k + 0.5) * h)
+                for k in range(n))
+        U = (T + h * S) / 2
+        n, h = 2 * n, h / 2
+        if abs(U - T) &lt; eps:
+            return U, n
+        T = U
+
+def f(t):
+    return 4 / (1 + t**2)
+
+print(trapezes(f, 0, 1, 1e-6))</pre>
+<p>Le programme affiche environ \(3{,}14159249\) avec \({n=1024}\). Il a calculé \(f\) en 1025 points seulement, toutes étapes comprises.</p>
+</div>
+<aside><div><b>Le détail qui compte</b>Le programme annonce \({O(1/n^2)}\) pour une fonction de classe \(\mathcal C^1\). Pour être sûr, demande la classe \(\mathcal C^2\) : avec \(\mathcal C^1\) seulement, l’erreur peut être un peu plus grande.</div><div><b>Le signe</b>Si \(f\) est convexe, chaque corde est au-dessus de la courbe. Donc \({T_n\ge\int_a^bf}\).</div><div><b class="is-trap">Piège</b>\({|T_{2n}-T_n|&lt;\varepsilon}\) est un bon signal d’arrêt, pas une preuve. La preuve, c’est la majoration de l’erreur.</div></aside>
+</section>
+
+<section data-title="La méthode">
+<div>
+<h2>La méthode devant une intégrale</h2>
+<ol><li><b>Le cadre :</b> dis que la fonction est continue sur le segment. Vérifie les pôles et les racines.</li><li><b>Sans calcul :</b> cherche une fonction impaire, une période, un signe.</li><li><b>Une primitive visible ?</b> Cherche la forme \({u'\,g(u)}\).</li><li><b>Un produit ?</b> Intègre par parties : \(\ln\), \(\arctan\) et les polynômes se simplifient quand on les dérive.</li><li><b>Une fraction ?</b> Décompose. Avec des \(\cos\) et des \(\sin\) : linéarise, ou pose \({t=\tan\frac\theta2}\).</li><li><b>Pas de primitive ?</b> Encadre la fonction, puis intègre l’encadrement. Pour une suite \({\int_a^bf_n}\), essaie aussi une relation de récurrence.</li><li><b>Une limite de somme ?</b> Reconnais une somme de Riemann.</li></ol>
+</div>
+<aside><div><b>Le contrôle</b>Regarde le signe et la taille du résultat. Une fonction positive entre 0 et 1 sur \([0,1]\) a une intégrale entre 0 et 1.</div><div><b>Au concours</b>Une phrase d’hypothèse avant chaque théorème : continue, de classe \(\mathcal C^1\), de signe constant. C’est là que se gagnent les points.</div></aside>
+</section>
+</div>
+
+<div data-course-panel="summary">
+<div class="co-bar"><div><h2>La fiche</h2><p>Cache les formules, <span class="co-nowrap">dis-les</span> de tête, puis vérifie.</p></div><button type="button" class="in-button" data-course-hide>Tout cacher</button></div>
+<div class="co-rows">
+<div><div><b>Fonction en escalier</b><small>\(c_k\) est sa valeur sur \(]a_{k-1},a_k[\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\displaystyle\int_a^b\varphi=\sum_{k=1}^n(a_k-a_{k-1})c_k}\)</span></button></div>
+<div><div><b>Approximation</b><small>\(f\) continue sur \([a,b]\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\forall\varepsilon&gt;0,\ \exists\varphi\) en escalier,<br>\({|f-\varphi|\le\varepsilon}\) sur \([a,b]\)</span></button></div>
+<div><div><b>Définition de l’intégrale</b><small>\(f\) réelle, continue sur \([a,b]\), escaliers \(\varphi\) et \(\psi\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\displaystyle\int_a^bf=\sup_{\varphi\le f}\int_a^b\varphi=\inf_{\psi\ge f}\int_a^b\psi}\)</span></button></div>
+<div><div><b>Intégrale nulle</b><small>\(f\) réelle, continue, <b>de signe constant</b>, \({a&lt;b}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\displaystyle\int_a^bf=0\iff f=0}\)</span></button></div>
+<div><div><b>Inégalité triangulaire</b><small>\(f\) continue, \({a\le b}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\displaystyle\left|\int_a^bf\right|\le\int_a^b|f|}\)</span></button></div>
+<div><div><b>Valeur moyenne</b><small>Sur \([a,b]\), \({a&lt;b}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\displaystyle\mu=\frac1{b-a}\int_a^bf}\)</span></button></div>
+<div><div><b>Somme de Riemann</b><small>\(f\) continue sur \([a,b]\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\displaystyle\frac{b-a}n\sum_{k=0}^{n-1}f\left(a+k\tfrac{b-a}n\right)\to\int_a^bf}\)</span></button></div>
+<div><div><b>Théorème fondamental</b><small>\(f\) continue sur l’intervalle \(I\), \({a\in I}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\displaystyle F(x)=\int_a^xf\ \Rightarrow\ F'=f}\)</span></button></div>
+<div><div><b>Accroissements finis</b><small>\(f\) de classe \(\mathcal C^1\) sur \([a,b]\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\displaystyle|f(b)-f(a)|\le(b-a)\sup_{[a,b]}|f'|}\)</span></button></div>
+<div><div><b>Taylor, reste intégral</b><small>\(f\) de classe \(\mathcal C^{n+1}\) sur \(I\) : \(f(x)=\) somme de Taylor \(+\ R_n\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\displaystyle R_n=\int_a^x\frac{(x-t)^n}{n!}f^{(n+1)}(t)\,dt}\)</span></button></div>
+<div><div><b>Taylor-Lagrange</b><small>Si \({|f^{(n+1)}|\le M}\) entre \(a\) et \(x\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({|R_n|\le M\,\dfrac{|x-a|^{n+1}}{(n+1)!}}\)</span></button></div>
+<div><div><b>Changement de variable</b><small>\(\varphi\) de classe \(\mathcal C^1\) sur \(I\), \(f\) continue sur \(\varphi(I)\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\displaystyle\int_{\varphi(a)}^{\varphi(b)}f(x)\,dx=\int_a^bf(\varphi(t))\,\varphi'(t)\,dt}\)</span></button></div>
+<div><div><b>Avec \({t=\tan\frac\theta2}\)</b><small>\({\theta\in\,]-\pi,\pi[}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\cos\theta=\frac{1-t^2}{1+t^2}\qquad\sin\theta=\frac{2t}{1+t^2}\)<br>\(d\theta=\frac{2\,dt}{1+t^2}\)</span></button></div>
+<div><div><b>Wallis</b><small>\({W_n=\int_0^{\pi/2}\sin^nt\,dt}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({W_{n+2}=\frac{n+1}{n+2}W_n}\)<br>\({W_0=\frac\pi2\qquad W_1=1}\)</span></button></div>
+<div><div><b>Rectangles, trapèzes</b><small>Erreur pour \(n\) morceaux, \(f\) de classe \(\mathcal C^1\), puis \(\mathcal C^2\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(O\left(\dfrac1n\right)\), puis \(O\left(\dfrac1{n^2}\right)\)</span></button></div>
+</div>
+<p class="co-traps"><b>Les 3 pièges.</b> Une intégrale nulle ne donne une fonction nulle que si la fonction est continue et de signe constant. Dans un changement de variable, les bornes changent aussi. Taylor-Young est local et ne donne jamais une erreur chiffrée en un point fixé.</p>
+</div>
+
+<div data-course-panel="easy">
+<h2>Exercices faciles</h2><p class="co-muted">Cherche d’abord seul. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>1. Des escaliers</h3>
+<p>Sur \([0,5]\), \(\varphi\) vaut \(3\) sur \([0,1[\), \(-2\) sur \([1,2]\) et \(1\) sur \(]2,5]\).</p>
+<ol><li>Donne une subdivision adaptée et son pas.</li><li>Calcule \({\int_0^5\varphi}\), \({\int_0^5|\varphi|}\) et la valeur moyenne de \(\varphi\).</li><li>Sur \([1,2]\), on prend \({f(t)=\frac1t}\). On coupe en deux morceaux égaux. Encadre \(f\) par deux fonctions en escalier et déduis-en un encadrement de \(\ln2\).</li></ol></div>
+<div><details><summary>Indice</summary><p>\(f\) est décroissante. Sur chaque morceau, où est son maximum ? où est son minimum ?</p></details>
+<details><summary>Correction</summary><ol><li>\({0&lt;1&lt;2&lt;5}\) est adaptée : \(\varphi\) est constante sur chaque intervalle ouvert. Son pas est \({5-2=3}\).</li><li>\({\int_0^5\varphi=1\times3+1\times(-2)+3\times1=4}\).<br>\({\int_0^5|\varphi|=3+2+3=8}\).<br>Valeur moyenne : \({\frac45=0{,}8}\).</li><li>Les morceaux sont \([1,\frac32]\) et \([\frac32,2]\). \(f\) est décroissante. Sur le premier, \({\frac23\le f\le1}\). Sur le second, \({\frac12\le f\le\frac23}\). Ce sont les valeurs des deux escaliers.<br>Comme \({\ln2=\int_1^2\frac{dt}t}\) :\[\frac12\left(\frac23+\frac12\right)\le\ln2\le\frac12\left(1+\frac23\right)\]Donc \({\frac7{12}\le\ln2\le\frac56}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>2. Trois limites de sommes</h3>
+<p>Trouve la limite de chaque suite.</p>
+<ol><li>\({u_n=\sum\limits_{k=1}^n\dfrac n{n^2+k^2}}\)</li><li>\({v_n=\dfrac1{n\sqrt n}\sum\limits_{k=1}^n\sqrt k}\)</li><li>\({w_n=\dfrac1n\left(\dfrac{(2n)!}{n!}\right)^{1/n}}\). Commence par \(\ln w_n\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Fais apparaître \({\frac1n\sum f(\frac kn)}\). Pour la dernière, \({\frac{(2n)!}{n!}=(n+1)(n+2)\cdots(2n)}\).</p></details>
+<details><summary>Correction</summary><ol><li>On divise en haut et en bas par \(n^2\) : \({u_n=\frac1n\sum\limits_{k=1}^n\frac1{1+(k/n)^2}}\). La fonction \({t\mapsto\frac1{1+t^2}}\) est continue sur \([0,1]\). Donc \({u_n\to\int_0^1\frac{dt}{1+t^2}=\frac\pi4}\).</li><li>\({v_n=\frac1n\sum\limits_{k=1}^n\sqrt{\frac kn}}\). La fonction racine carrée est continue sur \([0,1]\). Cela suffit, même si elle n’est pas dérivable en 0. Donc \({v_n\to\int_0^1\sqrt t\,dt=\frac23}\).</li><li>\({w_n^n=\frac1{n^n}\prod\limits_{k=1}^n(n+k)=\prod\limits_{k=1}^n\left(1+\frac kn\right)}\). Donc \({\ln w_n=\frac1n\sum\limits_{k=1}^n\ln\left(1+\frac kn\right)}\). La fonction \({t\mapsto\ln(1+t)}\) est continue sur \([0,1]\), donc :\[\ln w_n\to\int_1^2\ln x\,dx\]\[=\bigl[x\ln x-x\bigr]_1^2=2\ln2-1\]L’exponentielle est continue, donc \({w_n\to e^{2\ln2-1}=\frac4e}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>3. Une fonction définie par une intégrale</h3>
+<p>Pour \({x\in\mathbb R}\), on pose \({G(x)=\int_x^{2x}e^{-t^2}\,dt}\). On ne sait pas écrire de primitive de \(e^{-t^2}\) avec les fonctions usuelles.</p>
+<ol><li>Montre que \(G\) est définie et impaire.</li><li>Montre que \(G\) est dérivable sur \(\mathbb R\) et calcule \(G'(x)\).</li><li>Étudie les variations de \(G\) sur \([0,+\infty[\).</li><li>Montre que \({0\le G(x)\le x\,e^{-x^2}}\) pour \({x\ge0}\). Quelle est la limite en \(+\infty\) ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Question 2 : note \(F\) une primitive de \({t\mapsto e^{-t^2}}\). Question 4 : que fait \(e^{-t^2}\) quand \(t\) va de \(x\) à \(2x\) ?</p></details>
+<details><summary>Correction</summary><ol><li>\({f:t\mapsto e^{-t^2}}\) est continue sur \(\mathbb R\), donc \(G(x)\) existe pour tout \(x\). Le changement \({t=-s}\) donne :\[G(-x)=\int_{-x}^{-2x}e^{-t^2}dt\]\[=-\int_x^{2x}e^{-s^2}ds=-G(x)\]</li><li>\(f\) est continue sur l’intervalle \(\mathbb R\), donc elle a une primitive \(F\). On a \({G(x)=F(2x)-F(x)}\). Par composition, \(G\) est dérivable et \({G'(x)=2e^{-4x^2}-e^{-x^2}}\).</li><li>\({G'(x)=e^{-x^2}(2e^{-3x^2}-1)}\). Pour \({x\ge0}\), \({G'(x)\ge0\iff3x^2\le\ln2\iff x\le\alpha}\), avec \({\alpha=\sqrt{\frac{\ln2}3}\approx0{,}48}\). \(G\) est croissante sur \([0,\alpha]\), puis décroissante sur \([\alpha,+\infty[\).</li><li>Soit \({x\ge0}\). Sur \([x,2x]\), \(f\) est décroissante, donc \({0\le f(t)\le e^{-x^2}}\). Les bornes sont dans le bon ordre. On intègre : \({0\le G(x)\le(2x-x)e^{-x^2}=x\,e^{-x^2}}\).<br>Par croissances comparées, \({x\,e^{-x^2}\to0}\). Par encadrement, \({G(x)\to0}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>4. Six intégrales, six outils</h3>
+<p>Calcule. Avant chaque calcul, dis quel outil tu choisis.</p>
+<ol><li>\({\int_0^1t^2e^{-t}\,dt}\)</li><li>\({\int_0^1\dfrac{dx}{x^2-5x+6}}\)</li><li>\({\int_0^{\pi/2}\sin^2x\cos^2x\,dx}\)</li><li>\({\int_0^1\dfrac{dx}{1+\sqrt x}}\)</li><li>\({\int_0^{\pi/2}\dfrac{d\theta}{1+\sin\theta}}\)</li><li>\({\int_{-1}^1\left(t^3\cos t+3t^2\right)dt}\)</li></ol></div>
+<div><details><summary>Indice</summary><p>Dans l’ordre : par parties deux fois, éléments simples, linéarisation, \({x=u^2}\), \({t=\tan\frac\theta2}\), parité.</p></details>
+<details><summary>Correction</summary><ol><li>Tout est de classe \(\mathcal C^1\). On dérive le polynôme, deux fois :\[\bigl[-t^2e^{-t}\bigr]_0^1+2\int_0^1te^{-t}dt\]\[=-\frac1e+2\left(\bigl[-te^{-t}\bigr]_0^1+\int_0^1e^{-t}dt\right)\]\[=-\frac1e+2\left(1-\frac2e\right)=2-\frac5e\]</li><li>Les pôles sont 2 et 3, hors de \([0,1]\). \({\frac1{(x-2)(x-3)}=\frac1{x-3}-\frac1{x-2}}\). L’intégrale vaut :\[\left[\ln\left|\frac{x-3}{x-2}\right|\right]_0^1=\ln2-\ln\frac32=\ln\frac43\]</li><li>\({\sin^2x\cos^2x=\frac14\sin^22x=\frac{1-\cos4x}8}\). L’intégrale vaut \({\frac18\times\frac\pi2=\frac\pi{16}}\), car \({\int_0^{\pi/2}\cos4x\,dx=0}\).</li><li>\({x=u^2}\) est de classe \(\mathcal C^1\) sur \([0,1]\), et \({dx=2u\,du}\) :\[\int_0^1\frac{2u}{1+u}du=2\int_0^1\left(1-\frac1{1+u}\right)du\]\[=2-2\ln2\]</li><li>\({t=\tan\frac\theta2}\) va de 0 à 1. \({1+\sin\theta=\frac{1+t^2+2t}{1+t^2}=\frac{(1+t)^2}{1+t^2}}\) :\[\int_0^1\frac{2\,dt}{(1+t)^2}=\left[-\frac2{1+t}\right]_0^1=1\]</li><li>\({t\mapsto t^3\cos t}\) est continue et impaire : son intégrale est nulle. \({t\mapsto3t^2}\) est paire : il reste \({2\int_0^13t^2dt=2}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>5. Une erreur chiffrée avec Taylor</h3>
+<ol><li>Montre que, pour tout réel \(x\) :\[\left|\sin x-x+\frac{x^3}6\right|\le\frac{|x|^5}{120}\]</li><li>Déduis-en une valeur approchée de \(\sin(0{,}2)\) et une majoration de l’erreur.</li><li>Trouve la limite de \({\dfrac{x-\sin x}{x^3}}\) en 0 avec la question 1. Quelle autre formule de Taylor suffit ici ?</li></ol></div>
+<div><details><summary>Indice</summary><p>La dérivée quatrième de \(\sin\) est nulle en 0. À quel ordre faut-il écrire l’inégalité de Taylor-Lagrange ?</p></details>
+<details><summary>Correction</summary><ol><li>\(\sin\) est de classe \(\mathcal C^5\) sur \(\mathbb R\). En 0, ses dérivées d’ordre 0 à 4 valent \({0,\,1,\,0,\,-1,\,0}\). La dérivée cinquième est \(\cos\), et \({|\cos|\le1}\). L’inégalité de Taylor-Lagrange à l’ordre \({n=4}\), entre 0 et \(x\), donne le résultat, car \({5!=120}\).</li><li>\({0{,}2-\frac{0{,}008}6\approx0{,}198667}\). L’erreur de la formule est au plus \({\frac{0{,}2^5}{120}&lt;3\times10^{-6}}\).</li><li>On divise par \({|x|^3}\), avec \({x\ne0}\) :\[\left|\frac{x-\sin x}{x^3}-\frac16\right|\le\frac{x^2}{120}\]Le membre de droite tend vers 0, donc la limite est \(\frac16\).<br>Taylor-Young à l’ordre 3 suffit : c’est une question <b>locale</b>. Mais elle ne permet pas de répondre à la question 2.</li></ol></details></div></article>
+</div>
+
+<div data-course-panel="advanced">
+<h2>Exercices avancés</h2><p class="co-muted">Niveau concours. Prends une feuille et rédige chaque étape.</p>
+
+<article class="co-exo"><div><h3>6. De Wallis à la courbe en cloche</h3>
+<p>\({W_n=\int_0^{\pi/2}\sin^nt\,dt=\int_0^{\pi/2}\cos^nt\,dt}\). On admet ici seulement \({W_{n+2}=\frac{n+1}{n+2}W_n}\), vue en cours. On pose \({J_n=\int_0^{\sqrt n}e^{-t^2}\,dt}\).</p>
+<ol><li>Montre que \({W_n&gt;0}\) et que \((W_n)\) est décroissante.</li><li>Montre que \({(n+1)W_nW_{n+1}=\frac\pi2}\) pour tout \(n\).</li><li>Montre que \({\frac{n+1}{n+2}\le\frac{W_{n+1}}{W_n}\le1}\). Déduis-en \({W_n\sim\sqrt{\dfrac\pi{2n}}}\).</li><li>Soit \({n\ge2}\). Montre que, pour \({t\in[0,\sqrt n]}\) :\[\left(1-\frac{t^2}n\right)^n\le e^{-t^2}\le\left(1+\frac{t^2}n\right)^{-n}\]</li><li>Montre que \({\sqrt n\,W_{2n+1}\le J_n\le\sqrt n\,W_{2n-2}}\).</li><li>Trouve la limite de \((J_n)\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Question 4 : \({1+u\le e^u}\) pour tout réel \(u\). Question 5 : pose \({t=\sqrt n\sin s}\) à gauche, et \({t=\sqrt n\tan s}\) à droite.</p></details>
+<details><summary>Correction</summary><ol><li>\(\sin^n\) est continue, positive et non nulle sur \([0,\frac\pi2]\). Donc \({W_n&gt;0}\).<br>Sur ce segment, \({0\le\sin t\le1}\), donc \({\sin^{n+1}t\le\sin^nt}\). On intègre : \({W_{n+1}\le W_n}\).</li><li>On pose \({p_n=(n+1)W_nW_{n+1}}\). Alors \({p_{n+1}=(n+2)W_{n+1}W_{n+2}}\). Avec la relation, c’est \({(n+1)W_{n+1}W_n=p_n}\). La suite est constante, égale à \({p_0=W_0W_1=\frac\pi2}\).</li><li>\({W_{n+2}\le W_{n+1}\le W_n}\). On divise par \({W_n&gt;0}\) et on utilise la relation : c’est l’encadrement demandé.<br>Donc \({W_{n+1}\sim W_n}\). Avec la question 2, \({(n+1)W_n^2\to\frac\pi2}\), puis \({n\,W_n^2\to\frac\pi2}\). Comme \({W_n&gt;0}\), on prend la racine : \({W_n\sim\sqrt{\frac\pi{2n}}}\).</li><li>Avec \({u=-\frac{t^2}n}\) : \({0\le1-\frac{t^2}n\le e^{-t^2/n}}\). Tout est positif, on élève à la puissance \(n\) : c’est l’inégalité de gauche.<br>Avec \({u=\frac{t^2}n}\) : \({0&lt;1+\frac{t^2}n\le e^{t^2/n}}\). On élève à la puissance \(-n\), qui renverse l’ordre : c’est l’inégalité de droite.</li><li>On intègre sur \([0,\sqrt n]\).<br><b>À gauche</b>, \({t=\sqrt n\sin s}\), de classe \(\mathcal C^1\) sur \([0,\frac\pi2]\) :\[\int_0^{\sqrt n}\left(1-\frac{t^2}n\right)^ndt\]\[=\sqrt n\int_0^{\pi/2}\cos^{2n+1}s\,ds\]C’est \({\sqrt n\,W_{2n+1}}\).<br><b>À droite</b>, \({t=\sqrt n\tan s}\), de classe \(\mathcal C^1\) sur \([0,\frac\pi4]\), avec \({dt=\frac{\sqrt n}{\cos^2s}ds}\) et \({1+\tan^2s=\frac1{\cos^2s}}\) :\[\int_0^{\sqrt n}\left(1+\frac{t^2}n\right)^{-n}dt\]\[=\sqrt n\int_0^{\pi/4}\cos^{2n-2}s\,ds\]Comme \({\cos^{2n-2}\ge0}\), c’est au plus \({\sqrt n\,W_{2n-2}}\).</li><li>D’après la question 3 :\[\sqrt n\,W_{2n+1}\sim\sqrt{\frac{n\pi}{2(2n+1)}}\to\frac{\sqrt\pi}2\]\[\sqrt n\,W_{2n-2}\sim\sqrt{\frac{n\pi}{2(2n-2)}}\to\frac{\sqrt\pi}2\]Par encadrement, \({J_n\to\dfrac{\sqrt\pi}2}\). C’est l’aire sous la moitié d’une courbe en cloche.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>7. Une oscillation qui efface tout</h3>
+<p>Soit \({f:[a,b]\to\mathbb R}\) continue. Pour \({n\in\mathbb N^*}\), on pose \({I_n=\int_a^bf(t)\sin(nt)\,dt}\).</p>
+<ol><li>On suppose \(f\) de classe \(\mathcal C^1\). Montre par une intégration par parties que \({I_n\to0}\).</li><li>Montre que \({\left|\int_\alpha^\beta\sin(nt)\,dt\right|\le\frac2n}\) pour tous réels \(\alpha\) et \(\beta\).</li><li>On revient à \(f\) seulement continue. Soit \({\varepsilon&gt;0}\), et \(\varphi\) en escalier avec \({|f-\varphi|\le\varepsilon}\) sur \([a,b]\). On note \({a_0&lt;\dots&lt;a_p}\) une subdivision adaptée et \(c_k\) la valeur de \(\varphi\) sur \(]a_{k-1},a_k[\). Montre que :\[|I_n|\le\varepsilon(b-a)+\frac2n\sum_{k=1}^p|c_k|\]</li><li>Déduis-en que \({I_n\to0}\).</li><li>On admet que \({\int_a^bf(t)\cos(nt)\,dt\to0}\), par la même preuve. Trouve la limite de \({\int_a^bf(t)\cos^2(nt)\,dt}\).</li><li>On suppose \({f\ge0}\) et \({\int_a^bf(t)\cos^2(nt)\,dt=0}\) pour tout \({n\ge1}\). Montre que \({f=0}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Question 3 : coupe l’intégrale avec Chasles. Sur chaque morceau, écris \({f(t)=(f(t)-c_k)+c_k}\).</p></details>
+<details><summary>Correction</summary><ol><li>\(f\) et \({t\mapsto-\frac{\cos(nt)}n}\) sont de classe \(\mathcal C^1\) :\[I_n=\frac{f(a)\cos(na)-f(b)\cos(nb)}n\]\[+\frac1n\int_a^bf'(t)\cos(nt)\,dt\]Donc \({|I_n|\le\frac1n\left(|f(a)|+|f(b)|+\int_a^b|f'|\right)}\). La parenthèse ne dépend pas de \(n\), donc \({I_n\to0}\).</li><li>L’intégrale vaut \({\frac{\cos(n\alpha)-\cos(n\beta)}n}\). Sa valeur absolue est au plus \(\frac2n\).</li><li>Sur \(]a_{k-1},a_k[\), \({|f(t)-c_k|\le\varepsilon}\). Par continuité de \(f\), c’est vrai aussi aux deux bouts. Par Chasles :\[I_n=\sum_{k=1}^p\int_{a_{k-1}}^{a_k}(f(t)-c_k)\sin(nt)\,dt\]\[+\sum_{k=1}^pc_k\int_{a_{k-1}}^{a_k}\sin(nt)\,dt\]Comme \({|\sin|\le1}\), la première somme est en valeur absolue au plus \({\sum\varepsilon(a_k-a_{k-1})=\varepsilon(b-a)}\). On majore la seconde avec la question 2.</li><li>Soit \({\varepsilon&gt;0}\). Le théorème d’approximation donne \(\varphi\), donc les \(c_k\), qui ne dépendent pas de \(n\). Alors \({\frac2n\sum|c_k|\to0}\) : ce terme est au plus \(\varepsilon\) à partir d’un certain rang. À partir de ce rang, \({|I_n|\le\varepsilon(b-a+1)}\). C’est vrai pour tout \({\varepsilon&gt;0}\), donc \({I_n\to0}\).</li><li>\({\cos^2(nt)=\frac{1+\cos(2nt)}2}\). Donc :\[\int_a^bf(t)\cos^2(nt)\,dt\]\[=\frac12\int_a^bf+\frac12\int_a^bf(t)\cos(2nt)\,dt\]Le dernier terme tend vers 0 (suite extraite). La limite est \({\frac12\int_a^bf}\).</li><li>La suite est nulle, donc sa limite aussi : \({\int_a^bf=0}\). Or \(f\) est continue et positive sur \([a,b]\). Donc \({f=0}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>8. L’erreur des trapèzes</h3>
+<p>Soit \({f:[a,b]\to\mathbb R}\) de classe \(\mathcal C^2\) et \({M=\sup\limits_{[a,b]}|f''|}\).</p>
+<ol><li>Montre avec deux intégrations par parties que :\[\int_a^b(t-a)(b-t)f''(t)\,dt\]\[=(b-a)\bigl(f(a)+f(b)\bigr)-2\int_a^bf\]</li><li>Montre que \({\left|(b-a)\dfrac{f(a)+f(b)}2-\int_a^bf\right|\le\dfrac{M(b-a)^3}{12}}\).</li><li>Déduis-en que \({\left|T_n-\int_a^bf\right|\le\dfrac{M(b-a)^3}{12n^2}}\).</li><li>Application : \({f(t)=\frac1t}\) sur \([1,2]\). Trouve un \(n\) qui garantit \(\ln2\) à \(10^{-4}\) près avec les trapèzes. Compare avec la majoration des rectangles.</li><li>Quel est le signe de \({T_n-\ln2}\) ? Calcule \(T_2\) et déduis-en \({\frac23\le\ln2\le\frac{17}{24}}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Pose \({g(t)=(t-a)(b-t)}\). Elle est nulle en \(a\) et en \(b\), et \({g''=-2}\). Question 3 : applique la question 2 sur chaque petit segment.</p></details>
+<details><summary>Correction</summary><ol><li>\(g\), \(g'\), \(f\) et \(f'\) sont de classe \(\mathcal C^1\), et \({g(a)=g(b)=0}\). Donc :\[\int_a^bgf''=-\int_a^bg'f'\]\[=-\bigl[g'f\bigr]_a^b+\int_a^bg''f\]Or \({g'(t)=a+b-2t}\), donc \({g'(a)=b-a}\), \({g'(b)=-(b-a)}\), et \({g''=-2}\). On obtient \({(b-a)(f(b)+f(a))-2\int_a^bf}\).</li><li>On divise par 2. Sur \([a,b]\), \({g\ge0}\) et \({|f''|\le M}\) :\[\left|\frac12\int_a^bgf''\right|\le\frac M2\int_a^bg(t)\,dt\]Avec \({s=t-a}\) et \({L=b-a}\) : \({\int_a^bg=\int_0^Ls(L-s)\,ds=\frac{L^3}2-\frac{L^3}3=\frac{L^3}6}\). On trouve bien \({\frac{M(b-a)^3}{12}}\).</li><li>On pose \({h=\frac{b-a}n}\). Sur chaque segment de longueur \(h\), l’erreur est au plus \({\frac{Mh^3}{12}}\), car \({|f''|\le M}\) aussi sur ce segment. On additionne les \(n\) erreurs :\[\left|T_n-\int_a^bf\right|\le\frac{nMh^3}{12}=\frac{M(b-a)^3}{12n^2}\]</li><li>\({f''(t)=\frac2{t^3}}\), donc \({M=2}\). L’erreur est au plus \({\frac1{6n^2}}\). Il suffit que \({6n^2\ge10^4}\) : \({n=41}\) convient, car \({6\times41^2=10\,086}\).<br>Pour les rectangles, \({|f'(t)|=\frac1{t^2}\le1}\) : l’erreur est au plus \({\frac1{2n}}\). Cette majoration demande \({n\ge5000}\).</li><li>\({f''\ge0}\) et \({g\ge0}\). D’après la question 1, sur chaque petit segment, l’aire du trapèze dépasse l’intégrale. Donc \({T_n-\ln2\ge0}\).<br>\({T_2=\frac12\left(\frac{1+\frac12}2+\frac23\right)=\frac12\times\frac{17}{12}=\frac{17}{24}}\). L’erreur est au plus \({\frac1{6\times4}=\frac1{24}}\). Donc \({\frac{17}{24}-\frac1{24}\le\ln2\le\frac{17}{24}}\), et \({\frac{16}{24}=\frac23}\).</li></ol></details></div></article>
+</div>

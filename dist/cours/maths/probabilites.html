@@ -1,0 +1,519 @@
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<!-- Probabilités. PSI, programme officiel de mathématiques, partie 3.
+     Texte, formules en LaTeX entre \( \) ou \[ \], figures en SVG. Le reste est fait par /course.js. -->
+<div data-course-panel="course">
+<p data-course-lead>Lancer une pièce jusqu’à obtenir pile. Attendre une panne. Compter les clients d’une journée. Ici, on ne peut plus borner le résultat d’avance. Ce chapitre étend le calcul des probabilités à l’infini, puis montre pourquoi une moyenne de nombreux hasards devient presque prévisible.</p>
+
+<section data-title="1. Compter, sommer">
+<div>
+<h2>1. Ensembles dénombrables et familles sommables</h2>
+<p>Deux outils pour travailler avec une infinité de cas. Tu les utilises, mais ils ne sont pas évalués pour <span class="co-nowrap">eux-mêmes</span>.</p>
+<h3>Dénombrable</h3>
+<p>Un ensemble est <b>dénombrable</b> s’il est en bijection avec \(\mathbb N\). Il est <b>au plus dénombrable</b> s’il est en bijection avec une partie de \(\mathbb N\), <span class="co-nowrap">c’est-à-dire</span> s’il est <b>fini ou dénombrable</b>. En clair : on peut numéroter ses éléments.</p>
+<ul><li>\(\mathbb Z\) est dénombrable : \({0,1,-1,2,-2,\dots}\) Toute partie infinie de \(\mathbb N\) aussi.</li><li>Un produit <b>fini</b> d’ensembles dénombrables est dénombrable. Donc \(\mathbb N^p\) l’est, pour tout \({p\ge2}\).</li><li>Une réunion finie ou dénombrable d’ensembles dénombrables est dénombrable. De même avec « au plus dénombrables ». Donc \(\mathbb Q\) est dénombrable.</li><li>Si \((F_j)_{j\in J}\) est une partition d’un ensemble au plus dénombrable, alors \(J\) est au plus dénombrable (admis).</li></ul>
+<div class="co-fig"><svg viewBox="0 0 420 280" style="max-width:420px" role="img" aria-label="Les couples d’entiers rangés dans une grille et numérotés 0, 1, 2, 3… diagonale par diagonale : l’ensemble des couples est dénombrable"><path class="ax" d="M40 246H400M70 268V18"/><text class="it" x="404" y="252" font-size="18" >m</text><text class="it" x="52" y="24" font-size="18" >n</text><path class="v" style="stroke-width:1.6" d="M70 196L132 246"/><path class="v" style="stroke-width:1.6" d="M70 146L194 246"/><path class="v" style="stroke-width:1.6" d="M70 96L256 246"/><path class="v" style="stroke-width:1.6" d="M70 46L318 246"/><circle cx="70" cy="246" r="14" fill="#fff" style="stroke:var(--tone);stroke-width:2"/><text class="sm" x="70" y="251" text-anchor="middle" style="font-weight:700">0</text><circle cx="70" cy="196" r="14" fill="#fff" style="stroke:var(--tone);stroke-width:2"/><text class="sm" x="70" y="201" text-anchor="middle" style="font-weight:700">1</text><circle cx="132" cy="246" r="14" fill="#fff" style="stroke:var(--tone);stroke-width:2"/><text class="sm" x="132" y="251" text-anchor="middle" style="font-weight:700">2</text><circle cx="70" cy="146" r="14" fill="#fff" style="stroke:var(--tone);stroke-width:2"/><text class="sm" x="70" y="151" text-anchor="middle" style="font-weight:700">3</text><circle cx="132" cy="196" r="14" fill="#fff" style="stroke:var(--tone);stroke-width:2"/><text class="sm" x="132" y="201" text-anchor="middle" style="font-weight:700">4</text><circle cx="194" cy="246" r="14" fill="#fff" style="stroke:var(--tone);stroke-width:2"/><text class="sm" x="194" y="251" text-anchor="middle" style="font-weight:700">5</text><circle cx="70" cy="96" r="14" fill="#fff" style="stroke:var(--tone);stroke-width:2"/><text class="sm" x="70" y="101" text-anchor="middle" style="font-weight:700">6</text><circle cx="132" cy="146" r="14" fill="#fff" style="stroke:var(--tone);stroke-width:2"/><text class="sm" x="132" y="151" text-anchor="middle" style="font-weight:700">7</text><circle cx="194" cy="196" r="14" fill="#fff" style="stroke:var(--tone);stroke-width:2"/><text class="sm" x="194" y="201" text-anchor="middle" style="font-weight:700">8</text><circle cx="256" cy="246" r="14" fill="#fff" style="stroke:var(--tone);stroke-width:2"/><text class="sm" x="256" y="251" text-anchor="middle" style="font-weight:700">9</text><circle cx="70" cy="46" r="14" fill="#fff" style="stroke:var(--tone);stroke-width:2"/><text class="sm" x="70" y="51" text-anchor="middle" style="font-weight:700">10</text><circle cx="132" cy="96" r="14" fill="#fff" style="stroke:var(--tone);stroke-width:2"/><text class="sm" x="132" y="101" text-anchor="middle" style="font-weight:700">11</text><circle cx="194" cy="146" r="14" fill="#fff" style="stroke:var(--tone);stroke-width:2"/><text class="sm" x="194" y="151" text-anchor="middle" style="font-weight:700">12</text><circle cx="256" cy="196" r="14" fill="#fff" style="stroke:var(--tone);stroke-width:2"/><text class="sm" x="256" y="201" text-anchor="middle" style="font-weight:700">13</text><circle cx="318" cy="246" r="14" fill="#fff" style="stroke:var(--tone);stroke-width:2"/><text class="sm" x="318" y="251" text-anchor="middle" style="font-weight:700">14</text><text class="sm" x="290" y="60" style="fill:var(--tone)">diagonale</text><text class="sm" x="290" y="78" style="fill:var(--tone)">par diagonale</text></svg></div>
+<h3>Familles de réels positifs</h3>
+<p>\(I\) est au plus dénombrable. La somme d’une famille \((u_i)_{i\in I}\) d’éléments de \({[0,+\infty]}\) est la borne supérieure de ses sommes finies. Elle existe <b>toujours</b> dans \({[0,+\infty]}\) :</p>
+<div class="co-key">\[\sum_{i\in I}u_i=\sup_{\substack{F\subset I\\F\text{ finie}}}\ \sum_{i\in F}u_i\]</div>
+<p>Une famille de réels positifs est <b>sommable</b> si cette somme est finie : \({\sum_{i\in I}u_i\lt+\infty}\). Autrement dit, un même réel \(M\) majore toutes les sommes finies.</p>
+<ul><li>Si \(I\) est fini, c’est la somme habituelle. Si \({I=\mathbb N}\), c’est la somme de la série. Quand elle diverge, on écrit \({\sum_{n=0}^{+\infty}u_n=+\infty}\).</li><li><b>Permutation :</b> \({\sum_{j\in I}u_{\sigma(j)}=\sum_{i\in I}u_i}\) pour toute bijection \({\sigma:I\to I}\). L’ordre ne compte pas.</li><li><b>Comparaison :</b> si \({0\le u_i\le v_i}\) pour tout \(i\), alors \({\sum u_i\le\sum v_i}\). Donc \((v_i)\) sommable entraîne \((u_i)\) sommable, et \((u_i)\) non sommable entraîne \((v_i)\) non sommable.</li><li><b>Opérations :</b> la somme de deux familles s’ajoute, et un réel positif se met en facteur.</li></ul>
+<h3>Familles de complexes</h3>
+<p>\((u_i)_{i\in I}\) est <b>sommable</b> si \({\sum_{i\in I}|u_i|\lt+\infty}\). Sa somme se définit avec les parties positive et négative, puis avec les parties réelle et imaginaire :</p>
+<div class="co-key">\[\sum_{i\in I} u_i=\sum_{i\in I} u_i^+-\sum_{i\in I} u_i^-\quad\text{(cas réel)}\]\[\sum_{i\in I} u_i=\sum_{i\in I}\operatorname{Re}(u_i)+i\sum_{i\in I}\operatorname{Im}(u_i)\]</div>
+<ul><li>\((u_n)_{n\in\mathbb N}\) est sommable si et seulement si la série \({\sum u_n}\) converge <b>absolument</b>. Les deux sommes sont alors égales.</li><li>La sommabilité et la somme ne changent pas par permutation des indices.</li><li>Si \({|u_i|\le v_i}\) pour tout \(i\), avec \((v_i)\) sommable, alors \((u_i)\) est sommable.</li><li>Les familles sommables à valeurs dans \({\mathbb K=\mathbb R}\) ou \(\mathbb C\) forment un espace vectoriel, noté \(\ell^1(I)\). La somme est linéaire, et \({\left|\sum u_i\right|\le\sum|u_i|}\).</li><li>Toute sous-famille d’une famille sommable est sommable.</li></ul>
+<h3>Paquets et double somme</h3>
+<p><b>Sommation par paquets</b> (admis). \(I\) est la réunion disjointe des \(I_j\), pour \({j\in J}\). Si les \(u_i\) sont <b>positifs</b>, ou si la famille complexe est <b>sommable</b> :</p>
+<div class="co-key">\[\sum_{i\in I}u_i=\sum_{j\in J}\left(\sum_{i\in I_j}u_i\right)\]</div>
+<p>Si \(I\) est un produit, c’est le <b>théorème de Fubini</b>. Pour une suite double positive, ou sommable :\[\sum_{n=0}^{+\infty}\sum_{m=0}^{+\infty}u_{m,n}=\sum_{m=0}^{+\infty}\sum_{n=0}^{+\infty}u_{m,n}\]</p>
+<p>Si \((u_i)_{i\in I}\) et \((v_j)_{j\in J}\) sont sommables, \((u_iv_j)_{(i,j)}\) l’est aussi, et \({\sum u_iv_j=\left(\sum u_i\right)\left(\sum v_j\right)}\). Cela s’étend à un produit d’un nombre fini de familles.</p>
+<p><b>Exemple.</b> Soit \({x\in{[0,1[}}\). On écrit \({n=\sum_{k=1}^n1}\) et on échange :\[\begin{aligned}\sum_{n\ge1}nx^n&amp;=\sum_{n\ge1}\sum_{k=1}^{n}x^n=\sum_{k\ge1}\sum_{n\ge k}x^n\\&amp;=\sum_{k\ge1}\frac{x^k}{1-x}=\frac{x}{(1-x)^2}\end{aligned}\]</p>
+</div>
+<aside><div><b>Le réflexe</b>Termes positifs : calcule sans rien demander. Si le résultat est fini, c’est sommable. Pour des complexes, fais d’abord ce calcul avec \(|u_i|\).</div><div><b class="is-trap">Piège</b>La série \({\sum\frac{(-1)^n}{n+1}}\) converge, mais la famille <b>n’est pas</b> sommable : changer l’ordre peut changer la somme.</div></aside>
+</section>
+
+<section data-title="2. Espace probabilisé">
+<div>
+<h2>2. L’espace probabilisé \((\Omega,\mathcal A,\mathbf P)\)</h2>
+<p>Une <b>tribu</b> (ou <b>σ-algèbre</b>) sur l’univers \(\Omega\) est un ensemble \(\mathcal A\) de parties de \(\Omega\) tel que :</p>
+<ul><li>\({\Omega\in\mathcal A}\) ;</li><li>si \({A\in\mathcal A}\), alors \({\overline A\in\mathcal A}\) ;</li><li>si \((A_n)_{n\in\mathbb N}\) est une suite d’éléments de \(\mathcal A\), alors \({\bigcup_{n\in\mathbb N}A_n\in\mathcal A}\).</li></ul>
+<p>Le couple \((\Omega,\mathcal A)\) est un <b>espace probabilisable</b>. Ses <b>événements</b> sont les éléments de \(\mathcal A\). Par passage au contraire, on peut aussi prendre une <b>intersection</b> finie ou dénombrable d’événements.</p>
+<p>Pourquoi cette nouveauté ? Pour répéter un jeu sans fixer d’avance le nombre de parties. « Obtenir pile un jour » est la réunion des événements « le premier pile arrive au lancer \(n\) ».</p>
+<h3>Probabilité</h3>
+<p>Une <b>probabilité</b> est une application \({\mathbf P:\mathcal A\to[0,1]}\) telle que \({\mathbf P(\Omega)=1}\) et qui est <b>σ-additive</b> : pour toute suite d’événements <b>deux à deux incompatibles</b>,</p>
+<div class="co-key">\[\mathbf P\left(\bigcup_{n=0}^{+\infty}A_n\right)=\sum_{n=0}^{+\infty}\mathbf P(A_n)\]</div>
+<p>Les règles de première année restent vraies : contraire, croissance, \({\mathbf P(A\cup B)=\mathbf P(A)+\mathbf P(B)-\mathbf P(A\cap B)}\).</p>
+<h3>Système complet</h3>
+<p>Un <b>système complet d’événements</b> est une famille finie <b>ou dénombrable</b> d’événements deux à deux incompatibles, de réunion \(\Omega\). Il existe une plus petite tribu qui le contient (admis) : la tribu <b>engendrée</b>. Ses éléments sont les réunions de certains \(A_i\).</p>
+<h3>Continuité monotone</h3>
+<div class="co-key">\[(A_k)\text{ croissante : }\ \mathbf P\left(\bigcup_{k=1}^{+\infty}A_k\right)=\lim_{k\to+\infty}\mathbf P(A_k)\]\[(A_k)\text{ décroissante : }\ \mathbf P\left(\bigcap_{k=1}^{+\infty}A_k\right)=\lim_{k\to+\infty}\mathbf P(A_k)\]</div>
+<details><summary>Voir la démonstration</summary><p>Cas croissant. On pose \({C_1=A_1}\) et \({C_k=A_k\setminus A_{k-1}}\) pour \({k\ge2}\). Les \(C_k\) sont deux à deux incompatibles, et \({\bigcup_{k\le n}C_k=A_n}\). Donc \({\mathbf P(A_n)=\sum_{k=1}^n\mathbf P(C_k)}\).</p><p>Quand \({n\to+\infty}\), la σ-additivité donne \({\mathbf P\left(\bigcup C_k\right)=\mathbf P\left(\bigcup A_k\right)}\).</p><p>Cas décroissant : on applique le premier cas aux \(\overline{A_k}\).</p></details>
+<p>Pour une suite <b>quelconque</b> \((B_k)\), on l’applique aux réunions et aux intersections partielles :\[\mathbf P\left(\bigcup_{k=1}^{+\infty}B_k\right)=\lim_{n\to+\infty}\mathbf P\left(\bigcup_{k=1}^nB_k\right)\]\[\mathbf P\left(\bigcap_{k=1}^{+\infty}B_k\right)=\lim_{n\to+\infty}\mathbf P\left(\bigcap_{k=1}^nB_k\right)\]</p>
+<p>Avec \({\mathbf P\left(\bigcup_{k\le n}B_k\right)\le\sum_{k\le n}\mathbf P(B_k)}\), la limite donne la <b>sous-additivité</b> :</p>
+<div class="co-key">\[\mathbf P\left(\bigcup_{k=1}^{+\infty}B_k\right)\le\sum_{k=1}^{+\infty}\mathbf P(B_k)\]</div>
+<h3>Négligeable, presque sûr</h3>
+<p>Un événement est <b>négligeable</b> si sa probabilité est 0. Il est <b>presque sûr</b> (ou quasi certain) si elle vaut 1. Une réunion finie ou dénombrable d’événements négligeables est négligeable. Une intersection finie ou dénombrable d’événements presque sûrs est presque sûre.</p>
+<p><b>Exemple.</b> On lance une pièce équilibrée sans fin. \(A_n\) : « les \(n\) premiers lancers donnent pile ». La suite \((A_n)\) est décroissante et \({\mathbf P(A_n)=2^{-n}}\). Donc « toujours pile » a la probabilité \({\lim2^{-n}=0}\). Cet événement est négligeable, mais <b>pas impossible</b>.</p>
+</div>
+<aside><div><b>La lettre σ</b>Dans σ-algèbre et σ-additif, σ veut dire « dénombrable ». Rien à voir avec l’écart-type, noté aussi σ.</div><div><b>Pourquoi pas toutes les parties ?</b>Choisir \({\mathcal A=\mathcal P(\Omega)}\) n’est pas toujours une bonne idée. Plus la tribu est grande, plus il y a de contraintes : une probabilité peut ne plus exister.</div><div><b class="is-trap">Piège</b>La continuité demande une suite <b>monotone</b>. Sinon, passe par les réunions ou les intersections partielles.</div></aside>
+</section>
+
+<section data-title="3. Conditionner">
+<div>
+<h2>3. Conditionner et reconnaître l’indépendance</h2>
+<p>Soit \(A\) un événement avec \({\mathbf P(A)\ne0}\). La <b>probabilité sachant \(A\)</b> est :</p>
+<div class="co-key">\[P_A(B)=\mathbf P(B\mid A)=\frac{\mathbf P(A\cap B)}{\mathbf P(A)}\]</div>
+<p>\(P_A\) est une vraie probabilité : \((\Omega,\mathcal A,P_A)\) est un nouvel espace probabilisé. Toutes les règles s’y appliquent.</p>
+<h3>Les trois formules</h3>
+<ul><li><b>Probabilités composées</b>, si \({\mathbf P(A_1\cap\dots\cap A_{n-1})\ne0}\) :\[\begin{aligned}&amp;\mathbf P(A_1\cap\dots\cap A_n)\\&amp;=\mathbf P(A_1)\,P_{A_1}(A_2)\cdots P_{A_1\cap\dots\cap A_{n-1}}(A_n)\end{aligned}\]</li><li><b>Probabilités totales</b>, si \((A_n)_{n\in\mathbb N}\) est un système complet d’événements non négligeables :\[\mathbf P(B)=\sum_{n=0}^{+\infty}\mathbf P(B\cap A_n)=\sum_{n=0}^{+\infty}\mathbf P(A_n)P_{A_n}(B)\]</li><li><b>Bayes</b>, avec le même système et \({\mathbf P(B)\ne0}\) :\[P_B(A_k)=\frac{\mathbf P(A_k)P_{A_k}(B)}{\sum_{n=0}^{+\infty}\mathbf P(A_n)P_{A_n}(B)}\]</li></ul>
+<p>Avec un système fini, les sommes sont finies.</p>
+<p><b>Exemple : la météo.</b> Après un jour de soleil, il fait soleil avec la probabilité 0,9. Après un jour de pluie, avec la probabilité 0,5. Seul le jour présent compte pour le lendemain : c’est une <b>chaîne de Markov</b>. Soit \(p_n\) la probabilité de soleil au jour \(n\), avec \({p_0\in\left]0,1\right[}\). Les probabilités totales donnent :\[p_{n+1}=0{,}9\,p_n+0{,}5\,(1-p_n)=0{,}4\,p_n+0{,}5\]</p>
+<p>Le point fixe est \(\frac56\), donc \({p_n=\frac56+0{,}4^n\left(p_0-\frac56\right)}\). À long terme, il fait soleil 5 jours sur 6, quelle que soit la valeur de \(p_0\).</p>
+<h3>Indépendance</h3>
+<p>\(A\) et \(B\) sont <b>indépendants</b> si \({\mathbf P(A\cap B)=\mathbf P(A)\mathbf P(B)}\). Une famille \((A_i)_{i\in I}\) est <b>indépendante</b> (on dit aussi mutuellement) si, pour tout \({n\in\mathbb N^*}\) et tous indices <b>distincts</b> \({i_1,\dots,i_n}\) :</p>
+<div class="co-key">\[\mathbf P\left(\bigcap_{j=1}^nA_{i_j}\right)=\prod_{j=1}^n\mathbf P(A_{i_j})\]</div>
+<ul><li>Toute sous-famille est alors indépendante. En particulier, les \(A_i\) sont indépendants deux à deux.</li><li>On peut remplacer certains \(A_i\) par \(\overline{A_i}\) : la famille reste indépendante. Pour deux : \({\mathbf P(\overline A\cap B)=\mathbf P(B)-\mathbf P(A)\mathbf P(B)=\mathbf P(\overline A)\mathbf P(B)}\).</li></ul>
+</div>
+<aside><div><b class="is-trap">Piège</b>Deux à deux ne suffit pas. Deux pièces équilibrées : « la 1<sup>re</sup> donne pile », « la 2<sup>e</sup> donne pile », « elles donnent le même côté ». Chaque couple est indépendant. Mais les trois ensemble ont la probabilité \(\frac14\), pas \(\frac18\).</div><div><b>Au concours</b>Avant les probabilités totales, écris la phrase : « … est un système complet d’événements ». Elle rapporte des points.</div></aside>
+</section>
+
+<section data-title="4. Variables aléatoires">
+<div>
+<h2>4. Variables aléatoires réelles</h2>
+<p>Une <b>variable aléatoire réelle</b> sur \((\Omega,\mathcal A,\mathbf P)\) est une application \({X:\Omega\to\mathbb R}\) telle que :</p>
+<div class="co-key">\[\forall x\in\mathbb R,\quad X^{-1}\left(\left]-\infty,x\right]\right)\in\mathcal A\]</div>
+<p>Cette partie est \({\{\omega\in\Omega\mid X(\omega)\le x\}}\). On la note \({(X\le x)}\) ou \({\{X\le x\}}\). De même, \({(X\in A)}\) est l’ensemble des \(\omega\) tels que \({X(\omega)\in A}\). La définition dit donc : « \({X\le x}\) » est un événement, et il a une probabilité.</p>
+<h3>Tous les intervalles conviennent</h3>
+<p>Avec des complémentaires, des réunions et des intersections finies ou dénombrables, on obtient les autres intervalles :</p>
+<ul><li>\({(X\gt a)=\overline{(X\le a)}}\) ;</li><li>\({(X\ge a)=\bigcap_{k\in\mathbb N^*}\left(X\gt a-\frac1k\right)}\) ;</li><li>\({(X\lt a)=\overline{(X\ge a)}}\) ;</li><li>\({(a\lt X\le b)=(X\le b)\setminus(X\le a)}\) ;</li><li>\({(a\le X\le b)=(X\le b)\setminus(X\lt a)}\) ;</li><li>\({(a\le X\lt b)=(X\lt b)\setminus(X\lt a)}\) ;</li><li>\({(a\lt X\lt b)=(X\lt b)\setminus(X\le a)}\).</li></ul>
+<p>Plus généralement, \({\mathbf P(X\in A)}\) a un sens pour toute partie \(A\) construite ainsi à partir des \(\left]-\infty,x\right]\).</p>
+<h3>Fabriquer d’autres variables</h3>
+<ul><li>Si \({f:\mathbb R^k\to\mathbb R}\) est <b>continue</b>, \({f(X_1,\dots,X_k)}\) est une variable aléatoire (admis). Donc la somme, le produit, le minimum et le maximum d’un nombre fini de variables aussi.</li><li>Si \({f:\mathbb R\to\mathbb R}\) est <b>monotone</b>, ou monotone par morceaux, \({f(X)=f\circ X}\) est une variable aléatoire.</li><li>Si une suite \((X_n)\) de variables aléatoires <b>converge simplement</b> vers \({X:\Omega\to\mathbb R}\), alors \(X\) est une variable aléatoire.</li></ul>
+<details><summary>Voir la démonstration de la limite simple</summary><p>Soit \({x\in\mathbb R}\). On traduit la limite avec des quantificateurs :\[(X\le x)=\bigcap_{k\ge1}\ \bigcup_{N\in\mathbb N}\ \bigcap_{n\ge N}\left(X_n\le x+\tfrac1k\right)\]</p><p>Si \({X(\omega)\le x}\), alors pour chaque \(k\), \({X_n(\omega)\le x+\frac1k}\) à partir d’un certain rang. Réciproquement, si \(\omega\) est à droite, on passe à la limite en \(n\) : \({X(\omega)\le x+\frac1k}\) pour tout \(k\), donc \({X(\omega)\le x}\).</p><p>Il n’y a que des opérations dénombrables : c’est un événement.</p></details>
+<h3>La loi</h3>
+<p>\(\mathcal I(\mathbb R)\) est l’ensemble des intervalles de \(\mathbb R\). La <b>loi</b> de \(X\) est l’application qui, à un intervalle \(J\), associe \({\mathbf P(X\in J)}\). Pour une famille finie \({(X_1,\dots,X_k)}\), c’est l’application :\[(J_1,\dots,J_k)\mapsto\mathbf P(X_1\in J_1,\dots,X_k\in J_k)\]</p>
+<p>La virgule veut dire « et » : c’est la probabilité de \({\bigcap_{i=1}^k(X_i\in J_i)}\).</p>
+</div>
+<aside><div><b>À retenir</b>Deux variables différentes peuvent avoir la même loi. Avec une pièce équilibrée, le nombre de piles et le nombre de faces ont la même loi, mais ne sont jamais égaux.</div><div><b>Pour info</b>La <b>tribu borélienne</b> est la plus petite tribu sur \(\mathbb R\) qui contient tous les intervalles. Aucun résultat sur elle n’est exigible.</div></aside>
+</section>
+
+<section data-title="5. Répartition">
+<div>
+<h2>5. La fonction de répartition</h2>
+<div class="co-key">\[\forall t\in\mathbb R,\quad F_X(t)=\mathbf P(X\le t)\]</div>
+<p>\(F_X\) est <b>croissante</b>, <b>continue à droite</b> en tout point, de limite 0 en \(-\infty\) et 1 en \(+\infty\).</p>
+<details><summary>Voir la démonstration</summary><p><b>Croissante :</b> si \({s\le t}\), alors \({(X\le s)\subset(X\le t)}\).</p><p><b>Limites :</b> \(F_X\) est monotone, donc ses limites existent, et une suite suffit pour les trouver. Les \({(X\le n)}\) croissent vers \(\Omega\), et les \({(X\le-n)}\) décroissent vers \(\emptyset\). La continuité monotone donne 1 et 0.</p><p><b>À droite :</b> \({(X\le t)=\bigcap_{n\ge1}\left(X\le t+\frac1n\right)}\). La suite est décroissante, donc \({F_X\left(t+\frac1n\right)\to F_X(t)}\).</p><p><b>À gauche :</b> \({(X\lt t)=\bigcup_{n\ge1}\left(X\le t-\frac1n\right)}\). La suite est croissante, donc \({\lim_{t^-}F_X=\mathbf P(X\lt t)}\).</p></details>
+<p>Elle <b>caractérise la loi</b> : avec \(F_X\) seule, on calcule la probabilité de tout intervalle. On note \({F_X(a^-)}\) la limite à gauche \({\lim_{a^-}F_X}\).</p>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th>Événement</th><th>Probabilité</th></tr></thead><tbody>
+<tr><td>\({X\gt a}\)</td><td>\({1-F_X(a)}\)</td></tr>
+<tr><td>\({X\ge a}\)</td><td>\({1-F_X(a^-)}\)</td></tr>
+<tr><td>\({X\lt a}\)</td><td>\({F_X(a^-)}\)</td></tr>
+<tr><td>\({a\lt X\le b}\)</td><td>\({F_X(b)-F_X(a)}\)</td></tr>
+<tr><td>\({a\le X\le b}\)</td><td>\({F_X(b)-F_X(a^-)}\)</td></tr>
+<tr><td>\({a\le X\lt b}\)</td><td>\({F_X(b^-)-F_X(a^-)}\)</td></tr>
+<tr><td>\({a\lt X\lt b}\)</td><td>\({F_X(b^-)-F_X(a)}\)</td></tr>
+<tr><td>\({X=a}\)</td><td>\({F_X(a)-F_X(a^-)}\)</td></tr>
+</tbody></table></div>
+<p>La dernière ligne se lit sur le graphe : \({\mathbf P(X=a)}\) est la <b>hauteur du saut</b> en \(a\). Donc \(F_X\) est continue en \(a\) si et seulement si \({\mathbf P(X=a)=0}\).</p>
+<p><b>Exemple.</b> Un feu est vert 4 fois sur 10 : tu n’attends pas. Sinon, tu attends un temps au hasard entre 0 et 1 minute. L’attente \(X\) vérifie \({F_X(t)=0}\) si \({t\lt0}\), \({F_X(t)=0{,}4+0{,}6\,t}\) si \({t\in[0,1]}\), et 1 ensuite.</p>
+<div class="co-fig"><svg viewBox="0 0 420 256" style="max-width:420px" role="img" aria-label="Fonction de répartition de l’attente au feu : 0 avant 0, un saut de 0,4 en 0, puis une droite qui monte jusqu’à 1"><path class="ax" d="M30 220H408M130 240V20"/><path class="dash" d="M130 40H400"/><path class="curve" d="M34 220H130M130 148.0L300 40H400"/><path style="fill:none;stroke:#B8620E;stroke-width:3;stroke-dasharray:6 4" d="M130 220V148.0"/><circle cx="130" cy="220" r="5" fill="#fff" style="stroke:var(--tone);stroke-width:2"/><circle cx="130" cy="148.0" r="6" fill="var(--tone)"/><path class="dash" d="M300 40V220"/><text class="sm" x="118" y="153.0" text-anchor="end">0,4</text><text class="sm" x="118" y="45" text-anchor="end">1</text><text class="sm" x="116" y="240" text-anchor="middle">0</text><text class="sm" x="300" y="240" text-anchor="middle">1</text><text class="it" x="398" y="242" font-size="18" >t</text><text class="sm" x="144" y="190.0" style="fill:#B8620E">saut : P(X = 0) = 0,4</text><text class="it" x="316" y="84" font-size="20" >F<tspan font-size="70%" dy="5">X</tspan><tspan dy="-5">(t)</tspan></text></svg></div>
+<p>Pour une famille finie, on définit aussi \({(t_1,\dots,t_k)\mapsto\mathbf P(X_1\le t_1,\dots,X_k\le t_k)}\). Elle caractérise de même la loi de la famille. Aucune théorie n’est au programme sur elle.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Le programme met \({\le}\) dans la définition. D’où la continuité <b>à droite</b>, pas à gauche.</div><div><b>Hors programme</b>La réciproque : toute fonction qui a ces propriétés est la fonction de répartition d’une variable aléatoire.</div><div><b>Deux familles</b>Le programme étudie les lois <b>discrètes</b> et les lois <b>à densité</b>. L’attente au feu mélange les deux.</div></aside>
+</section>
+
+<section data-title="6. Lois discrètes">
+<div>
+<h2>6. Les lois discrètes</h2>
+<p>\(X\) est de <b>loi discrète</b> s’il existe \({\Omega'\in\mathcal A}\), avec \({\mathbf P(\Omega')=1}\), tel que \({D=X(\Omega')}\) soit <b>au plus dénombrable</b>. On retire de \(D\) les \(x\) tels que \({\mathbf P(X=x)=0}\). Il reste les <b>valeurs possibles</b> de \(X\).</p>
+<p>La loi est donnée par \(D\) et par les nombres \({\mathbf P(X=x)}\), pour \({x\in D}\). Ils sont positifs, de somme 1, et :</p>
+<div class="co-key">\[\mathbf P(X\in A)=\sum_{x\in A\cap D}\mathbf P(X=x)\]</div>
+<p>La loi est dite <b>discrète usuelle</b> si on peut ranger les valeurs dans l’ordre croissant : il existe un intervalle \(J\) de \(\mathbb Z\) et une bijection croissante \({k\mapsto x_k}\) de \(J\) sur \(D\). On présente alors la loi en tableau, avec \({p_k=\mathbf P(X=x_k)}\). Par exemple, pour le rang du premier pile d’une pièce équilibrée :</p>
+<div class="co-scroll"><table class="co-tight"><tbody>
+<tr><td>\(x_k\)</td><td>1</td><td>2</td><td>3</td><td>4</td><td>…</td></tr>
+<tr><td>\(p_k\)</td><td>\(\frac12\)</td><td>\(\frac14\)</td><td>\(\frac18\)</td><td>\(\frac1{16}\)</td><td>…</td></tr>
+<tr><td>Cumul</td><td>\(\frac12\)</td><td>\(\frac34\)</td><td>\(\frac78\)</td><td>\(\frac{15}{16}\)</td><td>…</td></tr>
+<tr><td>\(x_kp_k\)</td><td>\(\frac12\)</td><td>\(\frac12\)</td><td>\(\frac38\)</td><td>\(\frac14\)</td><td>…</td></tr>
+</tbody></table></div>
+<p>Un <b>tableur</b> calcule ces lignes très vite. La dernière sert pour l’espérance.</p>
+<h3>Reconnaître une loi usuelle</h3>
+<p>On note \({q=1-p}\). La loi certaine et les trois premières lignes viennent de première année.</p>
+<div class="co-scroll"><table class="co-stack co-tight"><thead><tr><th>Loi</th><th>Situation</th><th>Probabilités</th></tr></thead><tbody>
+<tr><td><b>Bernoulli</b> \({\mathcal B(p)}\)</td><td>Une épreuve : succès ou échec</td><td>\({\mathbf P(X=1)=p}\), \({\mathbf P(X=0)=q}\)</td></tr>
+<tr><td><b>Binomiale</b> \({\mathcal B(n,p)}\)</td><td>Nombre de succès en \(n\) épreuves indépendantes</td><td>\({\dbinom nkp^kq^{n-k}}\), \({0\le k\le n}\)</td></tr>
+<tr><td><b>Uniforme</b> \({\mathcal U(\llbracket a,b\rrbracket)}\)</td><td>\(N\) entiers aussi probables, \({N=b-a+1}\)</td><td>\({\dfrac1N}\)</td></tr>
+<tr><td><b>Géométrique</b> \({\mathcal G(p)}\), \({p\in\left]0,1\right[}\)</td><td>Rang du <b>premier succès</b> dans des épreuves indépendantes</td><td>\({q^{k-1}p}\), \({k\in\mathbb N^*}\)</td></tr>
+<tr><td><b>Poisson</b> \({\mathcal P(\lambda)}\), \({\lambda\gt0}\)</td><td>Nombre d’événements rares</td><td>\({e^{-\lambda}\dfrac{\lambda^k}{k!}}\), \({k\in\mathbb N}\)</td></tr>
+<tr><td><b>Hypergéométrique</b></td><td>\(n\) tirages <b>sans remise</b> parmi \(N\) objets, dont \(K\) marqués</td><td>\({\dfrac{\binom Kk\binom{N-K}{n-k}}{\binom Nn}}\), \({0\le k\le n}\)</td></tr>
+</tbody></table></div>
+<p>Les sommes valent bien 1 : \({\sum_{k\ge1}q^{k-1}p=\frac p{1-q}=1}\), et \({\sum_{k\ge0}\frac{\lambda^k}{k!}=e^\lambda}\).</p>
+<p><b>Loi géométrique.</b> « \({X\gt n}\) » veut dire « \(n\) échecs d’abord ». Donc \({\mathbf P(X\gt n)=q^n}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Ici, \({\mathcal G(p)}\) commence à <b>1</b> : on compte aussi l’essai réussi. Si on compte seulement les échecs, on obtient \({X-1}\), à valeurs dans \(\mathbb N\).</div><div><b>Avec ou sans remise</b>Avec remise : binomiale. Sans remise : hypergéométrique, avec la convention \({\binom Kk=0}\) si \({k\gt K}\). Si la population est très grande, la différence s’efface (partie 15).</div></aside>
+</section>
+
+<section data-title="7. Lois à densité">
+<div>
+<h2>7. Les lois à densité</h2>
+<p>\(X\) est de <b>loi à densité</b>, ou de <b>loi continue</b>, si :</p>
+<ul><li>\(F_X\) est <b>continue</b> sur \(\mathbb R\) ;</li><li>\(F_X\) est de classe \(\mathcal C^1\) sur \(\mathbb R\) privé d’un ensemble <b>fini</b> \(F\), peut-être vide.</li></ul>
+<p>La <b>densité</b> de \(X\) est alors la dérivée de \(F_X\) :</p>
+<div class="co-key">\[f_X(t)=\begin{cases}F_X'(t)&amp;\text{si }t\in\mathbb R\setminus F\\0&amp;\text{si }t\in F\end{cases}\]</div>
+<p>\(f_X\) est <b>positive</b>, <b>continue sur \(\mathbb R\setminus F\)</b>, et \({\int_{-\infty}^{+\infty}f_X(t)\,dt=1}\) (intégrale convergente). Pour tout intervalle \(I\) d’extrémités \({a\le b}\), finies ou infinies, ouvertes ou fermées :</p>
+<div class="co-key">\[\mathbf P(X\in I)=\int_a^bf_X(t)\,dt\]</div>
+<p>Une probabilité est donc une <b>aire</b>. Chaque point a une probabilité nulle : \({\mathbf P(X=t)=0}\), car \(F_X\) n’a pas de saut.</p>
+<div class="co-fig"><svg viewBox="0 0 430 290" style="max-width:430px" role="img" aria-label="En haut, une densité avec l’aire entre a et b. En bas, la fonction de répartition : elle monte entre a et b de la même valeur que cette aire"><path d="M110.0 122L110.0 36.7L112.2 35.3L114.4 34.1L116.6 33.1L118.8 32.2L121.0 31.5L123.2 31.0L125.4 30.5L127.6 30.2L129.8 30.0L132.0 30.0L134.2 30.0L136.4 30.2L138.6 30.5L140.8 30.8L143.0 31.3L145.2 31.8L147.4 32.5L149.6 33.2L151.8 33.9L154.0 34.8L156.2 35.7L158.4 36.6L160.6 37.7L162.8 38.7L165.0 39.8L167.2 41.0L169.4 42.1L171.6 43.3L173.8 44.6L176.0 45.8L178.2 47.1L180.4 48.4L182.6 49.7L184.8 51.0L187.0 52.4L189.2 53.7L191.4 55.1L193.6 56.4L195.8 57.8L198.0 59.1L198.0 122Z" style="fill:#B8620E;fill-opacity:.22"/><path class="ax" d="M44 14V122H410M44 150V266H410"/><path class="dash" d="M44 162H406"/><path class="curve" d="M44.0 122.0L46.9 121.3L49.9 119.4L52.8 116.4L55.7 112.7L58.7 108.5L61.6 103.8L64.5 98.8L67.5 93.6L70.4 88.4L73.3 83.2L76.3 78.1L79.2 73.1L82.1 68.3L85.1 63.8L88.0 59.5L90.9 55.4L93.9 51.7L96.8 48.3L99.7 45.1L102.7 42.3L105.6 39.8L108.5 37.6L111.5 35.7L114.4 34.1L117.3 32.8L120.3 31.8L123.2 31.0L126.1 30.4L129.1 30.1L132.0 30.0L134.9 30.1L137.9 30.4L140.8 30.8L143.7 31.5L146.7 32.2L149.6 33.2L152.5 34.2L155.5 35.4L158.4 36.6L161.3 38.0L164.3 39.4L167.2 41.0L170.1 42.5L173.1 44.2L176.0 45.8L178.9 47.5L181.9 49.3L184.8 51.0L187.7 52.8L190.7 54.6L193.6 56.4L196.5 58.2L199.5 60.0L202.4 61.8L205.3 63.6L208.3 65.3L211.2 67.1L214.1 68.8L217.1 70.5L220.0 72.2L222.9 73.8L225.9 75.4L228.8 77.0L231.7 78.6L234.7 80.1L237.6 81.6L240.5 83.0L243.5 84.5L246.4 85.8L249.3 87.2L252.3 88.5L255.2 89.8L258.1 91.0L261.1 92.2L264.0 93.4L266.9 94.5L269.9 95.6L272.8 96.6L275.7 97.7L278.7 98.7L281.6 99.6L284.5 100.5L287.5 101.4L290.4 102.3L293.3 103.1L296.3 103.9L299.2 104.7L302.1 105.4L305.1 106.1L308.0 106.8L310.9 107.5L313.9 108.1L316.8 108.7L319.7 109.3L322.7 109.9L325.6 110.4L328.5 110.9L331.5 111.4L334.4 111.9L337.3 112.4L340.3 112.8L343.2 113.2L346.1 113.6L349.1 114.0L352.0 114.4L354.9 114.8L357.9 115.1L360.8 115.4L363.7 115.7L366.7 116.0L369.6 116.3L372.5 116.6L375.5 116.8L378.4 117.1L381.3 117.3L384.3 117.5L387.2 117.8L390.1 118.0L393.1 118.2L396.0 118.4"/><path class="curve" d="M44.0 266.0L46.9 266.0L49.9 266.0L52.8 265.9L55.7 265.7L58.7 265.5L61.6 265.2L64.5 264.8L67.5 264.2L70.4 263.6L73.3 262.9L76.3 262.0L79.2 261.1L82.1 260.0L85.1 258.9L88.0 257.6L90.9 256.3L93.9 254.9L96.8 253.5L99.7 251.9L102.7 250.3L105.6 248.7L108.5 247.0L111.5 245.2L114.4 243.5L117.3 241.7L120.3 239.8L123.2 238.0L126.1 236.1L129.1 234.3L132.0 232.4L134.9 230.5L137.9 228.6L140.8 226.8L143.7 224.9L146.7 223.1L149.6 221.2L152.5 219.4L155.5 217.7L158.4 215.9L161.3 214.2L164.3 212.5L167.2 210.8L170.1 209.2L173.1 207.6L176.0 206.0L178.9 204.5L181.9 203.0L184.8 201.5L187.7 200.1L190.7 198.7L193.6 197.3L196.5 196.0L199.5 194.7L202.4 193.5L205.3 192.3L208.3 191.1L211.2 190.0L214.1 188.9L217.1 187.8L220.0 186.8L222.9 185.8L225.9 184.8L228.8 183.9L231.7 183.0L234.7 182.1L237.6 181.3L240.5 180.4L243.5 179.7L246.4 178.9L249.3 178.2L252.3 177.5L255.2 176.8L258.1 176.2L261.1 175.6L264.0 175.0L266.9 174.4L269.9 173.8L272.8 173.3L275.7 172.8L278.7 172.3L281.6 171.9L284.5 171.4L287.5 171.0L290.4 170.6L293.3 170.2L296.3 169.8L299.2 169.4L302.1 169.1L305.1 168.8L308.0 168.4L310.9 168.1L313.9 167.9L316.8 167.6L319.7 167.3L322.7 167.1L325.6 166.8L328.5 166.6L331.5 166.4L334.4 166.2L337.3 166.0L340.3 165.8L343.2 165.6L346.1 165.4L349.1 165.2L352.0 165.1L354.9 164.9L357.9 164.8L360.8 164.6L363.7 164.5L366.7 164.4L369.6 164.3L372.5 164.2L375.5 164.1L378.4 164.0L381.3 163.9L384.3 163.8L387.2 163.7L390.1 163.6L393.1 163.5L396.0 163.4"/><path class="dash" d="M110.0 36.7V246.1H44"/><path class="dash" d="M198.0 59.1V195.4H44"/><path style="fill:none;stroke:#B8620E;stroke-width:5" d="M44 246.1V195.4"/><text class="it" x="104.0" y="142" font-size="18" text-anchor="end">a</text><text class="it" x="204.0" y="142" font-size="18" >b</text><text class="it" x="300" y="56" font-size="20" >f<tspan font-size="70%" dy="5">X</tspan></text><text class="it" x="340" y="194" font-size="20" >F<tspan font-size="70%" dy="5">X</tspan></text><text class="sm" x="32" y="167" text-anchor="end">1</text><text class="sm" x="154.0" y="96" text-anchor="middle" style="fill:#B8620E;font-weight:700">aire</text><text class="it" x="410" y="140" font-size="17" >t</text><text class="it" x="410" y="284" font-size="17" >t</text></svg></div>
+<h3>Les lois à connaître</h3>
+<p>La fonction \(\Gamma\) sert pour la loi gamma. Pour \({\alpha\gt0}\) :\[\Gamma(\alpha)=\int_0^{+\infty}t^{\alpha-1}e^{-t}\,dt\]</p>
+<p>Une intégration par parties donne \({\Gamma(\alpha+1)=\alpha\,\Gamma(\alpha)}\). Donc \({\Gamma(n+1)=n!}\) pour \({n\in\mathbb N}\).</p>
+<div class="co-scroll"><table class="co-stack co-tight"><thead><tr><th>Loi</th><th>Densité (0 ailleurs)</th><th>Ce qu’elle modélise</th></tr></thead><tbody>
+<tr><td><b>Uniforme</b> \({\mathcal U([a,b])}\), \({a\lt b}\)</td><td>\({\dfrac1{b-a}}\) sur \(\left]a,b\right[\)</td><td>Un point au hasard dans \([a,b]\)</td></tr>
+<tr><td><b>Exponentielle</b> \({\mathcal E(\lambda)}\), \({\lambda\gt0}\)</td><td>\({\lambda e^{-\lambda t}}\) pour \({t\gt0}\)</td><td>Une durée de vie <b>sans usure</b></td></tr>
+<tr><td><b>Gamma</b> \({\Gamma(\alpha,\lambda)}\), \({\alpha,\lambda\gt0}\)</td><td>\({\dfrac{\lambda^\alpha}{\Gamma(\alpha)}t^{\alpha-1}e^{-\lambda t}}\) pour \({t\gt0}\)</td><td>Une somme de durées exponentielles</td></tr>
+<tr><td><b>Gaussienne</b> (ou normale) \({\mathcal N(\mu,\sigma^2)}\), \({\sigma\gt0}\)</td><td>\({\dfrac1{\sigma\sqrt{2\pi}}e^{-\frac{(t-\mu)^2}{2\sigma^2}}}\) pour \({t\in\mathbb R}\)</td><td>Une somme de beaucoup de petits hasards</td></tr>
+</tbody></table></div>
+<ul><li>\({\mathcal E(\lambda)}\) est la loi \({\Gamma(1,\lambda)}\). Sa fonction de répartition est \({1-e^{-\lambda t}}\) pour \({t\ge0}\), et 0 avant.</li><li>Pour \({\mathcal U([a,b])}\), \({F_X(t)=\frac{t-a}{b-a}}\) sur \([a,b]\).</li><li>\({\mathcal N(0,1)}\) est la loi <b>gaussienne standard</b>. Sa fonction de répartition \(\Phi\) n’a pas de formule simple : on la lit dans une table. Elle vérifie \({\Phi(-x)=1-\Phi(x)}\). On admet la valeur \({\int_{-\infty}^{+\infty}e^{-t^2/2}dt=\sqrt{2\pi}}\).</li></ul>
+<div class="co-fig"><svg viewBox="0 0 420 256" style="max-width:420px" role="img" aria-label="Densité gaussienne : environ 68 % de l’aire à moins d’un écart-type de la moyenne, environ 95 % à moins de deux écarts-types"><path d="M88.0 200L88.0 177.7L92.1 174.5L96.1 171.1L100.2 167.3L104.3 163.3L108.3 158.9L112.4 154.1L116.5 149.1L120.5 143.7L124.6 138.1L128.7 132.2L132.7 126.0L136.8 119.7L140.9 113.2L144.9 106.6L149.0 99.9L153.1 93.3L157.1 86.7L161.2 80.2L165.3 73.9L169.3 67.9L173.4 62.2L177.5 56.9L181.5 52.0L185.6 47.7L189.7 43.9L193.7 40.8L197.8 38.3L201.9 36.5L205.9 35.4L210.0 35.0L214.1 35.4L218.1 36.5L222.2 38.3L226.3 40.8L230.3 43.9L234.4 47.7L238.5 52.0L242.5 56.9L246.6 62.2L250.7 67.9L254.7 73.9L258.8 80.2L262.9 86.7L266.9 93.3L271.0 99.9L275.1 106.6L279.1 113.2L283.2 119.7L287.3 126.0L291.3 132.2L295.4 138.1L299.5 143.7L303.5 149.1L307.6 154.1L311.7 158.9L315.7 163.3L319.8 167.3L323.9 171.1L327.9 174.5L332.0 177.7L332.0 200Z" style="fill:var(--tone);fill-opacity:0.14"/><path d="M149.0 200L149.0 99.9L151.0 96.6L153.1 93.3L155.1 89.9L157.1 86.7L159.2 83.4L161.2 80.2L163.2 77.0L165.3 73.9L167.3 70.9L169.3 67.9L171.4 65.0L173.4 62.2L175.4 59.5L177.5 56.9L179.5 54.4L181.5 52.0L183.6 49.8L185.6 47.7L187.6 45.7L189.7 43.9L191.7 42.3L193.7 40.8L195.8 39.4L197.8 38.3L199.8 37.3L201.9 36.5L203.9 35.8L205.9 35.4L208.0 35.1L210.0 35.0L212.0 35.1L214.1 35.4L216.1 35.8L218.1 36.5L220.2 37.3L222.2 38.3L224.2 39.4L226.3 40.8L228.3 42.3L230.3 43.9L232.4 45.7L234.4 47.7L236.4 49.8L238.5 52.0L240.5 54.4L242.5 56.9L244.6 59.5L246.6 62.2L248.6 65.0L250.7 67.9L252.7 70.9L254.7 73.9L256.8 77.0L258.8 80.2L260.8 83.4L262.9 86.7L264.9 89.9L266.9 93.3L269.0 96.6L271.0 99.9L271.0 200Z" style="fill:var(--tone);fill-opacity:0.22"/><path class="ax" d="M10 200H410"/><path class="curve" d="M14.8 199.0L17.6 198.9L20.4 198.7L23.2 198.5L26.0 198.3L28.7 198.0L31.5 197.7L34.3 197.4L37.1 197.0L39.9 196.6L42.7 196.2L45.5 195.7L48.3 195.1L51.1 194.5L53.8 193.8L56.6 193.0L59.4 192.2L62.2 191.2L65.0 190.2L67.8 189.1L70.6 187.9L73.4 186.6L76.1 185.1L78.9 183.6L81.7 181.9L84.5 180.1L87.3 178.2L90.1 176.1L92.9 173.9L95.7 171.5L98.5 169.0L101.2 166.3L104.0 163.5L106.8 160.5L109.6 157.4L112.4 154.1L115.2 150.7L118.0 147.1L120.8 143.4L123.6 139.6L126.3 135.6L129.1 131.5L131.9 127.3L134.7 123.0L137.5 118.6L140.3 114.1L143.1 109.6L145.9 105.1L148.7 100.5L151.4 95.9L154.2 91.4L157.0 86.8L159.8 82.4L162.6 78.0L165.4 73.7L168.2 69.6L171.0 65.6L173.7 61.7L176.5 58.0L179.3 54.6L182.1 51.4L184.9 48.4L187.7 45.7L190.5 43.2L193.3 41.1L196.1 39.3L198.8 37.7L201.6 36.5L204.4 35.7L207.2 35.2L210.0 35.0L212.8 35.2L215.6 35.7L218.4 36.5L221.2 37.7L223.9 39.3L226.7 41.1L229.5 43.2L232.3 45.7L235.1 48.4L237.9 51.4L240.7 54.6L243.5 58.0L246.3 61.7L249.0 65.6L251.8 69.6L254.6 73.7L257.4 78.0L260.2 82.4L263.0 86.8L265.8 91.4L268.6 95.9L271.3 100.5L274.1 105.1L276.9 109.6L279.7 114.1L282.5 118.6L285.3 123.0L288.1 127.3L290.9 131.5L293.7 135.6L296.4 139.6L299.2 143.4L302.0 147.1L304.8 150.7L307.6 154.1L310.4 157.4L313.2 160.5L316.0 163.5L318.8 166.3L321.5 169.0L324.3 171.5L327.1 173.9L329.9 176.1L332.7 178.2L335.5 180.1L338.3 181.9L341.1 183.6L343.9 185.1L346.6 186.6L349.4 187.9L352.2 189.1L355.0 190.2L357.8 191.2L360.6 192.2L363.4 193.0L366.2 193.8L368.9 194.5L371.7 195.1L374.5 195.7L377.3 196.2L380.1 196.6L382.9 197.0L385.7 197.4L388.5 197.7L391.3 198.0L394.0 198.3L396.8 198.5L399.6 198.7L402.4 198.9L405.2 199.0"/><path class="dash" d="M210 200V35"/><path class="ax" d="M88 195V205"/><text class="it" x="88" y="222" font-size="15" text-anchor="middle">µ − 2σ</text><path class="ax" d="M149 195V205"/><text class="it" x="149" y="222" font-size="15" text-anchor="middle">µ − σ</text><path class="ax" d="M210 195V205"/><text class="it" x="210" y="222" font-size="15" text-anchor="middle">µ</text><path class="ax" d="M271 195V205"/><text class="it" x="271" y="222" font-size="15" text-anchor="middle">µ + σ</text><path class="ax" d="M332 195V205"/><text class="it" x="332" y="222" font-size="15" text-anchor="middle">µ + 2σ</text><rect x="184" y="118" width="52" height="24" rx="5" fill="#fff"/><text class="sm" x="210" y="135" text-anchor="middle" style="font-weight:700">68 %</text><path style="fill:none;stroke:#B8620E;stroke-width:2.4" d="M88 240H332M88 234V246M332 234V246"/><rect x="182" y="229" width="56" height="22" fill="#fff"/><text class="sm" x="210" y="245" text-anchor="middle" style="fill:#B8620E;font-weight:700">95 %</text></svg></div>
+<p><b>Sans mémoire.</b> Si \({X\hookrightarrow\mathcal E(\lambda)}\), alors \({\mathbf P(X\gt t)=e^{-\lambda t}}\) pour \({t\ge0}\). Donc, pour \({s,t\ge0}\) :\[\mathbf P(X\gt s+t\mid X\gt s)=\frac{e^{-\lambda(s+t)}}{e^{-\lambda s}}=\mathbf P(X\gt t)\]</p>
+<p>L’appareil qui a déjà tenu \(s\) heures est « comme neuf ».</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Une densité peut dépasser 1. Pour \({\mathcal U\left(\left[0,\frac12\right]\right)}\), elle vaut 2. Seule l’aire est une probabilité.</div><div><b>La valeur aux points de \(F\)</b>Le programme met 0. Ces points ne changent aucune intégrale.</div><div><b>Le paramètre</b>Dans \({\mathcal N(\mu,\sigma^2)}\), le deuxième nombre est la <b>variance</b>, pas l’écart-type.</div></aside>
+</section>
+
+<section data-title="8. Loi de g(X)">
+<div>
+<h2>8. Trouver la loi de \({Y=g(X)}\)</h2>
+<p>Il n’y a pas de théorème général à connaître. On revient à la définition.</p>
+<ul><li><b>\(X\) discrète :</b> on regroupe les valeurs. \({\mathbf P(Y=y)=\sum\mathbf P(X=x)}\), pour les \(x\) tels que \({g(x)=y}\).</li><li><b>\(X\) à densité :</b> on passe <b>toujours par \(F_Y\)</b>. On écrit \({(Y\le y)}\) avec \(X\), puis on dérive.</li></ul>
+<p><b>Exemple 1 : un carré.</b> \({X\hookrightarrow\mathcal N(0,1)}\) et \({Y=X^2}\). Pour \({y\lt0}\), \({F_Y(y)=0}\). Pour \({y\ge0}\) :\[F_Y(y)=\mathbf P(-\sqrt y\le X\le\sqrt y)=2\Phi(\sqrt y)-1\]</p>
+<p>\(F_Y\) est continue sur \(\mathbb R\), car \({F_Y(0)=0}\). Elle est \(\mathcal C^1\) sur \(\mathbb R^*\). Donc \(Y\) est à densité et, pour \({y\gt0}\) :\[f_Y(y)=\frac{2}{2\sqrt y}\,\Phi'(\sqrt y)=\frac1{\sqrt{2\pi}}\,y^{-1/2}e^{-y/2}\]</p>
+<p>C’est la loi \({\Gamma\left(\frac12,\frac12\right)}\), avec \({\Gamma\left(\frac12\right)=\sqrt\pi}\).</p>
+<p><b>Exemple 2 : fabriquer une loi exponentielle.</b> \({U\hookrightarrow\mathcal U([0,1])}\) et \({X=-\frac1\lambda\ln(1-U)}\) (le cas \({U=1}\) est négligeable). Pour \({x\ge0}\) :\[\mathbf P(X\le x)=\mathbf P\left(U\le1-e^{-\lambda x}\right)=1-e^{-\lambda x}\]</p>
+<p>Et \({F_X(x)=0}\) pour \({x\lt0}\). Donc \({X\hookrightarrow\mathcal E(\lambda)}\). C’est ainsi qu’un ordinateur la simule.</p>
+<p><b>Exemple 3 : changer d’échelle.</b> Si \({X\hookrightarrow\mathcal N(\mu,\sigma^2)}\), le même calcul donne, pour \({a\ne0}\) :</p>
+<div class="co-key">\[aX+b\hookrightarrow\mathcal N(a\mu+b,\,a^2\sigma^2)\]\[\frac{X-\mu}\sigma\hookrightarrow\mathcal N(0,1)\]</div>
+</div>
+<aside><div><b>La rédaction</b>Trois étapes : \(F_Y\) sur tout \(\mathbb R\), puis « continue, et \(\mathcal C^1\) sauf en un nombre fini de points », puis la dérivée.</div><div><b class="is-trap">Piège</b>Si \(g\) est décroissante, l’inégalité change de sens. Avec \({Y=-X}\) : \({F_Y(y)=\mathbf P(X\ge-y)}\).</div></aside>
+</section>
+
+<section data-title="9. Indépendance">
+<div>
+<h2>9. Des variables indépendantes</h2>
+<p>Une famille \((X_j)_{j\in J}\) de variables aléatoires est <b>indépendante</b> si, pour <b>toute</b> famille d’intervalles \((I_j)_{j\in J}\), la famille d’événements \({(X_j\in I_j)_{j\in J}}\) est indépendante. Pour deux variables :\[\mathbf P(X\in I,\,Y\in I')=\mathbf P(X\in I)\,\mathbf P(Y\in I')\]</p>
+<p>Si \(X\) et \(Y\) sont discrètes, il suffit de vérifier, pour toutes les valeurs possibles :</p>
+<div class="co-key">\[\mathbf P(X=x,\,Y=y)=\mathbf P(X=x)\,\mathbf P(Y=y)\]</div>
+<p>L’indépendance de la famille (dite mutuelle) est plus forte que l’indépendance deux à deux. Et elle dépend de la probabilité choisie : des variables indépendantes pour \(\mathbf P\) peuvent ne plus l’être pour \(P_A\).</p>
+<h3>Le lemme des coalitions</h3>
+<p>Si \({X_1,\dots,X_n}\) sont indépendantes, des variables construites sur des <b>groupes séparés</b> sont encore indépendantes. Avec \({0\lt n_1\lt\dots\lt n_k}\) et \({(X_j)_{1\le j\le n_k}}\) indépendante, la famille suivante l’est aussi :\[\begin{aligned}&amp;f_1(X_1,\dots,X_{n_1}),\ f_2(X_{n_1+1},\dots,X_{n_2}),\\&amp;\dots,\ f_k(X_{n_{k-1}+1},\dots,X_{n_k})\end{aligned}\]</p>
+<p><b>Exemple.</b> \({X_1+X_2}\) et \({\max(X_3,X_4)}\) sont indépendantes. Pas forcément \({X_1+X_2}\) et \({X_2X_3}\) : \(X_2\) sert deux fois.</p>
+<h3>Un modèle pour pile ou face sans fin</h3>
+<p>On admet ce résultat : pour des lois discrètes données, il existe un espace probabilisé qui porte une suite \((X_j)_{j\in\mathbb N}\) de variables <b>indépendantes</b> avec ces lois. On peut donc écrire « on lance une pièce une infinité de fois » : c’est une suite de variables de Bernoulli indépendantes.</p>
+<h3>La loi conditionnelle</h3>
+<p>Soit \(A\) un événement non négligeable. La <b>loi de \(X\) sachant \(A\)</b> est la loi de \(X\) pour la probabilité \(P_A\). On l’utilise surtout pour un couple discret, avec \({A=(Y=t)}\) :\[\mathbf P(X=x\mid Y=t)=\frac{\mathbf P(X=x,\,Y=t)}{\mathbf P(Y=t)}\]</p>
+<p><b>Exemple.</b> \(X\) et \(Y\) sont indépendantes, de loi \({\mathcal G(p)}\). Sachant \({X+Y=n}\), avec \({n\ge2}\), les valeurs possibles de \(X\) sont \({1,\dots,n-1}\). Or \({\mathbf P(X=k,Y=n-k)=p^2q^{n-2}}\) ne dépend pas de \(k\). La loi conditionnelle est donc \({\mathcal U(\llbracket1,n-1\rrbracket)}\).</p>
+</div>
+<aside><div><b>Minimum, maximum</b>Avec des variables indépendantes : \({F_{\max}(t)=\prod F_{X_i}(t)}\) et \({\mathbf P(\min\gt t)=\prod\mathbf P(X_i\gt t)}\).</div><div><b class="is-trap">Piège</b>Connaître la loi de \(X\) et celle de \(Y\) ne donne pas la loi du couple. Il faut l’indépendance, ou une information de plus.</div></aside>
+</section>
+
+<section data-title="10. Loi d'une somme">
+<div>
+<h2>10. La loi d’une somme : la convolution</h2>
+<p>\(X_1\) et \(X_2\) sont <b>indépendantes</b>, et \({S=X_1+X_2}\). On découpe selon la valeur de \(X_1\).</p>
+<h3>Deux lois discrètes</h3>
+<p>\(D_1\) et \(D_2\) sont les ensembles de valeurs possibles. Celles de \(S\) sont les \({u+v}\), avec \({u\in D_1}\) et \({v\in D_2}\). Pour un tel \(s\) :</p>
+<div class="co-key">\[\begin{aligned}\mathbf P(S=s)&amp;=\sum_{u\in D_1}\mathbf P(X_1=u)\,\mathbf P(X_2=s-u)\\&amp;=\sum_{v\in D_2}\mathbf P(X_1=s-v)\,\mathbf P(X_2=v)\end{aligned}\]</div>
+<p>C’est la <b>convolution discrète</b> : la formule des probabilités totales avec le système \({(X_1=u)_{u\in D_1}}\), puis l’indépendance.</p>
+<p><b>Exemple : Poisson.</b> \({X_1\hookrightarrow\mathcal P(\lambda)}\) et \({X_2\hookrightarrow\mathcal P(\mu)}\) :\[\begin{aligned}\mathbf P(S=n)&amp;=\sum_{k=0}^ne^{-\lambda}\frac{\lambda^k}{k!}\,e^{-\mu}\frac{\mu^{n-k}}{(n-k)!}\\&amp;=\frac{e^{-(\lambda+\mu)}}{n!}\sum_{k=0}^n\binom nk\lambda^k\mu^{n-k}\\&amp;=e^{-(\lambda+\mu)}\frac{(\lambda+\mu)^n}{n!}\end{aligned}\]</p>
+<p>Donc \({S\hookrightarrow\mathcal P(\lambda+\mu)}\).</p>
+<h3>Une loi discrète et une loi à densité</h3>
+<p>Si \(X_1\) est discrète et \(X_2\) de densité \(f_2\), alors \(S\) est à densité (admis) :</p>
+<div class="co-key">\[f_S(s)=\sum_{u\in D_1}\mathbf P(X_1=u)\,f_2(s-u)\]</div>
+<p><b>Exemple.</b> \({X_1\hookrightarrow\mathcal B\left(\frac12\right)}\) et \({X_2\hookrightarrow\mathcal U([0,1])}\). La densité vaut \(\frac12\) sur \(\left]0,1\right[\) et sur \(\left]1,2\right[\) : \(S\) suit la loi \({\mathcal U([0,2])}\).</p>
+<h3>Deux lois à densité</h3>
+<p>\(S\) est à densité (admis). Sa densité est le <b>produit de convolution</b> de \(f_1\) et \(f_2\) :</p>
+<div class="co-key">\[f_S(s)=\int_{-\infty}^{+\infty}f_1(u)\,f_2(s-u)\,du\]</div>
+<p><b>Exemple : deux uniformes sur \([0,1]\).</b> Le produit vaut 1 si \({0\lt u\lt1}\) et \({s-1\lt u\lt s}\), et 0 sinon. On mesure cet intervalle : \({f_S(s)=s}\) sur \([0,1]\), \({2-s}\) sur \([1,2]\), 0 ailleurs.</p>
+<div class="co-fig"><svg viewBox="0 0 420 222" style="max-width:420px" role="img" aria-label="La densité de la somme de deux variables uniformes sur [0,1] est un triangle : elle monte de 0 à 1, puis descend jusqu’en 2"><path class="ax" d="M50 210V18M30 190H408"/><path class="dash" d="M50 40H210V190"/><path style="fill:none;stroke:#B8620E;stroke-width:2.6;stroke-dasharray:7 5" d="M50 40H210V190"/><path class="curve" d="M32 190H50L210 40L370 190H402"/><text class="sm" x="38" y="45" text-anchor="end">1</text><text class="sm" x="38" y="208" text-anchor="end">0</text><text class="sm" x="210" y="210" text-anchor="middle">1</text><text class="sm" x="370" y="210" text-anchor="middle">2</text><text class="it" x="400" y="212" font-size="18" >s</text><text class="sm" x="76" y="30" style="fill:#B8620E;font-weight:700">une uniforme</text><text class="sm" x="306" y="100" style="fill:var(--tone);font-weight:700">la somme</text></svg></div>
+<h3>Les lois stables par somme</h3>
+<p>Avec des variables <b>indépendantes</b> :</p>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th>\(X_1\) et \(X_2\)</th><th>\({X_1+X_2}\)</th></tr></thead><tbody>
+<tr><td>\({\mathcal B(n,p)}\), \({\mathcal B(m,p)}\)</td><td>\({\mathcal B(n+m,p)}\)</td></tr>
+<tr><td>\({\mathcal P(\lambda)}\), \({\mathcal P(\mu)}\)</td><td>\({\mathcal P(\lambda+\mu)}\)</td></tr>
+<tr><td>\({\Gamma(\alpha,\lambda)}\), \({\Gamma(\beta,\lambda)}\)</td><td>\({\Gamma(\alpha+\beta,\lambda)}\)</td></tr>
+<tr><td>\({\mathcal N(\mu_1,\sigma_1^2)}\), \({\mathcal N(\mu_2,\sigma_2^2)}\)</td><td>\({\mathcal N(\mu_1+\mu_2,\sigma_1^2+\sigma_2^2)}\)</td></tr>
+</tbody></table></div>
+<details><summary>Voir la démonstration pour deux gaussiennes</summary><p>On soustrait les moyennes : il suffit de traiter \({\mu_1=\mu_2=0}\). On pose \({\sigma^2=\sigma_1^2+\sigma_2^2}\) et \({\tau=\frac{\sigma_1\sigma_2}\sigma}\). La mise sous forme canonique donne :\[\frac{u^2}{\sigma_1^2}+\frac{(s-u)^2}{\sigma_2^2}=\frac{1}{\tau^2}\left(u-\frac{\sigma_1^2}{\sigma^2}s\right)^2+\frac{s^2}{\sigma^2}\]</p><p>Donc, en sortant ce qui ne dépend pas de \(u\) :\[f_S(s)=\frac{e^{-\frac{s^2}{2\sigma^2}}}{2\pi\sigma_1\sigma_2}\int_{-\infty}^{+\infty}e^{-\frac1{2\tau^2}\left(u-\frac{\sigma_1^2}{\sigma^2}s\right)^2}du\]</p><p>L’intégrale vaut \({\tau\sqrt{2\pi}}\). Comme \({\frac{\tau}{\sigma_1\sigma_2}=\frac1\sigma}\), il reste la densité de \({\mathcal N(0,\sigma^2)}\).</p></details>
+</div>
+<aside><div><b class="is-trap">Piège</b>Dans l’intégrale, écris d’abord les conditions sur \(u\) : \({f_1(u)\ne0}\) <b>et</b> \({f_2(s-u)\ne0}\). Les bornes dépendent de \(s\).</div><div><b class="is-trap">Piège</b>Pour les gaussiennes, on ajoute les <b>variances</b>, pas les écarts-types. Et pour \(\mathcal B\) ou \(\Gamma\), le second paramètre doit être le même.</div></aside>
+</section>
+
+<section data-title="11. Espérance">
+<div>
+<h2>11. L’espérance</h2>
+<p>C’est la moyenne des valeurs, pondérée par leurs probabilités :</p>
+<div class="co-key">\[\mathbf E(X)=\sum_kx_kp_k\quad\text{(loi discrète)}\]\[\mathbf E(X)=\int_{-\infty}^{+\infty}t\,f_X(t)\,dt\quad\text{(loi à densité)}\]</div>
+<p>Elle existe si la famille \((x_kp_k)_k\) est <b>sommable</b>, ou si \({t\mapsto t\,f_X(t)}\) est <b>intégrable</b> sur \(\mathbb R\). La sommabilité garantit que l’ordre des \(x_k\) ne change pas le résultat. L’intégrabilité joue le même rôle pour une fonction.</p>
+<p><b>Exemple : loi géométrique.</b> D’après la partie 1, \({\mathbf E(X)=p\sum_{k\ge1}kq^{k-1}=\frac p{(1-q)^2}=\frac1p}\). Si un essai réussit 1 fois sur 5, il faut 5 essais en moyenne.</p>
+<p><b>Exemple : loi exponentielle.</b> Par parties, \({\mathbf E(X)=\int_0^{+\infty}\lambda te^{-\lambda t}dt=\frac1\lambda}\).</p>
+<h3>Le transfert</h3>
+<p>Pour \({Y=g(X)}\), inutile de chercher la loi de \(Y\). \(Y\) admet une espérance si et seulement si la famille \((g(x_k)p_k)_k\) est sommable, ou si \({t\mapsto g(t)f_X(t)}\) est intégrable sur \(\mathbb R\). Alors (démonstrations non exigibles) :</p>
+<div class="co-key">\[\mathbf E(g(X))=\sum_kg(x_k)\,p_k\]\[\mathbf E(g(X))=\int_{-\infty}^{+\infty}g(t)\,f_X(t)\,dt\]</div>
+<p>Avec un couple discret, si \({p_{i,j}=\mathbf P(X_1=x_i,X_2=y_j)}\) et si la famille est sommable :\[\mathbf E(g(X_1,X_2))=\sum_{i,j}g(x_i,y_j)\,p_{i,j}\]</p>
+<p><b>Exemples.</b> Si \({X\hookrightarrow\mathcal P(\lambda)}\) : \({\mathbf E\left(2^X\right)=e^{-\lambda}\sum_{k\ge0}\frac{(2\lambda)^k}{k!}=e^\lambda}\). Si \({X\hookrightarrow\mathcal U([0,1])}\) : \({\mathbf E(X^2)=\int_0^1t^2dt=\frac13}\).</p>
+<h3>Les propriétés</h3>
+<p>On les admet dans le cas général. \(X\) et \(Y\) admettent une espérance.</p>
+<ul><li><b>Domination :</b> si \({|Z|\le Y}\), alors \(Z\) admet aussi une espérance.</li><li><b>Linéarité :</b> \({\mathbf E(aX+bY)=a\,\mathbf E(X)+b\,\mathbf E(Y)}\). Sans indépendance !</li><li><b>Positivité, croissance :</b> si \({X\ge0}\), \({\mathbf E(X)\ge0}\). Si \({X\le Y}\), \({\mathbf E(X)\le\mathbf E(Y)}\).</li><li><b>Inégalité triangulaire :</b> \({|\mathbf E(X)|\le\mathbf E(|X|)}\).</li><li><b>Produit :</b> si \(X\) et \(Y\) sont <b>indépendantes</b>, \(XY\) admet une espérance et \({\mathbf E(XY)=\mathbf E(X)\,\mathbf E(Y)}\).</li></ul>
+</div>
+<aside><div><b class="is-trap">Piège</b>L’espérance peut ne pas exister. Si \({\mathbf P(X=k)=\frac1{k(k+1)}}\) pour \({k\ge1}\), alors \({\sum kp_k=\sum\frac1{k+1}}\) diverge.</div><div><b>Astuce</b>Si \(X\) est à valeurs dans \(\mathbb N\), Fubini donne \({\mathbf E(X)=\sum_{n\ge1}\mathbf P(X\ge n)}\), dans \({[0,+\infty]}\).</div><div><b>Hors programme</b>Le transfert à deux variables avec des densités.</div></aside>
+</section>
+
+<section data-title="12. Variance, covariance">
+<div>
+<h2>12. Moments, variance et covariance</h2>
+<p>Le <b>moment d’ordre \(k\)</b> de \(X\), pour \({k\in\mathbb N^*}\), est \({\mathbf E(X^k)}\), s’il existe. Alors les moments d’ordre \({1,\dots,k-1}\) existent aussi, car \({|X|^j\le1+|X|^k}\). Et \({X+\alpha}\) a également un moment d’ordre \(k\), pour tout réel \(\alpha\).</p>
+<h3>Variance et écart-type</h3>
+<p>Si \(X\) admet un moment d’ordre 2, sa <b>variance</b> mesure la dispersion autour de la moyenne, et son <b>écart-type</b> est \({\sigma(X)=\sqrt{\mathbf V(X)}}\) :</p>
+<div class="co-key">\[\begin{aligned}\mathbf V(X)&amp;=\mathbf E\left(\left(X-\mathbf E(X)\right)^2\right)\\&amp;=\mathbf E(X^2)-\mathbf E(X)^2\end{aligned}\]</div>
+<ul><li>\({\mathbf V(X)\ge0}\), et \({\mathbf V(aX+b)=a^2\,\mathbf V(X)}\). En particulier, \({\mathbf V(X+\alpha)=\mathbf V(X)}\).</li><li>\({\mathbf V(X)=0}\) si et seulement si \(X\) est <b>presque sûrement constante</b>.</li></ul>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th>Loi</th><th>Espérance</th><th>Variance</th></tr></thead><tbody>
+<tr><td>\({\mathcal B(p)}\)</td><td>\(p\)</td><td>\(pq\)</td></tr>
+<tr><td>\({\mathcal B(n,p)}\)</td><td>\(np\)</td><td>\(npq\)</td></tr>
+<tr><td>\({\mathcal G(p)}\)</td><td>\({\dfrac1p}\)</td><td>\({\dfrac q{p^2}}\)</td></tr>
+<tr><td>\({\mathcal P(\lambda)}\)</td><td>\(\lambda\)</td><td>\(\lambda\)</td></tr>
+<tr><td>\({\mathcal U([a,b])}\)</td><td>\({\dfrac{a+b}2}\)</td><td>\({\dfrac{(b-a)^2}{12}}\)</td></tr>
+<tr><td>\({\mathcal E(\lambda)}\)</td><td>\({\dfrac1\lambda}\)</td><td>\({\dfrac1{\lambda^2}}\)</td></tr>
+<tr><td>\({\Gamma(\alpha,\lambda)}\)</td><td>\({\dfrac\alpha\lambda}\)</td><td>\({\dfrac\alpha{\lambda^2}}\)</td></tr>
+<tr><td>\({\mathcal N(\mu,\sigma^2)}\)</td><td>\(\mu\)</td><td>\(\sigma^2\)</td></tr>
+</tbody></table></div>
+<p><b>Exemple : loi gamma.</b> On pose \({x=\lambda t}\) dans l’intégrale du transfert :\[\mathbf E(X^k)=\frac{\Gamma(\alpha+k)}{\lambda^k\,\Gamma(\alpha)}\]</p>
+<p>Donc \({\mathbf E(X)=\frac\alpha\lambda}\), \({\mathbf E(X^2)=\frac{\alpha(\alpha+1)}{\lambda^2}}\), et \({\mathbf V(X)=\frac\alpha{\lambda^2}}\).</p>
+<p>La <b>variable centrée</b> associée à \(X\) est \({\widetilde X=X-\mathbf E(X)}\). Si \({\sigma(X)\ne0}\), la <b>variable centrée réduite</b> est \({X^*=\dfrac{X-\mathbf E(X)}{\sigma(X)}}\). Elle a pour espérance 0 et pour variance 1.</p>
+<h3>Covariance</h3>
+<p>\(X\) et \(Y\) admettent un moment d’ordre 2. Alors \(XY\) admet une espérance, et on a l’<b>inégalité de Cauchy-Schwarz</b> :</p>
+<div class="co-key">\[\mathbf E(XY)^2\le\mathbf E(X^2)\,\mathbf E(Y^2)\]</div>
+<details><summary>Voir la démonstration</summary><p>\({|XY|\le\frac12(X^2+Y^2)}\), donc \(XY\) admet une espérance par domination. Pour tout réel \(t\) :\[\begin{aligned}0&amp;\le\mathbf E\left((X+tY)^2\right)\\&amp;=\mathbf E(X^2)+2t\,\mathbf E(XY)+t^2\,\mathbf E(Y^2)\end{aligned}\]</p><p>Si \({\mathbf E(Y^2)\gt0}\), ce trinôme en \(t\) ne change pas de signe : son discriminant est négatif ou nul. C’est l’inégalité.</p><p>Si \({\mathbf E(Y^2)=0}\), l’expression est affine en \(t\) et reste positive. Sa pente \({2\,\mathbf E(XY)}\) est donc nulle.</p></details>
+<p>La <b>covariance</b> dit si \(X\) et \(Y\) varient dans le même sens :</p>
+<div class="co-key">\[\begin{aligned}\operatorname{Cov}(X,Y)&amp;=\mathbf E\left((X-\mathbf E(X))(Y-\mathbf E(Y))\right)\\&amp;=\mathbf E(XY)-\mathbf E(X)\,\mathbf E(Y)\end{aligned}\]\[\mathbf V(X+Y)=\mathbf V(X)+\mathbf V(Y)+2\operatorname{Cov}(X,Y)\]</div>
+<p>Si \(X\) et \(Y\) sont <b>indépendantes</b>, leur covariance est nulle, et \({\mathbf V(X+Y)=\mathbf V(X)+\mathbf V(Y)}\).</p>
+<p><b>La réciproque est fausse.</b> \(X\) vaut \(-1\), 0 ou 1 avec la probabilité \(\frac13\), et \({Y=X^2}\). Alors \({\mathbf E(XY)=\mathbf E(X^3)=0}\) et \({\operatorname{Cov}(X,Y)=0}\). Pourtant, \(X\) détermine \(Y\).</p>
+<p><b>Exemple : une permutation au hasard.</b> On rend leurs copies à \(n\) élèves au hasard (\({n\ge2}\)). \(X\) est le nombre de copies bien rendues. \({X=\sum_{i=1}^nX_i}\), où \(X_i\) vaut 1 si l’élève \(i\) a sa copie. \({\mathbf E(X_i)=\frac1n}\), donc \({\mathbf E(X)=1}\). Pour \({i\ne j}\) :\[\operatorname{Cov}(X_i,X_j)=\frac1{n(n-1)}-\frac1{n^2}=\frac1{n^2(n-1)}\]\[\mathbf V(X)=n\cdot\frac1n\left(1-\frac1n\right)+\frac{n(n-1)}{n^2(n-1)}=1\]</p>
+<h3>Corrélation linéaire</h3>
+<p>Si les deux variances ne sont pas nulles, le <b>coefficient de corrélation linéaire</b> est :</p>
+<div class="co-key">\[\rho(X,Y)=\frac{\operatorname{Cov}(X,Y)}{\sigma(X)\,\sigma(Y)}\in[-1,1]\]</div>
+<ul><li>C’est Cauchy-Schwarz appliqué à \({\widetilde X}\) et \({\widetilde Y}\).</li><li>\({\rho=1}\) équivaut à \({\widetilde Y=\alpha\widetilde X}\) presque sûrement, avec \({\alpha\gt0}\). \({\rho=-1}\) : pareil avec \({\alpha\lt0}\). Donc \(Y\) est une fonction <b>affine</b> de \(X\).</li><li>L’indépendance entraîne \({\rho=0}\). La réciproque est fausse, avec le même exemple.</li></ul>
+</div>
+<aside><div><b class="is-trap">Piège</b>Avec l’indépendance, \({\mathbf V(X-Y)}\) vaut \({\mathbf V(X)+\mathbf V(Y)}\) : c’est encore une <b>somme</b>.</div><div><b>Pour \(n\) variables</b>\({\mathbf V\left(\sum X_i\right)}\) vaut \({\sum\mathbf V(X_i)}\) plus deux fois la somme des \({\operatorname{Cov}(X_i,X_j)}\), pour \({i\lt j}\).</div><div><b>Lire le programme</b>Il écrit \({Y=\alpha X}\) quand \({\rho=\pm1}\). C’est exact pour des variables centrées. Sinon, ajoute une constante.</div></aside>
+</section>
+
+<section data-title="13. Fonctions génératrices">
+<div>
+<h2>13. La fonction génératrice</h2>
+<p>\(X\) est à valeurs dans \(\mathbb N\). Toute sa loi tient dans une seule fonction :</p>
+<div class="co-key">\[G_X(t)=\mathbf E\left(t^X\right)=\sum_{k=0}^{+\infty}\mathbf P(X=k)\,t^k\]</div>
+<ul><li>C’est une série entière de rayon de convergence \({R\ge1}\), et \({G_X(1)=1}\).</li><li>Elle converge <b>normalement</b> sur le disque fermé \({|t|\le1}\), car \({|\mathbf P(X=k)t^k|\le\mathbf P(X=k)}\).</li><li>Donc \(G_X\) est <b>continue sur \([-1,1]\)</b>, et de classe \(\mathcal C^\infty\) sur \(\left]-1,1\right[\).</li></ul>
+<h3>Elle caractérise la loi</h3>
+<p>Un développement en série entière est unique. Donc deux variables à valeurs dans \(\mathbb N\) qui ont la même fonction génératrice ont la même loi, et :</p>
+<div class="co-key">\[\mathbf P(X=k)=\frac{G_X^{(k)}(0)}{k!}\]</div>
+<h3>Les quatre à savoir calculer</h3>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th>Loi</th><th>\({G_X(t)}\)</th></tr></thead><tbody>
+<tr><td>\({\mathcal B(p)}\)</td><td>\({q+pt}\)</td></tr>
+<tr><td>\({\mathcal B(n,p)}\)</td><td>\({(q+pt)^n}\)</td></tr>
+<tr><td>\({\mathcal G(p)}\)</td><td>\({\dfrac{pt}{1-qt}}\), pour \({|t|\lt\dfrac1q}\)</td></tr>
+<tr><td>\({\mathcal P(\lambda)}\)</td><td>\({e^{\lambda(t-1)}}\)</td></tr>
+</tbody></table></div>
+<p>Par exemple, pour la loi géométrique : \({\sum_{k\ge1}pq^{k-1}t^k=pt\sum_{k\ge1}(qt)^{k-1}}\), une série géométrique.</p>
+<h3>Lire les moments en 1</h3>
+<ul><li>\(X\) admet une espérance si et seulement si \(G_X\) est <b>dérivable en 1</b>.</li><li>\(X\) admet un moment d’ordre 2 si et seulement si \(G_X\) a une <b>dérivée seconde en 1</b>.</li></ul>
+<div class="co-key">\[\mathbf E(X)=G_X'(1)\]\[\mathbf E(X^2)-\mathbf E(X)=\mathbf E(X(X-1))=G_X''(1)\]\[\mathbf V(X)=G_X''(1)+G_X'(1)-G_X'(1)^2\]</div>
+<details><summary>Voir la démonstration pour l’espérance</summary><p>On note \({p_k=\mathbf P(X=k)}\). Les dérivées en 1 sont prises à gauche.</p><p><b>Si \({\mathbf E(X)}\) existe :</b> sur \([0,1]\), \({|kp_kt^{k-1}|\le kp_k}\), et \({\sum kp_k}\) converge. La série des dérivées converge normalement. Donc \(G_X\) est \(\mathcal C^1\) sur \([0,1]\) et \({G_X'(1)=\sum_{k\ge1}kp_k=\mathbf E(X)}\).</p><p><b>Si \(G_X\) est dérivable en 1 :</b> pour \({t\in{[0,1[}}\) et \({N\ge1}\), les termes étant positifs :\[\frac{G_X(1)-G_X(t)}{1-t}\ge\sum_{k=1}^Np_k\left(1+t+\dots+t^{k-1}\right)\]</p><p>Quand \({t\to1}\), on obtient \({\sum_{k=1}^Nkp_k\le G_X'(1)}\) pour tout \(N\). La série à termes positifs \({\sum kp_k}\) converge donc.</p><p>Pour l’ordre 2, on refait ce travail avec \(G_X'\).</p></details>
+<p><b>Exemple : Poisson.</b> \({G_X'(1)=\lambda}\) et \({G_X''(1)=\lambda^2}\). Donc \({\mathbf E(X)=\lambda}\) et \({\mathbf V(X)=\lambda^2+\lambda-\lambda^2=\lambda}\).</p>
+<h3>Une somme devient un produit</h3>
+<p>Si \({X_1,\dots,X_n}\) sont <b>indépendantes</b>, à valeurs dans \(\mathbb N\) :</p>
+<div class="co-key">\[G_{X_1+\dots+X_n}(t)=G_{X_1}(t)\cdots G_{X_n}(t)\]</div>
+<p>En effet, \({t^{X_1+\dots+X_n}=t^{X_1}\cdots t^{X_n}}\), et l’espérance d’un produit de variables indépendantes est le produit des espérances.</p>
+<p><b>Exemple.</b> Pour \({\mathcal B(n,p)}\) et \({\mathcal B(m,p)}\) indépendantes : \({(q+pt)^n(q+pt)^m=(q+pt)^{n+m}}\). La somme suit donc \({\mathcal B(n+m,p)}\), sans aucun calcul de coefficient.</p>
+</div>
+<aside><div><b>Au concours</b>Pour la variance, écris \({X^2=X(X-1)+X}\). Tu dois savoir retrouver la formule en une ligne.</div><div><b class="is-trap">Piège</b>Le produit \({G_XG_Y}\) demande l’indépendance. Vérifie aussi que les variables sont à valeurs dans \(\mathbb N\).</div><div><b>Pour info</b>Pour une loi à densité, un outil proche existe : \({t\mapsto\mathbf E(e^{tX})}\), la transformée de Laplace (avec \({e^{itX}}\), celle de Fourier). Aucun résultat n’est au programme.</div></aside>
+</section>
+
+<section data-title="14. Inégalités">
+<div>
+<h2>14. Trois inégalités</h2>
+<h3>Markov</h3>
+<p>Si \(X\) est <b>positive</b> et admet une espérance, alors pour tout \({\alpha\gt0}\) :</p>
+<div class="co-key">\[\mathbf P(X\ge\alpha)\le\frac{\mathbf E(X)}\alpha\]</div>
+<p>Preuve : soit \(Y\) la variable qui vaut \(\alpha\) si \({X\ge\alpha}\), et 0 sinon. Alors \({Y\le X}\), donc \({\alpha\,\mathbf P(X\ge\alpha)=\mathbf E(Y)\le\mathbf E(X)}\).</p>
+<h3><span class="co-nowrap">Bienaymé-Tchebychev</span></h3>
+<p>Si \(X\) admet un moment d’ordre 2, alors pour tout \({\beta\gt0}\) :</p>
+<div class="co-key">\[\mathbf P\left(|X-\mathbf E(X)|\ge\beta\right)\le\frac{\mathbf V(X)}{\beta^2}\]</div>
+<p>Preuve : on applique Markov à \({(X-\mathbf E(X))^2}\), avec \({\alpha=\beta^2}\).</p>
+<p>La variance <b>contrôle</b> donc l’écart entre \(X\) et sa moyenne. <b>Exemple :</b> on lance 1000 fois une pièce équilibrée. \({\mathbf E(X)=500}\) et \({\mathbf V(X)=250}\). Donc \({\mathbf P(|X-500|\ge50)\le\frac{250}{2500}=0{,}1}\).</p>
+<h3>Jensen</h3>
+<p>Si \({f:\mathbb R\to\mathbb R}\) est <b>convexe</b>, et si \(X\) et \(f(X)\) admettent une espérance :</p>
+<div class="co-key">\[f(\mathbf E(X))\le\mathbf E(f(X))\]</div>
+<details><summary>Voir la démonstration (loi discrète)</summary><p>Soit \({m=\mathbf E(X)}\). Comme \(f\) est convexe, la pente \({\tau(x)=\frac{f(x)-f(m)}{x-m}}\) est croissante sur \({\mathbb R\setminus\{m\}}\).</p><p>Soit \(a\) la borne supérieure des \(\tau(x)\) pour \({x\lt m}\). Elle est finie, et \({\tau(x)\ge a}\) pour \({x\gt m}\). En multipliant par \({x-m}\), dans les deux cas :\[\forall x\in\mathbb R,\quad f(x)\ge f(m)+a(x-m)\]</p><p>On prend \({x=x_k}\), on multiplie par \({p_k\ge0}\) et on somme, avec le transfert :\[\mathbf E(f(X))\ge f(m)+a\left(\mathbf E(X)-m\right)=f(m)\]</p></details>
+<p><b>Exemples.</b> \({\mathbf E(X)^2\le\mathbf E(X^2)}\) et \({e^{\mathbf E(X)}\le\mathbf E(e^X)}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Markov demande \({X\ge0}\). Pour une variable quelconque, applique-la à \(|X|\) ou à \({e^{tX}}\).</div><div><b>Une borne large</b>Ces inégalités marchent pour toutes les lois. Elles sont donc souvent très grossières : ici, la vraie probabilité est d’environ \({0{,}002}\).</div><div><b>Dans quel sens ?</b>Pour Jensen, pense à \({\mathbf V(X)\ge0}\) : c’est le cas \({f(x)=x^2}\).</div></aside>
+</section>
+
+<section data-title="15. Théorèmes limites">
+<div>
+<h2>15. Convergences et théorèmes limites</h2>
+<h3>Deux façons de converger</h3>
+<p><b>En probabilité.</b> \((X_n)\) converge en probabilité vers \(Y\) si un écart devient de plus en plus rare :</p>
+<div class="co-key">\[\forall\varepsilon\gt0,\quad\lim_{n\to+\infty}\mathbf P(|Y-X_n|\ge\varepsilon)=0\]</div>
+<p><b>Exemple.</b> Si des variables \({f_k(X)}\) vérifient \({f_k\to g}\) simplement sur \(\mathbb R\), alors \({f_k(X)\to g(X)}\) en probabilité.</p>
+<details><summary>Voir la démonstration</summary><p>Soit \({\varepsilon\gt0}\) et \({A_N=\bigcap_{k\ge N}\left(|f_k(X)-g(X)|\lt\varepsilon\right)}\). La suite \((A_N)\) est croissante. Sa réunion est \(\Omega\), car la limite existe pour chaque \(\omega\). Donc \({\mathbf P(A_N)\to1}\).</p><p>Or \({\mathbf P(|f_N(X)-g(X)|\ge\varepsilon)\le1-\mathbf P(A_N)}\), qui tend vers 0.</p></details>
+<p><b>En loi.</b> \(D_Y\) est l’ensemble des points de discontinuité de \(F_Y\). \((X_n)\) converge en loi vers \(Y\) si :</p>
+<div class="co-key">\[\forall t\in\mathbb R\setminus D_Y,\quad\lim_{n\to+\infty}F_{X_n}(t)=F_Y(t)\]</div>
+<p>On ne compare que des <b>lois</b> : la limite est en fait la loi de \(Y\), pas la variable \(Y\). Si toutes les variables sont à valeurs dans \(\mathbb N\), cela équivaut à :</p>
+<div class="co-key">\[\forall k\in\mathbb N,\quad\lim_{n\to+\infty}\mathbf P(X_n=k)=\mathbf P(Y=k)\]</div>
+<p>La convergence en probabilité <b>entraîne</b> la convergence en loi (admis). La réciproque est fausse. Soit \({X\hookrightarrow\mathcal B\left(\frac12\right)}\) et \({X_n=1-X}\) : \(X_n\) a la loi de \(X\), mais \({|X_n-X|=1}\) toujours.</p>
+<h3>Remplacer une loi par une plus simple</h3>
+<p><b>Binomiale vers Poisson.</b> Si \({X_n\hookrightarrow\mathcal B(n,p_n)}\) et \({np_n\to\lambda\gt0}\), alors \((X_n)\) converge en loi vers une variable de loi \({\mathcal P(\lambda)}\).</p>
+<details><summary>Voir la démonstration</summary><p>\({k\in\mathbb N}\) est fixé, et \({n\ge k}\). Alors :\[\begin{aligned}\mathbf P(X_n=k)=\,&amp;\frac{n(n-1)\cdots(n-k+1)}{n^k}\\&amp;\times\frac{(np_n)^k}{k!}\,(1-p_n)^{n-k}\end{aligned}\]</p><p>Le premier facteur est un produit de \(k\) termes qui tendent vers 1. Le deuxième tend vers \({\frac{\lambda^k}{k!}}\). Enfin \({p_n\to0}\), donc \({(n-k)\ln(1-p_n)\sim-np_n\to-\lambda}\), et le dernier facteur tend vers \(e^{-\lambda}\).</p></details>
+<p>Beaucoup d’essais, un succès rare : Poisson est la <b>loi des événements rares</b>. Avec \({n=100}\) et \({p=0{,}03}\), \({\mathbf P(X=2)=0{,}225}\). La loi \({\mathcal P(3)}\) donne \({0{,}224}\).</p>
+<p><b>Hypergéométrique vers binomiale.</b> On tire \(n\) objets sans remise parmi \(N\), dont \(K_N\) marqués. Si \(n\) est fixé, \({N\to+\infty}\) et \({\frac{K_N}N\to p\in\left]0,1\right[}\), le nombre d’objets marqués converge en loi vers \({\mathcal B(n,p)}\). Dans une grande population, remettre ou non ne change presque rien.</p>
+<details><summary>Voir la démonstration</summary><p>Pour \(N\) assez grand, en écrivant les coefficients avec des produits :\[\mathbf P(X_N=k)=\binom nk\,a_N\,b_N\,c_N\]\[a_N=\frac{K_N\cdots(K_N-k+1)}{N^k}\]\[b_N=\frac{(N-K_N)\cdots(N-K_N-n+k+1)}{N^{n-k}}\]\[c_N=\frac{N^n}{N\cdots(N-n+1)}\]</p><p>Ces trois fractions tendent vers \(p^k\), \({(1-p)^{n-k}}\) et 1.</p></details>
+<h3>La loi faible des grands nombres</h3>
+<p>\((X_n)_{n\ge1}\) est une suite de variables <b>indépendantes</b>, de <b>même loi</b>, avec un <b>moment d’ordre 2</b>. On note \({\mu=\mathbf E(X_1)}\), \({\sigma=\sigma(X_1)}\) et \({M_n=\frac1n\sum_{k=1}^nX_k}\). Alors \((M_n)\) converge en probabilité vers la constante \(\mu\) :</p>
+<div class="co-key">\[\mathbf P\left(|M_n-\mu|\ge\varepsilon\right)\le\frac{\sigma^2}{n\varepsilon^2}\xrightarrow[n\to+\infty]{}0\]</div>
+<p>Preuve : \({\mathbf E(M_n)=\mu}\), et par indépendance \({\mathbf V(M_n)=\frac{n\sigma^2}{n^2}=\frac{\sigma^2}n}\). On applique <span class="co-nowrap">Bienaymé-Tchebychev</span>.</p>
+<p><b>Application.</b> On répète une expérience, et \(X_k\) vaut 1 si \(A\) arrive à la \(k\)-ième fois, 0 sinon. \(M_n\) est la <b>fréquence</b> de \(A\), et elle converge en probabilité vers \({\mathbf P(A)}\). On peut donc <b>estimer</b> une probabilité, ou une espérance, avec une moyenne.</p>
+<h3>Le théorème de la limite centrée</h3>
+<p>Mêmes hypothèses, avec \({\sigma\gt0}\). Alors la somme centrée réduite converge <b>en loi</b> vers une variable de loi \({\mathcal N(0,1)}\) (admis) :</p>
+<div class="co-key">\[S_n^*=\frac1{\sigma\sqrt n}\left(\sum_{k=1}^nX_k-n\mu\right)\]\[\mathbf P(a\le S_n^*\le b)\xrightarrow[n\to+\infty]{}\Phi(b)-\Phi(a)\]</div>
+<p>Peu importe la loi de départ ! Comme \({M_n-\mu=\frac\sigma{\sqrt n}S_n^*}\), l’erreur de la moyenne est de l’ordre de \({\frac\sigma{\sqrt n}}\) : c’est la <b>vitesse</b> de la loi des grands nombres.</p>
+<div class="co-fig co-lab" data-lab="probaLimites">
+<div class="co-row"><label for="coProbaLimites"><b>Ajoute des variables :</b></label><output for="coProbaLimites"></output></div>
+<div class="co-row"><input id="coProbaLimites" type="range" min="0" max="7" step="1" value="2"></div>
+<div><svg data-plot="somme" viewBox="0 0 420 300" role="img" aria-label="Densité de la somme centrée réduite de n variables exponentielles, comparée à la densité gaussienne standard"></svg><p>La densité de \(S_n^*\), et la gaussienne en pointillé</p></div>
+<div><svg data-plot="moyenne" viewBox="0 0 300 300" role="img" aria-label="Densité de la moyenne de n variables exponentielles, de plus en plus serrée autour de 1"></svg><p>La densité de la moyenne \(M_n\)</p></div>
+<div class="co-row is-picks"><button type="button" data-q="0">1</button><button type="button" data-q="2">4</button><button type="button" data-q="5">25</button><button type="button" data-q="7">100</button></div>
+</div>
+<p>Ici, les \(X_k\) suivent la loi \({\mathcal E(1)}\), pas du tout symétrique. À droite, la moyenne se serre autour de 1. À gauche, la somme centrée réduite prend la forme de cloche.</p>
+<p><b>Exemple.</b> On lance 400 fois une pièce équilibrée. \({n\mu=200}\) et \({\sigma\sqrt n=10}\). Donc \({\mathbf P(S\ge220)=\mathbf P(S^*\ge2)\simeq1-\Phi(2)=0{,}023}\). La valeur exacte est \({0{,}026}\).</p>
+<h3>Simuler en Python</h3>
+<pre>from random import random, seed
+from math import log, sqrt
+
+def geometrique(p):
+    """Rang du premier succès."""
+    rang = 1
+    while random() &gt;= p:
+        rang += 1
+    return rang
+
+def exponentielle(lam):
+    """Par la fonction de répartition (partie 8)."""
+    return -log(1 - random()) / lam
+
+seed(1)
+N = 10000
+print("geometrique", sum(geometrique(0.2) for _ in range(N)) / N)
+
+n, compte = 50, 0
+for _ in range(N):
+    S = sum(exponentielle(1) for _ in range(n))
+    if (S - n) / sqrt(n) &lt;= 1:      # mu = sigma = 1
+        compte += 1
+print("limite centree", compte / N)</pre>
+<p>Ce programme affiche :</p>
+<pre>geometrique 4.9621
+limite centree 0.8396</pre>
+<p>La première valeur est proche de \({\frac1p=5}\). La seconde est proche de \({\Phi(1)=0{,}841}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Pourquoi enlever \(D_Y\) ? La constante \({X_n=\frac1n}\) tend vers 0. Pourtant \({F_{X_n}(0)=0}\) et \({F_Y(0)=1}\). Le point 0 est un saut de \(F_Y\) : on ne le regarde pas.</div><div><b>En pratique</b>Pour diviser l’erreur par 10, il faut <b>100 fois</b> plus de mesures.</div><div><b>À retenir</b>\({\Phi(1)=0{,}841}\), \({\Phi(1{,}96)=0{,}975}\), \({\Phi(2)=0{,}977}\).</div><div><b>Hors programme</b>Les applications du théorème aux statistiques, comme les tests.</div></aside>
+</section>
+
+<section data-title="La méthode">
+<div>
+<h2>La méthode pour un problème de probabilités</h2>
+<ol><li><b>Traduis.</b> « Un jour », « jamais » : écris une réunion ou une intersection d’événements.</li><li><b>Infini ?</b> Suite monotone : continuité. Événements deux à deux incompatibles : σ-additivité. Sinon : sous-additivité.</li><li><b>Reconnais la loi.</b> Premier succès : géométrique. Nombre de succès : binomiale. Événements rares : Poisson. Durée sans usure : exponentielle.</li><li><b>Sinon, calcule-la.</b> Discrète : probabilités totales. À densité : \(F_X\), puis la dérivée.</li><li><b>Une somme ?</b> Vérifie l’indépendance. Puis fonction génératrice dans \(\mathbb N\), ou convolution.</li><li><b>Un moment ?</b> Linéarité, transfert ou \({G_X'(1)}\). Justifie l’existence.</li><li><b>Un écart ?</b> Pour majorer : Markov, Tchebychev. Pour approcher : limite centrée.</li></ol>
+</div>
+<aside><div><b>Le contrôle</b>Une loi a pour somme 1, une densité a pour aire 1. Une fonction de répartition monte de 0 à 1. Une variance est positive, et \({|\rho|\le1}\).</div><div><b>Au concours</b>Écris le mot « indépendantes » chaque fois que tu multiplies des probabilités ou que tu ajoutes des variances.</div></aside>
+</section>
+
+</div>
+
+<div data-course-panel="summary">
+<div class="co-bar"><div><h2>La fiche</h2><p>Cache les formules, <span class="co-nowrap">dis-les</span> de tête, puis vérifie.</p></div><button type="button" class="in-button" data-course-hide>Tout cacher</button></div>
+<div class="co-rows">
+<div><div><b>Continuité monotone</b><small>Suite \((A_n)\) croissante</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\mathbf P\left(\bigcup A_n\right)=\lim\mathbf P(A_n)}\)</span></button></div>
+<div><div><b>Saut de \(F_X\)</b><small>\({F_X(t)=\mathbf P(X\le t)}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\mathbf P(X=a)=F_X(a)-F_X(a^-)}\)</span></button></div>
+<div><div><b>Densité</b><small>\({f_X=F_X'}\) hors d’un ensemble fini</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\mathbf P(X\in[a,b])=\int_a^bf_X}\)</span></button></div>
+<div><div><b>Loi géométrique \({\mathcal G(p)}\)</b><small>Premier succès, \({k\ge1}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({q^{k-1}p,\quad\mathbf E=\tfrac1p,\ \mathbf V=\tfrac q{p^2}}\)</span></button></div>
+<div><div><b>Loi de Poisson \({\mathcal P(\lambda)}\)</b><small>Événements rares, \({k\ge0}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({e^{-\lambda}\tfrac{\lambda^k}{k!},\quad\mathbf E=\mathbf V=\lambda}\)</span></button></div>
+<div><div><b>Loi exponentielle \({\mathcal E(\lambda)}\)</b><small>Sans mémoire, \({t\gt0}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\lambda e^{-\lambda t},\quad\mathbf E=\tfrac1\lambda,\ \mathbf V=\tfrac1{\lambda^2}}\)</span></button></div>
+<div><div><b>Loi gamma \({\Gamma(\alpha,\lambda)}\)</b><small>\({t\gt0}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\tfrac{\lambda^\alpha}{\Gamma(\alpha)}t^{\alpha-1}e^{-\lambda t},\quad\mathbf E=\tfrac\alpha\lambda}\)</span></button></div>
+<div><div><b>Loi gaussienne \({\mathcal N(\mu,\sigma^2)}\)</b><small>\({t\in\mathbb R}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\tfrac1{\sigma\sqrt{2\pi}}\,e^{-\frac{(t-\mu)^2}{2\sigma^2}}}\)</span></button></div>
+<div><div><b>Convolution</b><small>Indépendantes, à densité</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({f_S(s)=\int_{-\infty}^{+\infty}f_1(u)f_2(s-u)\,du}\)</span></button></div>
+<div><div><b>Transfert</b><small>Si sommable, ou intégrable</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\mathbf E(g(X))=\sum g(x_k)p_k\ \text{ou}\int gf_X}\)</span></button></div>
+<div><div><b>Variance d’une somme</b><small>Si moments d’ordre 2</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\mathbf V(X)+\mathbf V(Y)+2\operatorname{Cov}(X,Y)}\)</span></button></div>
+<div><div><b>Corrélation</b><small>Entre \(-1\) et 1</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\rho=\dfrac{\operatorname{Cov}(X,Y)}{\sigma(X)\sigma(Y)}}\)</span></button></div>
+<div><div><b>Fonction génératrice</b><small>\(X\) à valeurs dans \(\mathbb N\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({G_X(t)=\mathbf E(t^X),\ \mathbf E(X)=G_X'(1)}\)</span></button></div>
+<div><div><b>Variance avec \(G_X\)</b><small>Si \(G_X''(1)\) existe</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\mathbf V(X)=G_X''(1)+G_X'(1)-G_X'(1)^2}\)</span></button></div>
+<div><div><b>Markov</b><small>\({X\ge0}\), \({\alpha\gt0}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\mathbf P(X\ge\alpha)\le\dfrac{\mathbf E(X)}\alpha}\)</span></button></div>
+<div><div><b>Bienaymé-Tchebychev</b><small>\({\beta\gt0}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\mathbf P(|X-\mathbf E(X)|\ge\beta)\le\dfrac{\mathbf V(X)}{\beta^2}}\)</span></button></div>
+<div><div><b>Limite centrée</b><small>Indépendantes, même loi, \({\sigma\gt0}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\tfrac{X_1+\dots+X_n-n\mu}{\sigma\sqrt n}\xrightarrow{\text{loi}}\mathcal N(0,1)}\)</span></button></div>
+</div>
+<p class="co-traps"><b>Les 3 pièges.</b> Deux variables de covariance nulle ne sont pas forcément indépendantes. Pour la densité de \({g(X)}\), passe toujours par la fonction de répartition. Une espérance peut ne pas exister : <span class="co-nowrap">justifie-la</span> avant de la calculer.</p>
+</div>
+
+<div data-course-panel="easy">
+<h2>Exercices faciles</h2><p class="co-muted">Cherche d’abord seul. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>1. Un duel sans limite de temps</h3>
+<p>Aya et Badr tirent un penalty chacun leur tour. Aya commence. Elle marque avec la probabilité \(\frac13\), Badr avec la probabilité \(\frac14\). Tous les tirs sont indépendants. Le premier qui marque gagne.</p>
+<ol><li>Pour \({n\in\mathbb N}\), calcule la probabilité de \(A_n\) : « Aya gagne après \(n\) tours complets sans but ».</li><li><span class="co-nowrap">Déduis-en</span> la probabilité qu’Aya gagne, puis la probabilité que Badr gagne.</li><li>Quelle est la probabilité que le duel ne finisse jamais ? <span class="co-nowrap">Justifie-la</span> par la continuité monotone.</li><li>On apprend que le duel a fini au premier tour. Quelle est la probabilité qu’Aya ait gagné ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Un tour complet sans but a la probabilité \({\frac23\times\frac34}\).</p></details>
+<details><summary>Correction</summary><ol><li>Un tour sans but a la probabilité \({\frac23\times\frac34=\frac12}\). Par indépendance, \({\mathbf P(A_n)=\frac13\left(\frac12\right)^n}\).</li><li>« Aya gagne » est la réunion des \(A_n\), deux à deux incompatibles. Par σ-additivité :\[\mathbf P(A)=\sum_{n=0}^{+\infty}\frac13\left(\frac12\right)^n=\frac23\]Pour Badr, Aya rate puis il marque : \({\sum_{n\ge0}\left(\frac12\right)^n\frac23\times\frac14=\frac13}\).</li><li>Soit \(C_n\) : « aucun but pendant les \(n\) premiers tours ». La suite \((C_n)\) est décroissante et \({\mathbf P(C_n)=2^{-n}}\). Le duel ne finit jamais avec la probabilité \({\mathbf P\left(\bigcap C_n\right)=\lim2^{-n}=0}\). C’est un événement négligeable. On retrouve \({\frac23+\frac13=1}\).</li><li>Soit \(T\) : « fini au premier tour », de probabilité \({1-\frac12=\frac12}\). Donc \({P_T(A)=\dfrac{\mathbf P(A_0)}{\mathbf P(T)}=\dfrac{1/3}{1/2}=\frac23}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>2. Une matrice tirée au hasard</h3>
+<p>\(X\) et \(Y\) sont indépendantes, de même loi \({\mathcal G(p)}\), avec \({p\in\left]0,1\right[}\) et \({q=1-p}\). On pose :\[M=\begin{pmatrix}X&amp;1\\0&amp;Y\end{pmatrix}\]</p>
+<ol><li>Calcule \({\mathbf P(X=Y)}\) en fonction de \(p\).</li><li>À quelle condition sur \({(X,Y)}\) la matrice \(M\) <span class="co-nowrap">est-elle</span> diagonalisable ? Avec quelle probabilité ?</li><li>Soit \({Z=\min(X,Y)}\). Calcule \({\mathbf P(Z\gt n)}\) pour \({n\in\mathbb N}\), puis reconnais la loi de \(Z\).</li><li>Donne \({\mathbf E(Z)}\) et la probabilité de la question 2 pour \({p=\frac12}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Une matrice triangulaire a ses valeurs propres sur la diagonale. Si \({X=Y}\), il n’y en a qu’une.</p></details>
+<details><summary>Correction</summary><ol><li>\({(X=Y)}\) est la réunion des événements deux à deux incompatibles \({(X=k,Y=k)}\). Par indépendance :\[\begin{aligned}\mathbf P(X=Y)&amp;=\sum_{k=1}^{+\infty}p^2q^{2(k-1)}\\&amp;=\frac{p^2}{1-q^2}=\frac p{2-p}\end{aligned}\]car \({1-q^2=(1-q)(1+q)=p(2-p)}\).</li><li>Si \({X\ne Y}\), \(M\) a deux valeurs propres distinctes : elle est diagonalisable. Si \({X=Y}\), la seule valeur propre est \(X\). Si \(M\) était diagonalisable, elle serait égale à \({X\,I_2}\), ce qui est faux. La probabilité cherchée est \({1-\frac p{2-p}=\frac{2(1-p)}{2-p}}\).</li><li>\({(Z\gt n)=(X\gt n)\cap(Y\gt n)}\). Par indépendance, \({\mathbf P(Z\gt n)=q^n\,q^n=(q^2)^n}\). Pour \({n\ge1}\) :\[\begin{aligned}&amp;\mathbf P(Z=n)\\&amp;=\mathbf P(Z\gt n-1)-\mathbf P(Z\gt n)\\&amp;=(q^2)^{n-1}(1-q^2)\end{aligned}\]Donc \({Z\hookrightarrow\mathcal G(1-q^2)}\).</li><li>\({1-q^2=\frac34}\), donc \({\mathbf E(Z)=\frac43}\). Et \(M\) est diagonalisable avec la probabilité \({\frac{1}{3/2}=\frac23}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>3. De la densité à la densité</h3>
+<p>Soit \(c\) un réel et \(f\) la fonction définie par \({f(t)=c\,t(2-t)}\) si \({t\in[0,2]}\), et 0 sinon. \(X\) est une variable aléatoire de densité \(f\).</p>
+<ol><li>Détermine \(c\).</li><li>Calcule la fonction de répartition \(F_X\), puis \({\mathbf P\left(X\gt\frac32\right)}\).</li><li>Montre que \(X\) admet un moment d’ordre 2, puis calcule \({\mathbf E(X)}\) et \({\mathbf V(X)}\).</li><li>Montre que \({Y=X^2}\) est à densité, et donne sa densité.</li></ol></div>
+<div><details><summary>Indice</summary><p>Pour \(Y\), sépare \({y\lt0}\), \({y\in[0,4]}\) et \({y\gt4}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({\int_0^2t(2-t)\,dt=4-\frac83=\frac43}\). Il faut une aire de 1, donc \({c=\frac34}\). Alors \(f\) est bien positive.</li><li>\({F_X(t)=0}\) si \({t\lt0}\), 1 si \({t\gt2}\). Sur \([0,2]\) :\[F_X(t)=\int_0^t\frac34u(2-u)\,du=\frac{3t^2-t^3}4\]Donc \({\mathbf P\left(X\gt\frac32\right)=1-\frac{27}{32}=\frac5{32}}\).</li><li>\({t\mapsto t^2f(t)}\) est continue sur \([0,2]\) et nulle ailleurs : elle est intégrable. Par transfert :\[\mathbf E(X)=\frac34\int_0^2(2t^2-t^3)\,dt=1\]\[\mathbf E(X^2)=\frac34\int_0^2(2t^3-t^4)\,dt=\frac65\]Donc \({\mathbf V(X)=\frac65-1=\frac15}\).</li><li>\({F_Y(y)=0}\) si \({y\lt0}\), et 1 si \({y\gt4}\). Si \({y\in[0,4]}\), comme \({X\ge0}\) presque sûrement :\[F_Y(y)=\mathbf P(X\le\sqrt y)=\frac{3y-y\sqrt y}4\]\(F_Y\) est continue sur \(\mathbb R\) (valeurs 0 en 0 et 1 en 4) et \(\mathcal C^1\) sauf en 0 et en 4 au plus. Donc \(Y\) est à densité : \({f_Y(y)=\frac34-\frac38\sqrt y}\) sur \(\left]0,4\right[\), et 0 ailleurs.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>4. Une loi dans une fraction</h3>
+<p>\(X\) est à valeurs dans \(\mathbb N\). Sur \([-1,1]\), sa fonction génératrice est \({G_X(t)=\dfrac a{(3-2t)^2}}\), où \(a\) est un réel.</p>
+<ol><li>Détermine \(a\).</li><li>Calcule \({\mathbf P(X=k)}\) pour tout \({k\in\mathbb N}\).</li><li>Justifie que \(X\) admet une variance. Calcule \({\mathbf E(X)}\) et \({\mathbf V(X)}\).</li><li>Soit \({Y\hookrightarrow\mathcal G\left(\frac13\right)}\) et \({Z=Y-1}\). Calcule \(G_Z\). <span class="co-nowrap">Déduis-en</span> que \(X\) a la loi de la somme de deux variables indépendantes simples à décrire.</li></ol></div>
+<div><details><summary>Indice</summary><p>\({\dfrac1{(1-x)^2}=\sum_{k\ge0}(k+1)x^k}\) pour \({|x|\lt1}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({G_X(1)=1}\), donc \({a=1}\).</li><li>Pour \({t\in[-1,1]}\), \({\left|\frac{2t}3\right|\lt1}\), donc :\[\begin{aligned}G_X(t)&amp;=\frac19\cdot\frac1{\left(1-\frac{2t}3\right)^2}\\&amp;=\sum_{k=0}^{+\infty}\frac{k+1}9\left(\frac23\right)^kt^k\end{aligned}\]Le développement en série entière est unique : \({\mathbf P(X=k)=\frac{k+1}9\left(\frac23\right)^k}\).</li><li>\(G_X\) est deux fois dérivable en 1, donc \(X\) admet un moment d’ordre 2. \({G_X'(t)=\frac4{(3-2t)^3}}\) et \({G_X''(t)=\frac{24}{(3-2t)^4}}\). Donc \({\mathbf E(X)=4}\) et \({\mathbf V(X)=24+4-16=12}\).</li><li>Pour \({t\in[-1,1]}\) :\[\begin{aligned}G_Z(t)&amp;=\sum_{k=0}^{+\infty}\frac13\left(\frac23\right)^kt^k\\&amp;=\frac{1/3}{1-\frac{2t}3}=\frac1{3-2t}\end{aligned}\]Si \(Z_1\) et \(Z_2\) sont indépendantes, de même loi que \(Z\), alors \({G_{Z_1+Z_2}=G_Z^2=G_X}\). La fonction génératrice caractérise la loi. Donc \(X\) a la loi de \({Z_1+Z_2}\) : c’est le nombre d’<b>échecs</b> avant le deuxième succès, si le succès a la probabilité \(\frac13\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>5. Contrôler une fabrique</h3>
+<p>Une machine fabrique des pièces. Chacune est défectueuse avec la probabilité \(p\), indépendamment des autres.</p>
+<ol><li>On suppose \({p=0{,}002}\). Un lot contient 1000 pièces. Donne la loi du nombre \(X\) de pièces défectueuses, puis une valeur approchée de \({\mathbf P(X\le1)}\).</li><li>On ne connaît plus \(p\). On contrôle \(n\) pièces, et \(F_n\) est la fréquence des pièces défectueuses. Montre que, pour tout \({\varepsilon\gt0}\) :\[\mathbf P(|F_n-p|\ge\varepsilon)\le\frac1{4n\varepsilon^2}\]</li><li>Quelle taille \(n\) garantit une erreur inférieure à \({0{,}03}\) avec une probabilité d’au moins \({0{,}95}\) ?</li><li>Trouve un nouvel ordre de grandeur de \(n\) avec le théorème de la limite centrée. Commente.</li></ol></div>
+<div><details><summary>Indice</summary><p>\({p(1-p)\le\frac14}\) pour tout \({p\in[0,1]}\). Et \({\Phi(1{,}96)=0{,}975}\).</p></details>
+<details><summary>Correction</summary><ol><li>On compte des succès dans 1000 épreuves indépendantes : \({X\hookrightarrow\mathcal B(1000;\,0{,}002)}\). Ici \(n\) est grand, \(p\) est petit et \({np=2}\). On approche par \({\mathcal P(2)}\) :\[\mathbf P(X\le1)\simeq e^{-2}(1+2)\simeq0{,}41\]</li><li>\({F_n=\frac1nS_n}\) avec \({S_n\hookrightarrow\mathcal B(n,p)}\). Donc \({\mathbf E(F_n)=p}\) et \({\mathbf V(F_n)=\frac{p(1-p)}n\le\frac1{4n}}\). <span class="co-nowrap">Bienaymé-Tchebychev</span> donne le résultat.</li><li>Il suffit que \({\frac1{4n\times0{,}03^2}\le0{,}05}\), <span class="co-nowrap">c’est-à-dire</span> \({n\ge5555{,}6}\) : \({n=5556}\) convient.</li><li>On prend \({p\in\left]0,1\right[}\) et \({\sigma=\sqrt{p(1-p)}\le\frac12}\). Pour \(n\) grand :\[\begin{aligned}&amp;\mathbf P(|F_n-p|\lt0{,}03)\\&amp;\simeq2\,\Phi\left(\frac{0{,}03\sqrt n}\sigma\right)-1\end{aligned}\]On veut au moins \({0{,}95}\), donc \({\frac{0{,}03\sqrt n}\sigma\ge1{,}96}\). Dans le pire cas, \({\sigma=\frac12}\) et \({n\ge\left(\frac{0{,}98}{0{,}03}\right)^2\simeq1067{,}1}\). Environ 1070 pièces suffisent, 5 fois moins. L’inégalité est toujours vraie mais large. La limite centrée est plus précise, mais c’est une approximation.</li></ol></details></div></article>
+
+</div>
+
+<div data-course-panel="advanced">
+<h2>Exercices avancés</h2><p class="co-muted">Les mêmes idées, avec plus d’étapes. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>6. Le tri du hasard</h3>
+<p>Le nombre \(N\) de visiteurs d’un site en une heure suit la loi \({\mathcal P(\lambda)}\), \({\lambda\gt0}\). Chaque visiteur achète avec la probabilité \({p\in\left]0,1\right[}\), indépendamment des autres et de \(N\). \(X\) est le nombre d’acheteurs, et \({Y=N-X}\). On note \({q=1-p}\).</p>
+<ol><li>Pour \({n\in\mathbb N}\), quelle est la loi de \(X\) sachant \({(N=n)}\) ?</li><li>Montre que, pour tous \({i,j\in\mathbb N}\) :\[\mathbf P(X=i,Y=j)=e^{-\lambda}\frac{(\lambda p)^i(\lambda q)^j}{i!\,j!}\]</li><li><span class="co-nowrap">Déduis-en</span> les lois de \(X\) et de \(Y\). <span class="co-nowrap">Sont-elles</span> indépendantes ?</li><li>Retrouve la loi de \(X\) avec sa fonction génératrice.</li><li>Calcule \({\operatorname{Cov}(X,N)}\), puis \({\rho(X,N)}\).</li><li>\(X\) et \(N\) <span class="co-nowrap">sont-elles</span> indépendantes ?</li></ol></div>
+<div><details><summary>Indice</summary><p>\({(X=i,Y=j)=(X=i)\cap(N=i+j)}\). Pour la covariance, remplace \(N\) par \({X+Y}\).</p></details>
+<details><summary>Correction</summary><ol><li>Sachant \({N=n}\), \(X\) compte les succès dans \(n\) épreuves indépendantes : c’est la loi \({\mathcal B(n,p)}\) (la variable nulle si \({n=0}\)).</li><li>L’événement s’écrit \({(X=i)\cap(N=i+j)}\). Avec \({n=i+j}\) :\[\begin{aligned}&amp;\mathbf P(X=i,Y=j)\\&amp;=\mathbf P(N=n)\,\mathbf P(X=i\mid N=n)\\&amp;=e^{-\lambda}\frac{\lambda^{i+j}}{(i+j)!}\binom{i+j}ip^iq^j\\&amp;=e^{-\lambda}\frac{(\lambda p)^i(\lambda q)^j}{i!\,j!}\end{aligned}\]</li><li>\({(Y=j)_{j\in\mathbb N}}\) est un système complet d’événements. On somme sur \(j\) :\[\mathbf P(X=i)=e^{-\lambda}\frac{(\lambda p)^i}{i!}e^{\lambda q}=e^{-\lambda p}\frac{(\lambda p)^i}{i!}\]Donc \({X\hookrightarrow\mathcal P(\lambda p)}\). De même, \({Y\hookrightarrow\mathcal P(\lambda q)}\). Comme \({e^{-\lambda}=e^{-\lambda p}e^{-\lambda q}}\), on a \({\mathbf P(X=i,Y=j)=\mathbf P(X=i)\mathbf P(Y=j)}\) pour tous \(i\), \(j\) : <b>oui</b>, \(X\) et \(Y\) sont indépendantes.</li><li>Soit \({t\in[-1,1]}\). La famille \({\left(t^i\,\mathbf P(X=i,N=n)\right)_{i,n}}\) est sommable, car dominée par une famille positive de somme 1. On somme par paquets selon \(n\) :\[\begin{aligned}&amp;G_X(t)\\&amp;=\sum_{n=0}^{+\infty}\mathbf P(N=n)\sum_{i=0}^n\binom nip^iq^{n-i}t^i\\&amp;=\sum_{n=0}^{+\infty}\mathbf P(N=n)(q+pt)^n\\&amp;=G_N(q+pt)=e^{\lambda(q+pt-1)}\\&amp;=e^{\lambda p(t-1)}\end{aligned}\]C’est la fonction génératrice de \({\mathcal P(\lambda p)}\), qui caractérise la loi.</li><li>\({N=X+Y}\), et \(X\), \(Y\) sont indépendantes avec un moment d’ordre 2. Donc \({\operatorname{Cov}(X,N)=\mathbf V(X)+\operatorname{Cov}(X,Y)=\lambda p}\). Et :\[\rho(X,N)=\frac{\lambda p}{\sqrt{\lambda p}\,\sqrt\lambda}=\sqrt p\]</li><li>Non : leur covariance \({\lambda p}\) n’est pas nulle. On le voit aussi directement : \({\mathbf P(X=1,N=0)=0}\), mais \({\mathbf P(X=1)\mathbf P(N=0)\gt0}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>7. Des pannes à la loi de Poisson</h3>
+<p>Les durées de vie \({X_1,X_2,\dots}\) des ampoules d’un phare sont indépendantes, de loi \({\mathcal E(\lambda)}\), \({\lambda\gt0}\). On remplace chaque ampoule dès qu’elle grille. On pose \({S_n=X_1+\dots+X_n}\) pour \({n\ge1}\).</p>
+<ol><li>Quelle est la loi de \({\min(X_1,\dots,X_n)}\) ?</li><li>Soit \({T=\max(X_1,X_2)}\). Montre que \(T\) est à densité, puis calcule \({\mathbf E(T)}\).</li><li>Montre par récurrence que \({S_n\hookrightarrow\Gamma(n,\lambda)}\). Donne \({\mathbf E(S_n)}\) et \({\mathbf V(S_n)}\).</li><li>Soit \({t\gt0}\). Montre que, pour \({n\ge1}\) :\[\mathbf P(S_n\gt t)=e^{-\lambda t}\sum_{k=0}^{n-1}\frac{(\lambda t)^k}{k!}\]</li><li>Soit \(N_t\) le nombre d’ampoules grillées dans l’intervalle \([0,t]\). Reconnais la loi de \(N_t\).</li><li>Les ampoules durent 50 jours en moyenne. Avec quelle probabilité <span class="co-nowrap">faut-il</span> au plus 2 remplacements en 100 jours ?</li></ol></div>
+<div><details><summary>Indice</summary><p>À la question 5, \({(N_t\ge n)=(S_n\le t)}\). À la question 4, dérive le membre de droite.</p></details>
+<details><summary>Correction</summary><ol><li>Pour \({x\ge0}\), par indépendance :\[\mathbf P(\min\gt x)=\prod_{i=1}^n\mathbf P(X_i\gt x)=e^{-n\lambda x}\]Et le minimum est positif presque sûrement. C’est la loi \({\mathcal E(n\lambda)}\).</li><li>Pour \({x\ge0}\), \({F_T(x)=\mathbf P(X_1\le x)\mathbf P(X_2\le x)=(1-e^{-\lambda x})^2}\), et \({F_T(x)=0}\) pour \({x\lt0}\). \(F_T\) est continue sur \(\mathbb R\) et \(\mathcal C^1\) sur \(\mathbb R^*\) : \(T\) est à densité. Pour l’espérance, \({T+\min(X_1,X_2)=X_1+X_2}\). Tout admet une espérance, donc par linéarité :\[\mathbf E(T)=\frac2\lambda-\frac1{2\lambda}=\frac3{2\lambda}\]</li><li><b>Initialisation :</b> \({\mathcal E(\lambda)=\Gamma(1,\lambda)}\). <b>Hérédité :</b> si \({S_n\hookrightarrow\Gamma(n,\lambda)}\), alors \(S_n\) et \(X_{n+1}\) sont indépendantes (lemme des coalitions). Pour \({s\gt0}\), le produit des densités est non nul seulement si \({0\lt u\lt s}\) :\[\begin{aligned}&amp;f_{S_{n+1}}(s)\\&amp;=\int_0^s\frac{\lambda^nu^{n-1}}{(n-1)!}e^{-\lambda u}\,\lambda e^{-\lambda(s-u)}\,du\\&amp;=\frac{\lambda^{n+1}e^{-\lambda s}}{(n-1)!}\int_0^su^{n-1}du\\&amp;=\frac{\lambda^{n+1}s^n}{n!}e^{-\lambda s}\end{aligned}\]Pour \({s\le0}\), elle est nulle. C’est la densité de \({\Gamma(n+1,\lambda)}\). Par linéarité et indépendance, \({\mathbf E(S_n)=\frac n\lambda}\) et \({\mathbf V(S_n)=\frac n{\lambda^2}}\).</li><li>Soit \(h(t)\) le membre de droite, pour \({t\ge0}\). On dérive, et la somme se simplifie :\[\begin{aligned}h'(t)=&amp;-\lambda e^{-\lambda t}\sum_{k=0}^{n-1}\frac{(\lambda t)^k}{k!}\\&amp;+\lambda e^{-\lambda t}\sum_{k=1}^{n-1}\frac{(\lambda t)^{k-1}}{(k-1)!}\\=&amp;-\lambda e^{-\lambda t}\frac{(\lambda t)^{n-1}}{(n-1)!}\\=&amp;-f_{S_n}(t)\end{aligned}\]pour \({t\gt0}\). Donc \({h}\) et \({t\mapsto\mathbf P(S_n\gt t)}\) ont la même dérivée sur \(\left]0,+\infty\right[\). Elles sont continues et valent toutes les deux 1 en 0 : elles sont égales.</li><li>\({(N_t\ge n)=(S_n\le t)}\) : au moins \(n\) ampoules ont grillé si la \(n\)-ième a grillé avant \(t\). Donc \({\mathbf P(N_t=0)=\mathbf P(S_1\gt t)=e^{-\lambda t}}\) et, pour \({n\ge1}\) :\[\begin{aligned}&amp;\mathbf P(N_t=n)\\&amp;=\mathbf P(S_{n+1}\gt t)-\mathbf P(S_n\gt t)\\&amp;=e^{-\lambda t}\frac{(\lambda t)^n}{n!}\end{aligned}\]C’est la loi \({\mathcal P(\lambda t)}\).</li><li>\({\frac1\lambda=50}\) jours, donc \({\lambda t=2}\). \({\mathbf P(N_t\le2)=e^{-2}(1+2+2)\simeq0{,}68}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>8. La marche du marcheur ivre</h3>
+<p>\((X_k)_{k\ge1}\) est une suite de variables indépendantes. Chacune vaut 1 ou \(-1\), avec la probabilité \(\frac12\). La position après \(n\) pas est \({S_n=X_1+\dots+X_n}\).</p>
+<ol><li>Calcule \({\mathbf E(S_n)}\) et \({\mathbf V(S_n)}\). Calcule \({\mathbf P(S_{2n}=0)}\), puis un équivalent quand \({n\to+\infty}\).</li><li>Montre que \({\operatorname{ch}t\le e^{t^2/2}}\) pour tout réel \(t\). <span class="co-nowrap">Déduis-en</span> que \({\mathbf E\left(e^{tS_n}\right)\le e^{nt^2/2}}\).</li><li>Soit \({a\gt0}\). Montre que \({\mathbf P(S_n\ge a)\le e^{\frac{nt^2}2-ta}}\) pour tout \({t\gt0}\), puis que :\[\mathbf P(|S_n|\ge a)\le2\,e^{-\frac{a^2}{2n}}\]</li><li>Pour \({n=100}\) et \({a=30}\), compare avec <span class="co-nowrap">Bienaymé-Tchebychev</span>.</li><li>Soit \({\varepsilon\gt0}\), \({A_n=(|S_n|\ge n\varepsilon)}\) et \({B=\bigcap_{N\ge1}\bigcup_{n\ge N}A_n}\). Montre que \({\mathbf P(B)=0}\). Que dit ce résultat ?</li><li><span class="co-nowrap">Déduis-en</span> que, presque sûrement, \({\frac{S_n}n\to0}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Compare les séries entières de \({\operatorname{ch}t}\) et de \({e^{t^2/2}}\). Pour la question 3, applique Markov à \({e^{tS_n}}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({\mathbf E(X_k)=0}\) et \({\mathbf V(X_k)=\mathbf E(X_k^2)=1}\). Par linéarité, \({\mathbf E(S_n)=0}\). Par indépendance, \({\mathbf V(S_n)=n}\). \({S_{2n}=0}\) veut dire « \(n\) pas vers la droite parmi \(2n\) » :\[\mathbf P(S_{2n}=0)=\binom{2n}n\frac1{4^n}\]Avec Stirling, \({n!\sim\sqrt{2\pi n}\left(\frac ne\right)^n}\), donc :\[\binom{2n}n\frac1{4^n}\sim\frac{\sqrt{4\pi n}}{2\pi n}=\frac1{\sqrt{\pi n}}\]</li><li>Pour tout réel \(t\) :\[\operatorname{ch}t=\sum_{k=0}^{+\infty}\frac{t^{2k}}{(2k)!},\quad e^{t^2/2}=\sum_{k=0}^{+\infty}\frac{t^{2k}}{2^kk!}\]Or \({(2k)!=k!\,(k+1)\cdots(2k)\ge2^kk!}\), car si \({k\ge1}\), chacun des \(k\) derniers facteurs vaut au moins 2. On compare terme à terme. Ensuite, les \({e^{tX_k}}\) sont indépendantes et \({\mathbf E(e^{tX_k})=\operatorname{ch}t}\). Donc \({\mathbf E(e^{tS_n})=(\operatorname{ch}t)^n\le e^{nt^2/2}}\).</li><li>\({t\gt0}\), donc \({(S_n\ge a)=(e^{tS_n}\ge e^{ta})}\). La variable \({e^{tS_n}}\) est positive. Par Markov :\[\mathbf P(S_n\ge a)\le e^{-ta}\,\mathbf E(e^{tS_n})\le e^{\frac{nt^2}2-ta}\]L’exposant est minimal en \({t=\frac an}\), où il vaut \({-\frac{a^2}{2n}}\). Par symétrie, \(-S_n\) a la loi de \(S_n\), donc \({\mathbf P(S_n\le-a)}\) a la même borne. On ajoute les deux.</li><li>La nouvelle borne donne \({2e^{-4{,}5}\simeq0{,}022}\). <span class="co-nowrap">Bienaymé-Tchebychev</span> donne \({\frac{100}{900}\simeq0{,}11}\). La vraie valeur est environ \({0{,}0035}\) : la borne exponentielle est bien meilleure.</li><li>Avec \({a=n\varepsilon}\), \({\mathbf P(A_n)\le2e^{-n\varepsilon^2/2}}\), terme général d’une série géométrique convergente. Pour tout \({N\ge1}\), \({B\subset\bigcup_{n\ge N}A_n}\). Par sous-additivité :\[\mathbf P(B)\le\sum_{n=N}^{+\infty}\mathbf P(A_n)\xrightarrow[N\to+\infty]{}0\]car c’est le reste d’une série convergente. Donc \({\mathbf P(B)=0}\). \(B\) veut dire « \(A_n\) arrive pour une infinité de \(n\) ». Presque sûrement, on a donc \({\left|\frac{S_n}n\right|\lt\varepsilon}\) à partir d’un certain rang.</li><li>On note \(B_m\) l’événement \(B\) pour \({\varepsilon=\frac1m}\), avec \({m\in\mathbb N^*}\). \({\bigcup_{m\ge1}B_m}\) est une réunion dénombrable d’événements négligeables : elle est négligeable. Hors de cette réunion, pour tout \(m\), \({\left|\frac{S_n}n\right|\lt\frac1m}\) à partir d’un certain rang. C’est la définition de \({\frac{S_n}n\to0}\).</li></ol></details></div></article>
+
+</div>

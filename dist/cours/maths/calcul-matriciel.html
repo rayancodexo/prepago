@@ -1,0 +1,372 @@
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<!-- Calcul matriciel et systèmes d’équations linéaires. PCSI, programme officiel de mathématiques, partie 2.11.
+     Texte, formules en LaTeX entre \( \) ou \[ \], figures en SVG. Le reste est fait par /course.js. -->
+<div data-course-panel="course">
+<p data-course-lead>Une matrice est un tableau de nombres. On sait l’additionner, la multiplier et parfois l’inverser. Grâce à elle, un système de cent équations s’écrit en trois lettres : <i>AX = B</i>. Un seul outil suffit ensuite pour le résoudre : le <b>pivot de Gauss</b>.</p>
+
+<section data-title="1. Les matrices">
+<div>
+<h2>1. Les matrices et leurs opérations simples</h2>
+<p>Dans tout le chapitre, \(\mathbb K\) désigne \(\mathbb R\) ou \(\mathbb C\), et \(n,p,q\) sont des entiers non nuls.</p>
+<p>Une <b>matrice</b> à \(n\) lignes et \(p\) colonnes est un tableau \({A=(a_{i,j})}\) d’éléments de \(\mathbb K\). Le nombre \(a_{i,j}\) est à la ligne \(i\) et à la colonne \(j\). Leur ensemble se note \(\mathcal M_{n,p}(\mathbb K)\).</p>
+<ul><li>\(\mathcal M_{n,1}(\mathbb K)\) : les matrices <b>colonnes</b>.</li><li>\(\mathcal M_{1,p}(\mathbb K)\) : les matrices <b>lignes</b>.</li><li>\(\mathcal M_n(\mathbb K)\) : les matrices <b>carrées</b>, avec \(n\) lignes et \(n\) colonnes.</li></ul>
+<p>Deux matrices sont égales si elles ont la même taille et les mêmes coefficients.</p>
+<h3>Additionner, multiplier par un nombre</h3>
+<p>Tout se fait coefficient par coefficient. Pour \(A,B\) de <b>même taille</b> et \({\lambda,\mu\in\mathbb K}\), la <b>combinaison linéaire</b> \({\lambda A+\mu B}\) a pour coefficients :</p>
+<div class="co-key">\[(\lambda A+\mu B)_{i,j}=\lambda a_{i,j}+\mu b_{i,j}\]</div>
+<p>La <b>matrice nulle</b>, notée \(0\), n’a que des zéros. On calcule avec ces opérations comme avec des nombres : \({A+B=B+A}\), \({\lambda(A+B)=\lambda A+\lambda B}\), etc.</p>
+<h3>Les matrices élémentaires</h3>
+<p>La <b>matrice élémentaire</b> \(E_{i,j}\) de \(\mathcal M_{n,p}(\mathbb K)\) a un \(1\) à la place \((i,j)\) et des \(0\) partout ailleurs. Toute matrice est combinaison linéaire de matrices élémentaires :</p>
+<div class="co-key">\[A=\sum_{i=1}^{n}\sum_{j=1}^{p}a_{i,j}\,E_{i,j}\]</div>
+<p>Par exemple :\[\begin{pmatrix}2&amp;0\\-1&amp;3\end{pmatrix}=2E_{1,1}-E_{2,1}+3E_{2,2}\]</p>
+</div>
+<aside><div><b>À retenir</b>Toujours les lignes d’abord, les colonnes ensuite. Pour la taille \((n,p)\) comme pour la place \((i,j)\).</div><div><b class="is-trap">Piège</b>On n’additionne jamais deux matrices de tailles différentes.</div></aside>
+</section>
+
+<section data-title="2. Le produit">
+<div>
+<h2>2. Le produit matriciel</h2>
+<p>Soit \({A\in\mathcal M_{n,p}(\mathbb K)}\) et \({B\in\mathcal M_{p,q}(\mathbb K)}\). Le nombre de <b>colonnes</b> de \(A\) est égal au nombre de <b>lignes</b> de \(B\). Alors \(AB\) existe. C’est la matrice de \(\mathcal M_{n,q}(\mathbb K)\) de coefficients :</p>
+<div class="co-key">\[(AB)_{i,j}=\sum_{k=1}^{p}a_{i,k}\,b_{k,j}\]</div>
+<div class="co-fig"><svg viewBox="0 0 440 296" style="max-width:460px" role="img" aria-label="Le coefficient i, j du produit AB est à la rencontre de la ligne i de A et de la colonne j de B"><rect x="256" y="34" width="30" height="90" style="fill:var(--tone);fill-opacity:.2"/><path class="ax" style="stroke:#D5DCE7" d="M196 64H316M196 94H316M226 34V124M256 34V124M286 34V124"/><rect class="w" x="196" y="34" width="120" height="90"/><rect x="86" y="174" width="90" height="30" style="fill:#B8620E;fill-opacity:.22"/><path class="ax" style="stroke:#D5DCE7" d="M86 174H176M86 204H176M86 234H176M116 144V264M146 144V264"/><rect class="w" x="86" y="144" width="90" height="120"/><rect x="256" y="174" width="30" height="30" style="fill:var(--tone)"/><path class="ax" style="stroke:#D5DCE7" d="M196 174H316M196 204H316M196 234H316M226 144V264M256 144V264M286 144V264"/><rect class="w" x="196" y="144" width="120" height="120"/><text class="it" x="326" y="72" font-size="20" >B</text><text class="it" x="60" y="228" font-size="20" >A</text><text class="it" x="326" y="212" font-size="20" >AB</text><text class="sm" x="271" y="24" text-anchor="middle">colonne j</text><text class="sm" x="78" y="194" text-anchor="end">ligne i</text><text class="sm" x="131" y="284" text-anchor="middle">n lignes, p colonnes</text><text class="sm" x="290" y="284" text-anchor="middle">n lignes, q colonnes</text><text class="sm" x="326" y="100" >p lignes, q col.</text><path class="dash" d="M176 189H256M271 124V174"/></svg></div>
+<p>Exemple, avec une matrice \((2,3)\) et une matrice \((3,2)\) :\[\begin{pmatrix}1&amp;2&amp;0\\3&amp;-1&amp;1\end{pmatrix}\begin{pmatrix}1&amp;4\\0&amp;1\\2&amp;5\end{pmatrix}=\begin{pmatrix}1&amp;6\\5&amp;16\end{pmatrix}\]</p>
+<h3>Les règles</h3>
+<p>Dès que les tailles conviennent :</p>
+<ul><li><b>Bilinéarité</b> : \({(\lambda A+\mu A')B=\lambda AB+\mu A'B}\) et \({A(\lambda B+\mu B')=\lambda AB+\mu AB'}\).</li><li><b>Associativité</b> : \({(AB)C=A(BC)}\).</li></ul>
+<details><summary>Voir la démonstration de l’associativité</summary><p>Soit \({A\in\mathcal M_{n,p}(\mathbb K)}\), \({B\in\mathcal M_{p,q}(\mathbb K)}\) et \({C\in\mathcal M_{q,r}(\mathbb K)}\). Les deux produits sont de taille \((n,r)\). On échange deux sommes finies :\[\begin{aligned}((AB)C)_{i,j}&amp;=\sum_{l=1}^{q}\Bigl(\sum_{k=1}^{p}a_{i,k}b_{k,l}\Bigr)c_{l,j}\\&amp;=\sum_{k=1}^{p}a_{i,k}\Bigl(\sum_{l=1}^{q}b_{k,l}c_{l,j}\Bigr)\\&amp;=(A(BC))_{i,j}\end{aligned}\]</p></details>
+<h3>Le produit \(AX\) mélange les colonnes de \(A\)</h3>
+<p>Soit \(X\) la colonne des \({x_1,\dots,x_p}\), et \({C_1,\dots,C_p}\) les colonnes de \(A\). Alors :</p>
+<div class="co-key">\[AX=x_1C_1+x_2C_2+\cdots+x_pC_p\]</div>
+<p>\(AX\) est donc une <b>combinaison linéaire des colonnes</b> de \(A\). Par exemple :\[\begin{pmatrix}1&amp;2\\3&amp;4\end{pmatrix}\begin{pmatrix}5\\-1\end{pmatrix}=5\begin{pmatrix}1\\3\end{pmatrix}-\begin{pmatrix}2\\4\end{pmatrix}=\begin{pmatrix}3\\11\end{pmatrix}\]</p>
+<h3>Produit de deux matrices élémentaires</h3>
+<p>Le <b>symbole de Kronecker</b> \(\delta_{j,k}\) vaut \(1\) si \({j=k}\), et \(0\) sinon. Pour \(E_{i,j}\) dans \(\mathcal M_{n,p}(\mathbb K)\) et \(E_{k,l}\) dans \(\mathcal M_{p,q}(\mathbb K)\) :</p>
+<div class="co-key">\[E_{i,j}\,E_{k,l}=\delta_{j,k}\,E_{i,l}\]</div>
+<p>Si les indices du milieu sont égaux, ils disparaissent. Sinon, le produit est nul.</p>
+<details><summary>Voir la démonstration</summary><p>Le coefficient de \(E_{i,j}\) à la place \((r,m)\) est \(\delta_{i,r}\delta_{j,m}\). Celui de \(E_{k,l}\) à la place \((m,s)\) est \(\delta_{k,m}\delta_{l,s}\). Donc :\[(E_{i,j}E_{k,l})_{r,s}=\sum_{m=1}^{p}\delta_{i,r}\delta_{j,m}\delta_{k,m}\delta_{l,s}=\delta_{j,k}\,\delta_{i,r}\delta_{l,s}\]</p><p>En effet, le terme d’indice \(m\) est nul, sauf si \({m=j}\) et \({m=k}\). On reconnaît le coefficient \((r,s)\) de \(\delta_{j,k}E_{i,l}\).</p></details>
+<h3>La transposée</h3>
+<p>La <b>transposée</b> de \({A\in\mathcal M_{n,p}(\mathbb K)}\) est la matrice de \(\mathcal M_{p,n}(\mathbb K)\) obtenue en échangeant lignes et colonnes. On la note \(A^T\) ou \({}^tA\). Son coefficient \((i,j)\) est \(a_{j,i}\).</p>
+<div class="co-key">\[(\lambda A+\mu B)^T=\lambda A^T+\mu B^T\]\[(AB)^T=B^T A^T\]</div>
+<p>De plus, \({(A^T)^T=A}\).</p>
+<details><summary>Voir la démonstration pour le produit</summary><p>\(\displaystyle\bigl((AB)^T\bigr)_{i,j}=(AB)_{j,i}=\sum_{k=1}^{p}a_{j,k}b_{k,i}\).</p><p>\(\displaystyle(B^TA^T)_{i,j}=\sum_{k=1}^{p}(B^T)_{i,k}(A^T)_{k,j}=\sum_{k=1}^{p}b_{k,i}a_{j,k}\). C’est la même somme.</p></details>
+</div>
+<aside><div><b>Le contrôle des tailles</b>\[(n,p)\times(p,q)\to(n,q)\]Les nombres du milieu doivent être égaux. Vérifie-le avant chaque produit.</div><div><b class="is-trap">Piège</b>La transposée <b>inverse l’ordre</b> du produit. Avec \({A\in\mathcal M_{2,3}(\mathbb K)}\) et \({B\in\mathcal M_{3,4}(\mathbb K)}\), le produit \(A^TB^T\) n’a même pas de sens.</div></aside>
+</section>
+
+<section data-title="3. Matrices carrées">
+<div>
+<h2>3. Les matrices carrées</h2>
+<p>Dans \(\mathcal M_n(\mathbb K)\), la somme et le produit existent toujours et donnent une matrice de \(\mathcal M_n(\mathbb K)\). La <b>matrice identité</b> \(I_n\) a des \(1\) sur la diagonale et des \(0\) ailleurs. Elle joue le rôle du nombre \(1\) :</p>
+<div class="co-key">\[I_n=\begin{pmatrix}1&amp;&amp;0\\&amp;\ddots&amp;\\0&amp;&amp;1\end{pmatrix}\]\[A\,I_n=I_n\,A=A\]</div>
+<p>Une matrice <b>scalaire</b> est de la forme \(\lambda I_n\). Elle commute avec toutes les matrices de \(\mathcal M_n(\mathbb K)\) : \({(\lambda I_n)A=\lambda A=A(\lambda I_n)}\).</p>
+<h3>Deux règles à oublier</h3>
+<p><b>1. L’ordre compte.</b> Si \({n\geqslant2}\), le produit de \(\mathcal M_n(\mathbb K)\) n’est pas commutatif :\[E_{1,1}E_{1,2}=E_{1,2}\qquad E_{1,2}E_{1,1}=0\]</p>
+<p>Si \({AB=BA}\), on dit que \(A\) et \(B\) <b>commutent</b>.</p>
+<p><b>2. Un produit nul ne dit pas qu’un facteur est nul.</b> Par exemple :\[\begin{pmatrix}1&amp;1\\1&amp;1\end{pmatrix}\begin{pmatrix}1&amp;2\\-1&amp;-2\end{pmatrix}=\begin{pmatrix}0&amp;0\\0&amp;0\end{pmatrix}\]</p>
+<p>Ces deux matrices non nulles sont des <b>diviseurs de zéro</b>. Conséquence : \({AB=AC}\) n’entraîne pas \({B=C}\).</p>
+<h3>Diagonales et triangulaires</h3>
+<div class="co-trio"><figure><svg viewBox="0 0 200 200" role="img" aria-label="Matrice diagonale : des zéros hors de la diagonale"><rect x="20" y="20" width="40" height="40" style="fill:var(--tone);fill-opacity:.55"/><text x="80" y="47" font-size="20" text-anchor="middle">0</text><text x="120" y="47" font-size="20" text-anchor="middle">0</text><text x="160" y="47" font-size="20" text-anchor="middle">0</text><text x="40" y="87" font-size="20" text-anchor="middle">0</text><rect x="60" y="60" width="40" height="40" style="fill:var(--tone);fill-opacity:.55"/><text x="120" y="87" font-size="20" text-anchor="middle">0</text><text x="160" y="87" font-size="20" text-anchor="middle">0</text><text x="40" y="127" font-size="20" text-anchor="middle">0</text><text x="80" y="127" font-size="20" text-anchor="middle">0</text><rect x="100" y="100" width="40" height="40" style="fill:var(--tone);fill-opacity:.55"/><text x="160" y="127" font-size="20" text-anchor="middle">0</text><text x="40" y="167" font-size="20" text-anchor="middle">0</text><text x="80" y="167" font-size="20" text-anchor="middle">0</text><text x="120" y="167" font-size="20" text-anchor="middle">0</text><rect x="140" y="140" width="40" height="40" style="fill:var(--tone);fill-opacity:.55"/><rect class="w" x="20" y="20" width="160" height="160"/></svg>Diagonale</figure><figure><svg viewBox="0 0 200 200" role="img" aria-label="Matrice triangulaire supérieure : des zéros sous la diagonale"><rect x="20" y="20" width="40" height="40" style="fill:var(--tone);fill-opacity:.55"/><rect x="60" y="20" width="40" height="40" style="fill:var(--tone);fill-opacity:.2"/><rect x="100" y="20" width="40" height="40" style="fill:var(--tone);fill-opacity:.2"/><rect x="140" y="20" width="40" height="40" style="fill:var(--tone);fill-opacity:.2"/><text x="40" y="87" font-size="20" text-anchor="middle">0</text><rect x="60" y="60" width="40" height="40" style="fill:var(--tone);fill-opacity:.55"/><rect x="100" y="60" width="40" height="40" style="fill:var(--tone);fill-opacity:.2"/><rect x="140" y="60" width="40" height="40" style="fill:var(--tone);fill-opacity:.2"/><text x="40" y="127" font-size="20" text-anchor="middle">0</text><text x="80" y="127" font-size="20" text-anchor="middle">0</text><rect x="100" y="100" width="40" height="40" style="fill:var(--tone);fill-opacity:.55"/><rect x="140" y="100" width="40" height="40" style="fill:var(--tone);fill-opacity:.2"/><text x="40" y="167" font-size="20" text-anchor="middle">0</text><text x="80" y="167" font-size="20" text-anchor="middle">0</text><text x="120" y="167" font-size="20" text-anchor="middle">0</text><rect x="140" y="140" width="40" height="40" style="fill:var(--tone);fill-opacity:.55"/><rect class="w" x="20" y="20" width="160" height="160"/></svg>Triang. sup.</figure><figure><svg viewBox="0 0 200 200" role="img" aria-label="Matrice triangulaire inférieure : des zéros au-dessus de la diagonale"><rect x="20" y="20" width="40" height="40" style="fill:var(--tone);fill-opacity:.55"/><text x="80" y="47" font-size="20" text-anchor="middle">0</text><text x="120" y="47" font-size="20" text-anchor="middle">0</text><text x="160" y="47" font-size="20" text-anchor="middle">0</text><rect x="20" y="60" width="40" height="40" style="fill:var(--tone);fill-opacity:.2"/><rect x="60" y="60" width="40" height="40" style="fill:var(--tone);fill-opacity:.55"/><text x="120" y="87" font-size="20" text-anchor="middle">0</text><text x="160" y="87" font-size="20" text-anchor="middle">0</text><rect x="20" y="100" width="40" height="40" style="fill:var(--tone);fill-opacity:.2"/><rect x="60" y="100" width="40" height="40" style="fill:var(--tone);fill-opacity:.2"/><rect x="100" y="100" width="40" height="40" style="fill:var(--tone);fill-opacity:.55"/><text x="160" y="127" font-size="20" text-anchor="middle">0</text><rect x="20" y="140" width="40" height="40" style="fill:var(--tone);fill-opacity:.2"/><rect x="60" y="140" width="40" height="40" style="fill:var(--tone);fill-opacity:.2"/><rect x="100" y="140" width="40" height="40" style="fill:var(--tone);fill-opacity:.2"/><rect x="140" y="140" width="40" height="40" style="fill:var(--tone);fill-opacity:.55"/><rect class="w" x="20" y="20" width="160" height="160"/></svg>Triang. inf.</figure></div>
+<ul><li><b>Diagonale</b> : \({a_{i,j}=0}\) dès que \({i\neq j}\). On la note \({\mathrm{diag}(a_1,\dots,a_n)}\).</li><li><b>Triangulaire supérieure</b> : \({a_{i,j}=0}\) dès que \({i&gt;j}\).</li><li><b>Triangulaire inférieure</b> : \({a_{i,j}=0}\) dès que \({i&lt;j}\).</li></ul>
+<div class="co-key">\[\begin{aligned}&amp;\mathrm{diag}(a_1,\dots,a_n)\,\mathrm{diag}(b_1,\dots,b_n)\\&amp;\quad=\mathrm{diag}(a_1b_1,\dots,a_nb_n)\end{aligned}\]</div>
+<p>Le produit de deux triangulaires supérieures est <b>triangulaire supérieur</b>, et ses coefficients diagonaux sont les \(a_{i,i}\,b_{i,i}\). Même résultat pour deux triangulaires inférieures.</p>
+<details><summary>Voir la démonstration</summary><p>Soit \(A,B\) triangulaires supérieures. Dans \({(AB)_{i,j}=\sum_k a_{i,k}b_{k,j}}\), un terme non nul demande \({i\leqslant k}\) et \({k\leqslant j}\).</p><p>Si \({i&gt;j}\), aucun \(k\) ne convient : le coefficient est nul. Si \({i=j}\), seul \({k=i}\) convient : il reste \(a_{i,i}b_{i,i}\).</p><p>Pour les triangulaires inférieures, on passe à la transposée.</p></details>
+<h3>Symétriques et antisymétriques</h3>
+<ul><li>\(A\) est <b>symétrique</b> si \({A^T=A}\). Leur ensemble est \(\mathcal S_n(\mathbb K)\).</li><li>\(A\) est <b>antisymétrique</b> si \({A^T=-A}\). Leur ensemble est \(\mathcal A_n(\mathbb K)\).</li></ul>
+<p>Une matrice antisymétrique a une diagonale nulle : \({a_{i,i}=-a_{i,i}}\), donc \({a_{i,i}=0}\).</p>
+</div>
+<aside><div><b>Le mot à connaître</b>Avec \(+\) et \(\times\), \(\mathcal M_n(\mathbb K)\) est un exemple d’<b>anneau</b> : on y calcule comme avec les entiers, sauf les deux règles de cette partie.</div><div><b class="is-trap">Piège</b>Le produit de deux matrices symétriques n’est pas toujours symétrique : \({(AB)^T=B^TA^T=BA}\). Il l’est si, et seulement si, \(A\) et \(B\) commutent.</div></aside>
+</section>
+
+<section data-title="4. Puissances">
+<div>
+<h2>4. Puissances, nilpotentes et binôme</h2>
+<p>Pour \({A\in\mathcal M_n(\mathbb K)}\), on pose \({A^0=I_n}\) et \({A^{k+1}=A^k\,A}\). Pour une matrice diagonale, c’est immédiat :\[\mathrm{diag}(a_1,\dots,a_n)^k=\mathrm{diag}(a_1^k,\dots,a_n^k)\]</p>
+<p>Une matrice \(N\) est <b>nilpotente</b> s’il existe \({k\in\mathbb N^*}\) tel que \({N^k=0}\). Par exemple :\[N=\begin{pmatrix}0&amp;1&amp;0\\0&amp;0&amp;1\\0&amp;0&amp;0\end{pmatrix}\]\[N^2=\begin{pmatrix}0&amp;0&amp;1\\0&amp;0&amp;0\\0&amp;0&amp;0\end{pmatrix}\qquad N^3=0\]</p>
+<h3>La formule du binôme</h3>
+<p>Soit \(A,B\) dans \(\mathcal M_n(\mathbb K)\) telles que \({AB=BA}\). Pour tout \({m\in\mathbb N}\) :</p>
+<div class="co-key">\[(A+B)^m=\sum_{k=0}^{m}\binom mk A^k\,B^{m-k}\]</div>
+<details><summary>Voir la démonstration</summary><p>Comme \({AB=BA}\), on a \({BA^k=A^kB}\) pour tout \(k\), par récurrence. On peut donc ranger les facteurs comme avec des nombres.</p><p>On raisonne par récurrence sur \(m\). Pour \({m=0}\), les deux membres valent \(I_n\).</p><p>Si la formule est vraie au rang \(m\), on multiplie à gauche par \({A+B}\) :\[\begin{aligned}(A+B)^{m+1}&amp;=\sum_{k=0}^{m}\binom mk A^{k+1}B^{m-k}\\&amp;\quad+\sum_{k=0}^{m}\binom mk A^{k}B^{m+1-k}\end{aligned}\]</p><p>Le coefficient de \({A^kB^{m+1-k}}\) est \({\binom m{k-1}+\binom mk=\binom{m+1}k}\) si \({1\leqslant k\leqslant m}\). Il vaut \(1\) si \({k=0}\) ou \({k=m+1}\). C’est la formule au rang \({m+1}\).</p></details>
+<h3>Application : calculer \(A^m\)</h3>
+<p>On écrit \({A=\lambda I_n+N}\), avec \(N\) nilpotente. Une matrice scalaire commute avec tout, donc le binôme s’applique. Et la somme s’arrête vite.</p>
+<p>Exemple :\[A=\begin{pmatrix}2&amp;1&amp;0\\0&amp;2&amp;1\\0&amp;0&amp;2\end{pmatrix}=2I_3+N\]Comme \({N^3=0}\), pour \({m\geqslant2}\) :\[\begin{aligned}A^m&amp;=2^mI_3+m\,2^{m-1}N\\&amp;\quad+\frac{m(m-1)}2\,2^{m-2}N^2\end{aligned}\]</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Sans \({AB=BA}\), tout est faux :\[\begin{aligned}(A+B)^2&amp;=A^2+AB\\&amp;\quad+BA+B^2\end{aligned}\]Écris « \(A\) et \(B\) commutent » <b>avant</b> le binôme.</div><div><b>Au concours</b>Pour \(A^m\), pense aussi à deviner la formule sur \(A^2\) et \(A^3\), puis à la prouver par récurrence.</div></aside>
+</section>
+
+<section data-title="5. Inversibles">
+<div>
+<h2>5. Les matrices inversibles</h2>
+<p>Une matrice \({A\in\mathcal M_n(\mathbb K)}\) est <b>inversible</b> s’il existe \({B\in\mathcal M_n(\mathbb K)}\) telle que :</p>
+<div class="co-key">\[AB=BA=I_n\]</div>
+<p>Cette matrice \(B\) est unique. C’est l’<b>inverse</b> de \(A\), notée \(A^{-1}\). En effet, si \(B\) et \(C\) conviennent, \({B=B(AC)=(BA)C=C}\).</p>
+<p>L’ensemble des matrices inversibles s’appelle le <b>groupe linéaire</b> et se note \(\mathrm{GL}_n(\mathbb K)\). Pour \({A,B\in\mathrm{GL}_n(\mathbb K)}\) :</p>
+<ul><li>\(I_n\) est inversible ;</li><li>\(A^{-1}\) est inversible, et \({(A^{-1})^{-1}=A}\) ;</li><li>\(AB\) est inversible, et \(A^T\) aussi, avec :</li></ul>
+<div class="co-key">\[(AB)^{-1}=B^{-1}A^{-1}\]\[(A^T)^{-1}=(A^{-1})^T\]</div>
+<details><summary>Voir la démonstration</summary><p>\({(AB)(B^{-1}A^{-1})=A\,I_n\,A^{-1}=I_n}\) et \({(B^{-1}A^{-1})(AB)=B^{-1}I_nB=I_n}\).</p><p>On transpose \({AA^{-1}=A^{-1}A=I_n}\) : \({(A^{-1})^TA^T=A^T(A^{-1})^T=I_n}\).</p></details>
+<h3>Taille 2</h3>
+<p>\({A=\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}}\) est inversible si, et seulement si, \({ad-bc\neq0}\). Alors :</p>
+<div class="co-key">\[A^{-1}=\frac1{ad-bc}\begin{pmatrix}d&amp;-b\\-c&amp;a\end{pmatrix}\]</div>
+<details><summary>Voir la démonstration</summary><p>Soit \({M=\begin{pmatrix}d&amp;-b\\-c&amp;a\end{pmatrix}}\). Le calcul donne \({AM=MA=(ad-bc)I_2}\).</p><p>Si \({ad-bc\neq0}\), on divise : \(A\) est inversible.</p><p>Si \({ad-bc=0}\), alors \({AM=0}\). Si \(A\) était inversible, on aurait \({M=A^{-1}(AM)=0}\), donc \({a=b=c=d=0}\) et \({A=0}\). Or \(0\) n’est pas inversible. Donc \(A\) ne l’est pas.</p></details>
+<h3>Diagonales et triangulaires</h3>
+<p>Une matrice diagonale ou triangulaire est inversible si, et seulement si, <b>tous ses coefficients diagonaux sont non nuls</b>. Son inverse a la même forme : diagonale, triangulaire supérieure ou triangulaire inférieure.</p>
+<div class="co-key">\[\mathrm{diag}(a_1,\dots,a_n)^{-1}=\mathrm{diag}\left(\tfrac1{a_1},\dots,\tfrac1{a_n}\right)\]</div>
+<p>La preuve est dans la partie 9 : elle utilise le pivot.</p>
+</div>
+<aside><div><b>Exemple express</b>Si \({A^2-3A+I_n=0}\), alors \({A(3I_n-A)=(3I_n-A)A=I_n}\). Donc \(A\) est inversible, et \({A^{-1}=3I_n-A}\).</div><div><b class="is-trap">Piège</b>\({A+B}\) n’est pas toujours inversible, même si \(A\) et \(B\) le sont. Prends \({B=-A}\).</div><div><b>Hors programme</b>La définition générale d’un groupe. Sache seulement vérifier les propriétés ci-contre.</div></aside>
+</section>
+
+<section data-title="6. Opérations">
+<div>
+<h2>6. Les opérations élémentaires</h2>
+<p>Sur les lignes \(L_1,\dots,L_n\) d’une matrice, il y a trois opérations. Pour chacune, on <b>multiplie à gauche</b> par une matrice de \(\mathcal M_n(\mathbb K)\) :</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Opération</th><th>Condition</th><th>Matrice à gauche</th></tr></thead><tbody>
+<tr><td><b>Transvection</b><br>\(L_i\leftarrow L_i+\lambda L_j\)</td><td>\(i\neq j\), \(\lambda\in\mathbb K\)</td><td>\(I_n+\lambda E_{i,j}\)</td></tr>
+<tr><td><b>Échange</b><br>\(L_i\leftrightarrow L_j\)</td><td>\(i\neq j\)</td><td>\(I_n-E_{i,i}-E_{j,j}+E_{i,j}+E_{j,i}\)</td></tr>
+<tr><td><b>Dilatation</b><br>\(L_i\leftarrow\alpha L_i\)</td><td>\(\alpha\neq0\)</td><td>\(I_n+(\alpha-1)E_{i,i}\)</td></tr>
+</tbody></table></div>
+<p><b>Pour retrouver cette matrice</b>, fais l’opération sur \(I_n\). Par exemple, pour l’opération \({L_2\leftarrow L_2-3L_1}\) :\[\begin{pmatrix}1&amp;0\\-3&amp;1\end{pmatrix}\begin{pmatrix}1&amp;2\\3&amp;5\end{pmatrix}=\begin{pmatrix}1&amp;2\\0&amp;-1\end{pmatrix}\]</p>
+<h3>Le rôle de \(E_{i,j}\)</h3>
+<p>Soit \({A\in\mathcal M_{n,p}(\mathbb K)}\).</p>
+<ul><li>À gauche, avec \({E_{i,j}\in\mathcal M_n(\mathbb K)}\) : \(E_{i,j}A\) a pour ligne \(i\) la ligne \(j\) de \(A\). Ses autres lignes sont nulles.</li><li>À droite, avec \({E_{i,j}\in\mathcal M_p(\mathbb K)}\) : \(A\,E_{i,j}\) a pour colonne \(j\) la colonne \(i\) de \(A\). Ses autres colonnes sont nulles.</li></ul>
+<p>C’est pourquoi \({(I_n+\lambda E_{i,j})A}\) ajoute \(\lambda L_j\) à \(L_i\).</p>
+<h3>Sur les colonnes</h3>
+<p>On fait les mêmes opérations sur les colonnes en <b>multipliant à droite</b>. Par exemple, \({A(I_p+\lambda E_{i,j})}\) réalise \({C_j\leftarrow C_j+\lambda C_i}\).</p>
+<h3>L’inversibilité est conservée</h3>
+<p>Les matrices du tableau sont inversibles : chaque opération s’annule par une opération du même type.</p>
+<ul><li>\({(I_n+\lambda E_{i,j})^{-1}=I_n-\lambda E_{i,j}}\) si \({i\neq j}\), car \({E_{i,j}^2=0}\) ;</li><li>un échange est son propre inverse ;</li><li>l’inverse de la dilatation de rapport \(\alpha\) est celle de rapport \(1/\alpha\).</li></ul>
+<div class="co-key"><p>Si \(A'\) s’obtient à partir de \({A\in\mathcal M_n(\mathbb K)}\) par des opérations élémentaires, alors \(A\) est inversible si, et seulement si, \(A'\) l’est.</p></div>
+<p>En effet, \({A'=PAQ}\) avec \(P\) et \(Q\) inversibles. Donc \({A=P^{-1}A'Q^{-1}}\). Un produit d’inversibles est inversible, dans les deux sens.</p>
+</div>
+<aside><div><b>À retenir</b><b>Gauche = lignes.</b> <b>Droite = colonnes.</b></div><div><b class="is-trap">Piège</b>Pour les colonnes, les indices se croisent : \(E_{i,j}\) à droite modifie la colonne \(j\), pas la colonne \(i\).</div><div><b class="is-trap">Piège</b>\({L_i\leftarrow0\times L_i}\) est interdit. Tu perdrais une équation.</div></aside>
+</section>
+
+<section data-title="7. Systèmes">
+<div>
+<h2>7. Les systèmes linéaires</h2>
+<p>Un <b>système linéaire</b> de \(n\) équations à \(p\) inconnues \({x_1,\dots,x_p}\), à coefficients dans \(\mathbb K\), s’écrit :\[\begin{cases}a_{1,1}x_1+\cdots+a_{1,p}x_p=b_1\\\quad\vdots\\a_{n,1}x_1+\cdots+a_{n,p}x_p=b_n\end{cases}\]</p>
+<p>Avec \({A=(a_{i,j})\in\mathcal M_{n,p}(\mathbb K)}\), et les colonnes \(X\) des \(x_j\) et \(B\) des \(b_i\), il devient :</p>
+<div class="co-key">\[AX=B\]</div>
+<p>On peut donner le système par le couple \((A,B)\). On peut aussi donner sa <b>matrice augmentée</b> \({T\in\mathcal M_{n,p+1}(\mathbb K)}\) : on colle \(B\) à droite de \(A\). C’est pratique en informatique.\[t_{i,j}=\begin{cases}a_{i,j}&amp;\text{si }1\leqslant j\leqslant p\\b_i&amp;\text{si }j=p+1\end{cases}\]</p>
+<h3>Le vocabulaire</h3>
+<ul><li>Une <b>solution</b> est un \(p\)-uplet \({(x_1,\dots,x_p)}\) qui vérifie <b>toutes</b> les équations. On l’identifie à la colonne \(X\).</li><li>Le système est <b>compatible</b> s’il a au moins une solution.</li><li>Il est <b>homogène</b> si tous les \(b_i\) sont nuls : \({AX=0}\).</li></ul>
+<p>Comme \(AX\) est une combinaison linéaire des colonnes de \(A\) :</p>
+<div class="co-key"><p>\(AX=B\) est compatible si, et seulement si, \(B\) est combinaison linéaire des colonnes de \(A\).</p></div>
+<h3>Le système homogène</h3>
+<p>Il est toujours compatible : \({X=0}\) est solution. Et si \(Y\) et \(Z\) sont solutions, \({\lambda Y+\mu Z}\) l’est aussi, car \({A(\lambda Y+\mu Z)=\lambda AY+\mu AZ=0}\).</p>
+<h3>La forme des solutions</h3>
+<p>Soit \(X_0\) une solution particulière de \({AX=B}\). Alors les solutions de \({AX=B}\) sont exactement les :</p>
+<div class="co-key">\[X_0+Y\quad\text{avec}\quad AY=0\]</div>
+<p>Preuve : \({AX=B}\) équivaut à \({AX=AX_0}\), donc à \({A(X-X_0)=0}\). On pose \({Y=X-X_0}\).</p>
+<p>Exemple dans \(\mathbb R^2\), avec la seule équation \({x-2y=-4}\). La droite des solutions est parallèle à celle de l’équation homogène \({x-2y=0}\).</p>
+<div class="co-fig"><svg viewBox="0 0 430 264" style="max-width:460px" role="img" aria-label="La droite des solutions de AX = B est la droite des solutions de AX = 0 décalée du vecteur X0"><path class="ax" style="" d="M18.2 214.0L409.2 214.0"/><path class="ax" style="" d="M170.0 260.0L170.0 20.8"/><path class="w" style="stroke:var(--tone)" d="M78.0 260.0L400.0 99.0"/><path class="w" style="stroke:#B8620E" d="M18.2 197.9L354.0 30.0"/><path class="dash" style="" d="M124.0 145.0L262.0 76.0"/><path class="dash" style="" d="M308.0 145.0L262.0 76.0"/><path d="M170.0 214.0L124.0 145.0M0 0" style="fill:none;stroke:#B8620E;stroke-width:3"/><path d="M-6 9L0 0L6 9" transform="translate(124.0 145.0) rotate(-33.7)" style="fill:none;stroke:#B8620E;stroke-width:3"/><path d="M170.0 214.0L308.0 145.0M0 0" style="fill:none;stroke:var(--tone);stroke-width:3"/><path d="M-6 9L0 0L6 9" transform="translate(308.0 145.0) rotate(63.4)" style="fill:none;stroke:var(--tone);stroke-width:3"/><path d="M170.0 214.0L262.0 76.0M0 0" style="fill:none;stroke:#121E35;stroke-width:3"/><path d="M-6 9L0 0L6 9" transform="translate(262.0 76.0) rotate(33.7)" style="fill:none;stroke:#121E35;stroke-width:3"/><text class="it" x="90" y="135" font-size="20" >X<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">0</tspan></text><text class="it" x="310" y="171" font-size="20" >Y</text><text class="it" x="202" y="60" font-size="20" >X<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">0</tspan><tspan dy="-5"> + Y</tspan></text><text class="it" x="150" y="236" font-size="20" >O</text><text class="sm" x="296" y="24" style="fill:#B8620E">AX = B</text><text class="sm" x="352" y="86" style="fill:var(--tone)">AX = 0</text></svg></div>
+<p>Conséquence : un système linéaire a <b>zéro, une ou une infinité</b> de solutions. En effet, si \({AY=0}\) a une solution \({Y\neq0}\), tous les \({X_0+tY}\), avec \({t\in\mathbb K}\), conviennent.</p>
+</div>
+<aside><div><b>Tu connais déjà</b>« Solution particulière + solution homogène » : c’est la même structure que pour les équations différentielles linéaires.</div><div><b class="is-trap">Piège</b>\(X_0+Y\) demande que \(X_0\) existe. Vérifie d’abord que le système est compatible.</div></aside>
+</section>
+
+<section data-title="8. Le pivot">
+<div>
+<h2>8. L’algorithme du pivot de Gauss</h2>
+<p>Une opération élémentaire sur les <b>lignes</b> d’un système donne un système qui a <b>le même ensemble de solutions</b>. En effet, elle garde les solutions, et l’opération inverse permet de revenir en arrière.</p>
+<p>Voici deux droites \(L_1\) et \(L_2\). On remplace \(L_2\) par \({L_2+\lambda L_1}\). La droite tourne, mais le point commun ne bouge pas.</p>
+<div class="co-fig co-lab" data-lab="calcMatPivot">
+<div class="co-row"><label for="cmL"><b>Bouge \(\lambda\) :</b></label><output for="cmL"></output></div>
+<div class="co-row"><input id="cmL" type="range" min="0" max="16" step="1" value="12"></div>
+<div><svg data-plot="lines" viewBox="0 0 420 300" role="img" aria-label="Deux droites dont le point commun reste fixe quand lambda change"></svg><p>\(L_1\) (orange) et la nouvelle \(L_2\) (bleu)</p></div>
+<div><svg data-plot="matrix" viewBox="0 0 300 300" role="img" aria-label="Le système et sa matrice augmentée pour la valeur de lambda choisie"></svg><p>Le système et sa matrice augmentée</p></div>
+<div class="co-row is-picks"><button type="button" data-q="12">Départ</button><button type="button" data-q="6">Éliminer x</button><button type="button" data-q="11">Éliminer y</button></div>
+</div>
+<p>Le pivot de Gauss, c’est cela : choisir \(\lambda\) pour <b>faire disparaître une inconnue</b>.</p>
+<h3>Le but : une forme échelonnée</h3>
+<p>Le premier coefficient non nul d’une ligne s’appelle son <b>pivot</b>. La matrice est <b>échelonnée</b> si :</p>
+<ul><li>le pivot de chaque ligne non nulle est strictement plus à droite que celui de la ligne au-dessus ;</li><li>les lignes nulles sont toutes en bas.</li></ul>
+<div class="co-fig"><svg viewBox="0 0 370 232" style="max-width:430px" role="img" aria-label="Matrice augmentée échelonnée : les pivots pi forment un escalier, avec des zéros en dessous"><path style="fill:var(--tone);fill-opacity:.1" d="M48 20H258V146H174V104H90V62H48Z"/><circle cx="69" cy="41" r="15" style="fill:var(--tone)"/><text x="69" y="48" text-anchor="middle" style="fill:#fff" font-size="19"><tspan font-family="KaTeX_Math" font-style="italic">π</tspan></text><text x="111" y="48" text-anchor="middle" font-size="20">∗</text><text x="153" y="48" text-anchor="middle" font-size="20">∗</text><text x="195" y="48" text-anchor="middle" font-size="20">∗</text><text x="237" y="48" text-anchor="middle" font-size="20">∗</text><text class="it" x="297" y="48" text-anchor="middle" font-size="20" style="fill:#B8620E">β<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan></text><text class="mu" x="69" y="90" text-anchor="middle" font-size="19">0</text><circle cx="111" cy="83" r="15" style="fill:var(--tone)"/><text x="111" y="90" text-anchor="middle" style="fill:#fff" font-size="19"><tspan font-family="KaTeX_Math" font-style="italic">π</tspan></text><text x="153" y="90" text-anchor="middle" font-size="20">∗</text><text x="195" y="90" text-anchor="middle" font-size="20">∗</text><text x="237" y="90" text-anchor="middle" font-size="20">∗</text><text class="it" x="297" y="90" text-anchor="middle" font-size="20" style="fill:#B8620E">β<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">2</tspan></text><text class="mu" x="69" y="132" text-anchor="middle" font-size="19">0</text><text class="mu" x="111" y="132" text-anchor="middle" font-size="19">0</text><text class="mu" x="153" y="132" text-anchor="middle" font-size="19">0</text><circle cx="195" cy="125" r="15" style="fill:var(--tone)"/><text x="195" y="132" text-anchor="middle" style="fill:#fff" font-size="19"><tspan font-family="KaTeX_Math" font-style="italic">π</tspan></text><text x="237" y="132" text-anchor="middle" font-size="20">∗</text><text class="it" x="297" y="132" text-anchor="middle" font-size="20" style="fill:#B8620E">β<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">3</tspan></text><text class="mu" x="69" y="174" text-anchor="middle" font-size="19">0</text><text class="mu" x="111" y="174" text-anchor="middle" font-size="19">0</text><text class="mu" x="153" y="174" text-anchor="middle" font-size="19">0</text><text class="mu" x="195" y="174" text-anchor="middle" font-size="19">0</text><text class="mu" x="237" y="174" text-anchor="middle" font-size="19">0</text><text class="it" x="297" y="174" text-anchor="middle" font-size="20" style="fill:#B8620E">β<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">4</tspan></text><path class="v" d="M48 62H90V104H174V146H258"/><path class="ax" d="M267 20V188"/><path class="w" d="M42 14H34V194H42M322 14H330V194H322"/><text class="it" x="69" y="220" text-anchor="middle" font-size="19" >x<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan></text><text class="it" x="111" y="220" text-anchor="middle" font-size="19" >x<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">2</tspan></text><text class="it" x="153" y="220" text-anchor="middle" font-size="19" style="fill:#B8620E" >x<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">3</tspan></text><text class="it" x="195" y="220" text-anchor="middle" font-size="19" >x<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">4</tspan></text><text class="it" x="237" y="220" text-anchor="middle" font-size="19" style="fill:#B8620E" >x<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">5</tspan></text></svg></div>
+<p>Ici, \(x_1,x_2,x_4\) ont un pivot \({\pi\neq0}\). Les inconnues \(x_3\) et \(x_5\) sont libres. Le système est compatible si, et seulement si, \({\beta_4=0}\).</p>
+<h3>L’algorithme</h3>
+<p>On travaille sur la matrice augmentée.</p>
+<ol><li>Prends la première colonne non nulle de \(A\). Par un <b>échange</b> de lignes, amène en haut un coefficient \({\pi\neq0}\) : c’est le pivot.</li><li>Par des <b>transvections</b> \({L_i\leftarrow L_i-\dfrac{a_i}{\pi}L_1}\), mets des zéros sous le pivot. Ici, \(a_i\) est le coefficient de \(L_i\) dans cette colonne.</li><li>Ne touche plus à la première ligne. Recommence avec les lignes du dessous.</li></ol>
+<p>À chaque tour, il reste une ligne de moins : l’algorithme s’arrête toujours, sur un système échelonné.</p>
+<h3>Conclure</h3>
+<ul><li>Une ligne \({0=\beta}\) avec \({\beta\neq0}\) : le système est <b>incompatible</b>.</li><li>Sinon, les inconnues <b>sans pivot</b> deviennent des paramètres libres. On calcule les autres de bas en haut.</li><li>La solution est unique si, et seulement si, chaque inconnue a un pivot.</li></ul>
+<h3>Exemple complet</h3>
+\[\begin{cases}x+2y-z=2\\2x+5y+z=15\\x+y+2z=9\end{cases}\]
+<p>\({L_2\leftarrow L_2-2L_1}\) et \({L_3\leftarrow L_3-L_1}\), puis \({L_3\leftarrow L_3+L_2}\) :\[\begin{cases}x+2y-z=2\\y+3z=11\\-y+3z=7\end{cases}\iff\begin{cases}x+2y-z=2\\y+3z=11\\6z=18\end{cases}\]</p>
+<p>On remonte : \({z=3}\), puis \({y=11-9=2}\), puis \({x=2-4+3=1}\). Le système a une unique solution : \((1,2,3)\).</p>
+<h3>Avec un paramètre</h3>
+<p>Soit \({m\in\mathbb R}\). On résout dans \(\mathbb R^2\) :\[\begin{cases}x+my=1\\mx+y=1\end{cases}\iff\begin{cases}x+my=1\\(1-m^2)\,y=1-m\end{cases}\]</p>
+<ul><li>Si \({m\neq1}\) et \({m\neq-1}\) : \({y=\dfrac1{1+m}}\) et \({x=\dfrac1{1+m}}\). La solution est unique.</li><li>Si \({m=1}\) : il reste \({x+y=1}\). Les solutions sont les \({(1-t,\,t)}\), avec \({t\in\mathbb R}\).</li><li>Si \({m=-1}\) : la seconde ligne dit \({0=2}\). Aucune solution.</li></ul>
+</div>
+<aside><div><b class="is-trap">Piège</b>Un pivot qui dépend d’un paramètre peut être nul. Traite ce cas <b>à part</b> avant de diviser.</div><div><b class="is-trap">Piège</b>Ne fais pas \({L_1\leftarrow L_1+L_2}\) et \({L_2\leftarrow L_2+L_1}\) en même temps avec les anciennes lignes. Fais une opération après l’autre.</div><div><b>Au concours</b>Écris chaque opération à côté du système. Le correcteur suit, et toi aussi.</div></aside>
+</section>
+
+<section data-title="9. Trouver l'inverse">
+<div>
+<h2>9. Calculer l’inverse d’une matrice</h2>
+<p>Soit \({A\in\mathcal M_n(\mathbb K)}\). Les trois phrases suivantes sont équivalentes :</p>
+<div class="co-key"><ul><li>\(A\) est inversible.</li><li>Le système \({AX=0}\) n’a que la solution \({X=0}\).</li><li>Des opérations sur les lignes transforment \(A\) en \(I_n\).</li></ul></div>
+<details><summary>Voir la démonstration</summary><p><b>1 donne 2.</b> Si \({AX=0}\), alors \({X=A^{-1}(AX)=0}\).</p><p><b>2 donne 3.</b> Le pivot transforme \(A\) en une matrice échelonnée \(R\). Les systèmes \({AX=0}\) et \({RX=0}\) ont les mêmes solutions. Si une inconnue n’avait pas de pivot, on lui donnerait la valeur \(1\), et on aurait une solution non nulle. Donc il y a \(n\) pivots pour \(n\) lignes. Ils sont décalés vers la droite, donc sur la diagonale. Par dilatations, ils deviennent \(1\). Par transvections, on met des \(0\) au-dessus. On arrive à \(I_n\).</p><p><b>3 donne 1.</b> On a \({PA=I_n}\), où \(P\) est un produit de matrices d’opérations, donc inversible. Alors \({A=P^{-1}}\), donc \(A\) est inversible et \({A^{-1}=P}\).</p></details>
+<h3>Première méthode : les opérations</h3>
+<p>Si \({PA=I_n}\), alors \({PI_n=A^{-1}}\). Donc les <b>mêmes opérations</b> transforment \(A\) en \(I_n\) et \(I_n\) en \(A^{-1}\) :</p>
+<div class="co-key">\[(A\mid I_n)\longrightarrow(I_n\mid A^{-1})\]</div>
+<p>Exemple :\[\left(\begin{array}{ccc|ccc}1&amp;2&amp;1&amp;1&amp;0&amp;0\\0&amp;1&amp;1&amp;0&amp;1&amp;0\\1&amp;1&amp;1&amp;0&amp;0&amp;1\end{array}\right)\]</p>
+<p>On descend : \({L_3\leftarrow L_3-L_1}\), puis \({L_3\leftarrow L_3+L_2}\).\[\left(\begin{array}{ccc|ccc}1&amp;2&amp;1&amp;1&amp;0&amp;0\\0&amp;1&amp;1&amp;0&amp;1&amp;0\\0&amp;0&amp;1&amp;-1&amp;1&amp;1\end{array}\right)\]</p>
+<p>On remonte : \({L_2\leftarrow L_2-L_3}\), \({L_1\leftarrow L_1-L_3}\), puis \({L_1\leftarrow L_1-2L_2}\).\[\left(\begin{array}{ccc|ccc}1&amp;0&amp;0&amp;0&amp;-1&amp;1\\0&amp;1&amp;0&amp;1&amp;0&amp;-1\\0&amp;0&amp;1&amp;-1&amp;1&amp;1\end{array}\right)\]</p>
+<p>L’inverse est le bloc de droite. Si une <b>ligne nulle</b> apparaît à gauche, arrête-toi : \(A\) n’est pas inversible.</p>
+<h3>Deuxième méthode : résoudre \(AX=Y\)</h3>
+<p>On garde un second membre \(Y\) quelconque. Si, pour <b>tout</b> \(Y\), le système équivaut à \({X=CY}\), alors \(A\) est inversible et \({A^{-1}=C}\).</p>
+<p>Exemple :\[\begin{cases}2x_1+x_2=y_1\\5x_1+3x_2=y_2\end{cases}\iff\begin{cases}x_1=3y_1-y_2\\x_2=-5y_1+2y_2\end{cases}\]\[A=\begin{pmatrix}2&amp;1\\5&amp;3\end{pmatrix}\qquad A^{-1}=\begin{pmatrix}3&amp;-1\\-5&amp;2\end{pmatrix}\]</p>
+<details><summary>Pourquoi cela suffit</summary><p>Pour \({Y=0}\), le système \({AX=0}\) équivaut à \({X=0}\). Donc \(A\) est inversible. Alors \({X=A^{-1}Y}\) est la solution, et \({CY=A^{-1}Y}\) pour tout \(Y\). En prenant pour \(Y\) chaque colonne de \(I_n\), on obtient \({C=A^{-1}}\).</p></details>
+<h3>Le cas triangulaire</h3>
+<details><summary>Voir la preuve du critère de la partie 5</summary><p>Soit \(T\) triangulaire supérieure.</p><p><b>Tous les \(t_{i,i}\) sont non nuls.</b> \(T\) est déjà échelonnée, avec \(n\) pivots. On arrive à \(I_n\) par des dilatations et des transvections \({L_i\leftarrow L_i+\lambda L_j}\) avec \({j&gt;i}\). Leurs matrices sont triangulaires supérieures. Leur produit est \(T^{-1}\) : il est triangulaire supérieur. Si \(T\) est diagonale, les dilatations suffisent, et \(T^{-1}\) est diagonale.</p><p><b>Un coefficient diagonal est nul.</b> Soit \(i\) le plus petit indice tel que \({t_{i,i}=0}\). On pose \({x_i=1}\) et \({x_k=0}\) pour \({k&gt;i}\). Les lignes \(i\) à \(n\) de \({TX=0}\) sont alors vérifiées. Les lignes \({i-1}\) à \(1\) donnent \({x_{i-1},\dots,x_1}\) de proche en proche, car \({t_{k,k}\neq0}\) pour \({k&lt;i}\). On a une solution \({X\neq0}\) : \(T\) n’est pas inversible.</p><p>Pour \(T\) triangulaire inférieure, on applique ce résultat à \(T^T\).</p></details>
+</div>
+<aside><div><b class="is-trap">Piège</b>Pour \({(A\mid I_n)}\), n’utilise que des lignes. Si tu mélanges lignes et colonnes, le bloc de droite n’est plus \(A^{-1}\).</div><div><b>À retenir</b>Si \(A\) est inversible, alors, pour tout \(B\), \({AX=B}\) a une seule solution :\[X=A^{-1}B\]</div></aside>
+</section>
+
+<section data-title="10. Intersections">
+<div>
+<h2>10. Droites, plans et systèmes</h2>
+<p>Dans le plan, \({ax+by=c}\) avec \({(a,b)\neq(0,0)}\) est une droite. Dans l’espace, \({ax+by+cz=d}\) avec \({(a,b,c)\neq(0,0,0)}\) est un plan. Chercher les points communs, c’est <b>résoudre un système</b>.</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>On coupe</th><th>L’intersection peut être</th></tr></thead><tbody>
+<tr><td><b>Deux droites du plan</b></td><td>un point, vide (parallèles distinctes), ou une droite (confondues)</td></tr>
+<tr><td><b>Deux plans</b></td><td>une droite, vide (parallèles distincts), ou un plan (confondus)</td></tr>
+<tr><td><b>Trois plans</b></td><td>un point, une droite, un plan, ou vide</td></tr>
+</tbody></table></div>
+<p>Dans l’espace, le nombre de paramètres libres donne la forme : aucun pour un point, un pour une droite, deux pour un plan.</p>
+<div class="co-fig"><svg viewBox="0 0 430 290" style="max-width:420px" role="img" aria-label="Deux plans P et Q non parallèles se coupent selon une droite D"><path d="M147.5 195.5L280.5 104.5L231.0 183.6L98.0 274.6Z" style="fill:#fff;fill-opacity:1;stroke:#fff;stroke-width:2;stroke-linejoin:round"/><path d="M147.5 195.5L280.5 104.5L231.0 183.6L98.0 274.6Z" style="fill:#B8620E;fill-opacity:0.18;stroke:#B8620E;stroke-width:2;stroke-linejoin:round"/><path d="M11.1 173.5L283.9 217.5L416.9 126.5L144.1 82.5Z" style="fill:#fff;fill-opacity:1;stroke:#fff;stroke-width:2;stroke-linejoin:round"/><path d="M11.1 173.5L283.9 217.5L416.9 126.5L144.1 82.5Z" style="fill:var(--tone);fill-opacity:0.16;stroke:var(--tone);stroke-width:2;stroke-linejoin:round"/><path d="M147.5 195.5L280.5 104.5L335.8 16.1L202.8 107.1Z" style="fill:#fff;fill-opacity:1;stroke:#fff;stroke-width:2;stroke-linejoin:round"/><path d="M147.5 195.5L280.5 104.5L335.8 16.1L202.8 107.1Z" style="fill:#B8620E;fill-opacity:0.3;stroke:#B8620E;stroke-width:2;stroke-linejoin:round"/><path class="w" style="stroke-width:4" d="M134.2 204.6L293.8 95.4"/><text class="it" x="39" y="172" font-size="20" >P</text><text class="it" x="214" y="115" font-size="20" >Q</text><text class="it" x="110" y="219" font-size="20" >D</text></svg></div>
+<p>Exemple, avec \({P:x+y+z=3}\) et \({Q:x+2y-z=4}\). On fait \({L_2\leftarrow L_2-L_1}\) :\[\begin{cases}x+y+z=3\\y-2z=1\end{cases}\]</p>
+<p>\(z\) n’a pas de pivot : on pose \({z=t}\). Alors \({y=1+2t}\) et \({x=2-3t}\). L’intersection est une droite :\[\begin{pmatrix}x\\y\\z\end{pmatrix}=\begin{pmatrix}2\\1\\0\end{pmatrix}+t\begin{pmatrix}-3\\2\\1\end{pmatrix},\quad t\in\mathbb R\]</p>
+<p>On relit la partie 7 : un point particulier, plus les solutions du système homogène.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Trois plans peuvent se couper deux à deux et n’avoir <b>aucun</b> point commun : \({x=0}\), \({y=0}\) et \({x+y=1}\).</div><div><b>Le contrôle</b>Remplace le point et le vecteur directeur. Ici, \({-3+2+1=0}\) et \({-3+4-1=0}\) : le vecteur est bien solution du système homogène.</div></aside>
+</section>
+
+<section data-title="11. En Python">
+<div>
+<h2>11. Le pivot en Python et les erreurs d’arrondi</h2>
+<p>Dès qu’il y a plus de 3 équations ou plus de 3 inconnues, on laisse faire l’ordinateur. Cette fonction résout \({AX=B}\) quand \(A\) est <b>carrée et inversible</b>.</p>
+<pre>def gauss(A, B, echange=True):
+    n = len(A)
+    # matrice augmentée
+    T = [list(map(float, A[i])) + [float(B[i])]
+         for i in range(n)]
+    for j in range(n):
+        if echange:  # le plus grand pivot possible
+            k = max(range(j, n),
+                    key=lambda i: abs(T[i][j]))
+            T[j], T[k] = T[k], T[j]
+        for i in range(j + 1, n):  # zéros sous le pivot
+            m = T[i][j] / T[j][j]
+            for c in range(j, n + 1):
+                T[i][c] = T[i][c] - m * T[j][c]
+    X = [0.0] * n
+    for i in range(n - 1, -1, -1):  # on remonte
+        s = sum(T[i][c] * X[c] for c in range(i + 1, n))
+        X[i] = (T[i][n] - s) / T[i][i]
+    return X</pre>
+<p>Test avec quatre inconnues :</p>
+<pre>A = [[2, 1, 0, 0], [1, 3, 1, 0],
+     [0, 1, 3, 1], [0, 0, 1, 2]]
+B = [4, 10, 15, 11]
+print([round(x, 6) for x in gauss(A, B)])
+# [1.0, 2.0, 3.0, 4.0]</pre>
+<h3>Un pivot minuscule détruit le résultat</h3>
+<p>Prends ce système :\[\begin{cases}10^{-20}\,x+y=1\\x+y=2\end{cases}\]</p>
+<p>La vraie solution est presque \((1,1)\). Regarde ce que trouve la machine :</p>
+<pre>A, B = [[1e-20, 1], [1, 1]], [1, 2]
+print(gauss(A, B, echange=False))
+# [0.0, 1.0]
+print(gauss(A, B))
+# [1.0, 1.0]</pre>
+<p>Sans échange, le pivot est \(10^{-20}\). La seconde ligne devient \({(1-10^{20})\,y=2-10^{20}}\). La machine garde environ 16 chiffres : elle oublie le \(1\) et le \(2\). Elle trouve \({y=1}\), puis \({x=0}\). C’est faux.</p>
+<p><b>Le remède :</b> choisir le pivot <b>le plus grand en valeur absolue</b> dans la colonne. C’est le rôle de <code>max</code> dans la fonction.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Un test <code>== 0</code> sur un nombre calculé n’est pas fiable. À cause des arrondis, un vrai zéro peut devenir \(10^{-17}\).</div><div><b>Déjà prêt</b>Avec NumPy : <code>np.dot(A, B)</code>, <code>np.linalg.solve(A, B)</code> et <code>np.linalg.inv(A)</code>.</div></aside>
+</section>
+
+<section data-title="La méthode">
+<div>
+<h2>La méthode pour tous les exercices</h2>
+<ol><li><b>Les tailles :</b> écris-les avant chaque produit.</li><li><b>Une puissance \(A^m\) :</b> cherche \({A=\lambda I_n+N}\), dis que ça commute, puis binôme. Sinon, conjecture et récurrence.</li><li><b>Une relation entre \(A\), \(A^2\) et \(I_n\) :</b> isole \(I_n\) et factorise \(A\). Tu lis l’inverse.</li><li><b>Un inverse à calculer :</b> \({(A\mid I_n)}\) si \(A\) est donnée par ses nombres, \({AX=Y}\) si le système est simple.</li><li><b>Un système :</b> matrice augmentée, échange si besoin, zéros sous le pivot, puis on remonte.</li><li><b>La conclusion :</b> compatible ou non, puis l’ensemble des solutions en entier, avec ses paramètres.</li></ol>
+</div>
+<aside><div><b>Le contrôle</b>Calcule \(A\,A^{-1}\), ou remplace ta solution dans les équations <b>de départ</b>. Une minute suffit, et l’erreur se voit tout de suite.</div></aside>
+</section>
+</div>
+
+<div data-course-panel="summary">
+<div class="co-bar"><div><h2>La fiche</h2><p>Cache les formules, dis-les de tête, puis vérifie.</p></div><button type="button" class="in-button" data-course-hide>Tout cacher</button></div>
+<div class="co-rows">
+<div><div><b>Combinaison de matrices élémentaires</b><small>\(E_{i,j}\) : un seul \(1\), à la place \((i,j)\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(A=\displaystyle\sum_{i,j}a_{i,j}E_{i,j}\)</span></button></div>
+<div><div><b>Produit</b><small>\((n,p)\times(p,q)\to(n,q)\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\((AB)_{i,j}=\displaystyle\sum_{k=1}^{p}a_{i,k}b_{k,j}\)</span></button></div>
+<div><div><b>Produit par une colonne</b><small>\(C_j\) : colonnes de \(A\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(AX=x_1C_1+\cdots+x_pC_p\)</span></button></div>
+<div><div><b>Deux matrices élémentaires</b><small>Symbole de Kronecker</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(E_{i,j}E_{k,l}=\delta_{j,k}E_{i,l}\)</span></button></div>
+<div><div><b>Transposée d’un produit</b><small>Notations \(A^T\) et \({}^tA\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\((AB)^T=B^TA^T\)</span></button></div>
+<div><div><b>Symétrique, antisymétrique</b><small>\(\mathcal S_n(\mathbb K)\), \(\mathcal A_n(\mathbb K)\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(A^T=A\), puis \(A^T=-A\)</span></button></div>
+<div><div><b>Binôme de Newton</b><small>Condition : \(AB=BA\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\((A+B)^m=\displaystyle\sum_{k=0}^{m}\binom mkA^kB^{m-k}\)</span></button></div>
+<div><div><b>Matrice inversible</b><small>\(A\in\mathrm{GL}_n(\mathbb K)\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>Il existe \(B\) avec \(AB=BA=I_n\)</span></button></div>
+<div><div><b>Inverse d’un produit, d’une transposée</b><small>\(A\) et \(B\) inversibles</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\((AB)^{-1}=B^{-1}A^{-1}\)<br>\((A^T)^{-1}=(A^{-1})^T\)</span></button></div>
+<div><div><b>Inverse en taille 2</b><small>Condition : \(ad-bc\neq0\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\dfrac1{ad-bc}\begin{pmatrix}d&amp;-b\\-c&amp;a\end{pmatrix}\)</span></button></div>
+<div><div><b>Triangulaire ou diagonale inversible</b><small>Critère</small></div><button type="button" class="co-formula" aria-pressed="false"><span>Tous les coefficients diagonaux sont non nuls</span></button></div>
+<div><div><b>Opérations élémentaires</b><small>Lignes, puis colonnes</small></div><button type="button" class="co-formula" aria-pressed="false"><span>Lignes : on multiplie à gauche<br>Colonnes : on multiplie à droite</span></button></div>
+<div><div><b>Solutions de \(AX=B\)</b><small>\(X_0\) : solution particulière</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(X_0+Y\), avec \(AY=0\)</span></button></div>
+<div><div><b>Compatibilité</b><small>\(AX=B\) a une solution si, et seulement si...</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(B\) est combinaison linéaire des colonnes de \(A\)</span></button></div>
+<div><div><b>Calcul de l’inverse</b><small>Opérations sur les lignes seulement</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\((A\mid I_n)\to(I_n\mid A^{-1})\)</span></button></div>
+</div>
+<p class="co-traps"><b>Les 3 pièges.</b> Le binôme demande que les deux matrices commutent. L’inverse et la transposée d’un produit changent l’ordre des facteurs. Un pivot qui dépend d’un paramètre peut être nul, donc traite ce cas à part.</p>
+</div>
+
+<div data-course-panel="easy">
+<h2>Exercices faciles</h2><p class="co-muted">Cherche d’abord seul. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>1. Tailles, produits et transposée</h3>
+<p>On donne :\[A=\begin{pmatrix}2&amp;-1&amp;0\\1&amp;3&amp;1\end{pmatrix}\quad B=\begin{pmatrix}1&amp;0\\2&amp;1\\-1&amp;4\end{pmatrix}\]</p>
+<ol><li>Les produits \(AB\), \(BA\) et \(A^2\) existent-ils ? Donne leurs tailles.</li><li>Calcule \(AB\) et \(BA\).</li><li>Sans nouveau produit, donne \(B^TA^T\).</li><li>Trouve une colonne \(X\) telle que \(AX\) soit égal à la première colonne de \(A\) moins deux fois la troisième.</li></ol></div>
+<div><details><summary>Indice</summary><p>Pour la question 4, pense à \({AX=x_1C_1+x_2C_2+x_3C_3}\).</p></details>
+<details><summary>Correction</summary><ol><li>\(A\) est de taille \((2,3)\) et \(B\) de taille \((3,2)\). \(AB\) existe et sa taille est \((2,2)\). \(BA\) existe et sa taille est \((3,3)\). \(A^2\) n’existe pas : \(A\) n’est pas carrée.</li><li>\[AB=\begin{pmatrix}0&amp;-1\\6&amp;7\end{pmatrix}\]\[BA=\begin{pmatrix}2&amp;-1&amp;0\\5&amp;1&amp;1\\2&amp;13&amp;4\end{pmatrix}\]</li><li>\({B^TA^T=(AB)^T=\begin{pmatrix}0&amp;6\\-1&amp;7\end{pmatrix}}\).</li><li>On veut \({C_1-2C_3}\). On prend les coefficients \(1\), \(0\) et \(-2\) :\[X=\begin{pmatrix}1\\0\\-2\end{pmatrix}\qquad AX=\begin{pmatrix}2\\-1\end{pmatrix}\]</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>2. Matrices élémentaires et opérations</h3>
+<p>On travaille dans \(\mathcal M_3(\mathbb K)\). Soit \(A\) de lignes \(L_1,L_2,L_3\) et de colonnes \(C_1,C_2,C_3\).</p>
+<ol><li>Calcule \({E_{1,2}E_{2,3}}\), \({E_{2,3}E_{1,2}}\) et \({(E_{1,2}+E_{2,3})^2}\).</li><li>Décris \({(I_3+4E_{3,1})A}\) et \({A(I_3+4E_{3,1})}\) par des opérations.</li><li>Trouve \(P\) telle que \(PA\) s’obtienne en faisant \({L_2\leftarrow L_2-2L_1}\), <b>puis</b> \({L_2\leftrightarrow L_3}\).</li><li>Montre que \(P\) est inversible et calcule \(P^{-1}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Pour la question 3, fais les deux opérations sur \(I_3\). Pour la question 4, défais-les dans l’ordre inverse.</p></details>
+<details><summary>Correction</summary><ol><li>On utilise \({E_{i,j}E_{k,l}=\delta_{j,k}E_{i,l}}\). On trouve \({E_{1,2}E_{2,3}=E_{1,3}}\) et \({E_{2,3}E_{1,2}=0}\). De plus, \({E_{1,2}^2=0}\) et \({E_{2,3}^2=0}\). Donc \({(E_{1,2}+E_{2,3})^2=E_{1,3}}\).</li><li>À gauche, c’est \({L_3\leftarrow L_3+4L_1}\). À droite, c’est \({C_1\leftarrow C_1+4C_3}\).</li><li>On fait les opérations sur \(I_3\), dans l’ordre :\[I_3\to\begin{pmatrix}1&amp;0&amp;0\\-2&amp;1&amp;0\\0&amp;0&amp;1\end{pmatrix}\]\[P=\begin{pmatrix}1&amp;0&amp;0\\0&amp;0&amp;1\\-2&amp;1&amp;0\end{pmatrix}\]</li><li>\(P\) est le produit d’une matrice d’échange et d’une matrice de transvection, toutes deux inversibles. Donc \(P\) est inversible. Pour revenir en arrière, on fait \({L_2\leftrightarrow L_3}\), puis \({L_2\leftarrow L_2+2L_1}\). Sur \(I_3\), cela donne :\[P^{-1}=\begin{pmatrix}1&amp;0&amp;0\\2&amp;0&amp;1\\0&amp;1&amp;0\end{pmatrix}\]</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>3. Une puissance avec le binôme</h3>
+<p>Soit :\[A=\begin{pmatrix}1&amp;2&amp;-1\\0&amp;1&amp;3\\0&amp;0&amp;1\end{pmatrix}\qquad N=A-I_3\]</p>
+<ol><li>Calcule \(N^2\) et \(N^3\).</li><li>Calcule \(A^m\) pour tout \({m\in\mathbb N}\).</li><li>\(A\) est-elle inversible ? Vérifie que la formule trouvée donne aussi \(A^{-1}\) quand on remplace \(m\) par \(-1\).</li></ol></div>
+<div><details><summary>Indice</summary><p>\({A=I_3+N}\), et \(I_3\) commute avec toutes les matrices.</p></details>
+<details><summary>Correction</summary><ol><li>\[N=\begin{pmatrix}0&amp;2&amp;-1\\0&amp;0&amp;3\\0&amp;0&amp;0\end{pmatrix}\]\[N^2=\begin{pmatrix}0&amp;0&amp;6\\0&amp;0&amp;0\\0&amp;0&amp;0\end{pmatrix}\qquad N^3=0\]</li><li>\(I_3\) et \(N\) commutent, donc le binôme s’applique. Comme \({N^k=0}\) pour \({k\geqslant3}\), pour \({m\geqslant2}\) :\[A^m=I_3+mN+\frac{m(m-1)}2N^2\]Pour \({m=0}\) et \({m=1}\), cette formule donne \(I_3\) et \({I_3+N=A}\) : elle est encore vraie. Le coefficient \((1,3)\) vaut \({-m+3m(m-1)=3m^2-4m}\). Pour tout \({m\in\mathbb N}\) :\[A^m=\begin{pmatrix}1&amp;2m&amp;3m^2-4m\\0&amp;1&amp;3m\\0&amp;0&amp;1\end{pmatrix}\]</li><li>\(A\) est triangulaire et ses coefficients diagonaux valent \(1\) : elle est inversible. Avec \({m=-1}\), la formule donne :\[C=\begin{pmatrix}1&amp;-2&amp;7\\0&amp;1&amp;-3\\0&amp;0&amp;1\end{pmatrix}\]On calcule \({AC}\) : le coefficient \((1,2)\) est \({-2+2=0}\), le \((1,3)\) est \({7-6-1=0}\), le \((2,3)\) est \({-3+3=0}\). Donc \({AC=I_3}\). Comme \(A\) est inversible, on multiplie à gauche par \(A^{-1}\) : \({C=A^{-1}}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>4. Inverser, puis résoudre</h3>
+<p>Soit :\[A=\begin{pmatrix}1&amp;-1&amp;1\\2&amp;-1&amp;1\\1&amp;0&amp;1\end{pmatrix}\]</p>
+<ol><li>Montre que \(A\) est inversible et calcule \(A^{-1}\) avec des opérations sur les lignes.</li><li>Déduis-en la solution de \({AX=B}\), où \(B\) est la colonne de coefficients \(2,3,5\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Écris \({(A\mid I_3)}\). Commence par \({L_2\leftarrow L_2-2L_1}\) et \({L_3\leftarrow L_3-L_1}\).</p></details>
+<details><summary>Correction</summary><ol><li>Après \({L_2\leftarrow L_2-2L_1}\) et \({L_3\leftarrow L_3-L_1}\) :\[\left(\begin{array}{ccc|ccc}1&amp;-1&amp;1&amp;1&amp;0&amp;0\\0&amp;1&amp;-1&amp;-2&amp;1&amp;0\\0&amp;1&amp;0&amp;-1&amp;0&amp;1\end{array}\right)\]Après \({L_3\leftarrow L_3-L_2}\) :\[\left(\begin{array}{ccc|ccc}1&amp;-1&amp;1&amp;1&amp;0&amp;0\\0&amp;1&amp;-1&amp;-2&amp;1&amp;0\\0&amp;0&amp;1&amp;1&amp;-1&amp;1\end{array}\right)\]Il y a trois pivots, donc \(A\) est inversible. On fait \({L_2\leftarrow L_2+L_3}\), \({L_1\leftarrow L_1-L_3}\), puis \({L_1\leftarrow L_1+L_2}\) :\[A^{-1}=\begin{pmatrix}-1&amp;1&amp;0\\-1&amp;0&amp;1\\1&amp;-1&amp;1\end{pmatrix}\]</li><li>\(A\) est inversible, donc la solution est unique :\[X=A^{-1}B=\begin{pmatrix}-2+3\\-2+5\\2-3+5\end{pmatrix}=\begin{pmatrix}1\\3\\4\end{pmatrix}\]Contrôle : \({1-3+4=2}\), \({2-3+4=3}\) et \({1+4=5}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>5. Trois plans et un paramètre</h3>
+<p>Soit \({m\in\mathbb R}\). Dans l’espace, on considère les plans :\[\begin{cases}P_1:\ x+y-z=1\\P_2:\ 2x+3y+z=4\\P_3:\ x+2y+2z=m\end{cases}\]</p>
+<ol><li>Pour quelles valeurs de \(m\) les trois plans ont-ils un point commun ?</li><li>Pour ces valeurs, décris l’intersection.</li><li>Donne une solution particulière et toutes les solutions du système homogène associé.</li></ol></div>
+<div><details><summary>Indice</summary><p>Fais \({L_2\leftarrow L_2-2L_1}\) et \({L_3\leftarrow L_3-L_1}\). Compare les deux nouvelles lignes.</p></details>
+<details><summary>Correction</summary><ol><li>Un point est commun si, et seulement si, ses coordonnées vérifient le système. On fait \({L_2\leftarrow L_2-2L_1}\), \({L_3\leftarrow L_3-L_1}\), puis \({L_3\leftarrow L_3-L_2}\) :\[\begin{cases}x+y-z=1\\y+3z=2\\y+3z=m-1\end{cases}\]\[\iff\begin{cases}x+y-z=1\\y+3z=2\\0=m-3\end{cases}\]Le système est compatible si, et seulement si, \({m=3}\).</li><li>Pour \({m=3}\), \(z\) n’a pas de pivot. On pose \({z=t}\), avec \({t\in\mathbb R}\). Alors \({y=2-3t}\) et \({x=1-y+z=-1+4t}\). L’intersection est la droite qui passe par \({(-1,2,0)}\) et qui est dirigée par \({(4,-3,1)}\).</li><li>Une solution particulière est \({(-1,2,0)}\), obtenue avec \({t=0}\). Les solutions du système homogène sont les \({t\,(4,-3,1)}\), avec \({t\in\mathbb R}\).</li></ol></details></div></article>
+</div>
+
+<div data-course-panel="advanced">
+<h2>Exercices avancés</h2><p class="co-muted">Des questions liées, comme au concours. Prends une feuille et avance dans l’ordre.</p>
+
+<article class="co-exo"><div><h3>6. Trois suites mélangées</h3>
+<p>Soit \({J\in\mathcal M_3(\mathbb R)}\) la matrice dont tous les coefficients valent \(1\), et :\[A=J-I_3=\begin{pmatrix}0&amp;1&amp;1\\1&amp;0&amp;1\\1&amp;1&amp;0\end{pmatrix}\]</p>
+<ol><li>Calcule \(J^2\), puis \(J^k\) pour \({k\in\mathbb N^*}\).</li><li>Montre que \({A^2=A+2I_3}\). Déduis-en que \(A\) est inversible et donne \(A^{-1}\).</li><li>Montre que, pour tout \({m\in\mathbb N}\) :\[A^m=(-1)^mI_3+\frac{2^m-(-1)^m}3\,J\]</li><li>Trois suites réelles vérifient, pour tout \({m\in\mathbb N}\) :\[\begin{cases}u_{m+1}=v_m+w_m\\v_{m+1}=u_m+w_m\\w_{m+1}=u_m+v_m\end{cases}\]On donne \({u_0=1}\), \({v_0=0}\) et \({w_0=2}\). Calcule \(u_m\), \(v_m\) et \(w_m\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Question 3 : dans le binôme, mets le terme \({k=0}\) à part, car \({J^0=I_3}\). Question 4 : pose \(X_m\), la colonne de \(u_m,v_m,w_m\).</p></details>
+<details><summary>Correction</summary><ol><li>Chaque coefficient de \(J^2\) vaut \({1+1+1=3}\), donc \({J^2=3J}\). Par récurrence, \({J^k=3^{k-1}J}\) pour tout \({k\geqslant1}\). C’est vrai pour \({k=1}\). Et si \({J^k=3^{k-1}J}\), alors \({J^{k+1}=3^{k-1}J^2=3^kJ}\).</li><li>\(I_3\) et \(J\) commutent, donc \({A^2=J^2-2J+I_3=J+I_3}\). Comme \({J=A+I_3}\), on a \({A^2=A+2I_3}\).<br>Donc \({A(A-I_3)=(A-I_3)A=2I_3}\). \(A\) est inversible et :\[A^{-1}=\frac12(A-I_3)\]\[A^{-1}=\frac12\begin{pmatrix}-1&amp;1&amp;1\\1&amp;-1&amp;1\\1&amp;1&amp;-1\end{pmatrix}\]</li><li>\(J\) et \(-I_3\) commutent. D’après le binôme :\[\begin{aligned}A^m&amp;=(-1)^mI_3\\&amp;\quad+\sum_{k=1}^{m}\binom mk(-1)^{m-k}3^{k-1}J\end{aligned}\]Or, d’après le binôme pour les nombres :\[\begin{aligned}&amp;\sum_{k=1}^{m}\binom mk(-1)^{m-k}3^{k}\\&amp;\quad=(3-1)^m-(-1)^m\end{aligned}\]On divise par \(3\) et on obtient la formule. Pour \({m=0}\), la somme est vide et la formule donne bien \(I_3\).</li><li>Soit \(X_m\) la colonne de \(u_m,v_m,w_m\). Le système s’écrit \({X_{m+1}=AX_m}\). Par récurrence, \({X_m=A^mX_0}\). Les trois coefficients de \(JX_0\) valent \({1+0+2=3}\). Donc :\[\begin{aligned}u_m&amp;=(-1)^m+2^m-(-1)^m\\&amp;=2^m\\v_m&amp;=2^m-(-1)^m\\w_m&amp;=2(-1)^m+2^m-(-1)^m\\&amp;=2^m+(-1)^m\end{aligned}\]Contrôle pour \({m=1}\) : \({u_1=0+2=2}\), \({v_1=1+2=3}\) et \({w_1=1+0=1}\). C’est bien ce que donnent les formules.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>7. Autour des matrices antisymétriques</h3>
+<p>Soit \({n\in\mathbb N^*}\).</p>
+<ol><li>Montre que toute matrice \({M\in\mathcal M_n(\mathbb R)}\) s’écrit d’une seule façon \({M=S+R}\), avec \(S\) symétrique et \(R\) antisymétrique.</li></ol>
+<p>Dans la suite, \({A\in\mathcal A_n(\mathbb R)}\).</p>
+<ol start="2"><li>Soit \({X\in\mathcal M_{n,1}(\mathbb R)}\). Montre que \({X^TAX=0}\).</li><li>Déduis-en que \({I_n+A}\) et \({I_n-A}\) sont inversibles.</li><li>On pose \({Q=(I_n-A)(I_n+A)^{-1}}\). Montre que \({Q^TQ=I_n}\).</li><li>Calcule \(Q\) pour \({A=\begin{pmatrix}0&amp;-t\\t&amp;0\end{pmatrix}}\), avec \({t\in\mathbb R}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Question 2 : \(X^TAX\) est une matrice de taille \((1,1)\), donc égale à sa transposée. Question 3 : résous \({(I_n+A)X=0}\) en multipliant à gauche par \(X^T\).</p></details>
+<details><summary>Correction</summary><ol><li><b>Unicité.</b> Si \({M=S+R}\), alors \({M^T=S-R}\). Donc \({S=\frac12(M+M^T)}\) et \({R=\frac12(M-M^T)}\) : il n’y a qu’un choix possible.<br><b>Existence.</b> Ces deux matrices conviennent : \({S^T=\frac12(M^T+M)=S}\), \({R^T=\frac12(M^T-M)=-R}\), et \({S+R=M}\).</li><li>\(X^TAX\) est de taille \((1,1)\), donc égale à sa transposée. Or \({(X^TAX)^T=X^TA^TX=-X^TAX}\). Donc \({X^TAX=-X^TAX}\), et \({X^TAX=0}\).</li><li>Soit \(X\) telle que \({(I_n+A)X=0}\). On multiplie à gauche par \(X^T\) : \({X^TX+X^TAX=0}\), donc \({X^TX=0}\). Or \({X^TX=x_1^2+\cdots+x_n^2}\), avec des \(x_i\) <b>réels</b>. Une somme de carrés réels est nulle seulement si tous sont nuls. Donc \({X=0}\).<br>Le système \({(I_n+A)X=0}\) n’a que la solution nulle, donc \({I_n+A}\) est inversible. La matrice \(-A\) est aussi antisymétrique. Le même résultat dit que \({I_n-A}\) est inversible.</li><li>On a \({(I_n-A)^T=I_n+A}\) et \({(I_n+A)^T=I_n-A}\). Donc :\[\begin{aligned}Q^T&amp;=\bigl((I_n+A)^{-1}\bigr)^T(I_n-A)^T\\&amp;=(I_n-A)^{-1}(I_n+A)\end{aligned}\]De plus, \({I_n+A}\) et \({I_n-A}\) commutent : les deux produits valent \({I_n-A^2}\). Donc :\[\begin{aligned}Q^TQ&amp;=(I_n-A)^{-1}(I_n+A)\\&amp;\quad\times(I_n-A)(I_n+A)^{-1}\\&amp;=(I_n-A)^{-1}(I_n-A)\\&amp;\quad\times(I_n+A)(I_n+A)^{-1}\\&amp;=I_n\end{aligned}\]</li><li>\({I_2+A=\begin{pmatrix}1&amp;-t\\t&amp;1\end{pmatrix}}\) et \({1+t^2\neq0}\). La formule de la taille 2 donne :\[(I_2+A)^{-1}=\frac1{1+t^2}\begin{pmatrix}1&amp;t\\-t&amp;1\end{pmatrix}\]\[\begin{aligned}Q&amp;=\frac1{1+t^2}\begin{pmatrix}1&amp;t\\-t&amp;1\end{pmatrix}^2\\&amp;=\frac1{1+t^2}\begin{pmatrix}1-t^2&amp;2t\\-2t&amp;1-t^2\end{pmatrix}\end{aligned}\]</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>8. Une grande matrice et son inverse</h3>
+<p>Soit \({n\geqslant2}\). Dans \(\mathcal M_n(\mathbb R)\), on pose :\[N=\sum_{i=1}^{n-1}E_{i,i+1}\qquad U=I_n-N\qquad A=U\,U^T\]</p>
+<ol><li>Montre que \({N^k=\displaystyle\sum_{i=1}^{n-k}E_{i,i+k}}\) pour \({1\leqslant k\leqslant n-1}\), et que \({N^n=0}\).</li><li>Montre que \(U\) est inversible, et que \({U^{-1}=I_n+N+\cdots+N^{n-1}}\). Quels sont les coefficients de \(U^{-1}\) ?</li><li>Calcule les coefficients de \(A\). Écris \(A\) pour \({n=3}\).</li><li>Montre que \(A\) est inversible, et que le coefficient \((i,j)\) de \(A^{-1}\) est \({\min(i,j)}\).</li><li>Pour \({n=3}\), résous \({AX=B}\), où tous les coefficients de \(B\) valent \(1\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Question 2 : développe \({(I_n-N)(I_n+N+\cdots+N^{n-1})}\). Question 4 : \({A^{-1}=(U^T)^{-1}U^{-1}}\).</p></details>
+<details><summary>Correction</summary><ol><li>Récurrence sur \(k\). Pour \({k=1}\), c’est la définition. Si c’est vrai au rang \(k\), avec \({1\leqslant k\leqslant n-2}\) :\[N^{k+1}=\sum_{i=1}^{n-k}\sum_{l=1}^{n-1}E_{i,i+k}E_{l,l+1}\]Le produit \({E_{i,i+k}E_{l,l+1}}\) est nul, sauf si \({l=i+k}\). Il vaut alors \(E_{i,i+k+1}\). Il faut \({i+k\leqslant n-1}\), donc \(i\) va de \(1\) à \({n-k-1}\). C’est la formule au rang \({k+1}\).<br>Enfin, \({N^{n-1}=E_{1,n}}\), et \({E_{1,n}E_{l,l+1}=0}\) car \({l\leqslant n-1}\). Donc \({N^n=0}\).</li><li>Soit \({V=I_n+N+\cdots+N^{n-1}}\). Les termes se simplifient deux à deux :\[\begin{aligned}(I_n-N)V&amp;=V(I_n-N)\\&amp;=I_n-N^n=I_n\end{aligned}\]Donc \(U\) est inversible et \({U^{-1}=V}\). D’après la question 1, \(N^k\) a des \(1\) aux places \((i,j)\) telles que \({j-i=k}\), et des \(0\) ailleurs. Le coefficient \((i,j)\) de \(U^{-1}\) vaut donc \(1\) si \({i\leqslant j}\), et \(0\) si \({i&gt;j}\).</li><li>On développe : \({A=(I_n-N)(I_n-N^T)}\), donc \({A=I_n-N-N^T+NN^T}\). Or \({N^T=\sum_{l=1}^{n-1}E_{l+1,l}}\), et \({E_{i,i+1}E_{l+1,l}}\) est nul sauf si \({l=i}\). Donc \({NN^T=\sum_{i=1}^{n-1}E_{i,i}}\).<br>Les coefficients diagonaux de \(A\) valent \(2\), sauf le dernier, qui vaut \(1\). Ceux juste au-dessus et juste au-dessous de la diagonale valent \(-1\). Les autres sont nuls. Pour \({n=3}\) :\[A=\begin{pmatrix}2&amp;-1&amp;0\\-1&amp;2&amp;-1\\0&amp;-1&amp;1\end{pmatrix}\]</li><li>\(U\) est inversible, donc \(U^T\) aussi, et \(A\) est inversible comme produit. De plus, \({A^{-1}=(U^T)^{-1}U^{-1}=V^TV}\), avec \({V=U^{-1}}\). Donc :\[(A^{-1})_{i,j}=\sum_{k=1}^{n}v_{k,i}\,v_{k,j}\]Le terme d’indice \(k\) vaut \(1\) si \({k\leqslant i}\) et \({k\leqslant j}\), et \(0\) sinon. Il y a \({\min(i,j)}\) indices \(k\) qui conviennent.</li><li>\(A\) est inversible, donc la solution est unique :\[A^{-1}=\begin{pmatrix}1&amp;1&amp;1\\1&amp;2&amp;2\\1&amp;2&amp;3\end{pmatrix}\]\[X=A^{-1}B=\begin{pmatrix}3\\5\\6\end{pmatrix}\]Contrôle : \({6-5=1}\), \({-3+10-6=1}\) et \({-5+6=1}\).</li></ol></details></div></article>
+</div>

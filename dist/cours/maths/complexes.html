@@ -1,0 +1,349 @@
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<!-- Nombres complexes : calculs algébriques et applications géométriques. PCSI, programme officiel de mathématiques, partie 2.2.
+     Texte, formules en LaTeX entre \( \) ou \[ \], figures en SVG. Le reste est fait par /course.js. -->
+<div data-course-panel="course">
+<p data-course-lead>Un nombre complexe, c’est un calcul <b>et</b> un dessin. Multiplier par i, c’est tourner d’un quart de tour. Dans ce chapitre, tu apprends à passer du calcul au dessin, et tu vois la trigonométrie devenir presque automatique.</p>
+
+<section data-title="1. Forme algébrique">
+<div>
+<h2>1. La forme algébrique et le conjugué</h2>
+<p>Tout nombre complexe \(z\) s’écrit d’une <b>seule</b> façon \({z=x+iy}\), avec \(x\) et \(y\) réels et \({i^2=-1}\). C’est sa <b>forme algébrique</b>.</p>
+<ul><li>\({x=\mathrm{Re}(z)}\) est la <b>partie réelle</b>.</li><li>\({y=\mathrm{Im}(z)}\) est la <b>partie imaginaire</b>. C’est un réel.</li></ul>
+<p>Deux complexes sont égaux si, et seulement si, ils ont la même partie réelle et la même partie imaginaire. On dit que \(z\) est <b>imaginaire pur</b> si \({\mathrm{Re}(z)=0}\).</p>
+<p>On calcule dans \(\mathbb C\) avec les mêmes règles que dans \(\mathbb R\). En particulier, un produit est nul si, et seulement si, l’un des facteurs est nul. Tout complexe non nul a un inverse : on dit que \(\mathbb C\) est un <b>corps</b>.</p>
+<h3>Le conjugué</h3>
+<p>Le <b>conjugué</b> de \({z=x+iy}\) est \({\overline z=x-iy}\). Il passe à travers toutes les opérations :</p>
+<div class="co-key">\[\overline{z+z'}=\overline z+\overline{z'}\qquad\overline{zz'}=\overline z\,\overline{z'}\]\[\overline{\left(\frac{z}{z'}\right)}=\frac{\overline z}{\overline{z'}}\quad(z'\neq0)\]</div>
+<p>De plus \({\overline{\overline z}=z}\), et on retrouve les deux parties :\[\mathrm{Re}(z)=\frac{z+\overline z}2\qquad\mathrm{Im}(z)=\frac{z-\overline z}{2i}\]</p>
+<ul><li>\(z\) est réel si, et seulement si, \({\overline z=z}\).</li><li>\(z\) est imaginaire pur si, et seulement si, \({\overline z=-z}\).</li></ul>
+<p><b>Exemple.</b> Pour diviser, multiplie en haut et en bas par le conjugué du bas :\[\frac{1+3i}{2-i}=\frac{(1+3i)(2+i)}{2^2+1^2}=\frac{-1+7i}5\]</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>\(\mathrm{Im}(3+2i)\) vaut \(2\), pas \(2i\).</div><div><b class="is-trap">Piège</b>Il n’y a pas d’ordre dans \(\mathbb C\) compatible avec les calculs. N’écris jamais \({z&gt;0}\) ou \({z\leq z'}\) pour des complexes non réels.</div><div><b>Hors programme</b>On peut construire \(\mathbb C\) à partir de \(\mathbb R^2\). Aucun résultat sur cette construction n’est demandé.</div></aside>
+</section>
+
+<section data-title="2. Module et distance">
+<div>
+<h2>2. Le plan complexe, le module, les distances</h2>
+<p>On munit le plan d’un repère orthonormé direct de centre \(O\). À \({z=x+iy}\), on associe le point \({M(x,y)}\). On dit que \(z\) est l’<b>affixe</b> de \(M\). Le plan est ainsi identifié à \(\mathbb C\).</p>
+<p>Le vecteur de coordonnées \((x,y)\) a aussi pour affixe \({x+iy}\). Si \(A\) et \(B\) ont pour affixes \(a\) et \(b\), alors \(\overrightarrow{AB}\) a pour affixe \({b-a}\).</p>
+<p>Le <b>module</b> de \(z\) est \({|z|=\sqrt{x^2+y^2}}\). C’est la distance \(OM\).</p>
+<div class="co-key">\[|z|^2=z\,\overline z\]\[|zz'|=|z|\,|z'|\qquad\left|\frac z{z'}\right|=\frac{|z|}{|z'|}\quad(z'\neq0)\]</div>
+<p>Le produit se vérifie en une ligne : \({|zz'|^2=zz'\,\overline z\,\overline{z'}=|z|^2|z'|^2}\). Si \({z\neq0}\), on a aussi \({\dfrac1z=\dfrac{\overline z}{|z|^2}}\).</p>
+<h3>\(|z-z'|\) est une distance</h3>
+<p>Si \(M\) et \(M'\) ont pour affixes \(z\) et \(z'\), alors \({|z-z'|=MM'}\). Pour \(\Omega\) d’affixe \(\omega\) et \({r&gt;0}\) :</p>
+<ul><li>\({|z-\omega|=r}\) : <b>cercle</b> de centre \(\Omega\) et de rayon \(r\) ;</li><li>\({|z-\omega|\leq r}\) : <b>disque fermé</b> ;</li><li>\({|z-\omega|&lt;r}\) : <b>disque ouvert</b>, sans le bord.</li></ul>
+<p><b>Exemple.</b> \({|z-1+2i|=3}\) s’écrit \({|z-(1-2i)|=3}\). C’est le cercle de centre \({1-2i}\) et de rayon \(3\).</p>
+<h3>L’inégalité triangulaire</h3>
+<div class="co-key">\[|z+z'|\leq|z|+|z'|\]</div>
+<p>Il y a égalité si, et seulement si, \({z'=0}\) ou \({z=\lambda z'}\) avec \(\lambda\) réel, \({\lambda\geq0}\). En clair : les deux vecteurs ont la même direction <b>et le même sens</b>, ou l’un est nul.</p>
+<details><summary>Voir la démonstration</summary><p>On développe avec le conjugué :\[|z+z'|^2=|z|^2+|z'|^2+2\,\mathrm{Re}(z\overline{z'})\]</p><p>Pour tout complexe \(u\), \({\mathrm{Re}(u)\leq|u|}\). Donc \({\mathrm{Re}(z\overline{z'})\leq|z|\,|z'|}\), et :\[|z+z'|^2\leq(|z|+|z'|)^2\]Les deux nombres sont positifs : on prend la racine carrée.</p><p>Égalité : elle a lieu si, et seulement si, \({\mathrm{Re}(u)=|u|}\) avec \({u=z\overline{z'}}\). Cela veut dire que \(u\) est un réel positif ou nul. Si \({z'\neq0}\), on a \({z=\dfrac{z\overline{z'}}{|z'|^2}\,z'=\lambda z'}\) avec \({\lambda=\dfrac{u}{|z'|^2}}\). Donc \({u\geq0}\) équivaut à \({\lambda\geq0}\).</p></details>
+<p>On en déduit la minoration \({\bigl||z|-|z'|\bigr|\leq|z-z'|}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>\(|z|^2\) n’est pas \(z^2\). Pour \({z=i}\) : \({|z|^2=1}\) mais \({z^2=-1}\).</div><div><b>Le réflexe</b>Un module te gêne ? Mets-le au carré et écris \(z\overline z\).</div><div><b>Deux distances</b>\({|z-a|=|z-b|}\), avec \({a\neq b}\) : \(M\) est à égale distance de \(A\) et de \(B\). C’est la médiatrice de \([AB]\).</div></aside>
+</section>
+
+<section data-title="3. Le cercle U">
+<div>
+<h2>3. Le cercle trigonométrique</h2>
+<p>On note \(\mathbb U\) l’ensemble des complexes de <b>module 1</b>. C’est le cercle de centre \(O\) et de rayon 1. Ses points ont pour coordonnées \({(\cos t,\sin t)}\), avec \(t\) réel. On pose, pour \({t\in\mathbb R}\) :</p>
+<div class="co-key">\[e^{it}=\cos t+i\sin t\]</div>
+<p>Donc \({\mathbb U=\{e^{it}\;;\;t\in\mathbb R\}}\). Quelques valeurs : \({e^{i0}=1}\), \({e^{i\pi/2}=i}\), \({e^{i\pi}=-1}\).</p>
+<div class="co-key">\[e^{i(s+t)}=e^{is}\,e^{it}\]\[\overline{e^{it}}=e^{-it}=\frac1{e^{it}}\]</div>
+<p>De plus, \({e^{it}=e^{is}}\) si, et seulement si, \({t-s}\) est un multiple entier de \(2\pi\).</p>
+<h3>Les formules d’addition</h3>
+<p>Pour tous réels \(a\) et \(b\) :</p>
+<div class="co-key">\[\cos(a\pm b)=\cos a\cos b\mp\sin a\sin b\]\[\sin(a\pm b)=\sin a\cos b\pm\cos a\sin b\]</div>
+<p>D’où vient la première ? Regarde ces deux cordes. Une rotation d’angle \(-b\) envoie l’une sur l’autre : elles ont la <b>même longueur</b>. Les deux angles marqués valent \({a-b}\).</p>
+<div class="co-fig"><svg viewBox="0 0 420 300" style="max-width:460px" role="img" aria-label="Sur le cercle trigonométrique, la corde entre les angles b et a a la même longueur que la corde entre les angles 0 et a moins b"><path class="ax" d="M50.0 152.0L368.0 152.0"/><path class="ax" d="M200.0 290.0L200.0 14.0"/><circle class="ax" cx="200" cy="152" r="112"/><path class="dash" d="M200.0 152.0L152.7 50.5"/><path class="dash" d="M200.0 152.0L285.8 80.0"/><path class="dash" d="M200.0 152.0L229.0 43.8"/><path class="v" d="M223.0 132.7L221.5 131.1L219.9 129.6L218.3 128.2L216.5 126.9L214.6 125.8L212.7 124.8L210.7 124.0L208.6 123.3L206.5 122.7L204.3 122.3L202.2 122.1L200.0 122.0L197.8 122.1L195.7 122.3L193.5 122.7L191.4 123.3L189.3 124.0L187.3 124.8"/><path class="v" style="stroke:#B8620E" d="M244.0 152.0L243.9 148.8L243.5 145.6L243.0 142.5L242.2 139.4L241.1 136.4L239.9 133.4L238.4 130.6L236.8 127.8L234.9 125.2L232.9 122.7L230.7 120.4L228.3 118.3L225.8 116.3L223.1 114.6L220.3 113.0L217.4 111.6L214.4 110.4L211.4 109.5"/><path class="curve" d="M152.7 50.5L285.8 80.0"/><path class="curve" style="stroke:#B8620E" d="M229.0 43.8L312.0 152.0"/><circle cx="152.7" cy="50.5" r="5" fill="var(--tone)"/><circle cx="285.8" cy="80.0" r="5" fill="var(--tone)"/><circle cx="229.0" cy="43.8" r="5" fill="#B8620E"/><circle cx="312.0" cy="152.0" r="5" fill="#B8620E"/><text class="it" x="122.0" y="42.0" font-size="19">e<tspan font-size="75%" dy="-8">ia</tspan></text><text class="it" x="294.0" y="82.0" font-size="19">e<tspan font-size="75%" dy="-8">ib</tspan></text><text class="it" x="238.0" y="37.0" font-size="19">e<tspan font-size="75%" dy="-8">i(a−b)</tspan></text><text class="it" x="318.0" y="144.0" font-size="19"><tspan font-style="normal" font-family="KaTeX_Main">1</tspan></text></svg></div>
+<details><summary>Voir la démonstration</summary><p>Corde bleue, avec les coordonnées :\[\begin{aligned}&amp;(\cos a-\cos b)^2+(\sin a-\sin b)^2\\&amp;=2-2(\cos a\cos b+\sin a\sin b)\end{aligned}\]</p><p>Corde orange :\[\begin{aligned}&amp;(\cos(a-b)-1)^2+\sin^2(a-b)\\&amp;=2-2\cos(a-b)\end{aligned}\]</p><p>Les longueurs sont égales, donc \({\cos(a-b)=\cos a\cos b+\sin a\sin b}\).</p><p>On remplace \(b\) par \(-b\) pour obtenir \({\cos(a+b)}\). Pour les sinus, on utilise \({\sin x=\cos\left(\frac\pi2-x\right)}\).</p><p>Enfin, on développe \({e^{is}e^{it}}\) : sa partie réelle est \({\cos(s+t)}\) et sa partie imaginaire est \({\sin(s+t)}\). C’est la relation \({e^{i(s+t)}=e^{is}e^{it}}\).</p></details>
+</div>
+<aside><div><b>À retenir</b>Une seule ligne à savoir :\[e^{i(a+b)}=e^{ia}e^{ib}\]Développe, puis lis les deux parties. Tu retrouves \(\cos(a+b)\) et \(\sin(a+b)\).</div><div><b class="is-trap">Piège</b>Pour \({u\in\mathbb U}\), \({\frac1u=\overline u}\). C’est faux si \({|u|\neq1}\).</div></aside>
+</section>
+
+<section data-title="4. Trigonométrie">
+<div>
+<h2>4. Les formules de trigonométrie</h2>
+<h3>Lire le cercle</h3>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th>\(\theta\)</th><th>\(0\)</th><th>\(\frac\pi6\)</th><th>\(\frac\pi4\)</th><th>\(\frac\pi3\)</th><th>\(\frac\pi2\)</th></tr></thead><tbody>
+<tr><td>\(\cos\theta\)</td><td>\(1\)</td><td>\(\frac{\sqrt3}2\)</td><td>\(\frac{\sqrt2}2\)</td><td>\(\frac12\)</td><td>\(0\)</td></tr>
+<tr><td>\(\sin\theta\)</td><td>\(0\)</td><td>\(\frac12\)</td><td>\(\frac{\sqrt2}2\)</td><td>\(\frac{\sqrt3}2\)</td><td>\(1\)</td></tr>
+<tr><td>\(\tan\theta\)</td><td>\(0\)</td><td>\(\frac1{\sqrt3}\)</td><td>\(1\)</td><td>\(\sqrt3\)</td><td>non définie</td></tr>
+</tbody></table></div>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th>Angle</th><th>cos</th><th>sin</th><th>tan</th></tr></thead><tbody>
+<tr><td>\(\pi+\theta\)</td><td>\(-\cos\theta\)</td><td>\(-\sin\theta\)</td><td>\(\tan\theta\)</td></tr>
+<tr><td>\(\pi-\theta\)</td><td>\(-\cos\theta\)</td><td>\(\sin\theta\)</td><td>\(-\tan\theta\)</td></tr>
+<tr><td>\(\frac\pi2+\theta\)</td><td>\(-\sin\theta\)</td><td>\(\cos\theta\)</td><td>\(-\frac1{\tan\theta}\)</td></tr>
+<tr><td>\(\frac\pi2-\theta\)</td><td>\(\sin\theta\)</td><td>\(\cos\theta\)</td><td>\(\frac1{\tan\theta}\)</td></tr>
+</tbody></table></div>
+<p>\({\tan\theta=\dfrac{\sin\theta}{\cos\theta}}\) existe si \({\cos\theta\neq0}\). Les deux dernières tangentes demandent aussi \({\sin\theta\neq0}\).</p>
+<h3>Tangente et angle double</h3>
+<p>Dès que toutes les tangentes écrites existent :</p>
+<div class="co-key">\[\tan(a\pm b)=\frac{\tan a\pm\tan b}{1\mp\tan a\tan b}\]\[\tan(2a)=\frac{2\tan a}{1-\tan^2a}\]</div>
+<p>Pour tout réel \(a\) :\[\begin{aligned}\cos(2a)&amp;=\cos^2a-\sin^2a\\&amp;=2\cos^2a-1=1-2\sin^2a\end{aligned}\]\[\sin(2a)=2\sin a\cos a\]</p>
+<h3>Des produits aux sommes</h3>
+<p>Ajoute ou soustrais deux formules d’addition :\[\cos a\cos b=\tfrac12\left[\cos(a-b)+\cos(a+b)\right]\]\[\sin a\sin b=\tfrac12\left[\cos(a-b)-\cos(a+b)\right]\]\[\cos a\sin b=\tfrac12\left[\sin(a+b)-\sin(a-b)\right]\]</p>
+<h3>Des sommes aux produits</h3>
+<p>Pose \({p=a+b}\) et \({q=a-b}\) dans les formules précédentes :\[\cos p+\cos q=2\cos\tfrac{p+q}2\cos\tfrac{p-q}2\]\[\cos p-\cos q=-2\sin\tfrac{p+q}2\sin\tfrac{p-q}2\]\[\sin p+\sin q=2\sin\tfrac{p+q}2\cos\tfrac{p-q}2\]\[\sin p-\sin q=2\cos\tfrac{p+q}2\sin\tfrac{p-q}2\]</p>
+<h3>Tout avec \(\tan(\theta/2)\)</h3>
+<p>Si \({\theta\neq\pi+2k\pi}\) pour tout \({k\in\mathbb Z}\), on pose \({t=\tan\dfrac\theta2}\) :</p>
+<div class="co-key">\[\cos\theta=\frac{1-t^2}{1+t^2}\qquad\sin\theta=\frac{2t}{1+t^2}\]</div>
+<details><summary>Voir la démonstration</summary><p>\({1+t^2=\dfrac1{\cos^2(\theta/2)}}\), donc \({\cos^2\dfrac\theta2=\dfrac1{1+t^2}}\).</p><p>\({\cos\theta=2\cos^2\dfrac\theta2-1=\dfrac2{1+t^2}-1=\dfrac{1-t^2}{1+t^2}}\).</p><p>\({\sin\theta=2\sin\dfrac\theta2\cos\dfrac\theta2=2t\cos^2\dfrac\theta2=\dfrac{2t}{1+t^2}}\).</p></details>
+</div>
+<aside><div><b>À retenir</b>N’apprends pas les sept formules de produits et de sommes. Entraîne-toi à les <b>retrouver</b> en vingt secondes.</div><div><b class="is-trap">Piège</b>\({\cos p-\cos q}\) a un signe moins devant. Teste avec \({p=\pi}\) et \({q=0}\) : on doit trouver \(-2\).</div></aside>
+</section>
+
+<section data-title="5. Équations trigo">
+<div>
+<h2>5. Équations et inéquations trigonométriques</h2>
+<p>Deux réels \(a\) et \(b\) sont <b>congrus modulo</b> \(2\pi\) s’il existe \({k\in\mathbb Z}\) tel que \({a=b+2k\pi}\). On note \({a\equiv b\ [2\pi]}\). De même modulo \(\pi\), avec \({a=b+k\pi}\).</p>
+<div class="co-key">\[\cos x=\cos\alpha\iff x\equiv\alpha\ \text{ou}\ x\equiv-\alpha\ [2\pi]\]\[\sin x=\sin\alpha\iff x\equiv\alpha\ \text{ou}\ x\equiv\pi-\alpha\ [2\pi]\]\[\tan x=\tan\alpha\iff x\equiv\alpha\ [\pi]\]</div>
+<p>La méthode : ramène-toi à l’une de ces formes, puis place les points sur le cercle.</p>
+<p><b>Exemple 1.</b> \({\sin(2x)=\dfrac{\sqrt3}2=\sin\dfrac\pi3}\). Donc \({2x\equiv\dfrac\pi3}\) ou \({2x\equiv\dfrac{2\pi}3\ [2\pi]}\). On divise <b>tout</b> par 2 : \({x\equiv\dfrac\pi6}\) ou \({x\equiv\dfrac\pi3\ [\pi]}\).</p>
+<p><b>Exemple 2.</b> \({\cos x\geq\dfrac12}\). On cherche les points du cercle d’abscisse au moins \(\frac12\) :</p>
+<div class="co-fig"><svg viewBox="0 0 420 300" style="max-width:460px" role="img" aria-label="Cercle trigonométrique : les points d’abscisse au moins un demi forment l’arc de moins pi sur 3 à pi sur 3"><path class="ax" d="M56.0 152.0L364.0 152.0"/><path class="ax" d="M200.0 290.0L200.0 14.0"/><circle class="ax" cx="200" cy="152" r="112"/><path class="dash" d="M256.0 24.0L256.0 280.0"/><path class="curve" d="M256.0 249.0L262.6 244.9L269.0 240.3L274.9 235.2L280.6 229.8L285.8 224.0L290.6 217.8L295.0 211.4L298.9 204.6L302.3 197.6L305.2 190.3L307.7 182.9L309.6 175.3L310.9 167.6L311.7 159.8L312.0 152.0L311.7 144.2L310.9 136.4L309.6 128.7L307.7 121.1L305.2 113.7L302.3 106.4L298.9 99.4L295.0 92.6L290.6 86.2L285.8 80.0L280.6 74.2L274.9 68.8L269.0 63.7L262.6 59.1L256.0 55.0"/><path class="w" d="M200.0 152.0L256.0 55.0"/><path class="w" d="M200.0 152.0L256.0 249.0"/><circle cx="256.0" cy="55.0" r="5" fill="var(--tone)"/><circle cx="256.0" cy="249.0" r="5" fill="var(--tone)"/><circle cx="256.0" cy="152.0" r="4.5" fill="#B8620E"/><text class="it" x="268.0" y="48.0" font-size="19"><tspan font-style="normal" font-family="KaTeX_Main">π/3</tspan></text><text class="it" x="268.0" y="272.0" font-size="19"><tspan font-style="normal" font-family="KaTeX_Main">−π/3</tspan></text><text class="it" x="264.0" y="174.0" font-size="17" style="fill:#B8620E"><tspan font-style="normal" font-family="KaTeX_Main">1/2</tspan></text><text class="it" x="322.0" y="144.0" font-size="19"><tspan font-style="normal" font-family="KaTeX_Main">1</tspan></text></svg></div>
+<p>L’arc va de \(-\dfrac\pi3\) à \(\dfrac\pi3\). Les solutions sont les réels de\[\bigcup_{k\in\mathbb Z}\left[-\frac\pi3+2k\pi,\ \frac\pi3+2k\pi\right]\]</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Si \({2x\equiv\alpha\ [2\pi]}\), alors \({x\equiv\frac\alpha2\ [\pi]}\). Le modulo se divise aussi.</div><div><b class="is-trap">Piège</b>Sur \([0,2\pi]\), l’arc de l’exemple 2 est coupé en deux : \({[0,\frac\pi3]\cup[\frac{5\pi}3,2\pi]}\).</div></aside>
+</section>
+
+<section data-title="6. Euler et Moivre">
+<div>
+<h2>6. Euler, l’angle moitié, Moivre</h2>
+<p><b>Formules d’Euler</b>, pour tout réel \(t\) :</p>
+<div class="co-key">\[\cos t=\frac{e^{it}+e^{-it}}2\qquad\sin t=\frac{e^{it}-e^{-it}}{2i}\]</div>
+<h3>L’angle moitié</h3>
+<p>Mets en facteur l’exponentielle de l’angle du milieu. Euler apparaît :</p>
+<div class="co-key">\[1+e^{it}=2\cos\frac t2\;e^{it/2}\]\[1-e^{it}=-2i\sin\frac t2\;e^{it/2}\]</div>
+<div class="co-fig"><svg viewBox="0 0 400 290" style="max-width:440px" role="img" aria-label="Losange de sommets 0, 1, 1 plus e puissance it et e puissance it : la diagonale fait l’angle t sur 2"><path class="ax" d="M14.0 250.0L384.0 250.0"/><path class="ax" d="M50.0 280.0L50.0 24.0"/><path class="dash" d="M250.0 250.0L318.4 62.1L118.4 62.1"/><path class="w" d="M50.0 250.0L250.0 250.0"/><path class="w" d="M-6 9L0 0L6 9" transform="translate(250.0 250.0) rotate(90.0)"/><path class="w" d="M50.0 250.0L118.4 62.1"/><path class="w" d="M-6 9L0 0L6 9" transform="translate(118.4 62.1) rotate(20.0)"/><path class="curve" d="M50.0 250.0L318.4 62.1"/><path class="curve" d="M-6 9L0 0L6 9" transform="translate(318.4 62.1) rotate(55.0)"/><path class="v" style="stroke:#B8620E" d="M108.0 250.0L107.8 245.6L107.3 241.2L106.5 236.8L105.3 232.6L103.8 228.4L102.0 224.3L99.9 220.5L97.5 216.7"/><path class="v" style="stroke:#B8620E" d="M91.0 221.3L88.7 218.3L86.1 215.4L83.4 212.8L80.4 210.3L77.3 208.1L74.0 206.2L70.6 204.5L67.1 203.0"/><text class="it" x="118.0" y="238.0" font-size="18" style="fill:#B8620E">t<tspan font-style="normal" font-family="KaTeX_Main">/2</tspan></text><text class="it" x="92.0" y="190.0" font-size="18" style="fill:#B8620E">t<tspan font-style="normal" font-family="KaTeX_Main">/2</tspan></text><text class="it" x="246.0" y="274.0" font-size="19"><tspan font-style="normal" font-family="KaTeX_Main">1</tspan></text><text class="it" x="104.0" y="50.0" font-size="19">e<tspan font-size="75%" dy="-8">it</tspan></text><text class="it" x="286.0" y="48.0" font-size="19" style="fill:var(--tone)"><tspan font-style="normal" font-family="KaTeX_Main">1 + </tspan>e<tspan font-size="75%" dy="-8">it</tspan></text><text class="it" x="166.0" y="196.0" font-size="18" style="fill:var(--tone)"><tspan font-style="normal" font-family="KaTeX_Main">2 cos(</tspan>t<tspan font-style="normal" font-family="KaTeX_Main">/2)</tspan></text></svg></div>
+<p>Le dessin l’explique : \({0,\,1,\,1+e^{it},\,e^{it}}\) forment un losange, et sa diagonale coupe l’angle \(t\) en deux. De même :\[e^{is}+e^{it}=2\cos\tfrac{s-t}2\;e^{i(s+t)/2}\]\[e^{is}-e^{it}=2i\sin\tfrac{s-t}2\;e^{i(s+t)/2}\]</p>
+<h3>Calculer \(\sum\cos(kt)\) et \(\sum\sin(kt)\)</h3>
+<p>Si \({t\not\equiv0\ [2\pi]}\), alors \({e^{it}\neq1}\). La somme géométrique de raison \(e^{it}\), puis l’angle moitié en haut et en bas, donnent :\[\sum_{k=0}^ne^{ikt}=\frac{1-e^{i(n+1)t}}{1-e^{it}}=e^{int/2}\,\frac{\sin\frac{(n+1)t}2}{\sin\frac t2}\]</p>
+<p>On lit la partie réelle et la partie imaginaire :</p>
+<div class="co-key">\[\sum_{k=0}^n\cos(kt)=\cos\frac{nt}2\;\frac{\sin\frac{(n+1)t}2}{\sin\frac t2}\]\[\sum_{k=0}^n\sin(kt)=\sin\frac{nt}2\;\frac{\sin\frac{(n+1)t}2}{\sin\frac t2}\]</div>
+<p>Si \({t\equiv0\ [2\pi]}\), les sommes valent \({n+1}\) et \(0\).</p>
+<h3>Linéariser : enlever les puissances</h3>
+<p>Remplace par Euler, développe avec la formule du binôme, puis regroupe les exponentielles opposées :\[\begin{aligned}\cos^3x&amp;=\tfrac18\left(e^{ix}+e^{-ix}\right)^3\\&amp;=\tfrac18\left(e^{3ix}+3e^{ix}+3e^{-ix}+e^{-3ix}\right)\\&amp;=\tfrac14\cos(3x)+\tfrac34\cos x\end{aligned}\]</p>
+<h3>La formule de Moivre : le chemin inverse</h3>
+<p>Pour \({t\in\mathbb R}\) et \({n\in\mathbb Z}\), \({\left(e^{it}\right)^n=e^{int}}\), c’est-à-dire :</p>
+<div class="co-key">\[(\cos t+i\sin t)^n=\cos(nt)+i\sin(nt)\]</div>
+<p>Pour \({n=3}\), on développe et on sépare les deux parties :\[\begin{aligned}\cos(3t)&amp;=\cos^3t-3\cos t\sin^2t\\&amp;=4\cos^3t-3\cos t\end{aligned}\]\[\begin{aligned}\sin(3t)&amp;=3\cos^2t\sin t-\sin^3t\\&amp;=3\sin t-4\sin^3t\end{aligned}\]</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>\({2\cos\frac t2}\) peut être négatif. Le module de \({1+e^{it}}\) est donc \({2\left|\cos\frac t2\right|}\).</div><div><b class="is-trap">Piège</b>Avec \(\sin^nx\), n’oublie pas le \({(2i)^n}\) en bas : \({i^2=-1}\), \({i^3=-i}\), \({i^4=1}\).</div><div><b>À quoi ça sert ?</b>\(\cos^3x\) est difficile à intégrer. \({\cos(3x)}\) et \({\cos x}\) sont immédiats.</div></aside>
+</section>
+
+<section data-title="7. Forme trigo">
+<div>
+<h2>7. La forme trigonométrique</h2>
+<p>Soit \({z\neq0}\). Le nombre \(\dfrac z{|z|}\) est de module 1, donc de la forme \(e^{it}\). D’où la <b>forme trigonométrique</b> :</p>
+<div class="co-key">\[z=r\,e^{it}\qquad r=|z|&gt;0\]</div>
+<p>Un tel \(t\) est <b>un argument</b> de \(z\), noté \(\arg z\). Tous les autres sont les \({t+2k\pi}\), avec \({k\in\mathbb Z}\). Pour \({r,r'&gt;0}\) :\[re^{it}=r'e^{it'}\iff r=r'\ \text{et}\ t\equiv t'\ [2\pi]\]</p>
+<p>Le couple \({(r,t)}\) donne des <b>coordonnées polaires</b> du point \(M\) : \({x=r\cos t}\) et \({y=r\sin t}\).</p>
+<div class="co-key">\[\arg(zz')\equiv\arg z+\arg z'\ [2\pi]\]\[\arg\frac z{z'}\equiv\arg z-\arg z'\ [2\pi]\]</div>
+<p>Dans un produit, les modules se <b>multiplient</b> et les arguments s’<b>ajoutent</b>. On a aussi \({\arg\overline z\equiv-\arg z}\) et \({\arg(z^n)\equiv n\arg z\ [2\pi]}\).</p>
+<p><b>Exemple.</b> \({1+i\sqrt3=2e^{i\pi/3}}\) et \({1+i=\sqrt2\,e^{i\pi/4}}\). Donc :\[\frac{1+i\sqrt3}{1+i}=\sqrt2\,e^{i\pi/12}\]Le calcul algébrique donne \({\dfrac{1+\sqrt3}2+i\,\dfrac{\sqrt3-1}2}\). On compare les parties réelles :\[\cos\frac\pi{12}=\frac{1+\sqrt3}{2\sqrt2}=\frac{\sqrt2+\sqrt6}4\]</p>
+<h3>Amplitude et phase</h3>
+<p>Soient \(a\) et \(b\) réels, non tous les deux nuls. On écrit \({a+ib=A\,e^{i\varphi}}\). Alors, pour tout réel \(t\) :</p>
+<div class="co-key">\[a\cos t+b\sin t=A\cos(t-\varphi)\]\[A=\sqrt{a^2+b^2}\]</div>
+<p>En effet \({a=A\cos\varphi}\) et \({b=A\sin\varphi}\) : on reconnaît \({\cos(t-\varphi)}\).</p>
+<p><b>Exemple.</b> \({1+i\sqrt3=2e^{i\pi/3}}\), donc \({\cos t+\sqrt3\sin t=2\cos\left(t-\dfrac\pi3\right)}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>\(0\) n’a pas d’argument. Vérifie \({z\neq0}\) avant d’écrire \(\arg z\).</div><div><b class="is-trap">Piège</b>\({-2e^{i\pi/5}}\) n’est pas une forme trigonométrique, car \({-2&lt;0}\). Écris \({-1=e^{i\pi}}\) : on obtient \({2e^{i6\pi/5}}\).</div><div><b>Quelle forme ?</b>Somme : forme algébrique. Produit, quotient, puissance : forme trigonométrique.</div></aside>
+</section>
+
+<section data-title="8. Second degré">
+<div>
+<h2>8. Équations algébriques</h2>
+<h3>Une racine donne un facteur</h3>
+<p>Soit \({P(z)=a_nz^n+\dots+a_1z+a_0}\) une fonction polynomiale à coefficients complexes, avec \({n\geq1}\) et \({a_n\neq0}\). Si \({P(a)=0}\), alors il existe une fonction polynomiale \(Q\), de degré \({n-1}\), telle que :</p>
+<div class="co-key">\[\forall z\in\mathbb C,\quad P(z)=(z-a)\,Q(z)\]</div>
+<details><summary>Voir la démonstration</summary><p>Comme \({P(a)=0}\) : \({P(z)=P(z)-P(a)=\displaystyle\sum_{k=1}^na_k(z^k-a^k)}\).</p><p>Or, pour \({k\geq1}\) :\[z^k-a^k=(z-a)(z^{k-1}+z^{k-2}a+\dots+a^{k-1})\]Développe : tout se simplifie, sauf le premier et le dernier terme.</p><p>On met \({z-a}\) en facteur dans toute la somme. Le terme de plus haut degré de \(Q\) est \({a_nz^{n-1}}\).</p></details>
+<p><b>Exemple.</b> \({P(z)=z^3-(2+i)z^2+(2+2i)z-2i}\) s’annule en \(i\). On cherche \({Q(z)=z^2+pz+q}\). Le terme constant donne \({-iq=-2i}\), donc \({q=2}\). Le terme en \(z^2\) donne \({p-i=-2-i}\), donc \({p=-2}\). Ainsi \({P(z)=(z-i)(z^2-2z+2)}\).</p>
+<h3>Racines carrées d’un complexe</h3>
+<p>Tout complexe non nul a exactement <b>deux</b> racines carrées, opposées. Pour \({\delta=x+iy}\) et \({\delta^2=3+4i}\), on écrit trois égalités :\[\begin{cases}x^2-y^2=3&amp;\text{(partie réelle)}\\2xy=4&amp;\text{(partie imaginaire)}\\x^2+y^2=|3+4i|=5&amp;\text{(module)}\end{cases}\]</p>
+<p>On trouve \({x^2=4}\) et \({y^2=1}\). Comme \({xy&gt;0}\), \(x\) et \(y\) ont le même signe : \({\delta=\pm(2+i)}\).</p>
+<h3>Le second degré dans \(\mathbb C\)</h3>
+<p>Soient \({a,b,c\in\mathbb C}\) avec \({a\neq0}\), et \({\Delta=b^2-4ac}\). On prend un complexe \(\delta\) tel que \({\delta^2=\Delta}\). Les solutions de \({az^2+bz+c=0}\) sont :</p>
+<div class="co-key">\[z_1=\frac{-b+\delta}{2a}\qquad z_2=\frac{-b-\delta}{2a}\]\[z_1+z_2=-\frac ba\qquad z_1z_2=\frac ca\]</div>
+<p>Elles sont confondues si, et seulement si, \({\Delta=0}\).</p>
+<details><summary>Voir la démonstration</summary><p>Forme canonique :\[az^2+bz+c=a\left[\left(z+\frac b{2a}\right)^2-\frac{\delta^2}{4a^2}\right]\]C’est une différence de deux carrés. Elle se factorise en \({a(z-z_1)(z-z_2)}\). On développe et on identifie : on lit la somme et le produit.</p></details>
+<p><b>Exemple.</b> \({z^2-(2-i)z-2i=0}\).\[\Delta=(2-i)^2+8i=3+4i=(2+i)^2\]Les solutions sont \({\dfrac{2-i+2+i}2=2}\) et \({\dfrac{2-i-2-i}2=-i}\). Contrôle : somme \({2-i}\), produit \({-2i}\).</p>
+<p>Réciproquement, deux nombres de somme \(s\) et de produit \(p\) sont les solutions de \({z^2-sz+p=0}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>N’écris jamais \(\sqrt{3+4i}\). Le symbole \(\sqrt{\phantom x}\) est réservé aux réels positifs. Dis « une racine carrée de \({3+4i}\) ».</div><div><b>Coefficients réels</b>Si \({\Delta&lt;0}\), prends \({\delta=i\sqrt{-\Delta}}\). Les deux solutions sont conjuguées.</div></aside>
+</section>
+
+<section data-title="9. Racines n-ièmes">
+<div>
+<h2>9. Les racines <span class="co-nowrap">n-ièmes</span></h2>
+<p>Soit \({n\in\mathbb N^*}\). Une <b>racine <span class="co-nowrap">n-ième</span> de l’unité</b> est un complexe \(z\) tel que \({z^n=1}\). Leur ensemble est noté \(\mathbb U_n\).</p>
+<div class="co-key">\[\mathbb U_n=\left\{e^{2ik\pi/n}\;;\;0\leq k\leq n-1\right\}\]</div>
+<p>Il y en a exactement \(n\). Par exemple \({\mathbb U_2=\{1,-1\}}\), \({\mathbb U_4=\{1,i,-1,-i\}}\) et \({\mathbb U_3=\{1,j,j^2\}}\), avec \({j=e^{2i\pi/3}=-\dfrac12+i\,\dfrac{\sqrt3}2}\).</p>
+<h3>Cas général</h3>
+<p>Soit \({a=re^{i\theta}}\) avec \({r&gt;0}\). L’équation \({z^n=a}\) a exactement \(n\) solutions :</p>
+<div class="co-key">\[z_k=\sqrt[n]r\;e^{i\left(\frac\theta n+\frac{2k\pi}n\right)}\]\[0\leq k\leq n-1\]</div>
+<p>Donc : une solution \(z_0\), puis on la multiplie par les éléments de \(\mathbb U_n\).</p>
+<details><summary>Voir la démonstration</summary><p>\({z=0}\) n’est pas solution. On cherche \({z=\rho e^{it}}\) avec \({\rho&gt;0}\) :\[\rho^ne^{int}=re^{i\theta}\iff\rho^n=r\ \text{et}\ nt\equiv\theta\ [2\pi]\]</p><p>Donc \({\rho=\sqrt[n]r}\) et \({t=\dfrac\theta n+\dfrac{2k\pi}n}\) avec \({k\in\mathbb Z}\).</p><p>Deux entiers \(k\) et \(k'\) donnent le même \(z\) si, et seulement si, \({\dfrac{2(k-k')\pi}n}\) est un multiple de \(2\pi\), donc si \(n\) divise \({k-k'}\). Les entiers \({0,1,\dots,n-1}\) donnent donc chaque solution une fois. Avec \({a=1}\), on obtient \(\mathbb U_n\).</p></details>
+<p><b>Sur le dessin</b>, pour \({n\geq3}\), les solutions sont les sommets d’un <b>polygone régulier</b> de centre \(O\). Ici, \({a=2i}\) :</p>
+<div class="co-fig co-lab" data-lab="complexesRoots">
+<div class="co-row"><label for="coCxN"><b>Bouge \(n\) :</b></label><output for="coCxN"></output></div>
+<div class="co-row"><input id="coCxN" type="range" min="2" max="12" step="1" value="5"></div>
+<div><svg data-plot="roots" viewBox="0 0 420 300" role="img" aria-label="Les n solutions de z puissance n égale 2i, sommets d’un polygone régulier"></svg><p>Les \(n\) solutions de \({z^n=2i}\)</p></div>
+<div><svg data-plot="powers" viewBox="0 0 300 300" role="img" aria-label="Les puissances successives de la solution z1 tournent autour de O et arrivent sur a après n multiplications"></svg><p>\({z_1,z_1^2,\dots,z_1^n}\) : on arrive sur \(a\)</p></div>
+<div class="co-row is-picks"><button type="button" data-q="2">Racines carrées</button><button type="button" data-q="3">Triangle</button><button type="button" data-q="6">Hexagone</button></div>
+</div>
+<p>À droite, chaque multiplication par \(z_1\) ajoute le même angle. Après \(n\) pas, on a fait un tour de plus que l’angle \(\theta\), et on tombe sur \(a\).</p>
+<p><b>Exemple.</b> \({z^3=8i=8e^{i\pi/2}}\). Les solutions sont \({2e^{i\pi/6}}\), \({2e^{i5\pi/6}}\) et \({2e^{i3\pi/2}}\), c’est-à-dire \({\sqrt3+i}\), \({-\sqrt3+i}\) et \({-2i}\).</p>
+<h3>La somme est nulle</h3>
+<p>Soient \({n\geq2}\) et \({\omega=e^{2i\pi/n}}\). Alors \({\omega\neq1}\) et \({\omega^n=1}\), donc :</p>
+<div class="co-key">\[\sum_{k=0}^{n-1}\omega^k=\frac{1-\omega^n}{1-\omega}=0\]</div>
+</div>
+<aside><div><b>À retenir</b>Avec \({j=e^{2i\pi/3}}\) :\[j^3=1\]\[1+j+j^2=0\]\[\overline j=j^2\]</div><div><b class="is-trap">Piège</b>\({z^n=a^n}\) ne donne pas \({z=a}\). Si \({a\neq0}\), écris \({\left(\frac za\right)^n=1}\) : il y a \(n\) solutions.</div></aside>
+</section>
+
+<section data-title="10. Exponentielle">
+<div>
+<h2>10. L’exponentielle complexe</h2>
+<p>Pour tout \({z\in\mathbb C}\), on pose :</p>
+<div class="co-key">\[\exp(z)=e^z=e^{\mathrm{Re}(z)}\,e^{i\,\mathrm{Im}(z)}\]</div>
+<p>C’est déjà une forme trigonométrique. On lit donc :\[\left|e^z\right|=e^{\mathrm{Re}(z)}\qquad\arg(e^z)\equiv\mathrm{Im}(z)\ [2\pi]\]</p>
+<p>En particulier, \(e^z\) n’est <b>jamais nul</b>. Pour tous \(z\) et \(z'\) dans \(\mathbb C\) :</p>
+<div class="co-key">\[e^{z+z'}=e^z\,e^{z'}\]\[e^z=e^{z'}\iff z-z'\in2i\pi\mathbb Z\]</div>
+<details><summary>Voir la démonstration</summary><p>Somme : on utilise la règle réelle \({e^{x+x'}=e^xe^{x'}}\) et la règle \({e^{i(y+y')}=e^{iy}e^{iy'}}\).</p><p>Égalité : on compare les modules et les arguments. \({e^z=e^{z'}}\) équivaut à \({\mathrm{Re}(z)=\mathrm{Re}(z')}\) et \({\mathrm{Im}(z)\equiv\mathrm{Im}(z')\ [2\pi]}\). Donc à \({z-z'=2ik\pi}\) avec \({k\in\mathbb Z}\).</p></details>
+<h3>Résoudre \(e^z=a\)</h3>
+<ul><li>Si \({a=0}\), il n’y a aucune solution.</li><li>Si \({a=re^{i\theta}}\) avec \({r&gt;0}\), les solutions sont les \({z=\ln r+i(\theta+2k\pi)}\), avec \({k\in\mathbb Z}\).</li></ul>
+<p><b>Exemple.</b> \({e^z=-2=2e^{i\pi}}\) donne \({z=\ln2+i(\pi+2k\pi)}\), avec \({k\in\mathbb Z}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Dans \(\mathbb R\), \({e^x=e^y}\) donne \({x=y}\). Dans \(\mathbb C\), non : \({e^{2i\pi}=e^0=1}\).</div><div><b class="is-trap">Piège</b>N’écris pas \({\ln(-2)}\) ou \({\ln(1+i)}\). Le logarithme reste réservé aux réels strictement positifs.</div></aside>
+</section>
+
+<section data-title="11. Angles et cercles">
+<div>
+<h2>11. Lire la géométrie dans un quotient</h2>
+<p>Soient \(A\), \(B\), \(C\) d’affixes \(a\), \(b\), \(c\), avec \({b\neq a}\) et \({c\neq a}\).</p>
+<div class="co-key">\[\left|\frac{c-a}{b-a}\right|=\frac{AC}{AB}\]\[\arg\frac{c-a}{b-a}\equiv\left(\overrightarrow{AB},\overrightarrow{AC}\right)\ [2\pi]\]</div>
+<p>Un seul quotient contient donc un <b>rapport de longueurs</b> et un <b>angle orienté</b>.</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Géométrie</th><th>Quotient \({q=\dfrac{c-a}{b-a}}\)</th></tr></thead><tbody>
+<tr><td>\(A,B,C\) <b>alignés</b></td><td>\({q\in\mathbb R}\), soit \({\arg q\equiv0\ [\pi]}\)</td></tr>
+<tr><td>\((AB)\) et \((AC)\) <b>perpendiculaires</b></td><td>\(q\) imaginaire pur, soit \({\arg q\equiv\dfrac\pi2\ [\pi]}\)</td></tr>
+<tr><td>\(ABC\) rectangle isocèle en \(A\)</td><td>\({q=i}\) ou \({q=-i}\)</td></tr>
+<tr><td>\(ABC\) équilatéral</td><td>\({q=e^{i\pi/3}}\) ou \({q=e^{-i\pi/3}}\)</td></tr>
+</tbody></table></div>
+<p><b>Exemple.</b> \({a=1+i}\), \({b=3+2i}\), \({c=3i}\). Alors \({\dfrac{c-a}{b-a}=\dfrac{-1+2i}{2+i}=i}\). Le triangle est rectangle isocèle en \(A\).</p>
+<h3>Quatre points sur un cercle</h3>
+<p>Soient \(A,B,C,D\) quatre points distincts. Le théorème de l’angle inscrit, vu au lycée, se traduit ainsi. Ils sont <b>cocycliques ou alignés</b> si, et seulement si :</p>
+<div class="co-key">\[\left(\overrightarrow{CA},\overrightarrow{CB}\right)\equiv\left(\overrightarrow{DA},\overrightarrow{DB}\right)\ [\pi]\]\[\text{soit}\quad\frac{b-c}{a-c}\div\frac{b-d}{a-d}\in\mathbb R\]</div>
+<div class="co-fig"><svg viewBox="0 0 400 280" style="max-width:440px" role="img" aria-label="Quatre points A, B, C, D sur un même cercle : les angles en C et en D qui regardent A et B sont égaux"><circle class="ax" cx="200" cy="150" r="111.8"/><path class="w" d="M100.0 200.0L300.0 200.0"/><path class="v" d="M100.0 200.0L150.0 50.0L300.0 200.0"/><path class="v" style="stroke:#B8620E" d="M100.0 200.0L250.0 50.0L300.0 200.0"/><path class="v" d="M142.4 72.8L144.1 73.3L145.8 73.6L147.6 73.9L149.4 74.0L151.1 74.0L152.9 73.8L154.6 73.5L156.4 73.1L158.1 72.6L159.7 71.9L161.3 71.2L162.8 70.3L164.3 69.3L165.7 68.2L167.0 67.0"/><path class="v" style="stroke:#B8620E" d="M233.0 67.0L234.3 68.2L235.7 69.3L237.2 70.3L238.7 71.2L240.3 71.9L241.9 72.6L243.6 73.1L245.4 73.5L247.1 73.8L248.9 74.0L250.6 74.0L252.4 73.9L254.2 73.6L255.9 73.3L257.6 72.8"/><circle cx="100.0" cy="200.0" r="4.5" fill="#121E35"/><circle cx="300.0" cy="200.0" r="4.5" fill="#121E35"/><circle cx="150.0" cy="50.0" r="4.5" fill="#121E35"/><circle cx="250.0" cy="50.0" r="4.5" fill="#121E35"/><text class="it" x="76.0" y="212.0" font-size="19">A</text><text class="it" x="310.0" y="212.0" font-size="19">B</text><text class="it" x="126.0" y="42.0" font-size="19">C</text><text class="it" x="260.0" y="42.0" font-size="19">D</text></svg></div>
+<p><b>Exemple</b> (celui de la figure). \({a=0}\), \({b=4}\), \({c=1+3i}\), \({d=3+3i}\) :\[\frac{b-c}{a-c}=\frac{3-3i}{-1-3i}=\frac35(1+2i)\]\[\frac{b-d}{a-d}=\frac{1-3i}{-3-3i}=\frac13(1+2i)\]</p>
+<p>Le rapport vaut \({\dfrac95}\) : il est réel. De plus \({1+2i}\) n’est pas réel, donc \(A,B,C\) ne sont pas alignés. Les quatre points sont cocycliques.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>L’ordre compte. Le point commun (ici \(A\)) est soustrait en haut et en bas. L’angle va du vecteur du <b>bas</b> vers celui du <b>haut</b>.</div><div><b class="is-trap">Piège</b>Le critère du cercle ne suffit pas seul. Vérifie toujours que trois des points ne sont pas alignés.</div></aside>
+</section>
+
+<section data-title="12. Similitudes">
+<div>
+<h2>12. Les transformations du plan</h2>
+<p>Soient \({a\in\mathbb C^*}\) et \({b\in\mathbb C}\). L’application \({f:z\mapsto az+b}\) est une <b>similitude directe</b>. Elle multiplie toutes les distances par \(|a|\) et garde les angles orientés :\[|f(z)-f(z')|=|a|\,|z-z'|\]\[\frac{f(z)-f(u)}{f(v)-f(u)}=\frac{z-u}{v-u}\quad(u\neq v)\]</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Cas</th><th>Nature de \({z\mapsto az+b}\)</th></tr></thead><tbody>
+<tr><td>\({a=1}\)</td><td><b>Translation</b> de vecteur d’affixe \(b\)</td></tr>
+<tr><td>\(a\) réel, \({a\neq0}\), \({a\neq1}\)</td><td><b>Homothétie</b> de rapport \(a\)</td></tr>
+<tr><td>\({|a|=1}\), \({a\neq1}\)</td><td><b>Rotation</b> d’angle \(\arg a\)</td></tr>
+<tr><td>\({a\neq0}\), \({a\neq1}\)</td><td>Cas général : <b>similitude</b> de rapport \(|a|\) et d’angle \(\arg a\)</td></tr>
+</tbody></table></div>
+<p>Dès que \({a\neq1}\), il y a un seul point fixe, le <b>centre</b> \(\Omega\), d’affixe \(\omega\) :</p>
+<div class="co-key">\[\omega=\frac b{1-a}\qquad f(z)-\omega=a(z-\omega)\]</div>
+<p>On soustrait \({f(\omega)=\omega}\) à \(f(z)\) pour l’obtenir. Avec \({a=|a|e^{i\theta}}\), on voit que \(f\) est la rotation de centre \(\Omega\) et d’angle \(\theta\), suivie de l’homothétie de centre \(\Omega\) et de rapport \(|a|\). L’ordre des deux ne change rien.</p>
+<p><b>Exemple.</b> \({f(z)=(1+i)z+2}\). Centre : \({\omega=\dfrac2{-i}=2i}\). Et \({1+i=\sqrt2\,e^{i\pi/4}}\) : rapport \(\sqrt2\), angle \(\dfrac\pi4\).</p>
+<div class="co-fig"><svg viewBox="0 0 400 295" style="max-width:440px" role="img" aria-label="Similitude de centre Oméga, de rapport racine de 2 et d’angle pi sur 4 : le triangle ABC devient A prime B prime C prime"><path class="dash" d="M56.0 215.0L242.0 215.0"/><path class="dash" d="M56.0 215.0L242.0 29.0"/><path class="v" style="stroke:#B8620E" d="M104.0 215.0L103.9 211.6L103.5 208.2L102.9 204.8L102.1 201.5L101.0 198.2L99.7 195.1L98.1 192.0L96.4 189.0L94.4 186.2L92.3 183.6L89.9 181.1"/><path class="w" d="M242.0 215.0L242.0 277.0L180.0 277.0Z"/><path class="curve" d="M242.0 29.0L304.0 91.0L242.0 153.0Z"/><circle cx="56.0" cy="215.0" r="5" fill="#B8620E"/><text class="it" x="28.0" y="222.0" font-size="20" style="fill:#B8620E"><tspan font-style="normal" font-family="KaTeX_Main">Ω</tspan></text><text class="it" x="110.0" y="196.0" font-size="18" style="fill:#B8620E"><tspan font-style="normal" font-family="KaTeX_Main">π/4</tspan></text><text class="it" x="251.0" y="219.0" font-size="19">A</text><text class="it" x="251.0" y="285.0" font-size="19">B</text><text class="it" x="156.0" y="285.0" font-size="19">C</text><text class="it" x="232.0" y="21.0" font-size="19" style="fill:var(--tone)">A′</text><text class="it" x="313.0" y="97.0" font-size="19" style="fill:var(--tone)">B′</text><text class="it" x="244.0" y="177.0" font-size="19" style="fill:var(--tone)">C′</text></svg></div>
+<h3>La conjugaison et les réflexions</h3>
+<p>Une <b>réflexion</b> est une symétrie orthogonale par rapport à une droite.</p>
+<ul><li>\({z\mapsto\overline z}\) : réflexion d’axe réel \((Ox)\).</li><li>\({z\mapsto-\overline z}\) : réflexion d’axe \((Oy)\).</li></ul>
+<p>Soit une droite qui passe par \(A\) d’affixe \(a\) et fait l’angle \(\theta\) avec \((Ox)\). La réflexion par rapport à cette droite est :</p>
+<div class="co-key">\[z\mapsto a+e^{2i\theta}\,\overline{(z-a)}\]</div>
+<details><summary>Voir la démonstration</summary><p>On ramène la droite sur l’axe réel : \({Z=e^{-i\theta}(z-a)}\). Là, la réflexion est \({Z'=\overline Z=e^{i\theta}\,\overline{(z-a)}}\).</p><p>On revient : \({z'=a+e^{i\theta}Z'=a+e^{2i\theta}\,\overline{(z-a)}}\).</p></details>
+</div>
+<aside><div><b>Au concours</b>Pour décrire une similitude, donne trois choses : le centre, le rapport, l’angle. Pour une translation, donne le vecteur.</div><div><b class="is-trap">Piège</b>Une homothétie de rapport \({-3}\) est une similitude de rapport \(3\) et d’angle \(\pi\). Un rapport de similitude est toujours positif.</div><div><b>Hors programme</b>L’étude générale des similitudes indirectes.</div></aside>
+</section>
+
+<section data-title="La méthode">
+<div>
+<h2>La méthode pour tous les exercices</h2>
+<ol><li><b>Choisis la forme.</b> Somme ou équation : \({x+iy}\). Produit, puissance, racine <span class="co-nowrap">n-ième</span> : \({re^{it}}\). Module ou « être réel » : \(z\) et \(\overline z\).</li><li><b>Note les cas interdits :</b> dénominateur nul, \({z=0}\) avant un argument, \({e^{it}=1}\) avant une somme géométrique.</li><li><b>Trigonométrie :</b> passe par \(e^{it}\). Pour \({1\pm e^{it}}\), prends l’angle moitié.</li><li><b>Équation :</b> cherche une racine évidente, factorise, puis calcule \(\Delta\) et une racine carrée \(\delta\).</li><li><b>Géométrie :</b> traduis tout par un quotient \({\dfrac{c-a}{b-a}}\) ou par \({z\mapsto az+b}\).</li><li><b>Conclus en français :</b> nature, centre, rapport, angle, ou ensemble des solutions.</li></ol>
+</div>
+<aside><div><b>Le contrôle</b>Place les points sur un petit dessin. Un argument dans le mauvais quart de plan se voit tout de suite.</div><div><b>Second degré</b>Vérifie la somme \({-\frac ba}\) et le produit \({\frac ca}\). Cela prend dix secondes.</div></aside>
+</section>
+</div>
+
+<div data-course-panel="summary">
+<div class="co-bar"><div><h2>La fiche</h2><p>Cache les formules, dis-les de tête, puis vérifie.</p></div><button type="button" class="in-button" data-course-hide>Tout cacher</button></div>
+<div class="co-rows">
+<div><div><b>Conjugué et module</b><small>Pour tout \(z\) de \(\mathbb C\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(|z|^2=z\overline z\qquad\mathrm{Re}(z)=\dfrac{z+\overline z}2\)</span></button></div>
+<div><div><b>Inégalité triangulaire</b><small>Et le cas d’égalité</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(|z+z'|\leq|z|+|z'|\)<br>Égalité : \({z'=0}\) ou \({z=\lambda z'}\) avec \({\lambda\geq0}\)</span></button></div>
+<div><div><b>Cercle trigonométrique</b><small>\(s\) et \(t\) réels</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(e^{it}=\cos t+i\sin t\)<br>\(e^{i(s+t)}=e^{is}e^{it}\)</span></button></div>
+<div><div><b>Addition</b><small>\(a\) et \(b\) réels</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\cos(a+b)=\cos a\cos b-\sin a\sin b\)<br>\(\sin(a+b)=\sin a\cos b+\cos a\sin b\)</span></button></div>
+<div><div><b>Avec \(t=\tan(\theta/2)\)</b><small>\(\theta\not\equiv\pi\ [2\pi]\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\cos\theta=\dfrac{1-t^2}{1+t^2}\qquad\sin\theta=\dfrac{2t}{1+t^2}\)</span></button></div>
+<div><div><b>Euler</b><small>Pour linéariser</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\cos t=\dfrac{e^{it}+e^{-it}}2\qquad\sin t=\dfrac{e^{it}-e^{-it}}{2i}\)</span></button></div>
+<div><div><b>Angle moitié</b><small>\(t\) réel</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(1+e^{it}=2\cos\frac t2\,e^{it/2}\)<br>\(1-e^{it}=-2i\sin\frac t2\,e^{it/2}\)</span></button></div>
+<div><div><b>Moivre</b><small>\(n\in\mathbb Z\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\((\cos t+i\sin t)^n=\cos(nt)+i\sin(nt)\)</span></button></div>
+<div><div><b>Amplitude et phase</b><small>\(a+ib=Ae^{i\varphi}\), non nul</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(a\cos t+b\sin t=A\cos(t-\varphi)\)</span></button></div>
+<div><div><b>Second degré</b><small>\(a\neq0\) et \(\delta^2=b^2-4ac\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(z=\dfrac{-b\pm\delta}{2a}\)<br>Somme \(-\dfrac ba\), produit \(\dfrac ca\)</span></button></div>
+<div><div><b>Racines <span class="co-nowrap">n-ièmes</span> de \(re^{i\theta}\)</b><small>\(r&gt;0\) et \(0\leq k\leq n-1\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(z_k=\sqrt[n]r\;e^{i(\theta+2k\pi)/n}\)</span></button></div>
+<div><div><b>Exponentielle complexe</b><small>Module, argument, égalité</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(|e^z|=e^{\mathrm{Re}(z)}\qquad\arg(e^z)\equiv\mathrm{Im}(z)\ [2\pi]\)<br>\(e^z=e^{z'}\iff z-z'\in2i\pi\mathbb Z\)</span></button></div>
+<div><div><b>Angle et longueurs</b><small>\(b\neq a\) et \(c\neq a\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\left|\dfrac{c-a}{b-a}\right|=\dfrac{AC}{AB}\)<br>\(\arg\dfrac{c-a}{b-a}\equiv(\overrightarrow{AB},\overrightarrow{AC})\ [2\pi]\)</span></button></div>
+<div><div><b>Similitude \(z\mapsto az+b\)</b><small>\(a\neq0\) et \(a\neq1\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>Centre \(\omega=\dfrac b{1-a}\), rapport \(|a|\), angle \(\arg a\)</span></button></div>
+<div><div><b>Réflexion</b><small>Droite par \(A(a)\), angle \(\theta\) avec \((Ox)\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(z\mapsto a+e^{2i\theta}\,\overline{(z-a)}\)</span></button></div>
+</div>
+<p class="co-traps"><b>Les 3 pièges.</b> Le nombre zéro n’a pas d’argument. Le symbole racine carrée est réservé aux réels positifs. Dans \(\mathbb C\), deux exponentielles égales donnent des exposants égaux seulement à \(2ik\pi\) près.</p>
+</div>
+
+<div data-course-panel="easy">
+<h2>Exercices faciles</h2><p class="co-muted">Cherche d’abord seul. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>1. Conjugué, module et ensembles de points</h3>
+<ol><li>Écris \({\dfrac{3+2i}{1-i}}\) sous forme algébrique et donne son module.</li><li>Quel est l’ensemble des points \(M\) d’affixe \(z\) tels que \({|z+2-i|\leq2}\) ?</li><li>Même question pour \({|z-2|=|z+2i|}\).</li><li>Trouve les \({z\in\mathbb C}\) tels que \({2z+\overline z=6-i}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Question 2 : écris \({|z-\omega|}\). Question 4 : pose \({z=x+iy}\).</p></details>
+<details><summary>Correction</summary><ol><li>On multiplie par le conjugué du bas :\[\frac{(3+2i)(1+i)}{1^2+1^2}=\frac{1+5i}2=\frac12+\frac52\,i\]Le module est \({\dfrac{|3+2i|}{|1-i|}=\dfrac{\sqrt{13}}{\sqrt2}=\dfrac{\sqrt{26}}2}\).</li><li>\({z+2-i=z-(-2+i)}\). C’est le disque fermé de centre \({-2+i}\) et de rayon \(2\).</li><li>Soient \(A\) d’affixe \(2\) et \(B\) d’affixe \(-2i\). L’égalité dit \({MA=MB}\). C’est la médiatrice de \([AB]\). Avec \({z=x+iy}\) : \({(x-2)^2+y^2=x^2+(y+2)^2}\), donc \({y=-x}\).</li><li>Avec \({x,y}\) réels, \({2z+\overline z=3x+iy}\). On identifie : \({3x=6}\) et \({y=-1}\). L’unique solution est \({z=2-i}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>2. Trois questions de trigonométrie</h3>
+<ol><li>Résous dans \({[0,2\pi[}\) : \({\cos(2x)=\sin x}\).</li><li>Résous dans \({]-\pi,\pi]}\) : \({2\cos x+\sqrt2\geq0}\).</li><li>Résous dans \(\mathbb R\) : \({\sqrt3\cos x+\sin x=1}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Question 1 : exprime \({\cos(2x)}\) avec \({\sin x}\). Question 3 : amplitude et phase.</p></details>
+<details><summary>Correction</summary><ol><li>\({\cos(2x)=1-2\sin^2x}\). Avec \({s=\sin x}\), l’équation devient \({2s^2+s-1=0}\), soit \({(2s-1)(s+1)=0}\).<br>\({\sin x=\frac12}\) donne \({x=\dfrac\pi6}\) ou \({x=\dfrac{5\pi}6}\). \({\sin x=-1}\) donne \({x=\dfrac{3\pi}2}\).<br>Les solutions sont \({\dfrac\pi6,\ \dfrac{5\pi}6,\ \dfrac{3\pi}2}\).</li><li>On veut \({\cos x\geq-\dfrac{\sqrt2}2=\cos\dfrac{3\pi}4}\). Sur le cercle, ce sont les points à droite de la verticale d’abscisse \({-\frac{\sqrt2}2}\). Dans \({]-\pi,\pi]}\) : \({x\in\left[-\dfrac{3\pi}4,\dfrac{3\pi}4\right]}\).</li><li>\({\sqrt3+i=2e^{i\pi/6}}\), donc \({\sqrt3\cos x+\sin x=2\cos\left(x-\dfrac\pi6\right)}\).<br>L’équation devient \({\cos\left(x-\dfrac\pi6\right)=\dfrac12=\cos\dfrac\pi3}\), donc \({x-\dfrac\pi6\equiv\pm\dfrac\pi3\ [2\pi]}\).<br>Les solutions sont les \({x\equiv\dfrac\pi2}\) et les \({x\equiv-\dfrac\pi6\ [2\pi]}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>3. Linéariser, puis faire l’inverse</h3>
+<ol><li>Linéarise \({\sin^4x}\).</li><li>Déduis-en \({\displaystyle\int_0^{\pi/2}\sin^4x\,dx}\).</li><li>Exprime \({\sin(4t)}\) en fonction de \({\cos t}\) et \({\sin t}\) avec la formule de Moivre.</li></ol></div>
+<div><details><summary>Indice</summary><p>\({(u+v)^4=u^4+4u^3v+6u^2v^2+4uv^3+v^4}\), et \({(2i)^4=16}\).</p></details>
+<details><summary>Correction</summary><ol><li>Avec Euler :\[\begin{aligned}\sin^4x&amp;=\tfrac1{16}\left(e^{ix}-e^{-ix}\right)^4\\&amp;=\tfrac1{16}\bigl(e^{4ix}-4e^{2ix}+6\\&amp;\qquad-4e^{-2ix}+e^{-4ix}\bigr)\\&amp;=\tfrac18\cos(4x)-\tfrac12\cos(2x)+\tfrac38\end{aligned}\]Contrôle en \({x=0}\) : \({\frac18-\frac12+\frac38=0}\).</li><li>Une primitive est \({\dfrac{\sin(4x)}{32}-\dfrac{\sin(2x)}4+\dfrac{3x}8}\). Les sinus sont nuls en \(0\) et en \({\dfrac\pi2}\). L’intégrale vaut \({\dfrac{3\pi}{16}}\).</li><li>\({\sin(4t)}\) est la partie imaginaire de \({(\cos t+i\sin t)^4}\). Seuls les termes avec \(i\) et \({i^3=-i}\) comptent :\[\sin(4t)=4\cos^3t\sin t-4\cos t\sin^3t\]</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>4. Trois équations dans \(\mathbb C\)</h3>
+<ol><li>Résous \({z^2-(1+3i)z-2+2i=0}\).</li><li>Résous \({z^3=-8}\). Donne les formes algébriques.</li><li>Résous \({e^z=1+i}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Question 1 : développe \({(1-i)^2}\). Questions 2 et 3 : commence par la forme trigonométrique du second membre.</p></details>
+<details><summary>Correction</summary><ol><li>\({\Delta=(1+3i)^2-4(-2+2i)}\)<br>\({\phantom\Delta=-8+6i+8-8i=-2i}\).<br>Or \({(1-i)^2=-2i}\), donc on prend \({\delta=1-i}\). Les solutions sont :\[\frac{1+3i+1-i}2=1+i\]\[\frac{1+3i-1+i}2=2i\]Contrôle : somme \({1+3i}\), produit \({2i(1+i)=-2+2i}\).</li><li>\({-8=8e^{i\pi}}\). Les solutions sont \({2e^{i(\pi/3+2k\pi/3)}}\) pour \({k=0,1,2}\) : \({1+i\sqrt3}\), \({-2}\) et \({1-i\sqrt3}\).</li><li>\({1+i=\sqrt2\,e^{i\pi/4}}\) et \({\ln\sqrt2=\frac12\ln2}\). Les solutions sont les\[z=\frac12\ln2+i\left(\frac\pi4+2k\pi\right),\quad k\in\mathbb Z\]</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>5. Reconnaître une transformation</h3>
+<p>Soit \({f:z\mapsto2iz+5}\).</p>
+<ol><li>Donne la nature et les éléments caractéristiques de \(f\).</li><li>Quelle est l’image du cercle de centre \(O\) et de rayon \(1\) ?</li><li>Soient \(\Omega\) le centre de \(f\), \(M\) un point différent de \(\Omega\) et \(M'\) son image. Que <span class="co-nowrap">peux-tu</span> dire du triangle \({\Omega MM'}\) ?</li><li>Montre que \({z\mapsto i\,\overline z}\) est une réflexion et donne son axe.</li></ol></div>
+<div><details><summary>Indice</summary><p>Résous \({f(\omega)=\omega}\). Pour la question 4, écris \({i=e^{2i\theta}}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({a=2i\neq1}\) : \(f\) est une similitude directe avec un centre. \({\omega=\dfrac5{1-2i}=\dfrac{5(1+2i)}5=1+2i}\). Comme \({2i=2e^{i\pi/2}}\), le rapport est \(2\) et l’angle \({\dfrac\pi2}\).</li><li>\({|f(z)-f(0)|=2|z|}\). Donc \({|z|=1}\) équivaut à \({|f(z)-5|=2}\). Comme \(f\) est une bijection du plan, l’image est le cercle de centre \(5\) et de rayon \(2\).</li><li>\({\dfrac{z'-\omega}{z-\omega}=2i}\) est imaginaire pur, de module \(2\). Le triangle est rectangle en \(\Omega\), et \({\Omega M'=2\,\Omega M}\).</li><li>\({i=e^{2i\theta}}\) avec \({\theta=\dfrac\pi4}\). D’après le cours, avec \({a=0}\), c’est la réflexion par rapport à la droite qui passe par \(O\) et fait l’angle \({\dfrac\pi4}\) avec \((Ox)\) : la droite \({y=x}\).</li></ol></details></div></article>
+</div>
+
+<div data-course-panel="advanced">
+<h2>Exercices avancés</h2><p class="co-muted">Les mêmes idées, avec plus d’étapes. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>6. Le pentagone et \(\cos(2\pi/5)\)</h3>
+<p>On pose \({\omega=e^{2i\pi/5}}\), \({S=\omega+\omega^4}\) et \({T=\omega^2+\omega^3}\).</p>
+<ol><li>Montre que \({S=2\cos\dfrac{2\pi}5}\) et \({T=2\cos\dfrac{4\pi}5}\).</li><li>Calcule \({S+T}\) et \(ST\).</li><li>Déduis-en \({\cos\dfrac{2\pi}5}\).</li><li>Montre que le côté du pentagone de sommets \({1,\omega,\omega^2,\omega^3,\omega^4}\) vaut \({2\sin\dfrac\pi5}\).</li><li>Montre que ce côté vaut aussi \({\sqrt{\dfrac{5-\sqrt5}2}}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>\({\omega^5=1}\), donc \({\omega^4=\overline\omega}\). Pour le côté, calcule \({|1-\omega|}\) avec l’angle moitié.</p></details>
+<details><summary>Correction</summary><ol><li>\({\omega^4=\omega^{-1}=\overline\omega}\), donc \({S=\omega+\overline\omega=2\,\mathrm{Re}(\omega)=2\cos\frac{2\pi}5}\). De même \({\omega^3=\overline{\omega^2}}\), donc \({T=2\cos\frac{4\pi}5}\).</li><li>La somme des racines cinquièmes de l’unité est nulle : \({1+S+T=0}\), donc \({S+T=-1}\).<br>\({ST=\omega^3+\omega^4+\omega^6+\omega^7}\). Or \({\omega^6=\omega}\) et \({\omega^7=\omega^2}\), donc \({ST=S+T=-1}\).</li><li>\(S\) et \(T\) sont les solutions de \({x^2+x-1=0}\), c’est-à-dire \({\dfrac{-1\pm\sqrt5}2}\). Comme \({0&lt;\frac{2\pi}5&lt;\frac\pi2}\), on a \({S&gt;0}\). Donc \({S=\dfrac{\sqrt5-1}2}\) et :\[\cos\frac{2\pi}5=\frac{\sqrt5-1}4\]</li><li>Pour tout \(k\), \({|\omega^{k+1}-\omega^k|=|\omega^k|\,|\omega-1|=|\omega-1|}\) : tous les côtés sont égaux. Avec l’angle moitié, \({1-\omega=-2i\sin\frac\pi5\,e^{i\pi/5}}\). Comme \({\sin\frac\pi5&gt;0}\), le côté vaut \({2\sin\frac\pi5}\).</li><li>D’après la formule \({2\sin^2a=1-\cos(2a)}\) :\[\begin{aligned}4\sin^2\tfrac\pi5&amp;=2\left(1-\cos\tfrac{2\pi}5\right)\\&amp;=2-\frac{\sqrt5-1}2=\frac{5-\sqrt5}2\end{aligned}\]Le côté est positif : on prend la racine carrée.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>7. Une équation de degré n</h3>
+<p>Soit \({n\geq2}\) un entier. On étudie dans \(\mathbb C\) l’équation \({(E):\ (z+i)^n=(z-i)^n}\).</p>
+<ol><li>Sans résoudre, montre avec les modules que toute solution est réelle.</li><li>Montre que \({z\neq i}\) pour toute solution, puis que \((E)\) équivaut à \({\dfrac{z+i}{z-i}\in\mathbb U_n}\).</li><li>Soit \({\alpha\in\,]0,\pi[}\). Résous \({\dfrac{z+i}{z-i}=e^{2i\alpha}}\).</li><li>Donne toutes les solutions de \((E)\). Combien y en <span class="co-nowrap">a-t-il</span> ?</li><li>Vérifie ton résultat pour \({n=3}\) en développant \((E)\).</li></ol></div>
+<div><details><summary>Indice</summary><p>\({|z+i|}\) et \({|z-i|}\) sont deux distances. Question 3 : isole \(z\), puis utilise l’angle moitié.</p></details>
+<details><summary>Correction</summary><ol><li>Si \(z\) est solution, \({|z+i|^n=|z-i|^n}\), donc \({|z+i|=|z-i|}\), car ces nombres sont positifs. Le point \(M\) est à égale distance des points d’affixes \(-i\) et \(i\). Il est donc sur leur médiatrice, qui est l’axe réel.</li><li>Pour \({z=i}\), l’équation donne \({(2i)^n=0}\), ce qui est faux. Donc \({z\neq i}\). On peut diviser par \({(z-i)^n}\) : \((E)\) équivaut à \({\left(\dfrac{z+i}{z-i}\right)^n=1}\).</li><li>On a \({e^{2i\alpha}\neq1}\) car \({0&lt;\alpha&lt;\pi}\). Pour \({z\neq i}\) :\[\begin{aligned}&amp;z+i=e^{2i\alpha}(z-i)\\\iff{}&amp;z\,(e^{2i\alpha}-1)=i\,(e^{2i\alpha}+1)\end{aligned}\]\[\begin{aligned}z&amp;=i\,\frac{e^{2i\alpha}+1}{e^{2i\alpha}-1}\\&amp;=i\,\frac{2\cos\alpha\,e^{i\alpha}}{2i\sin\alpha\,e^{i\alpha}}=\frac{\cos\alpha}{\sin\alpha}\end{aligned}\]Ce nombre est réel, donc différent de \(i\) : c’est l’unique solution.</li><li>On écrit les éléments de \(\mathbb U_n\) sous la forme \({e^{2ik\pi/n}}\) avec \({0\leq k\leq n-1}\).<br>Pour \({k=0}\) : \({z+i=z-i}\) est impossible.<br>Pour \({1\leq k\leq n-1}\), on prend \({\alpha=\dfrac{k\pi}n\in\,]0,\pi[}\). Les solutions sont :\[z_k=\frac{\cos\frac{k\pi}n}{\sin\frac{k\pi}n},\quad1\leq k\leq n-1\]Des valeurs différentes de \(k\) donnent des quotients différents, donc des \(z_k\) différents. Il y a \({n-1}\) solutions.</li><li>\({(z+i)^3-(z-i)^3=6iz^2-2i}\). L’équation devient \({z^2=\dfrac13}\), donc \({z=\pm\dfrac1{\sqrt3}}\). La formule donne \({z_1=\dfrac{1/2}{\sqrt3/2}=\dfrac1{\sqrt3}}\) et \({z_2=-\dfrac1{\sqrt3}}\). C’est cohérent.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>8. Deux carrés sur un triangle</h3>
+<div class="co-fig is-plain"><svg viewBox="0 0 300 296" style="max-width:300px" role="img" aria-label="Triangle ABC avec un carré construit à l’extérieur sur AB et un autre sur AC ; I est le milieu de BC, P et Q les centres des carrés"><path class="v" d="M108.0 158.0L228.0 158.0L228.0 278.0L108.0 278.0Z"/><path class="v" d="M108.0 158.0L148.0 70.0L60.0 30.0L20.0 118.0Z"/><path class="w" d="M108.0 158.0L228.0 158.0L148.0 70.0Z"/><path class="v" style="stroke:#B8620E" d="M168.0 218.0L188.0 114.0L84.0 94.0"/><circle cx="188.0" cy="114.0" r="4.5" fill="#B8620E"/><circle cx="168.0" cy="218.0" r="4.5" fill="#B8620E"/><circle cx="84.0" cy="94.0" r="4.5" fill="#B8620E"/><text class="it" x="90.0" y="174.0" font-size="18">A</text><text class="it" x="235.0" y="163.0" font-size="18">B</text><text class="it" x="157.0" y="70.0" font-size="18">C</text><text class="it" x="89.0" y="284.0" font-size="18">D</text><text class="it" x="1.0" y="124.0" font-size="18">E</text><text class="it" x="197.0" y="116.0" font-size="18">I</text><text class="it" x="176.0" y="232.0" font-size="18">P</text><text class="it" x="64.0" y="96.0" font-size="18">Q</text></svg></div>
+<p>\(ABC\) est un triangle non aplati, de sens direct. On construit à l’extérieur un carré de côtés \([AB]\) et \([AD]\), et un carré de côtés \([AC]\) et \([AE]\). On prend \(A\) pour origine. Les affixes de \(B\) et \(C\) sont \(b\) et \(c\). On admet que \(D\) a pour affixe \({d=-ib}\) et \(E\) a pour affixe \({e=ic}\). \(I\) est le milieu de \([BC]\).</p>
+<ol><li>Montre que \({BE=CD}\) et que \((BE)\) et \((CD)\) sont perpendiculaires.</li><li>Montre que \({DE=2\,AI}\) et que \((AI)\) et \((DE)\) sont perpendiculaires.</li><li>\(P\) est le centre du carré de côté \([AB]\). Quelle similitude de centre \(A\) envoie \(B\) sur \(P\) ? Donne de même l’affixe du centre \(Q\) du carré de côté \([AC]\).</li><li>Montre que \(IPQ\) est rectangle isocèle en \(I\).</li><li>\((BE)\) et \((CD)\) se coupent en \(K\). On suppose \(K\) différent de \(A\), \(B\) et \(D\). Montre que \(A,B,D,K\) sont cocycliques.</li></ol></div>
+<div><details><summary>Indice</summary><p>Compare \({e-b}\) et \({d-c}\). \(P\) est le milieu de \([BD]\). Question 5 : compare les angles en \(A\) et en \(K\) modulo \(\pi\).</p></details>
+<details><summary>Correction</summary><ol><li>\({e-b=ic-b}\) et \({d-c=-ib-c}\). Or \({-i(d-c)=-b+ic=e-b}\). \({d\neq c}\), sinon \({c=-ib}\) et le triangle serait de sens indirect. Donc \({\dfrac{e-b}{d-c}=-i}\). Son module est 1 : \({BE=CD}\). Il est imaginaire pur : \({(BE)\perp(CD)}\).</li><li>\(I\) a pour affixe \({m=\dfrac{b+c}2}\), non nul car \(A\) n’est pas sur \((BC)\). \({e-d=ic+ib=2i\,m}\). Donc \({\dfrac{e-d}m=2i}\) : \({DE=2\,AI}\) et \({(DE)\perp(AI)}\).</li><li>\({p=\dfrac{b+d}2=\dfrac{1-i}2\,b=\dfrac{\sqrt2}2\,e^{-i\pi/4}\,b}\). C’est la similitude directe de centre \(A\), de rapport \({\dfrac{\sqrt2}2}\) et d’angle \({-\dfrac\pi4}\).<br>De même \({q=\dfrac{c+e}2=\dfrac{1+i}2\,c}\).</li><li>\({p-m=\dfrac{b+d}2-\dfrac{b+c}2=\dfrac{d-c}2}\).<br>\({q-m=\dfrac{c+e}2-\dfrac{b+c}2=\dfrac{e-b}2}\).<br>D’après la question 1, \({p\neq m}\) et \({\dfrac{q-m}{p-m}=-i}\). Le triangle \(IPQ\) est rectangle isocèle en \(I\).</li><li>\({K\in(BE)}\) et \({K\in(CD)}\), et ces droites sont perpendiculaires. Comme \({K\neq B}\) et \({K\neq D}\) :\[\left(\overrightarrow{KB},\overrightarrow{KD}\right)\equiv\frac\pi2\ [\pi]\]De plus \({\dfrac db=-i}\), donc \({\left(\overrightarrow{AB},\overrightarrow{AD}\right)\equiv\dfrac\pi2\ [\pi]}\). Les deux angles sont égaux modulo \(\pi\). Les points sont donc cocycliques ou alignés. Or \(ABD\) est un vrai triangle, rectangle en \(A\) : ils sont cocycliques.</li></ol></details></div></article>
+</div>

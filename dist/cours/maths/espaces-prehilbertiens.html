@@ -1,0 +1,329 @@
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<!-- Espaces préhilbertiens réels. PCSI, programme officiel de mathématiques, partie 3.4.
+     Texte, formules en LaTeX entre \( \) ou \[ \], figures en SVG. Le reste est fait par /course.js. -->
+<div data-course-panel="course">
+<p data-course-lead>Au lycée, le produit scalaire donne des longueurs et des angles droits dans le plan. Ici, tu l’étends à d’autres espaces : les vecteurs à <i>n</i> coordonnées, les polynômes, les fonctions. Le but final tient en une question : quel est le vecteur d’un sous-espace <b>le plus proche</b> d’un vecteur donné ?</p>
+
+<section data-title="1. Produit scalaire">
+<div>
+<h2>1. Le produit scalaire</h2>
+<p>Dans tout le chapitre, \(E\) est un espace vectoriel <b>réel</b>. Un <b>produit scalaire</b> sur \(E\) est une application \({\varphi:E\times E\to\mathbb R}\) avec quatre propriétés :</p>
+<ul><li><b>bilinéaire</b> : linéaire en \(x\) quand \(y\) est fixé, et linéaire en \(y\) quand \(x\) est fixé ;</li><li><b>symétrique</b> : \({\forall (x,y)\in E^2}\), \({\varphi(x,y)=\varphi(y,x)}\) ;</li><li><b>positive</b> : \({\forall x\in E}\), \({\varphi(x,x)\ge0}\) ;</li><li><b>définie</b> : \({\forall x\in E}\), \({\varphi(x,x)=0\Rightarrow x=0}\).</li></ul>
+<p>On note \({\langle x,y\rangle}\), \({(x\,|\,y)}\) ou \({x.y}\).</p>
+<p>Un <b>espace préhilbertien réel</b> est un espace vectoriel réel muni d’un produit scalaire. S’il est de <b>dimension finie</b>, on dit <b>espace euclidien</b>.</p>
+<h3>Un exemple dans \(\mathbb R^2\)</h3>
+<p>On pose \({\varphi(x,y)=x_1y_1+x_1y_2+x_2y_1+2x_2y_2}\). Elle est bilinéaire et symétrique. Et :\[\varphi(x,x)=x_1^2+2x_1x_2+2x_2^2=(x_1+x_2)^2+x_2^2\]</p>
+<p>C’est positif. Si c’est nul, les deux carrés sont nuls : \({x_2=0}\), puis \({x_1=0}\). C’est donc un produit scalaire.</p>
+</div>
+<aside><div><b>Plus rapide</b>Montre d’abord la symétrie. La linéarité en \(x\) suffit alors pour avoir la bilinéarité.</div><div><b class="is-trap">Piège</b>\({x_1y_1-x_2y_2}\) est bilinéaire et symétrique. Mais avec \({x=(0,1)}\), on trouve \(-1\) : ce n’est pas un produit scalaire.</div></aside>
+</section>
+
+<section data-title="2. Les exemples">
+<div>
+<h2>2. Les produits scalaires à connaître</h2>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th>Espace</th><th>\({\langle x,y\rangle}\) ou \({\langle f,g\rangle}\)</th></tr></thead><tbody>
+<tr><td>\(\mathbb R^n\), produit scalaire <b>canonique</b></td><td>\({\displaystyle\sum_{i=1}^nx_iy_i}\)</td></tr>
+<tr><td>\({\mathcal C([a,b],\mathbb R)}\), avec \({a\lt b}\)</td><td>\({\displaystyle\int_a^bf(t)g(t)\,dt}\)</td></tr>
+<tr><td>\({\mathcal C_{2\pi}(\mathbb R,\mathbb R)}\), fonctions continues et \(2\pi\)-périodiques</td><td>\({\displaystyle\frac1{2\pi}\int_0^{2\pi}f(t)g(t)\,dt}\)</td></tr>
+<tr><td>\({\mathbb R[X]}\), avec \({a\lt b}\)</td><td>\({\displaystyle\int_a^bP(t)Q(t)\,dt}\)</td></tr>
+</tbody></table></div>
+<p><b>Version matricielle.</b> Dans \(\mathbb R^n\), si \(x\) et \(y\) sont écrits en lignes, \({\langle x,y\rangle=x\,{}^ty}\). S’ils sont écrits en colonnes \(X\) et \(Y\), \({\langle x,y\rangle={}^tX\,Y}\).</p>
+<h3>Le point délicat : « définie »</h3>
+<p>Pour les intégrales, tout est immédiat sauf un point. Il repose sur ce résultat, revu au chapitre sur l’intégration :</p>
+<div class="co-key">\[\left.\begin{aligned}&amp;h\text{ continue sur }[a,b]\\&amp;h\ge0,\ \int_a^bh=0\end{aligned}\right\}\Rightarrow h=0\]</div>
+<p>L’idée : si \({h(c)\gt0}\), alors par continuité \({h\ge\frac{h(c)}2}\) sur un petit intervalle autour de \(c\). L’intégrale serait strictement positive.</p>
+<ul><li>Sur \({\mathcal C([a,b],\mathbb R)}\) : \({\int_a^bf^2=0}\) donne \({f^2=0}\), donc \({f=0}\).</li><li>Sur \({\mathcal C_{2\pi}}\) : \({f=0}\) sur \({[0,2\pi]}\), donc partout, car \(f\) est \(2\pi\)-périodique.</li><li>Sur \({\mathbb R[X]}\) : \({P(t)=0}\) pour tout \({t\in[a,b]}\). \(P\) a une infinité de racines, donc \({P=0}\).</li></ul>
+</div>
+<aside><div><b class="is-trap">Piège</b>Sans la continuité, c’est faux : une fonction nulle partout sauf en un point a une intégrale nulle.</div><div><b>Autres poids</b>Tu verras aussi \({\int_a^bw\,fg}\), avec \(w\) continue et \({w\gt0}\). La preuve est la même.</div></aside>
+</section>
+
+<section data-title="3. Norme et distance">
+<div>
+<h2>3. La norme et la distance</h2>
+<p>La <b>norme associée</b> au produit scalaire et la <b>distance</b> sont :</p>
+<div class="co-key">\[\|x\|=\sqrt{\langle x,x\rangle}\]\[d(x,y)=\|x-y\|\]</div>
+<p>On a \({\|\lambda x\|=|\lambda|\,\|x\|}\), et \({\|x\|=0}\) seulement si \({x=0}\). Un vecteur est <b>unitaire</b> si \({\|x\|=1}\). Pour \({x\ne0}\), le vecteur \({\frac x{\|x\|}}\) est unitaire.</p>
+<h3>Passer de l’un à l’autre</h3>
+<p>On développe par bilinéarité : \({\|x+y\|^2=\|x\|^2+2\langle x,y\rangle+\|y\|^2}\). On en tire l’<b>identité de polarisation</b>, puis l’<b>identité du parallélogramme</b> :</p>
+<div class="co-key">\[2\langle x,y\rangle=\|x+y\|^2-\|x\|^2-\|y\|^2\]\[4\langle x,y\rangle=\|x+y\|^2-\|x-y\|^2\]\[\|x+y\|^2+\|x-y\|^2=2\left(\|x\|^2+\|y\|^2\right)\]</div>
+<div class="co-fig"><svg viewBox="0 0 420 220" role="img" aria-label="Le parallélogramme construit sur x et y : une diagonale est x plus y, l’autre est x moins y"><path class="dash" d="M240 170L325 45L135 65"/><path class="v" d="M50 190L325 45" style="stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(325 45) rotate(62.2)" style="stroke-width:2.6"/><path class="v" d="M135 65L240 170" style="stroke:#B8620E;stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(240 170) rotate(135)" style="stroke:#B8620E;stroke-width:2.6"/><path class="v" d="M50 190L240 170" style="stroke:#121E35;stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(240 170) rotate(84)" style="stroke:#121E35;stroke-width:2.6"/><path class="v" d="M50 190L135 65" style="stroke:#121E35;stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(135 65) rotate(34.2)" style="stroke:#121E35;stroke-width:2.6"/><text class="it" x="150" y="204" font-size="20">x</text><text class="it" x="74" y="118" font-size="20">y</text><text class="it" x="182" y="79" font-size="20" style="fill:var(--tone)">x <tspan font-style="normal" font-family="KaTeX_Main">+</tspan> y</text><text class="it" x="164" y="160" font-size="20" style="fill:#B8620E">x <tspan font-style="normal" font-family="KaTeX_Main">−</tspan> y</text></svg></div>
+<p>La norme connue, le produit scalaire l’est aussi. Pour la dernière : les carrés des deux diagonales ont pour somme les carrés des quatre côtés.</p>
+</div>
+<aside><div><b>Exemple express</b>\({\|x\|=3}\), \({\|y\|=4}\), \({\langle x,y\rangle=6}\). Alors \({\|x+y\|^2=9+12+16=37}\) et \({\|x-y\|^2=13}\). Et \({37+13=2(9+16)}\).</div><div><b>Tout dépend du produit scalaire</b>Avec \({\int_0^1fg}\), la fonction \({t\mapsto t}\) a pour norme \({\frac1{\sqrt3}}\). Avec \({\int_{-1}^1fg}\), c’est \({\sqrt{\frac23}}\).</div></aside>
+</section>
+
+<section data-title="4. Cauchy-Schwarz">
+<div>
+<h2>4. L’inégalité de Cauchy-Schwarz</h2>
+<p>Pour tous \(x\) et \(y\) d’un espace préhilbertien :</p>
+<div class="co-key">\[|\langle x,y\rangle|\le\|x\|\,\|y\|\]</div>
+<p><b>Cas d’égalité</b> : il y a égalité si, et seulement si, \({(x,y)}\) est <b>liée</b>.</p>
+<details open><summary>Voir la démonstration</summary><p>Si \({x=0}\), les deux membres sont nuls et \({(x,y)}\) est liée.</p><p>Si \({x\ne0}\), on pose pour \(t\) réel :\[P(t)=\|tx+y\|^2=t^2\|x\|^2+2t\langle x,y\rangle+\|y\|^2\]</p><p>\(P\) est un trinôme du second degré, car \({\|x\|^2\ne0}\). Il est toujours \(\ge0\). Son discriminant est donc \(\le0\) :\[4\langle x,y\rangle^2-4\|x\|^2\|y\|^2\le0\]</p><p>Égalité : le discriminant est nul si, et seulement si, \(P\) a une racine réelle \(t_0\). Cela veut dire \({\|t_0x+y\|=0}\), donc \({y=-t_0x}\).</p></details>
+<h3>Ce que cela donne</h3>
+<ul><li>Dans \(\mathbb R^n\) :\[\left(\sum_{i=1}^nx_iy_i\right)^2\le\sum_{i=1}^nx_i^2\ \sum_{i=1}^ny_i^2\]</li><li>Pour \(f\) et \(g\) continues sur \({[a,b]}\) :\[\left(\int_a^bfg\right)^2\le\int_a^bf^2\ \int_a^bg^2\]</li><li>Dans \({\mathcal C_{2\pi}}\), la même avec \({\frac1{2\pi}\int_0^{2\pi}}\).</li></ul>
+<p><b>Exemple.</b> Avec \({g=1}\) : \({\left(\int_a^bf\right)^2\le(b-a)\int_a^bf^2}\). Il y a égalité seulement si \(f\) est constante.</p>
+<h3>L’inégalité triangulaire</h3>
+<div class="co-key">\[\|x+y\|\le\|x\|+\|y\|\]</div>
+<p><b>Cas d’égalité</b> : \({x=0}\), ou \({y=\lambda x}\) avec \({\lambda\ge0}\). On dit que \(x\) et \(y\) sont <b>positivement liés</b>.</p>
+<details><summary>Voir la démonstration</summary><p>On compare les carrés :\[\left(\|x\|+\|y\|\right)^2-\|x+y\|^2=2\left(\|x\|\|y\|-\langle x,y\rangle\right)\]</p><p>C’est \(\ge0\) par Cauchy-Schwarz. Égalité si, et seulement si, \({\langle x,y\rangle=\|x\|\|y\|}\).</p><p>Si \({x\ne0}\), cela impose l’égalité dans Cauchy-Schwarz, donc \({y=\lambda x}\). Alors \({\langle x,y\rangle=\lambda\|x\|^2}\) et \({\|x\|\|y\|=|\lambda|\|x\|^2}\). Donc \({\lambda=|\lambda|\ge0}\). La réciproque est immédiate.</p></details>
+</div>
+<aside><div><b>L’angle</b>Si \(x\) et \(y\) sont non nuls, \({\frac{\langle x,y\rangle}{\|x\|\|y\|}}\) est dans \({[-1,1]}\). C’est le cosinus d’un angle, comme dans le plan.</div><div><b>Au concours</b>Une inégalité avec un carré d’un côté et un produit de deux sommes (ou intégrales) de l’autre ? Cherche les deux vecteurs, et nomme le produit scalaire.</div></aside>
+</section>
+
+<section data-title="5. Orthogonalité">
+<div>
+<h2>5. Les vecteurs orthogonaux</h2>
+<p>\(x\) et \(y\) sont <b>orthogonaux</b> si \({\langle x,y\rangle=0}\). On note \({x\perp y}\). L’<b>orthogonal</b> d’une partie \(X\) de \(E\) est l’ensemble des vecteurs orthogonaux à tous ceux de \(X\) :</p>
+<div class="co-key">\[X^\perp=\{y\in E\ ;\ \forall x\in X,\ \langle x,y\rangle=0\}\]</div>
+<p>\(X^\perp\) est toujours un <b>sous-espace vectoriel</b>, même si \(X\) n’en est pas un. En effet, \({0\in X^\perp}\). Et si \({y,z\in X^\perp}\), alors \({\langle x,\lambda y+z\rangle=\lambda\langle x,y\rangle+\langle x,z\rangle=0}\) pour tout \({x\in X}\).</p>
+<ul><li>\({\{0\}^\perp=E}\) et \({E^\perp=\{0\}}\).</li><li>Si \({F=\mathrm{vect}(f_1,\dots,f_p)}\), alors \({y\in F^\perp}\) si, et seulement si, \({\langle f_i,y\rangle=0}\) pour chaque \(i\). Un nombre fini de tests suffit.</li></ul>
+<p>Deux sous-espaces \(F\) et \(G\) sont <b>orthogonaux</b> si \({\langle x,y\rangle=0}\) pour tous \({x\in F}\) et \({y\in G}\). Alors \({F\cap G=\{0\}}\), car un vecteur commun vérifie \({\langle x,x\rangle=0}\).</p>
+<h3>Les familles</h3>
+<p>\({(x_1,\dots,x_p)}\) est <b>orthogonale</b> si \({\langle x_i,x_j\rangle=0}\) dès que \({i\ne j}\). Elle est <b>orthonormale</b> (ou orthonormée) si en plus tous les \(x_i\) sont unitaires.</p>
+<p><b>Théorème.</b> Toute famille orthogonale de vecteurs <b>non nuls</b> est libre.</p>
+<p>Preuve : si \({\sum_j\lambda_jx_j=0}\), on fait le produit scalaire avec \(x_i\). Il reste \({\lambda_i\|x_i\|^2=0}\), donc \({\lambda_i=0}\).</p>
+<h3>Le théorème de Pythagore</h3>
+<div class="co-key">\[x\perp y\iff\|x+y\|^2=\|x\|^2+\|y\|^2\]</div>
+<p>Et si \({(x_1,\dots,x_p)}\) est une famille orthogonale :</p>
+<div class="co-key">\[\left\|\sum_{i=1}^px_i\right\|^2=\sum_{i=1}^p\|x_i\|^2\]</div>
+<p><b>Exemple.</b> Dans \({\mathcal C_{2\pi}}\), les fonctions \(1\), \(\cos t\), \(\sin t\), \({\cos2t}\), \({\sin2t}\)… sont orthogonales deux à deux. \({\|1\|=1}\), et les autres ont pour norme \({\frac1{\sqrt2}}\). Donc \(1\), \({\sqrt2\cos t}\), \({\sqrt2\sin t}\)… est orthonormale.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>La réciproque de Pythagore est fausse dès trois vecteurs. Avec \({(1,0)}\), \({(1,1)}\), \({(0,-1)}\) : les deux membres valent \(4\), mais \({(1,0)}\) et \({(1,1)}\) ne sont pas orthogonaux.</div><div><b>Vérifie</b>\({2\cos nt\cos mt}\) est égal à \({\cos(n-m)t}\) \({{}+\cos(n+m)t}\). Pour \({n\ne m}\), entiers \(\ge0\), l’intégrale sur une période est nulle.</div></aside>
+</section>
+
+<section data-title="6. Gram-Schmidt">
+<div>
+<h2>6. L’algorithme de Gram-Schmidt</h2>
+<p>On a une famille libre. On veut une famille orthonormale qui engendre les mêmes sous-espaces.</p>
+<p><b>Théorème.</b> Soit \({(u_1,\dots,u_p)}\) une famille <b>libre</b> d’un espace préhilbertien. Il existe une unique famille orthonormale \({(e_1,\dots,e_p)}\) telle que, pour tout \(k\) :\[\mathrm{vect}(e_1,\dots,e_k)=\mathrm{vect}(u_1,\dots,u_k)\]\[\langle u_k,e_k\rangle\gt0\]</p>
+<p>On la construit vecteur par vecteur. À chaque étape, on <b>retire</b> ce qui est déjà couvert, puis on <b>normalise</b> :</p>
+<div class="co-key">\[v_k=u_k-\sum_{i=1}^{k-1}\langle u_k,e_i\rangle\,e_i\]\[e_k=\frac{v_k}{\|v_k\|}\]</div>
+<div class="co-fig"><svg viewBox="0 0 420 264" role="img" aria-label="Une étape de Gram-Schmidt : on retire de u2 sa projection sur e1, il reste v2 perpendiculaire à e1"><path class="dash" d="M24 210L384 210"/><path class="dash" d="M60 66L252 66"/><path class="w" d="M237 210L237 195L252 195" style="stroke-width:1.6"/><path class="v" d="M60 210L252 210" style="stroke:#121E35;stroke-width:2.2"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(252 210) rotate(90)" style="stroke:#121E35;stroke-width:2.2"/><path class="v" d="M252 210L252 66" style="stroke:#B8620E;stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(252 66) rotate(0)" style="stroke:#B8620E;stroke-width:2.6"/><path class="v" d="M60 210L252 66" style="stroke:#121E35;stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(252 66) rotate(53.1)" style="stroke:#121E35;stroke-width:2.6"/><path class="v" d="M60 210L60 66" style="stroke:#B8620E;stroke-width:2.2"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(60 66) rotate(0)" style="stroke:#B8620E;stroke-width:2.2"/><path class="v" d="M60 210L120 210" style="stroke-width:4.5"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(120 210) rotate(90)" style="stroke-width:4.5"/><path class="v" d="M60 210L60 150" style="stroke-width:4.5"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(60 150) rotate(0)" style="stroke-width:4.5"/><text class="it" x="112" y="234" font-size="20" style="fill:var(--tone)">e<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan><tspan dy="-5">​</tspan></text><text class="it" x="28" y="156" font-size="20" style="fill:var(--tone)">e<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">2</tspan><tspan dy="-5">​</tspan></text><text class="it" x="140" y="116" font-size="20" text-anchor="end">u<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">2</tspan><tspan dy="-5">​</tspan></text><text class="it" x="266" y="146" font-size="20" style="fill:#B8620E">v<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">2</tspan><tspan dy="-5">​</tspan></text><text class="it" x="28" y="72" font-size="20" style="fill:#B8620E">v<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">2</tspan><tspan dy="-5">​</tspan></text><text class="it" x="252" y="240" font-size="18" text-anchor="middle"><tspan font-style="normal" font-family="KaTeX_Main">⟨</tspan>u<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">2</tspan><tspan dy="-5">​</tspan><tspan font-style="normal" font-family="KaTeX_Main">, </tspan>e<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan><tspan dy="-5">​</tspan><tspan font-style="normal" font-family="KaTeX_Main">⟩ </tspan>e<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan><tspan dy="-5">​</tspan></text><text class="it" x="392" y="234" font-size="20" text-anchor="middle">F</text></svg></div>
+<details><summary>Voir la démonstration</summary><p>Par récurrence sur \(k\). Pour \({k=1}\) : \({u_1\ne0}\), et \({e_1=\frac{u_1}{\|u_1\|}}\) convient.</p><p>Supposons \({(e_1,\dots,e_{k-1})}\) construite. Pour \({j\le k-1}\), \({\langle v_k,e_j\rangle=\langle u_k,e_j\rangle-\langle u_k,e_j\rangle=0}\).</p><p>\({v_k\ne0}\) : sinon \(u_k\) serait dans \(\mathrm{vect}(e_1,\dots,e_{k-1})=\mathrm{vect}(u_1,\dots,u_{k-1})\), et la famille serait liée. On peut donc diviser par \({\|v_k\|}\).</p><p>\({u_k=\|v_k\|e_k+\sum_{i\lt k}\langle u_k,e_i\rangle e_i}\), donc les deux sous-espaces engendrés sont égaux, et \({\langle u_k,e_k\rangle=\|v_k\|\gt0}\).</p><p>Unicité : si \({e_1,\dots,e_{k-1}}\) sont fixés, un autre choix \({e'_k}\) est dans \({\mathrm{vect}(e_1,\dots,e_k)}\) et orthogonal à \({e_1,\dots,e_{k-1}}\). Donc \({e'_k=\lambda e_k}\) avec \({|\lambda|=1}\). Et \({\langle u_k,e'_k\rangle\gt0}\) impose \({\lambda=1}\).</p></details>
+<h3>Un calcul complet</h3>
+<p>Dans \(\mathbb R^3\) : \({u_1=(1,1,0)}\), \({u_2=(1,0,1)}\), \({u_3=(0,1,1)}\).</p>
+<ol><li>\({e_1=\frac1{\sqrt2}(1,1,0)}\).</li><li>\({\langle u_2,e_1\rangle=\frac1{\sqrt2}}\), donc \(v_2=(1,0,1)-\frac12(1,1,0)=\frac12(1,-1,2)\). On normalise : \({e_2=\frac1{\sqrt6}(1,-1,2)}\).</li><li>\({\langle u_3,e_1\rangle=\frac1{\sqrt2}}\) et \({\langle u_3,e_2\rangle=\frac1{\sqrt6}}\), donc\[\begin{aligned}v_3&amp;=(0,1,1)-\tfrac12(1,1,0)-\tfrac16(1,-1,2)\\&amp;=\tfrac23(-1,1,1)\end{aligned}\]puis \({e_3=\frac1{\sqrt3}(-1,1,1)}\).</li></ol>
+<h3>En Python</h3>
+<pre>import numpy as np
+
+def gram_schmidt(U):
+    """U : liste de vecteurs, famille libre"""
+    E = []
+    for u in U:
+        v = np.array(u, dtype=float)
+        for e in E:
+            v = v - np.dot(u, e) * e
+        E.append(v / np.sqrt(np.dot(v, v)))
+    return E
+
+for e in gram_schmidt([[1, 1, 0], [1, 0, 1], [0, 1, 1]]):
+    print(np.round(e, 3))</pre>
+<p>Le programme affiche les valeurs approchées de \(e_1\), \(e_2\) et \(e_3\) trouvées à la main.</p>
+</div>
+<aside><div><b>Pour calculer vite</b>Un facteur positif ne change pas \(e_k\). Pour normaliser \({\frac12(1,-1,2)}\), normalise \({(1,-1,2)}\).</div><div><b class="is-trap">Piège</b>N’oublie pas de normaliser avant l’étape suivante. Sinon, il faut écrire \({\frac{\langle u_k,v_i\rangle}{\|v_i\|^2}\,v_i}\).</div></aside>
+</section>
+
+<section data-title="7. Bases orthonormales">
+<div>
+<h2>7. Les bases orthonormales</h2>
+<p>Soit \(E\) un espace <b>euclidien</b> non nul.</p>
+<ul><li><b>Existence.</b> \(E\) a au moins une base orthonormale : on applique Gram-Schmidt à une base quelconque.</li><li><b>Base orthonormale incomplète.</b> Toute famille orthonormale de \(E\) se complète en une base orthonormale de \(E\).</li></ul>
+<p>Pour le second point : on complète la famille en une base, puis on applique Gram-Schmidt. Les premiers vecteurs, déjà orthonormaux, ne changent pas.</p>
+<h3>Tout devient simple</h3>
+<p>Soit \({(e_1,\dots,e_n)}\) une base orthonormale de \(E\). Les coordonnées sont des produits scalaires :</p>
+<div class="co-key">\[x=\sum_{i=1}^n\langle x,e_i\rangle\,e_i\]</div>
+<p>Preuve : on écrit \({x=\sum_jx_je_j}\), puis on fait le produit scalaire avec \(e_i\). Il reste \(x_i\).</p>
+<p>Si \(X\) et \(Y\) sont les colonnes des coordonnées de \(x\) et \(y\) dans cette base :</p>
+<div class="co-key">\[\langle x,y\rangle=\sum_{i=1}^nx_iy_i={}^tX\,Y\]\[\|x\|^2=\sum_{i=1}^nx_i^2={}^tX\,X\]</div>
+<p>Donc un calcul dans \(E\) devient un calcul dans \(\mathbb R^n\). Même chose pour un endomorphisme \(f\) : le coefficient \({(i,j)}\) de sa matrice est \({a_{i,j}=\langle e_i,f(e_j)\rangle}\).</p>
+<p><b>Exemple.</b> \({x=(1,2,3)}\), avec la base du paragraphe 6. Ses coordonnées sont \({\frac3{\sqrt2}}\), \({\frac5{\sqrt6}}\) et \({\frac4{\sqrt3}}\). Contrôle : \({\frac92+\frac{25}6+\frac{16}3=14=1+4+9}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Ces formules demandent une base <b>orthonormale</b>. Dans la base \({((1,0),(1,1))}\) de \(\mathbb R^2\), le vecteur \({(0,1)}\) a pour coordonnées \({(-1,1)}\). La somme des carrés vaut \(2\), pas \(1\).</div><div><b>À retenir</b>La base canonique de \(\mathbb R^n\) est orthonormale pour le produit scalaire canonique. Pour un autre produit scalaire, en général non.</div></aside>
+</section>
+
+<section data-title="8. L'espace orienté">
+<div>
+<h2>8. En dimension 3 : produit mixte et produit vectoriel</h2>
+<p><b>Orienter</b> \(E\), c’est choisir une base \(b\) dite <b>directe</b>. Une autre base \(b'\) est directe si \({\det_b(b')\gt0}\), indirecte si \({\det_b(b')\lt0}\). On prend \(E\) euclidien orienté de dimension 3.</p>
+<h3>Le produit mixte</h3>
+<p>Le déterminant \({\det_e(x_1,x_2,x_3)}\) est <b>le même</b> dans toutes les bases orthonormales directes \(e\). On le note \({\mathrm{Det}(x_1,x_2,x_3)}\) ou \({[x_1,x_2,x_3]}\) : c’est le <b>produit mixte</b>.</p>
+<details><summary>Voir la démonstration</summary><p>Soient \(e\) et \(e'\) deux bases orthonormales directes, et \(P\) la matrice de passage de \(e\) à \(e'\). Le coefficient \({(i,j)}\) de \({{}^tP\,P}\) est \({\langle e'_i,e'_j\rangle}\). Donc \({{}^tP\,P=I_3}\), puis \({(\det P)^2=1}\).</p><p>Les deux bases sont directes, donc \({\det P\gt0}\) : \({\det P=1}\). Or \({\det_e(x_1,x_2,x_3)=\det P\times\det_{e'}(x_1,x_2,x_3)}\).</p></details>
+<ul><li><b>Volume.</b> \({|[u,v,w]|}\) est le volume du parallélépipède construit sur \({u,v,w}\). Le signe donne l’orientation : on parle de <b>volume orienté</b>.</li><li>\({[u,v,w]}\) est linéaire en chaque vecteur, et change de signe si on échange deux vecteurs.</li><li>\({[u,v,w]=0}\) si, et seulement si, \({(u,v,w)}\) est liée.</li><li><b>Effet d’une application linéaire</b> \({f\in\mathcal L(E)}\) :\[[f(u),f(v),f(w)]=\det(f)\,[u,v,w]\]Les volumes sont multipliés par \({|\det f|}\). Si \({\det f\gt0}\), \(f\) est <b>directe</b> : elle garde l’orientation. Si \({\det f\lt0}\), elle l’inverse.</li></ul>
+<h3>Le produit vectoriel</h3>
+<p>Le <b>produit vectoriel</b> de \(u\) et \(v\), noté \({u\wedge v}\) ou \({u\times v}\), est l’unique vecteur tel que :</p>
+<div class="co-key">\[\forall w\in E,\ [u,v,w]=\langle u\wedge v,w\rangle\]</div>
+<p>Dans une base orthonormale <b>directe</b> :</p>
+<div class="co-key">\[\begin{pmatrix}u_1\\u_2\\u_3\end{pmatrix}\wedge\begin{pmatrix}v_1\\v_2\\v_3\end{pmatrix}=\begin{pmatrix}u_2v_3-u_3v_2\\u_3v_1-u_1v_3\\u_1v_2-u_2v_1\end{pmatrix}\]</div>
+<details><summary>Voir la démonstration</summary><p>On développe \({[u,v,w]}\) selon la troisième colonne, celle de \(w\) :\[\begin{aligned}[u,v,w]={}&amp;(u_2v_3-u_3v_2)w_1\\&amp;+(u_3v_1-u_1v_3)w_2\\&amp;+(u_1v_2-u_2v_1)w_3\end{aligned}\]</p><p>C’est bien \({\langle a,w\rangle}\), où \(a\) a les coordonnées annoncées. Unicité : si \({\langle a,w\rangle=\langle a',w\rangle}\) pour tout \(w\), alors \({a-a'\in E^\perp=\{0\}}\).</p></details>
+<div class="co-fig"><svg viewBox="0 0 420 276" role="img" aria-label="Le parallélépipède construit sur u, v et w. Le vecteur u vectoriel v est perpendiculaire à la base"><path d="M66 226L252 226L344.8 166L158.8 166Z" fill="var(--tone-bg)"/><path class="dash" d="M158.8 166L344.8 166"/><path class="dash" d="M158.8 166L224.8 33.8"/><path class="w" d="M252 226L344.8 166" style="stroke-width:1.4"/><path class="w" d="M252 226L318 93.8" style="stroke-width:1.4"/><path class="w" d="M132 93.8L318 93.8" style="stroke-width:1.4"/><path class="w" d="M132 93.8L224.8 33.8" style="stroke-width:1.4"/><path class="w" d="M344.8 166L410.8 33.8" style="stroke-width:1.4"/><path class="w" d="M318 93.8L410.8 33.8" style="stroke-width:1.4"/><path class="w" d="M224.8 33.8L410.8 33.8" style="stroke-width:1.4"/><path class="w" d="M80.9 226L80.9 212.6L66 212.6" style="stroke-width:1.6"/><path class="v" d="M66 226L158.8 166" style="stroke:#121E35;stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(158.8 166) rotate(57.1)" style="stroke:#121E35;stroke-width:2.6"/><path class="v" d="M66 226L132 93.8" style="stroke:#121E35;stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(132 93.8) rotate(26.5)" style="stroke:#121E35;stroke-width:2.6"/><path class="v" d="M66 226L252 226" style="stroke:#121E35;stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(252 226) rotate(90)" style="stroke:#121E35;stroke-width:2.6"/><path class="v" d="M66 226L66 35.6" style="stroke:#B8620E;stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(66 35.6) rotate(0)" style="stroke:#B8620E;stroke-width:2.6"/><text class="it" x="156" y="250" font-size="20">u</text><text class="it" x="112" y="178" font-size="20">v</text><text class="it" x="106" y="128" font-size="20" text-anchor="end">w</text><text class="it" x="78" y="46" font-size="20" style="fill:#B8620E">u <tspan font-style="normal" font-family="KaTeX_Main">∧</tspan> v</text></svg></div>
+<ul><li>\({u\wedge v}\) est orthogonal à \(u\) et à \(v\), car \({[u,v,u]=[u,v,v]=0}\).</li><li>\({v\wedge u=-u\wedge v}\), et \({u\wedge v}\) est linéaire en \(u\) et en \(v\).</li><li>\({u\wedge v=0}\) si, et seulement si, \({(u,v)}\) est liée. Sinon, \({(u,v,u\wedge v)}\) est une base <b>directe</b>.</li><li>\({\|u\wedge v\|^2+\langle u,v\rangle^2=\|u\|^2\|v\|^2}\). Donc \({\|u\wedge v\|}\) est l’<b>aire</b> du parallélogramme construit sur \(u\) et \(v\).</li><li>Si \({(e_1,e_2)}\) est orthonormale, \({(e_1,e_2,e_1\wedge e_2)}\) est une base orthonormale directe.</li></ul>
+<p><b>Exemple.</b> \({u=(1,2,0)}\), \({v=(0,1,3)}\) : \({u\wedge v=(6,-3,1)}\). Pour \({w=(1,1,1)}\), \({[u,v,w]=6-3+1=4}\). Le volume est \(4\).</p>
+</div>
+<aside><div><b>Le contrôle</b>Après chaque produit vectoriel, vérifie \({\langle u\wedge v,u\rangle=0}\) et \({\langle u\wedge v,v\rangle=0}\). Ici : \({6-6=0}\) et \({-3+3=0}\).</div><div><b class="is-trap">Piège</b>Pas d’associativité : dans une base orthonormale directe, \({e_1\wedge(e_1\wedge e_2)=-e_2}\), mais \({(e_1\wedge e_1)\wedge e_2=0}\).</div></aside>
+</section>
+
+<section data-title="9. Projection">
+<div>
+<h2>9. La projection orthogonale</h2>
+<p>\(E\) est un espace préhilbertien, de dimension quelconque. \(F\) est un sous-espace de <b>dimension finie</b>.</p>
+<div class="co-key">\[E=F\oplus F^\perp\]</div>
+<p>\(F^\perp\) est le <b>supplémentaire orthogonal</b> de \(F\). La <b>projection orthogonale</b> sur \(F\), notée \(p_F\), est la projection sur \(F\) parallèlement à \(F^\perp\). Donc :</p>
+<div class="co-key">\[y=p_F(x)\iff\left\{\begin{aligned}&amp;y\in F\\&amp;x-y\in F^\perp\end{aligned}\right.\]</div>
+<div class="co-fig"><svg viewBox="0 0 420 286" role="img" aria-label="Projection orthogonale de x sur le plan F : x moins p est perpendiculaire à F, et tout autre vecteur y de F est plus loin de x"><path d="M6.8 249.2L298 249.2L402 166L110.8 166Z" fill="var(--tone-bg)"/><path class="dash" d="M70 230L70 50.8"/><path class="w" d="M221.3 201.3L221.3 186.8L238.8 183.4" style="stroke-width:1.6"/><path class="dash" d="M238.8 198L311.6 220.4"/><path class="dash" d="M311.6 220.4L238.8 52.4"/><path class="v" d="M70 230L238.8 52.4" style="stroke:#121E35;stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(238.8 52.4) rotate(43.5)" style="stroke:#121E35;stroke-width:2.6"/><path class="v" d="M70 230L238.8 198" style="stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(238.8 198) rotate(79.3)" style="stroke-width:2.6"/><path class="v" d="M238.8 198L238.8 52.4" style="stroke:#B8620E;stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(238.8 52.4) rotate(0)" style="stroke:#B8620E;stroke-width:2.6"/><circle cx="311.6" cy="220.4" r="4.5" fill="#121E35"/><circle cx="70" cy="230" r="4.5" fill="#121E35"/><text class="it" x="246.8" y="54.4" font-size="20">x</text><text class="it" x="232.8" y="226" font-size="20" style="fill:var(--tone)">p<tspan font-size="70%" dy="5">F</tspan><tspan dy="-5"><tspan font-style="normal" font-family="KaTeX_Main">(</tspan>x<tspan font-style="normal" font-family="KaTeX_Main">)</tspan></tspan></text><text class="it" x="319.6" y="236.4" font-size="20">y</text><text class="it" x="230.8" y="148" font-size="17" text-anchor="end" style="fill:#B8620E">x <tspan font-style="normal" font-family="KaTeX_Main">−</tspan> p<tspan font-size="70%" dy="5">F</tspan><tspan dy="-5"><tspan font-style="normal" font-family="KaTeX_Main">(</tspan>x<tspan font-style="normal" font-family="KaTeX_Main">)</tspan></tspan></text><text class="it" x="50" y="236" font-size="20"><tspan font-style="normal" font-family="KaTeX_Main">0</tspan></text><text class="it" x="392" y="190" font-size="20" text-anchor="end">F</text><text class="it" x="78" y="62" font-size="20">F<tspan font-size="70%" dy="-7" font-style="normal" font-family="KaTeX_Main">⊥</tspan></text></svg></div>
+<p>Si \({(e_1,\dots,e_p)}\) est une base <b>orthonormale</b> de \(F\) :</p>
+<div class="co-key">\[p_F(x)=\sum_{i=1}^p\langle x,e_i\rangle\,e_i\]</div>
+<details open><summary>Voir la démonstration</summary><p>On a \({F\cap F^\perp=\{0\}}\) : la somme est directe. Si \({F=\{0\}}\), alors \({F^\perp=E}\).</p><p>Sinon, \(F\) est euclidien : il a une base orthonormale \({(e_1,\dots,e_p)}\). Soit \({x\in E}\). On pose \({y=\sum_i\langle x,e_i\rangle e_i}\), qui est dans \(F\).</p><p>Pour tout \(j\), \({\langle x-y,e_j\rangle=\langle x,e_j\rangle-\langle x,e_j\rangle=0}\). Donc \({x-y\in F^\perp}\), et \({x=y+(x-y)\in F+F^\perp}\).</p></details>
+<p>\(p_F\) est un projecteur : elle est linéaire, \({p_F\circ p_F=p_F}\), \({\mathrm{Im}\,p_F=F}\), \({\mathrm{Ker}\,p_F=F^\perp}\). Et la projection sur \(F^\perp\) parallèlement à \(F\) est \({x\mapsto x-p_F(x)}\).</p>
+<h3>Quand \(E\) est euclidien</h3>
+<div class="co-key">\[\dim F^\perp=\dim E-\dim F\]\[(F^\perp)^\perp=F\]</div>
+<p>Un <b>hyperplan</b> \(H\) a donc pour orthogonal une droite \({\mathrm{vect}(u)}\), avec \({u\ne0}\). On a \({H=\mathrm{vect}(u)^\perp}\), et \(u\) est un <b>vecteur normal</b> à \(H\).</p>
+<p>Dans une base orthonormale, le vecteur normal se lit sur l’équation : si les \(a_i\) ne sont pas tous nuls, \({a_1x_1+\dots+a_nx_n=0}\) a pour vecteur normal \({(a_1,\dots,a_n)}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Sans la dimension finie de \(F\), c’est faux. Dans \({\mathcal C([0,1],\mathbb R)}\), prends \({F=\{f\ ;\ f(0)=0\}}\). Si \({g\in F^\perp}\), alors \({t\mapsto tg(t)}\) est dans \(F\), donc \({\int_0^1tg(t)^2dt=0}\) et \({g=0}\). Ainsi \({F^\perp=\{0\}}\), mais \({F\ne E}\).</div><div><b>Orthogonal ou pas ?</b>Un projecteur \(p\) est orthogonal quand \({\mathrm{Im}\,p\perp\mathrm{Ker}\,p}\). L’égalité \({p\circ p=p}\) ne suffit pas.</div></aside>
+</section>
+
+<section data-title="10. Calculer le projeté">
+<div>
+<h2>10. Trois façons de calculer \({p_F(x)}\)</h2>
+<h3>Avec une base orthonormale de \(F\)</h3>
+<p>C’est la formule du paragraphe 9. Pour une droite \({\mathrm{vect}(u)}\), elle donne \({p(x)=\frac{\langle x,u\rangle}{\|u\|^2}\,u}\).</p>
+<h3>Avec un système</h3>
+<p>Tu as seulement une base \({(f_1,\dots,f_p)}\) de \(F\), non orthonormale ? Cherche \({p_F(x)=\lambda_1f_1+\dots+\lambda_pf_p}\). On écrit que \({x-p_F(x)}\) est orthogonal à chaque \(f_i\) :</p>
+<div class="co-key">\[\forall i\in\{1,\dots,p\},\ \sum_{j=1}^p\lambda_j\langle f_j,f_i\rangle=\langle x,f_i\rangle\]</div>
+<p>C’est un système linéaire de \(p\) équations. Il a une unique solution. Si la famille est seulement <b>génératrice</b>, il y a toujours des solutions, parfois plusieurs, mais toutes donnent le même \({p_F(x)}\).</p>
+<p><b>Exemple.</b> Dans \({\mathcal C([0,1],\mathbb R)}\) avec \({\int_0^1fg}\), on projette \(t^2\) sur \({F=\mathrm{vect}(1,t)}\). On cherche \({p(t)=a+bt}\) avec \({t^2-p\perp1}\) et \({t^2-p\perp t}\) :\[\left\{\begin{aligned}a+\tfrac12b&amp;=\tfrac13\\\tfrac12a+\tfrac13b&amp;=\tfrac14\end{aligned}\right.\]</p>
+<p>On trouve \({b=1}\) et \({a=-\frac16}\) : le projeté est \({t-\frac16}\).</p>
+<h3>Avec l’orthogonal, pour un hyperplan</h3>
+<p>Si \(E\) est euclidien et \({H=\mathrm{vect}(u)^\perp}\), on retire la composante sur \(u\) :</p>
+<div class="co-key">\[p_H(x)=x-\frac{\langle x,u\rangle}{\|u\|^2}\,u\]</div>
+<p>Dans une base orthonormale, avec \(U\) la colonne de \(u\), la matrice de \(p_H\) est \({I_n-\dfrac{1}{{}^tU\,U}\,U\,{}^tU}\).</p>
+</div>
+<aside><div><b>Le bon choix</b>\({\dim F=1}\) ou base orthonormale donnée : la formule. Hyperplan : le vecteur normal. Sinon : le système.</div><div><b class="is-trap">Piège</b>\({\sum\langle x,f_i\rangle f_i}\) est <b>faux</b> si \({(f_i)}\) n’est pas orthonormale.</div></aside>
+</section>
+
+<section data-title="11. Distance">
+<div>
+<h2>11. La distance à un sous-espace</h2>
+<p>\(F\) est toujours de dimension finie. La <b>distance</b> de \(x\) à \(F\) est \({d(x,F)=\inf\{\|x-y\|\ ;\ y\in F\}}\).</p>
+<p><b>Théorème.</b> \({p_F(x)}\) est l’<b>unique</b> vecteur de \(F\) le plus proche de \(x\) :</p>
+<div class="co-key">\[d(x,F)=\min_{y\in F}\|x-y\|=\|x-p_F(x)\|\]\[d(x,F)^2=\|x\|^2-\|p_F(x)\|^2\]</div>
+<details open><summary>Voir la démonstration</summary><p>Soit \({y\in F}\). On écrit \({x-y=(x-p_F(x))+(p_F(x)-y)}\). Le premier vecteur est dans \(F^\perp\), le second dans \(F\). Par Pythagore :\[\|x-y\|^2=\|x-p_F(x)\|^2+\|p_F(x)-y\|^2\]</p><p>Donc \({\|x-y\|\ge\|x-p_F(x)\|}\), avec égalité si, et seulement si, \({y=p_F(x)}\). Avec \({y=0}\), on obtient la seconde formule.</p></details>
+<div class="co-fig co-lab" data-lab="prehilbertProjection">
+<div class="co-row"><label for="coPrehilbertProjection"><b>Fais glisser \(y\) sur la droite \(F\) :</b></label><output for="coPrehilbertProjection"></output></div>
+<div class="co-row"><input id="coPrehilbertProjection" type="range" min="0" max="10" step="0.5" value="1"></div>
+<div><svg data-plot="plane" viewBox="0 0 420 300" role="img" aria-label="Le vecteur x, la droite F et un vecteur y de F qui se déplace"></svg><p>\(x\), la droite \(F\) et \({y=t\,e}\), avec \({\|e\|=1}\)</p></div>
+<div><svg data-plot="distance" viewBox="0 0 300 300" role="img" aria-label="La distance entre x et y en fonction de t"></svg><p>La distance \({\|x-y\|}\) en fonction de \(t\)</p></div>
+<div class="co-row is-picks"><button type="button" data-q="0">\({t=0}\)</button><button type="button" data-q="3">\({t=3}\)</button><button type="button" data-q="5">\({t=5}\)</button><button type="button" data-q="8">\({t=8}\)</button></div>
+</div>
+<p>Ici, \({x=(1,7)}\) et \({e=\left(\frac45,\frac35\right)}\). La distance est minimale quand l’angle est <b>droit</b>, pour \({t=\langle x,e\rangle=5}\).</p>
+<h3>L’inégalité de Bessel</h3>
+<p>Comme \({\|x\|^2-\|p_F(x)\|^2\ge0}\) :</p>
+<div class="co-key">\[\forall x\in E,\ \|p_F(x)\|\le\|x\|\]</div>
+<p>Avec une base orthonormale \({(e_1,\dots,e_p)}\) de \(F\) : \({\sum_{i=1}^p\langle x,e_i\rangle^2\le\|x\|^2}\). Il y a égalité si, et seulement si, \({x\in F}\).</p>
+<h3>La distance à un hyperplan</h3>
+<p>En dimension finie, pour \({u\ne0}\) :</p>
+<div class="co-key">\[d\left(x,\mathrm{vect}(u)^\perp\right)=\frac{|\langle x,u\rangle|}{\|u\|}\]</div>
+<p><b>Exemple.</b> De \({(1,2,3)}\) au plan \({x-2y+2z=0}\) : \({u=(1,-2,2)}\), donc \({d=\frac{|1-4+6|}3=1}\).</p>
+<h3>Une intégrale à minimiser</h3>
+<p>On cherche \({m=\min_{a,b}\int_0^1(t^2-a-bt)^2dt}\). C’est \({d(t^2,F)^2}\) avec \({F=\mathrm{vect}(1,t)}\). Le projeté est \({t-\frac16}\) (paragraphe 10). Comme \({t^2-p\perp p}\) :\[m=\langle t^2-p,\,t^2\rangle=\int_0^1\left(t^4-t^3+\tfrac{t^2}6\right)dt=\frac1{180}\]</p>
+<div class="co-fig"><svg viewBox="0 0 420 276" role="img" aria-label="La courbe de t au carré et la droite t moins un sixième sur le segment de 0 à 1 : la droite passe au-dessous, au-dessus, puis au-dessous de la courbe"><path d="M60 216L65 216L70 215.8L75 215.6L80 215.2L85 214.8L90 214.3L95 213.7L100 213L105 212.2L110 211.3L115 210.3L120 209.2L125 208L130 206.7L135 205.4L140 203.9L145 202.4L150 200.7L155 199L160 197.1L165 195.2L170 193.1L175 191L180 188.8L185 186.5L190 184.1L195 181.6L200 179L205 176.3L210 173.5L215 170.6L220 167.6L225 164.6L230 161.4L235 158.2L240 154.8L245 151.4L250 147.8L255 144.2L260 140.4L265 136.6L270 132.7L275 128.7L280 124.6L285 120.4L290 116.1L295 111.7L300 107.2L305 102.6L310 97.9L315 93.2L320 88.3L325 83.4L330 78.3L335 73.2L340 67.9L345 62.6L350 57.1L355 51.6L360 46L360 74.3L60 244.3Z" fill="var(--tone-bg)"/><path class="ax" d="M40 216L400 216" style="stroke-width:1.4"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(400 216) rotate(90)" style="stroke-width:1.4"/><path class="ax" d="M60 262L60 20" style="stroke-width:1.4"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(60 20) rotate(0)" style="stroke-width:1.4"/><path class="dash" d="M360 216L360 46"/><path class="v" d="M60 244.3L360 74.3" style="stroke:#B8620E;stroke-width:3"/><path class="curve" d="M60 216L65 216L70 215.8L75 215.6L80 215.2L85 214.8L90 214.3L95 213.7L100 213L105 212.2L110 211.3L115 210.3L120 209.2L125 208L130 206.7L135 205.4L140 203.9L145 202.4L150 200.7L155 199L160 197.1L165 195.2L170 193.1L175 191L180 188.8L185 186.5L190 184.1L195 181.6L200 179L205 176.3L210 173.5L215 170.6L220 167.6L225 164.6L230 161.4L235 158.2L240 154.8L245 151.4L250 147.8L255 144.2L260 140.4L265 136.6L270 132.7L275 128.7L280 124.6L285 120.4L290 116.1L295 111.7L300 107.2L305 102.6L310 97.9L315 93.2L320 88.3L325 83.4L330 78.3L335 73.2L340 67.9L345 62.6L350 57.1L355 51.6L360 46"/><text class="sm" x="360" y="236" text-anchor="middle">1</text><text class="sm" x="48" y="234" text-anchor="middle">0</text><text class="sm" x="48" y="51" text-anchor="middle">1</text><text class="it" x="394" y="238" font-size="18">t</text><text class="it" x="250" y="96" font-size="20" text-anchor="end" style="fill:var(--tone)">t<tspan font-size="70%" dy="-7" font-style="normal" font-family="KaTeX_Main">2</tspan></text><text class="it" x="268" y="164" font-size="19" style="fill:#B8620E">t <tspan font-style="normal" font-family="KaTeX_Main">− 1/6</tspan></text></svg></div>
+<h3>Entre deux sous-espaces</h3>
+<p>Deux sous-espaces vectoriels contiennent tous les deux \(0\) : leur distance est nulle. La question devient intéressante pour deux droites, ou deux plans, qui ne passent pas par \(0\).</p>
+<p>On note \({a+F}\) l’ensemble des \({a+y}\), avec \({y\in F}\). Les différences entre un vecteur de \({b+G}\) et un vecteur de \({a+F}\) sont les \({(b-a)-z}\), avec \({z\in F+G}\). Donc, si \(F\) et \(G\) sont de dimension finie :</p>
+<div class="co-key">\[d(a+F,\,b+G)=d(b-a,\,F+G)\]</div>
+<p>Dans l’espace, pour deux droites \({a+\mathrm{vect}(u)}\) et \({b+\mathrm{vect}(v)}\) non parallèles, \({F+G}\) est le plan de vecteur normal \({u\wedge v}\) :\[d=\frac{|[u,v,b-a]|}{\|u\wedge v\|}\]</p>
+<p>Si elles sont parallèles, \({F+G=\mathrm{vect}(u)}\) et \({d=\dfrac{\|u\wedge(b-a)\|}{\|u\|}}\).</p>
+<p><b>Exemple.</b> \({a=0}\), \({u=(1,0,0)}\), \({b=(0,0,5)}\), \({v=(0,3,4)}\). \({u\wedge v=(0,-4,3)}\), de norme \(5\), et \({[u,v,b]=15}\). Donc \({d=3}\).</p>
+</div>
+<aside><div><b>Au concours</b>« Trouve le minimum de \({\int(f-a-bt)^2}\) » est une question de distance. Écris d’abord : l’espace, le produit scalaire, \(F\), sa dimension finie.</div><div><b class="is-trap">Piège</b>\({\frac1{180}}\) est \(d^2\). La distance est \({\frac1{6\sqrt5}}\).</div><div><b>Un point et un plan</b>Le plan passe par \(a\), avec un vecteur normal \(n\). La distance de \(x\) au plan est \({\frac{|\langle x-a,n\rangle|}{\|n\|}}\).</div></aside>
+</section>
+
+<section data-title="La méthode">
+<div>
+<h2>La méthode pour une projection ou une distance</h2>
+<ol><li><b>Le cadre.</b> Nomme \(E\) et le produit scalaire. Prouve que c’en est un, si l’énoncé ne le dit pas.</li><li><b>Le sous-espace.</b> Écris \(F\) comme un \({\mathrm{vect}}\) ou comme un orthogonal. Vérifie qu’il est de dimension finie.</li><li><b>L’outil.</b> Base orthonormale, système, ou vecteur normal : prends le plus court.</li><li><b>Le projeté.</b> Calcule \({p_F(x)}\).</li><li><b>La distance.</b> \({d^2=\|x\|^2-\|p_F(x)\|^2}\), ou \({d^2=\langle x-p_F(x),x\rangle}\).</li><li><b>La conclusion.</b> Dis que le minimum est atteint, et en quel unique vecteur.</li></ol>
+</div>
+<aside><div><b>Le contrôle</b>Vérifie que \({x-p_F(x)}\) est orthogonal à chaque vecteur de la base de \(F\). Puis que \({d^2\ge0}\).</div></aside>
+</section>
+
+</div>
+
+<div data-course-panel="summary">
+<div class="co-bar"><div><h2>La fiche</h2><p>Cache les formules, <span class="co-nowrap">dis-les</span> de tête, puis vérifie.</p></div><button type="button" class="in-button" data-course-hide>Tout cacher</button></div>
+<div class="co-rows">
+<div><div><b>Produit scalaire</b><small>Sur \(E\) réel</small></div><button type="button" class="co-formula" aria-pressed="false"><span>Forme bilinéaire, symétrique, positive, définie</span></button></div>
+<div><div><b>Norme et distance</b><small>Associées au produit scalaire</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\|x\|=\sqrt{\langle x,x\rangle}}\), \({d(x,y)=\|x-y\|}\)</span></button></div>
+<div><div><b>Polarisation</b><small>La norme donne le produit scalaire</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({2\langle x,y\rangle=\|x+y\|^2-\|x\|^2-\|y\|^2}\)</span></button></div>
+<div><div><b>Parallélogramme</b><small>Les deux diagonales</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\|x+y\|^2+\|x-y\|^2}\) \({=2(\|x\|^2+\|y\|^2)}\)</span></button></div>
+<div><div><b>Cauchy-Schwarz</b><small>Égalité : famille liée</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({|\langle x,y\rangle|\le\|x\|\,\|y\|}\)</span></button></div>
+<div><div><b>Inégalité triangulaire</b><small>Égalité : \({x=0}\) ou \({y=\lambda x}\), \({\lambda\ge0}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\|x+y\|\le\|x\|+\|y\|}\)</span></button></div>
+<div><div><b>Pythagore</b><small>Famille orthogonale</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\left\|\sum x_i\right\|^2=\sum\|x_i\|^2}\)</span></button></div>
+<div><div><b>Gram-Schmidt</b><small>Famille libre</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({v_k=u_k-\sum_{i\lt k}\langle u_k,e_i\rangle e_i}\), \({e_k=\dfrac{v_k}{\|v_k\|}}\)</span></button></div>
+<div><div><b>Base orthonormale</b><small>Coordonnées et norme</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({x=\sum\langle x,e_i\rangle e_i}\), \({\|x\|^2=\sum\langle x,e_i\rangle^2}\)</span></button></div>
+<div><div><b>Produit vectoriel</b><small>Dimension 3, espace orienté</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({[u,v,w]=\langle u\wedge v,w\rangle}\)</span></button></div>
+<div><div><b>Supplémentaire orthogonal</b><small>\(F\) de dimension finie</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({E=F\oplus F^\perp}\)</span></button></div>
+<div><div><b>Projeté orthogonal</b><small>\({(e_i)}\) base orthonormale de \(F\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({p_F(x)=\sum\langle x,e_i\rangle e_i}\)</span></button></div>
+<div><div><b>Distance à \(F\)</b><small>Atteinte seulement en \({p_F(x)}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({d(x,F)^2=\|x\|^2-\|p_F(x)\|^2}\)</span></button></div>
+<div><div><b>Hyperplan \({\mathrm{vect}(u)^\perp}\)</b><small>\({u\ne0}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({p(x)=x-\dfrac{\langle x,u\rangle}{\|u\|^2}u}\), \({d=\dfrac{|\langle x,u\rangle|}{\|u\|}}\)</span></button></div>
+<div><div><b>Inégalité de Bessel</b><small>Pour tout \({x\in E}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\|p_F(x)\|\le\|x\|}\)</span></button></div>
+</div>
+<p class="co-traps"><b>Les 3 pièges.</b> Pour « définie » avec une intégrale, il faut citer la continuité de la fonction. Les formules avec les \({\langle x,e_i\rangle}\) demandent une famille orthonormale. Le supplémentaire orthogonal existe à coup sûr si \(F\) est de dimension finie.</p>
+</div>
+
+<div data-course-panel="easy">
+<h2>Exercices faciles</h2><p class="co-muted">Cherche d’abord seul. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>1. Produit scalaire ou pas ?</h3>
+<p>Pour \({x=(x_1,x_2)}\) et \({y=(y_1,y_2)}\) dans \(\mathbb R^2\), on pose :\[\varphi(x,y)=x_1y_1-x_1y_2-x_2y_1+4x_2y_2\]\[\psi(x,y)=x_1y_1+2x_1y_2+2x_2y_1+x_2y_2\]</p>
+<ol><li>Montre que \(\varphi\) est un produit scalaire.</li><li>\(\psi\) <span class="co-nowrap">en est-elle</span> un ?</li><li>Pour \(\varphi\), calcule la norme de \({(1,1)}\). Trouve l’orthogonal de \({\{(1,0)\}}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Écris \({\varphi(x,x)}\) comme une somme de deux carrés. Pour \(\psi\), essaie \({(1,-1)}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({\varphi(x,y)}\) ne change pas si on échange \(x\) et \(y\) : \(\varphi\) est symétrique. À \(y\) fixé, c’est une expression linéaire en \({(x_1,x_2)}\), donc \(\varphi\) est bilinéaire. Puis\[\begin{aligned}\varphi(x,x)&amp;=x_1^2-2x_1x_2+4x_2^2\\&amp;=(x_1-x_2)^2+3x_2^2\ge0\end{aligned}\]Si \({\varphi(x,x)=0}\), alors \({x_2=0}\) et \({x_1=x_2=0}\). \(\varphi\) est un produit scalaire.</li><li>Non. Avec \({x=(1,-1)}\), \({\psi(x,x)=1-4+1=-2\lt0}\) : \(\psi\) n’est pas positive.</li><li>\({\varphi((1,1),(1,1))=1-2+4=3}\). La norme est \(\sqrt3\).<br>\({\varphi((1,0),y)=y_1-y_2}\). L’orthogonal est la droite \({y_1=y_2}\), soit \({\mathrm{vect}((1,1))}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>2. Trois inégalités</h3>
+<ol><li>Soient \({a,b,c\gt0}\) avec \({a+b+c=1}\). Montre que \({\dfrac1a+\dfrac1b+\dfrac1c\ge9}\). Quand y <span class="co-nowrap">a-t-il</span> égalité ?</li><li>Soit \(f\) continue sur \({[0,1]}\), à valeurs réelles. Montre que \({\left(\int_0^1tf(t)\,dt\right)^2\le\dfrac13\int_0^1f(t)^2dt}\). Quand y <span class="co-nowrap">a-t-il</span> égalité ?</li><li>Soit \(f\) continue et strictement positive sur \({[a,b]}\), avec \({a\lt b}\). Montre que \({\int_a^bf\,\int_a^b\dfrac1f\ge(b-a)^2}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Pour la question 1, prends \({x=(\sqrt a,\sqrt b,\sqrt c)}\) et \({y=\left(\frac1{\sqrt a},\frac1{\sqrt b},\frac1{\sqrt c}\right)}\).</p></details>
+<details><summary>Correction</summary><ol><li>Dans \(\mathbb R^3\) avec le produit scalaire canonique, on prend les vecteurs de l’indice. \({\langle x,y\rangle=3}\), \({\|x\|^2=a+b+c=1}\) et \({\|y\|^2=\frac1a+\frac1b+\frac1c}\). Cauchy-Schwarz donne \({9\le\frac1a+\frac1b+\frac1c}\).<br>Égalité si, et seulement si, \({y=\lambda x}\) (car \({x\ne0}\)), soit \({\frac1a=\frac1b=\frac1c=\lambda}\), donc \({a=b=c=\frac13}\).</li><li>Dans \({\mathcal C([0,1],\mathbb R)}\) avec \({\langle f,g\rangle=\int_0^1fg}\), on prend \({g(t)=t}\). \({\|g\|^2=\int_0^1t^2dt=\frac13}\) : c’est Cauchy-Schwarz.<br>Égalité si, et seulement si, \({(f,g)}\) est liée. Comme \({g\ne0}\), cela veut dire \({f(t)=\lambda t}\).</li><li>\({f\gt0}\) est continue, donc \(\sqrt f\) et \({\frac1{\sqrt f}}\) existent et sont continues sur \({[a,b]}\). Leur produit vaut \(1\). Cauchy-Schwarz avec \({\int_a^bfg}\) donne \({\left(\int_a^b1\right)^2\le\int_a^bf\,\int_a^b\frac1f}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>3. Gram-Schmidt sur des polynômes</h3>
+<p>Dans \({\mathbb R_2[X]}\), on prend \({\langle P,Q\rangle=\int_{-1}^1P(t)Q(t)\,dt}\).</p>
+<ol><li>Orthonormalise la base \({(1,X,X^2)}\).</li><li>Donne les coordonnées de \({P=3X^2+2X}\) dans la base obtenue.</li><li>Retrouve \({\|P\|^2}\) avec ces coordonnées, puis par un calcul direct.</li></ol></div>
+<div><details><summary>Indice</summary><p>L’intégrale d’une fonction impaire sur \({[-1,1]}\) est nulle : cela supprime la moitié des calculs.</p></details>
+<details><summary>Correction</summary><ol><li>\({\|1\|^2=2}\), donc \({e_1=\frac1{\sqrt2}}\).<br>\({\langle X,e_1\rangle=0}\) par parité. \({\|X\|^2=\frac23}\), donc \({e_2=\sqrt{\frac32}\,X}\).<br>\({\langle X^2,e_1\rangle=\frac1{\sqrt2}\times\frac23}\) et \({\langle X^2,e_2\rangle=0}\). Donc \({v_3=X^2-\frac13}\). Puis\[\begin{aligned}\|v_3\|^2&amp;=\int_{-1}^1\left(t^4-\tfrac23t^2+\tfrac19\right)dt\\&amp;=\tfrac25-\tfrac49+\tfrac29=\tfrac8{45}\end{aligned}\]Donc \({e_3=\sqrt{\frac{45}8}\left(X^2-\frac13\right)=\frac{\sqrt{10}}4(3X^2-1)}\).</li><li>\({3X^2=1+3v_3}\), donc \({P=1+2X+3v_3}\). Avec \({1=\sqrt2\,e_1}\), \({X=\sqrt{\frac23}\,e_2}\) et \({v_3=\sqrt{\frac8{45}}\,e_3}\), les coordonnées sont :\[\left(\sqrt2,\ 2\sqrt{\tfrac23},\ 3\sqrt{\tfrac8{45}}\right)\]</li><li>La base est orthonormale : \({\|P\|^2=2+\frac83+\frac85=\frac{94}{15}}\).<br>Calcul direct : \(\int_{-1}^1(9t^4+12t^3+4t^2)dt=\frac{18}5+0+\frac83=\frac{94}{15}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>4. Aire, volume, distance dans l’espace</h3>
+<p>\(\mathbb R^3\) a son produit scalaire canonique, et la base canonique est directe. \({u=(2,1,2)}\), \({v=(1,2,-2)}\), \({w=(1,1,1)}\).</p>
+<ol><li>Calcule \({\langle u,v\rangle}\) et \({u\wedge v}\). Donne l’aire du parallélogramme construit sur \(u\) et \(v\).</li><li>Construis une base orthonormale directe avec des vecteurs colinéaires à \(u\), \(v\) et \({u\wedge v}\).</li><li>Calcule \({[u,v,w]}\). La base \({(v,u,w)}\) <span class="co-nowrap">est-elle</span> directe ?</li><li>Soit \(f\) un endomorphisme de déterminant \(-2\). Quel est le volume du parallélépipède construit sur \({f(u)}\), \({f(v)}\), \({f(w)}\) ?</li><li>Calcule la distance entre les droites \({\mathrm{vect}(u)}\) et \({w+\mathrm{vect}(v)}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>\({[u,v,w]=\langle u\wedge v,w\rangle}\). Pour la dernière question, les deux droites ne sont pas parallèles.</p></details>
+<details><summary>Correction</summary><ol><li>\({\langle u,v\rangle=2+2-4=0}\).\[u\wedge v=\begin{pmatrix}-2-4\\2+4\\4-1\end{pmatrix}=\begin{pmatrix}-6\\6\\3\end{pmatrix}\]L’aire est \({\|u\wedge v\|=\sqrt{36+36+9}=9}\).</li><li>\({\|u\|=\|v\|=3}\) et \({u\perp v}\). On pose \({e_1=\frac13(2,1,2)}\), \({e_2=\frac13(1,2,-2)}\) et \({e_3=e_1\wedge e_2=\frac19(u\wedge v)=\frac13(-2,2,1)}\). \({(e_1,e_2)}\) est orthonormale, donc \({(e_1,e_2,e_3)}\) est une base orthonormale directe.</li><li>\({[u,v,w]=-6+6+3=3}\). On échange deux vecteurs : \({[v,u,w]=-3\lt0}\). \({(v,u,w)}\) est une base, mais elle est indirecte.</li><li>\({[f(u),f(v),f(w)]=-2\times3=-6}\). Le volume est \(6\).</li><li>\({(u,v)}\) est libre. La distance est \({\dfrac{|[u,v,w-0]|}{\|u\wedge v\|}=\dfrac39=\dfrac13}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>5. Projeter sur un plan</h3>
+<p>Dans \(\mathbb R^3\) avec le produit scalaire canonique, \(F\) est le plan d’équation \({x-2y+2z=0}\), et \({a=(1,2,3)}\).</p>
+<ol><li>Donne un vecteur normal à \(F\) et \({\dim F^\perp}\).</li><li>Calcule \({p_F(a)}\) avec le vecteur normal.</li><li>Retrouve \({p_F(a)}\) avec un système, à partir de la base \({f_1=(2,1,0)}\), \({f_2=(-2,0,1)}\) de \(F\).</li><li>Écris la matrice de \(p_F\) dans la base canonique.</li></ol></div>
+<div><details><summary>Indice</summary><p>Question 3 : cherche \({p_F(a)=\lambda f_1+\mu f_2}\), avec \({a-p_F(a)}\) orthogonal à \(f_1\) et à \(f_2\).</p></details>
+<details><summary>Correction</summary><ol><li>\({(x,y,z)\in F}\) si, et seulement si, \({(x,y,z)\perp n}\) avec \({n=(1,-2,2)}\). Donc \({F=\mathrm{vect}(n)^\perp}\), \({F^\perp=\mathrm{vect}(n)}\), de dimension \(1\).</li><li>\({\langle a,n\rangle=1-4+6=3}\) et \({\|n\|^2=9}\) :\[p_F(a)=a-\tfrac39n=\left(\tfrac23,\tfrac83,\tfrac73\right)\]</li><li>\({\|f_1\|^2=5}\), \({\|f_2\|^2=5}\), \({\langle f_1,f_2\rangle=-4}\), \({\langle a,f_1\rangle=4}\), \({\langle a,f_2\rangle=1}\). Le système :\[\left\{\begin{aligned}5\lambda-4\mu&amp;=4\\-4\lambda+5\mu&amp;=1\end{aligned}\right.\]Donc \({\lambda=\frac{24}9=\frac83}\) et \({\mu=\frac{21}9=\frac73}\). On retrouve \({\frac83f_1+\frac73f_2=\left(\frac23,\frac83,\frac73\right)}\).</li><li>La base canonique est orthonormale. Avec \(N\) la colonne de \(n\), la matrice est \({I_3-\frac19N\,{}^tN}\) :\[\frac19\begin{pmatrix}8&amp;2&amp;-2\\2&amp;5&amp;4\\-2&amp;4&amp;5\end{pmatrix}\]Contrôle : elle envoie \(N\) sur \(0\).</li></ol></details></div></article>
+
+</div>
+
+<div data-course-panel="advanced">
+<h2>Exercices avancés</h2><p class="co-muted">Les mêmes idées, avec plus d’étapes. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>6. La droite des moindres carrés</h3>
+<p>On a \({n\ge2}\) points de mesure \({(t_i,y_i)}\). Les \(t_i\) ne sont pas tous égaux. On cherche les réels \(a\) et \(b\) qui rendent minimale la somme :\[S(a,b)=\sum_{i=1}^n(y_i-at_i-b)^2\]</p>
+<p>Dans \(\mathbb R^n\) avec le produit scalaire canonique, on note \({T=(t_1,\dots,t_n)}\), \({Y=(y_1,\dots,y_n)}\), \({U=(1,\dots,1)}\) et \({F=\mathrm{vect}(T,U)}\). On note \(\overline t\) et \(\overline y\) les moyennes des \(t_i\) et des \(y_i\).</p>
+<ol><li>Montre que \({(T,U)}\) est libre. Écris \({S(a,b)}\) avec une norme.</li><li>Montre que \(S\) a un minimum, atteint en un seul couple \({(a,b)}\). Écris le système vérifié par ce couple.</li><li>Montre que \({\|T\|^2-n\,\overline t^2\gt0}\) avec Cauchy-Schwarz.</li><li>Montre que \({a=\dfrac{\langle T,Y\rangle-n\,\overline t\,\overline y}{\|T\|^2-n\,\overline t^2}}\) et \({b=\overline y-a\,\overline t}\).</li><li>Calcule \(a\), \(b\) et le minimum pour les points \({(0,1)}\), \({(1,2)}\), \({(2,2)}\), \({(3,4)}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>\({S(a,b)=\|Y-(aT+bU)\|^2}\) : c’est une distance au carré. Et \({\langle T,U\rangle=n\,\overline t}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({U\ne0}\). Si \({(T,U)}\) était liée, on aurait \({T=\lambda U}\), donc tous les \(t_i\) égaux : c’est exclu. Et \({S(a,b)=\|Y-aT-bU\|^2}\).</li><li>Quand \({(a,b)}\) parcourt \(\mathbb R^2\), \({aT+bU}\) parcourt \(F\), de dimension finie. Donc \(S\) a pour minimum \({d(Y,F)^2}\), atteint seulement quand \({aT+bU=p_F(Y)}\). \({(T,U)}\) est une base de \(F\) : un seul couple convient. On écrit \({Y-aT-bU\perp T}\) et \(\perp U\) :\[\left\{\begin{aligned}a\|T\|^2+b\,n\overline t&amp;=\langle T,Y\rangle\\a\,n\overline t+b\,n&amp;=n\overline y\end{aligned}\right.\]</li><li>\({(T,U)}\) est libre, donc Cauchy-Schwarz est stricte : \({\langle T,U\rangle^2\lt\|T\|^2\|U\|^2}\), soit \({n^2\overline t^2\lt n\|T\|^2}\). On divise par \(n\).</li><li>La seconde équation donne \({b=\overline y-a\overline t}\). On remplace dans la première : \({a\left(\|T\|^2-n\overline t^2\right)=\langle T,Y\rangle-n\,\overline t\,\overline y}\). On divise par un réel non nul, d’après la question 3.</li><li>\({\overline t=1{,}5}\), \({\overline y=2{,}25}\), \({\|T\|^2=14}\), \({\langle T,Y\rangle=18}\).\[a=\frac{18-13{,}5}{14-9}=0{,}9\]\[b=2{,}25-1{,}35=0{,}9\]Les écarts \({y_i-at_i-b}\) sont \({0{,}1}\) ; \({0{,}2}\) ; \({-0{,}7}\) ; \({0{,}4}\). Leur somme est nulle, comme prévu (\(\perp U\)). Le minimum est \({0{,}01+0{,}04+0{,}49+0{,}16=0{,}70}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>7. Bessel et une somme de puissances</h3>
+<p>Dans \({\mathcal C_{2\pi}(\mathbb R,\mathbb R)}\), \({\langle f,g\rangle=\frac1{2\pi}\int_0^{2\pi}fg}\). Comme \(fg\) est \(2\pi\)-périodique, on peut aussi intégrer sur \({[-\pi,\pi]}\). Soit \(f\) la fonction \(2\pi\)-périodique telle que \({f(t)=|t|}\) sur \({[-\pi,\pi]}\). On note \({c_0=1}\) et \({c_k(t)=\sqrt2\cos(kt)}\) pour \({k\ge1}\). Soit \({F_n=\mathrm{vect}(c_0,c_1,\dots,c_n)}\).</p>
+<ol><li>Montre que \({(c_0,\dots,c_n)}\) est une base orthonormale de \(F_n\).</li><li>Calcule \({\|f\|^2}\) et \({\langle f,c_0\rangle}\).</li><li>Montre que, pour \({k\ge1}\), \({\langle f,c_k\rangle=\dfrac{\sqrt2}{\pi}\,\dfrac{(-1)^k-1}{k^2}}\).</li><li>Écris le projeté de \(f\) sur \(F_1\), et calcule \({d(f,F_1)^2}\).</li><li>Montre que, pour tout \({p\in\mathbb N}\) : \({\displaystyle\sum_{j=0}^p\frac1{(2j+1)^4}\le\frac{\pi^4}{96}}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>\(f\) est paire : intègre sur \({[0,\pi]}\) et double. À la question 3, fais une intégration par parties. À la question 5, utilise l’inégalité de Bessel sur \({F_{2p+1}}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({\|c_0\|^2=1}\). Pour \({k\ge1}\), \({\langle c_0,c_k\rangle=\frac{\sqrt2}{2\pi}\int_0^{2\pi}\cos kt\,dt=0}\). Pour \({j,k\ge1}\) :\[\begin{aligned}\langle c_j,c_k\rangle=\frac1{2\pi}\int_0^{2\pi}[&amp;\cos(j-k)t\\&amp;+\cos(j+k)t]\,dt\end{aligned}\]C’est \(0\) si \({j\ne k}\), et \(1\) si \({j=k}\). La famille est orthonormale, donc libre. Elle engendre \(F_n\).</li><li>\({\|f\|^2=\frac1\pi\int_0^\pi t^2dt=\frac{\pi^2}3}\) et \({\langle f,c_0\rangle=\frac1\pi\int_0^\pi t\,dt=\frac\pi2}\).</li><li>\({f\,c_k}\) est paire : \({\langle f,c_k\rangle=\frac{\sqrt2}\pi\int_0^\pi t\cos kt\,dt}\). Par parties :\[\begin{aligned}\int_0^\pi t\cos kt\,dt={}&amp;\left[\frac{t\sin kt}k\right]_0^\pi\\&amp;-\int_0^\pi\frac{\sin kt}k\,dt\end{aligned}\]Le crochet est nul. Il reste \({\left[\frac{\cos kt}{k^2}\right]_0^\pi=\frac{(-1)^k-1}{k^2}}\).</li><li>\({\langle f,c_1\rangle=-\frac{2\sqrt2}\pi}\). Donc\[p_{F_1}(f)(t)=\frac\pi2-\frac4\pi\cos t\]\[d(f,F_1)^2=\frac{\pi^2}3-\frac{\pi^2}4-\frac8{\pi^2}=\frac{\pi^2}{12}-\frac8{\pi^2}\]C’est environ \({0{,}012}\) : l’approximation est très bonne.</li><li>Pour \({k\ge1}\) pair, \({\langle f,c_k\rangle=0}\). Pour \(k\) impair, \({\langle f,c_k\rangle^2=\frac8{\pi^2k^4}}\). L’inégalité de Bessel sur \({F_{2p+1}}\) donne :\[\frac{\pi^2}4+\frac8{\pi^2}\sum_{j=0}^p\frac1{(2j+1)^4}\le\frac{\pi^2}3\]Donc \({\displaystyle\sum_{j=0}^p\frac1{(2j+1)^4}\le\frac{\pi^2}{12}\times\frac{\pi^2}8=\frac{\pi^4}{96}}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>8. Reconnaître un projecteur orthogonal</h3>
+<p>\(E\) est un espace euclidien non nul, et \(p\) un projecteur de \(E\) : \({p\circ p=p}\). On dit que \(p\) est orthogonal si \({\mathrm{Im}\,p\perp\mathrm{Ker}\,p}\).</p>
+<ol><li>Montre que si \(p\) est orthogonal, alors \({\|p(x)\|\le\|x\|}\) pour tout \({x\in E}\).</li><li>Réciproquement, on suppose \({\|p(x)\|\le\|x\|}\) pour tout \({x\in E}\). Soient \({y\in\mathrm{Im}\,p}\) et \({z\in\mathrm{Ker}\,p}\). En étudiant \({p(y+sz)}\) pour \(s\) réel, montre que \({\langle y,z\rangle=0}\).</li><li>Montre que \(p\) est orthogonal si, et seulement si, \({\langle p(x),y\rangle=\langle x,p(y)\rangle}\) pour tous \({x,y\in E}\).</li><li>Soit \(A\) la matrice de \(p\) dans une base orthonormale. Déduis-en que \(p\) est orthogonal si, et seulement si, \({{}^tA=A}\).</li><li>Dans \(\mathbb R^3\) canonique, soit \(A=\dfrac13\begin{pmatrix}2&amp;1&amp;-1\\1&amp;2&amp;1\\-1&amp;1&amp;2\end{pmatrix}\). Montre que c’est la matrice d’un projecteur orthogonal. Sur quel sous-espace \(F\) ? Calcule la distance de \({(1,0,0)}\) à \(F\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Question 2 : \({p(y+sz)=y}\). Développe \({\|y+sz\|^2-\|y\|^2\ge0}\), et regarde \(s\) proche de \(0\). Question 3 : écris \({x=p(x)+(x-p(x))}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({x=p(x)+(x-p(x))}\), avec \({p(x)\in\mathrm{Im}\,p}\) et \({x-p(x)\in\mathrm{Ker}\,p}\). Ces vecteurs sont orthogonaux. Par Pythagore, \({\|x\|^2=\|p(x)\|^2+\|x-p(x)\|^2\ge\|p(x)\|^2}\).</li><li>\({p(y)=y}\) et \({p(z)=0}\), donc \({p(y+sz)=y}\). L’hypothèse donne \({\|y\|^2\le\|y+sz\|^2}\), soit :\[\forall s\in\mathbb R,\ 2s\langle y,z\rangle+s^2\|z\|^2\ge0\]Pour \({s\gt0}\), on divise par \(s\) : \({2\langle y,z\rangle+s\|z\|^2\ge0}\). Quand \({s\to0^+}\), \({\langle y,z\rangle\ge0}\). Pour \({s\lt0}\), l’inégalité change de sens, et \({s\to0^-}\) donne \({\langle y,z\rangle\le0}\). Donc \({\langle y,z\rangle=0}\), et \(p\) est orthogonal.</li><li>Si \(p\) est orthogonal, \({p(x)\perp y-p(y)}\) et \({x-p(x)\perp p(y)}\). Donc \({\langle p(x),y\rangle=\langle p(x),p(y)\rangle=\langle x,p(y)\rangle}\).<br>Réciproquement, soient \({y\in\mathrm{Im}\,p}\) et \({z\in\mathrm{Ker}\,p}\). Alors \({\langle y,z\rangle=\langle p(y),z\rangle=\langle y,p(z)\rangle=0}\).</li><li>Avec les colonnes \(X\) et \(Y\), dans une base orthonormale : \({\langle p(x),y\rangle={}^t(AX)\,Y={}^tX\,{}^tA\,Y}\) et \({\langle x,p(y)\rangle={}^tX\,A\,Y}\). Si \({{}^tA=A}\), ces nombres sont égaux. Réciproquement, s’ils sont égaux pour tous \(X\) et \(Y\), on prend \(X\) et \(Y\) dans la base canonique : tous les coefficients de \({}^tA\) et de \(A\) sont égaux. On conclut avec la question 3.</li><li>Le calcul donne \({A^2=A}\), et \({{}^tA=A}\). La base canonique est orthonormale : \(p\) est un projecteur orthogonal.<br>\({AX=0}\) donne \({X\in\mathrm{vect}(n)}\) avec \({n=(1,-1,1)}\). Donc \({F=\mathrm{Im}\,p=(\mathrm{Ker}\,p)^\perp}\) est le plan \({x-y+z=0}\).<br>La distance est \({\dfrac{|\langle(1,0,0),n\rangle|}{\|n\|}=\dfrac1{\sqrt3}}\).</li></ol></details></div></article>
+
+</div>

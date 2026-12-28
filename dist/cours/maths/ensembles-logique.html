@@ -1,0 +1,346 @@
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<!-- Vocabulaire ensembliste et éléments de logique. PCSI, programme officiel de mathématiques, partie 2.1.
+     Texte, formules en LaTeX entre \( \) ou \[ \], figures en SVG. Le reste est fait par /course.js. -->
+<div data-course-panel="course">
+<p data-course-lead>Toutes les maths de prépa s’écrivent avec les mots de ce chapitre. Tu vas apprendre à dire une chose exacte, à dire son contraire, et à la démontrer proprement.</p>
+
+<section data-title="1. Et, ou, non">
+<div>
+<h2>1. Proposition, et, ou, négation</h2>
+<p>Une <b>proposition</b> est une phrase mathématique qui est soit vraie, soit fausse. Par exemple, « 7 est pair » est une proposition fausse.</p>
+<p>À partir de deux propositions \(P\) et \(Q\), on en fabrique d’autres :</p>
+<ul><li>« \(P\) <b>et</b> \(Q\) » est vraie quand les deux sont vraies ;</li><li>« \(P\) <b>ou</b> \(Q\) » est vraie quand au moins une des deux est vraie ;</li><li>« <b>non</b> \(P\) », la <b>négation</b> de \(P\), est vraie quand \(P\) est fausse.</li></ul>
+<p>Pour nier un « et » ou un « ou », tu nies chaque morceau et tu échanges les deux mots :</p>
+<div class="co-key">\[\text{non}(P\text{ et }Q)\iff(\text{non }P)\text{ ou }(\text{non }Q)\]\[\text{non}(P\text{ ou }Q)\iff(\text{non }P)\text{ et }(\text{non }Q)\]</div>
+<p><b>Exemple.</b> Soit \(x\) un réel. La négation de « \({x\ge 1}\) et \({x\le 3}\) » est « \({x\lt 1}\) ou \({x\gt 3}\) ».</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Le « ou » des maths n’exclut pas les deux à la fois. « 6 est pair ou multiple de 3 » est vraie.</div><div><b class="is-trap">Piège</b>La négation de \({x\ge1}\) est \({x\lt1}\), et pas \({x\le1}\).</div></aside>
+</section>
+
+<section data-title="2. L’implication">
+<div>
+<h2>2. Implication et équivalence</h2>
+<p>« \({P\Rightarrow Q}\) » se lit « si \(P\), alors \(Q\) ». Elle est fausse dans un seul cas : \(P\) est vraie et \(Q\) est fausse.</p>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th>\(P\)</th><th>\(Q\)</th><th>\(P\) et \(Q\)</th><th>\(P\) ou \(Q\)</th><th>\(P\Rightarrow Q\)</th></tr></thead><tbody>
+<tr><td>V</td><td>V</td><td>V</td><td>V</td><td>V</td></tr>
+<tr><td>V</td><td>F</td><td>F</td><td>V</td><td><b>F</b></td></tr>
+<tr><td>F</td><td>V</td><td>F</td><td>V</td><td>V</td></tr>
+<tr><td>F</td><td>F</td><td>F</td><td>F</td><td>V</td></tr>
+</tbody></table></div>
+<h3>Quatre phrases à ne pas mélanger</h3>
+<p>Prenons un entier \(n\) et la proposition « si \(n\) est multiple de 4, alors \(n\) est pair ».</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Nom</th><th>Forme</th><th>Sur l’exemple</th></tr></thead><tbody>
+<tr><td><b>Directe</b></td><td>\(P\Rightarrow Q\)</td><td>Vraie pour tout \(n\).</td></tr>
+<tr><td><b>Réciproque</b></td><td>\(Q\Rightarrow P\)</td><td>« Si \(n\) est pair, alors \(n\) est multiple de 4. » Fausse pour \({n=6}\).</td></tr>
+<tr><td><b>Contraposée</b></td><td>\((\text{non }Q)\Rightarrow(\text{non }P)\)</td><td>« Si \(n\) est impair, alors \(n\) n’est pas multiple de 4. » Vraie pour tout \(n\).</td></tr>
+<tr><td><b>Négation</b></td><td>\(P\text{ et }(\text{non }Q)\)</td><td>« \(n\) est multiple de 4 et \(n\) est impair. » Fausse pour tout \(n\).</td></tr>
+</tbody></table></div>
+<p>Une implication et sa contraposée sont toujours vraies en même temps. La réciproque, elle, est une autre question.</p>
+<div class="co-key">\[(P\Rightarrow Q)\iff\bigl((\text{non }Q)\Rightarrow(\text{non }P)\bigr)\]\[\text{non}(P\Rightarrow Q)\iff\bigl(P\text{ et }(\text{non }Q)\bigr)\]</div>
+<h3>Condition nécessaire, condition suffisante</h3>
+<p>Quand \({P\Rightarrow Q}\) est vraie :</p>
+<ul><li>\(P\) est une condition <b>suffisante</b> pour \(Q\) : <span class="co-nowrap">as-tu</span> \(P\) ? Alors tu as \(Q\).</li><li>\(Q\) est une condition <b>nécessaire</b> pour \(P\) : sans \(Q\), pas de \(P\).</li></ul>
+<div class="co-fig"><svg viewBox="0 0 420 220" style="max-width:420px" role="img" aria-label="L’ensemble des multiples de 4 est à l’intérieur de l’ensemble des nombres pairs. 6 et 10 sont pairs sans être multiples de 4, 7 est dehors"><ellipse class="w" cx="210" cy="112" rx="180" ry="88"/><ellipse cx="150" cy="122" rx="92" ry="54" style="fill:var(--tone-bg);stroke:var(--tone);stroke-width:2.5"/><text class="sm" x="150" y="98" text-anchor="middle" style="fill:var(--tone)">P : multiples de 4</text><text class="sm" x="262" y="56" text-anchor="middle">Q : pairs</text><circle cx="108" cy="124" r="4" fill="#121E35"/><text class="sm" x="117" y="129">4</text><circle cx="152" cy="146" r="4" fill="#121E35"/><text class="sm" x="161" y="151">8</text><circle cx="186" cy="126" r="4" fill="#121E35"/><text class="sm" x="195" y="131">12</text><circle cx="292" cy="96" r="4" fill="#121E35"/><text class="sm" x="301" y="101">6</text><circle cx="316" cy="136" r="4" fill="#121E35"/><text class="sm" x="325" y="141">10</text><circle cx="376" cy="204" r="4" fill="#121E35"/><text class="sm" x="385" y="209">7</text></svg></div>
+<p>Sur la figure, être multiple de 4 suffit pour être pair. Être pair est nécessaire pour être multiple de 4, mais ne suffit pas : regarde 6 et 10.</p>
+<h3>Équivalence</h3>
+<p>« \({P\Leftrightarrow Q}\) » veut dire « \({P\Rightarrow Q}\) et \({Q\Rightarrow P}\) ». On dit « \(P\) si, et seulement si, \(Q\) », ou « \(Q\) est une condition nécessaire et suffisante pour \(P\) ». Pour la démontrer, on montre le plus souvent les deux sens, l’un après l’autre.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>La négation d’une implication n’est pas une implication. C’est un « et ».</div><div><b>À retenir</b>Si \(P\) est fausse, \({P\Rightarrow Q}\) est vraie. Pour la démontrer, tu supposes donc \(P\) vraie et tu cherches \(Q\).</div><div><b class="is-trap">Piège</b>\(\Rightarrow\) ne veut pas dire « donc ». « \(P\), donc \(Q\) » affirme aussi que \(P\) est vraie.</div></aside>
+</section>
+
+<section data-title="3. Quantificateurs">
+<div>
+<h2>3. Les quantificateurs</h2>
+<p>Soit \(P(x)\) une phrase qui dépend d’un élément \(x\) d’un ensemble \(E\).</p>
+<ul><li>\({\forall x\in E,\ P(x)}\) : « <b>pour tout</b> \(x\) de \(E\), \(P(x)\) est vraie ». C’est le quantificateur universel.</li><li>\({\exists x\in E,\ P(x)}\) : « <b>il existe</b> au moins un \(x\) de \(E\) tel que \(P(x)\) est vraie ». C’est le quantificateur existentiel.</li></ul>
+<h3>La négation</h3>
+<p>On échange \(\forall\) et \(\exists\), on garde les ensembles, et on nie la fin :</p>
+<div class="co-key">\[\text{non}(\forall x\in E,\ P(x))\iff\exists x\in E,\ \text{non }P(x)\]\[\text{non}(\exists x\in E,\ P(x))\iff\forall x\in E,\ \text{non }P(x)\]</div>
+<p>Donc un seul <b>contre-exemple</b> suffit pour prouver qu’une proposition universelle est fausse. « Pour tout réel \(x\), \({x^2\ge x}\) » est fausse : prends \({x=\frac12}\), car \({\frac14\lt\frac12}\).</p>
+<p><b>Exemple avec deux quantificateurs.</b> Une fonction \({f:\mathbb R\to\mathbb R}\) est majorée si :</p>
+\[\exists M\in\mathbb R,\ \forall x\in\mathbb R,\ f(x)\le M\]
+<p>Elle n’est pas majorée si :</p>
+\[\forall M\in\mathbb R,\ \exists x\in\mathbb R,\ f(x)\gt M\]
+<h3>L’ordre compte</h3>
+<ul><li>\({\forall x\in\mathbb R,\ \exists y\in\mathbb R,\ y\gt x}\) est <b>vraie</b> : pour chaque \(x\), je prends \({y=x+1}\).</li><li>\({\exists y\in\mathbb R,\ \forall x\in\mathbb R,\ y\gt x}\) est <b>fausse</b> : un même \(y\) devrait battre tous les réels, y compris lui-même.</li></ul>
+<p>Après « \({\forall x,\ \exists y}\) », \(y\) peut dépendre de \(x\). Après « \({\exists y,\ \forall x}\) », le même \(y\) sert pour tous les \(x\). Deux quantificateurs identiques qui se suivent peuvent s’échanger.</p>
+<h3>Le « pour tout » caché</h3>
+<p>« Si un réel \(x\) vérifie \({x\gt2}\), alors \({x^2\gt4}\) » cache un « pour tout ». La phrase complète est :</p>
+\[\forall x\in\mathbb R,\ (x\gt2\Rightarrow x^2\gt4)\]
+<p>Sa négation est donc : \({\exists x\in\mathbb R,\ (x\gt2\text{ et }x^2\le4)}\).</p>
+<h3>Bien rédiger</h3>
+<p>Une ligne est écrite soit en français, soit en symboles. Les symboles \(\forall\), \(\exists\), \(\Rightarrow\) ne sont <b>pas des abréviations</b>.</p>
+<ul><li><b>Interdit :</b> « \(f\) est positive \(\forall\,x\) », « \(\exists\) une solution », « \({x=2}\) \(\Rightarrow\) on a fini ».</li><li><b>Correct :</b> « pour tout réel \(x\), \({f(x)\ge0}\) », « il existe une solution », « \({x=2}\), donc on a fini ».</li></ul>
+</div>
+<aside><div><b>À retenir</b>Pour montrer « \({\forall x\in E}\) », commence par « Soit \({x\in E}\) ». Pour montrer « \({\exists x\in E}\) », donne un \(x\) et vérifie qu’il convient.</div><div><b class="is-trap">Piège</b>La négation de « pour tout \({x\gt0}\) » commence par « il existe \({x\gt0}\) ». On ne nie jamais la condition \({x\gt0}\).</div></aside>
+</section>
+
+<section data-title="4. Raisonner">
+<div>
+<h2>4. Quatre façons de raisonner</h2>
+<h3>Par disjonction des cas</h3>
+<p>On découpe la situation en cas qui couvrent tout, puis on traite chaque cas.</p>
+<p><b>Exemple.</b> Le carré d’un entier naturel \(n\) s’écrit \(4q\) ou \({4q+1}\), avec \(q\) entier.</p>
+<ul><li>Si \({n=2k}\), alors \({n^2=4k^2}\).</li><li>Si \({n=2k+1}\), alors \({n^2=4(k^2+k)+1}\).</li></ul>
+<h3>Par contraposition</h3>
+<p>Pour montrer \({P\Rightarrow Q}\), on montre \({(\text{non }Q)\Rightarrow(\text{non }P)}\).</p>
+<p><b>Exemple.</b> Soit \(n\) un entier naturel. Si \(n^2\) est pair, alors \(n\) est pair. En effet, si \(n\) est impair, le calcul du dessus montre que \(n^2\) est impair.</p>
+<h3>Par l’absurde</h3>
+<p>Pour montrer \(P\), on suppose que \(P\) est fausse et on arrive à une contradiction.</p>
+<p><b>Exemple.</b> \(\sqrt2\) n’est pas un rationnel. Supposons \({\sqrt2=\dfrac pq}\), avec \(p\) et \(q\) entiers naturels non nuls, et la fraction irréductible.</p>
+<ol><li>\({p^2=2q^2}\), donc \(p^2\) est pair, donc \(p\) est pair : \({p=2r}\).</li><li>Alors \({4r^2=2q^2}\), donc \({q^2=2r^2}\), donc \(q\) est pair aussi.</li><li>On peut simplifier la fraction par 2. C’est absurde : elle est irréductible.</li></ol>
+<h3>Par analyse-synthèse</h3>
+<p>C’est la méthode pour trouver <b>tous</b> les objets qui vérifient une condition.</p>
+<ul><li><b>Analyse :</b> on suppose qu’un objet convient et on cherche à quoi il ressemble. On obtient des conditions <b>nécessaires</b>.</li><li><b>Synthèse :</b> on teste les candidats. On voit si ces conditions sont <b>suffisantes</b>.</li></ul>
+<p><b>Exemple.</b> Résous \({\sqrt{x+2}=x}\), pour \({x\ge-2}\).</p>
+<ul><li><b>Analyse.</b> Si \(x\) est solution, alors \({x+2=x^2}\), donc \({(x-2)(x+1)=0}\). Donc \({x=2}\) ou \({x=-1}\).</li><li><b>Synthèse.</b> \({\sqrt{4}=2}\) : 2 convient. \({\sqrt{1}=1\ne-1}\) : \(-1\) ne convient pas.</li></ul>
+<p>La seule solution est 2.</p>
+<details><summary>Le grand classique : partie paire et partie impaire</summary><p>Toute fonction \({f:\mathbb R\to\mathbb R}\) s’écrit d’une seule façon \({f=g+h}\), avec \(g\) paire et \(h\) impaire.</p><p><b>Analyse.</b> Supposons que \(g\) et \(h\) conviennent. Pour tout réel \(x\), \({f(x)=g(x)+h(x)}\) et \({f(-x)=g(x)-h(x)}\). On ajoute, puis on soustrait :\[g(x)=\frac{f(x)+f(-x)}2\]\[h(x)=\frac{f(x)-f(-x)}2\]Il y a donc au plus un couple \((g,h)\) : c’est l’<b>unicité</b>.</p><p><b>Synthèse.</b> Avec ces formules, \({g(-x)=g(x)}\), \({h(-x)=-h(x)}\) et \({g(x)+h(x)=f(x)}\). Le couple convient : c’est l’<b>existence</b>.</p></details>
+</div>
+<aside><div><b class="is-trap">Piège</b>Sans la synthèse, tu gardes la fausse solution \(-1\). Élever au carré donne une implication, pas une équivalence.</div><div><b>Contraposée ou absurde ?</b>Par contraposée, tu supposes seulement non \(Q\). Par l’absurde, pour montrer \({P\Rightarrow Q}\), tu supposes \(P\) et non \(Q\) ensemble.</div></aside>
+</section>
+
+<section data-title="5. Récurrences">
+<div>
+<h2>5. L’ensemble \(\mathbb N\) et les récurrences</h2>
+<p>\({\mathbb N=\{0,1,2,\dots\}}\) est l’ensemble des entiers naturels. On admet sa propriété principale :</p>
+<div class="co-key"><div>Toute partie <b>non vide</b> de \(\mathbb N\) admet un plus petit élément.</div></div>
+<p>C’est elle qui fait marcher la récurrence. Soit \(P(n)\) une phrase qui dépend d’un entier \(n\), et \({n_0\in\mathbb N}\).</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Récurrence</th><th>Initialisation</th><th>Hérédité, pour tout \(n\ge n_0\)</th></tr></thead><tbody>
+<tr><td><b>Simple</b></td><td>\(P(n_0)\)</td><td>Si \(P(n)\), alors \(P(n+1)\).</td></tr>
+<tr><td><b>Double</b></td><td>\(P(n_0)\) et \(P(n_0+1)\)</td><td>Si \(P(n)\) et \(P(n+1)\), alors \(P(n+2)\).</td></tr>
+<tr><td><b>Forte</b></td><td>\(P(n_0)\)</td><td>Si \(P(n_0)\), \(P(n_0+1)\), …, \(P(n)\), alors \(P(n+1)\).</td></tr>
+</tbody></table></div>
+<p>Dans les trois cas, la conclusion est : pour tout entier \({n\ge n_0}\), \(P(n)\) est vraie.</p>
+<details><summary>Voir la démonstration (récurrence simple)</summary><p>Supposons que \(P(n)\) soit fausse pour au moins un \({n\ge n_0}\). L’ensemble \(A\) des entiers \({n\ge n_0}\) tels que \(P(n)\) est fausse est une partie non vide de \(\mathbb N\). Il a un plus petit élément \(m\).</p><p>\(P(n_0)\) est vraie, donc \({m\ne n_0}\), donc \({m-1\ge n_0}\). Comme \({m-1\notin A}\), \(P(m-1)\) est vraie. Par hérédité, \(P(m)\) est vraie. C’est absurde, car \({m\in A}\).</p><p>La récurrence double est une récurrence simple appliquée à « \(P(n)\) et \(P(n+1)\) ». La récurrence forte est une récurrence simple appliquée à « \(P(n_0)\) et … et \(P(n)\) ».</p></details>
+<p><b>Simple.</b> Montrons que \({2^n\ge n+1}\) pour tout \({n\in\mathbb N}\).</p>
+<ul><li>Pour \({n=0}\) : \({1\ge1}\).</li><li>Soit \({n\in\mathbb N}\) tel que \({2^n\ge n+1}\). Alors \({2^{n+1}\ge2n+2\ge n+2}\).</li></ul>
+<p><b>Double.</b> Soit \({u_0=2}\), \({u_1=5}\) et \({u_{n+2}=5u_{n+1}-6u_n}\). Montrons que \({u_n=2^n+3^n}\).</p>
+<ul><li>\({2^0+3^0=2}\) et \({2^1+3^1=5}\).</li><li>Si la formule est vraie aux rangs \(n\) et \({n+1}\), alors \({u_{n+2}=(10-6)\,2^n+(15-6)\,3^n}\), donc \({u_{n+2}=2^{n+2}+3^{n+2}}\).</li></ul>
+<p><b>Forte.</b> Montrons que tout entier \({n\ge2}\) a un diviseur premier.</p>
+<ul><li>2 est premier et se divise lui-même.</li><li>Soit \({n\ge2}\) tel que la propriété soit vraie de 2 jusqu’à \(n\). Si \({n+1}\) est premier, c’est fini. Sinon, \({n+1=ab}\) avec \({2\le a\le n}\). L’entier \(a\) a un diviseur premier, qui divise aussi \({n+1}\).</li></ul>
+</div>
+<aside><div><b class="is-trap">Piège</b>Sans initialisation, tout s’écroule. « 3 divise \({4^n+1}\) » est héréditaire, mais fausse pour tout \(n\).</div><div><b class="is-trap">Piège</b>N’écris pas « supposons que pour tout \(n\), \(P(n)\) ». C’est ce que tu veux montrer. Écris « soit \({n\ge n_0}\) tel que \(P(n)\) ».</div></aside>
+</section>
+
+<section data-title="6. Ensembles et parties">
+<div>
+<h2>6. Ensembles, éléments, parties</h2>
+<p>Un <b>ensemble</b> est une collection d’objets, ses <b>éléments</b>. On écrit \({x\in E}\) (« \(x\) appartient à \(E\) ») ou \({x\notin E}\). L’ensemble <b>vide</b>, noté \(\varnothing\), n’a aucun élément.</p>
+<p>On décrit un ensemble de deux façons :</p>
+<ul><li>en donnant la liste : \({\{1,2,5\}}\). L’ordre et les répétitions ne comptent pas ;</li><li>avec une propriété : \({\{x\in\mathbb R\mid x^2\le4\}=[-2,2]}\).</li></ul>
+<h3>Inclusion et égalité</h3>
+<p>\(A\) est une <b>partie</b> (ou un sous-ensemble) de \(E\), noté \({A\subset E}\), si tout élément de \(A\) est dans \(E\) :</p>
+<div class="co-key">\[A\subset E\iff\forall x\in A,\ x\in E\]\[A=B\iff(A\subset B\ \text{ et }\ B\subset A)\]</div>
+<p>La seconde ligne est la <b>double inclusion</b>. C’est la façon normale de montrer que deux ensembles sont égaux.</p>
+<h3>L’ensemble des parties</h3>
+<p>Les parties de \(E\) forment un ensemble, noté \(\mathcal P(E)\). Donc \({A\in\mathcal P(E)}\) veut dire \({A\subset E}\). On a toujours \({\varnothing\in\mathcal P(E)}\) et \({E\in\mathcal P(E)}\).</p>
+<p><b>Exemple.</b> Pour \({E=\{1,2\}}\) :</p>
+\[\mathcal P(E)=\bigl\{\varnothing,\{1\},\{2\},\{1,2\}\bigr\}\]
+</div>
+<aside><div><b class="is-trap">Piège</b>\(\in\) relie un élément à un ensemble, \(\subset\) relie deux ensembles. Avec \({E=\{1,2\}}\) : \({1\in E}\), \({\{1\}\subset E}\) et \({\{1\}\in\mathcal P(E)}\).</div></aside>
+</section>
+
+<section data-title="7. Opérations">
+<div>
+<h2>7. Opérations sur les parties</h2>
+<p>Soit \(A\) et \(B\) deux parties d’un ensemble \(E\).</p>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 436" role="img" aria-label="Réunion, intersection, différence et complémentaire : la zone colorée est le résultat"><path style="fill:var(--tone);fill-opacity:.3" d="M150.0 48.0A54 54 0 1 0 150.0 132.0A54 54 0 1 0 150.0 48.0Z"/><rect class="w" x="16" y="8" width="268" height="164" rx="4"/><circle class="w" cx="116" cy="90" r="54"/><circle class="w" cx="184" cy="90" r="54"/><text class="it" x="88" y="98" font-size="20" text-anchor="middle">A</text><text class="it" x="212" y="98" font-size="20" text-anchor="middle">B</text><text class="it" x="256" y="38" font-size="20" text-anchor="middle">E</text><text class="it" x="150" y="206" font-size="20" text-anchor="middle">A <tspan font-style="normal" font-family="KaTeX_Main">∪</tspan> B</text><path style="fill:var(--tone);fill-opacity:.3" d="M450.0 48.0A54 54 0 0 1 450.0 132.0A54 54 0 0 1 450.0 48.0Z"/><rect class="w" x="316" y="8" width="268" height="164" rx="4"/><circle class="w" cx="416" cy="90" r="54"/><circle class="w" cx="484" cy="90" r="54"/><text class="it" x="388" y="98" font-size="20" text-anchor="middle">A</text><text class="it" x="512" y="98" font-size="20" text-anchor="middle">B</text><text class="it" x="556" y="38" font-size="20" text-anchor="middle">E</text><text class="it" x="450" y="206" font-size="20" text-anchor="middle">A <tspan font-style="normal" font-family="KaTeX_Main">∩</tspan> B</text><path style="fill:var(--tone);fill-opacity:.3" d="M150.0 266.0A54 54 0 1 0 150.0 350.0A54 54 0 0 1 150.0 266.0Z"/><rect class="w" x="16" y="226" width="268" height="164" rx="4"/><circle class="w" cx="116" cy="308" r="54"/><circle class="w" cx="184" cy="308" r="54"/><text class="it" x="88" y="316" font-size="20" text-anchor="middle">A</text><text class="it" x="212" y="316" font-size="20" text-anchor="middle">B</text><text class="it" x="256" y="256" font-size="20" text-anchor="middle">E</text><text class="it" x="150" y="424" font-size="20" text-anchor="middle">A <tspan font-style="normal" font-family="KaTeX_Main">∖</tspan> B</text><path style="fill:var(--tone);fill-opacity:.3" fill-rule="evenodd" d="M316 226H584V390H316ZM396 308A54 54 0 1 0 504 308A54 54 0 1 0 396 308Z"/><rect class="w" x="316" y="226" width="268" height="164" rx="4"/><circle class="w" cx="450" cy="308" r="54"/><text class="it" x="450" y="316" font-size="20" text-anchor="middle">A</text><text class="it" x="556" y="256" font-size="20" text-anchor="middle">E</text><text class="it" x="450" y="424" font-size="20" text-anchor="middle">A</text><path class="w" d="M441 402H459" style="stroke-width:1.6"/></svg></div>
+<ul><li><b>Réunion :</b> \({A\cup B=\{x\in E\mid x\in A\text{ ou }x\in B\}}\).</li><li><b>Intersection :</b> \({A\cap B=\{x\in E\mid x\in A\text{ et }x\in B\}}\).</li><li><b>Différence :</b> \({A\setminus B=\{x\in A\mid x\notin B\}}\).</li><li><b>Complémentaire</b> de \(A\) dans \(E\) : \({E\setminus A}\), noté aussi \(\overline A\), \(C_E^A\) ou \(A^c\).</li></ul>
+<p>Ces opérations traduisent « ou », « et », « non ». Les règles de calcul viennent donc de la logique. Pour toutes parties \(A\), \(B\), \(C\) de \(E\) :</p>
+<div class="co-key">\[\overline{A\cup B}=\overline A\cap\overline B\qquad\overline{A\cap B}=\overline A\cup\overline B\]\[A\cap(B\cup C)=(A\cap B)\cup(A\cap C)\]\[A\cup(B\cap C)=(A\cup B)\cap(A\cup C)\]</div>
+<p><b>Exemple.</b> Dans \({E=\{1,2,3,4,5,6\}}\), soit \({A=\{1,2,3\}}\) et \({B=\{3,4\}}\). Alors \({A\cup B=\{1,2,3,4\}}\), \({A\cap B=\{3\}}\), \({A\setminus B=\{1,2\}}\) et \({\overline A=\{4,5,6\}}\).</p>
+<h3>Recouvrement disjoint, partition</h3>
+<p>\(A\) et \(B\) sont <b>disjointes</b> si \({A\cap B=\varnothing}\). Des parties \({A_1,\dots,A_n}\) de \(E\) forment un <b>recouvrement disjoint</b> de \(E\) si :</p>
+<ul><li>leur réunion est \(E\) ;</li><li>elles sont disjointes deux à deux : si \({i\ne j}\), alors \({A_i\cap A_j=\varnothing}\).</li></ul>
+<p>C’est une <b>partition</b> de \(E\) si, en plus, aucune n’est vide. Autrement dit, chaque élément de \(E\) est dans une part et une seule.</p>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 250" role="img" aria-label="À gauche, un ensemble E découpé en quatre parts. À droite, les six couples du produit de a, b, c par 1, 2 ; le couple (b, 2) est entouré"><rect x="16" y="20" width="110" height="96" style="fill:var(--tone);fill-opacity:.10"/><rect x="126" y="20" width="144" height="60" style="fill:var(--tone);fill-opacity:.30"/><rect x="16" y="116" width="110" height="84" style="fill:var(--tone);fill-opacity:.30"/><rect x="126" y="80" width="144" height="120" style="fill:var(--tone);fill-opacity:.10"/><path class="v" d="M126 20V200M16 116H126M126 80H270"/><rect class="w" x="16" y="20" width="254" height="180" rx="4"/><text class="it" x="71.0" y="74.0" font-size="20" text-anchor="middle">A<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan></text><text class="it" x="198.0" y="56.0" font-size="20" text-anchor="middle">A<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">2</tspan></text><text class="it" x="71.0" y="164.0" font-size="20" text-anchor="middle">A<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">3</tspan></text><text class="it" x="198.0" y="146.0" font-size="20" text-anchor="middle">A<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">4</tspan></text><text class="it" x="143" y="236" font-size="20" text-anchor="middle">E</text><path class="ax" d="M360 166H590M360 166V20"/><text class="it" x="410" y="194" font-size="20" text-anchor="middle">a</text><path class="dash" d="M410 166V56"/><circle cx="410" cy="122" r="6" fill="var(--tone)"/><circle cx="410" cy="62" r="6" fill="var(--tone)"/><text class="it" x="480" y="194" font-size="20" text-anchor="middle">b</text><path class="dash" d="M480 166V56"/><circle cx="480" cy="122" r="6" fill="var(--tone)"/><circle cx="480" cy="62" r="6" fill="var(--tone)"/><text class="it" x="550" y="194" font-size="20" text-anchor="middle">c</text><path class="dash" d="M550 166V56"/><circle cx="550" cy="122" r="6" fill="var(--tone)"/><circle cx="550" cy="62" r="6" fill="var(--tone)"/><text class="sm" x="342" y="129" text-anchor="middle">1</text><path class="dash" d="M360 122H560"/><text class="sm" x="342" y="69" text-anchor="middle">2</text><path class="dash" d="M360 62H560"/><text class="it" x="475" y="236" font-size="20" text-anchor="middle">E <tspan font-style="normal" font-family="KaTeX_Main">×</tspan> F</text><circle cx="480" cy="62" r="10" style="fill:none;stroke:#B8620E;stroke-width:2.5"/><text class="it" x="480" y="42" font-size="20" text-anchor="middle" style="fill:#B8620E">(b, <tspan font-style="normal" font-family="KaTeX_Main">2</tspan>)</text></svg></div>
+<p><b>Exemple.</b> Les entiers pairs et les entiers impairs forment une partition de \(\mathbb N\).</p>
+<h3>Produit cartésien</h3>
+<p>\({E\times F}\) est l’ensemble des <b>couples</b> \((x,y)\) avec \({x\in E}\) et \({y\in F}\). Deux couples sont égaux si leurs termes sont égaux un à un, dans l’ordre. À droite sur la figure, \({E=\{a,b,c\}}\) et \({F=\{1,2\}}\) donnent 6 couples.</p>
+<p>De même, \({E_1\times\dots\times E_n}\) est l’ensemble des \(n\)-uplets \({(x_1,\dots,x_n)}\) avec \({x_i\in E_i}\) pour tout \(i\). Si tous les ensembles sont égaux à \(E\), on le note \(E^n\). Le plan, c’est \({\mathbb R^2}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>\({(1,2)\ne(2,1)}\), mais \({\{1,2\}=\{2,1\}}\).</div><div><b>Pourquoi c’est vrai ?</b>\({x\in\overline{A\cup B}}\) veut dire non (\({x\in A}\) ou \({x\in B}\)), donc \({x\notin A}\) et \({x\notin B}\).</div></aside>
+</section>
+
+<section data-title="8. Applications">
+<div>
+<h2>8. Applications</h2>
+<p>Soit \(E\) et \(F\) deux ensembles non vides. Une <b>application</b> (ou <b>fonction</b> : ici, c’est pareil) \(f\) de \(E\) dans \(F\) associe à <b>chaque</b> \(x\) de \(E\) <b>un et un seul</b> élément de \(F\), noté \(f(x)\).</p>
+<p>\(E\) est l’ensemble de départ et \(F\) l’ensemble d’arrivée. Si \({y=f(x)}\), \(y\) est l’<b>image</b> de \(x\), et \(x\) est <b>un antécédent</b> de \(y\).</p>
+<p>L’ensemble des applications de \(E\) dans \(F\) est noté \({\mathcal F(E,F)}\) ou \(F^E\). Deux applications sont égales si elles ont le même départ, la même arrivée et les mêmes images.</p>
+<p>Le <b>graphe</b> de \(f\) est la partie \({\Gamma=\{(x,f(x)),\ x\in E\}}\) de \({E\times F}\). Une partie de \({E\times F}\) est le graphe d’une application de \(E\) dans \(F\) si, et seulement si, pour tout \({x\in E}\), elle contient un et un seul couple qui commence par \(x\).</p>
+<p><b>Exemple.</b> « \({x\mapsto\frac1x}\) de \(\mathbb R\) dans \(\mathbb R\) » n’est pas une application : 0 n’a pas d’image. De \(\mathbb R^*\) dans \(\mathbb R\), c’en est une.</p>
+<h3>Restriction et prolongement</h3>
+<ul><li>Soit \(A\) une partie non vide de \(E\). La <b>restriction</b> de \(f\) à \(A\) est l’application \({f|_A:A\to F}\), \({x\mapsto f(x)}\).</li><li>Soit \({E\subset E'}\). Un <b>prolongement</b> de \(f\) à \(E'\) est une application \({g:E'\to F}\) telle que \({g|_E=f}\).</li></ul>
+<p>Une restriction est unique. Un prolongement ne l’est pas en général. Pour prolonger \({x\mapsto\frac1x}\) à \(\mathbb R\), tu peux choisir n’importe quelle valeur en 0.</p>
+<h3>Famille</h3>
+<p>Une <b>famille</b> \({(x_i)_{i\in I}}\) d’éléments de \(E\), indexée par un ensemble non vide \(I\), est l’application \({i\mapsto x_i}\) de \(I\) dans \(E\). Une suite réelle est une famille indexée par \(\mathbb N\).</p>
+<p>Pour une famille \({(A_i)_{i\in I}}\) de parties de \(E\) :</p>
+\[x\in\bigcup_{i\in I}A_i\iff\exists i\in I,\ x\in A_i\]\[x\in\bigcap_{i\in I}A_i\iff\forall i\in I,\ x\in A_i\]
+<p>Une partition se définit de la même façon avec une famille infinie : la réunion est \(E\), les parts sont disjointes deux à deux et aucune n’est vide. Par exemple, les intervalles \({[n,n+1[}\), pour \({n\in\mathbb N}\), forment une partition de \(\mathbb R_+\).</p>
+<h3>Indicatrice</h3>
+<p>L’<b>indicatrice</b> d’une partie \(A\) de \(E\) est l’application \({1_A:E\to\{0,1\}}\) qui répond à la question « <span class="co-nowrap">est-il</span> dans \(A\) ? » :</p>
+<div class="co-key">\[1_A(x)=\begin{cases}1&amp;\text{si }x\in A\\0&amp;\text{si }x\in E\setminus A\end{cases}\]</div>
+<p>Deux parties de \(E\) sont égales si, et seulement si, elles ont la même indicatrice.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>\(f\) est l’application, \(f(x)\) est un élément de \(F\). N’écris pas « la fonction \(f(x)\) ».</div></aside>
+</section>
+
+<section data-title="9. Images d’une partie">
+<div>
+<h2>9. Image directe, image réciproque</h2>
+<p>Soit \({f:E\to F}\), \(A\) une partie de \(E\) et \(B\) une partie de \(F\).</p>
+<div class="co-key">\[f(A)=\{f(x),\ x\in A\}\subset F\]\[f^{-1}(B)=\{x\in E\mid f(x)\in B\}\subset E\]</div>
+<ul><li>\(f(A)\), l’<b>image directe</b>, contient tout ce que \(f\) atteint depuis \(A\).</li><li>\(f^{-1}(B)\), l’<b>image réciproque</b>, contient tous les \(x\) que \(f\) envoie dans \(B\).</li></ul>
+<p>Pour travailler avec elles, traduis :</p>
+\[y\in f(A)\iff\exists x\in A,\ y=f(x)\]\[x\in f^{-1}(B)\iff f(x)\in B\]
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 304" role="img" aria-label="Courbe de x au carré. À gauche, A égal [−1, 2] a pour image [0, 4]. À droite, B égal [1, 4] a pour image réciproque la réunion de [−2, −1] et [1, 2]"><path class="ax" d="M16 236H282M148 256V20"/><path class="w" d="M37.2 27.3L40.0 37.6L42.8 47.7L45.5 57.4L48.3 67.0L51.1 76.2L53.9 85.2L56.6 94.0L59.4 102.4L62.2 110.7L64.9 118.6L67.7 126.3L70.5 133.7L73.2 140.9L76.0 147.8L78.8 154.5L81.5 160.9L84.3 167.0L87.1 172.9L89.9 178.5L92.6 183.8L95.4 188.9L98.2 193.7L100.9 198.3L103.7 202.6L106.5 206.7L109.2 210.4L112.0 214.0L114.8 217.2L117.5 220.2L120.3 223.0L123.1 225.4L125.8 227.7L128.6 229.6L131.4 231.3L134.2 232.7L136.9 233.9L139.7 234.8L142.5 235.5L145.2 235.9L148.0 236.0L150.8 235.9L153.5 235.5L156.3 234.8L159.1 233.9L161.8 232.7L164.6 231.3L167.4 229.6L170.2 227.7L172.9 225.4L175.7 223.0L178.5 220.2L181.2 217.2L184.0 214.0L186.8 210.4L189.5 206.7L192.3 202.6L195.1 198.3L197.8 193.7L200.6 188.9L203.4 183.8L206.1 178.5L208.9 172.9L211.7 167.0L214.5 160.9L217.2 154.5L220.0 147.8L222.8 140.9L225.5 133.7L228.3 126.3L231.1 118.6L233.8 110.7L236.6 102.4L239.4 94.0L242.1 85.2L244.9 76.2L247.7 67.0L250.5 57.4L253.2 47.7L256.0 37.6L258.8 27.3"/><path class="dash" d="M96 236V190H148"/><path class="dash" d="M252 236V52H148"/><path d="M96 236H252" style="fill:none;stroke:#B8620E;stroke-width:7"/><path d="M148 236V52" style="fill:none;stroke:var(--tone);stroke-width:7"/><text class="sm" x="96" y="264" text-anchor="middle">−1</text><text class="sm" x="252" y="264" text-anchor="middle">2</text><text class="it" x="174.0" y="292" font-size="20" text-anchor="middle" style="fill:#B8620E">A</text><text class="it" x="138" y="116" font-size="20" text-anchor="end" style="fill:var(--tone)">f(A)</text><text class="sm" x="138" y="58" text-anchor="end">4</text><path class="ax" d="M320 236H586M452 256V20"/><path class="w" d="M341.2 27.3L344.0 37.6L346.8 47.7L349.5 57.4L352.3 67.0L355.1 76.2L357.9 85.2L360.6 94.0L363.4 102.4L366.2 110.7L368.9 118.6L371.7 126.3L374.5 133.7L377.2 140.9L380.0 147.8L382.8 154.5L385.5 160.9L388.3 167.0L391.1 172.9L393.9 178.5L396.6 183.8L399.4 188.9L402.2 193.7L404.9 198.3L407.7 202.6L410.5 206.7L413.2 210.4L416.0 214.0L418.8 217.2L421.5 220.2L424.3 223.0L427.1 225.4L429.8 227.7L432.6 229.6L435.4 231.3L438.2 232.7L440.9 233.9L443.7 234.8L446.5 235.5L449.2 235.9L452.0 236.0L454.8 235.9L457.5 235.5L460.3 234.8L463.1 233.9L465.8 232.7L468.6 231.3L471.4 229.6L474.2 227.7L476.9 225.4L479.7 223.0L482.5 220.2L485.2 217.2L488.0 214.0L490.8 210.4L493.5 206.7L496.3 202.6L499.1 198.3L501.8 193.7L504.6 188.9L507.4 183.8L510.1 178.5L512.9 172.9L515.7 167.0L518.5 160.9L521.2 154.5L524.0 147.8L526.8 140.9L529.5 133.7L532.3 126.3L535.1 118.6L537.8 110.7L540.6 102.4L543.4 94.0L546.1 85.2L548.9 76.2L551.7 67.0L554.5 57.4L557.2 47.7L560.0 37.6L562.8 27.3"/><path class="dash" d="M348 236V52H452"/><path class="dash" d="M400 236V190H452"/><path class="dash" d="M504 236V190H452"/><path class="dash" d="M556 236V52H452"/><path d="M348 236H400" style="fill:none;stroke:var(--tone);stroke-width:7"/><path d="M504 236H556" style="fill:none;stroke:var(--tone);stroke-width:7"/><path d="M452 190V52" style="fill:none;stroke:#B8620E;stroke-width:7"/><text class="sm" x="348" y="264" text-anchor="middle">−2</text><text class="sm" x="400" y="264" text-anchor="middle">−1</text><text class="sm" x="504" y="264" text-anchor="middle">1</text><text class="sm" x="556" y="264" text-anchor="middle">2</text><text class="it" x="452" y="292" font-size="20" text-anchor="middle" style="fill:var(--tone)">f<tspan font-size="70%" dy="-8" font-style="normal" font-family="KaTeX_Main">−1</tspan><tspan dy="8">(B)</tspan></text><text class="it" x="440" y="116" font-size="20" text-anchor="end" style="fill:#B8620E">B</text><text class="sm" x="440" y="44" text-anchor="end">4</text><text class="sm" x="440" y="214" text-anchor="end">1</text></svg></div>
+<p><b>Exemple.</b> Soit \({f:\mathbb R\to\mathbb R}\), \({x\mapsto x^2}\). Alors \({f([-1,2])=[0,4]}\) et \({f^{-1}([1,4])=[-2,-1]\cup[1,2]}\). Et \({f^{-1}(\{-1\})=\varnothing}\).</p>
+<h3>Avec la réunion et l’intersection</h3>
+<p>L’image réciproque respecte tout. Pour \(B\) et \(B'\) parties de \(F\) :</p>
+\[f^{-1}(B\cup B')=f^{-1}(B)\cup f^{-1}(B')\]\[f^{-1}(B\cap B')=f^{-1}(B)\cap f^{-1}(B')\]
+<p>L’image directe respecte la réunion, mais pas l’intersection. Pour \(A\) et \(A'\) parties de \(E\) :</p>
+\[f(A\cup A')=f(A)\cup f(A')\]\[f(A\cap A')\subset f(A)\cap f(A')\]
+<details><summary>Voir la démonstration de l’inclusion, et un contre-exemple</summary><p>Soit \({y\in f(A\cap A')}\). Il existe \({x\in A\cap A'}\) tel que \({y=f(x)}\). Comme \({x\in A}\), \({y\in f(A)}\). Comme \({x\in A'}\), \({y\in f(A')}\). Donc \({y\in f(A)\cap f(A')}\).</p><p>L’égalité peut être fausse. Avec \({f(x)=x^2}\), \({A=\{-1\}}\) et \({A'=\{1\}}\) : \({f(A\cap A')=\varnothing}\), mais \({f(A)\cap f(A')=\{1\}}\).</p></details>
+</div>
+<aside><div><b class="is-trap">Piège</b>\(f^{-1}(B)\) existe pour toute application. Écrire \(f^{-1}(B)\) ne veut pas dire que \(f\) est bijective.</div><div><b class="is-trap">Piège</b>\({f([-1,2])}\) n’est pas \({[f(-1),f(2)]}\). Ici, \({[1,4]}\) oublie les valeurs entre 0 et 1.</div></aside>
+</section>
+
+<section data-title="10. Injection, surjection">
+<div>
+<h2>10. Injection, surjection, bijection</h2>
+<p>Soit \({f:E\to F}\). La question est : combien d’antécédents a chaque \(y\) de \(F\) ?</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>\(f\) est…</th><th>Chaque \(y\in F\) a…</th><th>Définition</th></tr></thead><tbody>
+<tr><td><b>injective</b></td><td>au plus un antécédent</td><td>\(\forall (x,x')\in E^2,\ \bigl(f(x)=f(x')\Rightarrow x=x'\bigr)\)</td></tr>
+<tr><td><b>surjective</b></td><td>au moins un antécédent</td><td>\(\forall y\in F,\ \exists x\in E,\ y=f(x)\)</td></tr>
+<tr><td><b>bijective</b></td><td>exactement un antécédent</td><td>injective et surjective</td></tr>
+</tbody></table></div>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 290" role="img" aria-label="Trois diagrammes de flèches : une injection dont un élément d’arrivée est libre, une surjection où un élément d’arrivée reçoit deux flèches, une bijection"><rect class="w" x="12" y="34" width="50" height="180" rx="25"/><rect class="w" x="132" y="34" width="50" height="180" rx="25"/><text class="it" x="37" y="24" font-size="20" text-anchor="middle">E</text><text class="it" x="157" y="24" font-size="20" text-anchor="middle">F</text><path class="v" d="M44.8 101.6L147.2 122.0"/><path class="v" d="M-5 8L0 0L5 8" transform="translate(147.2 122.0) rotate(101.3)"/><path class="v" d="M43.9 143.9L148.4 81.1"/><path class="v" d="M-5 8L0 0L5 8" transform="translate(148.4 81.1) rotate(59.0)"/><circle cx="37" cy="100.0" r="5" fill="#121E35"/><circle cx="37" cy="148.0" r="5" fill="#121E35"/><circle cx="157" cy="76.0" r="5" fill="#121E35"/><circle cx="157" cy="124.0" r="5" fill="#121E35"/><circle cx="157" cy="172.0" r="5" fill="#B8620E"/><text class="sm" x="97" y="248" text-anchor="middle" font-weight="700">Injective,</text><text class="sm" x="97" y="276" text-anchor="middle">pas surjective</text><rect class="w" x="215" y="34" width="50" height="180" rx="25"/><rect class="w" x="335" y="34" width="50" height="180" rx="25"/><text class="it" x="240" y="24" font-size="20" text-anchor="middle">E</text><text class="it" x="360" y="24" font-size="20" text-anchor="middle">F</text><path class="v" d="M247.8 77.6L350.2 98.0"/><path class="v" d="M-5 8L0 0L5 8" transform="translate(350.2 98.0) rotate(101.3)"/><path class="v" d="M247.8 125.6L350.2 146.0"/><path class="v" d="M-5 8L0 0L5 8" transform="translate(350.2 146.0) rotate(101.3)"/><path class="v" d="M247.8 170.4L350.2 150.0"/><path class="v" d="M-5 8L0 0L5 8" transform="translate(350.2 150.0) rotate(78.7)"/><circle cx="240" cy="76.0" r="5" fill="#121E35"/><circle cx="240" cy="124.0" r="5" fill="#121E35"/><circle cx="240" cy="172.0" r="5" fill="#121E35"/><circle cx="360" cy="100.0" r="5" fill="#121E35"/><circle cx="360" cy="148.0" r="5" fill="#121E35"/><text class="sm" x="300" y="248" text-anchor="middle" font-weight="700">Surjective,</text><text class="sm" x="300" y="276" text-anchor="middle">pas injective</text><rect class="w" x="418" y="34" width="50" height="180" rx="25"/><rect class="w" x="538" y="34" width="50" height="180" rx="25"/><text class="it" x="443" y="24" font-size="20" text-anchor="middle">E</text><text class="it" x="563" y="24" font-size="20" text-anchor="middle">F</text><path class="v" d="M450.4 79.0L553.7 120.3"/><path class="v" d="M-5 8L0 0L5 8" transform="translate(553.7 120.3) rotate(111.8)"/><path class="v" d="M450.4 121.0L553.7 79.7"/><path class="v" d="M-5 8L0 0L5 8" transform="translate(553.7 79.7) rotate(68.2)"/><path class="v" d="M451.0 172.0L553.0 172.0"/><path class="v" d="M-5 8L0 0L5 8" transform="translate(553.0 172.0) rotate(90.0)"/><circle cx="443" cy="76.0" r="5" fill="#121E35"/><circle cx="443" cy="124.0" r="5" fill="#121E35"/><circle cx="443" cy="172.0" r="5" fill="#121E35"/><circle cx="563" cy="76.0" r="5" fill="#121E35"/><circle cx="563" cy="124.0" r="5" fill="#121E35"/><circle cx="563" cy="172.0" r="5" fill="#121E35"/><text class="sm" x="503" y="248" text-anchor="middle" font-weight="700">Bijective</text><text class="sm" x="503" y="276" text-anchor="middle"></text></svg></div>
+<ul><li>Par contraposée, \(f\) est injective si deux éléments <b>différents</b> ont toujours des images <b>différentes</b>.</li><li>\(f\) est surjective si, et seulement si, \({f(E)=F}\).</li></ul>
+<h3>Le départ et l’arrivée décident</h3>
+<p>Bouge la droite \({y=m}\) et compte les points. La formule est la même des deux côtés : \({x\mapsto x^2}\).</p>
+<div class="co-fig co-lab" data-lab="ensLogAntecedents">
+<div class="co-row"><label for="coEnsM"><b>Bouge \(m\) :</b></label><output for="coEnsM"></output></div>
+<div class="co-row"><input id="coEnsM" type="range" min="-4" max="8" step="1" value="4"></div>
+<div><svg data-plot="all" viewBox="0 0 420 300" role="img" aria-label="Courbe de x au carré sur tous les réels, coupée par la droite horizontale choisie"></svg><p>De \(\mathbb R\) dans \(\mathbb R\) : ni injective, ni surjective</p></div>
+<div><svg data-plot="half" viewBox="0 0 300 300" role="img" aria-label="La même courbe, de R plus dans R plus, coupée par la même droite"></svg><p>De \(\mathbb R_+\) dans \(\mathbb R_+\) : bijective</p></div>
+<div class="co-row is-picks"><button type="button" data-q="-2">Aucun</button><button type="button" data-q="0">Un seul</button><button type="button" data-q="4">Deux</button></div>
+</div>
+<h3>Un exemple rédigé</h3>
+<p>Soit \({f:\mathbb R\to\mathbb R}\), \({x\mapsto3x-2}\).</p>
+<ul><li><b>Injective.</b> Soit \(x\) et \(x'\) deux réels tels que \({f(x)=f(x')}\). Alors \({3x-2=3x'-2}\), donc \({x=x'}\).</li><li><b>Surjective.</b> Soit \({y\in\mathbb R}\). Posons \({x=\dfrac{y+2}3}\). C’est un réel, et \({f(x)=y}\).</li></ul>
+<p>Donc \(f\) est bijective.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>« Tout \(x\) a une seule image » est vrai pour <b>toute</b> application. Ce n’est pas l’injectivité.</div><div><b>Pour dire non</b>Non injective : donne deux éléments différents qui ont la même image. Non surjective : donne un \(y\) de \(F\) sans antécédent.</div><div><b>Fonctions réelles</b>Une fonction <b>strictement</b> monotone sur une partie de \(\mathbb R\) est injective.</div></aside>
+</section>
+
+<section data-title="11. Composer, inverser">
+<div>
+<h2>11. Composition et application réciproque</h2>
+<p>Soit \({f:E\to F}\) et \({g:F\to G}\). La <b>composée</b> \({g\circ f}\) fait \(f\) d’abord, puis \(g\) :</p>
+<div class="co-key">\[g\circ f:E\to G,\qquad(g\circ f)(x)=g(f(x))\]</div>
+<p>La composition est associative : \({h\circ(g\circ f)=(h\circ g)\circ f}\). L’<b>identité</b> \({\mathrm{id}_E:x\mapsto x}\) ne change rien : \({f\circ\mathrm{id}_E=f=\mathrm{id}_F\circ f}\).</p>
+<h3>Application réciproque</h3>
+<p>Si \({f:E\to F}\) est bijective, chaque \(y\) de \(F\) a un unique antécédent. On le note \(f^{-1}(y)\). Cela définit l’<b>application réciproque</b> \({f^{-1}:F\to E}\) :</p>
+<div class="co-key">\[\forall(x,y)\in E\times F,\quad y=f(x)\iff x=f^{-1}(y)\]\[f^{-1}\circ f=\mathrm{id}_E\qquad f\circ f^{-1}=\mathrm{id}_F\]</div>
+<p>Dans l’exemple de la partie 10, \({f^{-1}(y)=\dfrac{y+2}3}\).</p>
+<p>Il y a aussi un critère très pratique. S’il existe \({g:F\to E}\) telle que \({g\circ f=\mathrm{id}_E}\) <b>et</b> \({f\circ g=\mathrm{id}_F}\), alors \(f\) est bijective et \({f^{-1}=g}\).</p>
+<details><summary>Voir la démonstration du critère</summary><p><b>Injective.</b> Si \({f(x)=f(x')}\), on applique \(g\) : \({x=g(f(x))=g(f(x'))=x'}\).</p><p><b>Surjective.</b> Soit \({y\in F}\). Alors \({y=f(g(y))}\), donc \(g(y)\) est un antécédent de \(y\).</p><p>L’unique antécédent de \(y\) est donc \(g(y)\) : \({f^{-1}=g}\).</p></details>
+<p><b>La notation \(f^{-1}(B)\) est cohérente.</b> Si \(f\) est bijective, l’image réciproque de \(B\) par \(f\) est aussi l’image directe de \(B\) par l’application \(f^{-1}\). Les deux lectures donnent le même ensemble.</p>
+<h3>Composer des injections, des surjections, des bijections</h3>
+<p>Soit \({f:E\to F}\) et \({g:F\to G}\).</p>
+<ul><li>Si \(f\) et \(g\) sont injectives, \({g\circ f}\) est injective.</li><li>Si \(f\) et \(g\) sont surjectives, \({g\circ f}\) est surjective.</li><li>Si \(f\) et \(g\) sont bijectives, \({g\circ f}\) est bijective, et :</li></ul>
+<div class="co-key">\[(g\circ f)^{-1}=f^{-1}\circ g^{-1}\]</div>
+<details><summary>Voir la démonstration</summary><p><b>Injections.</b> Soit \({(x,x')\in E^2}\) tel que \({g(f(x))=g(f(x'))}\). Comme \(g\) est injective, \({f(x)=f(x')}\). Comme \(f\) est injective, \({x=x'}\).</p><p><b>Surjections.</b> Soit \({z\in G}\). Comme \(g\) est surjective, il existe \({y\in F}\) tel que \({z=g(y)}\). Comme \(f\) est surjective, il existe \({x\in E}\) tel que \({y=f(x)}\). Donc \({z=g(f(x))}\).</p><p><b>Bijections.</b> On réunit les deux points. Puis, pour \({z\in G}\) et \({x\in E}\) :\[z=g(f(x))\iff f(x)=g^{-1}(z)\]\[f(x)=g^{-1}(z)\iff x=f^{-1}(g^{-1}(z))\]</p></details>
+</div>
+<aside><div><b class="is-trap">Piège</b>En général, \({g\circ f\ne f\circ g}\). Avec \({f(x)=x+1}\) et \({g(x)=x^2}\) sur \(\mathbb R\) : \({(g\circ f)(1)=4}\), mais \({(f\circ g)(1)=2}\).</div><div><b>Pour retenir l’ordre</b>Le matin : chaussettes, puis chaussures. Le soir, tu enlèves d’abord les chaussures.</div><div><b class="is-trap">Piège</b>Il faut les <b>deux</b> égalités dans le critère. De \(\mathbb N\) dans \(\mathbb N\), soit \({f(n)=n+1}\), et \({g(0)=0}\), \({g(n)=n-1}\) si \({n\ge1}\). On a \({g\circ f=\mathrm{id}_{\mathbb N}}\), mais 0 n’a pas d’antécédent par \(f\).</div></aside>
+</section>
+
+<section data-title="La méthode">
+<div>
+<h2>La méthode pour démontrer</h2>
+<ol><li><b>Traduis :</b> écris ce que tu veux montrer avec sa définition, quantificateurs compris.</li><li><b>Lis le début de la phrase :</b> « pour tout » donne « Soit \({x\in E}\) ». « Il existe » demande un exemple.</li><li><b>Lis la fin :</b> pour « si \(P\), alors \(Q\) », suppose \(P\). Pour une équivalence ou une égalité d’ensembles, prévois deux parties.</li><li><b>Choisis l’outil :</b> \(Q\) est une négation ? Essaie la contraposée ou l’absurde. Il y a un entier \(n\) ? Pense à la récurrence. Il faut trouver tous les objets ? Fais une analyse-synthèse.</li><li><b>Pour une application :</b> pars de \({f(x)=f(x')}\) pour l’injectivité. Résous \({y=f(x)}\) pour la surjectivité.</li><li><b>Conclus :</b> réécris en français ce que tu as démontré.</li></ol>
+</div>
+<aside><div><b>Le contrôle</b>Chaque lettre <span class="co-nowrap">est-elle</span> présentée avant d’être utilisée ? Chaque hypothèse <span class="co-nowrap">a-t-elle</span> servi ? Sinon, relis ta preuve.</div></aside>
+</section>
+</div>
+
+<div data-course-panel="summary">
+<div class="co-bar"><div><h2>La fiche</h2><p>Cache les formules, dis-les de tête, puis vérifie.</p></div><button type="button" class="in-button" data-course-hide>Tout cacher</button></div>
+<div class="co-rows">
+<div><div><b>Nier « et », « ou »</b><small>On échange les deux mots</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\text{non}(P\text{ et }Q)\) : (non \(P\)) ou (non \(Q\))<br>\(\text{non}(P\text{ ou }Q)\) : (non \(P\)) et (non \(Q\))</span></button></div>
+<div><div><b>Contraposée et négation</b><small>De \(P\Rightarrow Q\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>Contraposée : (non \(Q\)) \(\Rightarrow\) (non \(P\))<br>Négation : \(P\) et (non \(Q\))</span></button></div>
+<div><div><b>Nécessaire, suffisante</b><small>Quand \(P\Rightarrow Q\) est vraie</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(P\) est suffisante pour \(Q\), \(Q\) est nécessaire pour \(P\)</span></button></div>
+<div><div><b>Nier un quantificateur</b><small>On garde l’ensemble</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\text{non}(\forall x\in E,\ P(x))\iff\exists x\in E,\ \text{non }P(x)\)</span></button></div>
+<div><div><b>Analyse-synthèse</b><small>Trouver tous les objets</small></div><button type="button" class="co-formula" aria-pressed="false"><span>Analyse : conditions nécessaires. Synthèse : on vérifie les candidats.</span></button></div>
+<div><div><b>Récurrence double</b><small>À partir de \(n_0\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(P(n_0)\), \(P(n_0+1)\), puis \(P(n)\) et \(P(n+1)\) donnent \(P(n+2)\)</span></button></div>
+<div><div><b>Récurrence forte</b><small>À partir de \(n_0\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(P(n_0)\), puis \(P(n_0),\dots,P(n)\) donnent \(P(n+1)\)</span></button></div>
+<div><div><b>Égalité d’ensembles</b><small>Double inclusion</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(A=B\iff(A\subset B\text{ et }B\subset A)\)</span></button></div>
+<div><div><b>Complémentaires</b><small>D’une réunion, d’une intersection</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\overline{A\cup B}=\overline A\cap\overline B\qquad\overline{A\cap B}=\overline A\cup\overline B\)</span></button></div>
+<div><div><b>Partition de \(E\)</b><small>Trois conditions</small></div><button type="button" class="co-formula" aria-pressed="false"><span>Réunion égale à \(E\), parts disjointes deux à deux, aucune part vide</span></button></div>
+<div><div><b>Image directe</b><small>\(A\subset E\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(y\in f(A)\iff\exists x\in A,\ y=f(x)\)</span></button></div>
+<div><div><b>Image réciproque</b><small>\(B\subset F\), \(f\) quelconque</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(x\in f^{-1}(B)\iff f(x)\in B\)</span></button></div>
+<div><div><b>Injective</b><small>Au plus un antécédent</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\forall(x,x')\in E^2,\ f(x)=f(x')\Rightarrow x=x'\)</span></button></div>
+<div><div><b>Surjective</b><small>Au moins un antécédent</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\forall y\in F,\ \exists x\in E,\ y=f(x)\)</span></button></div>
+<div><div><b>Réciproque d’une composée</b><small>\(f\) et \(g\) bijectives</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\((g\circ f)^{-1}=f^{-1}\circ g^{-1}\)</span></button></div>
+</div>
+<p class="co-traps"><b>Les 3 pièges.</b> La négation d’une implication est un « et », pas une implication. L’image réciproque d’une partie existe même si l’application n’est pas bijective. Une analyse sans synthèse peut garder de fausses solutions.</p>
+</div>
+
+<div data-course-panel="easy">
+<h2>Exercices faciles</h2><p class="co-muted">Cherche d’abord seul. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>1. Dire le contraire</h3>
+<p>On considère trois propositions :</p>
+<ul><li>\({P_1:\ \forall x\in\mathbb R,\ \exists y\in\mathbb R,\ y^2=x}\)</li><li>\({P_2:\ \exists y\in\mathbb R,\ \forall x\in\mathbb R,\ xy=x}\)</li><li>\({P_3:\ \forall x\in\mathbb R,\ (x^2\gt4\Rightarrow x\gt2)}\)</li></ul>
+<ol><li>Écris la négation de chacune.</li><li>Dis si chacune est vraie ou fausse, et justifie.</li><li>Écris la contraposée et la réciproque de l’implication de \(P_3\), pour tout réel \(x\). <span class="co-nowrap">Sont-elles</span> vraies ?</li><li>Soit \({f:\mathbb R\to\mathbb R}\). Écris avec des quantificateurs « \(f\) est constante », puis sa négation.</li></ol></div>
+<div><details><summary>Indice</summary><p>Pour \(P_3\), pense à un nombre négatif. La négation de « si…, alors… » est un « et ».</p></details>
+<details><summary>Correction</summary><ol><li>Non \(P_1\) : \({\exists x\in\mathbb R,\ \forall y\in\mathbb R,\ y^2\ne x}\).<br>Non \(P_2\) : \({\forall y\in\mathbb R,\ \exists x\in\mathbb R,\ xy\ne x}\).<br>Non \(P_3\) : \({\exists x\in\mathbb R,\ (x^2\gt4\text{ et }x\le2)}\).</li><li>\(P_1\) est fausse : pour \({x=-1}\), aucun réel \(y\) ne vérifie \({y^2=-1}\).<br>\(P_2\) est vraie : \({y=1}\) convient, car \({x\times1=x}\) pour tout réel \(x\).<br>\(P_3\) est fausse. Contre-exemple : \({x=-3}\). On a \({9\gt4}\), mais \({-3\le2}\).</li><li>Contraposée : \({\forall x\in\mathbb R,\ (x\le2\Rightarrow x^2\le4)}\). Elle est fausse, comme \(P_3\), avec le même contre-exemple.<br>Réciproque : \({\forall x\in\mathbb R,\ (x\gt2\Rightarrow x^2\gt4)}\). Elle est vraie : si \({x\gt2}\), alors \({x^2-4=(x-2)(x+2)\gt0}\).</li><li>Constante : \({\exists c\in\mathbb R,\ \forall x\in\mathbb R,\ f(x)=c}\).<br>Non constante : \({\forall c\in\mathbb R,\ \exists x\in\mathbb R,\ f(x)\ne c}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>2. Choisir le bon raisonnement</h3>
+<ol><li>Par contraposition : soit \(a\) un réel. Montre que si \({|a|\le\varepsilon}\) pour tout réel \({\varepsilon\gt0}\), alors \({a=0}\).</li><li>Par l’absurde : montre qu’il n’existe pas de plus petit réel strictement positif.</li><li>Par disjonction des cas : montre que, pour tout entier naturel \(n\), \({n^3-n}\) est un multiple de 3.</li></ol></div>
+<div><details><summary>Indice</summary><p>Pour 1 et 2, pense à une moitié. Pour 3, regarde le reste de \(n\) dans la division par 3, et factorise \({n^3-n}\).</p></details>
+<details><summary>Correction</summary><ol><li>Montrons la contraposée : si \({a\ne0}\), alors il existe \({\varepsilon\gt0}\) tel que \({|a|\gt\varepsilon}\).<br>Supposons \({a\ne0}\). Posons \({\varepsilon=\dfrac{|a|}2}\). Alors \({\varepsilon\gt0}\), car \({|a|\gt0}\), et \({|a|\gt\dfrac{|a|}2=\varepsilon}\). La contraposée est vraie, donc l’implication aussi.</li><li>Raisonnons par l’absurde. Supposons que \(m\) soit le plus petit réel strictement positif. Alors \({\dfrac m2}\) est un réel strictement positif, et \({\dfrac m2\lt m}\). C’est absurde. Donc un tel réel n’existe pas.</li><li>On a \({n^3-n=(n-1)\,n\,(n+1)}\). Il existe un entier naturel \(k\) tel que \(n\) vaut \(3k\), \({3k+1}\) ou \({3k+2}\).<ul><li>Si \({n=3k}\), le facteur \(n\) est multiple de 3.</li><li>Si \({n=3k+1}\), le facteur \({n-1=3k}\) est multiple de 3.</li><li>Si \({n=3k+2}\), le facteur \({n+1=3(k+1)}\) est multiple de 3.</li></ul>Dans tous les cas, le produit est multiple de 3.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>3. Deux suites, deux récurrences</h3>
+<ol><li>Soit \({u_0=1}\), \({u_1=4}\) et, pour tout \({n\in\mathbb N}\), \({u_{n+2}=4u_{n+1}-4u_n}\). Montre que \({u_n=(n+1)\,2^n}\) pour tout \({n\in\mathbb N}\).</li><li>Soit \({v_0=1}\) et, pour tout \({n\in\mathbb N}\), \({v_{n+1}=v_0+v_1+\dots+v_n}\). Calcule \(v_1\), \(v_2\), \(v_3\), puis montre que \({v_n\le2^n}\) pour tout \({n\in\mathbb N}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Pour la question 2, \(v_{n+1}\) utilise tous les rangs d’avant. Rappel : \({1+2+4+\dots+2^n=2^{n+1}-1}\).</p></details>
+<details><summary>Correction</summary><ol><li>Pour \({n\in\mathbb N}\), notons \(P(n)\) : « \({u_n=(n+1)\,2^n}\) ». Raisonnons par récurrence double.<br><b>Initialisation.</b> \({1\times2^0=1=u_0}\) et \({2\times2^1=4=u_1}\).<br><b>Hérédité.</b> Soit \({n\in\mathbb N}\) tel que \(P(n)\) et \(P(n+1)\) soient vraies. Alors :\[u_{n+2}=4(n+2)\,2^{n+1}-4(n+1)\,2^n\]\[u_{n+2}=2^{n+2}\bigl(2(n+2)-(n+1)\bigr)\]Donc \({u_{n+2}=(n+3)\,2^{n+2}}\) : \(P(n+2)\) est vraie.<br><b>Conclusion.</b> \({u_n=(n+1)\,2^n}\) pour tout \({n\in\mathbb N}\).</li><li>\({v_1=1}\), \({v_2=2}\), \({v_3=4}\). Notons \(Q(n)\) : « \({v_n\le2^n}\) ». Raisonnons par récurrence forte.<br><b>Initialisation.</b> \({v_0=1\le2^0}\).<br><b>Hérédité.</b> Soit \({n\in\mathbb N}\) tel que \({Q(0),\dots,Q(n)}\) soient vraies. On ajoute ces inégalités :\[v_{n+1}\le1+2+\dots+2^n=2^{n+1}-1\]Donc \({v_{n+1}\le2^{n+1}}\) : \(Q(n+1)\) est vraie.<br><b>Conclusion.</b> \({v_n\le2^n}\) pour tout \({n\in\mathbb N}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>4. Trouver toutes les fonctions</h3>
+<p>On cherche les fonctions \({f:\mathbb R\to\mathbb R}\) telles que, pour tout réel \(x\) :\[f(x)+2f(-x)=3x^2-x\]</p>
+<ol><li>Analyse : soit \(f\) une solution. Écris la relation en \(-x\), puis trouve \(f(x)\).</li><li>Synthèse : vérifie ton candidat.</li><li>Conclus. Quelle étape prouve l’unicité ? Laquelle prouve l’existence ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Tu as deux équations, avec deux inconnues : \(f(x)\) et \(f(-x)\).</p></details>
+<details><summary>Correction</summary><ol><li>Soit \(f\) une solution et \(x\) un réel. La relation est vraie pour tous les réels, donc aussi pour \(-x\) :\[f(-x)+2f(x)=3x^2+x\]On multiplie cette ligne par 2 et on soustrait la relation de départ :\[3f(x)=6x^2+2x-(3x^2-x)\]\[3f(x)=3x^2+3x\]Donc \({f(x)=x^2+x}\).</li><li>Soit \({f:x\mapsto x^2+x}\). Pour tout réel \(x\) :\[x^2+x+2(x^2-x)=3x^2-x\]Donc \(f\) convient.</li><li>Il y a une seule solution : \({x\mapsto x^2+x}\). L’analyse prouve l’unicité : une solution est forcément égale à cette fonction. La synthèse prouve l’existence.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>5. Une bijection et sa réciproque</h3>
+<p>Soit \({f:\mathbb R\setminus\{1\}\to\mathbb R}\), \({x\mapsto\dfrac{2x+1}{x-1}}\).</p>
+<ol><li>Vérifie que \({f(x)=2+\dfrac3{x-1}}\), puis montre que \(f\) est injective.</li><li><span class="co-nowrap">Est-elle</span> surjective ? Que vaut \({f^{-1}(\{2\})}\) ?</li><li>Soit \({g:\mathbb R\setminus\{1\}\to\mathbb R\setminus\{2\}}\), \({x\mapsto f(x)}\). Montre que \(g\) est bijective et donne \(g^{-1}\).</li><li>Trouve \({g([2,4])}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Pour 2 et 3, fixe \(y\) et résous \({y=f(x)}\). Pour 4, encadre \(f(x)\), puis vérifie que toutes les valeurs sont atteintes.</p></details>
+<details><summary>Correction</summary><ol><li>Pour \({x\ne1}\) : \({2+\dfrac3{x-1}=\dfrac{2x-2+3}{x-1}=f(x)}\).<br>Soit \(x\) et \(x'\) dans \({\mathbb R\setminus\{1\}}\) tels que \({f(x)=f(x')}\). Alors \({\dfrac3{x-1}=\dfrac3{x'-1}}\), donc \({x-1=x'-1}\), donc \({x=x'}\). L’application \(f\) est injective.</li><li>Non. Pour tout \({x\ne1}\), \({\dfrac3{x-1}\ne0}\), donc \({f(x)\ne2}\). Le réel 2 n’a pas d’antécédent : \({f^{-1}(\{2\})=\varnothing}\).</li><li>D’après la question 2, \(f(x)\) n’est jamais égal à 2, donc \(g\) est bien définie. Soit \({y\ne2}\) et \({x\ne1}\) :\[y=2+\frac3{x-1}\iff x-1=\frac3{y-2}\]\[\phantom{y}\iff x=1+\frac3{y-2}=\frac{y+1}{y-2}\]Cette valeur n’est pas égale à 1, car \({\dfrac3{y-2}\ne0}\). Donc \(y\) a exactement un antécédent : \(g\) est bijective, et :\[g^{-1}:\mathbb R\setminus\{2\}\to\mathbb R\setminus\{1\},\quad y\mapsto\frac{y+1}{y-2}\]</li><li>Si \({2\le x\le4}\), alors \({1\le x-1\le3}\), donc \({1\le\dfrac3{x-1}\le3}\), donc \({g(x)\in[3,5]}\). Ainsi \({g([2,4])\subset[3,5]}\).<br>Réciproquement, soit \({y\in[3,5]}\). Alors \({1\le y-2\le3}\), donc \({x=1+\dfrac3{y-2}}\) est dans \({[2,4]}\), et \({g(x)=y}\). Donc \({g([2,4])=[3,5]}\).</li></ol></details></div></article>
+
+</div>
+
+<div data-course-panel="advanced">
+<h2>Exercices avancés</h2><p class="co-muted">Les mêmes idées, avec plus d’étapes. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>6. Calculer avec des indicatrices</h3>
+<p>Soit \(E\) un ensemble non vide, et \(A\), \(B\), \(C\) des parties de \(E\). On note \({A\,\Delta\,B=(A\setminus B)\cup(B\setminus A)}\) : ce sont les éléments qui sont dans une seule des deux parties.</p>
+<ol><li>Montre que \({A\subset B}\) si, et seulement si, \({1_A(x)\le1_B(x)}\) pour tout \({x\in E}\).</li><li>Montre que \({1_{A\cap B}=1_A\,1_B}\) et \({1_{\overline A}=1-1_A}\). Avec \({\overline{A\cup B}=\overline A\cap\overline B}\), <span class="co-nowrap">déduis-en</span> \({1_{A\cup B}}\).</li><li>Montre que \({1_{A\Delta B}=1_A+1_B-2\cdot1_A\,1_B}\).</li><li>Montre que si \({A\,\Delta\,B=A\,\Delta\,C}\), alors \({B=C}\).</li><li>Soit \({\varphi:\mathcal P(E)\to\mathcal P(E)}\), \({X\mapsto A\,\Delta\,X}\). Montre que \({\varphi\circ\varphi=\mathrm{id}_{\mathcal P(E)}}\). Que peux-tu dire de \(\varphi\) ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Une indicatrice ne vaut que 0 ou 1, donc \({(1_A)^2=1_A}\). Pour 4, factorise \(1_B\) et étudie le nombre \({1-2\cdot1_A(x)}\).</p></details>
+<details><summary>Correction</summary><ol><li><b>Sens direct.</b> Supposons \({A\subset B}\). Soit \({x\in E}\). Si \({x\in A}\), alors \({x\in B}\) et \({1\le1}\). Si \({x\notin A}\), alors \({1_A(x)=0\le1_B(x)}\).<br><b>Réciproque.</b> Supposons \({1_A(x)\le1_B(x)}\) pour tout \({x\in E}\). Soit \({x\in A}\). Alors \({1\le1_B(x)}\), donc \({1_B(x)=1}\), donc \({x\in B}\). Ainsi \({A\subset B}\).</li><li>Soit \({x\in E}\). Le produit \({1_A(x)\,1_B(x)}\) vaut 1 si les deux facteurs valent 1, c’est-à-dire si \({x\in A\cap B}\). Sinon, il vaut 0. C’est \({1_{A\cap B}(x)}\).<br>De même, \({1-1_A(x)}\) vaut 0 si \({x\in A}\) et 1 sinon. C’est \({1_{\overline A}(x)}\).<br>Donc \({1-1_{A\cup B}=(1-1_A)(1-1_B)}\), et on développe :\[1_{A\cup B}=1_A+1_B-1_A\,1_B\]</li><li>Soit \({x\in E}\). On regarde les quatre cas.<ul><li>\(x\) dans \(A\) et dans \(B\) : \({1+1-2=0}\), et \({x\notin A\,\Delta\,B}\).</li><li>\(x\) dans \(A\) seulement : \({1+0-0=1}\), et \({x\in A\,\Delta\,B}\).</li><li>\(x\) dans \(B\) seulement : \({0+1-0=1}\), et \({x\in A\,\Delta\,B}\).</li><li>\(x\) dans aucune : 0, et \({x\notin A\,\Delta\,B}\).</li></ul></li><li>Supposons \({A\,\Delta\,B=A\,\Delta\,C}\). Les indicatrices sont égales. On enlève \(1_A\) des deux côtés :\[(1-2\cdot1_A)\,1_B=(1-2\cdot1_A)\,1_C\]Pour tout \({x\in E}\), \({1-2\cdot1_A(x)}\) vaut 1 ou \(-1\). Il n’est jamais nul, donc on peut diviser : \({1_B(x)=1_C(x)}\). Donc \({B=C}\).</li><li>Soit \({X\in\mathcal P(E)}\) et \({Y=A\,\Delta\,X}\). D’après 3, \({1_Y=1_A+(1-2\cdot1_A)\,1_X}\). On applique 3 à \(A\) et \(Y\) :\[1_{A\Delta Y}=1_A+(1-2\cdot1_A)\,1_Y\]Notons \({s=1-2\cdot1_A}\). On remplace \(1_Y\) :\[1_{A\Delta Y}=1_A+s\,1_A+s^2\,1_X\]Or \({(1_A)^2=1_A}\), donc \({s\,1_A=1_A-2\cdot1_A=-1_A}\). Et \({s^2=1}\), car \(s\) ne vaut que 1 ou \(-1\). Il reste \({1_{A\Delta Y}=1_X}\), donc \({\varphi(\varphi(X))=X}\).<br>Le critère de la partie 11 s’applique avec \({g=\varphi}\) : \(\varphi\) est bijective, et \({\varphi^{-1}=\varphi}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>7. Aller et retour</h3>
+<p>Soit \({f:E\to F}\) une application, avec \(E\) et \(F\) non vides.</p>
+<ol><li>Montre que \({A\subset f^{-1}(f(A))}\) pour toute partie \(A\) de \(E\), et que \({f(f^{-1}(B))\subset B}\) pour toute partie \(B\) de \(F\).</li><li>Avec \({f:\mathbb R\to\mathbb R}\), \({x\mapsto x^2}\), montre que ces deux inclusions peuvent être strictes.</li><li>Montre que \(f\) est injective si, et seulement si, \({f^{-1}(f(A))=A}\) pour toute partie \(A\) de \(E\).</li><li>Montre que \(f\) est surjective si, et seulement si, \({f(f^{-1}(B))=B}\) pour toute partie \(B\) de \(F\).</li><li>Soit \({\Phi:\mathcal P(F)\to\mathcal P(E)}\), \({B\mapsto f^{-1}(B)}\). Montre que \(\Phi\) est injective si, et seulement si, \(f\) est surjective.</li></ol></div>
+<div><details><summary>Indice</summary><p>Pour les réciproques, choisis bien la partie : \({A=\{x\}}\) en 3, \({B=F}\) en 4. En 5, compare \(\Phi(F)\) et \(\Phi(f(E))\).</p></details>
+<details><summary>Correction</summary><ol><li>Soit \({x\in A}\). Alors \({f(x)\in f(A)}\), donc \({x\in f^{-1}(f(A))}\).<br>Soit \({y\in f(f^{-1}(B))}\). Il existe \({x\in f^{-1}(B)}\) tel que \({y=f(x)}\). Or \({f(x)\in B}\), donc \({y\in B}\).</li><li>Pour \({A=\{1\}}\) : \({f(A)=\{1\}}\) et \({f^{-1}(f(A))=\{-1,1\}\ne A}\).<br>Pour \({B=\{-1\}}\) : \({f^{-1}(B)=\varnothing}\) et \({f(f^{-1}(B))=\varnothing\ne B}\).</li><li><b>Sens direct.</b> Supposons \(f\) injective. D’après 1, il reste à montrer \({f^{-1}(f(A))\subset A}\). Soit \({x\in f^{-1}(f(A))}\). Alors \({f(x)\in f(A)}\), donc il existe \({a\in A}\) tel que \({f(x)=f(a)}\). Comme \(f\) est injective, \({x=a}\), donc \({x\in A}\).<br><b>Réciproque.</b> Supposons l’égalité vraie pour toute partie \(A\). Soit \({(x,x')\in E^2}\) tel que \({f(x)=f(x')}\). Prenons \({A=\{x\}}\). On a \({f(x')\in f(A)}\), donc \({x'\in f^{-1}(f(A))=\{x\}}\). Donc \({x'=x}\) : \(f\) est injective.</li><li><b>Sens direct.</b> Supposons \(f\) surjective. Il reste à montrer \({B\subset f(f^{-1}(B))}\). Soit \({y\in B}\). Il existe \({x\in E}\) tel que \({y=f(x)}\). Comme \({f(x)\in B}\), \({x\in f^{-1}(B)}\), donc \({y\in f(f^{-1}(B))}\).<br><b>Réciproque.</b> Supposons l’égalité vraie pour toute partie \(B\). Avec \({B=F}\), on a \({f^{-1}(F)=E}\), donc \({f(E)=F}\) : \(f\) est surjective.</li><li><b>Si \(f\) est surjective.</b> Soit \(B\) et \(B'\) deux parties de \(F\) telles que \({f^{-1}(B)=f^{-1}(B')}\). On prend l’image directe par \(f\) des deux côtés. D’après 4, on obtient \({B=B'}\). Donc \(\Phi\) est injective.<br><b>Si \(\Phi\) est injective.</b> Tout \({x\in E}\) vérifie \({f(x)\in f(E)}\), donc \({\Phi(f(E))=E}\). Et \({\Phi(F)=E}\). Donc \({f(E)=F}\) : \(f\) est surjective.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>8. Numéroter les couples d’entiers</h3>
+<p>Soit \({\varphi:\mathbb N\times\mathbb N\to\mathbb N^*}\), \({(p,q)\mapsto2^p(2q+1)}\).</p>
+<ol><li>Calcule \({\varphi(0,0)}\) et \({\varphi(2,1)}\). Trouve un antécédent de 40.</li><li>Montre que \(\varphi\) est injective.</li><li>Montre, par récurrence forte, que \(\varphi\) est surjective.</li><li><span class="co-nowrap">Déduis-en</span> une bijection \(\psi\) de \({\mathbb N\times\mathbb N}\) dans \(\mathbb N\). Exprime \(\psi^{-1}\) avec \(\varphi^{-1}\).</li><li>Pour \({p\in\mathbb N}\), on note \({A_p=\{\varphi(p,q),\ q\in\mathbb N\}}\). Montre que la famille \({(A_p)_{p\in\mathbb N}}\) est une partition de \(\mathbb N^*\). Décris \(A_0\) et \(A_1\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Pour 2, suppose \({p\lt p'}\) et simplifie par \(2^p\) : regarde la parité. Pour 3, un entier est impair, ou alors il est le double d’un entier plus petit.</p></details>
+<details><summary>Correction</summary><ol><li>\({\varphi(0,0)=1}\) et \({\varphi(2,1)=4\times3=12}\). Comme \({40=2^3\times5}\), \({\varphi(3,2)=40}\) : \((3,2)\) est un antécédent de 40.</li><li>Soit \((p,q)\) et \((p',q')\) tels que \({2^p(2q+1)=2^{p'}(2q'+1)}\).<br>Montrons par l’absurde que \({p=p'}\). Sinon, l’un des deux est plus petit : quitte à échanger les couples, \({p\lt p'}\). On divise par \(2^p\) :\[2q+1=2^{p'-p}(2q'+1)\]Le membre de gauche est impair. Celui de droite est pair, car \({p'-p\ge1}\). C’est absurde.<br>Donc \({p=p'}\). On simplifie : \({2q+1=2q'+1}\), donc \({q=q'}\). Ainsi \(\varphi\) est injective.</li><li>Pour \({n\ge1}\), notons \(P(n)\) : « \(n\) a un antécédent par \(\varphi\) ».<br><b>Initialisation.</b> \({1=\varphi(0,0)}\), donc \(P(1)\) est vraie.<br><b>Hérédité.</b> Soit \({n\ge1}\) tel que \({P(1),\dots,P(n)}\) soient vraies.<ul><li>Si \({n+1}\) est impair, \({n+1=2q+1}\) avec \({q\in\mathbb N}\), donc \({n+1=\varphi(0,q)}\).</li><li>Si \({n+1}\) est pair, \({n+1=2m}\) avec \({1\le m\le n}\). D’après \(P(m)\), il existe \((p,q)\) tel que \({m=2^p(2q+1)}\). Donc \({n+1=2^{p+1}(2q+1)=\varphi(p+1,q)}\).</li></ul>Donc \(P(n+1)\) est vraie.<br><b>Conclusion.</b> Tout \({n\in\mathbb N^*}\) a un antécédent : \(\varphi\) est surjective.</li><li>D’après 2 et 3, \(\varphi\) est bijective. L’application \({h:\mathbb N^*\to\mathbb N}\), \({n\mapsto n-1}\) est bijective, de réciproque \({n\mapsto n+1}\). Donc \({\psi=h\circ\varphi}\) est bijective, comme composée de deux bijections :\[\psi(p,q)=2^p(2q+1)-1\]Et \({\psi^{-1}=\varphi^{-1}\circ h^{-1}}\), c’est-à-dire \({\psi^{-1}(n)=\varphi^{-1}(n+1)}\).</li><li><b>Aucune part n’est vide :</b> \({2^p=\varphi(p,0)\in A_p}\).<br><b>Disjointes deux à deux :</b> soit \({p\ne p'}\). Si \({n\in A_p\cap A_{p'}}\), alors \({n=\varphi(p,q)=\varphi(p',q')}\) avec \(q\) et \(q'\) entiers. Par injectivité, \({p=p'}\), ce qui est absurde. Donc \({A_p\cap A_{p'}=\varnothing}\).<br><b>Réunion :</b> chaque \(A_p\) est une partie de \(\mathbb N^*\). Et tout \({n\in\mathbb N^*}\) s’écrit \({\varphi(p,q)}\), donc \({n\in A_p}\).<br>\(A_0\) est l’ensemble des entiers naturels impairs. \(A_1\) est l’ensemble des \({2(2q+1)=4q+2}\), avec \({q\in\mathbb N}\) : les entiers pairs qui ne sont pas multiples de 4.</li></ol></details></div></article>
+
+</div>

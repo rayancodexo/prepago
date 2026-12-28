@@ -1,0 +1,277 @@
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<!-- Dénombrement. PCSI, programme officiel de mathématiques, partie 3.8.
+     Texte, formules en LaTeX entre \( \) ou \[ \], figures en SVG. Le reste est fait par /course.js. -->
+<div data-course-panel="course">
+<p data-course-lead>Combien de codes à 4 chiffres ? Combien de façons de choisir 3 délégués ? Ce chapitre t’apprend à compter sans faire la liste. Tu t’en serviras tout de suite après, en probabilités.</p>
+
+<section data-title="1. Cardinal">
+<div>
+<h2>1. Le cardinal d’un ensemble fini</h2>
+<p>Un ensemble non vide \(E\) est <b>fini</b> si on peut numéroter tous ses éléments de 1 à \(n\), une seule fois chacun, avec \({n\in\mathbb N^*}\). Autrement dit, il existe une bijection de \([\![1,n]\!]\) sur \(E\).</p>
+<p>Cet entier \(n\) ne dépend pas de la numérotation : on l’admet. C’est le <b>cardinal</b> de \(E\), c’est-à-dire son nombre d’éléments. L’ensemble vide est fini, de cardinal 0.</p>
+<div class="co-key">\[|E|=\mathrm{card}(E)=\#E\]</div>
+<p>Les trois notations veulent dire la même chose.</p>
+<p><b>Exemples.</b></p>
+<ul><li>\({|\{a,b,c\}|=3}\).</li><li>\({|\{1,2,2,5\}|=3}\) : un élément répété ne compte qu’une fois.</li><li>Si \(p\) et \(q\) sont des entiers avec \({p\le q}\), alors \({|[\![p,q]\!]|=q-p+1}\). De 10 à 25, il y a 16 entiers.</li></ul>
+<p>Deux ensembles finis ont le même cardinal si, et seulement si, il existe une bijection de l’un sur l’autre.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Entre \(p\) et \(q\), n’oublie pas le \(+1\). De 3 à 5, il y a trois entiers, pas deux.</div><div><b>Hors programme</b>La construction théorique des entiers et du cardinal. Ici, les propriétés intuitives sont admises.</div></aside>
+</section>
+
+<section data-title="2. Parties, applications">
+<div>
+<h2>2. Comparer deux cardinaux</h2>
+<h3>Une partie d’un ensemble fini</h3>
+<p>Soit \(E\) un ensemble fini et \({A\subset E}\). Alors \(A\) est fini, et :</p>
+<div class="co-key">\[|A|\le|E|\]\[|A|=|E|\iff A=E\]</div>
+<p>Le <b>cas d’égalité</b> est très utile. Il remplace une double inclusion : tu montres une seule inclusion, puis l’égalité des cardinaux.</p>
+<h3>Une application entre deux ensembles finis</h3>
+<p>Soit \({f:E\to F}\) avec \(E\) et \(F\) finis. L’image \(f(E)\) a au plus \(|E|\) éléments. Elle en a exactement \(|E|\) si, et seulement si, \(f\) est injective. Donc :</p>
+<ul><li>si \(f\) est injective, \({|E|\le|F|}\) ;</li><li>si \(f\) est surjective, \({|E|\ge|F|}\).</li></ul>
+<h3>Le théorème à connaître</h3>
+<p>Soit \(E\) et \(F\) deux ensembles <b>finis</b> de <b>même cardinal</b>, et \({f:E\to F}\). Alors :</p>
+<div class="co-key">\[\begin{aligned}f\text{ bijective}&amp;\iff f\text{ injective}\\&amp;\iff f\text{ surjective}\end{aligned}\]</div>
+<p><b>Preuve.</b> Une bijection est injective et surjective. Il reste deux points.</p>
+<ul><li>Si \(f\) est injective, \({|f(E)|=|E|=|F|}\). Or \({f(E)\subset F}\). Par le cas d’égalité, \({f(E)=F}\) : \(f\) est surjective, donc bijective.</li><li>Si \(f\) est surjective, \({|f(E)|=|F|=|E|}\). Donc \(f\) est injective, et elle est bijective.</li></ul>
+<div class="co-fig"><svg viewBox="0 0 424 226" style="max-width:440px" role="img" aria-label="Deux applications entre ensembles à 3 éléments. À gauche, chaque point d’arrivée est atteint une fois. À droite, a est atteint deux fois et c n’est jamais atteint"><ellipse class="w" cx="44" cy="112" rx="34" ry="78"/><ellipse class="w" cx="166" cy="112" rx="34" ry="78"/><text class="it" x="44" y="24" text-anchor="middle" font-size="19">E</text><text class="it" x="166" y="24" text-anchor="middle" font-size="19">F</text><circle cx="54" cy="66" r="4" fill="#121E35"/><text class="sm" x="36" y="71" text-anchor="middle">1</text><circle cx="156" cy="66" r="4" fill="#121E35"/><text class="it" x="176" y="72" text-anchor="middle" font-size="19">a</text><circle cx="54" cy="112" r="4" fill="#121E35"/><text class="sm" x="36" y="117" text-anchor="middle">2</text><circle cx="156" cy="112" r="4" fill="#121E35"/><text class="it" x="176" y="118" text-anchor="middle" font-size="19">b</text><circle cx="54" cy="158" r="4" fill="#121E35"/><text class="sm" x="36" y="163" text-anchor="middle">3</text><circle cx="156" cy="158" r="4" fill="#121E35"/><text class="it" x="176" y="164" text-anchor="middle" font-size="19">c</text><path class="v" style="stroke:var(--tone)" d="M61.3 69.3L147.8 108.3"/><path class="v" style="stroke:var(--tone)" d="M-5 8L0 0L5 8" transform="translate(147.8 108.3) rotate(114.3)"/><path class="v" style="stroke:var(--tone)" d="M61.3 108.7L147.8 69.7"/><path class="v" style="stroke:var(--tone)" d="M-5 8L0 0L5 8" transform="translate(147.8 69.7) rotate(65.7)"/><path class="v" style="stroke:var(--tone)" d="M62.0 158.0L147.0 158.0"/><path class="v" style="stroke:var(--tone)" d="M-5 8L0 0L5 8" transform="translate(147.0 158.0) rotate(90.0)"/><text class="sm" x="105" y="216" text-anchor="middle">bijective</text><ellipse class="w" cx="264" cy="112" rx="34" ry="78"/><ellipse class="w" cx="386" cy="112" rx="34" ry="78"/><text class="it" x="264" y="24" text-anchor="middle" font-size="19">E</text><text class="it" x="386" y="24" text-anchor="middle" font-size="19">F</text><circle cx="274" cy="66" r="4" fill="#121E35"/><text class="sm" x="256" y="71" text-anchor="middle">1</text><circle cx="376" cy="66" r="4" fill="#121E35"/><text class="it" x="396" y="72" text-anchor="middle" font-size="19">a</text><circle cx="274" cy="112" r="4" fill="#121E35"/><text class="sm" x="256" y="117" text-anchor="middle">2</text><circle cx="376" cy="112" r="4" fill="#121E35"/><text class="it" x="396" y="118" text-anchor="middle" font-size="19">b</text><circle cx="274" cy="158" r="4" fill="#121E35"/><text class="sm" x="256" y="163" text-anchor="middle">3</text><circle cx="376" cy="158" r="5" style="fill:none;stroke:#B8620E;stroke-width:2.5"/><text class="it" x="396" y="164" text-anchor="middle" font-size="19" style="fill:#B8620E">c</text><path class="v" style="stroke:var(--tone)" d="M282.0 66.0L367.0 66.0"/><path class="v" style="stroke:var(--tone)" d="M-5 8L0 0L5 8" transform="translate(367.0 66.0) rotate(90.0)"/><path class="v" style="stroke:var(--tone)" d="M281.3 108.7L367.8 69.7"/><path class="v" style="stroke:var(--tone)" d="M-5 8L0 0L5 8" transform="translate(367.8 69.7) rotate(65.7)"/><path class="v" style="stroke:var(--tone)" d="M281.3 154.7L367.8 115.7"/><path class="v" style="stroke:var(--tone)" d="M-5 8L0 0L5 8" transform="translate(367.8 115.7) rotate(65.7)"/><text class="sm" x="325" y="216" text-anchor="middle">ni injective, ni surjective</text></svg></div>
+<p><b>Exemple.</b> Soit \({f:[\![0,4]\!]\to[\![0,4]\!]}\) qui à \(x\) associe le reste de \(2x\) dans la division par 5. Ses valeurs sont 0, 2, 4, 1, 3. Elles sont distinctes : \(f\) est injective, donc bijective. Inutile de vérifier la surjectivité.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>C’est faux pour un ensemble infini. \({n\mapsto n+1}\), de \(\mathbb N\) dans \(\mathbb N\), est injective. Mais 0 n’a pas d’antécédent.</div><div><b>À retenir</b>Si \({|E|\gt|F|}\), aucune application de \(E\) dans \(F\) n’est injective. Parmi 13 personnes, deux au moins sont nées le même mois.</div></aside>
+</section>
+
+<section data-title="3. Réunion, différence">
+<div>
+<h2>3. Réunion, différence, complémentaire</h2>
+<p>Soit \(A\) et \(B\) deux ensembles finis. S’ils sont <b>disjoints</b> (\({A\cap B=\varnothing}\)), on additionne :</p>
+<div class="co-key">\[|A\cup B|=|A|+|B|\]</div>
+<p>Cela reste vrai pour plusieurs ensembles finis <b>disjoints deux à deux</b>. C’est la règle du « découpage en cas » : chaque objet est dans un cas, et un seul.</p>
+<p>Dans le cas général :</p>
+<div class="co-key">\[|A\setminus B|=|A|-|A\cap B|\]\[|A\cup B|=|A|+|B|-|A\cap B|\]</div>
+<p>Si \(E\) est fini et \({A\subset E}\), le complémentaire de \(A\) dans \(E\) vérifie :</p>
+<div class="co-key">\[|\overline A|=|E|-|A|\]</div>
+<details><summary>Voir la démonstration</summary><p>\(A\) est la réunion disjointe de \({A\cap B}\) et de \({A\setminus B}\). Donc \({|A|=|A\cap B|+|A\setminus B|}\). C’est la première formule.</p><p>\({A\cup B}\) est la réunion disjointe de \({A\setminus B}\) et de \(B\). Donc \({|A\cup B|=|A\setminus B|+|B|}\), et on remplace \({|A\setminus B|}\).</p><p>Le complémentaire est \({E\setminus A}\), et \({E\cap A=A}\).</p></details>
+<h3>Exemple</h3>
+<p>Dans une classe de 40 élèves, 24 aiment les maths et 18 aiment la physique. Parmi eux, 7 aiment les deux.</p>
+<div class="co-fig"><svg viewBox="0 0 420 230" style="max-width:440px" role="img" aria-label="Dans la classe de 40 élèves : 17 aiment les maths seulement, 7 les deux, 11 la physique seulement, 5 aucune des deux"><rect class="w" x="12" y="12" width="396" height="206" rx="4"/><circle cx="160" cy="120" r="80" style="fill:var(--tone);fill-opacity:.14;stroke:var(--tone);stroke-width:2.5"/><circle cx="256" cy="120" r="72" style="fill:#B8620E;fill-opacity:.14;stroke:#B8620E;stroke-width:2.5"/><text class="sm" x="122" y="127" text-anchor="middle" style="font-size:20px">17</text><text class="sm" x="212" y="127" text-anchor="middle" style="font-size:20px">7</text><text class="sm" x="286" y="127" text-anchor="middle" style="font-size:20px">11</text><text class="sm" x="370" y="200" text-anchor="middle" style="font-size:20px">5</text><text class="sm" x="70" y="38" text-anchor="middle" style="fill:var(--tone)">Maths : 24</text><text class="sm" x="346" y="38" text-anchor="middle" style="fill:#B8620E">Physique : 18</text></svg></div>
+<ul><li>Au moins une des deux : \({24+18-7=35}\).</li><li>Aucune : \({40-35=5}\).</li><li>Les maths seulement : \({24-7=17}\).</li></ul>
+</div>
+<aside><div><b>À retenir</b>Dans \({|A|+|B|}\), les éléments communs sont comptés deux fois. On les enlève une fois.</div><div><b>Au concours</b>« Au moins un » ? Compte le contraire, « aucun », et soustrais du total.</div><div><b>Hors programme</b>La formule du crible, pour une réunion de trois ensembles ou plus.</div></aside>
+</section>
+
+<section data-title="4. Produit">
+<div>
+<h2>4. Produit : faire des choix successifs</h2>
+<p>Soit \(p\in\mathbb N^*\) et \(E_1,\dots,E_p\) des ensembles finis. Alors :</p>
+<div class="co-key">\[|E_1\times E_2\times\dots\times E_p|=|E_1|\times|E_2|\times\dots\times|E_p|\]\[|E^p|=|E|^p\]</div>
+<p>Un élément de \(E^p\) est une <b>\(p\)-liste</b> (ou \(p\)-uplet) d’éléments de \(E\). L’ordre compte, et les répétitions sont permises : \({(1,2)\ne(2,1)}\), et \((1,1)\) est une 2-liste.</p>
+<p><b>Pourquoi un produit ?</b> Pour \({E_1\times E_2}\), on range les couples selon leur premier élément. Il y a \(|E_1|\) paquets disjoints de \(|E_2|\) couples. Pour \(p\) ensembles, on recommence de proche en proche.</p>
+<div class="co-fig"><svg viewBox="0 0 420 262" style="max-width:440px" role="img" aria-label="Arbre des couples de a, b par 1, 2, 3 : deux branches, puis trois branches, donc six couples"><circle cx="24" cy="146" r="4" fill="#121E35"/><path class="v" style="stroke:#B8620E" d="M24 146L142 86"/><text class="it" x="158" y="92" text-anchor="middle" font-size="19">a</text><path class="v" d="M174 86L282 48"/><text class="sm" x="294" y="53" text-anchor="middle">1</text><text class="sm" x="364" y="53" text-anchor="middle">(a, 1)</text><path class="v" d="M174 86L282 86"/><text class="sm" x="294" y="91" text-anchor="middle">2</text><text class="sm" x="364" y="91" text-anchor="middle">(a, 2)</text><path class="v" d="M174 86L282 124"/><text class="sm" x="294" y="129" text-anchor="middle">3</text><text class="sm" x="364" y="129" text-anchor="middle">(a, 3)</text><path class="v" style="stroke:#B8620E" d="M24 146L142 206"/><text class="it" x="158" y="212" text-anchor="middle" font-size="19">b</text><path class="v" d="M174 206L282 168"/><text class="sm" x="294" y="173" text-anchor="middle">1</text><text class="sm" x="364" y="173" text-anchor="middle">(b, 1)</text><path class="v" d="M174 206L282 206"/><text class="sm" x="294" y="211" text-anchor="middle">2</text><text class="sm" x="364" y="211" text-anchor="middle">(b, 2)</text><path class="v" d="M174 206L282 244"/><text class="sm" x="294" y="249" text-anchor="middle">3</text><text class="sm" x="364" y="249" text-anchor="middle">(b, 3)</text><text class="sm" x="80" y="20" text-anchor="middle" style="fill:#B8620E">2 choix</text><text class="sm" x="226" y="20" text-anchor="middle" style="fill:var(--tone)">3 choix</text><text class="sm" x="364" y="20" text-anchor="middle">2 × 3 = 6</text></svg></div>
+<h3>En pratique</h3>
+<p>On construit l’objet étape par étape. À chaque étape, le <b>nombre</b> de choix ne doit pas dépendre des choix déjà faits. Alors on multiplie.</p>
+<p><b>Exemple.</b> Un code a une lettre (26 choix), puis trois chiffres (10 choix chacun). Il y a \({26\times10^3=26\,000}\) codes.</p>
+</div>
+<aside><div><b>À retenir</b>« <b>Et</b> ensuite » : on multiplie. « <b>Ou</b> bien », avec des cas disjoints : on additionne.</div><div><b class="is-trap">Piège</b>Chaque objet doit être obtenu une fois, et une seule. Sinon, tu comptes trop.</div></aside>
+</section>
+
+<section data-title="5. Applications, 2ⁿ">
+<div>
+<h2>5. Compter les applications et les parties</h2>
+<h3>Toutes les applications</h3>
+<p>Soit \(E\) de cardinal \({p\ge1}\) et \(F\) de cardinal \(n\). Pour définir une application de \(E\) dans \(F\), on choisit l’image de chacun des \(p\) éléments. Il y a \(n\) choix à chaque fois :</p>
+<div class="co-key">\[\text{nombre d’applications de }E\text{ dans }F=|F|^{|E|}=n^p\]</div>
+<p><b>Exemple.</b> De \(\{1,2,3\}\) dans \(\{a,b\}\), il y a \({2^3=8}\) applications.</p>
+<h3>Toutes les parties</h3>
+<p>Soit \(E\) de cardinal \({n\in\mathbb N}\). L’ensemble de ses parties se note \(\mathcal P(E)\).</p>
+<div class="co-key">\[|\mathcal P(E)|=2^n\]</div>
+<p><b>Preuve.</b> Si \({n=0}\), la seule partie est \(\varnothing\), et \({2^0=1}\). Si \({n\ge1}\), on note \({E=\{x_1,\dots,x_n\}}\). Choisir une partie, c’est décider pour chaque \(x_i\) : dedans ou dehors. Cela fait \(n\) décisions à 2 choix, donc \(2^n\) parties.</p>
+<p><b>Exemple.</b> \({E=\{a,b,c\}}\) a 8 parties : \(\varnothing\), \(\{a\}\), \(\{b\}\), \(\{c\}\), \(\{a,b\}\), \(\{a,c\}\), \(\{b,c\}\) et \(E\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>C’est « arrivée puissance départ ». De 3 éléments vers 2, on trouve \({2^3=8}\), pas \({3^2=9}\).</div><div><b class="is-trap">Piège</b>N’oublie ni \(\varnothing\) ni \(E\) quand tu fais la liste des parties.</div></aside>
+</section>
+
+<section data-title="6. Sans répétition">
+<div>
+<h2>6. Listes d’éléments distincts, injections, permutations</h2>
+<p>Soit \(E\) de cardinal \(n\) et \({p\in\mathbb N^*}\). On cherche les \(p\)-listes \({(x_1,\dots,x_p)}\) d’éléments <b>deux à deux distincts</b> de \(E\).</p>
+<p>Il y a \(n\) choix pour \(x_1\), puis \({n-1}\) pour \(x_2\), et ainsi de suite. Pour \(x_p\), il reste \({n-(p-1)}\) choix. Si \({1\le p\le n}\), leur nombre est :</p>
+<div class="co-key">\[n(n-1)\cdots(n-p+1)=\frac{n!}{(n-p)!}\]</div>
+<p>Si \({p\gt n}\), il n’y en a aucune : on n’a pas assez d’éléments.</p>
+<p><b>Exemple.</b> 10 coureurs, un podium (or, argent, bronze). Il y a \({10\times9\times8=720}\) podiums.</p>
+<h3>Les applications injectives</h3>
+<p>Soit \(F\) de cardinal \(n\) et \({E=\{e_1,\dots,e_p\}}\) de cardinal \(p\). Une application \({f:E\to F}\) est donnée par la liste \({(f(e_1),\dots,f(e_p))}\). Elle est injective quand ces images sont distinctes. C’est donc le même nombre :</p>
+<div class="co-key">\[\frac{n!}{(n-p)!}\text{ injections de }E\text{ dans }F,\text{ si }1\le p\le n\]</div>
+<p>Si \({p\gt n}\), il n’y en a aucune.</p>
+<h3>Les permutations</h3>
+<p>Une <b>permutation</b> de \(E\) est une bijection de \(E\) sur \(E\). Si \(E\) est fini, c’est la même chose qu’une injection de \(E\) dans \(E\) (partie 2). On prend \({p=n}\) :</p>
+<div class="co-key">\[\text{nombre de permutations de }E=n!\]</div>
+<p>C’est aussi le nombre de façons de ranger \(n\) objets distincts dans un ordre. <b>Exemple :</b> 5 livres sur une étagère, \({5!=120}\) rangements.</p>
+</div>
+<aside><div><b>Le contrôle</b>Le produit \({n(n-1)\cdots(n-p+1)}\) a \(p\) facteurs. Compte-les.</div><div><b>Remarque</b>Beaucoup de livres appellent « arrangement » une \(p\)-liste d’éléments distincts.</div></aside>
+</section>
+
+<section data-title="7. Combinaisons">
+<div>
+<h2>7. Choisir sans ordre : les combinaisons</h2>
+<p>Une <b>\(p\)-combinaison</b> de \(E\) est une partie de \(E\) à \(p\) éléments. L’ordre ne compte pas, et il n’y a pas de répétition : \({\{a,b\}=\{b,a\}}\).</p>
+<p>Si \(E\) est de cardinal \(n\) et \({0\le p\le n}\), leur nombre est :</p>
+<div class="co-key">\[\binom np=\frac{n!}{p!\,(n-p)!}\]</div>
+<p>On lit « \(p\) parmi \(n\) ». Si \({p\gt n}\), il n’y en a aucune, et \({\binom np=0}\).</p>
+<p><b>Preuve.</b> Si \({p=0}\), il y a une seule partie, \(\varnothing\), et la formule donne 1. Supposons \({p\ge1}\). Pour écrire une \(p\)-liste d’éléments distincts, on choisit la partie de ses \(p\) éléments, puis on les range. Chaque partie donne \(p!\) listes. Donc :</p>
+\[\frac{n!}{(n-p)!}=p!\times\text{(nombre de parties à }p\text{ éléments)}\]
+<p>Il reste à diviser par \(p!\).</p>
+<div class="co-fig co-lab" data-lab="denombCombinaisons">
+<div class="co-row"><label for="coDenP"><b>Bouge \(p\) :</b></label><output for="coDenP"></output></div>
+<div class="co-row"><input id="coDenP" type="range" min="0" max="4" step="1" value="2"></div>
+<div><svg data-plot="lists" viewBox="0 0 420 300" role="img" aria-label="Listes d’éléments distincts de a, b, c, d, rangées par partie"></svg><p>Une case = une partie de \(\{a,b,c,d\}\) et toutes ses listes</p></div>
+<div><svg data-plot="bars" viewBox="0 0 300 300" role="img" aria-label="Nombre de parties à p éléments d’un ensemble à 4 éléments"></svg><p>Nombre de cases pour chaque \(p\)</p></div>
+<div class="co-row is-picks"><button type="button" data-q="1">1 lettre</button><button type="button" data-q="2">2 lettres</button><button type="button" data-q="3">3 lettres</button></div>
+</div>
+<p><b>Exemple.</b> On choisit 3 délégués parmi 10 élèves, tous avec le même rôle. Il y a \({\binom{10}3=\dfrac{10\times9\times8}{3!}=120}\) choix.</p>
+<h3>Deux égalités, sans calcul</h3>
+<ul><li>\({\binom np=\binom n{n-p}}\) : choisir les \(p\) éléments pris, c’est choisir les \({n-p}\) éléments laissés.</li><li>\({\displaystyle\sum_{p=0}^{n}\binom np=2^n}\) : on range toutes les parties de \(E\) selon leur cardinal.</li></ul>
+</div>
+<aside><div><b class="is-trap">Piège</b>Président, trésorier, secrétaire : les rôles sont différents, donc l’ordre compte. Parmi 10, il y a 720 choix, pas 120.</div><div><b>Rappel</b>Le calcul avec les \(\binom np\) est dans le chapitre « Compléments de calcul algébrique ». Ici, on leur donne un sens.</div></aside>
+</section>
+
+<section data-title="8. Pascal et binôme">
+<div>
+<h2>8. Pascal et le binôme, prouvés en comptant</h2>
+<p>Le programme demande ces deux preuves <b>combinatoires</b>. Pas de factorielle : on range des objets par cas, puis on compte.</p>
+<h3>La formule de Pascal</h3>
+<p>Pour \({n\in\mathbb N}\) et \({p\in\mathbb N^*}\) :</p>
+<div class="co-key">\[\binom{n+1}p=\binom n{p-1}+\binom np\]</div>
+<p><b>Preuve.</b> Soit \(E\) de cardinal \({n+1}\). On fixe un élément \(a\) de \(E\). Les parties de \(E\) à \(p\) éléments sont de deux sortes, sans mélange possible.</p>
+<ul><li><b>Celles qui contiennent \(a\).</b> Il reste \({p-1}\) éléments à choisir parmi les \(n\) autres : \(\binom n{p-1}\) parties.</li><li><b>Celles qui ne contiennent pas \(a\).</b> On choisit les \(p\) éléments parmi les \(n\) autres : \(\binom np\) parties.</li></ul>
+<p>On additionne.</p>
+<div class="co-fig"><svg viewBox="0 0 420 200" style="max-width:440px" role="img" aria-label="Les dix parties à 3 éléments de 1, 2, 3, 4, 5 : six contiennent 5, quatre ne le contiennent pas"><rect x="8" y="44" width="236" height="118" rx="6" style="fill:#B8620E;fill-opacity:.10;stroke:#B8620E;stroke-width:2"/><rect x="256" y="44" width="156" height="118" rx="6" style="fill:var(--tone);fill-opacity:.08;stroke:var(--tone);stroke-width:2"/><text class="sm" x="66" y="76" text-anchor="middle">{1, 2, <tspan style="fill:#B8620E;font-weight:700">5</tspan>}</text><text class="sm" x="186" y="76" text-anchor="middle">{1, 3, <tspan style="fill:#B8620E;font-weight:700">5</tspan>}</text><text class="sm" x="66" y="110" text-anchor="middle">{1, 4, <tspan style="fill:#B8620E;font-weight:700">5</tspan>}</text><text class="sm" x="186" y="110" text-anchor="middle">{2, 3, <tspan style="fill:#B8620E;font-weight:700">5</tspan>}</text><text class="sm" x="66" y="144" text-anchor="middle">{2, 4, <tspan style="fill:#B8620E;font-weight:700">5</tspan>}</text><text class="sm" x="186" y="144" text-anchor="middle">{3, 4, <tspan style="fill:#B8620E;font-weight:700">5</tspan>}</text><text class="sm" x="334" y="68" text-anchor="middle">{1, 2, 3}</text><text class="sm" x="334" y="95" text-anchor="middle">{1, 2, 4}</text><text class="sm" x="334" y="122" text-anchor="middle">{1, 3, 4}</text><text class="sm" x="334" y="149" text-anchor="middle">{2, 3, 4}</text><text class="sm" x="126" y="30" text-anchor="middle" style="fill:#B8620E">5 est dedans</text><text class="sm" x="334" y="30" text-anchor="middle" style="fill:var(--tone)">5 est dehors</text><text class="sm" x="126" y="188" text-anchor="middle">2 parmi 4 : 6 parties</text><text class="sm" x="334" y="188" text-anchor="middle">3 parmi 4 : 4 parties</text></svg></div>
+<h3>La formule du binôme</h3>
+<p>Pour \(a\) et \(b\) complexes et \({n\in\mathbb N^*}\) :</p>
+<div class="co-key">\[(a+b)^n=\sum_{k=0}^{n}\binom nk\,a^k\,b^{n-k}\]</div>
+<p><b>Preuve.</b> On écrit \({(a+b)^n}\) comme un produit de \(n\) parenthèses :</p>
+\[\underbrace{(a+b)(a+b)\cdots(a+b)}_{n\text{ parenthèses}}\]
+<p>Pour développer, on prend \(a\) ou \(b\) dans chaque parenthèse, de toutes les façons possibles. Puis on additionne les produits obtenus.</p>
+<p>Si on prend \(a\) dans exactement \(k\) parenthèses, on prend \(b\) dans les \({n-k}\) autres. Le produit vaut \({a^kb^{n-k}}\). Il y a \(\binom nk\) façons de choisir ces \(k\) parenthèses. On regroupe selon \(k\), de 0 à \(n\).</p>
+<p><b>Exemple.</b> Dans \({(a+b)^3}\), le produit \({a^2b}\) vient de \(aab\), \(aba\) et \(baa\). Son coefficient est \({\binom32=3}\).</p>
+</div>
+<aside><div><b>Au concours</b>« Démontrer par un dénombrement » : annonce l’ensemble que tu comptes. Compte-le de deux façons. Conclus.</div><div><b>L’hypothèse cachée</b>On a regroupé les \(a\) et les \(b\) : cela utilise \({ab=ba}\), vrai dans \(\mathbb C\).</div></aside>
+</section>
+
+<section data-title="9. Quelle formule ?">
+<div>
+<h2>9. Choisir la bonne formule</h2>
+<p>Pose deux questions. L’ordre <span class="co-nowrap">compte-t-il</span> ? <span class="co-nowrap">Peut-on</span> répéter un élément ? Une boîte contient \(n\) jetons numérotés, et on en tire \(p\).</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Tirage</th><th>Objet</th><th>Nombre</th><th>\(n=10\), \(p=3\)</th></tr></thead><tbody>
+<tr><td><b>Successif avec remise</b><br>ordre, répétition possible</td><td>\(p\)-liste, application</td><td>\(n^p\)</td><td>1 000</td></tr>
+<tr><td><b>Successif sans remise</b><br>ordre, pas de répétition</td><td>\(p\)-liste d’éléments distincts, injection</td><td>\(\dfrac{n!}{(n-p)!}\)</td><td>720</td></tr>
+<tr><td><b>Simultané</b><br>ni ordre, ni répétition</td><td>partie, \(p\)-combinaison</td><td>\(\dbinom np\)</td><td>120</td></tr>
+</tbody></table></div>
+<p>Les deux dernières lignes supposent \({1\le p\le n}\).</p>
+<h3>« Au moins un »</h3>
+<p>Un groupe a 6 filles et 4 garçons. Combien d’équipes de 3 avec au moins un garçon ?</p>
+<p>Il y a \({\binom{10}3=120}\) équipes en tout, et \({\binom63=20}\) sans garçon. Il reste \({120-20=100}\) équipes.</p>
+<h3>Des lettres répétées</h3>
+<p>Combien de mots, avec ou sans sens, avec les lettres de ANANAS ? On choisit les places :</p>
+<ul><li>3 places parmi 6 pour les A : \({\binom63=20}\) ;</li><li>2 places parmi les 3 restantes pour les N : \({\binom32=3}\) ;</li><li>la dernière place est pour le S.</li></ul>
+<p>Cela fait \({20\times3\times1=60}\) mots.</p>
+</div>
+<aside><div class="is-long"><b class="is-trap">Piège</b>Pour « au moins un garçon », ne fais pas « un garçon (4), puis 2 autres personnes (\(\binom92=36\)) ». Tu trouves 144, plus que le total ! Une équipe avec deux garçons est comptée deux fois.</div><div><b>Le réflexe</b>Teste ta formule avec de petites valeurs, et fais la liste à la main.</div></aside>
+</section>
+
+<section data-title="10. Dénombrable">
+<div>
+<h2>10. Et l’infini ? Les ensembles dénombrables</h2>
+<p>Un ensemble \(E\) est <b>dénombrable</b> s’il existe une bijection de \(\mathbb N\) sur \(E\).</p>
+<p>Autrement dit, on peut écrire tous ses éléments dans une liste infinie \(x_0,x_1,x_2,\dots\) où chacun apparaît une fois, et une seule.</p>
+<h3>Trois exemples</h3>
+<ul><li><b>Les entiers pairs.</b> \({n\mapsto2n}\) est une bijection de \(\mathbb N\) sur l’ensemble des entiers naturels pairs. Il est donc dénombrable.</li><li><b>L’ensemble \(\mathbb Z\).</b> On alterne les signes : 0, \(-1\), 1, \(-2\), 2, \(-3\), 3...\[f(n)=\begin{cases}\dfrac n2&amp;\text{si }n\text{ est pair}\\[2.5mm]-\dfrac{n+1}2&amp;\text{si }n\text{ est impair}\end{cases}\]Les \(n\) pairs donnent une fois chaque entier \({\ge0}\). Les \(n\) impairs donnent une fois chaque entier \({\lt0}\).</li><li><b>L’ensemble \(\mathbb N^2\).</b> On numérote les couples \((i,j)\) diagonale par diagonale. Sur une diagonale, \({i+j}\) est constant. Chaque diagonale est finie, donc chaque couple finit par avoir son numéro.</li></ul>
+<div class="co-fig"><svg viewBox="0 0 340 300" style="max-width:340px" role="img" aria-label="Les couples (i, j) numérotés de 0 à 14 : (0, 0) porte le numéro 0, puis (1, 0) et (0, 1) portent 1 et 2, et ainsi de suite par diagonales"><path class="ax" d="M62 256H316M62 256V22"/><path class="v" style="stroke:var(--tone)" d="M112.0 256.0L75.0 219.0"/><path class="v" style="stroke:var(--tone)" d="M-5 8L0 0L5 8" transform="translate(75.0 219.0) rotate(-45.0)"/><path class="v" style="stroke:var(--tone)" d="M162.0 256.0L75.0 169.0"/><path class="v" style="stroke:var(--tone)" d="M-5 8L0 0L5 8" transform="translate(75.0 169.0) rotate(-45.0)"/><path class="v" style="stroke:var(--tone)" d="M212.0 256.0L75.0 119.0"/><path class="v" style="stroke:var(--tone)" d="M-5 8L0 0L5 8" transform="translate(75.0 119.0) rotate(-45.0)"/><path class="v" style="stroke:var(--tone)" d="M262.0 256.0L75.0 69.0"/><path class="v" style="stroke:var(--tone)" d="M-5 8L0 0L5 8" transform="translate(75.0 69.0) rotate(-45.0)"/><text class="sm" x="62" y="290" text-anchor="middle" style="fill:var(--co-grey)">0</text><text class="sm" x="32" y="261" text-anchor="middle" style="fill:var(--co-grey)">0</text><circle cx="62" cy="256" r="14" style="fill:#fff;stroke:var(--tone);stroke-width:1.5"/><text class="sm" x="62" y="261" text-anchor="middle">0</text><circle cx="62" cy="206" r="14" style="fill:#fff;stroke:var(--tone);stroke-width:1.5"/><text class="sm" x="62" y="211" text-anchor="middle">2</text><circle cx="62" cy="156" r="14" style="fill:#fff;stroke:var(--tone);stroke-width:1.5"/><text class="sm" x="62" y="161" text-anchor="middle">5</text><circle cx="62" cy="106" r="14" style="fill:#fff;stroke:var(--tone);stroke-width:1.5"/><text class="sm" x="62" y="111" text-anchor="middle">9</text><circle cx="62" cy="56" r="14" style="fill:#fff;stroke:var(--tone);stroke-width:1.5"/><text class="sm" x="62" y="61" text-anchor="middle">14</text><text class="sm" x="112" y="290" text-anchor="middle" style="fill:var(--co-grey)">1</text><text class="sm" x="32" y="211" text-anchor="middle" style="fill:var(--co-grey)">1</text><circle cx="112" cy="256" r="14" style="fill:#fff;stroke:var(--tone);stroke-width:1.5"/><text class="sm" x="112" y="261" text-anchor="middle">1</text><circle cx="112" cy="206" r="14" style="fill:#fff;stroke:var(--tone);stroke-width:1.5"/><text class="sm" x="112" y="211" text-anchor="middle">4</text><circle cx="112" cy="156" r="14" style="fill:#fff;stroke:var(--tone);stroke-width:1.5"/><text class="sm" x="112" y="161" text-anchor="middle">8</text><circle cx="112" cy="106" r="14" style="fill:#fff;stroke:var(--tone);stroke-width:1.5"/><text class="sm" x="112" y="111" text-anchor="middle">13</text><text class="sm" x="162" y="290" text-anchor="middle" style="fill:var(--co-grey)">2</text><text class="sm" x="32" y="161" text-anchor="middle" style="fill:var(--co-grey)">2</text><circle cx="162" cy="256" r="14" style="fill:#fff;stroke:var(--tone);stroke-width:1.5"/><text class="sm" x="162" y="261" text-anchor="middle">3</text><circle cx="162" cy="206" r="14" style="fill:#fff;stroke:var(--tone);stroke-width:1.5"/><text class="sm" x="162" y="211" text-anchor="middle">7</text><circle cx="162" cy="156" r="14" style="fill:#fff;stroke:var(--tone);stroke-width:1.5"/><text class="sm" x="162" y="161" text-anchor="middle">12</text><text class="sm" x="212" y="290" text-anchor="middle" style="fill:var(--co-grey)">3</text><text class="sm" x="32" y="111" text-anchor="middle" style="fill:var(--co-grey)">3</text><circle cx="212" cy="256" r="14" style="fill:#fff;stroke:var(--tone);stroke-width:1.5"/><text class="sm" x="212" y="261" text-anchor="middle">6</text><circle cx="212" cy="206" r="14" style="fill:#fff;stroke:var(--tone);stroke-width:1.5"/><text class="sm" x="212" y="211" text-anchor="middle">11</text><text class="sm" x="262" y="290" text-anchor="middle" style="fill:var(--co-grey)">4</text><text class="sm" x="32" y="61" text-anchor="middle" style="fill:var(--co-grey)">4</text><circle cx="262" cy="256" r="14" style="fill:#fff;stroke:var(--tone);stroke-width:1.5"/><text class="sm" x="262" y="261" text-anchor="middle">10</text><text class="it" x="322" y="262" text-anchor="middle" font-size="19">i</text><text class="it" x="62" y="16" text-anchor="middle" font-size="19">j</text></svg></div>
+<p>On admet que \(\mathbb Q\) est dénombrable, et que \(\mathbb R\) ne l’est pas : aucune liste ne contient tous les réels.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Une partie stricte peut être « aussi grande » que le tout : les entiers pairs et \(\mathbb N\) sont en bijection. C’est impossible pour un ensemble fini.</div><div><b>Vocabulaire</b>Un ensemble fini n’est pas dénombrable, avec cette définition. On dit « <b>au plus dénombrable</b> » pour : fini ou dénombrable.</div></aside>
+</section>
+
+<section data-title="La méthode">
+<div>
+<h2>La méthode pour compter</h2>
+<ol><li><b>Décris un objet :</b> donne un exemple. <span class="co-nowrap">Est-ce</span> une liste, une partie, une application ?</li><li><b>Pose les deux questions :</b> l’ordre <span class="co-nowrap">compte-t-il</span> ? Peut-on répéter ?</li><li><b>Construis-le par étapes :</b> commence par la contrainte la plus forte. Multiplie les nombres de choix.</li><li><b>Sépare les cas si besoin :</b> ils doivent être disjoints et tout couvrir. Additionne.</li><li><b>« Au moins un » :</b> passe par le complémentaire.</li><li><b>Pour prouver une égalité :</b> compte le même ensemble de deux façons.</li></ol>
+</div>
+<aside><div><b>Le contrôle</b>Prends un objet au hasard. <span class="co-nowrap">Est-il</span> compté une fois, et une seule ? Ton résultat <span class="co-nowrap">est-il</span> plus petit que le total ?</div><div><b>Pas de panique</b>Le programme ne te demande pas d’écrire une bijection à chaque fois. Une construction claire suffit.</div></aside>
+</section>
+</div>
+
+<div data-course-panel="summary">
+<div class="co-bar"><div><h2>La fiche</h2><p>Cache les formules, dis-les de tête, puis vérifie.</p></div><button type="button" class="in-button" data-course-hide>Tout cacher</button></div>
+<div class="co-rows">
+<div><div><b>Cardinal d’un intervalle d’entiers</b><small>\(p\le q\) entiers</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(|[\![p,q]\!]|=q-p+1\)</span></button></div>
+<div><div><b>Partie d’un ensemble fini</b><small>\(A\subset E\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(|A|\le|E|\), et \(|A|=|E|\iff A=E\)</span></button></div>
+<div><div><b>Même cardinal fini</b><small>\(f:E\to F\), \(|E|=|F|\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(f\) injective \(\iff\) surjective \(\iff\) bijective</span></button></div>
+<div><div><b>Réunion de deux ensembles</b><small>Disjoints : le dernier terme est nul</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(|A\cup B|=|A|+|B|-|A\cap B|\)</span></button></div>
+<div><div><b>Différence, complémentaire</b><small>Complémentaire : \(A\subset E\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(|A\setminus B|=|A|-|A\cap B|\)<br>\(|\overline A|=|E|-|A|\)</span></button></div>
+<div><div><b>Produit</b><small>Choix successifs</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(|A\times B|=|A|\times|B|\qquad|E^p|=|E|^p\)</span></button></div>
+<div><div><b>Applications</b><small>De \(E\) (\(p\ge1\) éléments) dans \(F\) (\(n\))</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(|F|^{|E|}=n^p\)</span></button></div>
+<div><div><b>Parties</b><small>\(|E|=n\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(|\mathcal P(E)|=2^n\)</span></button></div>
+<div><div><b>\(p\)-listes distinctes, injections</b><small>\(1\le p\le n\), et 0 si \(p\gt n\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(n(n-1)\cdots(n-p+1)=\dfrac{n!}{(n-p)!}\)</span></button></div>
+<div><div><b>Permutations</b><small>\(|E|=n\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(n!\)</span></button></div>
+<div><div><b>Parties à \(p\) éléments</b><small>\(0\le p\le n\), et 0 si \(p\gt n\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\dbinom np=\dfrac{n!}{p!\,(n-p)!}\)</span></button></div>
+<div><div><b>Pascal</b><small>L’élément fixé est dedans ou dehors, \(p\ge1\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\dbinom{n+1}p=\dbinom n{p-1}+\dbinom np\)</span></button></div>
+<div><div><b>Binôme</b><small>On choisit les \(k\) parenthèses qui donnent \(a\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\displaystyle(a+b)^n=\sum_{k=0}^{n}\binom nk a^k\,b^{n-k}\)</span></button></div>
+<div><div><b>Dénombrable</b><small>\(\mathbb Z\), \(\mathbb N^2\), \(\mathbb Q\), mais pas \(\mathbb R\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>Il existe une bijection de \(\mathbb N\) sur \(E\)</span></button></div>
+</div>
+<p class="co-traps"><b>Les 3 pièges.</b> Injective suffit pour bijective entre deux ensembles finis de même cardinal, mais pas en général. Le nombre d’applications est arrivée puissance départ, pas l’inverse. « Au moins un » se compte avec le complémentaire, sinon on compte plusieurs fois le même objet.</p>
+</div>
+
+<div data-course-panel="easy">
+<h2>Exercices faciles</h2><p class="co-muted">Cherche d’abord seul. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>1. Sport et musique</h3>
+<p>Dans un internat de 45 élèves, 28 font du sport et 20 font de la musique. 9 élèves font les deux.</p>
+<ol><li>Combien d’élèves font au moins une des deux activités ?</li><li>Combien n’en font aucune ?</li><li>Combien font du sport, mais pas de musique ?</li><li>Combien font exactement une activité ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Donne un nom aux ensembles. « Au moins une », c’est une réunion.</p></details>
+<details><summary>Correction</summary><p>Soit \(E\) l’ensemble des élèves, \(S\) celui des sportifs et \(M\) celui des musiciens. Ils sont finis, avec \({|E|=45}\), \({|S|=28}\), \({|M|=20}\) et \({|S\cap M|=9}\).</p><ol><li>\({|S\cup M|=|S|+|M|-|S\cap M|}\), donc \({|S\cup M|=28+20-9=39}\).</li><li>C’est le complémentaire de \({S\cup M}\) dans \(E\) : \({45-39=6}\) élèves.</li><li>\({|S\setminus M|=|S|-|S\cap M|=28-9=19}\).</li><li>De même, \({|M\setminus S|=20-9=11}\). Les ensembles \({S\setminus M}\) et \({M\setminus S}\) sont disjoints. On additionne : \({19+11=30}\) élèves.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>2. Des codes à quatre chiffres</h3>
+<p>Un code est une liste de 4 chiffres, pris entre 0 et 9. Combien y a-t-il de codes :</p>
+<ol><li>en tout ?</li><li>avec quatre chiffres distincts ?</li><li>avec au moins un chiffre répété ?</li><li>qui commencent par un chiffre non nul et finissent par un chiffre pair ?</li></ol>
+<p>5. Combien y a-t-il d’applications injectives de \(\{a,b,c,d\}\) dans \([\![0,9]\!]\) ?</p></div>
+<div><details><summary>Indice</summary><p>Construis le code chiffre par chiffre. Pour 3, compte le contraire.</p></details>
+<details><summary>Correction</summary><ol><li>Un code est une 4-liste d’éléments d’un ensemble à 10 éléments. Il y en a \({10^4=10\,000}\).</li><li>C’est une 4-liste d’éléments distincts : \({10\times9\times8\times7=5\,040}\).</li><li>Le contraire de « au moins un chiffre répété » est « quatre chiffres distincts ». Il y en a \({10\,000-5\,040=4\,960}\).</li><li>9 choix pour le premier chiffre, 10 pour le deuxième, 10 pour le troisième. Pour le dernier, 5 choix : 0, 2, 4, 6, 8. Total : \({9\times10\times10\times5=4\,500}\).</li><li>Une telle application est donnée par la liste des images de \(a\), \(b\), \(c\), \(d\). Elle est injective si ces quatre images sont distinctes. On retrouve le nombre de la question 2 : \(5\,040\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>3. Les parties d’un ensemble à 8 éléments</h3>
+<p>Soit \({E=[\![1,8]\!]}\). Combien de parties de \(E\) :</p>
+<ol><li>y a-t-il en tout ?</li><li>ont exactement 3 éléments ?</li><li>ont 3 éléments, dont le nombre 1 ?</li><li>ont 3 éléments, dont au moins un nombre pair ?</li><li>contiennent le nombre 1, sans condition de taille ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Si 1 est imposé, il reste à choisir parmi 7 nombres.</p></details>
+<details><summary>Correction</summary><ol><li>\({|E|=8}\), donc \({2^8=256}\) parties.</li><li>\({\binom83=\dfrac{8\times7\times6}{6}=56}\).</li><li>On prend 1, puis 2 nombres parmi les 7 autres : \({\binom72=21}\).</li><li>On compte le contraire : 3 nombres impairs. Ils sont choisis parmi 1, 3, 5, 7 : \({\binom43=4}\) parties. Il reste \({56-4=52}\) parties.</li><li>On prend 1, puis on choisit une partie quelconque des 7 autres nombres : \({2^7=128}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>4. Six amis sur un banc</h3>
+<p>Six amis, dont Aya et Badr, s’assoient sur un banc de 6 places numérotées de gauche à droite.</p>
+<ol><li>Combien y a-t-il de dispositions ?</li><li>Dans combien Aya et Badr <span class="co-nowrap">sont-ils</span> voisins ?</li><li>Dans combien ne <span class="co-nowrap">sont-ils</span> pas voisins ?</li><li>Dans combien Aya <span class="co-nowrap">est-elle</span> à gauche de Badr, voisine ou non ?</li><li>Combien de mots différents <span class="co-nowrap">peut-on</span> écrire avec les cinq lettres du mot ATLAS ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Pour 2, colle Aya et Badr : ils forment un bloc. Pour 4, choisis d’abord les deux places du couple.</p></details>
+<details><summary>Correction</summary><ol><li>Une disposition est un rangement de 6 personnes distinctes : \({6!=720}\).</li><li>On remplace Aya et Badr par un bloc. On range ce bloc et les 4 autres amis : \({5!=120}\) façons. Dans le bloc, il y a 2 ordres. Total : \({2\times120=240}\).</li><li>C’est le complémentaire : \({720-240=480}\).</li><li>On choisit 2 places parmi 6 pour Aya et Badr : \({\binom62=15}\). Aya prend celle de gauche : un seul choix. On range les 4 autres : \({4!=24}\). Total : \({15\times24=360}\), la moitié de 720.</li><li>On choisit 2 places parmi 5 pour les deux A : \({\binom52=10}\). On range T, L, S sur les 3 places restantes : \({3!=6}\). Total : \({10\times6=60}\) mots.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>5. Fini ou infini, tout change</h3>
+<ol><li>Soit \(E\) un ensemble fini, et \(f\), \(g\) deux applications de \(E\) dans \(E\) telles que \({g\circ f=\mathrm{id}_E}\). Montre que \(f\) est injective, puis bijective. Montre que \({g=f^{-1}}\).</li><li>Soit \({f:\mathbb N\to\mathbb N}\), \({n\mapsto2n}\). Trouve \({g:\mathbb N\to\mathbb N}\) telle que \({g\circ f=\mathrm{id}_{\mathbb N}}\). L’application \(f\) <span class="co-nowrap">est-elle</span> bijective ? Est-ce une contradiction ?</li><li>Montre que l’ensemble \(I\) des entiers naturels impairs est dénombrable.</li></ol></div>
+<div><details><summary>Indice</summary><p>Pour 1, pars de \({f(x)=f(x')}\) et applique \(g\). Puis utilise le théorème sur les ensembles finis.</p></details>
+<details><summary>Correction</summary><ol><li>Soit \(x\) et \(x'\) dans \(E\) avec \({f(x)=f(x')}\). On applique \(g\) : \({x=g(f(x))=g(f(x'))=x'}\). Donc \(f\) est injective.<br>L’ensemble \(E\) est fini, et \(f\) va de \(E\) dans \(E\) : départ et arrivée ont le même cardinal. Donc \(f\) est bijective.<br>On compose \({g\circ f=\mathrm{id}_E}\) à droite par \(f^{-1}\) : \({g=f^{-1}}\).</li><li>On pose par exemple \({g(m)=\dfrac m2}\) si \(m\) est pair, et \({g(m)=0}\) si \(m\) est impair. Alors \({g(f(n))=g(2n)=n}\) pour tout \({n\in\mathbb N}\).<br>Mais \(f\) n’est pas surjective : 1 n’a pas d’antécédent. Donc \(f\) n’est pas bijective.<br>Ce n’est pas une contradiction : \(\mathbb N\) est infini, et le théorème demande des ensembles finis.</li><li>Soit \({h:\mathbb N\to I}\), \({n\mapsto2n+1}\). Tout entier naturel impair \(m\) s’écrit \({m=2n+1}\) avec un unique \({n\in\mathbb N}\), qui est \({\dfrac{m-1}2}\). Donc \(h\) est bijective, et \(I\) est dénombrable.</li></ol></details></div></article>
+</div>
+
+<div data-course-panel="advanced">
+<h2>Exercices avancés</h2><p class="co-muted">Les mêmes idées, avec plus d’étapes. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>6. Compter une équipe de deux façons</h3>
+<p>Soit \(m\) et \(n\) dans \(\mathbb N^*\). Un club a \(m\) filles et \(n\) garçons.</p>
+<ol><li>Soit \({p\in[\![0,m+n]\!]}\). En comptant les équipes de \(p\) personnes, montre que :\[\sum_{k=0}^{p}\binom mk\binom n{p-k}=\binom{m+n}p\]</li><li><span class="co-nowrap">Déduis-en</span> que \({\displaystyle\sum_{k=0}^{n}\binom nk^2=\binom{2n}n}\). Vérifie pour \({n=3}\).</li><li>Soit \({k\in[\![1,n]\!]}\). En comptant les groupes de \(k\) garçons avec un capitaine choisi dans le groupe, montre que \({k\dbinom nk=n\dbinom{n-1}{k-1}}\).</li><li>Montre que \({\displaystyle\sum_{k=1}^{n}k\binom nk^2=n\binom{2n-1}{n-1}}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Pour 1, range les équipes selon leur nombre \(k\) de filles. Pour 4, utilise 3 et la symétrie \({\binom nk=\binom n{n-k}}\), puis reconnais 1.</p></details>
+<details><summary>Correction</summary><ol><li>Le club a \({m+n}\) personnes. Il y a donc \(\binom{m+n}p\) équipes de \(p\) personnes.<br>On les range selon leur nombre \(k\) de filles, avec \({0\le k\le p}\). Ces cas sont disjoints et couvrent tout. Pour \(k\) fixé, on choisit \(k\) filles parmi \(m\), puis \({p-k}\) garçons parmi \(n\) : \({\binom mk\binom n{p-k}}\) équipes. Un cas impossible donne 0, comme le coefficient.<br>On additionne sur \(k\) : c’est l’égalité demandée.</li><li>On prend \({m=n}\) et \({p=n}\) dans 1 :\[\sum_{k=0}^{n}\binom nk\binom n{n-k}=\binom{2n}n\]Or \({\binom n{n-k}=\binom nk}\), d’où le résultat.<br>Pour \({n=3}\) : \({1+9+9+1=20}\) et \({\binom63=20}\).</li><li>On compte les couples (groupe de \(k\) garçons, capitaine du groupe).<br><b>Le groupe d’abord :</b> \(\binom nk\) groupes, puis \(k\) capitaines possibles. Cela fait \({k\binom nk}\).<br><b>Le capitaine d’abord :</b> \(n\) choix, puis \({k-1}\) garçons parmi les \({n-1}\) autres. Cela fait \({n\binom{n-1}{k-1}}\).<br>Les deux nombres sont égaux.</li><li>D’après 3 et la symétrie, pour \({1\le k\le n}\) :\[k\binom nk^2=n\binom{n-1}{k-1}\binom n{n-k}\]On additionne, et on pose \({j=k-1}\) :\[\begin{aligned}&amp;\sum_{k=1}^{n}k\binom nk^2\\&amp;=n\sum_{j=0}^{n-1}\binom{n-1}j\binom n{(n-1)-j}\end{aligned}\]Si \({n\ge2}\), la question 1 avec \({n-1}\) filles, \(n\) garçons et \({p=n-1}\) donne \(\binom{2n-1}{n-1}\) pour la somme sur \(j\). C’est le résultat.<br>Si \({n=1}\), les deux membres valent 1.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>7. Des couples de parties</h3>
+<p>Soit \(E\) un ensemble fini de cardinal \({n\in\mathbb N^*}\). Un couple de parties est un élément de \({\mathcal P(E)\times\mathcal P(E)}\).</p>
+<ol><li>Combien y a-t-il de couples \((A,B)\) de parties de \(E\) ?</li><li>Soit \({k\in[\![0,n]\!]}\) et \(B\) une partie à \(k\) éléments. Combien de parties \(A\) <span class="co-nowrap">vérifient-elles</span> \({A\subset B}\) ?</li><li><span class="co-nowrap">Déduis-en</span> que le nombre de couples tels que \({A\subset B}\) est \(3^n\).</li><li>Retrouve ce résultat en décidant, pour chaque élément de \(E\), de sa place.</li><li>Combien de couples <span class="co-nowrap">vérifient-ils</span> \({A\cap B=\varnothing}\) ? Et \({A\cup B=E}\) ?</li><li>Calcule la somme des \({|A\cap B|}\) sur tous les couples \((A,B)\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Pour 3, range les couples selon \(|B|\) et reconnais un binôme. Pour 6, compte les triplets \((x,A,B)\) avec \({x\in A\cap B}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({|\mathcal P(E)|=2^n}\), donc il y a \({2^n\times2^n=4^n}\) couples.</li><li>\({A\subset B}\) veut dire que \(A\) est une partie de \(B\). Il y en a \(2^k\).</li><li>On range les couples selon \({k=|B|}\). Il y a \(\binom nk\) parties \(B\) à \(k\) éléments, et \(2^k\) choix de \(A\) pour chacune. Les cas sont disjoints :\[\sum_{k=0}^{n}\binom nk2^k\,1^{n-k}=(2+1)^n=3^n\]</li><li>Pour avoir \({A\subset B}\), chaque élément \(x\) de \(E\) a trois places possibles : dans \(A\) et \(B\), dans \(B\) seulement, ou dans aucune. Ces \(n\) choix déterminent le couple. Il y en a \(3^n\).</li><li><b>\({A\cap B=\varnothing}\) :</b> chaque \(x\) est dans \(A\) seulement, dans \(B\) seulement, ou dans aucune. Cela fait \(3^n\) couples.<br><b>\({A\cup B=E}\) :</b> chaque \(x\) est dans \(A\) seulement, dans \(B\) seulement, ou dans les deux. Cela fait encore \(3^n\) couples.</li><li>\({|A\cap B|}\) est le nombre de \(x\) dans \({A\cap B}\). La somme cherchée est donc le nombre de triplets \((x,A,B)\) avec \({x\in A\cap B}\).<br>On choisit \(x\) : \(n\) façons. Puis chaque partie contient \(x\), et les \({n-1}\) autres éléments sont libres : \(2^{n-1}\) choix pour \(A\), et autant pour \(B\). Donc :\[\sum_{(A,B)}|A\cap B|=n\,(2^{n-1})^2=n\,4^{n-1}\]</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>8. Combien de surjections ?</h3>
+<p>Pour \(n\) et \(p\) dans \(\mathbb N^*\), on note \(S(n,p)\) le nombre d’applications surjectives de \([\![1,n]\!]\) sur \([\![1,p]\!]\).</p>
+<ol><li>Que vaut \(S(n,p)\) si \({p\gt n}\) ? Que vaut \(S(n,n)\) ? Et \(S(n,1)\) ?</li><li>Montre que \({S(n,2)=2^n-2}\).</li><li>En rangeant les applications de \([\![1,n]\!]\) dans \([\![1,3]\!]\) selon leur image, montre que \({S(n,3)=3^n-3\times2^n+3}\).</li><li>Soit \({p\ge2}\). Montre que :\[S(n+1,p)=p\,\bigl(S(n,p)+S(n,p-1)\bigr)\]</li><li>On donne 5 livres différents à 3 enfants. Chaque enfant reçoit au moins un livre. Combien y a-t-il de répartitions ? Calcule ce nombre avec 3, puis avec 4.</li></ol></div>
+<div><details><summary>Indice</summary><p>Pour 4, regarde l’image de \({n+1}\). Puis demande-toi si un autre élément a la même image.</p></details>
+<details><summary>Correction</summary><ol><li>Une surjection de \([\![1,n]\!]\) sur \([\![1,p]\!]\) impose \({n\ge p}\). Donc \({S(n,p)=0}\) si \({p\gt n}\).<br>Entre deux ensembles finis de même cardinal, surjective équivaut à bijective. Donc \({S(n,n)=n!}\).<br>Il y a une seule application vers \(\{1\}\), et elle est surjective : \({S(n,1)=1}\).</li><li>Il y a \(2^n\) applications de \([\![1,n]\!]\) dans \(\{1,2\}\). Une application non surjective ne prend qu’une valeur : c’est la constante 1 ou la constante 2. Donc \({S(n,2)=2^n-2}\).</li><li>Il y a \(3^n\) applications. Leur image est une partie non vide de \(\{1,2,3\}\). On sépare selon son cardinal.<ul><li>Image à 3 éléments : \(S(n,3)\) applications.</li><li>Image à 2 éléments : \({\binom32=3}\) images possibles, et \(S(n,2)\) applications pour chacune.</li><li>Image à 1 élément : 3 applications constantes.</li></ul>Donc \({3^n=S(n,3)+3(2^n-2)+3}\), et \({S(n,3)=3^n-3\times2^n+3}\).</li><li>Soit \(f\) une surjection de \([\![1,n+1]\!]\) sur \([\![1,p]\!]\), et \({c=f(n+1)}\). Il y a \(p\) choix pour \(c\). On regarde ensuite la restriction \(g\) de \(f\) à \([\![1,n]\!]\). Deux cas disjoints sont possibles.<ul><li><b>\(c\) est aussi une valeur de \(g\).</b> Alors \(g\) est une surjection sur \([\![1,p]\!]\) : \(S(n,p)\) choix.</li><li><b>\(c\) n’est pas une valeur de \(g\).</b> Alors \(g\) est une surjection sur \({[\![1,p]\!]\setminus\{c\}}\), qui a \({p-1}\) éléments : \(S(n,p-1)\) choix.</li></ul>Réciproquement, chaque choix de \(c\) et de \(g\) donne bien une surjection. D’où la formule.</li><li>Une répartition est une application de l’ensemble des 5 livres dans l’ensemble des 3 enfants. Chacun reçoit au moins un livre : elle est surjective. On cherche \(S(5,3)\).<br><b>Avec 3 :</b> \({3^5-3\times2^5+3=243-96+3=150}\).<br><b>Avec 4 :</b> \({S(3,3)=6}\) et \({S(3,2)=2^3-2=6}\), donc \({S(4,3)=3(6+6)=36}\). Puis \({S(4,2)=2^4-2=14}\), donc \({S(5,3)=3(36+14)=150}\).<br>Il y a 150 répartitions.</li></ol></details></div></article>
+</div>

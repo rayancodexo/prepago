@@ -1,1 +1,1 @@
-{"lab":"mpNoyauRacines","moves":[[3,"k = 3 · noyau : 3 · image : 4"],[5,"k = 5 · noyau : 1 · image : 12 · injectif"],[8,"k = 8 · noyau : 4 · image : 3"],[12,"k = 12 · noyau : 12 · image : 1"]],"fig":[2,7],"theme":"Algèbre","short":"Groupes, anneaux et corps"}
+{"lab": "mpNoyauRacines", "moves": [[5, "k = 5 · noyau : 1 · image : 12 · injectif"], [8, "k = 8 · noyau : 4 · image : 3"], [12, "k = 12 · noyau : 12 · image : 1"], [3, "k = 3 · noyau : 3 · image : 4"]], "fig": [2, 7], "theme": "Algèbre", "short": "Groupes, anneaux et corps"}

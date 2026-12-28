@@ -3,7 +3,7 @@
       const X0 = 60, Y0 = 150, S = 100, HALF = 16, field = r => r < 1 ? r : 1 / r, gx = r => 34 + r * 88, ey = e => 124 - e * 84, dy = d => 262 - d * 72;
       const at = (r, angle) => [X0 + S * r * Math.cos(angle * Math.PI / 180), Y0 - S * r * Math.sin(angle * Math.PI / 180)], spot = (r, angle) => at(r, angle).map(v => v.toFixed(1)).join(' ');
       let plus = '';
-      for (let i = -1; i <= 3; i++) for (let j = -3; j <= 3; j++) if (Math.hypot(i, j) < 3.2) plus += `M${X0 + i * 27 - 4} ${Y0 + j * 27}h8m-4 -4v8`;
+      for (let i = -1; i <= 3; i++) for (let j = -3; j <= 3; j++) if (Math.hypot(i, j) < 3.2 && (j || i > 0)) plus += `M${X0 + i * 27 - 4} ${Y0 + j * 27}h8m-4 -4v8`;
       slide(lab, value => {
         const near = (value - 2) / 10, far = (value + 2) / 10, r = value / 10, share = tenths => Math.min(tenths, 10) ** 2;
         const flow = (edge, colour) => [-10, 0, 10].map(angle => {

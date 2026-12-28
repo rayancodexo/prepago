@@ -1,0 +1,386 @@
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<!-- Arithmétique des entiers. MPSI, programme officiel de mathématiques, partie 5.1.
+     Texte, formules en LaTeX entre \( \) ou \[ \], figures en SVG. Le reste est fait par /course.js. -->
+<div data-course-panel="course">
+<p data-course-lead>Une division avec un reste : tu sais la faire depuis l’école. <span class="co-nowrap">Répète-la</span>, et tu obtiens le pgcd, puis la <b>relation de Bézout</b>. Avec elle, tu démontres presque tout le chapitre. À la fin, tu calcules directement avec les restes : ce sont les <b>congruences</b>.</p>
+
+<section data-title="1. Diviseurs">
+<div>
+<h2>1. Multiples et diviseurs</h2>
+<p>Dans \(\mathbb Z\), on peut ajouter, soustraire et multiplier. Diviser, non : \(7/2\) n’est pas un entier. Quand la division <span class="co-nowrap">tombe-t-elle</span> juste ?</p>
+<p>Soit \({a,b\in\mathbb Z}\). On dit que \(b\) <b>divise</b> \(a\), et on note \(b\mid a\), quand :</p>
+<div class="co-key">\[\exists\,k\in\mathbb Z,\quad a=bk\]</div>
+<p>On dit aussi que \(b\) est un <b>diviseur</b> de \(a\), et que \(a\) est un <b>multiple</b> de \(b\). L’ensemble des diviseurs de \(a\) se note \(D(a)\).</p>
+<p><b>Exemple.</b> \({D(6)=\{-6,-3,-2,-1,1,2,3,6\}}\). Les diviseurs négatifs comptent aussi.</p>
+<h3>Les règles de calcul</h3>
+<p>Pour tous \({a,b,c,u,v\in\mathbb Z}\) :</p>
+<ul><li>\(a\mid a\) ;</li><li>si \(c\mid b\) et \(b\mid a\), alors \(c\mid a\) ;</li><li>si \(c\mid a\) et \(c\mid b\), alors \({c\mid au+bv}\) ;</li><li>si \(b\mid a\) et \(a\neq0\), alors \(|b|\le|a|\).</li></ul>
+<p>La troisième règle est la plus utile : elle fait disparaître les inconnues. La quatrième dit qu’un entier non nul a un nombre <b>fini</b> de diviseurs.</p>
+<h3>Entiers inversibles, entiers associés</h3>
+<p>Un entier \(a\) est <b>inversible</b> dans \(\mathbb Z\) s’il existe \(b\in\mathbb Z\) tel que \({ab=1}\). Les seuls entiers inversibles sont \(1\) et \({-1}\).</p>
+<p>Deux entiers \(a\) et \(b\) sont <b>associés</b> quand \(a\mid b\) et \(b\mid a\). Alors :</p>
+<div class="co-key">\[a\text{ et }b\text{ associés}\iff|a|=|b|\]</div>
+<p>Donc \(a\) et \(b\) sont égaux au signe près. Deux entiers associés ont les mêmes diviseurs : \({D(a)=D(-a)}\). C’est pourquoi on travaille souvent avec des entiers positifs.</p>
+<details><summary>Voir la démonstration</summary><p><b>Troisième règle.</b> \({a=ck}\) et \({b=c\ell}\) avec \({k,\ell\in\mathbb Z}\). Alors \({au+bv=c(ku+\ell v)}\).</p><p><b>Quatrième règle.</b> \({a=bk}\) avec \(a\neq0\), donc \(k\neq0\) et \(|k|\ge1\). Ainsi \({|a|=|b|\,|k|\ge|b|}\).</p><p><b>Inversibles.</b> Si \({ab=1}\), alors \(a\mid1\), donc \(|a|\le1\). Comme \(a\neq0\), \({a=\pm1}\). Et \({1\times1=(-1)\times(-1)=1}\).</p><p><b>Associés.</b> Si \(a\) et \(b\) sont non nuls, la quatrième règle donne \(|b|\le|a|\) et \(|a|\le|b|\). Si l’un est nul, l’autre est un multiple de \(0\), donc il est nul aussi. Réciproquement, si \({|a|=|b|}\), alors \({a=\pm b}\), et chacun divise l’autre.</p></details>
+</div>
+<aside><div><b class="is-trap">Piège</b>Tout entier divise \(0\), car \({0=b\times0}\). Donc \({D(0)=\mathbb Z}\). Mais \(0\) ne divise que <span class="co-nowrap">lui-même</span>.</div><div><b>Exemple express</b>Si \(d\mid n\) et \({d\mid n+5}\), alors \(d\) divise la différence : \(d\mid5\). Donc \({d\in\{-5,-1,1,5\}}\).</div></aside>
+</section>
+
+<section data-title="2. Division">
+<div>
+<h2>2. La division euclidienne</h2>
+<p><b>Théorème.</b> Soit \(a\in\mathbb Z\) et \(b\in\mathbb N^*\). Il existe un <b>unique</b> couple \({(q,r)\in\mathbb Z\times\mathbb N}\) tel que :</p>
+<div class="co-key">\[a=bq+r\]\[0\le r\lt b\]</div>
+<p>\(q\) est le <b>quotient</b> et \(r\) le <b>reste</b>.</p>
+<p>En image : les multiples de \(b\) découpent la droite en morceaux de longueur \(b\). L’entier \(a\) tombe dans un seul morceau. \(bq\) est le plus grand multiple de \(b\) inférieur ou égal à \(a\), et \(r\) est la distance qui reste.</p>
+<div class="co-fig"><svg viewBox="0 0 420 180" style="max-width:520px" role="img" aria-label="Droite graduée avec les multiples de 5 : moins 13 est juste après moins 15, à la distance 2, qui est le reste"><path class="ax" d="M12 92H410"/><path class="ax" d="M30 88V96M48 88V96M66 88V96M84 88V96M102 88V96M120 88V96M138 88V96M156 88V96M174 88V96M192 88V96M210 88V96M228 88V96M246 88V96M264 88V96M282 88V96M300 88V96M318 88V96M336 88V96M354 88V96M372 88V96M390 88V96"/><path class="w" d="M48 82V102"/><text class="sm" style="font-size:16px" x="44" y="124" text-anchor="middle">−15</text><path class="w" d="M138 82V102"/><text class="sm" style="font-size:16px" x="134" y="124" text-anchor="middle">−10</text><path class="w" d="M228 82V102"/><text class="sm" style="font-size:16px" x="224" y="124" text-anchor="middle">−5</text><path class="w" d="M318 82V102"/><text class="sm" style="font-size:16px" x="318" y="124" text-anchor="middle">0</text><path class="curve" style="stroke:#B8620E" d="M48 92H84"/><circle cx="84" cy="92" r="7" fill="var(--tone)"/><text class="sm vt" style="font-size:16px;font-weight:700" x="88" y="72" text-anchor="start">a = −13</text><path class="v" style="stroke:#B8620E" d="M48 140V146H84V140"/><text class="sm" style="font-size:16px;fill:#B8620E;font-weight:700" x="36" y="168" text-anchor="start">reste 2</text><path class="v" d="M138 140V146H228V140"/><text class="sm" style="font-size:16px" x="183" y="168" text-anchor="middle">b = 5</text><text class="sm" style="font-size:16px" x="30" y="30" text-anchor="start">−13 = 5 × (−3) + 2</text></svg></div><details><summary>Voir la démonstration</summary><p><b>Existence.</b> Soit \(E\) l’ensemble des entiers naturels de la forme \({a-bk}\), avec \(k\in\mathbb Z\). Il n’est pas vide : pour \({k=-|a|}\), on a \({a+b|a|\ge a+|a|\ge0}\).</p><p>Toute partie non vide de \(\mathbb N\) a un plus petit élément. Soit \({r=a-bq}\) celui de \(E\). On a \(r\ge0\).</p><p>Si \(r\ge b\), alors \({r-b=a-b(q+1)}\) est un élément de \(E\) plus petit que \(r\). C’est impossible. Donc \(r\lt b\).</p><p><b>Unicité.</b> Supposons \({a=bq+r=bq'+r'}\), avec \(0\le r\lt b\) et \(0\le r'\lt b\). Alors \({b\,|q-q'|=|r'-r|\lt b}\), donc \({|q-q'|\lt1}\). Comme \({q-q'}\) est un entier, \({q=q'}\), puis \({r=r'}\).</p></details>
+<h3>Le lien avec la divisibilité</h3>
+<p>Pour \(b\in\mathbb N^*\) : \(b\mid a\) si, et seulement si, le reste de la division de \(a\) par \(b\) est <b>nul</b>.</p>
+<p>Il n’y a que \(b\) restes possibles : \({0,1,\dots,b-1}\). Tu peux donc étudier tous les entiers en \(b\) cas. La partie 10 en fait un outil de calcul.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Le reste n’est jamais négatif. \({-13=5\times(-2)-3}\) est vrai, mais ce n’est pas la division euclidienne. La bonne écriture est \({-13=5\times(-3)+2}\).</div><div><b>Au concours</b>Écris toujours les deux conditions : \({a=bq+r}\) <b>et</b> \(0\le r\lt b\). La première seule ne suffit pas.</div></aside>
+</section>
+
+<section data-title="3. Pgcd et Euclide">
+<div>
+<h2>3. Le pgcd et l’algorithme d’Euclide</h2>
+<p>Soit \(a\) et \(b\) deux entiers <b>non tous deux nuls</b>. L’ensemble \(D(a)\cap D(b)\) contient \(1\), et il est fini. Il a donc un plus grand élément. C’est le <b>pgcd</b> de \(a\) et \(b\) :</p>
+<div class="co-key">\[a\wedge b=\max\bigl(D(a)\cap D(b)\bigr)\]</div>
+<p>On a \(a\wedge b\ge1\), \({a\wedge b=|a|\wedge|b|}\), et \({a\wedge0=|a|}\) si \(a\neq0\).</p>
+<h3>L’idée d’Euclide</h3>
+<p>Faire la liste des diviseurs est long. Euclide remplace le couple par un couple plus petit, <b>sans changer les diviseurs communs</b>. Si \({a=bq+r}\), alors :</p>
+<div class="co-key">\[D(a)\cap D(b)=D(b)\cap D(r)\]</div>
+<p><b>Preuve.</b> Si \(d\) divise \(a\) et \(b\), alors \(d\) divise \({r=a-bq}\). Si \(d\) divise \(b\) et \(r\), alors \(d\) divise \({a=bq+r}\).</p>
+<h3>L’algorithme</h3>
+<p>On part de \(a\in\mathbb N\) et \(b\in\mathbb N^*\).</p>
+<ol><li>Divise \(a\) par \(b\) : tu obtiens un reste \(r\).</li><li>Si \({r=0}\), <span class="co-nowrap">arrête-toi</span> : le pgcd est \(b\).</li><li>Sinon, remplace \({(a,b)}\) par \({(b,r)}\) et recommence.</li></ol>
+<p>Le pgcd est le <b>dernier reste non nul</b> (ou \(b\), si le premier reste est déjà nul).</p>
+<p><b>Exemple.</b> Calculons \(252\wedge198\) :</p>
+\[\begin{aligned}252&amp;=198\times1+54\\198&amp;=54\times3+36\\54&amp;=36\times1+18\\36&amp;=18\times2+0\end{aligned}\]
+<p>Donc \({252\wedge198=18}\).</p>
+<p>En image, avec \(42\) et \(30\). On remplit le rectangle avec les plus grands carrés possibles : un de côté \(30\), deux de côté \(12\), deux de côté \(6\). Le dernier côté est le pgcd : \({42\wedge30=6}\).</p>
+<div class="co-fig"><svg viewBox="0 0 420 286" style="max-width:460px" role="img" aria-label="Rectangle de 42 sur 30 rempli par un carré de côté 30, deux carrés de côté 12 et deux carrés de côté 6"><rect x="21" y="8" width="270" height="270" style="fill:var(--tone-bg);stroke:var(--tone);stroke-width:1.5"/><rect x="291" y="8" width="108" height="108" style="fill:#fff;stroke:var(--tone);stroke-width:1.5"/><rect x="291" y="116" width="108" height="108" style="fill:#fff;stroke:var(--tone);stroke-width:1.5"/><rect x="291" y="224" width="54" height="54" style="fill:#B8620E;stroke:#fff;stroke-width:1.5"/><rect x="345" y="224" width="54" height="54" style="fill:#B8620E;stroke:#fff;stroke-width:1.5"/><text class="sm" style="font-size:16px" x="156.0" y="149.0" text-anchor="middle">30</text><text class="sm" style="font-size:16px" x="345.0" y="68.0" text-anchor="middle">12</text><text class="sm" style="font-size:16px" x="345.0" y="176.0" text-anchor="middle">12</text><text class="sm" style="font-size:16px;fill:#fff" x="318.0" y="257.0" text-anchor="middle">6</text><text class="sm" style="font-size:16px;fill:#fff" x="372.0" y="257.0" text-anchor="middle">6</text></svg></div>
+<h3>Deux conséquences</h3>
+<p><b>Les diviseurs communs sont les diviseurs du pgcd.</b></p>
+<div class="co-key">\[D(a)\cap D(b)=D(a\wedge b)\]</div>
+<p><b>On peut sortir un facteur.</b> Pour tout \(k\in\mathbb Z^*\) :</p>
+<div class="co-key">\[(ka)\wedge(kb)=|k|\,(a\wedge b)\]</div><details><summary>Voir la démonstration</summary><p>On traite d’abord \(a\in\mathbb N\) et \(b\in\mathbb N^*\).</p><p><b>L’algorithme s’arrête.</b> Les restes sont des entiers naturels strictement décroissants : \(b\gt r_1\gt r_2\gt\cdots\ge0\). L’un d’eux est donc nul.</p><p><b>Il donne le pgcd.</b> Soit \(d\) le dernier reste non nul (ou \(b\)). L’ensemble des diviseurs communs ne change pas d’une ligne à la suivante. Donc \({D(a)\cap D(b)=D(d)\cap D(0)=D(d)}\), car \({D(0)=\mathbb Z}\).</p><p>Le plus grand élément de \(D(d)\) est \(d\), car \(d\ge1\). Donc \({d=a\wedge b}\), et \({D(a)\cap D(b)=D(a\wedge b)}\).</p><p><b>Facteur.</b> Soit \(k\in\mathbb N^*\). On multiplie chaque ligne \({x=yq+r}\) par \(k\) : on obtient \({kx=(ky)q+kr}\), avec \(0\le kr\lt ky\). C’est encore une division euclidienne. Le dernier reste non nul est donc multiplié par \(k\).</p><p><b>Signes et zéro.</b> \({D(x)=D(-x)}\), donc on peut remplacer \(a\), \(b\) et \(k\) par \(|a|\), \(|b|\) et \(|k|\). Si \({b=0}\), les deux égalités se lisent directement, car \({a\wedge0=|a|}\).</p></details>
+</div>
+<aside><div><b class="is-trap">Piège</b>Le pgcd est le dernier reste <b>non nul</b>. Ce n’est ni \(0\), ni le dernier quotient.</div><div><b class="is-trap">Piège</b>\(0\wedge0\) n’a pas de sens ici : tous les entiers divisent \(0\), il n’y a pas de plus grand.</div><div><b>Le réflexe</b>\({a\wedge b=(a-bq)\wedge b}\) pour tout \(q\in\mathbb Z\). Très utile quand il y a des lettres : \({(n+9)\wedge(n+3)=6\wedge(n+3)}\).</div></aside>
+</section>
+
+<section data-title="4. Relation de Bézout">
+<div>
+<h2>4. La relation de Bézout</h2>
+<p>L’algorithme d’Euclide donne plus que le pgcd. Il permet d’écrire ce pgcd avec \(a\) et \(b\).</p>
+<p><b>Théorème.</b> Soit \(a\) et \(b\) deux entiers non tous deux nuls. Alors :</p>
+<div class="co-key">\[\exists\,(u,v)\in\mathbb Z^2,\quad au+bv=a\wedge b\]</div>
+<p>C’est une <b>relation de Bézout</b>.</p>
+<h3>Trouver \(u\) et \(v\) : le tableau</h3>
+<p>On écrit chaque reste sous la forme \({au+bv}\). On part de deux lignes évidentes :</p>
+<ul><li>\({a=a\times1+b\times0}\) ;</li><li>\({b=a\times0+b\times1}\).</li></ul>
+<p>Ensuite, chaque division \({r_{k-1}=q\,r_k+r_{k+1}}\) donne la ligne suivante : <b>ligne d’avant, moins \(q\) fois la ligne actuelle</b>.</p>
+<p><b>Exemple.</b> \({a=252}\) et \({b=198}\). Les quotients successifs sont \(1\), \(3\) et \(1\).</p>
+<div class="co-scroll"><table><thead><tr><th>Reste</th><th>\(u\)</th><th>\(v\)</th><th>Quotient</th></tr></thead><tbody>
+<tr><td>252</td><td>1</td><td>0</td><td></td></tr>
+<tr><td>198</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>54</td><td>1</td><td>−1</td><td>3</td></tr>
+<tr><td>36</td><td>−3</td><td>4</td><td>1</td></tr>
+<tr><td><b>18</b></td><td><b>4</b></td><td><b>−5</b></td><td>2</td></tr>
+</tbody></table></div>
+<p>Lis la dernière ligne : \({252\times4-198\times5=1008-990=18}\).</p>
+<details><summary>Voir la démonstration</summary><p>On traite \(a\in\mathbb N\) et \(b\in\mathbb N^*\). Montrons que chaque reste \(r_k\) de l’algorithme s’écrit \({r_k=au_k+bv_k}\), avec \({u_k,v_k\in\mathbb Z}\). On note \({r_{-1}=a}\) et \({r_0=b}\).</p><p>C’est vrai pour \(a\) (avec \(1\) et \(0\)) et pour \(b\) (avec \(0\) et \(1\)).</p><p>Si c’est vrai pour \({r_{k-1}}\) et \(r_k\), alors c’est vrai pour \({r_{k+1}=r_{k-1}-q\,r_k}\). Il suffit de prendre \({u_{k+1}=u_{k-1}-q\,u_k}\) et \({v_{k+1}=v_{k-1}-q\,v_k}\).</p><p>Le pgcd est l’un de ces nombres. La relation est donc prouvée.</p><p>Si \(a\) ou \(b\) est négatif, on écrit la relation pour \(|a|\) et \(|b|\), puis on change le signe de \(u\) ou de \(v\). Si \({b=0}\), alors \({a\wedge b=|a|=a\times(\pm1)+b\times0}\).</p></details>
+<h3>Le couple n’est pas unique</h3>
+<p>Avec \({a=2}\) et \({b=3}\) : \({2\times(-1)+3\times1=1}\), mais aussi \({2\times2+3\times(-1)=1}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>\({au+bv=d}\) ne prouve pas que \(d\) est le pgcd. Exemple : \({2\times5+3\times(-1)=7}\). Tu sais seulement que \(a\wedge b\) <b>divise</b> \(d\).</div><div><b>Le contrôle</b>Recalcule toujours \({au+bv}\) à la fin. Cela prend dix secondes et repère toutes les erreurs de signe.</div><div><b>Au concours</b>Sans tableau, tu peux remonter les divisions. Le tableau évite les parenthèses, donc les erreurs.</div></aside>
+</section>
+
+<section data-title="5. Premiers entre eux">
+<div>
+<h2>5. Entiers premiers entre eux</h2>
+<p>Deux entiers \(a\) et \(b\) sont <b>premiers entre eux</b> quand \({a\wedge b=1}\). Leurs seuls diviseurs communs sont \(1\) et \({-1}\).</p>
+<p><b>Exemple.</b> \(8\) et \(15\) sont premiers entre eux.</p>
+<h3>Le théorème de Bézout</h3>
+<div class="co-key">\[a\wedge b=1\iff\exists\,(u,v)\in\mathbb Z^2,\ au+bv=1\]</div>
+<p><b>Preuve.</b> Le sens direct est la relation de Bézout. Réciproquement, si \({au+bv=1}\), un diviseur commun à \(a\) et \(b\) divise \(1\). Donc \({a\wedge b=1}\).</p>
+<p>Avec le nombre \(1\), on a donc une équivalence. C’est l’outil de tout le chapitre.</p>
+<p><b>Exemple.</b> \(n\) et \({n+1}\) sont premiers entre eux, car \({(n+1)\times1+n\times(-1)=1}\).</p>
+<h3>Le lemme de Gauss</h3>
+<div class="co-key">\[\left.\begin{aligned}a&amp;\mid bc\\a&amp;\wedge b=1\end{aligned}\right\}\Longrightarrow a\mid c\]</div>
+<p><b>Preuve.</b> On écrit \({au+bv=1}\). On multiplie par \(c\) : \({c=a\,uc+bc\,v}\). L’entier \(a\) divise les deux termes, donc \(a\mid c\).</p>
+<p><b>Exemple.</b> Si \(7\) divise \(10n\), alors \(7\) divise \(n\), car \({7\wedge10=1}\).</p>
+<h3>Le lemme d’Euclide</h3>
+<div class="co-key">\[\left.\begin{aligned}a\mid c,\ &amp;b\mid c\\a\wedge b&amp;=1\end{aligned}\right\}\Longrightarrow ab\mid c\]</div>
+<p><b>Preuve.</b> \({c=ak}\). Alors \(b\mid ak\) et \({b\wedge a=1}\). Par Gauss, \(b\mid k\). Donc \({ab\mid ak=c}\).</p>
+<p><b>Exemple.</b> Un entier divisible par \(8\) et par \(9\) est divisible par \(72\).</p>
+<h3>Le produit</h3>
+<div class="co-key">\[\left.\begin{aligned}a\wedge c&amp;=1\\b\wedge c&amp;=1\end{aligned}\right\}\Longrightarrow(ab)\wedge c=1\]</div>
+<p><b>Preuve.</b> \({au+cv=1}\) et \({bu'+cv'=1}\). On multiplie ces deux égalités :</p>
+\[ab\,(uu')+c\,(auv'+bu'v+cvv')=1\]
+<p>C’est une relation de Bézout entre \(ab\) et \(c\).</p>
+<p>Par récurrence, si \({a\wedge b=1}\), alors \({a^m\wedge b^n=1}\) pour tous \({m,n\in\mathbb N}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>« Premiers entre eux » ne veut pas dire « premiers ». Ni \(8\) ni \(15\) n’est un nombre premier.</div><div><b class="is-trap">Piège</b>Sans \({a\wedge b=1}\), tout est faux. \(6\mid4\times9\), mais \(6\) ne divise ni \(4\) ni \(9\). Et \(4\mid12\), \(6\mid12\), mais \(24\) ne divise pas \(12\).</div><div><b>Au concours</b>Avant d’écrire « par Gauss », écris la ligne « or \({a\wedge b=1}\) ». Le correcteur la cherche.</div><div><b>Les noms</b>Beaucoup de livres appellent « lemme d’Euclide » le résultat sur les nombres premiers de la partie 8. Cite donc l’énoncé, pas seulement le nom.</div></aside>
+</section>
+
+<section data-title="6. Fractions et ppcm">
+<div>
+<h2>6. Forme irréductible et ppcm</h2>
+<h3>Diviser par le pgcd</h3>
+<p>Soit \({d=a\wedge b}\). On écrit \({a=da'}\) et \({b=db'}\). Alors :</p>
+<div class="co-key">\[a'\wedge b'=1\]</div>
+<p><b>Preuve.</b> \({d=(da')\wedge(db')=d\,(a'\wedge b')}\), et \(d\neq0\).</p>
+<h3>La forme irréductible d’un rationnel</h3>
+<p><b>Théorème.</b> Tout rationnel \(x\) s’écrit d’une <b>unique</b> façon :</p>
+<div class="co-key">\[x=\frac pq\]\[p\in\mathbb Z,\quad q\in\mathbb N^*,\quad p\wedge q=1\]</div>
+<p><b>Exemple.</b> \({\dfrac{198}{252}=\dfrac{18\times11}{18\times14}=\dfrac{11}{14}}\).</p>
+<details><summary>Voir la démonstration</summary><p><b>Existence.</b> \({x=\dfrac ab}\) avec \(b\in\mathbb N^*\). On divise \(a\) et \(b\) par \(a\wedge b\).</p><p><b>Unicité.</b> Supposons \({\dfrac pq=\dfrac{p'}{q'}}\), deux formes irréductibles. Alors \({pq'=p'q}\). Donc \(q\mid pq'\) et \({q\wedge p=1}\). Par Gauss, \(q\mid q'\). De même, \(q'\mid q\). Ces deux entiers sont strictement positifs, donc \({q=q'}\), puis \({p=p'}\).</p></details>
+<h3>Le plus petit commun multiple</h3>
+<p>Soit \({a,b\in\mathbb Z^*}\). Le <b>ppcm</b> de \(a\) et \(b\), noté \(a\vee b\), est leur plus petit multiple commun <b>strictement positif</b>. Il existe, car \(|ab|\) est un multiple commun.</p>
+<div class="co-fig"><svg viewBox="0 0 420 184" style="max-width:520px" role="img" aria-label="Multiples de 4 et multiples de 6 sur deux lignes : ils se rencontrent en 12, puis en 24"><text class="sm vt" style="font-size:16px;font-weight:700" x="8" y="66" text-anchor="start">4</text><text class="sm" style="font-size:16px;fill:#B8620E;font-weight:700" x="8" y="126" text-anchor="start">6</text><path class="dash" d="M215.2 34V152"/><path class="dash" d="M378.4 34V152"/><path class="ax" d="M52.0 60H405.6M52.0 120H405.6"/><circle cx="52" cy="60" r="6" fill="var(--tone)"/><text class="sm" style="font-size:16px" x="52" y="86" text-anchor="middle">0</text><circle cx="106.4" cy="60" r="6" fill="var(--tone)"/><text class="sm" style="font-size:16px" x="106.4" y="86" text-anchor="middle">4</text><circle cx="160.8" cy="60" r="6" fill="var(--tone)"/><text class="sm" style="font-size:16px" x="160.8" y="86" text-anchor="middle">8</text><circle cx="215.2" cy="60" r="6" fill="var(--tone)"/><circle cx="269.6" cy="60" r="6" fill="var(--tone)"/><text class="sm" style="font-size:16px" x="269.6" y="86" text-anchor="middle">16</text><circle cx="324" cy="60" r="6" fill="var(--tone)"/><text class="sm" style="font-size:16px" x="324" y="86" text-anchor="middle">20</text><circle cx="378.4" cy="60" r="6" fill="var(--tone)"/><circle cx="52" cy="120" r="6" fill="#B8620E"/><text class="sm" style="font-size:16px" x="52" y="146" text-anchor="middle">0</text><circle cx="133.6" cy="120" r="6" fill="#B8620E"/><text class="sm" style="font-size:16px" x="133.6" y="146" text-anchor="middle">6</text><circle cx="215.2" cy="120" r="6" fill="#B8620E"/><circle cx="296.8" cy="120" r="6" fill="#B8620E"/><text class="sm" style="font-size:16px" x="296.8" y="146" text-anchor="middle">18</text><circle cx="378.4" cy="120" r="6" fill="#B8620E"/><text class="sm" style="font-size:16px;font-weight:700" x="215.2" y="172" text-anchor="middle">12 = 4 ∨ 6</text><text class="sm" style="font-size:16px" x="378.4" y="172" text-anchor="middle">24</text><text class="sm" style="font-size:16px" x="215.2" y="24" text-anchor="middle">première rencontre</text></svg></div>
+<p>Les multiples communs sont les multiples du ppcm :</p>
+<div class="co-key">\[a\mid m\ \text{ et }\ b\mid m\iff(a\vee b)\mid m\]</div>
+<p>Et le pgcd donne le ppcm :</p>
+<div class="co-key">\[(a\wedge b)\,(a\vee b)=|ab|\]</div><details><summary>Voir la démonstration</summary><p>On peut prendre \({a,b\in\mathbb N^*}\), car changer un signe ne change pas les multiples. On écrit \({a=da'}\) et \({b=db'}\) avec \({d=a\wedge b}\) et \({a'\wedge b'=1}\). On pose \({\mu=da'b'}\).</p><p>\({\mu=ab'=ba'}\) est un multiple commun. Donc tout multiple de \(\mu\) en est un aussi.</p><p>Réciproquement, soit \(m\) un multiple commun. \({m=ak=da'k}\). Comme \(db'\mid da'k\), on a \(b'\mid a'k\). Or \({b'\wedge a'=1}\). Par Gauss, \(b'\mid k\). Donc \({\mu=da'b'}\) divise \(m\).</p><p>Les multiples communs sont donc exactement les multiples de \(\mu\). Le plus petit strictement positif est \(\mu\). Ainsi \({a\vee b=\mu}\) et \({d\mu=(da')(db')=ab}\).</p></details>
+<p><b>Exemple.</b> \({252\vee198=\dfrac{252\times198}{18}=252\times11=2772}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Le signe est porté par le numérateur : \({\frac{-3}4}\). Sans la condition \(q\gt0\), l’unicité est fausse.</div><div><b class="is-trap">Piège</b>Le ppcm n’est pas toujours le produit. Pour \({a,b\in\mathbb N^*}\), \({a\vee b=ab}\) si, et seulement si, \({a\wedge b=1}\).</div><div><b>Au concours</b>« Supposons \(x\) rationnel » : écris tout de suite \({x=\frac pq}\) avec \({p\wedge q=1}\). C’est cette condition qui donne la contradiction.</div></aside>
+</section>
+
+<section data-title="7. Plusieurs entiers">
+<div>
+<h2>7. Le pgcd de plusieurs entiers</h2>
+<p>Soit \({a_1,\dots,a_n}\) des entiers <b>non tous nuls</b>, avec \(n\ge2\). Leur <b>pgcd</b> est leur plus grand diviseur commun. On le note \(a_1\wedge\cdots\wedge a_n\).</p>
+<h3>Le calculer</h3>
+<p>On calcule de proche en proche. Si \({a_1,\dots,a_{n-1}}\) ne sont pas tous nuls :</p>
+\[\begin{aligned}&amp;a_1\wedge\cdots\wedge a_n\\&amp;\quad=(a_1\wedge\cdots\wedge a_{n-1})\wedge a_n\end{aligned}\]
+<p><b>Exemple.</b> \({12\wedge18\wedge15=6\wedge15=3}\).</p>
+<h3>Bézout pour plusieurs entiers</h3>
+<p>Il existe \({u_1,\dots,u_n\in\mathbb Z}\) tels que :</p>
+<div class="co-key">\[a_1u_1+\cdots+a_nu_n=a_1\wedge\cdots\wedge a_n\]</div><details><summary>Voir la démonstration</summary><p>Par récurrence sur \(n\). Le cas \({n=2}\) est fait. Soit \(n\ge3\). L’ordre ne compte pas, donc on peut supposer que \({a_1,\dots,a_{n-1}}\) ne sont pas tous nuls. Soit \(\delta\) leur pgcd. On suppose que \({D(a_1)\cap\cdots\cap D(a_{n-1})=D(\delta)}\) et que \(\delta\) a une relation de Bézout.</p><p><b>Calcul.</b> Les diviseurs communs aux \(n\) entiers forment \({D(\delta)\cap D(a_n)=D(\delta\wedge a_n)}\). Le plus grand est \(\delta\wedge a_n\).</p><p><b>Relation.</b> \({\delta\wedge a_n=\delta u+a_nv}\). On remplace \(\delta\) par sa relation : on obtient une combinaison de \({a_1,\dots,a_n}\) à coefficients entiers.</p></details>
+<p>Cette preuve montre aussi que les diviseurs communs sont les diviseurs du pgcd, comme pour deux entiers.</p>
+<h3>Deux notions à ne pas confondre</h3>
+<ul><li>Les entiers sont premiers entre eux <b>dans leur ensemble</b> si \({a_1\wedge\cdots\wedge a_n=1}\).</li><li>Ils sont premiers entre eux <b>deux à deux</b> si \({a_i\wedge a_j=1}\) pour tous \(i\neq j\).</li></ul>
+<p>Deux à deux implique dans leur ensemble. La réciproque est fausse pour \(n\ge3\).</p>
+<p><b>Exemple.</b> \(6\), \(10\) et \(15\) : \({6\wedge10=2}\), \({6\wedge15=3}\) et \({10\wedge15=5}\). Aucun couple n’est premier entre eux. Pourtant \({6\wedge10\wedge15=2\wedge15=1}\). Une relation de Bézout : \({6\times1+10\times1+15\times(-1)=1}\).</p>
+<h3>Le résultat utile</h3>
+<div class="co-key"><div>Si \({a_1,\dots,a_n}\) sont premiers entre eux <b>deux à deux</b> et divisent tous \(c\), alors le produit \(a_1\cdots a_n\) divise \(c\).</div></div>
+<p><b>Preuve.</b> Par récurrence sur \(n\). \(a_n\) est premier avec chacun des autres, donc avec leur produit (partie 5). Ce produit divise \(c\) par hypothèse de récurrence, et \(a_n\mid c\). On applique le lemme d’Euclide.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Dans leur ensemble ne suffit pas pour multiplier. \(6\), \(10\) et \(15\) divisent \(30\), mais \({6\times10\times15=900}\) ne divise pas \(30\).</div><div><b>La méthode</b>Une relation de Bézout à trois entiers se fait en deux fois. D’abord \({a\wedge b=au+bv}\), puis \((a\wedge b)\wedge c\).</div></aside>
+</section>
+
+<section data-title="8. Premiers">
+<div>
+<h2>8. Les nombres premiers</h2>
+<p>Un entier naturel \(p\) est <b>premier</b> si \(p\ge2\) et si ses seuls diviseurs positifs sont \(1\) et \(p\). Le début de la liste : 2, 3, 5, 7, 11, 13, 17, 19, 23, 29.</p>
+<h3>Un nombre premier face à un entier</h3>
+<p>Soit \(p\) premier et \(a\in\mathbb Z\). L’entier \(p\wedge a\) divise \(p\), donc il vaut \(1\) ou \(p\). Il n’y a que deux cas :</p>
+<div class="co-key">\[p\mid a\quad\text{ou}\quad p\wedge a=1\]</div>
+<p>Avec le lemme de Gauss, on obtient :</p>
+<div class="co-key">\[p\mid ab\Longrightarrow p\mid a\ \text{ ou }\ p\mid b\]</div>
+<p><b>Preuve.</b> Si \(p\) ne divise pas \(a\), alors \({p\wedge a=1}\), donc \(p\mid b\) par Gauss.</p>
+<p>Par récurrence, si \(p\) divise un produit de plusieurs entiers, il divise l’un d’eux.</p>
+<h3>Trouver un diviseur premier</h3>
+<p><b>Propriété.</b> Tout entier \(n\ge2\) a un diviseur premier. Si \(n\) n’est pas premier, il en a un, noté \(p\), tel que \(p^2\le n\).</p>
+<p><b>Preuve.</b> Soit \(p\) le plus petit diviseur de \(n\) supérieur ou égal à \(2\). Un diviseur de \(p\) divise aussi \(n\). Donc \(p\) n’a pas de diviseur entre \(2\) et \({p-1}\) : il est premier.</p>
+<p>Si \(n\) n’est pas premier, \({n=pm}\) avec \(m\ge2\). Alors \(m\) divise \(n\), donc \(m\ge p\), et \(n\ge p^2\).</p>
+<p><b>Exemple.</b> \(113\) <span class="co-nowrap">est-il</span> premier ? \({11^2=121\gt113}\), donc on teste seulement 2, 3, 5 et 7. Aucun ne divise \(113\). Donc \(113\) est premier.</p>
+<h3>Le théorème d’Euclide</h3>
+<div class="co-key"><div>L’ensemble des nombres premiers est <b>infini</b>.</div></div>
+<p><b>Preuve.</b> Par l’absurde, supposons qu’il y en a un nombre fini : \({p_1,\dots,p_r}\). On pose :</p>
+\[N=p_1p_2\cdots p_r+1\]
+<p>\(N\ge2\), donc \(N\) a un diviseur premier. C’est l’un des \(p_i\). Il divise \(N\) et le produit \(p_1\cdots p_r\). Il divise donc leur différence, \(1\). C’est impossible.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>\(1\) n’est pas premier. Et \(2\) est le seul nombre premier pair.</div><div><b class="is-trap">Piège</b>Le nombre \(N\) d’Euclide n’est pas toujours premier : \({2\times3\times5\times7\times11\times13+1}\) vaut \(30031\), et \({30031=59\times509}\).</div><div><b>Express</b>Pour montrer que \({a\wedge b=1}\), tu peux supposer qu’un nombre <b>premier</b> \(p\) divise \(a\) et \(b\), puis chercher une contradiction.</div></aside>
+</section>
+
+<section data-title="9. Valuations">
+<div>
+<h2>9. Factoriser, puis lire les exposants</h2>
+<h3>Le théorème fondamental de l’arithmétique</h3>
+<div class="co-key"><div>Tout entier naturel <b>non nul</b> est un produit de nombres premiers. Cette décomposition est <b>unique</b>, à l’ordre des facteurs près.</div></div>
+<p>Pour \({n=1}\), le produit est vide. <b>Exemple.</b> \({360=2^3\times3^2\times5}\).</p>
+<h3>La valuation \(p\)-adique</h3>
+<p>Soit \(p\) premier et \(n\in\mathbb N^*\). La <b>valuation \(p\)-adique</b> de \(n\), notée \(v_p(n)\), est le plus grand \(k\in\mathbb N\) tel que \(p^k\mid n\). C’est l’exposant de \(p\) dans la décomposition de \(n\) :</p>
+<div class="co-key">\[n=\prod_{p\text{ premier}}p^{\,v_p(n)}\]</div>
+<p>Seuls les diviseurs premiers de \(n\) ont un exposant non nul : le produit est fini.</p>
+<p><b>Exemple.</b> \({v_2(360)=3}\), \({v_3(360)=2}\), \({v_5(360)=1}\) et \({v_7(360)=0}\).</p>
+<details><summary>Voir la démonstration</summary><p><b>Existence.</b> Par récurrence forte sur \(n\). Pour \({n=1}\), on prend le produit vide. Soit \(n\ge2\). On suppose le résultat vrai pour tous les entiers de \(1\) à \({n-1}\). \(n\) a un diviseur premier \(p\), et \({n=pm}\) avec \(1\le m\lt n\). L’entier \(m\) est un produit de nombres premiers, donc \(n\) aussi.</p><p><b>Unicité.</b> Soit une décomposition de \(n\), et \(p\) un nombre premier. On regroupe les facteurs égaux à \(p\) : \({n=p^km}\), où \(m\) est un produit de nombres premiers différents de \(p\).</p><p>Si \(p\) divisait \(m\), il diviserait l’un de ces nombres premiers, donc il lui serait égal. C’est faux. Donc \(p\) ne divise pas \(m\).</p><p>Alors \(p^k\mid n\), mais \({p^{k+1}}\) ne divise pas \(n\) : sinon, on simplifie par \(p^k\) et \(p\mid m\). Donc \(k\) est le plus grand entier tel que \(p^k\mid n\). Il dépend seulement de \(n\) et de \(p\), pas de la décomposition choisie.</p></details>
+<h3>Produit et divisibilité</h3>
+<p>Pour tous \({a,b\in\mathbb N^*}\) et tout \(p\) premier, \(v_p\) transforme un produit en somme :</p>
+<div class="co-key">\[v_p(ab)=v_p(a)+v_p(b)\]</div>
+<p>La divisibilité se lit sur <b>tous</b> les exposants :</p>
+<div class="co-key">\[a\mid b\iff\forall p\text{ premier},\ v_p(a)\le v_p(b)\]</div><details><summary>Voir la démonstration</summary><p><b>Produit.</b> On multiplie les deux décompositions : les exposants de \(p\) s’ajoutent. Par unicité, c’est la décomposition de \(ab\).</p><p><b>Divisibilité.</b> Si \({b=ac}\), alors \({v_p(b)=v_p(a)+v_p(c)\ge v_p(a)}\). Réciproquement, si toutes les inégalités sont vraies, on pose \({c=\prod_pp^{\,v_p(b)-v_p(a)}}\). C’est un entier, et \({b=ac}\).</p></details>
+<h3>Pgcd et ppcm</h3>
+<p>Le pgcd prend le <b>plus petit</b> exposant, le ppcm prend le <b>plus grand</b>. Pour \({a,b\in\mathbb N^*}\) :</p>
+<div class="co-key">\[a\wedge b=\prod_pp^{\min(v_p(a),\,v_p(b))}\]\[a\vee b=\prod_pp^{\max(v_p(a),\,v_p(b))}\]</div>
+<p><b>Exemple.</b> \({360=2^3\times3^2\times5}\) et \({84=2^2\times3\times7}\).</p>
+<div class="co-fig"><svg viewBox="0 0 420 256" style="max-width:520px" role="img" aria-label="Exposants de 2, 3, 5 et 7 dans 360 et dans 84 : le pgcd prend le plus petit, le ppcm le plus grand"><path class="ax" style="stroke:#D5DCE7" d="M36 130H410"/><path class="ax" style="stroke:#D5DCE7" d="M36 90H410"/><path class="ax" style="stroke:#D5DCE7" d="M36 50H410"/><text class="sm" style="font-size:16px" x="26" y="175" text-anchor="end">0</text><text class="sm" style="font-size:16px" x="26" y="135" text-anchor="end">1</text><text class="sm" style="font-size:16px" x="26" y="95" text-anchor="end">2</text><text class="sm" style="font-size:16px" x="26" y="55" text-anchor="end">3</text><path class="ax" d="M36 170H410"/><rect x="54" y="50" width="30" height="120" rx="3" fill="var(--tone)"/><rect x="88" y="90" width="30" height="80" rx="3" fill="#B8620E"/><text class="sm" style="font-size:16px" x="86" y="194" text-anchor="middle">p = 2</text><text class="sm" style="font-size:16px" x="86" y="220" text-anchor="middle">2</text><text class="sm" style="font-size:16px" x="86" y="244" text-anchor="middle">3</text><rect x="146" y="90" width="30" height="80" rx="3" fill="var(--tone)"/><rect x="180" y="130" width="30" height="40" rx="3" fill="#B8620E"/><text class="sm" style="font-size:16px" x="178" y="194" text-anchor="middle">p = 3</text><text class="sm" style="font-size:16px" x="178" y="220" text-anchor="middle">1</text><text class="sm" style="font-size:16px" x="178" y="244" text-anchor="middle">2</text><rect x="238" y="130" width="30" height="40" rx="3" fill="var(--tone)"/><text class="sm" style="font-size:16px" x="270" y="194" text-anchor="middle">p = 5</text><text class="sm" style="font-size:16px" x="270" y="220" text-anchor="middle">0</text><text class="sm" style="font-size:16px" x="270" y="244" text-anchor="middle">1</text><rect x="364" y="130" width="30" height="40" rx="3" fill="#B8620E"/><text class="sm" style="font-size:16px" x="362" y="194" text-anchor="middle">p = 7</text><text class="sm" style="font-size:16px" x="362" y="220" text-anchor="middle">0</text><text class="sm" style="font-size:16px" x="362" y="244" text-anchor="middle">1</text><path class="ax" style="stroke:#D5DCE7" d="M6 202H410"/><text class="sm" style="font-size:16px" x="4" y="220" text-anchor="start">min</text><text class="sm" style="font-size:16px" x="4" y="244" text-anchor="start">max</text><rect x="120" y="8" width="16" height="16" rx="3" fill="var(--tone)"/><text class="sm" style="font-size:16px" x="143" y="22" text-anchor="start">exposants de 360</text><rect x="300" y="8" width="16" height="16" rx="3" fill="#B8620E"/><text class="sm" style="font-size:16px" x="323" y="22" text-anchor="start">de 84</text></svg></div><ul><li>\({360\wedge84=2^2\times3=12}\).</li><li>\({360\vee84=2^3\times3^2\times5\times7=2520}\).</li></ul><details><summary>Voir la démonstration</summary><p>Soit \(k\in\mathbb N^*\). \(k\) divise \(a\) et \(b\) si, et seulement si, \({v_p(k)\le\min(v_p(a),v_p(b))}\) pour tout \(p\) premier. Les diviseurs communs positifs sont donc ceux du premier produit. Le plus grand est ce produit.</p><p>De même, \(m\in\mathbb N^*\) est un multiple commun si, et seulement si, \({v_p(m)\ge\max(v_p(a),v_p(b))}\) pour tout \(p\) premier. Le plus petit est le second produit.</p></details>
+<h3>Un exemple classique : \(\sqrt2\)</h3>
+<p>Supposons \({\sqrt2=\dfrac ab}\) avec \({a,b\in\mathbb N^*}\). Alors \({a^2=2b^2}\). On prend \(v_2\) : \({2v_2(a)=1+2v_2(b)}\). Un nombre pair serait égal à un nombre impair. Donc \(\sqrt2\) n’est pas rationnel.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Il n’y a pas de formule pour \({v_p(a+b)}\). Exemple : \({v_2(2)=1}\) et \({v_2(6)=1}\), mais \({v_2(2+6)=3}\).</div><div><b>Entiers négatifs</b>Si \(n\lt0\), travaille avec \(|n|\). Pour \({n=0}\), il n’y a pas de plus grand \(k\) : \(v_p(0)\) n’est pas un entier.</div><div><b>Euclide ou valuations ?</b>Deux grands nombres : Euclide, car factoriser est très long. Des produits, des puissances, des factorielles : les valuations.</div></aside>
+</section>
+
+<section data-title="10. Congruences">
+<div>
+<h2>10. Les congruences</h2>
+<p>Soit \(n\in\mathbb N^*\) et \({a,b\in\mathbb Z}\). On dit que \(a\) est <b>congru</b> à \(b\) <b>modulo</b> \(n\) quand \(n\) divise leur différence :</p>
+<div class="co-key">\[a\equiv b\ [n]\iff n\mid a-b\]</div>
+<p>Cela revient à dire que \(a\) et \(b\) ont le <b>même reste</b> dans la division par \(n\). En particulier, \(n\mid a\) si, et seulement si, \(a\equiv0\ [n]\).</p>
+<p>Range les entiers en colonnes selon leur reste. Deux entiers congrus sont dans la même colonne :</p>
+<div class="co-fig"><svg viewBox="0 0 420 218" style="max-width:520px" role="img" aria-label="Les entiers de moins 5 à 14 rangés en cinq colonnes selon leur reste par 5. La colonne du reste 2 contient moins 3, 2, 7 et 12"><rect x="195" y="8" width="66" height="202" rx="12" style="fill:var(--tone-bg)"/><text class="sm" style="font-size:16px;font-weight:700;fill:#627087" x="84" y="30" text-anchor="middle">reste 0</text><text class="sm" style="font-size:16px" x="84" y="70" text-anchor="middle">−5</text><text class="sm" style="font-size:16px" x="84" y="110" text-anchor="middle">0</text><text class="sm" style="font-size:16px" x="84" y="150" text-anchor="middle">5</text><text class="sm" style="font-size:16px" x="84" y="190" text-anchor="middle">10</text><text class="sm" style="font-size:16px;font-weight:700;fill:#627087" x="156" y="30" text-anchor="middle">reste 1</text><text class="sm" style="font-size:16px" x="156" y="70" text-anchor="middle">−4</text><text class="sm" style="font-size:16px" x="156" y="110" text-anchor="middle">1</text><text class="sm" style="font-size:16px" x="156" y="150" text-anchor="middle">6</text><text class="sm" style="font-size:16px" x="156" y="190" text-anchor="middle">11</text><text class="sm" style="font-size:16px;font-weight:700;fill:var(--tone)" x="228" y="30" text-anchor="middle">reste 2</text><text class="sm" style="font-size:16px;font-weight:700;fill:var(--tone)" x="228" y="70" text-anchor="middle">−3</text><text class="sm" style="font-size:16px;font-weight:700;fill:var(--tone)" x="228" y="110" text-anchor="middle">2</text><text class="sm" style="font-size:16px;font-weight:700;fill:var(--tone)" x="228" y="150" text-anchor="middle">7</text><text class="sm" style="font-size:16px;font-weight:700;fill:var(--tone)" x="228" y="190" text-anchor="middle">12</text><text class="sm" style="font-size:16px;font-weight:700;fill:#627087" x="300" y="30" text-anchor="middle">reste 3</text><text class="sm" style="font-size:16px" x="300" y="70" text-anchor="middle">−2</text><text class="sm" style="font-size:16px" x="300" y="110" text-anchor="middle">3</text><text class="sm" style="font-size:16px" x="300" y="150" text-anchor="middle">8</text><text class="sm" style="font-size:16px" x="300" y="190" text-anchor="middle">13</text><text class="sm" style="font-size:16px;font-weight:700;fill:#627087" x="372" y="30" text-anchor="middle">reste 4</text><text class="sm" style="font-size:16px" x="372" y="70" text-anchor="middle">−1</text><text class="sm" style="font-size:16px" x="372" y="110" text-anchor="middle">4</text><text class="sm" style="font-size:16px" x="372" y="150" text-anchor="middle">9</text><text class="sm" style="font-size:16px" x="372" y="190" text-anchor="middle">14</text><path class="ax" style="stroke:#D5DCE7" d="M40 42H410"/><path d="M270 72V102" style="fill:none;stroke:#B8620E;stroke-width:3"/><path d="M-6 9L0 0L6 9" transform="translate(270 104) rotate(180)" style="fill:none;stroke:#B8620E;stroke-width:3"/><text class="sm" style="font-size:16px;fill:#B8620E;font-weight:700" x="280" y="94" text-anchor="start">+ 5</text></svg></div>
+<p>On lit \({12\equiv-3\ [5]}\). Pour rester dans la colonne, on ajoute ou on enlève des multiples de \(5\).</p>
+<p>La relation \(\equiv\) est réflexive, symétrique et transitive : c’est une <b>relation d’équivalence</b> sur \(\mathbb Z\).</p>
+<h3>Les opérations</h3>
+<p>Si \(a\equiv b\ [n]\) et \(c\equiv d\ [n]\), alors :</p>
+<div class="co-key">\[a+c\equiv b+d\ [n]\]\[ac\equiv bd\ [n]\]\[a^k\equiv b^k\ [n]\quad(k\in\mathbb N)\]</div><details><summary>Voir la démonstration</summary><p><b>Même reste.</b> Soit \({a=nq+r}\) et \({b=nq'+r'}\) les deux divisions euclidiennes. Alors \({a-b=n(q-q')+(r-r')}\). Donc \({n\mid a-b}\) si, et seulement si, \({n\mid r-r'}\). Or \({|r-r'|\lt n}\). Cela revient donc à \({r=r'}\).</p><p><b>Somme.</b> \({(a+c)-(b+d)=(a-b)+(c-d)}\), et \(n\) divise les deux termes.</p><p><b>Produit.</b> \({ac-bd=a(c-d)+d(a-b)}\), et \(n\) divise les deux termes.</p><p><b>Puissance.</b> Par récurrence sur \(k\), avec le produit.</p></details>
+<h3>Calculer le reste d’une puissance</h3>
+<p><b>Exemple.</b> Quel est le reste de \(2^{100}\) par \(7\) ? On cherche une puissance qui vaut \(1\) : \({2^3=8\equiv1\ [7]}\). Or \({100=3\times33+1}\). Donc :</p>
+\[2^{100}=(2^3)^{33}\times2\equiv1^{33}\times2=2\ [7]\]
+<p>Le reste est \(2\).</p>
+<p><b>Autre exemple.</b> \(10\equiv1\ [9]\), donc \(10^k\equiv1\ [9]\). Un entier naturel est donc congru à la <b>somme de ses chiffres</b> modulo \(9\) : \({2026\equiv2+0+2+6\equiv1\ [9]}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>On ne simplifie pas une congruence comme une égalité. \(2\times3\equiv2\times0\ [6]\), mais \(3\not\equiv0\ [6]\). La règle est dans la partie 11.</div><div><b class="is-trap">Piège</b>On ne remplace pas un <b>exposant</b> par son reste modulo \(n\). \(3\equiv0\ [3]\), mais \(2^3\equiv2\ [3]\) et \({2^0=1}\).</div><div><b>Le réflexe</b>Choisis le nombre le plus simple de la colonne, même négatif. \({6\equiv-1\ [7]}\), donc \({6^{2027}\equiv-1\ [7]}\) tout de suite.</div></aside>
+</section>
+
+<section data-title="11. Inverse modulo n">
+<div>
+<h2>11. Inverses modulo \(n\)</h2>
+<p>Soit \(n\in\mathbb N^*\) et \(a\in\mathbb Z\). Un <b>inverse</b> de \(a\) modulo \(n\) est un entier \(b\) tel que \(ab\equiv1\ [n]\).</p>
+<p><b>Exemple.</b> \({2\times8=16\equiv1\ [15]}\), donc \(8\) est un inverse de \(2\) modulo \(15\).</p>
+<div class="co-key">\[a\text{ a un inverse modulo }n\iff a\wedge n=1\]</div>
+<p><b>Preuve.</b> \(ab\equiv1\ [n]\) veut dire qu’il existe \(k\in\mathbb Z\) tel que \({ab-nk=1}\). Par le théorème de Bézout, un tel couple \({(b,k)}\) existe si, et seulement si, \({a\wedge n=1}\).</p>
+<p>Donc le coefficient \(u\) dans \({au+nv=1}\) <b>est</b> un inverse de \(a\).</p>
+<h3>Voir l’inverse apparaître</h3>
+<p>Ici \({n=15}\). On multiplie tous les \(x\) de \(0\) à \(14\) par \(a\). Regarde si le reste \(1\) est atteint.</p>
+<div class="co-fig co-lab" data-lab="mpArithInverse">
+<div class="co-row"><label for="coMpArithInverse"><b>Change \(a\) :</b></label><output for="coMpArithInverse"></output></div>
+<div class="co-row"><input id="coMpArithInverse" type="range" min="1" max="14" step="1" value="7"></div>
+<div><svg data-plot="map" viewBox="0 0 420 300" role="img" aria-label="Chaque entier x de 0 à 14 est relié au reste de a fois x par 15 ; le trait orange arrive sur 1 et part de l’inverse de a"></svg><p>Chaque \(x\) est relié au reste de \(ax\)</p></div>
+<div><svg data-plot="rests" viewBox="0 0 300 300" role="img" aria-label="Les quinze restes possibles ; ceux qui sont atteints par a fois x sont colorés"></svg><p>Les restes atteints sont colorés</p></div>
+<div class="co-row is-picks"><button type="button" data-q="2">2</button><button type="button" data-q="6">6</button><button type="button" data-q="7">7</button></div>
+</div>
+<p>Si \({a\wedge15=1}\), chaque reste est atteint une fois, donc \(1\) aussi. Si \({a\wedge15=d\gt1}\), on tombe seulement sur des multiples de \(d\) : jamais sur \(1\).</p>
+<h3>Simplifier</h3>
+<p>Si \({a\wedge n=1}\), on peut simplifier par \(a\) :</p>
+<div class="co-key">\[ax\equiv ay\ [n]\iff x\equiv y\ [n]\]</div>
+<p><b>Preuve.</b> On multiplie les deux membres par un inverse de \(a\). Dans l’autre sens, on multiplie par \(a\).</p>
+<p>En particulier, deux inverses de \(a\) sont congrus modulo \(n\) : l’inverse est unique « modulo \(n\) ».</p>
+<h3>Résoudre \(ax\equiv b\ [n]\)</h3>
+<p>Si \({a\wedge n=1}\), on note \(a'\) un inverse de \(a\). Alors :</p>
+<div class="co-key">\[ax\equiv b\ [n]\iff x\equiv a'b\ [n]\]</div>
+<p><b>Exemple.</b> Résolvons \(7x\equiv4\ [26]\). Euclide donne \({26\times3-7\times11=1}\). Un inverse de \(7\) est donc \({-11}\), ou \(15\). Ainsi \({x\equiv15\times4=60\equiv8\ [26]}\). Contrôle : \({7\times8=56=2\times26+4}\).</p>
+<h3>Si \(a\) n’est pas inversible</h3>
+<p>Soit \({d=a\wedge n}\). Si \(d\) ne divise pas \(b\), il n’y a <b>aucune</b> solution. Si \(d\mid b\), on divise tout par \(d\), <b>même le modulo</b>. En effet, on peut simplifier par \(d\) dans \({ax=b+nk}\).</p>
+<p><b>Exemples.</b> Modulo \(10\), avec \({6\wedge10=2}\) :</p>
+<ul><li>\(6x\equiv3\ [10]\) : aucune solution, car \(2\) ne divise pas \(3\).</li><li>\(6x\equiv4\ [10]\iff3x\equiv2\ [5]\). Un inverse de \(3\) modulo \(5\) est \(2\). Donc \(x\equiv4\ [5]\).</li></ul>
+</div>
+<aside><div><b class="is-trap">Piège</b>N’écris jamais \(\frac1a\) ou une fraction dans une congruence. Un inverse modulo \(n\) est un <b>entier</b>.</div><div><b>Au concours</b>Pour un petit \(n\), essaie : cherche un multiple de \(a\) égal à \({kn+1}\). Pour un grand \(n\), prends le tableau de Bézout.</div><div><b>Hors programme</b>L’étude des anneaux \(\mathbb Z/n\mathbb Z\) est hors programme en MPSI. On écrit tout avec des congruences.</div></aside>
+</section>
+
+<section data-title="12. Fermat">
+<div>
+<h2>12. Le petit théorème de Fermat</h2>
+<p><b>Théorème.</b> Soit \(p\) un nombre <b>premier</b>. Pour tout \(a\in\mathbb Z\) :</p>
+<div class="co-key">\[a^p\equiv a\ [p]\]</div>
+<p>Si, de plus, \(p\) <b>ne divise pas</b> \(a\) :</p>
+<div class="co-key">\[a^{p-1}\equiv1\ [p]\]</div><details><summary>Voir la démonstration</summary><p><b>Étape 1.</b> Soit \({1\le k\le p-1}\). Montrons que \(p\mid\dbinom pk\). On a \({k\dbinom pk=p\dbinom{p-1}{k-1}}\). Donc \(p\) divise \(k\dbinom pk\). Or \(p\) est premier et ne divise pas \(k\), donc \({p\wedge k=1}\). Par Gauss, \(p\) divise \(\dbinom pk\).</p><p><b>Étape 2.</b> Pour \(a\in\mathbb N\), on développe \({(a+1)^p}\) avec le binôme de Newton. Tous les termes du milieu sont divisibles par \(p\). Il reste \({(a+1)^p\equiv a^p+1\ [p]}\).</p><p><b>Étape 3.</b> Par récurrence sur \(a\in\mathbb N\). C’est vrai pour \({a=0}\). Si \(a^p\equiv a\ [p]\), alors \({(a+1)^p\equiv a^p+1\equiv a+1\ [p]}\).</p><p><b>Étape 4.</b> Si \(a\lt0\), soit \(r\) son reste modulo \(p\). Alors \(a^p\equiv r^p\equiv r\equiv a\ [p]\).</p><p><b>Étape 5.</b> Si \(p\) ne divise pas \(a\), alors \({a\wedge p=1}\). On peut simplifier par \(a\) dans \({a\times a^{p-1}\equiv a\times1\ [p]}\). On obtient \({a^{p-1}\equiv1\ [p]}\).</p></details>
+<h3>Calculer une grande puissance</h3>
+<p><b>Exemple.</b> Reste de \(3^{2026}\) par \(7\). \(7\) est premier et ne divise pas \(3\), donc \(3^6\equiv1\ [7]\). On divise l’<b>exposant</b> par \({p-1=6}\) : \({2026=6\times337+4}\). Donc :</p>
+\[3^{2026}\equiv3^4=81\equiv4\ [7]\]
+<h3>Trouver un inverse</h3>
+<p>Si \(p\) est premier et ne divise pas \(a\), alors \({a\times a^{p-2}\equiv1\ [p]}\). Donc \({a^{p-2}}\) est un inverse de \(a\) modulo \(p\).</p>
+<p><b>Exemple.</b> Modulo \(7\), un inverse de \(3\) est \({3^5=243\equiv5}\). Contrôle : \({3\times5=15\equiv1\ [7]}\).</p>
+<h3>Montrer une divisibilité</h3>
+<p><b>Exemple.</b> \(30\) divise \({n^5-n}\) pour tout \(n\in\mathbb Z\). En effet :</p>
+<ul><li>modulo \(5\) : \(n^5\equiv n\), par Fermat ;</li><li>modulo \(3\) : \(n^3\equiv n\), donc \(n^5\equiv n^3\equiv n\) ;</li><li>modulo \(2\) : \(n^2\equiv n\), donc \(n^5\equiv n\).</li></ul>
+<p>\(2\), \(3\) et \(5\) divisent \({n^5-n}\) et sont premiers entre eux deux à deux. Donc \({30\mid n^5-n}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>On réduit l’exposant modulo \({p-1}\), <b>pas</b> modulo \(p\). Et il faut que \(p\) soit premier et ne divise pas \(a\).</div><div><b class="is-trap">Piège</b>La réciproque est fausse. \({341=11\times31}\) n’est pas premier, et pourtant \(2^{340}\equiv1\ [341]\).</div><div><b>Au concours</b>Cite les deux hypothèses avant d’utiliser \({a^{p-1}\equiv1}\) : « \(p\) est premier et \(p\) ne divise pas \(a\) ».</div></aside>
+</section>
+
+<section data-title="La méthode">
+<div>
+<h2>La méthode pour tous les exercices</h2>
+<h3>Une question de divisibilité</h3>
+<ol><li><b>Traduis :</b> \(n\mid A\) devient \(A\equiv0\ [n]\), ou \({A=nk}\).</li><li><b>Découpe :</b> si \({n=n_1n_2}\) avec \({n_1\wedge n_2=1}\), travaille modulo \(n_1\), puis modulo \(n_2\).</li><li><b>Simplifie les puissances :</b> cherche un exposant qui donne \(1\) ou \({-1}\). Si \(n\) est premier, pense à Fermat.</li><li><b>Pour enlever un facteur :</b> écris « or \({a\wedge b=1}\) », puis Gauss.</li><li><b>Produit, puissance, factorielle :</b> passe aux valuations.</li></ol>
+<h3>Une équation \({ax+by=c}\) avec \({x,y\in\mathbb Z}\)</h3>
+<p>Ici, \(a\) et \(b\) sont non nuls.</p>
+<ol><li>Calcule \({d=a\wedge b}\). Si \(d\) ne divise pas \(c\), il n’y a pas de solution.</li><li>Divise tout par \(d\). Les coefficients deviennent premiers entre eux.</li><li>Trouve une solution \({(x_0,y_0)}\) avec une relation de Bézout, ou de tête.</li><li>Soustrais : \({a'(x-x_0)=b'(y_0-y)}\).</li><li>Par Gauss, \({b'\mid x-x_0}\). Donc \({x=x_0+b'k}\) et \({y=y_0-a'k}\), avec \(k\in\mathbb Z\). Vérifie que ces couples conviennent.</li></ol>
+</div>
+<aside><div><b>Le réflexe</b>« Premiers entre eux » dans l’énoncé ? Écris tout de suite \({au+bv=1}\). Très souvent, il suffit ensuite de multiplier cette égalité.</div><div><b>Le contrôle</b>Teste ton résultat avec un petit nombre : \({n=1}\), \({n=2}\), ou \({k=0}\) et \({k=1}\).</div></aside>
+</section>
+</div>
+
+<div data-course-panel="summary">
+<div class="co-bar"><div><h2>La fiche</h2><p>Cache les formules, <span class="co-nowrap">dis-les</span> de tête, puis vérifie.</p></div><button type="button" class="in-button" data-course-hide>Tout cacher</button></div>
+<div class="co-rows">
+<div><div><b>Divisibilité</b><small>\({a,b\in\mathbb Z}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({b\mid a\iff\exists\,k\in\mathbb Z,\ a=bk}\)</span></button></div>
+<div><div><b>Division euclidienne</b><small>\(a\in\mathbb Z\), \(b\in\mathbb N^*\), couple unique</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({a=bq+r\ \text{ et }\ 0\le r\lt b}\)</span></button></div>
+<div><div><b>Pgcd</b><small>\(a\) et \(b\) non tous deux nuls, \(k\in\mathbb Z^*\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({D(a)\cap D(b)=D(a\wedge b)}\)<br>\({ka\wedge kb=|k|(a\wedge b)}\)</span></button></div>
+<div><div><b>Étape d’Euclide</b><small>\({a=bq+r}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({a\wedge b=b\wedge r}\). Le pgcd est le dernier reste non nul.</span></button></div>
+<div><div><b>Théorème de Bézout</b><small>Pour le pgcd : \({au+bv=a\wedge b}\) existe toujours</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({a\wedge b=1\iff\exists\,u,v\in\mathbb Z,\ au+bv=1}\)</span></button></div>
+<div><div><b>Lemme de Gauss</b><small>Condition : \({a\wedge b=1}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(a\mid bc\Rightarrow a\mid c\)</span></button></div>
+<div><div><b>Lemme d’Euclide</b><small>Condition : \({a\wedge b=1}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(a\mid c\) et \(b\mid c\) \(\Rightarrow ab\mid c\)</span></button></div>
+<div><div><b>Produit</b><small>\({a\wedge c=1}\) et \({b\wedge c=1}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({(ab)\wedge c=1}\)</span></button></div>
+<div><div><b>Ppcm</b><small>\({a,b\in\mathbb Z^*}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({(a\wedge b)(a\vee b)=|ab|}\)</span></button></div>
+<div><div><b>Nombre premier</b><small>\(p\) premier</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(p\mid ab\Rightarrow p\mid a\) ou \(p\mid b\)</span></button></div>
+<div><div><b>Valuations</b><small>\(p\) premier, \({a,b\in\mathbb N^*}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({v_p(ab)=v_p(a)+v_p(b)}\)<br>\({a\mid b\iff\forall p,\ v_p(a)\le v_p(b)}\)</span></button></div>
+<div><div><b>Pgcd et ppcm par les valuations</b><small>\({a,b\in\mathbb N^*}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({v_p(a\wedge b)=\min(v_p(a),v_p(b))}\)<br>\({v_p(a\vee b)=\max(v_p(a),v_p(b))}\)</span></button></div>
+<div><div><b>Congruence</b><small>Compatible avec \({+}\), \(\times\) et les puissances</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({a\equiv b\ [n]\iff n\mid a-b}\)</span></button></div>
+<div><div><b>Inverse modulo \(n\)</b><small>Si \(aa'\equiv1\ [n]\) : \(ax\equiv b\iff x\equiv a'b\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>Il existe si, et seulement si, \({a\wedge n=1}\)</span></button></div>
+<div><div><b>Petit théorème de Fermat</b><small>\(p\) premier. Deuxième ligne : \(p\) ne divise pas \(a\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(a^p\equiv a\ [p]\)<br>\({a^{p-1}\equiv1\ [p]}\)</span></button></div>
+</div>
+<p class="co-traps"><b>Les 3 pièges.</b> Une égalité \({au+bv=d}\) ne prouve pas que \(d\) est le pgcd, sauf si \({d=1}\). On ne simplifie une congruence que par un entier premier avec le modulo. Avec Fermat, on réduit l’exposant modulo \({p-1}\), et \(p\) doit être premier.</p>
+</div>
+
+<div data-course-panel="easy">
+<h2>Exercices faciles</h2><p class="co-muted">Cherche d’abord seul. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>1. Euclide et Bézout, de A à Z</h3>
+<p>On pose \({a=391}\) et \({b=299}\).</p><ol><li>Calcule \(a\wedge b\), puis \(a\vee b\).</li><li>Trouve \({u,v\in\mathbb Z}\) tels que \({391u+299v=391\wedge299}\).</li><li>Trouve tous les couples \({(x,y)\in\mathbb Z^2}\) tels que \({391x+299y=46}\).</li><li>Montre que \(391\), \(299\) et \(10\) sont premiers entre eux dans leur ensemble. Donne une relation de Bézout entre ces trois entiers.</li></ol></div>
+<div><details><summary>Indice</summary><p>Question 3 : divise l’équation par le pgcd, puis suis la méthode du cours. Question 4 : cherche d’abord \({r,s}\) tels que \({23r+10s=1}\).</p></details>
+<details><summary>Correction</summary><ol><li>\[\begin{aligned}391&amp;=299\times1+92\\299&amp;=92\times3+23\\92&amp;=23\times4+0\end{aligned}\]Donc \({391\wedge299=23}\). On a \({391=23\times17}\) et \({299=23\times13}\). Donc \({391\vee299=23\times17\times13=5083}\).</li><li>\({92=391-299}\), puis \({23=299-3\times92}\). Donc :\[\begin{aligned}23&amp;=299-3(391-299)\\&amp;=391\times(-3)+299\times4\end{aligned}\]On peut prendre \({u=-3}\) et \({v=4}\). Contrôle : \({-1173+1196=23}\).</li><li>\({46=2\times23}\). En divisant par \(23\), l’équation équivaut à \({17x+13y=2}\).<br><b>Une solution.</b> On double la relation de la question 2 : \({(x_0,y_0)=(-6,8)}\). Contrôle : \({-102+104=2}\).<br><b>Toutes les solutions.</b> Si \({(x,y)}\) est solution, on soustrait : \({17(x+6)=13(8-y)}\). Donc \({13\mid17(x+6)}\). Or \({13\wedge17=1}\). Par Gauss, \({13\mid x+6}\). On écrit \({x=-6+13k}\), avec \(k\in\mathbb Z\). Alors \({17k=8-y}\), donc \({y=8-17k}\).<br><b>Réciproque.</b> \({17(-6+13k)+13(8-17k)=2}\) pour tout \(k\).<br>Les solutions sont les couples \({(-6+13k,\ 8-17k)}\), avec \(k\in\mathbb Z\).</li><li>\({391\wedge299\wedge10=23\wedge10=1}\). De plus, \({23\times7-10\times16=161-160=1}\). On remplace \(23\) par \({391\times(-3)+299\times4}\) :\[\begin{aligned}391\times(-21)&amp;+299\times28\\&amp;+10\times(-16)=1\end{aligned}\]</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>2. Calculer avec les restes</h3>
+<ol><li>Quel est le chiffre des unités de \(7^{2026}\) ?</li><li>Montre que \(17\) divise \({3\times5^{2n+1}+2^{3n+1}}\) pour tout \(n\in\mathbb N\).</li><li>Quels sont les restes possibles de \(x^2\) modulo \(8\), pour \(x\in\mathbb Z\) ?</li><li>\(2031\) <span class="co-nowrap">est-il</span> la somme de trois carrés d’entiers ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Question 1 : travaille modulo \(10\) et calcule \(7^2\). Question 2 : compare \(25\) et \(8\) modulo \(17\).</p></details>
+<details><summary>Correction</summary><ol><li>Le chiffre des unités est le reste modulo \(10\). \({7^2=49\equiv-1\ [10]}\) et \({2026=2\times1013}\). Donc \({7^{2026}\equiv(-1)^{1013}=-1\equiv9\ [10]}\). Le chiffre des unités est \(9\).</li><li>\({5^{2n+1}=5\times25^n}\) et \({2^{3n+1}=2\times8^n}\). Or \(25\equiv8\ [17]\), donc \(25^n\equiv8^n\ [17]\). Ainsi :\[\begin{aligned}3\times5^{2n+1}+2^{3n+1}&amp;\equiv15\times8^n+2\times8^n\\&amp;\equiv17\times8^n\equiv0\ [17]\end{aligned}\]</li><li>Tout entier est congru modulo \(8\) à l’un des nombres \({0,\pm1,\pm2,\pm3,4}\). Leurs carrés sont \({0,1,4,9,16}\). Modulo \(8\), on trouve \(0\), \(1\), \(4\), \(1\) et \(0\). Les restes possibles sont \(0\), \(1\) et \(4\).</li><li>\({2031=8\times253+7}\), donc \(2031\equiv7\ [8]\). On ajoute trois nombres pris dans \({\{0,1,4\}}\). <span class="co-nowrap">Peut-on</span> trouver une somme congrue à \(7\) ?<br>Cette somme est impaire. Il y a donc un ou trois nombres égaux à \(1\).<br>Avec trois : la somme est \(3\). Avec un seul : les deux autres valent \(0\) ou \(4\), et la somme vaut \(1\), \(5\) ou \(9\), donc \(1\) ou \(5\) modulo \(8\).<br>On n’obtient jamais \(7\). Donc \(2031\) n’est pas la somme de trois carrés.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>3. Inverses et équations</h3>
+<ol><li>Montre que \(17\) a un inverse modulo \(40\). Trouve celui qui est entre \(0\) et \(39\).</li><li>Résous \(17x\equiv3\ [40]\), avec \(x\in\mathbb Z\).</li><li>Résous \(6x\equiv9\ [15]\), puis \(6x\equiv4\ [15]\).</li><li>Calcule le reste de \(2^{2026}\) dans la division par \(13\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Question 3 : calcule \(6\wedge15\). Question 4 : \(13\) est premier.</p></details>
+<details><summary>Correction</summary><ol><li>\({17\wedge40=1}\) : \(17\) est premier et ne divise pas \(40\). Donc l’inverse existe. Euclide :\[\begin{aligned}40&amp;=17\times2+6\\17&amp;=6\times2+5\\6&amp;=5\times1+1\end{aligned}\]On remonte : \({1=6-5=6-(17-2\times6)=3\times6-17}\). Puis \({1=3(40-2\times17)-17=3\times40-7\times17}\).<br>Un inverse est \({-7}\), et \({-7\equiv33\ [40]}\). L’inverse cherché est \(33\). Contrôle : \({17\times33=561=14\times40+1}\).</li><li>On multiplie par \({-7}\), qui est un inverse de \(17\). C’est une équivalence : \({x\equiv-21\equiv19\ [40]}\). Contrôle : \({17\times19=323=8\times40+3}\). Les solutions sont les \({19+40k}\), avec \(k\in\mathbb Z\).</li><li>\({6\wedge15=3}\).<br><b>Première équation.</b> \(3\mid9\). \(6x\equiv9\ [15]\) veut dire \({6x=9+15k}\), c’est-à-dire \({2x=3+5k}\), donc \(2x\equiv3\ [5]\). Un inverse de \(2\) modulo \(5\) est \(3\). Ainsi \(x\equiv9\equiv4\ [5]\). Les solutions sont les \({4+5k}\), avec \(k\in\mathbb Z\).<br><b>Seconde équation.</b> Si \({6x=4+15k}\), alors \(3\) divise \({6x-15k=4}\). C’est faux. Il n’y a aucune solution.</li><li>\(13\) est premier et ne divise pas \(2\). Par Fermat, \(2^{12}\equiv1\ [13]\). Or \({2026=12\times168+10}\). Donc \({2^{2026}\equiv2^{10}=1024\ [13]}\). Et \({1024=13\times78+10}\). Le reste est \(10\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>4. Lire les exposants</h3>
+<p>On pose \({a=2520}\) et \({b=1188}\).</p><ol><li>Décompose \(a\) et \(b\) en produits de nombres premiers. <span class="co-nowrap">Déduis-en</span> \(a\wedge b\) et \(a\vee b\).</li><li>Combien \(b\) <span class="co-nowrap">a-t-il</span> de diviseurs positifs ?</li><li>Trouve le plus petit \(m\in\mathbb N^*\) tel que \(mb\) soit le <b>cube</b> d’un entier.</li><li>Soit \({x,y\in\mathbb N^*}\) premiers entre eux tels que \(xy\) est le carré d’un entier. Montre que \(x\) et \(y\) sont des carrés d’entiers. Est-ce encore vrai sans l’hypothèse \({x\wedge y=1}\) ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Question 4 : si \(p\) premier divise \(x\), que vaut \(v_p(y)\) ?</p></details>
+<details><summary>Correction</summary><ol><li>\({2520=2^3\times3^2\times5\times7}\) et \({1188=2^2\times3^3\times11}\).<br>\({a\wedge b=2^2\times3^2=36}\).<br>\({a\vee b=2^3\times3^3\times5\times7\times11=83160}\).</li><li>Les diviseurs positifs de \(b\) sont les \(2^i\times3^j\times11^k\) avec \(0\le i\le2\), \(0\le j\le3\) et \(0\le k\le1\). Par unicité de la décomposition, deux choix différents donnent deux diviseurs différents. Il y en a \({3\times4\times2=24}\).</li><li>Si \({mb=c^3}\), alors \({v_p(mb)=3v_p(c)}\) est un multiple de \(3\) pour tout \(p\) premier.<br>\({v_2(m)+2}\) est un multiple de \(3\), donc \(v_2(m)\ge1\). \({v_{11}(m)+1}\) est un multiple de \(3\), donc \(v_{11}(m)\ge2\). Ainsi \({m\ge2\times11^2=242}\).<br>Et \(242\) convient : \({242\times1188=2^3\times3^3\times11^3=66^3}\). La réponse est \({m=242}\).</li><li>Soit \(p\) premier. \({v_p(x)+v_p(y)=v_p(xy)}\) est pair. Comme \({x\wedge y=1}\), \(p\) ne divise pas les deux : l’une des valuations est nulle. L’autre est donc paire. Les deux sont paires.<br>On pose \({c=\prod_pp^{\,v_p(x)/2}}\). C’est un entier et \({c^2=x}\). De même pour \(y\).<br>Sans l’hypothèse, c’est faux : \({2\times8=16=4^2}\), mais \(2\) et \(8\) ne sont pas des carrés.</li></ol></details></div></article>
+</div>
+
+<div data-course-panel="advanced">
+<h2>Exercices avancés</h2><p class="co-muted">Les mêmes idées, avec plus d’étapes. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>5. Plusieurs restes à la fois</h3>
+<p>Un libraire a moins de \(300\) livres. S’il les range par \(7\), il en reste \(3\). Par \(11\), il en reste \(5\). Par \(4\), il en reste \(1\).</p><ol><li>Trouve \({u,v\in\mathbb Z}\) tels que \({7u+11v=1}\). Calcule \({x_0=3\times11v+5\times7u}\). Vérifie que \(x_0\equiv3\ [7]\) et \(x_0\equiv5\ [11]\).</li><li>Montre que les solutions \(x\in\mathbb Z\) de ces deux congruences sont exactement les entiers \(x\equiv38\ [77]\).</li><li>Combien le libraire <span class="co-nowrap">a-t-il</span> de livres ?</li><li>Soit \({m,n\in\mathbb N^*}\), \({d=m\wedge n}\) et \({a,b\in\mathbb Z}\). Montre que le système \(x\equiv a\ [m]\), \(x\equiv b\ [n]\) a une solution si, et seulement si, \(a\equiv b\ [d]\).</li><li>Quand il y a une solution \(x_0\), montre que les solutions sont les entiers \(x\equiv x_0\ [m\vee n]\).</li><li>Résous les systèmes \[\begin{cases}x\equiv4\ [12]\\x\equiv10\ [18]\end{cases}\qquad\begin{cases}x\equiv3\ [12]\\x\equiv10\ [18]\end{cases}\]</li></ol></div>
+<div><details><summary>Indice</summary><p>Question 4 : écris \({mu+nv=d}\) et \({b-a=dk}\), puis cherche \(x_0\) sous la forme \({a+m\times(\dots)}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({7\times(-3)+11\times2=1}\). Donc \({u=-3}\), \({v=2}\) et \({x_0=3\times22-5\times21=-39}\).<br>\({11v=1-7u\equiv1\ [7]}\), donc \(x_0\equiv3\ [7]\). De même, \({7u=1-11v\equiv1\ [11]}\), donc \(x_0\equiv5\ [11]\).</li><li>\({-39+77=38}\) est aussi une solution : \({38=7\times5+3}\) et \({38=11\times3+5}\).<br>\(x\) est solution si, et seulement si, \(x\equiv38\ [7]\) et \(x\equiv38\ [11]\), donc si, et seulement si, \(7\) et \(11\) divisent \({x-38}\). Comme \({7\wedge11=1}\), cela équivaut à \({77\mid x-38}\).</li><li>Le nombre de livres est \({x=38+77k}\), avec \(k\in\mathbb N\). Modulo \(4\) : \(38\equiv2\) et \(77\equiv1\). Il faut \({2+k\equiv1\ [4]}\), donc \(k\equiv3\ [4]\).<br>Le plus petit est \({k=3}\) : \({x=38+231=269}\). Le suivant est \({k=7}\), et \({x=577\ge300}\). Le libraire a donc <b>269 livres</b>. Contrôle : \({269=4\times67+1}\).</li><li><b>Sens direct.</b> Soit \(x\) une solution. \(d\) divise \(m\) et \(n\), donc \(d\) divise \({x-a}\) et \({x-b}\). Il divise leur différence : \(a\equiv b\ [d]\).<br><b>Réciproque.</b> On écrit \({b-a=dk}\) et \({mu+nv=d}\). On pose \({x_0=a+muk}\). Alors \(x_0\equiv a\ [m]\). Et \({muk=dk-nvk=(b-a)-nvk}\), donc \({x_0=b-nvk\equiv b\ [n]}\).</li><li>\(x\) est solution si, et seulement si, \(x\equiv x_0\ [m]\) et \(x\equiv x_0\ [n]\). Cela veut dire que \({x-x_0}\) est un multiple commun de \(m\) et \(n\). Les multiples communs sont les multiples de \(m\vee n\). D’où le résultat.</li><li>\({12\wedge18=6}\) et \({12\vee18=36}\).<br><b>Premier système.</b> \({10-4=6}\) est un multiple de \(6\), avec \({k=1}\). \({12\times(-1)+18\times1=6}\), donc \({u=-1}\). On prend \({x_0=4-12=-8}\). Les solutions sont les \({x\equiv-8\equiv28\ [36]}\).<br><b>Second système.</b> \({10-3=7}\) n’est pas un multiple de \(6\). Il n’y a aucune solution.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>6. Un message secret</h3>
+<p>Soit \(p\) et \(q\) deux nombres premiers <b>différents</b>. On pose \({n=pq}\) et \({\varphi=(p-1)(q-1)}\). Soit \(e\in\mathbb N^*\) tel que \({e\wedge\varphi=1}\).</p><ol><li>Montre qu’il existe \(d\in\mathbb N^*\) tel que \(ed\equiv1\ [\varphi]\).</li><li>Montre que \(M^{ed}\equiv M\ [p]\) pour tout \(M\in\mathbb Z\). Attention au cas où \(p\) divise \(M\).</li><li><span class="co-nowrap">Déduis-en</span> que \(M^{ed}\equiv M\ [n]\).</li><li>On prend \({p=11}\), \({q=17}\). Pourquoi ne <span class="co-nowrap">peut-on</span> pas prendre \({e=5}\) ? Avec \({e=7}\), trouve \(d\) entre \(1\) et \(\varphi\).</li><li>Pour envoyer \(M\) (avec \(0\le M\lt n\)), on calcule le reste \(C\) de \(M^e\) par \(n\). Calcule \(C\) pour \({M=3}\). Comment le destinataire, qui connaît \(d\), <span class="co-nowrap">retrouve-t-il</span> \(M\) ?</li><li>Tout le monde connaît \(n\) et \(e\). Montre que si quelqu’un connaît aussi \(\varphi\), il trouve facilement \(p\) et \(q\). <span class="co-nowrap">Fais-le</span> avec \({n=187}\) et \({\varphi=160}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Question 2 : écris \({ed=1+k\varphi}\) et utilise Fermat. Question 6 : exprime \({p+q}\) avec \(n\) et \(\varphi\).</p></details>
+<details><summary>Correction</summary><ol><li>\({e\wedge\varphi=1}\), donc \(e\) a un inverse \(d_0\) modulo \(\varphi\). Pour \(j\in\mathbb N\) assez grand, \({d=d_0+j\varphi}\) est strictement positif. C’est encore un inverse de \(e\).</li><li>\(ed\ge1\) et \(ed\equiv1\ [\varphi]\). Donc \({ed=1+k(p-1)(q-1)}\), avec \(k\in\mathbb N\).<br><b>Si \(p\) ne divise pas \(M\).</b> Par Fermat, \({M^{p-1}\equiv1\ [p]}\). Donc :\[M^{ed}=M\,\bigl(M^{p-1}\bigr)^{k(q-1)}\equiv M\ [p]\]<b>Si \(p\mid M\).</b> \(M\equiv0\ [p]\) et \(ed\ge1\), donc \(M^{ed}\equiv0\equiv M\ [p]\).</li><li>De même, \(M^{ed}\equiv M\ [q]\). Donc \(p\) et \(q\) divisent \({M^{ed}-M}\). Ce sont deux nombres premiers différents, donc \({p\wedge q=1}\). Ainsi \({n=pq}\) divise \({M^{ed}-M}\).</li><li>\({\varphi=10\times16=160}\). \(5\) divise \(160\) : \(5\) n’a pas d’inverse modulo \(160\).<br>Pour \({e=7}\) : \({160=7\times22+6}\) et \({7=6+1}\). Donc \({1=7-6=7-(160-22\times7)}\), soit \({1=23\times7-160}\). On prend \({d=23}\). Contrôle : \({7\times23=161}\). Il est unique entre \(1\) et \(\varphi\), car deux inverses sont congrus modulo \(\varphi\).</li><li>\({3^7=2187=187\times11+130}\). Donc \({C=130}\).<br>Le destinataire calcule le reste de \(C^d\) par \(n\). En effet, \(C^d\equiv M^{ed}\equiv M\ [n]\), et \(0\le M\lt n\) : ce reste est \(M\). Ici, le reste de \(130^{23}\) par \(187\) est donc \(3\).</li><li>\({\varphi=pq-p-q+1=n-(p+q)+1}\). Donc \({p+q=n+1-\varphi}\), et \({pq=n}\). Ainsi \(p\) et \(q\) sont les racines de \({t^2-(n+1-\varphi)t+n}\).<br>Ici, \({p+q=28}\) et on résout \({t^2-28t+187=0}\). Le discriminant vaut \({784-748=36}\). Les racines sont \(\dfrac{28\pm6}2\), soit \(17\) et \(11\). Il faut donc garder \(\varphi\) secret.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>7. Les nombres de Fermat</h3>
+<p>Pour \(n\in\mathbb N\), on pose \({F_n=2^{2^n}+1}\).</p><ol><li>Calcule \(F_0\), \(F_1\), \(F_2\) et \(F_3\). Montre que \({F_{n+1}-2=F_0F_1\cdots F_n}\) pour tout \(n\in\mathbb N\).</li><li>Montre que les \(F_n\) sont premiers entre eux deux à deux. Retrouve ainsi le théorème d’Euclide sur les nombres premiers.</li><li>On remarque que \({641=5\times2^7+1=5^4+2^4}\). Montre que \(641\) divise \(F_5\).</li><li>Soit \(p\) un diviseur premier de \(F_n\). Montre que \(p\) est impair, que \({2^{2^n}\equiv-1\ [p]}\) et que \({2^{2^{n+1}}\equiv1\ [p]}\).</li><li>On pose \({d=(p-1)\wedge2^{n+1}}\). Montre que \(2^d\equiv1\ [p]\).</li><li><span class="co-nowrap">Déduis-en</span> que \({d=2^{n+1}}\), puis que \({p\equiv1\ [2^{n+1}]}\). Vérifie avec \({p=641}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Question 5 : écris \({(p-1)s=2^{n+1}t+d}\) avec \({s,t\in\mathbb N}\). Question 6 : \(d\) est une puissance de \(2\). Suppose \({d\lt2^{n+1}}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({F_0=3}\), \({F_1=5}\), \({F_2=17}\), \({F_3=257}\).<br>Par récurrence. Pour \({n=0}\) : \({F_1-2=3=F_0}\). Supposons \({F_{n+1}-2=F_0\cdots F_n}\). Alors :\[\begin{aligned}F_0\cdots F_nF_{n+1}&amp;=(F_{n+1}-2)F_{n+1}\\&amp;=(2^{2^{n+1}}-1)(2^{2^{n+1}}+1)\\&amp;=2^{2^{n+2}}-1\end{aligned}\]C’est \({F_{n+2}-2}\).</li><li>Soit \(m\lt n\) et \({\delta=F_m\wedge F_n}\). \(F_m\) est l’un des facteurs de \({F_0\cdots F_{n-1}=F_n-2}\). Donc \(\delta\) divise \({F_n-2}\) et \(F_n\) : il divise \(2\). Or \(F_n\) est impair, donc \({\delta=1}\).<br>Chaque \(F_n\ge2\) a un diviseur premier \(p_n\). Si \(m\neq n\), alors \(p_m\neq p_n\), car \({F_m\wedge F_n=1}\). On obtient une infinité de nombres premiers.</li><li>\({5\times2^7=640\equiv-1\ [641]}\). On prend la puissance \(4\) : \(5^4\times2^{28}\equiv1\ [641]\). Or \({5^4=641-2^4\equiv-2^4\ [641]}\). Donc \({-2^4\times2^{28}\equiv1}\), c’est-à-dire \({2^{32}\equiv-1\ [641]}\). Comme \({F_5=2^{32}+1}\), \(641\) divise \(F_5\).</li><li>\(2^n\ge1\), donc \(2^{2^n}\) est pair et \(F_n\) est impair. Son diviseur \(p\) est impair. \({p\mid2^{2^n}+1}\) donne \({2^{2^n}\equiv-1\ [p]}\). On élève au carré : \({2^{2^{n+1}}\equiv1\ [p]}\).</li><li>Bézout donne \({u,v\in\mathbb Z}\) tels que \({(p-1)u+2^{n+1}v=d}\). Pour tout \(j\in\mathbb N\), le couple \({(u+2^{n+1}j,\ v-(p-1)j)}\) convient aussi. Pour \(j\) assez grand, le premier est positif et le second est négatif ou nul. On a donc \({s,t\in\mathbb N}\) tels que \({(p-1)s=2^{n+1}t+d}\).<br>\(p\) est premier et ne divise pas \(2\). Par Fermat, \({2^{(p-1)s}\equiv1\ [p]}\). Et \({2^{2^{n+1}t}\equiv1\ [p]}\) par la question 4. Donc :\[1\equiv2^{(p-1)s}=2^{2^{n+1}t}\times2^d\equiv2^d\ [p]\]</li><li>\(d\) divise \({2^{n+1}}\), donc \({d=2^k}\) avec \({0\le k\le n+1}\). Supposons \(k\le n\). On élève \(2^{2^k}\equiv1\ [p]\) à la puissance \({2^{n-k}}\) : \(2^{2^n}\equiv1\ [p]\). Or \({2^{2^n}\equiv-1\ [p]}\). Donc \(p\mid2\), ce qui est impossible car \(p\) est impair.<br>Donc \({k=n+1}\) et \({d=2^{n+1}}\). Or \(d\) divise \({p-1}\) : \({p\equiv1\ [2^{n+1}]}\).<br>Pour \(F_5\), les diviseurs premiers sont congrus à \(1\) modulo \(64\). En effet, \({641=64\times10+1}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>8. Autour de \({(p-1)!}\)</h3>
+<p>Soit \(p\) un nombre premier.</p><ol><li>Soit \(x\in\mathbb Z\). Montre que \(x^2\equiv1\ [p]\) si, et seulement si, \(x\equiv1\ [p]\) ou \({x\equiv-1\ [p]}\).</li><li>Montre que \({(p-1)!\equiv-1\ [p]}\).</li><li>Réciproquement, soit \(n\ge2\) tel que \({(n-1)!\equiv-1\ [n]}\). Montre que \(n\) est premier.</li><li>On suppose \(p\) impair. Montre que s’il existe \(x\in\mathbb Z\) tel que \({x^2\equiv-1\ [p]}\), alors \(p\equiv1\ [4]\).</li><li>On suppose \(p\equiv1\ [4]\) et on pose \({m=\dfrac{p-1}2}\). Montre que \({(m!)^2\equiv-1\ [p]}\). Trouve ainsi un \(x\) pour \({p=13}\).</li><li><span class="co-nowrap">Déduis-en</span> qu’il y a une infinité de nombres premiers congrus à \(1\) modulo \(4\). Pense à \({(n!)^2+1}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Question 2 : dans \({\{2,\dots,p-2\}}\), regroupe chaque entier avec son inverse. Question 4 : élève à la puissance \({\frac{p-1}2}\).</p></details>
+<details><summary>Correction</summary><ol><li>\(x^2\equiv1\ [p]\) équivaut à \({p\mid(x-1)(x+1)}\). Comme \(p\) est premier, cela équivaut à \({p\mid x-1}\) ou \({p\mid x+1}\).</li><li>Pour \({p=2}\) : \({1!=1\equiv-1\ [2]}\). Pour \({p=3}\) : \({2!=2\equiv-1\ [3]}\). Soit \(p\ge5\).<br>Chaque \({x\in\{1,\dots,p-1\}}\) est premier avec \(p\). Il a donc un unique inverse \(x'\) dans \({\{1,\dots,p-1\}}\), et l’inverse de \(x'\) est \(x\). On a \({x'=x}\) si, et seulement si, \(x^2\equiv1\ [p]\), donc pour \({x=1}\) et \({x=p-1}\) seulement.<br>Les entiers de \(2\) à \({p-2}\) se groupent donc par paires \({\{x,x'\}}\) de produit congru à \(1\). Il reste :\[(p-1)!\equiv1\times(p-1)\equiv-1\ [p]\]</li><li>Par l’absurde, si \(n\) n’est pas premier, il a un diviseur \(\delta\) avec \(1\lt\delta\lt n\). \(\delta\) est l’un des facteurs de \({(n-1)!}\), donc \({\delta\mid(n-1)!}\). Et \({\delta\mid n\mid(n-1)!+1}\). Donc \(\delta\mid1\). C’est impossible.</li><li>\({x^2\equiv-1\ [p]}\). Si \(p\) divisait \(x\), il diviserait \(1\). Donc \(p\) ne divise pas \(x\), et Fermat donne \({x^{p-1}\equiv1\ [p]}\). D’autre part :\[x^{p-1}=(x^2)^{\frac{p-1}2}\equiv(-1)^{\frac{p-1}2}\ [p]\]Si \({\frac{p-1}2}\) était impair, on aurait \({1\equiv-1\ [p]}\), donc \(p\mid2\). C’est faux, car \(p\) est impair. Donc \({\frac{p-1}2}\) est pair et \(p\equiv1\ [4]\).</li><li>\(m\) est pair. Les entiers de \({m+1}\) à \({p-1}\) sont les \({p-j}\), avec \(1\le j\le m\). Donc :\[\begin{aligned}(p-1)!&amp;=m!\prod_{j=1}^m(p-j)\\&amp;\equiv m!\times(-1)^m\,m!=(m!)^2\ [p]\end{aligned}\]Par la question 2, \({(m!)^2\equiv-1\ [p]}\).<br>Pour \({p=13}\) : \({m=6}\) et \({6!=720=13\times55+5}\). On prend \({x=5}\). Contrôle : \({25+1=26=2\times13}\).</li><li>Soit \(n\ge2\) et \(p\) un diviseur premier de \({(n!)^2+1}\). Si \(p\le n\), alors \(p\mid n!\), donc \(p\mid1\). C’est impossible. Donc \(p\gt n\ge2\), et \(p\) est impair.<br>Avec \({x=n!}\), on a \({x^2\equiv-1\ [p]}\). Par la question 4, \(p\equiv1\ [4]\).<br>Pour tout \(n\ge2\), il existe donc un nombre premier plus grand que \(n\) et congru à \(1\) modulo \(4\). Il y en a une infinité.</li></ol></details></div></article>
+</div>

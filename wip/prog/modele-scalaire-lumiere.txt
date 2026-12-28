@@ -1,0 +1,58 @@
+5  Optique
+  On se restreint au domaine d’approximation où une description de la lumière par des ondes scalaires
+  est suffisante.
+  Le formalisme utilisé en optique a son importance dans la modélisation des phénomènes décrits. On
+  veillera donc à privilégier les aspects expérimentaux et à utiliser tous les supports de visualisation
+  (expériences de cours, simulations, animations,...) pour aider les élèves dans la construction de
+  leurs représentations.
+  On signale le caractère très général des phénomènes d’interférences et de diffraction étudiés en
+  optique en insistant notamment sur le rôle des ordres de grandeur des longueurs d’onde rencontrées
+  dans les différents domaines de la physique ondulatoire.
+  Le théorème de Malus-Dupin (orthogonalité des rayons de lumière et des surfaces d’ondes), outil
+  nécessaire à l’étude de l’optique ondulatoire, est admis.
+  Toute étude générale de la cohérence est exclue.
+  Les objectifs généraux de cette partie sont :
+  ◆  maîtriser la notion de phase d’une vibration harmonique et de sa variation au cours d’une
+  propagation ;
+ 72
+  programme de la matière Physique
+  ◆  associer les caractéristiques géométriques d’un phénomène d’interférences (position et forme
+  des franges, inter-frange) à celles du dispositif interférentiel et du milieu de propagation ;
+  ◆  connaître certains ordres de grandeur propres aux phénomènes lumineux dans le domaine du
+  visible (longueur d’onde, temps de cohérence, temps de réponse d’un récepteur) ; faire le lien
+  avec les problèmes de cohérence ;
+  ◆  maîtriser les outils de l’optique géométrique (rayon lumineux, loi du retour inverse, relations
+  de conjugaison) et de l’optique ondulatoire (chemin optique, surface d’onde, théorème de
+  Malus-Dupin) afin de conduire un calcul de différence de marche entre deux rayons lumineux
+  dans des situations simples.
+5.1  Modèle scalaire des ondes lumineuses
+  Cette partie introduit les outils nécessaires pour décrire les phénomènes d’interférences et de diffraction.
+  Le programme utilise le mot « intensité » pour décrire la grandeur détectée mais on peut utiliser
+  indifféremment les mots « intensité » ou « éclairement » sans chercher à les distinguer à ce niveau.
+ Modèle scalaire des ondes lumineuses.  On admet qu’une onde lumineuse monochroma-
+ Chemin optique le long d’un rayon lumineux.  tique peut être décrite par une onde scalaire pro-
+ Déphasage dû à la propagation.  gressive, composante du champ électrique, qui se
+  propage le long du rayon lumineux.
+  On exprime le retard de phase en un point (par
+  rapport à un autre) en fonction de la durée de pro-
+  pagation ou du chemin optique.
+ Théorème de Malus-Dupin.  On définit les surfaces d’ondes relatives à une source
+ Surfaces d’onde (ou équiphases). Onde plane, onde ponctuelle S par l’ensemble des points M tels que
+ sphérique ; effet d’une lentille mince sur une onde (SM) = constante.
+ dans l’approximation de Gauss.  On associe une description de la formation des
+  images en termes de rayon lumineux et en termes
+  de surfaces d’onde.
+  On précise la propriété énonçant que le chemin
+  optique séparant deux points conjugués est indé-
+  pendant du rayon lumineux choisi.
+  Le théorème de Malus-Dupin est admis.
+ Modèle d’émission. Relation (admise) entre le temps Modèle d’émission. Relation (admise) entre le temps
+ de cohérence et la largeur spectrale  de cohérence et la largeur spectrale.On donne l’ordre
+  de grandeur du temps de cohérence Δ𝑓 Δ𝑡 ≃ 1 de
+  quelques radiations visibles.
+  On utilise la relation pour relier le temps de cohé-
+  rence à la largeur spectrale Δ𝜆 de la radiation.
+ Récepteurs. Éclairement ou intensité lumineuse. On donne l’ordre de grandeur du temps de réponse
+ Densité spectrale.  de quelques récepteurs de lumière et on évoque
+  leurs conséquences sur la détection des signaux
+  lumineux.

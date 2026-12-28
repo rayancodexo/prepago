@@ -1,0 +1,106 @@
+5  Optique
+  On se restreint au domaine d’approximation où une description de la lumière par des ondes scalaires
+  est suffisante.
+  Le formalisme utilisé en optique a son importance dans la modélisation des phénomènes décrits. On
+  veillera donc à privilégier les aspects expérimentaux et à utiliser tous les supports de visualisation
+  (expériences de cours, simulations, animations,...) pour aider les élèves dans la construction de
+  leurs représentations.
+  On signale le caractère très général des phénomènes d’interférences et de diffraction étudiés en
+  optique en insistant notamment sur le rôle des ordres de grandeur des longueurs d’onde rencontrées
+  dans les différents domaines de la physique ondulatoire.
+  Le théorème de Malus-Dupin (orthogonalité des rayons de lumière et des surfaces d’ondes), outil
+  nécessaire à l’étude de l’optique ondulatoire, est admis.
+  Toute étude générale de la cohérence est exclue.
+  Les objectifs généraux de cette partie sont :
+  ◆  maîtriser la notion de phase d’une vibration harmonique et de sa variation au cours d’une
+  propagation ;
+ 72
+  programme de la matière Physique
+  ◆  associer les caractéristiques géométriques d’un phénomène d’interférences (position et forme
+  des franges, inter-frange) à celles du dispositif interférentiel et du milieu de propagation ;
+  ◆  connaître certains ordres de grandeur propres aux phénomènes lumineux dans le domaine du
+  visible (longueur d’onde, temps de cohérence, temps de réponse d’un récepteur) ; faire le lien
+  avec les problèmes de cohérence ;
+  ◆  maîtriser les outils de l’optique géométrique (rayon lumineux, loi du retour inverse, relations
+  de conjugaison) et de l’optique ondulatoire (chemin optique, surface d’onde, théorème de
+  Malus-Dupin) afin de conduire un calcul de différence de marche entre deux rayons lumineux
+  dans des situations simples.
+5.2  Interférences des ondes lumineuses
+ Superposition d’ondes lumineuses
+  Dans cette partie, on s’appuie sur des situations concrètes, des illustrations expérimentales et des
+  simulations afin de donner du sens aux différentes notions présentées.
+  73
+Programmes de la deuxième année MP
+Superposition de deux ondes lumineuses.  On justifie l’additivité des intensités lors de la su-
+  perposition de deux ondes incohérentes entre elles.
+Cohérence mutuelle. Notions de trains d’ondes.  On compare les prévisions théoriques et les réa-
+Conditions d’interférences.  lités expérimentales et on affirme une méthode
+Formule de Fresnel :  opérationnelle de cohérence mutuelle mettant en
+  √︁  œuvre les notions de trains d’ondes, de sources
+  𝐼 = 𝐼 1 + 𝐼 2 + 2 𝐼 1 𝐼 2 cos(𝜑)
+  synchrones, de diviseur d’ondes et de longueur de
+  cohérence. Cependant, l’étude générale de la co-
+  hérence (cohérence partielle, cohérence spatiale...)
+  est hors programme.
+Diviseurs d’ondes. Champ d’interférence, surfaces
+d’égale intensité, frange d’interférence, différence
+de marche, ordre d’interférence, facteur de contraste
+(ou visibilité) de la figure d’interférences.
+Systèmes interférentiels : dispositif interférentiel
+par division du front d’onde et dispositif interfé-
+rentiel par division du front d’onde d’amplitude.
+Exemple de dispositif interférentiel par division du front d’onde : trous d’Young
+Le dispositif interférentiel par division du front d’onde : trous d’Young, permet de confronter théorie
+et expérience.
+Trous d’Young ponctuels dans un milieu non dis-  On justifie que les franges ne sont pas localisées.
+persif : source ponctuelle à distance finie et obser-  On compare expérimentalement les deux disposi-
+vation à grande distance.  tifs, trous d’Young et fentes d’Young, en mettant
+Champ d’interférences.  en évidence les analogies et les différences.
+Ordre d’interférences.  L’étude de tout dispositif utilisant des lentilles et/ou
+Inter-frange.  des prismes (miroirs de Fresnel, bilentilles de Billet,
+Variations de l’ordre d’interférences avec la po-  de Meslin, biprisme de Fresnel...) peut être faite
+sition du point d’observation ; franges d’interfé-  en travaux dirigés.
+rences.  On montre alors l’équivalence, du point de vue
+  chemin optique, de ces dispositifs avec celui des
+  trous d’Young. Cependant, aucune connaissance
+  sur un autre diviseur du front d’onde, autre que les
+  trous d’Young n’est exigible
+Variations de l’ordre d’interférences avec la po-  On utilise le critère semi-quantitatif de brouillage
+  1
+sition d’un point source. Perte de contraste par  des franges Δ𝑝 ⩾ (où Δ𝑝 est évalué sur la moi-
+élargissement angulaire de la source.  2
+  tié de l’étendue de la source) pour interpréter des
+Variations de l’ordre d’interférences avec la lon-
+  observations expérimentales.
+gueur d’onde.
+  Le calcul de l’intensité lumineuse n’est pas exigible.
+Interférences en lumière polychromatique : cas
+  On relie la largeur spectrale de la source à la lon-
+d’un doublet, cas d’une source à profil rectangu-
+  gueur de cohérence temporelle.
+laire.
+  La théorie générale de la cohérence temporelle est
+Notion élémentaire de cohérence temporelle. Perte
+  hors programme.
+de contraste.
+Interférence en lumière blanche.  On interprète qualitativement la figure d’interfé-
+  rence en lumière blanche.
+74
+  programme de la matière Physique
+ Exemple de dispositif interférentiel par division d’amplitude : Interféromètre de
+ Michelson éclairé par une source spatialement étendue
+ Dans cette partie, l’interféromètre de Michelson est supposé être éclairé par une source spatialement
+ étendue. On explique les trois configuration possibles, lame d’air à faces parallèles, lame coin d’air et
+ contact optique.
+ L’étude de l’interféromètre de Michelson dans une configuration donnée permet de confronter théorie
+ et expérience. Pour la modélisation d’un interféromètre de Michelson, on suppose la séparatrice
+ infiniment mince.
+ Interféromètre de Michelson éclairé par une source On se limite au seul cas où le dispositif interféren-
+ spatialement étendue. Localisation (admise et consta- tiel est l’interféromètre deMichelson.
+ tée expérimentalement) des franges.  On fait remarquer expérimentalement que la loca-
+ Lame d’air à faces parallèles : franges d’égale incli- lisation des franges est liée à l’étendue spatiale de
+ naison.  la source.
+ Lame coin d’air : franges d’égale épaisseur.  Toute étude générale de la localisation est exclue.
+ Défilement des franges d’interférences.  On montre l’équivalence de l’interféromètre de
+ Contact optique.  Michelson à une lame d’air à faces parallèles ou
+  à un coin d’air.

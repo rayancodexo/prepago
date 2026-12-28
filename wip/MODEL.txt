@@ -1,0 +1,107 @@
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<!-- Interférences de deux ondes cohérentes. PSI, programme officiel de physique, partie 6.1.
+     Texte, formules en LaTeX entre \( \) ou \[ \], figures en SVG. Le reste est fait par /course.js. -->
+<div data-course-panel="course">
+<p data-course-lead>Ajoute de la lumière à de la lumière : tu peux obtenir du <b>noir</b>. Tout dépend du retard d’une onde sur l’autre. Dans ce chapitre, tu apprends à calculer ce retard, puis à lire les franges, sur un seul montage : les trous d’Young.</p>
+
+<section data-title="2. Surfaces d'onde">
+<div>
+<h2>2. Les surfaces d’onde et la lentille</h2>
+<p>Une <b>surface d’onde</b> relie les points atteints par la lumière au même moment depuis la source ponctuelle \(S\) : \({(SM)=\text{constante}}\). Le retard de phase y est partout le même.</p>
+<ul><li><b>Onde sphérique</b> : \(S\) est à distance finie, dans un milieu homogène. Les surfaces d’onde sont des sphères de centre \(S\).</li><li><b>Onde plane</b> : la source est à l’infini. Les surfaces d’onde sont des plans parallèles.</li></ul>
+<p>On admet le <b>théorème de Malus-Dupin</b> : après un nombre quelconque de réflexions et de réfractions, les rayons issus de \(S\) restent <b>perpendiculaires aux surfaces d’onde</b>.</p>
+<div class="co-fig"><svg viewBox="0 0 420 236" role="img" aria-label="Une source ponctuelle S au foyer objet d’une lentille : les surfaces d’onde sont des sphères avant la lentille et des plans après, toujours perpendiculaires aux rayons"><path class="dash" d="M14 120H410"/><path class="v" d="M86.2 101L86.9 102.8L87.6 104.6L88.1 106.5L88.6 108.4L89 110.3L89.4 112.2L89.7 114.2L89.8 116.1L90 118L90 120L90 122L89.8 123.9L89.7 125.8L89.4 127.8L89 129.7L88.6 131.6L88.1 133.5L87.6 135.4L86.9 137.2L86.2 139" style="stroke:#2451C6;stroke-width:2.4"/><path class="v" d="M118.6 87.6L119.8 90.7L120.9 93.9L121.8 97L122.7 100.3L123.4 103.5L124 106.8L124.4 110.1L124.7 113.4L124.9 116.7L125 120L124.9 123.3L124.7 126.6L124.4 129.9L124 133.2L123.4 136.5L122.7 139.7L121.8 143L120.9 146.1L119.8 149.3L118.6 152.4" style="stroke:#2451C6;stroke-width:2.4"/><path class="v" d="M151 74.3L152.7 78.7L154.2 83.1L155.5 87.6L156.7 92.1L157.7 96.7L158.5 101.3L159.2 106L159.6 110.6L159.9 115.3L160 120L159.9 124.7L159.6 129.4L159.2 134L158.5 138.7L157.7 143.3L156.7 147.9L155.5 152.4L154.2 156.9L152.7 161.3L151 165.7" style="stroke:#2451C6;stroke-width:2.4"/><path class="v" d="M183.3 61L185.5 66.6L187.5 72.3L189.2 78.1L190.8 84L192.1 89.9L193.1 95.9L193.9 101.9L194.5 107.9L194.9 113.9L195 120L194.9 126.1L194.5 132.1L193.9 138.1L193.1 144.1L192.1 150.1L190.8 156L189.2 161.9L187.5 167.7L185.5 173.4L183.3 179" style="stroke:#2451C6;stroke-width:2.4"/><path class="v" d="M40 120L210 50" style="stroke-width:1.8"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(145.4 76.6) rotate(67.6)" style="stroke-width:1.8"/><path class="v" d="M210 50L404 50" style="stroke-width:1.8"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(404 50) rotate(90)" style="stroke-width:1.8"/><path class="v" d="M40 120L210 120" style="stroke-width:1.8"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(145.4 120) rotate(90)" style="stroke-width:1.8"/><path class="v" d="M210 120L404 120" style="stroke-width:1.8"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(404 120) rotate(90)" style="stroke-width:1.8"/><path class="v" d="M40 120L210 190" style="stroke-width:1.8"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(145.4 163.4) rotate(112.4)" style="stroke-width:1.8"/><path class="v" d="M210 190L404 190" style="stroke-width:1.8"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(404 190) rotate(90)" style="stroke-width:1.8"/><path class="v" d="M240 50V190" style="stroke:#2451C6;stroke-width:2.4"/><path class="v" d="M275 50V190" style="stroke:#2451C6;stroke-width:2.4"/><path class="v" d="M310 50V190" style="stroke:#2451C6;stroke-width:2.4"/><path class="v" d="M345 50V190" style="stroke:#2451C6;stroke-width:2.4"/><path class="w" d="M210 28V212"/><path class="w" d="M-6 9L0 0L6 9" transform="translate(210 28) rotate(0)"/><path class="w" d="M-6 9L0 0L6 9" transform="translate(210 212) rotate(180)"/><circle cx="40" cy="120" r="5" fill="#121E35"/><text class="it" x="18" y="108" font-size="20">S</text><text class="sm" x="104" y="226" text-anchor="middle">ondes sphériques</text><text class="sm" x="314" y="226" text-anchor="middle">ondes planes</text></svg></div>
+<h3>L’effet d’une lentille mince</h3>
+<p>On reste dans l’approximation de Gauss : des rayons proches de l’axe et peu inclinés.</p>
+<ul><li>Une source au <b>foyer objet</b> donne une onde plane à la sortie.</li><li>Une onde plane converge en un point du <b>plan focal image</b>.</li><li>Si \(A'\) est l’image de \(A\), le chemin optique \((AA')\) est <b>le même pour tous les rayons</b>. Le rayon du milieu est plus court, mais il traverse plus de verre.</li></ul>
+</div>
+<aside><div><b>À retenir</b>Entre deux surfaces d’onde, le chemin optique est le même le long de tous les rayons. </div></aside>
+</section>
+
+<!-- … other sections … -->
+
+<section data-title="9. Source large">
+<div>
+<h2>9. Quand la source est trop large</h2>
+<h3>D’abord, déplacer la source</h3>
+<p>\(S\) est à la distance \(d\) des trous. On la monte de \(x_S\), parallèlement à \(S_1S_2\). Le chemin avant les trous change, avec le même calcul qu’après :</p>
+<div class="co-key">\[\delta=\frac{a\,x}{D}+\frac{a\,x_S}{d}\]</div>
+<p>La frange centrale (\({\delta=0}\)) va en \({x=-\dfrac{D}{d}\,x_S}\) : du côté <b>opposé</b> à la source. L’interfrange ne change pas.</p>
+<h3>Ensuite, élargir la source</h3>
+<p>Une vraie source a une largeur \(b\). Ses points sont <b>incohérents</b> entre eux : chacun dessine ses franges, un peu décalées, et les intensités s’ajoutent. Les brillantes des uns tombent sur les sombres des autres. Le contraste baisse : c’est le <b>brouillage</b>.</p>
+<p>On compare un point du <b>bord</b> au point du <b>centre</b> : c’est la moitié de l’étendue de la source. On affirme le critère de brouillage :</p>
+<div class="co-key">\[\Delta p=\left|p_{\text{bord}}-p_{\text{centre}}\right|\ge\frac12\]</div>
+<p>Pour les trous d’Young, \({x_S=\dfrac b2}\) au bord, donc \({\Delta p=\dfrac{a\,b}{2\lambda_0d}}\). Les franges disparaissent dès que :</p>
+<div class="co-key">\[b\ge\frac{\lambda_0d}{a}\]</div>
+<p>Avec la largeur angulaire de la source, \({\theta_S=b/d}\), cela s’écrit \({\theta_S\ge\lambda_0/a}\).</p>
+<div class="co-fig co-lab" data-lab="interfBrouillage">
+<div class="co-row"><label for="coInterfBrouillage"><b>Élargis la source :</b></label><output for="coInterfBrouillage"></output></div>
+<div class="co-row"><input id="coInterfBrouillage" type="range" min="0" max="18" step="1" value="6"></div>
+<div><svg data-plot="screen" viewBox="0 0 420 300" role="img" aria-label="Intensité sur l’écran et aspect des franges pour la largeur de source choisie"></svg><p>L’intensité sur l’écran, et les franges que tu vois</p></div>
+<div><svg data-plot="contrast" viewBox="0 0 300 300" role="img" aria-label="Contraste des franges selon la largeur de la source"></svg><p>Le contraste selon la largeur de la source</p></div>
+<div class="co-row is-picks"><button type="button" data-q="0">Un point</button><button type="button" data-q="6">0,6 mm</button><button type="button" data-q="12">1,2 mm</button><button type="button" data-q="18">1,8 mm</button></div>
+</div>
+<p>Ici, \({\lambda_0=600\ \mathrm{nm}}\), \({a=0{,}5\ \mathrm{mm}}\), \({d=1\ \mathrm m}\), \({D=2\ \mathrm m}\). Les franges restent à la même distance, mais elles pâlissent. À \({b=1{,}2\ \mathrm{mm}}\), plus rien. Au-delà, un faible contraste revient.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>\(\Delta p\) se calcule sur la <b>moitié</b> de la source. Avec la source entière, tu te trompes d’un facteur 2.</div><div><b>Le Soleil</b>Sa largeur angulaire est \({9{,}3\times10^{-3}\ \mathrm{rad}}\). Il faudrait \({a\lt0{,}06\ \mathrm{mm}}\). On met donc un petit trou devant : c’est lui, la source.</div></aside>
+</section>
+
+<section data-title="La méthode">
+<div>
+<h2>La méthode pour un problème d’interférences</h2>
+<ol><li><b>Cohérence.</b> Une seule source ponctuelle partagée en deux ? Si oui, Fresnel. Sinon, ajoute les intensités.</li><li><b>Schéma.</b> Trace les deux rayons de \(S\) à \(M\). Choisis le sens de \(\delta\).</li><li><b>Différence de marche.</b> Compte tout : avant les trous, après les trous, et les lames traversées. Avec une lentille, utilise Malus.</li><li><b>Intensité.</b> \({\varphi=2\pi\delta/\lambda_0}\), puis la formule de Fresnel.</li><li><b>Franges.</b> \({p=\delta/\lambda_0}\) : entier pour une brillante. L’interfrange fait varier \(p\) de 1.</li><li><b>Contraste.</b> Source large : calcule \(\Delta p\) entre le centre et le bord, et compare à \(\dfrac12\).</li></ol>
+</div>
+<aside><div><b>Le contrôle</b>\(\delta\) se compte en micromètres et \(i\) en millimètres. Si tu trouves des mètres, cherche l’erreur d’unité.</div></aside>
+</section>
+</div>
+<div data-course-panel="summary">
+<div class="co-bar"><div><h2>La fiche</h2><p>Cache les formules, <span class="co-nowrap">dis-les</span> de tête, puis vérifie.</p></div><button type="button" class="in-button" data-course-hide>Tout cacher</button></div>
+<div class="co-rows">
+<div><div><b>Chemin optique</b><small>Milieu homogène d’indice \(n\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({(SM)=n\,SM}\)</span></button></div>
+<div><div><b>Retard de phase</b><small>\(\lambda_0\) dans le vide</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\varphi(M)=\varphi(S)+\dfrac{2\pi}{\lambda_0}(SM)}\)</span></button></div>
+<div><div><b>Intensité</b><small>Moyenne sur le temps de réponse</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({I=K\left\langle s^2\right\rangle}\)</span></button></div>
+</div>
+<p class="co-traps"><b>Les 3 pièges.</b> Deux sources différentes n’interfèrent pas : leurs intensités s’ajoutent. Le critère de brouillage utilise la moitié de la largeur de la source. Dans \(\varphi\), on met le chemin optique et la longueur d’onde dans le vide.</p>
+</div>
+
+
+<!-- 9 to 15 rows -->
+<div data-course-panel="easy">
+<h2>Exercices faciles</h2><p class="co-muted">Cherche d’abord seul. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>1. À travers une lame de verre</h3>
+<p>Une onde de longueur d’onde \({\lambda_0=600\ \mathrm{nm}}\) dans le vide traverse, perpendiculairement, une lame de verre d’épaisseur \({e=0{,}30\ \mathrm{mm}}\) et d’indice \({n=1{,}50}\). On prend \({c=3{,}0\times10^8\ \mathrm{m\cdot s^{-1}}}\).</p>
+<ol><li>Calcule la fréquence de l’onde et sa longueur d’onde dans le verre.</li><li>Calcule le chemin optique dans la lame et la durée de la traversée.</li><li>Une onde identique passe à côté, dans l’air. Quelle est la différence de marche due à la lame ?</li><li>Les deux ondes étaient en phase avant la lame. Le <span class="co-nowrap">sont-elles</span> encore après ?</li></ol></div>
+<div><details><summary>Indice</summary><p>À côté de la lame, l’onde parcourt la même épaisseur \(e\), mais avec un indice 1.</p></details>
+<details><summary>Correction</summary><ol><li>\({f=\dfrac{c}{\lambda_0}=5{,}0\times10^{14}\ \mathrm{Hz}}\), la même partout. Dans le verre : \({\lambda=\dfrac{\lambda_0}{n}=400\ \mathrm{nm}}\).</li><li>\({ne=0{,}45\ \mathrm{mm}}\). Durée : \({\dfrac{ne}{c}=1{,}5\times10^{-12}\ \mathrm s}\).</li><li>\({\delta=(n-1)e=0{,}15\ \mathrm{mm}}\).</li><li>\({p=\dfrac{\delta}{\lambda_0}=250}\), un nombre entier : oui, elles sont encore en phase.</li></ol></details></div></article>
+<!-- 4 exercises --></div>
+<div data-course-panel="advanced"><h2>Exercices avancés</h2>…</div>
+
+===== frag js =====
+
+    /* Young's holes with a wide source (600 nm, a = 0.5 mm, source 1 m away, screen 2 m away): the fringes blur as the source grows. */
+interfBrouillage(lab) {
+  const contrast = b => b ? Math.sin(Math.PI * b / 1.2) / (Math.PI * b / 1.2) : 1;
+  slide(lab, tenths => {
+    const b = tenths / 10, c = contrast(b), light = x => 1 + c * Math.cos(2 * Math.PI * x / 2.4), seen = Math.round(100 * Math.abs(c)), dp = b / 2.4;
+    const tx = x => 216 + x * 31, ty = i => 186 - i * 78, sx = v => 44 + v * 132, sy = v => 246 - v * 200;
+    const strip = Array.from({ length: 124 }, (_, k) => { const x = -6 + (k + .5) * 12 / 124, v = (light(x) / 2) ** (1 / 2.2); return `<rect x="${(tx(x) - 1.5).toFixed(1)}" y="200" width="3.6" height="52" shape-rendering="crispEdges" fill="rgb(${Math.round(255 * v)},${Math.round(150 * v)},${Math.round(40 * v)})"/>`; }).join('');
+    lab.querySelector('[data-plot=screen]').innerHTML = `<path class="ax" d="M30 186H410M30 186V14"/>${label(10, 28, 'I')}<path class="dash" d="M30 ${ty(1)}H408"/><path class="curve" d="${curve(200, p => [tx(-6 + 12 * p), ty(light(-6 + 12 * p))])}"/>${strip}${[-4.8, -2.4, 0, 2.4, 4.8].map(x => word(tx(x), 276, fr(x), 'text-anchor="middle"')).join('')}${word(408, 296, 'x en mm', 'text-anchor="end"')}`;
+    lab.querySelector('[data-plot=contrast]').innerHTML = `<path class="ax" d="M44 16V246H292"/>${label(20, 30, 'C')}${word(36, sy(1) + 5, '1', 'text-anchor="end"')}${word(36, 251, '0', 'text-anchor="end"')}<path class="dash" d="M${sx(1.2).toFixed(1)} 246V60"/>${word(sx(1.2), 50, 'Δp = 1/2', 'text-anchor="middle"')}${[.6, 1.2, 1.8].map(v => word(sx(v), 268, fr(v), 'text-anchor="middle"')).join('')}${word(288, 292, 'b en mm', 'text-anchor="end"')}<path class="curve" d="${curve(120, p => [sx(1.8 * p), sy(Math.abs(contrast(1.8 * p)))])}"/>${point(sx(b), sy(Math.abs(c)))}`;
+    return `b = ${fr(b)} mm · Δp = ${fr(Number(dp.toFixed(2)))} · ${seen > 75 ? 'franges nettes' : seen > 25 ? 'franges pâles' : seen > 0 ? 'presque rien' : 'brouillage total'}`;
+  });
+},
+
+    /* Grating with N slits: the principal peaks against the phase step, and the Fresnel diagram of the first zero (N arrows that close). */
+    reseauPics(lab) {
+      const COUNTS = [2, 3, 4, 5, 6, 8, 10, 12, 20, 40], tx = f => 96 + f * 36, ty = i => 250 - i * 190;
+      const light = (n, f) => { const s = Math.sin(f / 2); return Math.abs(s) < 1e-6 ? 1 : (Math.sin(n * f / 2) / (n * s)) ** 2; };
+      slide(lab, index => {
+        const n = COUNTS[index], turn = 2 * Math.PI / n, from = -2, to = 8.5, deg = Math.round(360 / n), end = tx(turn);
+        lab.querySelector('[data-plot=peaks]').innerHTML = `<path class="ax" d="M18 250H410M96 262V30"/>${label(104, 30, 'I')}${label(394, 280, 'φ')}${word(96, 280, '0', 'text-anchor="middle"')}${label(tx(2 * Math.PI) - 10, 280, `${up('2')}π`)}<path class="dash" d="M${tx(2 * Math.PI).toFixed(1)} 250V60"/><path class="curve is-thin" d="${curve(1400, p => { const f = from + (to - from) * p; return [tx(f), ty(light(n, f))]; })}"/><path class="v" style="stroke:${BLUE};stroke-width:4;stroke-linecap:butt" d="M96 250H${end.toFixed(1)}"/><circle cx="${end.toFixed(1)}" cy="250" r="5" fill="${BLUE}"/>${word(166, 46, `demi-largeur 2π/${n}`)}`;        const side = Math.min(104, 2 * 104 * Math.sin(Math.PI / n)), radius = side / (2 * Math.sin(Math.PI / n));
+        const corner = k => { const angle = k * turn - Math.PI / 2 - turn / 2; return [150 + radius * Math.cos(angle), 146 - radius * Math.sin(angle)]; };
+        const arrows = Array.from({ length: n }, (_, k) => { const [a, b] = corner(k), [c, d] = corner(k + 1), shift = n === 2 ? (k ? -7 : 7) : 0, colour = k ? 'var(--tone)' : BLUE; return n > 12 ? `<path d="M${a.toFixed(1)} ${b.toFixed(1)}L${c.toFixed(1)} ${d.toFixed(1)}" style="fill:none;stroke:${colour};stroke-width:4"/>` : arrow(a, b + shift, c, d + shift, colour, 3); }).join('');
+        lab.querySelector('[data-plot=fresnel]').innerHTML = `${arrows}${word(150, 288, `chaque flèche tourne de ${deg}°`, 'text-anchor="middle"')}`;
+        return `${n} fentes · premier zéro à ${deg}°`;
+      });
+    },

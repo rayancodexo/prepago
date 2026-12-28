@@ -1,0 +1,54 @@
+7  Physique quantique
+  Cette partie est une introduction au monde quantique. Elle s’inscrit dans la continuité du programme
+  de la classe de terminale scientifique et de la classe de MPSI.
+  Dans une approche descriptive et qualitative, on aborde les concepts de la dualité onde-corpuscule,
+  de la fonction d’onde et de son interprétation probabiliste. Les ondes stationnaires étudiées dans
+  la partite (Physique des ondes) permettent d’illustrer le rôle des conditions aux limites dans
+  l’apparition de modes propres et de préparer à la quantification de l’énergie en mécanique quantique.
+  Dans un deuxième temps, on donne aux étudiants leurs premiers outils quantitatifs d’analyse. Le
+  cœur de cet enseignement est construit sur la mécanique ondulatoire de Schrödinger et propose
+  des résolutions complètes d’exemples simples mais fondamentaux pour la bonne compréhension
+  de problèmes plus complexes : particule dans une marche de potentiel et effet tunnel, particule
+  dans un puits de potentiel infini et quantification de l’énergie d’une particule confinée.
+  On se limitera à l’introduction heuristique de la dualité onde/particule et de la densité de courant
+  de probabilité pour une particule libre sans développer la notion de paquet d’ondes. L’accent doit
+  être mis sur l’interprétation et l’exploitation des résultats et non pas sur les calculs, non exigibles
+  pour l’exemple plus délicat de la barrière de potentiel. Le professeur pourra au contraire, s’il le
+  souhaite, proposer des analyses de graphes, des exploitations de formules analytiques fournies, des
+  estimations numériques, des simulations. . . afin d’aborder des modélisations plus réalistes.
+  Les objectifs généraux de cette partie sont :
+  ◆  mettre en relation les effets quantiques avec les prédictions classiques ;
+  ◆  mobiliser les savoir-faire sur les ondes pour interpréter les phénomènes quantiques ;
+  ◆  être en mesure de prévoir des effets quantiques grâce à des estimations numériques ;
+  ◆  passer de la description corpusculaire à une description ondulatoire d’une particule ;
+  ◆  utiliser le principe de superposition.
+7.3  États stationnaires d’une particule dans des potentiels constants par
+  morceaux
+  On cite des exemples physiques illustrant cette
+ États stationnaires d’une particule dans le cas d’une
+ marche de potentiel.  problématique.
+ Cas 𝐸 > 𝑉 : probabilité de transmission et de ré- On exploite les conditions de continuité (admises)
+ flexion.  relatives à la fonction d’onde.
+ Cas 𝐸 < 𝑉 : évanescence.  On établit la solution dans le cas d’une particule
+  incidente sur une marche de potentiel.
+  On explique les différences de comportement par
+  rapport à une particule classique.
+  On détermine les coefficients de transmission et de
+  réflexion en utilisant les courants de probabilités.
+  On reconnaît l’existence d’une onde évanescente
+  et on la caractériser.
+ Barrière de potentiel et effet tunnel.  On décrit qualitativement l’influence de la hauteur
+  ou de la largeur de la barrière de potentiel sur le
+  coefficient de transmission.
+  On explique le rôle de l’effet tunnel dans la radioac-
+  tivité ou la microscopie à effet tunnel en utilisant
+  le coefficient de transmission fourni.
+ États stationnaires d’une particule dans un puits On établit les solutions et les niveaux d’énergie de
+ de potentiel infini.  la particule confinée.
+  On identifie les analogies avec la corde vibrante.
+ Énergie de confinement.  On estime l’énergie d’une particule confinée dans
+  son état fondamental pour un puits non rectangu-
+  laire.
+  On associe l’analyse à l’inégalité d’Heisenberg.
+ 80
+  programme de la matière Physique

@@ -1,0 +1,47 @@
+4  Physiques des ondes
+  Cette partie est l’occasion d’illustrer l’efficacité du formalisme local des équations de Maxwell en
+  insistant sur les aspects qualitatifs et sur la variété des applications qui en découlent. Si le modèle de
+  l’onde plane est présenté dans le cadre de l’espace vide, les études des ondes électromagnétiques dans
+  un plasma ainsi que dans un milieu ohmique permettent d’illustrer l’importance des couplages entre
+  les champs, les charges et les courants. Elles sont également l’occasion d’enrichir les compétences
+  des étudiants sur les phénomènes de propagation en abordant, par exemple, l’effet de peau, le
+  phénomène de dispersion, les notions de vitesse de groupe et de phase, de fréquence de coupure
+  ou encore d’onde évanescente. La réflexion d’une onde électromagnétique sur un métal parfait
+  permet d’aborder la notion d’onde stationnaire. L’importance des conditions aux limites imposées
+  sur la quantification des solutions est soulignée. L’étude du rayonnement dipolaire repose sur
+  l’analyse et l’exploitation des expressions des champs, qui sont admises. Elle est l’occasion d’étudier
+  une modélisation du phénomène de diffusion d’une onde électromagnétique par un atome et d’en
+  analyser les conséquences.
+ 70
+  programme de la matière Physique
+  Les objectifs généraux de cette partie sont :
+  ▼  comprendre le rôle joué par une équation différentielle dans l’étude de l’évolution temporelle
+  d’un système physique ;
+  ▼
+  relier linéarité et superposition ;
+  ▼
+  interpréter physiquement et savoir reconnaître la forme analytique d’un signal qui se propage ;
+  ▼
+  relier conditions aux limites et quantification, conditions aux limites et décomposition en ondes
+  stationnaires ;
+  ▼
+  interpréter l’expression à grande distance du champ électromagnétique d’un dipôle électrique
+  oscillant.
+4.3  Rayonnement dipolaire
+ Modèle du dipôle oscillant.  On se limite à présenter les expressions de et uni-
+ Champ électromagnétique rayonné par un dipôle  quement dans la zone de rayonnement définie par
+ oscillant dans la zone de rayonnement.  𝑟 ≫ 𝜆.
+ Structure du champ électromagnétique rayonné.  La mémorisation des résultats n’est pas exigible.
+ Puissance rayonnée. Indicatrice de rayonnement.  Cependant, l’élève doit connaître les étapes qui
+  conduisent à ces résultats, justifier le choix du mo-
+  dèle du dipôle oscillant, formuler et commenter
+  les approximations reliant les trois échelles de lon-
+  gueur pertinentes et citer des exemples dans diffé-
+  rents domaines.
+ Diffusion d’une onde électromagnétique polarisée  On détermine les caractéristiques du dipôle induit
+ rectilignement par une molécule dans le cadre du  en régime établi, par l’action de l’onde incidente
+ modèle de la charge élastiquement liée.  sur la molécule.
+ Structure de l’onde diffusée. Puissance diffusée en  On explique certaines propriétés optiques de l’at-
+ fonction de la fréquence. Résonance. Domaine de  mosphère (couleur du ciel, du Soleil couchant, po-
+ Rayleigh.  larisation,...) en lien avec le thème du rayonnement
+  dipolaire.

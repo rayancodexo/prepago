@@ -1,0 +1,1 @@
+{"lab": "mpTaylorCercle", "moves": [[0, "n = 0 · écart 1,68, borne 2,00"], [1, "n = 1 · écart 1,79, borne 2,00"], [3, "n = 3 · écart 0,632, borne 0,667"], [6, "n = 6 · écart 0,0248, borne 0,0254"]], "fig": [2, 3], "theme": "Analyse", "short": "Fonctions vectorielles"}

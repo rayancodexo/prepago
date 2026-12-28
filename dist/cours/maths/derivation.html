@@ -209,7 +209,7 @@
 <ul><li><b>Lente</b> : pas de \({k&lt;1}\) possible près de \(a\). C’est souvent le cas si \({|f'(a)|=1}\).</li></ul>
 <div class="co-scroll"><table class="co-stack"><thead><tr><th>Suite</th><th>Vitesse</th><th>Étapes pour \(\eta=10^{-6}\)</th></tr></thead><tbody>
 <tr><td>\({u_{n+1}=\dfrac{u_n}{1+u_n}}\), \({u_0=1}\)</td><td><b>Lente</b> : \({u_n=\dfrac1{n+1}}\)</td><td>999 999 étapes</td></tr>
-<tr><td>\({u_{n+1}=\cos u_n}\), \({u_0=1}\)</td><td><b>Géométrique</b> : \({k=0{,}85}\)</td><td>86 suffisent d’après la formule, 32 en vrai</td></tr>
+<tr><td>\({u_{n+1}=\cos u_n}\), \({u_0=1}\)</td><td><b>Géométrique</b> : \({k=0{,}85}\)</td><td>77 suffisent d’après la formule, 32 en vrai</td></tr>
 <tr><td>\({u_{n+1}=\dfrac12\left(u_n+\dfrac2{u_n}\right)}\), \({u_0=2}\)</td><td><b>Quadratique</b>, vers \(\sqrt2\)</td><td>4 étapes</td></tr>
 </tbody></table></div>
 <details><summary>Voir le calcul pour la dernière suite</summary><p>Pour \({x&gt;0}\), \({f(x)-\sqrt2=\dfrac{(x-\sqrt2)^2}{2x}}\). Donc \({[\sqrt2,+\infty[}\) est stable et, sur cet intervalle, \({|f(x)-\sqrt2|\le\lambda\,|x-\sqrt2|^2}\) avec \({\lambda=\dfrac1{2\sqrt2}}\).</p><p>Avec \({u_0=2}\), \({\lambda|u_0-\sqrt2|\le0{,}21}\). Donc \({|u_4-\sqrt2|\le2\sqrt2\times0{,}21^{16}\le10^{-10}}\).</p></details>

@@ -277,7 +277,7 @@ print(rang_det([[1, 2, 3], [2, 5, 7], [3, 4, 1]]))</pre>
 <div class="co-key">\[A\;{}^t\mathrm{Com}(A)={}^t\mathrm{Com}(A)\;A=\det(A)\,I_n\]</div>
 <p>Si \(A\) est inversible, on divise par \(\det(A)\) :</p>
 <div class="co-key">\[A^{-1}=\frac1{\det(A)}\;{}^t\mathrm{Com}(A)\]</div>
-<details><summary>Voir la démonstration</summary><p>Le coefficient \({(i,k)}\) de \({A\,{}^t\mathrm{Com}(A)}\) est \(S=\sum_j a_{i,j}(-1)^{k+j}\det(A_{k,j})\).</p><p>Si \({k=i}\), c’est le développement de \(\det(A)\) suivant la ligne \(i\).</p><p>Si \({k\neq i}\), c’est le développement, suivant la ligne \(k\), de la matrice où on a remplacé la ligne \(k\) de \(A\) par sa ligne \(i\). Elle a deux lignes égales, donc \({S=0}\).</p><p>L’autre égalité s’obtient de la même façon avec les colonnes.</p></details>
+<details><summary>Voir la démonstration</summary><p>Le coefficient \({(i,k)}\) de \({A\,{}^t\mathrm{Com}(A)}\) est \(S=\sum_j a_{i,j}(-1)^{k+j}\det(A_{k,j})\).</p><p>Si \({k=i}\), c’est le développement de \(\det(A)\) suivant la ligne \(i\).</p><p>Si \({k\neq i}\), c’est le développement, suivant la ligne \(k\), du déterminant de la matrice où on a remplacé la ligne \(k\) de \(A\) par sa ligne \(i\). Elle a deux lignes égales, donc \({S=0}\).</p><p>L’autre égalité s’obtient de la même façon avec les colonnes.</p></details>
 <p>En taille 2, si \({ad-bc\neq0}\) :\[\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}^{-1}=\frac1{ad-bc}\begin{pmatrix}d&amp;-b\\-c&amp;a\end{pmatrix}\]</p>
 <h3>Les formules de Cramer</h3>
 <p>Soit \({A\in\mathrm{GL}_n(\mathbb K)}\) et \({B\in\mathbb K^n}\). L’unique solution de \({AX=B}\) est donnée par :</p>

@@ -253,6 +253,11 @@ print(limit((tan(sin(x)) - sin(tan(x)))/x**7, x, 0))</pre>
 <p>\({f(x)=x+x^3}\) est une bijection impaire de \(\mathbb R\) sur \(\mathbb R\), \(\mathcal C^\infty\), avec \({f'\ge1}\). Sa réciproque \(g\) est donc impaire et \(\mathcal C^\infty\). D’après Taylor-Young, \({g(y)=ay+by^3+o(y^3)}\).</p>
 <p>On écrit \({x=g(f(x))=a(x+x^3)+bx^3+o(x^3)}\). Par unicité, \({a=1}\) et \({a+b=0}\) :</p>
 \[g(y)=y-y^3+o(y^3)\]
+<h3>La formule de Stirling</h3>
+<p><b>MPSI.</b> À connaître. La démonstration n’est pas exigible.</p>
+<div class="co-key">\[n!\sim\sqrt{2\pi n}\,\left(\frac ne\right)^n\]</div>
+<p>Un équivalent \({u_n\sim v_n}\), avec \({v_n&gt;0}\), donne \({\ln u_n=\ln v_n+o(1)}\), car \({\frac{u_n}{v_n}\to1}\). On obtient le développement asymptotique :\[\ln(n!)=n\ln n-n+\frac12\ln n+\frac12\ln(2\pi)+o(1)\]</p>
+<p><b>Exemple.</b> \({\dbinom{2n}n=\dfrac{(2n)!}{(n!)^2}\sim\dfrac{\sqrt{4\pi n}\,(2n/e)^{2n}}{2\pi n\,(n/e)^{2n}}=\dfrac{4^n}{\sqrt{\pi n}}}\).</p>
 </div>
 <aside><div><b>La recette</b>Trouve un équivalent. Remets-le dans l’équation. Tu gagnes un terme. Recommence.</div><div><b>Exemple express</b>Pour \({n=3}\), les trois termes donnent \(10{,}889\). La vraie valeur est \({x_3\approx10{,}904}\).</div><div><b>Hors programme</b>La notion générale d’échelle de comparaison. Seuls des exemples simples sont demandés.</div></aside>
 </section>

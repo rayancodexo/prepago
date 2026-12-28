@@ -160,6 +160,9 @@
 <h3>Réciproque de classe \(\mathcal C^k\)</h3>
 <p>Soit \({k\in\mathbb N^*\cup\{+\infty\}}\) et \(f\) de classe \(\mathcal C^k\) sur \(I\). Si \(f'\) <b>ne s’annule pas</b> sur \(I\), alors \(f\) est une bijection de \(I\) sur \(f(I)\), et \(f^{-1}\) est de classe \(\mathcal C^k\) sur \(f(I)\).</p>
 <details><summary>Voir la démonstration</summary><p>\(f'\) est continue et ne s’annule pas, donc elle garde un signe constant. \(f\) est strictement monotone, et \({(f^{-1})'=\dfrac1{f'\circ f^{-1}}}\).</p><p>Si \({k=1}\), ce quotient est continu, donc \(f^{-1}\) est \(\mathcal C^1\). Si le résultat est vrai au rang \(k\) et si \(f\) est \(\mathcal C^{k+1}\), alors \(f'\) et \(f^{-1}\) sont \(\mathcal C^k\). Donc \((f^{-1})'\) est \(\mathcal C^k\), et \(f^{-1}\) est \(\mathcal C^{k+1}\). Le cas \(\mathcal C^\infty\) en découle.</p></details>
+<h3>Classe \(\mathcal C^k\) par prolongement</h3>
+<p><b>MPSI.</b> <b>Théorème.</b> Soit \({k\in\mathbb N}\) et \(f\) de classe \(\mathcal C^k\) sur \({I\setminus\{a\}}\). Si, pour <b>tout</b> \({i\in\{0,1,\dots,k\}}\), \(f^{(i)}(x)\) a une limite finie quand \({x\to a}\), alors \(f\) se prolonge en une fonction de classe \(\mathcal C^k\) sur \(I\).</p>
+<details><summary>Voir la démonstration</summary><p>Par récurrence sur \(k\). Pour \({k=0}\), c’est le prolongement par continuité.</p><p>Supposons le résultat vrai au rang \(k\), et les hypothèses au rang \({k+1}\). Le prolongement \(g\) est de classe \(\mathcal C^k\) sur \(I\). La fonction \(g^{(k)}\) est continue sur \(I\), dérivable sur \({I\setminus\{a\}}\), et sa dérivée \(f^{(k+1)}\) a une limite finie en \(a\). D’après la partie 7, \(g^{(k)}\) est dérivable en \(a\) et sa dérivée est continue en \(a\). Donc \(g\) est de classe \(\mathcal C^{k+1}\).</p></details>
 </div>
 <aside><div><b>À connaître par cœur</b>\({\left(e^{\lambda x}\right)^{(n)}=\lambda^ne^{\lambda x}}\)<br>\({\cos^{(n)}(x)=\cos\left(x+n\dfrac\pi2\right)}\)<br>\({\sin^{(n)}(x)=\sin\left(x+n\dfrac\pi2\right)}\)<br>\({\left(\dfrac1{x-\alpha}\right)^{(n)}=\dfrac{(-1)^nn!}{(x-\alpha)^{n+1}}}\)</div><div><b class="is-trap">Piège</b>Dérivable ne veut pas dire \(\mathcal C^1\). L’exemple \({x^2\sin\dfrac1x}\) de la partie 7 est dérivable sur \(\mathbb R\), mais \(f'\) n’est pas continue en 0.</div></aside>
 </section>
@@ -227,6 +230,12 @@ def etapes(f, u, a, eta):
 print(etapes(cos, 1, 0.7390851332, 1e-6))
 print(etapes(lambda x: (x + 2/x)/2, 2, sqrt(2), 1e-6))</pre>
 <p>Le programme affiche 32, puis 4.</p>
+<h3>La méthode de Newton</h3>
+<p><b>MPSI.</b> On cherche un zéro \(a\) de \(f\). On part de \(u_0\) proche de \(a\). On remplace la courbe par sa tangente en \(u_n\), et on prend le point où cette tangente coupe l’axe :</p>
+<div class="co-key">\[u_{n+1}=u_n-\frac{f(u_n)}{f'(u_n)}\]</div>
+<p><b>Théorème.</b> Soit \(f\) de classe \(\mathcal C^2\) sur un intervalle ouvert, avec \({f(a)=0}\) et \({f'(a)\ne0}\). Si \(u_0\) est assez proche de \(a\), la suite est bien définie et tend vers \(a\), à vitesse <b>quadratique</b>.</p>
+<details><summary>Voir la démonstration</summary><p>Par continuité, il existe un segment \({S=[a-r,a+r]}\) où \(f'\) ne s’annule pas. On y pose \({g(x)=x-\dfrac{f(x)}{f'(x)}}\). Alors \({g(a)=a}\), \(g\) est de classe \(\mathcal C^1\) et \({g'=\dfrac{f\,f''}{f'^2}}\).</p><p>Sur \(S\), \(|f'|\), \(|f''|\) et \(\dfrac1{f'^2}\) sont bornées. Les accroissements finis donnent \({|f(x)|=|f(x)-f(a)|\le M|x-a|}\). Il existe donc \({\lambda&gt;0}\) tel que \({|g'(x)|\le\lambda|x-a|}\) sur \(S\).</p><p>Soit \({x\in S}\). Entre \(a\) et \(x\), \(|g'|\) est majorée par \({\lambda|x-a|}\). L’inégalité des accroissements finis donne \({|g(x)-a|\le\lambda|x-a|^2}\).</p><p>Si \({|u_0-a|\le\rho}\), avec \({\rho\le r}\) et \({\lambda\rho\le\frac12}\), l’intervalle \([a-\rho,a+\rho]\) est stable par \(g\), et \({|u_{n+1}-a|\le\frac12|u_n-a|}\). Donc \({u_n\to a}\).</p></details>
+<p><b>Exemple.</b> Avec \({f(x)=x^2-2}\), on trouve \({u_{n+1}=\dfrac12\left(u_n+\dfrac2{u_n}\right)}\). C’est la dernière suite du tableau.</p>
 </div>
 <aside><div><b>À retenir</b>Lente : \(\dfrac1n\). Géométrique : \(k^n\). Quadratique : \(q^{2^n}\), avec \({0\le q&lt;1}\).</div><div><b>Et si \({|f'(a)|&gt;1}\) ?</b>Le point fixe repousse la suite. Elle ne peut tendre vers \(a\) que si un terme est exactement égal à \(a\).</div></aside>
 </section>

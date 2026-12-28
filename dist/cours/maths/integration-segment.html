@@ -61,6 +61,12 @@
 <h3>Cas complexe</h3>
 <p>Si \(f\) est à valeurs dans \(\mathbb C\), on intègre la partie réelle et la partie imaginaire :</p>
 <div class="co-key">\[\int_{[a,b]}f=\int_{[a,b]}\operatorname{Re}f+i\int_{[a,b]}\operatorname{Im}f\]</div>
+<h3>Fonctions continues par morceaux</h3>
+<p><b>MPSI.</b> \({f:[a,b]\to\mathbb K}\) est <b>continue par morceaux</b> s’il existe une subdivision \((a_k)\) telle que \(f\) soit continue sur chaque \(]a_{k-1},a_k[\), avec une limite <b>finie</b> à droite en \(a_{k-1}\) et à gauche en \(a_k\). On note \(\mathcal{CM}([a,b],\mathbb K)\) leur ensemble. C’est un espace vectoriel, stable par produit et par module.</p>
+<p>Elle est <b>de classe \(\mathcal C^1\) par morceaux</b> si, de plus, sa restriction à chaque \(]a_{k-1},a_k[\) se prolonge en une fonction \(\mathcal C^1\) sur \([a_{k-1},a_k]\).</p>
+<p>Le théorème de la partie 2 reste vrai pour ces fonctions. Dans la preuve, on remplace \(f(\gamma)\) par la limite à gauche avant \(\gamma\), et par la limite à droite après \(\gamma\). Au point \(\gamma\), on donne à l’escalier la valeur \(f(\gamma)\). La définition de l’intégrale est donc la même. Linéarité, additivité, positivité, croissance et inégalité triangulaire restent vraies.</p>
+<details><summary>Une autre construction, avec une suite d’escaliers</summary><p>Pour tout \({n\in\mathbb N}\), soit \(\varphi_n\) en escalier avec \({|f-\varphi_n|\le\frac1{n+1}}\) sur \([a,b]\), et \({I_n=\int_a^b\varphi_n}\). Pour tous \(n\), \(m\) :\[|I_n-I_m|\le(b-a)\left(\frac1{n+1}+\frac1{m+1}\right)\]</p><p>Donc \((I_n)\) est bornée (prends \({m=0}\)). D’après Bolzano-Weierstrass, une suite extraite \((I_{\theta(p)})\) tend vers un \({I\in\mathbb K}\). On prend \({m=\theta(p)}\) et \({p\to+\infty}\) : \({|I_n-I|\le\frac{b-a}{n+1}}\). Donc \({I_n\to I}\).</p><p>Si \((\psi_n)\) est une autre suite qui convient, \({\left|\int_a^b\varphi_n-\int_a^b\psi_n\right|\le\frac{2(b-a)}{n+1}\to0}\). La limite \(I\) ne dépend donc pas du choix. C’est \(\int_a^bf\).</p></details>
+<p>Attention : « \({f\ge0}\) et \({\int_a^bf=0}\) donnent \({f=0}\) » demande toujours \(f\) <b>continue</b>.</p>
 </div>
 <aside><div><b>Le sens du dessin</b>Dans le cas réel, \({\int_a^bf}\) est l’<b>aire algébrique</b> entre la courbe et l’axe : en plus au-dessus de l’axe, en moins en dessous.</div><div><b>Dans le calcul</b>On a utilisé \({\sum_{k=1}^nk^2=\dfrac{n(n+1)(2n+1)}6}\).</div></aside>
 </section>
@@ -109,6 +115,7 @@
 <h3>S’en servir pour une limite</h3>
 <p>Sur \([0,1]\), la forme à reconnaître est \({\dfrac1n\sum f\left(\dfrac kn\right)}\).</p>
 <p><b>Exemple.</b> \({S_n=\sum\limits_{k=1}^n\dfrac1{n+k}}\). On met \(n\) en facteur en bas :</p>\[S_n=\frac1n\sum_{k=1}^n\frac1{1+\frac kn}\longrightarrow\int_0^1\frac{dt}{1+t}=\ln2\]
+<p><b>MPSI.</b> Le théorème reste vrai pour \(f\) continue par morceaux (admis). Si \(f\) est \(k\)-lipschitzienne, la preuve ci-dessus marche aussi, avec \(k\) à la place de \(M\).</p>
 </div>
 <aside><div><b>Le réflexe</b>Une somme de \(n\) termes et une limite ? Force un \(\frac1n\) devant, puis fais apparaître \(\frac kn\) partout.</div><div><b class="is-trap">Piège</b>Écris que \(f\) est <b>continue</b> sur le segment. Sans cette phrase, ta limite n’est pas justifiée.</div></aside>
 </section>
@@ -131,6 +138,13 @@
 <p>Si \(f\) est de classe \(\mathcal C^1\) sur \([a,b]\), alors \({f(b)-f(a)=\int_a^bf'}\). On majore cette intégrale :</p>
 <div class="co-key">\[\left|\int_a^bf'\right|=|f(b)-f(a)|\le(b-a)\,\sup_{[a,b]}|f'|\]</div>
 <p>Elle est vraie aussi pour \(f\) à valeurs complexes. <b>Exemple :</b> pour tous réels \({x&lt;y}\), \({|e^{iy}-e^{ix}|\le y-x}\), car \({|ie^{it}|=1}\).</p>
+<h3>Avec une fonction continue par morceaux</h3>
+<p><b>MPSI.</b> \(f\) est continue par morceaux sur l’intervalle \(I\) si elle l’est sur tout segment de \(I\). Soit \({a\in I}\) et \({F(x)=\int_a^xf}\). Alors \(F\) est <b>continue</b> sur \(I\), et même lipschitzienne sur tout segment. En tout point \(x_0\) où \(f\) est continue, \(F\) est dérivable et \({F'(x_0)=f(x_0)}\).</p>
+<details><summary>Voir la démonstration</summary><p>Sur un segment \({S\subset I}\), \(f\) est bornée. Avec \({M=\sup_S|f|}\), \({|F(x)-F(y)|=\left|\int_y^xf\right|\le M|x-y|}\) pour \(x\), \(y\) dans \(S\). Pour la dérivée, la preuve du théorème fondamental utilise seulement la continuité de \(f\) en \(x_0\).</p></details>
+<p>Une <b>primitive</b> de \(f\) sur \(I\) est une fonction \(G\) <b>continue</b> sur \(I\), dérivable en tout point de continuité \(x\) de \(f\), avec \({G'(x)=f(x)}\). Deux primitives diffèrent d’une constante. Donc :</p>
+<div class="co-key">\[\forall x\in I,\ G(x)=G(a)+\int_a^xf(t)\,dt\]</div>
+<details><summary>Voir la démonstration</summary><p>Soit \(G\) et \(H\) deux primitives. Sur un segment de \(I\), \({G-H}\) a une dérivée nulle, sauf en un nombre fini de points. Elle est donc constante sur chaque morceau. Comme elle est continue, c’est partout la même constante. On l’applique à \(G\) et \(F\).</p></details>
+<p><b>Conséquence.</b> Si \(f\) est <b>continue</b> et de classe \(\mathcal C^1\) par morceaux sur \([a,b]\), on a encore \({f(b)-f(a)=\int_a^bf'}\) et l’inégalité des accroissements finis :\[|f(b)-f(a)|\le(b-a)\sup_{[a,b]}|f'|\]La borne supérieure est prise sur les points où \(f'\) existe.</p>
 </div>
 <aside><div><b class="is-trap">Piège</b>Dans l’inégalité, c’est \(f'\) qui est sous l’intégrale. Avec \(f\), ce serait faux : prends \({f=1}\), l’intégrale vaut \({b-a}\) mais \({f'=0}\).</div><div><b class="is-trap">Piège</b>L’<b>égalité</b> \({f(b)-f(a)=(b-a)f'(c)}\) est fausse en complexe : \({e^{2i\pi}-e^{0}=0}\), mais \(ie^{it}\) ne s’annule jamais. L’inégalité, elle, reste vraie.</div><div><b>Au concours</b>Pour étudier \({x\mapsto\int_{u(x)}^{v(x)}f}\), passe par une primitive \(F\). Ne cherche pas à la calculer.</div></aside>
 </section>
@@ -155,6 +169,7 @@
 <tr><td><b>Reste intégral</b></td><td>globale : \(x\) fixé dans \(I\)</td><td>\(f\) de classe \(\mathcal C^{n+1}\)</td><td>une égalité exacte, un signe</td></tr>
 <tr><td><b>Taylor-Lagrange</b></td><td>globale : \(x\) fixé dans \(I\)</td><td>\(f\) de classe \(\mathcal C^{n+1}\)</td><td>une erreur chiffrée</td></tr>
 </tbody></table></div>
+<p><b>MPSI.</b> L’intégration par parties reste vraie si \(u\) et \(v\) sont <b>continues</b> et de classe \(\mathcal C^1\) par morceaux sur \([a,b]\). On l’écrit sur chaque morceau, puis on additionne : comme \(uv\) est continue, les crochets se télescopent.</p>
 </div>
 <aside><div><b class="is-trap">Piège</b>Taylor-Young ne dit rien pour \({x=1}\) si \({a=0}\) : un \({o(x^n)}\) n’est pas une erreur chiffrée.</div><div><b>Exemple express</b>\({\left|\cos x-1+\dfrac{x^2}2\right|\le\dfrac{x^4}{24}}\) pour tout réel \(x\). On écrit l’inégalité avec \({n=3}\), car \({\cos^{(3)}(0)=0}\).</div><div><b>Au concours</b>Écris « \(u\) et \(v\) sont de classe \(\mathcal C^1\) » avant chaque intégration par parties.</div></aside>
 </section>

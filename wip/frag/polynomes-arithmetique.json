@@ -1,1 +1,0 @@
-{"lab":"mpPolyPgcd","moves":[[3,"t = 3 · pgcd = 1"],[0,"t = 0 · pgcd = X − 1"],[1,"t = 1 · pgcd = (X − 1)²(X − 2)"],[-2,"t = −2 · pgcd = X + 1"]],"fig":[7,11],"theme":"Algèbre","short":"Polynômes et fractions rationnelles"}

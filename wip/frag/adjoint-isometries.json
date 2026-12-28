@@ -1,1 +1,0 @@
-{"lab":"mpAdjoint","moves":[[0,"0° · ⟨u(x), y⟩ = ⟨x, u*(y)⟩ = 1"],[45,"45° · ⟨u(x), y⟩ = ⟨x, u*(y)⟩ ≈ 1,41"],[135,"135° · ⟨u(x), y⟩ = ⟨x, u*(y)⟩ = 0"],[150,"150° · ⟨u(x), y⟩ = ⟨x, u*(y)⟩ ≈ −0,37"]],"fig":[4,6],"theme":"Géométrie","short":"Endomorphismes d’un espace euclidien"}

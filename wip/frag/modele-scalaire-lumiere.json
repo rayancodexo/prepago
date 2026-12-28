@@ -1,1 +1,0 @@
-{"lab": "mpTrainOndes", "moves": [[5, "τc = 10 fs · Δf = 100 THz · Δλ = 120 nm"], [10, "τc = 20 fs · Δf = 50 THz · Δλ = 60 nm"], [18, "τc = 36 fs · Δf = 28 THz · Δλ = 33 nm"], [30, "τc = 60 fs · Δf = 17 THz · Δλ = 20 nm"]], "fig": [1, 3], "theme": "Optique", "short": "Modèle scalaire des ondes lumineuses"}

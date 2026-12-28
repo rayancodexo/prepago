@@ -23,7 +23,7 @@
 <p>Changer \(f\) en un nombre fini de points ne change pas l’intégrale.</p>
 <p><b>Exemple.</b> \({\displaystyle\int_0^3\lfloor t\rfloor\,dt=0+1+2=3}\).</p>
 </div>
-<aside><div><b class="is-trap">Piège</b>Si \(f\) est seulement continue par morceaux, \({x\mapsto\int_a^xf}\) est continue. Mais elle n’est dérivable à coup sûr qu’aux points où \(f\) est continue.</div><div><b>À retenir</b>Aucune construction de l’intégrale n’est exigible. Tu dois savoir l’utiliser.</div></aside>
+<aside><div><b class="is-trap">Piège</b>Si \(f\) est seulement continue par morceaux, \({x\mapsto\int_a^xf}\) est continue. Mais elle n’est dérivable à coup sûr qu’aux points où \(f\) est continue.</div><div><b>À retenir</b>PSI : aucune construction de l’intégrale n’est exigible. MPSI : elle est dans le chapitre « Intégration sur un segment ». Tu dois savoir l’utiliser.</div></aside>
 </section>
 
 <section data-title="2. Aller à l’infini">
@@ -154,6 +154,14 @@
 <ul><li>En \(0^+\) : \({f(t)\sim\dfrac1{t^{1/2}}}\), et \({\frac12&lt;1}\). Elle est intégrable en 0.</li><li>En \(+\infty\) : \({t^2f(t)=t^{3/2}e^{-t}\to0}\), donc \({f(t)=o\left(\frac1{t^2}\right)}\). Elle est intégrable en \(+\infty\).</li></ul>
 <p>Donc \(f\) est intégrable sur \({]0,+\infty[}\).</p>
 <p><b>Exemple 2.</b> \({\dfrac1{\ln t}\sim\dfrac1{t-1}}\) quand \({t\to1^+}\). Donc \({t\mapsto\frac1{\ln t}}\) n’est pas intégrable sur \({]1,2]}\) : ici, \({\alpha=1}\).</p>
+<h3>Intégrer les relations de comparaison</h3>
+<p><b>MPSI.</b> Soit \(f\) et \(g\) continues par morceaux sur \({[a,b[}\), avec \(b\) réel ou \({b=+\infty}\), \(f\) à valeurs dans \(\mathbb K\) et \({g\ge0}\).</p>
+<p><b>Si \(g\) est intégrable</b>, on compare les <b>restes</b>. Quand \({x\to b}\) :</p>
+<div class="co-key">\[f=O(g)\implies\int_x^bf=O\left(\int_x^bg\right)\]\[f=o(g)\implies\int_x^bf=o\left(\int_x^bg\right)\]\[f\sim g\implies\int_x^bf\sim\int_x^bg\]</div>
+<p><b>Si \(g\) n’est pas intégrable</b>, on compare les <b>intégrales partielles</b>. Quand \({x\to b}\) :</p>
+<div class="co-key">\[f=O(g)\implies\int_a^xf=O\left(\int_a^xg\right)\]\[f=o(g)\implies\int_a^xf=o\left(\int_a^xg\right)\]\[f\sim g\implies\int_a^xf\sim\int_a^xg\]</div>
+<details><summary>Voir la démonstration</summary><p><b>Cas intégrable, \({f=o(g)}\).</b> \(f\) est intégrable par comparaison. Soit \({\varepsilon&gt;0}\). Il existe \({A\in[a,b[}\) tel que \({|f|\le\varepsilon g}\) sur \({[A,b[}\). Pour \({x\ge A}\), \({\left|\int_x^bf\right|\le\int_x^b|f|\le\varepsilon\int_x^bg}\).</p><p><b>Cas non intégrable, \({f=o(g)}\).</b> Avec le même \(A\), pour \({x\ge A}\) :\[\left|\int_a^xf\right|\le\int_a^A|f|+\varepsilon\int_a^xg\]Le premier terme est une constante, et \({\int_a^xg\to+\infty}\). Pour \(x\) assez proche de \(b\), le tout est au plus \({2\varepsilon\int_a^xg}\).</p><p>Pour \(O\), on remplace \(\varepsilon\) par une constante \({C&gt;0}\). Pour \(\sim\), on applique le cas \(o\) à \({f-g=o(g)}\).</p></details>
+<p><b>Exemple.</b> Par parties, \({\displaystyle\int_2^x\frac{dt}{\ln t}=\left[\frac t{\ln t}\right]_2^x+\int_2^x\frac{dt}{\ln^2t}}\). Or \({\frac1{\ln^2t}=o\left(\frac1{\ln t}\right)}\), et \(\frac1{\ln t}\) n’est pas intégrable en \(+\infty\). La dernière intégrale est donc négligeable devant la première : \({\displaystyle\int_2^x\frac{dt}{\ln t}\sim\frac x{\ln x}}\).</p>
 </div>
 <aside><div><b class="is-trap">Piège</b>La condition s’inverse. En \(+\infty\), il faut \({\alpha&gt;1}\). En une borne finie, il faut \({\alpha&lt;1}\).</div><div><b>Pour t’en souvenir</b>\(\frac1{t^2}\) descend vite, donc sa queue est légère. Mais elle monte vite en 0, donc son pic est lourd.</div><div><b>Exemple express</b>\({\int_0^1\frac{dt}{\sqrt t}=2}\), et \({\int_1^{+\infty}\frac{dt}{\sqrt t}=+\infty}\).</div></aside>
 </section>

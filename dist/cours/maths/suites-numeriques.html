@@ -160,6 +160,10 @@
 <div class="co-key">\[u_{2n}\to\ell\text{ et }u_{2n+1}\to\ell\]\[\implies u_n\to\ell\]</div>
 <details><summary>Voir la démonstration</summary><p>Pour \(\ell\) réel : soit \(\varepsilon&gt;0\). Il existe \(N_1\) tel que \({|u_{2n}-\ell|\le\varepsilon}\) pour \(n\ge N_1\), et \(N_2\) tel que \({|u_{2n+1}-\ell|\le\varepsilon}\) pour \(n\ge N_2\). On pose \({N=\max(2N_1,2N_2+1)}\).</p><p>Soit \(p\ge N\). Si \({p=2n}\), alors \({n\ge N_1}\). Si \({p=2n+1}\), alors \({n\ge N_2}\). Dans les deux cas, \({|u_p-\ell|\le\varepsilon}\). Le cas infini est identique.</p></details>
 <p><b>Exemple.</b> Soit \({S_n=\displaystyle\sum_{k=1}^n\frac{(-1)^{k+1}}k}\). Alors \({S_{2n+2}-S_{2n}=\frac1{2n+1}-\frac1{2n+2}&gt;0}\), \({S_{2n+3}-S_{2n+1}=\frac1{2n+3}-\frac1{2n+2}&lt;0}\) et \({S_{2n+1}-S_{2n}=\frac1{2n+1}\to0}\). Les suites \((S_{2n})\) et \((S_{2n+1})\) sont adjacentes : elles ont la même limite. Donc \((S_n)\) converge.</p>
+<h3>Le théorème de Bolzano-Weierstrass</h3>
+<p><b>MPSI.</b> <b>Théorème.</b> De toute suite réelle <b>bornée</b>, on peut extraire une suite <b>convergente</b>.</p>
+<details><summary>Voir la démonstration par dichotomie</summary><p>Tous les termes sont dans un segment \([a_0,b_0]\). On coupe ce segment en deux. L’une des deux moitiés, au moins, contient \(u_k\) pour une infinité d’indices \(k\). On la garde : c’est \([a_1,b_1]\). On recommence.</p><p>\((a_n)\) est croissante, \((b_n)\) est décroissante et \({b_n-a_n=\dfrac{b_0-a_0}{2^n}\to0}\). Ces suites sont adjacentes : elles tendent vers un même réel \(\ell\).</p><p>On pose \({\varphi(0)=0}\). Si \(\varphi(n)\) est choisi, on prend \({\varphi(n+1)&gt;\varphi(n)}\) tel que \({u_{\varphi(n+1)}\in[a_{n+1},b_{n+1}]}\). C’est possible, car il y a une infinité d’indices. Alors \({a_n\le u_{\varphi(n)}\le b_n}\), donc \({u_{\varphi(n)}\to\ell}\) par encadrement.</p></details>
+<p><b>Exemple.</b> \({(\cos n)}\) est bornée. Elle a donc une suite extraite convergente, même si on ne sait pas l’écrire.</p>
 </div>
 <aside><div><b class="is-trap">Piège</b>Une seule suite extraite qui converge ne prouve rien pour \((u_n)\).</div><div><b class="is-trap">Piège</b>\(u_{2n+1}\) est le terme de rang \({2n+1}\). Ce n’est pas \({u_{2n}+1}\).</div><div><b>Au concours</b>Pour \((u_{2n})\) et \((u_{2n+1})\), il faut la <b>même</b> limite. Vérifie-la avant de conclure.</div></aside>
 </section>
@@ -204,6 +208,8 @@
 <h3>La suite \((a^n)\), avec \(a\in\mathbb C\)</h3>
 <ul><li>\({|a|&lt;1}\) : \({a^n\to0}\), car \({|a^n|=|a|^n\to0}\).</li><li>\({a=1}\) : la suite est constante, égale à 1.</li><li>Tous les autres cas : la suite diverge.</li></ul>
 <details><summary>Voir la démonstration</summary><p>Si \({|a|&gt;1}\), alors \({|a|^n\to+\infty}\) : la suite n’est pas bornée, donc elle diverge.</p><p>Si \({|a|=1}\), supposons que \({a^n\to\ell}\). Comme \({\bigl||a^n|-|\ell|\bigr|\le|a^n-\ell|}\), on a \({|\ell|=1}\), donc \({\ell\ne0}\). De plus, \({a^{n+1}\to\ell}\) (suite extraite) et \({a^{n+1}=a\times a^n\to a\ell}\). Par unicité, \({a\ell=\ell}\), donc \({a=1}\).</p></details>
+<p><b>MPSI.</b> Bolzano-Weierstrass reste vrai : toute suite complexe bornée a une suite extraite convergente.</p>
+<details><summary>Voir la démonstration</summary><p>Soit \({z_n=x_n+iy_n}\), bornée. Alors \((x_n)\) et \((y_n)\) sont bornées. On extrait \({x_{\varphi(n)}\to x}\). La suite \((y_{\varphi(n)})\) est bornée : on en extrait \({y_{\varphi(\psi(n))}\to y}\). La suite \((x_{\varphi(\psi(n))})\) tend toujours vers \(x\). Donc \({z_{\varphi(\psi(n))}\to x+iy}\).</p></details>
 </div>
 <aside><div><b class="is-trap">Piège</b>N’écris jamais \({z_n\le w_n}\) avec des complexes. On compare des <b>modules</b>, qui sont des réels.</div><div><b class="is-trap">Piège</b>\({|z_n|\to|\ell|}\) ne donne pas \({z_n\to\ell}\), sauf si \({\ell=0}\). Exemple : \({|i^n|=1}\), mais \((i^n)\) diverge.</div></aside>
 </section>

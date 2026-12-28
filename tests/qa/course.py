@@ -1,5 +1,6 @@
 """Checks for the courses opened from Matières (dist/course.js and the chapter files in dist/cours/).
-Run: python3 tests/qa/course.py"""
+Run: python3 tests/qa/course.py            everything (long)
+     python3 tests/qa/course.py 2/6        the short checks, and one sixth of the moving figures and screen sizes"""
 import re
 import sys
 from pathlib import Path
@@ -11,6 +12,7 @@ results = []
 CHAPTER = 'c-curr-psi:sup:physics:ce45f3202d'
 ROW = '.in-chapter[data-chapter-card="' + CHAPTER + '"]'
 ROOT = Path(qa.DIST)
+PART, PARTS = map(int, sys.argv[1].split('/')) if len(sys.argv) > 1 else (1, 1)
 qa.VIEWPORTS['wide'] = {'width': 1440, 'height': 900}
 
 
@@ -39,10 +41,15 @@ def matiere(site, viewport='wide', name='Physique', **config):
 
 
 def course(site, viewport='wide', key=CHAPTER.removeprefix('c-curr-'), **config):
+    """key: the chapter; 'chapter#2' opens the third part of a chapter in parts."""
+    key, _, piece = key.partition('#')
+    config.setdefault('filiere', 'MP' if key.startswith('mp:') else 'PSI')
     page, problems = matiere(site, viewport, 'Mathématiques' if ':math:' in key else 'Physique', **config)
     if ':spe:' in key:
         click(page, '.in-year[data-learning-level=spe]')
     click(page, f'.in-chapter[data-chapter-card="c-curr-{key}"] [data-course-open]', 1200)
+    if piece:
+        click(page, f'.co-pieces [data-course-piece="{piece}"]', 900)
     return page, problems
 
 
@@ -76,9 +83,10 @@ with Site() as site:
     # ---- Every chapter file is complete ----------------------------------------------------
     source = (ROOT / 'course.js').read_text(encoding='utf-8')
     catalogue = (ROOT / 'cpge-catalog.js').read_text(encoding='utf-8')
-    courses = re.findall(r"'([\w:]+)': \{ file: '(/cours/[^'?]+)", source)
+    courses = [(key, path, f'{key}#{i}' if i else key) for key, rest in re.findall(r"'((?:psi|mp):[\w:]+)': \{ ([^\n]*)", source)
+               for i, path in enumerate(re.findall(r"'(/cours/[^'?]+)", rest))]
     check('there is at least one course', courses)
-    for key, path in courses:
+    for key, path, _ in courses:
         body = (ROOT / path.lstrip('/')).read_text(encoding='utf-8')
         check(f'{path}: its chapter exists in the programme', f'"key":"{key}"' in catalogue, key)
         check(f'{path}: the four steps are there', re.findall(r'data-course-panel="(\w+)"', body) == ['course', 'summary', 'easy', 'advanced'])
@@ -88,7 +96,7 @@ with Site() as site:
 
     # ---- From the chapter list ---------------------------------------------------------------
     page, problems = matiere(site)
-    sup = [key for key, _ in courses if ':sup:physics:' in key]
+    sup = [key for key, *_ in courses if key.startswith('psi:sup:physics:')]
     check('only chapters with a course show the button', len(sup) == 31 and count(page, '[data-course-open]') == 31 and count(page, ROW + ' [data-course-open]') == 1, count(page, '[data-course-open]'))
     height = page.evaluate("s => document.querySelector(s).getBoundingClientRect().height", ROW)
     check('the row stays short', height <= 96, height)
@@ -175,7 +183,7 @@ with Site() as site:
     page.context.close()
 
     # ---- The printable fiche ----------------------------------------------------------------------
-    listed = set(re.findall(r"file: '/cours/(?:physique|maths)/([\w-]+)\.html", (ROOT / 'course.js').read_text()))
+    listed = {Path(path).stem for _, path, _ in courses}
     made = {f.name[len('Prepago-fiche-'):-4] for f in (ROOT / 'cours/fiches').glob('*.pdf')}
     check('every chapter has its printable fiche', listed == made, listed ^ made)
     for viewport in ('wide', 'phone'):
@@ -211,13 +219,38 @@ with Site() as site:
 
     # ---- Other filières -------------------------------------------------------------------------------
     page, problems = matiere(site, filiere='MP')
-    check('MP does not get the PCSI course', count(page, '.in-chapter') > 5 and count(page, '[data-course-open]') == 0)
+    check('MP: every first-year physics chapter has its course', count(page, '[data-course-open]') == count(page, '.in-chapter') == 29, count(page, '[data-course-open]'))
+    click(page, '.in-year[data-learning-level=spe]')
+    check('MP: and every second-year one', count(page, '[data-course-open]') == count(page, '.in-chapter') == 23, count(page, '[data-course-open]'))
+    page.context.close()
+    page, problems = matiere(site, name='Mathématiques', filiere='MP')
+    check('MP: every first-year maths chapter has its course', count(page, '[data-course-open]') == count(page, '.in-chapter') == 15, count(page, '[data-course-open]'))
+    click(page, '.in-year[data-learning-level=spe]')
+    check('MP: and every second-year one in maths', count(page, '[data-course-open]') == count(page, '.in-chapter') == 13, count(page, '[data-course-open]'))
+    page.context.close()
+
+    # ---- A chapter in several parts ---------------------------------------------------------------------
+    page, problems = course(site, key='mp:sup:math:8bf37b338e')
+    part = lambda: page.evaluate("[document.querySelector('.co-pieces [aria-pressed=true]').innerText.split('\\n').pop(), document.querySelector('.co-print').getAttribute('href').split('fiche-').pop(), document.querySelectorAll('.co-toc, .co-print, [data-course-lead]').length]")
+    check('parts: it opens on the first one', count(page, '.co-pieces button') == 2 and part() == ['Logique et ensembles', 'ensembles-logique.pdf', 3], part())
+    check('parts: the first one leads to the second, and does not finish the step', count(page, '.co-end [data-course-piece="1"]') == 1 and count(page, '.co-end [data-learning-step]') == 0)
+    click(page, '.co-step[data-course-part=easy]')
+    click(page, '.co-end [data-course-piece="1"]', 900)
+    check('parts: the second one opens at the same step, at the top', part() == ['Relations', 'relations-binaires.pdf', 3] and page.get_attribute('.co-step[data-course-part=easy]', 'aria-pressed') == 'true' and page.evaluate('scrollY') == 0, part())
+    click(page, '.co-end [data-learning-step=easy]')
+    check('parts: the last one finishes the step', count(page, '.co-step.is-done') == 1)
+    page.reload(wait_until='load')
+    page.wait_for_timeout(2500)
+    check('parts: a reload comes back to the same part', part()[0] == 'Relations', part())
+    page.go_back()
+    page.wait_for_timeout(500)
+    check('parts: Back returns to the chapters in one go', count(page, '.co') == 0 and not problems, problems[:3])
     page.context.close()
 
     # ---- The other chapters, with their moving figures: electronics in Spé, mechanics and thermodynamics in both years ----
     page, problems = matiere(site)
     click(page, '.in-year[data-learning-level=spe]')
-    spe = [key for key, _ in courses if ':spe:physics:' in key]
+    spe = [key for key, *_ in courses if key.startswith('psi:spe:physics:')]
     check('the second-year list opens its 26 courses', len(spe) == 26 and count(page, '[data-course-open]') == 26, count(page, '[data-course-open]'))
     page.context.close()
     # Maths: 21 chapters in the first year, 12 in the second, in the blue of the subject.
@@ -321,9 +354,43 @@ with Site() as site:
         ('spe:math:1078234936', 'probaLimites', [(0, 'n = 1 · écart-type de la moyenne : 1'), (2, 'n = 4 · écart-type de la moyenne : 0,5'), (5, 'n = 25 · écart-type de la moyenne : 0,2'), (7, 'n = 100 · écart-type de la moyenne : 0,1')]),
         ('spe:math:acac03c765', 'eqDiffSpectre', [(-2, 'λ₂ = −2 · toutes les solutions tendent vers 0'), (-0.5, 'λ₂ = −0,5 · toutes les solutions tendent vers 0'), (0, 'λ₂ = 0 · toutes les solutions sont bornées'), (0.5, 'λ₂ = 0,5 · des solutions partent à l’infini')]),
         ('spe:math:d3c55fefaf', 'calcDiffHessienne', [(-2, 'r = −2 · λ = −3 et −1 : maximum local strict'), (0, 'r = 0 · λ = −1 et 1 : point-col'), (1, 'r = 1 · λ = 0 et 2 : on ne conclut pas'), (2, 'r = 2 · λ = 1 et 3 : minimum local strict')]),
+        # MPSI and MP; '#1' is the second part of the chapter
+        ('mp:spe:math:d7b7a2f0e5', 'mpAdjoint', [(0, '0° · ⟨u(x), y⟩ = ⟨x, u*(y)⟩ = 1'), (45, '45° · ⟨u(x), y⟩ = ⟨x, u*(y)⟩ ≈ 1,41'), (135, '135° · ⟨u(x), y⟩ = ⟨x, u*(y)⟩ = 0'), (150, '150° · ⟨u(x), y⟩ = ⟨x, u*(y)⟩ ≈ −0,37')]),
+        ('mp:sup:math:f04ee343ea', 'mpArithInverse', [(7, '7 ∧ 15 = 1 · inverse : 13'), (6, '6 ∧ 15 = 3 · pas d’inverse'), (10, '10 ∧ 15 = 5 · pas d’inverse'), (14, '14 ∧ 15 = 1 · inverse : 14')]),
+        ('mp:spe:math:43d62f8805', 'mpCuRang', [(0, 'a = 0,3 · rang commun : n = 2'), (1, 'a = 0,5 · rang commun : n = 4'), (4, 'a = 0,9 · rang commun : n = 22'), (6, 'a = 0,99 · rang commun : n = 230'), (7, 'Sur [0, 1[ · aucun rang commun')]),
+        ('mp:spe:math:530de92045', 'mpTaylorCercle', [(0, 'n = 0 · écart 1,68, borne 2,00'), (1, 'n = 1 · écart 1,79, borne 2,00'), (3, 'n = 3 · écart 0,632, borne 0,667'), (6, 'n = 6 · écart 0,0248, borne 0,0254')]),
+        ('mp:spe:math:deab6e51be', 'mpDiffContrainte', [(20, 't = 20° · f = 1,29 · f augmente'), (45, 't = 45° · f = 2 · gradients colinéaires'), (100, 't = 100° · f = −0,68 · f diminue'), (135, 't = 135° · f = −2 · gradients colinéaires')]),
+        ('mp:spe:physics:93f4b2159e', 'mpPoyntingCondensateur', [(0, 'ωt = 0° · énergie 0 % · flux nul'), (45, 'ωt = 45° · énergie 50 % · elle entre'), (120, 'ωt = 120° · énergie 75 % · elle sort'), (210, 'ωt = 210° · énergie 25 % · elle entre')]),
+        ('mp:spe:physics:ac742ca703', 'mpSchroStationnaire', [(0, 't = 0 T · phase 0° · densité fixe'), (5, 't = 0,25 T · phase −90° · densité fixe'), (13, 't = 0,65 T · phase −234° · densité fixe'), (20, 't = 1 T · phase −360° · densité fixe')]),
+        ('mp:spe:physics:75451a1d9b', 'mpEtatsBattement', [(0, 't = 0 T · à gauche : 92 %'), (3, 't = 0,15 T · à gauche : 75 %'), (10, 't = 0,5 T · à gauche : 8 %'), (25, 't = 1,25 T · à gauche : 50 %')]),
+        ('mp:spe:math:fcfe1e1114', 'mpFamillesOrdre', [(-3, '1 plus, 4 moins · à gauche → 0 · à droite → 0,822'), (0, '1 plus, 1 moins · à gauche → 0,693 · à droite → 0,822'), (3, '4 plus, 1 moins · à gauche → 1,386 · à droite → 0,822'), (7, '8 plus, 1 moins · à gauche → 1,733 · à droite → 0,822')]),
+        ('mp:spe:physics:fac3fa13ab', 'mpFiltreAccord', [(1, 'f₀ = 1 kHz · sort : 1 kHz, 1,27 V'), (2, 'f₀ = 2 kHz · presque rien ne sort'), (3, 'f₀ = 3 kHz · sort : 3 kHz, 0,42 V'), (5, 'f₀ = 5 kHz · sort : 5 kHz, 0,25 V')]),
+        ('mp:sup:math:eb0c2d5195', 'mpDetLeibniz', [(0, 'σ = id · ε = +1 · terme +60'), (1, 'σ = (1 2) · ε = −1 · terme −24'), (3, 'σ = (2 3) · ε = −1 · terme −4'), (5, 'σ = (1 3 2) · ε = +1 · terme +1')]),
+        ('mp:spe:math:12cdb104bc', 'mpGroupesOrdre', [(0, 'k = 0 · ordre 1'), (5, 'k = 5 · ordre 12'), (9, 'k = 9 · ordre 4'), (8, 'k = 8 · ordre 3')]),
+        ('mp:spe:physics:78676b0eb4', 'mpMichelsonAnneaux', [(0, 'e = 0 · contact optique · écran uniforme'), (50, 'e = 2,5 µm · p au centre = 8,33 · 1 anneau brillant'), (123, 'e = 6,15 µm · p au centre = 20,5 (sombre) · 3 anneaux brillants'), (240, 'e = 12 µm · p au centre = 40 (brillant) · 5 anneaux brillants')]),
+        ('mp:spe:physics:3d375ba8e4', 'mpGaussLocal', [(3, 'r = 0,3 a · entre 1, sort 25'), (8, 'r = 0,8 a · entre 36, sort 100'), (10, 'r = 1 a · entre 64, sort 100'), (20, 'r = 2 a · entre 100, sort 100')]),
+        ('mp:spe:physics:1918a1f908', 'mpTunnel', [(0, 'a = 0 nm · T = 100 %'), (4, 'a = 0,2 nm · T = 40 %'), (10, 'a = 0,5 nm · T = 2,4 %'), (20, 'a = 1 nm · T = 0,014 %')]),
+        ('mp:sup:math:3b095cb6d8', 'mpMatBase', [(0, 't = 0 · coin 2 · trace 5'), (2, 't = 1 · coin 0 · trace 5'), (-4, 't = −2 · coin 0 · trace 5'), (-1, 't = −0,5 · coin 2,25 · trace 5')]),
+        ('mp:spe:physics:4bd0808e44', 'mpSolideRoue', [(0, 'Rω = 0 m/s · glissement +5 m/s'), (3, 'Rω = 3 m/s · glissement +2 m/s'), (5, 'Rω = 5 m/s · roulement sans glissement'), (9, 'Rω = 9 m/s · glissement −4 m/s')]),
+        ('mp:spe:physics:ea56c62f72', 'mpTrainOndes', [(5, 'τc = 10 fs · Δf = 100 THz · Δλ = 120 nm'), (10, 'τc = 20 fs · Δf = 50 THz · Δλ = 60 nm'), (18, 'τc = 36 fs · Δf = 28 THz · Δλ = 33 nm'), (30, 'τc = 60 fs · Δf = 17 THz · Δλ = 20 nm')]),
+        ('mp:spe:physics:f790caf6ef', 'mpLibrePaquet', [(0, 'Δk = 0 · Δx infini'), (3, 'Δk = 0,3 nm⁻¹ · Δx ≈ 1,67 nm'), (10, 'Δk = 1 nm⁻¹ · Δx = 0,5 nm'), (20, 'Δk = 2 nm⁻¹ · Δx = 0,25 nm')]),
+        ('mp:sup:math:e6cca2cb94', 'mpPolyPgcd', [(3, 't = 3 · pgcd = 1'), (0, 't = 0 · pgcd = X − 1'), (1, 't = 1 · pgcd = (X − 1)²(X − 2)'), (-2, 't = −2 · pgcd = X + 1')]),
+        ('mp:spe:physics:eb98186848', 'mpPaquetPlasma', [(0, 't = 0 T · crête : 0 λ · paquet : 0 λ'), (10, 't = 2,5 T · crête : 2,5 λ · paquet : 0,9 λ'), (16, 't = 4 T · crête : 4 λ · paquet : 1,44 λ'), (32, 't = 8 T · crête : 8 λ · paquet : 2,88 λ')]),
+        ('mp:spe:physics:036e878991', 'mpIndicatriceDipole', [(0, 'θ = 0° · champ 0 % · puissance 0 %'), (30, 'θ = 30° · champ 50 % · puissance 25 %'), (90, 'θ = 90° · champ 100 % · puissance 100 %'), (110, 'θ = 110° · champ 94 % · puissance 88 %')]),
+        ('mp:spe:physics:94027aa729#1', 'mpCorpsNoir', [(3500, 'T = 3500 K · λm = 0,83 µm · φ = 8,5 MW/m²'), (4500, 'T = 4500 K · λm = 0,64 µm · φ = 23,3 MW/m²'), (5800, 'T = 5800 K · λm = 0,50 µm · φ = 64,2 MW/m²'), (6000, 'T = 6000 K · λm = 0,48 µm · φ = 73,5 MW/m²')]),
+        ('mp:spe:math:65dfc4f833', 'mpReducNoyaux', [(0, 'k = 0 · dimension 0 : noyau nul'), (1, 'k = 1 · dimension 2 : le sous-espace propre'), (3, 'k = 3 · dimension 4 : tout le sous-espace caractéristique'), (5, 'k = 5 · dimension 4 : plus rien ne bouge')]),
+        ('mp:spe:physics:293fd85e2f', 'mpCaviteModes', [(10, 'f = 1 GHz · mode 1 : L = 1 × λ/2'), (25, 'f = 2,5 GHz · interdit entre deux métaux'), (30, 'f = 3 GHz · mode 3 : L = 3 × λ/2'), (44, 'f = 4,4 GHz · interdit entre deux métaux')]),
+        ('mp:sup:math:8bf37b338e#1', 'mpRelCongruence', [(2, 'n = 2 · 2 classes · 7 ≡ 1 [2]'), (5, 'n = 5 · 5 classes · 7 ≡ 2 [5]'), (7, 'n = 7 · 7 classes · 7 ≡ 0 [7]'), (8, 'n = 8 · 8 classes · 7 ≡ 7 [8]')]),
+        ('mp:spe:math:02d9007603', 'mpNeumann', [(2, 't = 0,5 · longueur totale 2'), (4, 't = 0,7 · longueur totale 3,33'), (7, 't = 1 · la série diverge'), (5, 't = 0,8 · longueur totale 5')]),
+        ('mp:sup:math:79868e0bd8#1', 'mpAffineEquation', [(0, 'a = (−3 ; −3) · une droite parallèle'), (3, 'a = (0 ; 0) · le noyau'), (5, 'a = (2 ; 2) · une droite parallèle'), (9, 'a = (3 ; 0) · aucune solution'), (4, 'a = (1 ; 1) · une droite parallèle')]),
+        ('mp:spe:physics:5f557c694a', 'mpSpectreSynthese', [(1, 'Fondamental seul · pente du front × 1'), (3, 'Rangs 1 à 5 · pente du front × 3'), (8, 'Rangs 1 à 15 · pente du front × 8'), (15, 'Rangs 1 à 29 · pente du front × 15')]),
+        ('mp:sup:math:f04ee343ea#1', 'mpNoyauRacines', [(5, 'k = 5 · noyau : 1 · image : 12 · injectif'), (8, 'k = 8 · noyau : 4 · image : 3'), (12, 'k = 12 · noyau : 12 · image : 1'), (3, 'k = 3 · noyau : 3 · image : 4')]),
+        ('mp:spe:math:acac03c765', 'mpSystWronskien', [(0, 't = 0 · W = 1,00'), (2.5, 't = 2,5 · W = 0,37'), (3, 't = 3 · W = 0,30'), (8, 't = 8 · W = 0,04')]),
+        ('mp:spe:physics:aa6a97ea9d', 'mpDeuxNiveaux', [(2, 'kBT = 0,2 ε · 0 sur 100 en haut · énergie moyenne = −1 ε'), (8, 'kBT = 0,8 ε · 8 sur 100 en haut · énergie moyenne = −0,85 ε'), (20, 'kBT = 2 ε · 27 sur 100 en haut · énergie moyenne = −0,46 ε'), (40, 'kBT = 4 ε · 38 sur 100 en haut · énergie moyenne = −0,24 ε')]),
+        ('mp:spe:math:bc3b3d3236', 'mpNormeOperateur', [(0, 'θ = 0° · ‖u(x)‖ ≈ 3,61'), (27, 'θ = 27° · ‖u(x)‖ ≈ 4,00'), (117, 'θ = 117° · ‖u(x)‖ ≈ 1,00'), (200, 'θ = 200° · ‖u(x)‖ ≈ 3,98')]),
     ]
-    for chapter_id, lab, expected in MOVES:
-        page, problems = course(site, key=f'psi:{chapter_id}')
+    for chapter_id, lab, expected in MOVES[PART - 1::PARTS]:
+        page, problems = course(site, key=chapter_id if chapter_id.startswith('mp:') else f'psi:{chapter_id}')
         moves = [slide(page, lab, n) for n, _ in expected]
         says = [m['says'] for m in moves]
         check(f'{lab}: the figure gives the right values', says == [s for _, s in expected] and not any(m['broken'] for m in moves), says)
@@ -332,7 +399,8 @@ with Site() as site:
         page.context.close()
 
     # ---- Every chapter on every screen size ---------------------------------------------------------------
-    for chapter_key, path in courses:
+    once = {path: (where, path) for _, path, where in reversed(courses)}  # a file shared by several tracks is checked once
+    for chapter_key, path in list(once.values())[PART - 1::PARTS]:
         name = Path(path).stem
         for viewport in ('wide', 'desktop', 'tablet', 'phone'):
             page, problems = course(site, viewport, chapter_key)

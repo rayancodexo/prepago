@@ -15,5 +15,15 @@
       <div class="upgrade-actions"><a class="primary-btn" href="/tarifs/">Voir les formules</a>${back ? `<button type="button" class="secondary-btn" ${back}>Retour</button>` : ''}</div>
     </section>`;
   }
-  window.PrepagoUpgrade = {html};
+  /* Shown in place of a course that needs the pass. */
+  function coursePass() {
+    return `<div class="co-pass" role="region" aria-labelledby="coursePassTitle">
+      <h2 id="coursePassTitle">Ce chapitre fait partie du Pass Cours</h2>
+      <p><b>${window.PrepagoPlans.PRICES.coursePass} DH</b>, une seule fois, pour toute l’année scolaire.</p>
+      <ul>${['Tous les cours de maths et de physique, PCSI et PSI', 'La fiche de chaque chapitre, à imprimer', 'Les exercices avec indice et correction'].map(p => `<li>${uiIcon('check')}<span>${p}</span></li>`).join('')}</ul>
+      <a class="in-primary" href="/tarifs/">Voir le Pass Cours</a>
+      <p class="co-pass-free">Le premier chapitre de chaque année est gratuit, en maths et en physique.</p>
+    </div>`;
+  }
+  window.PrepagoUpgrade = {html, coursePass};
 })();

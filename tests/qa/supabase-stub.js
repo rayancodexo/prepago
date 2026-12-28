@@ -13,7 +13,7 @@
     full_name: cfg.name === undefined ? 'Yasmine El Idrissi' : cfg.name, filiere: cfg.filiere === null ? null : (cfg.filiere || 'MP'),
     trial_started_at: null, trial_ends_at: null,
     subscription_status: cfg.mode === 'cancelled' ? 'cancelled' : inactive ? 'inactive' : 'promo',
-    subscription_ends_at: inactive ? null : days(21), subscription_plan: cfg.plan || 'standard',
+    subscription_ends_at: inactive ? null : days(21), subscription_plan: cfg.plan || 'standard', course_pass_ends_at: cfg.passEnds || null,
   };
   let workspace = cfg.state ? { data: cfg.state, updated_at: stamp() } : null;
   let settings = { config: { work: 25, break: 5, dailyHours: 4, cycles: 1, streakMinutes: 30, sound: true, subjectId: '', chapterId: '', goal: '', notes: '' } };
@@ -184,7 +184,8 @@
       const day=args.date_to, p={lo:args.date_from||day,hi:day,total:5,registrations:2,activated:1,existing:1,sessions:3,dau:2,wau:2,mau:2,minutes:45,exams:0,chapters:1,today:2,week:2};
       return {periods:[p,{...p,sessions:1}],days:[{...p,day}],health:{papers:0,solutions:2},diagnostics:{errors:0,sync:0},tracks:{MP:5},schools:{'<img src=x>':5},features:null};
     },
-    admin_dashboard: () => ({ accounts: [], activity: [] }),
+    admin_dashboard: () => ({ accounts: cfg.accounts || [], activity: [] }),
+    admin_set_course_pass: args => { cfg.accounts.find(a => a.id === args.target_user).course_pass_ends_at = args.new_end; return { course_pass_ends_at: args.new_end }; },
   };
   const client = {
     auth: {

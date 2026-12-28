@@ -106,7 +106,7 @@
   function courseLink(subject, chapter) {
     const courses = window.PrepagoCourse;
     if (!courses?.has(chapter)) return '';
-    return `<span class="in-course"><button type="button" data-course-open="${esc(chapter.id)}" data-subject-id="${esc(subject.id)}" aria-label="Ouvrir le cours : ${esc(chapter.name)}">${icon('book', 16)}Ouvrir le cours</button><small>avec ${courses.extra(chapter)}</small></span>`;
+    return `<span class="in-course"><button type="button" data-course-open="${esc(chapter.id)}" data-subject-id="${esc(subject.id)}" aria-label="Ouvrir le cours : ${esc(chapter.name)}">${icon('book', 16)}Ouvrir le cours</button><small>${courses.locked(chapter) ? 'inclus dans le Pass Cours' : `avec ${courses.extra(chapter)}`}</small></span>`;
   }
 
   function chapterRow(subject, chapter) {

@@ -157,6 +157,18 @@ async function loadPrepa(id, target) {
   } catch (_) { /* optional field */ }
 }
 
+// The course pass, read only once courses are sold (plans-config.js).
+async function loadCoursePass(id, target) {
+  if (!window.PrepagoPlans?.coursePassOpen()) return;
+  try {
+    const {data, error} = await supabase.from('profiles').select('course_pass_ends_at').eq('id', id).maybeSingle();
+    if (error || !data || currentUser?.id !== id) return;
+    const before = window.PrepagoPlans.hasCoursePass(target);
+    target.course_pass_ends_at = data.course_pass_ends_at || null;
+    if (before !== window.PrepagoPlans.hasCoursePass(target)) window.dispatchEvent(new Event('prepago:course-pass'));
+  } catch (_) { /* the courses stay as they were */ }
+}
+
 function setMode(nextMode) {
   mode = nextMode;
   const signingUp = mode === 'signup';
@@ -359,6 +371,7 @@ async function refreshCloudState(manual=false) {
     const previousTrack=currentProfile.filiere,previousName=currentProfile.full_name,previousPlan=currentProfile.subscription_plan;
     Object.assign(currentProfile,profileResult.data);
     if(!profileHasAccess(currentProfile)&&!(await reopenFreeAccess(userId,currentProfile))){accessAllowed=false;appState.onSave(null);showAccess();return false;}
+    void loadCoursePass(userId,currentProfile);
     if(previousPlan!==currentProfile.subscription_plan)void window.PrepagoAILive?.connect(supabase,userId);
     if (data?.data && (data.updated_at!==syncRevision || previousTrack!==currentProfile.filiere || previousName!==currentProfile.full_name)) {
       syncRevision=data.updated_at;
@@ -433,6 +446,7 @@ async function loadUserData(session) {
   if (roleResult.error) throw roleResult.error;
   if (generation !== sessionGeneration || currentUser?.id !== userId) return;
   window.PrepagoPromos?.connect(supabase, userId, roleResult.data?.role === 'admin');
+  void loadCoursePass(userId, profile);
   window.PrepagoAccount = { profile, email: currentUser.email, isAdmin:roleResult.data?.role === 'admin', statusLabel, friendlyError,
     async changePassword(values) {
       if (values.password.length < 8) throw {code:'weak_password'};

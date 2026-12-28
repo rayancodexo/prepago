@@ -108,6 +108,7 @@
 
   let view = null; // the open course: { subjectId, chapterId, part, root, ready }
   const courseOf = chapter => COURSES[chapter?.curriculumId] || null;
+  const locked = chapter => Boolean(courseOf(chapter)) && !window.PrepagoPlans.canOpenCourse(chapter.curriculumId, window.PrepagoAccount);
   const $ = selector => view?.root?.querySelector(selector);
   const $$ = selector => [...(view?.root?.querySelectorAll(selector) || [])];
   function find(subjectId, chapterId) {
@@ -1747,6 +1748,9 @@ calcDiffHessienne(lab) {
 
   async function load() {
     const opened = view, body = $('.co-body'), { chapter } = find(view.subjectId, view.chapterId);
+    view.locked = locked(chapter);
+    $('.co-steps').hidden = view.locked;
+    if (view.locked) { body.innerHTML = window.PrepagoUpgrade.coursePass(); return; }
     body.innerHTML = '<p class="in-muted" role="status">Chargement du cours…</p>';
     try {
       const [html] = await Promise.all([file(courseOf(chapter).file), math()]);
@@ -1877,6 +1881,12 @@ calcDiffHessienne(lab) {
     if (reopen && !view) open(reopen.subjectId, reopen.chapterId, { part: reopen.part, push: false });
   }));
 
+  /* The pass is read just after the workspace opens, or arrives while the student is here. */
+  window.addEventListener('prepago:course-pass', () => {
+    if (view?.root?.isConnected) { if (view.locked) void load(); }
+    else if (currentPage === 'subjects') render();
+  });
+
   document.addEventListener('click', event => {
     const at = selector => event.target.closest(selector);
     const entry = at('[data-course-open]');
@@ -1901,5 +1911,5 @@ calcDiffHessienne(lab) {
     $('[data-course-hide]').textContent = formulas.some(hidden) ? 'Tout montrer' : 'Tout cacher';
   });
 
-  window.PrepagoCourse = Object.freeze({ has: chapter => Boolean(courseOf(chapter)), extra: chapter => courseOf(chapter)?.extra || '', open, show });
+  window.PrepagoCourse = Object.freeze({ has: chapter => Boolean(courseOf(chapter)), extra: chapter => courseOf(chapter)?.extra || '', locked, open, show });
 })();

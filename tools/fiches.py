@@ -1,5 +1,5 @@
 """Makes the printable one-page fiche of every chapter: dist/cours/fiches/Prepago-fiche-<chapter>.pdf
-It reads the chapters in dist/cours/physique, so run it again after a correction. A new chapter needs a line in FIG.
+It reads the chapters in dist/cours, so run it again after a correction. A new chapter needs a line in FIG.
 Needs: pip install qrcode beautifulsoup4 pypdf playwright, and Google Chrome.
 Run: python3 tools/fiches.py"""
 import re,os,qrcode
@@ -9,9 +9,10 @@ from playwright.sync_api import sync_playwright
 D=str(Path(__file__).resolve().parent.parent/'dist')
 OUT=D+'/cours/fiches'
 cat=open(D+'/cpge-catalog.js').read()
-names=dict(re.findall(r'"key":"(psi:s\w+:physics:\w+)","name":"([^"]+)"',cat))
-co=re.findall(r"'(psi:\w+:physics:\w+)': \{ file: '/cours/physique/([\w-]+)\.html",open(D+'/course.js').read())
-FIG={'regime-transitoire':[1,3],'mouvement-point':[0,1],'lois-newton':[1,0],'energie-mecanique':[2],'particules-chargees':[0],'oscillateur-mecanique':[0],'moment-cinetique':[3,2],'forces-centrales':[0,3],'referentiel-non-galileen':[0],'systeme-points':[0],'mecanique-solide':[0,2],'descriptions-systeme-equilibre':[3,4],'statique-fluides':[0,3],'premier-principe':[0,3],'deuxieme-principe':[2],'changement-phase':[1,4],'machines-thermiques':[(0,1),5],'fluides-ecoulement':[0],'cinematique-fluides':[0,3],'dynamique-fluides':[0,3],'bilans-fluides':[1,4],'stabilite-systeme-lineaire':[(7,),4],'oscillateurs':[1,5],'electronique-numerique':[0,1],'modulation-amplitude':[6,10],'conduction-thermique':[3,4],'diffusion-particules':[0,3],'transport-charge':[1,6],'condensateur':[1,2],'equations-maxwell':[2,4],'forces-laplace':[1,3],'induction':[2,6],'milieux-ferromagnetiques':[2,4],'conversion-statique':[0,2],'conversion-electromecanique':[1,7],'conversion-electronique':[1,6],'propagation-non-dispersive':[2,6],'ondes-sonores':[1,6],'ondes-em-vide':[0,2],'propagation-dispersive':[1,3],'interferences':[2,4],'reseau-plan':[0,6],'mesures-incertitudes':[6,8],'lois-generales-arqs':[1,5],'circuits-lineaires':[4,13],'sinusoidal-force':[2,5],'filtrage-lineaire':[4,11],'amplificateur-lineaire-integre':[12,13],'optique-geometrique':[2,4],'images-gauss':[4,7],'dispositifs-optiques':[4,7],'physique-quantique':[4,5],'champ-electrostatique':[5,6],'dipole-electrostatique':[1,4],'champ-magnetostatique':[1,3],'dipole-magnetique':[4,5]}
+folder=lambda key:'maths' if ':math:' in key else 'physique'
+names=dict(re.findall(r'"key":"(psi:s\w+:(?:physics|math):\w+)","name":"([^"]+)"',cat))
+co=re.findall(r"'(psi:\w+:(?:physics|math):\w+)': \{ file: '/cours/(?:physique|maths)/([\w-]+)\.html",open(D+'/course.js').read())
+FIG={'regime-transitoire':[1,3],'mouvement-point':[0,1],'lois-newton':[1,0],'energie-mecanique':[2],'particules-chargees':[0],'oscillateur-mecanique':[0],'moment-cinetique':[3,2],'forces-centrales':[0,3],'referentiel-non-galileen':[0],'systeme-points':[0],'mecanique-solide':[0,2],'descriptions-systeme-equilibre':[3,4],'statique-fluides':[0,3],'premier-principe':[0,3],'deuxieme-principe':[2],'changement-phase':[1,4],'machines-thermiques':[(0,1),5],'fluides-ecoulement':[0],'cinematique-fluides':[0,3],'dynamique-fluides':[0,3],'bilans-fluides':[1,4],'stabilite-systeme-lineaire':[(7,),4],'oscillateurs':[1,5],'electronique-numerique':[0,1],'modulation-amplitude':[6,10],'conduction-thermique':[3,4],'diffusion-particules':[0,3],'transport-charge':[1,6],'condensateur':[1,2],'equations-maxwell':[2,4],'forces-laplace':[1,3],'induction':[2,6],'milieux-ferromagnetiques':[2,4],'conversion-statique':[0,2],'conversion-electromecanique':[1,7],'conversion-electronique':[1,6],'propagation-non-dispersive':[2,6],'ondes-sonores':[1,6],'ondes-em-vide':[0,2],'propagation-dispersive':[1,3],'interferences':[2,4],'reseau-plan':[0,6],'mesures-incertitudes':[6,8],'lois-generales-arqs':[1,5],'circuits-lineaires':[4,13],'sinusoidal-force':[2,5],'filtrage-lineaire':[4,11],'amplificateur-lineaire-integre':[12,13],'optique-geometrique':[2,4],'images-gauss':[4,7],'dispositifs-optiques':[4,7],'physique-quantique':[4,5],'champ-electrostatique':[5,6],'dipole-electrostatique':[1,4],'champ-magnetostatique':[1,3],'dipole-magnetique':[4,5],'ensembles-logique':[1,4],'complexes':[2,6],'calcul-algebrique':[3,4],'entiers-rationnels':[1,6],'nombres-reels':[1,3],'suites-numeriques':[3,4],'limites-continuite':[7,8],'derivation':[4,6],'fonctions-usuelles':[3,6],'primitives-equations-differentielles':[4,5],'calcul-matriciel':[0,7],'polynomes-fractions':[5,8],'developpements-limites':[3,4],'espaces-vectoriels':[0,5],'matrices-determinants':[1,2],'espaces-prehilbertiens':[1,3],'integration-segment':[1,6],'series-numeriques':[1,4],'fonctions-deux-variables':[1,4],'denombrement':[1,2],'probabilites-univers-fini':[2,3],'complements-algebre-lineaire':[1,7],'reduction':[0,6],'espaces-normes':[0],'integration-intervalle':[1,3],'fonctions-vectorielles':[1],'suites-series-fonctions':[3,1],'series-entieres':[0,5],'endomorphismes-euclidiens':[2,3],'integrales-parametre':[0,1],'probabilites':[2,3],'equations-differentielles-lineaires':[0,2],'calcul-differentiel':[0]}
 CAP={'machines-thermiques':['Moteur','Frigo ou pompe à chaleur'],'stabilite-systeme-lineaire':['Montage inverseur']}
 TH={}
 for f in 'regime-transitoire stabilite-systeme-lineaire oscillateurs electronique-numerique modulation-amplitude'.split(): TH[f]='Électronique'
@@ -26,7 +27,11 @@ for f in 'lois-generales-arqs circuits-lineaires sinusoidal-force filtrage-linea
 for f in 'optique-geometrique images-gauss dispositifs-optiques'.split(): TH[f]='Optique'
 for f in 'physique-quantique'.split(): TH[f]='Physique quantique'
 for f in 'champ-electrostatique dipole-electrostatique champ-magnetostatique dipole-magnetique'.split(): TH[f]='Électromagnétisme'
-SHORT={'lois-newton':'Lois de Newton','mouvement-point':"Mouvement d’un point",'energie-mecanique':'Puissance, travail et énergie mécanique','oscillateur-mecanique':'Oscillateur mécanique','moment-cinetique':'Moment cinétique','forces-centrales':'Forces centrales','referentiel-non-galileen':'Référentiel non galiléen','systeme-points':'Système de points','descriptions-systeme-equilibre':'Descriptions microscopique et macroscopique','statique-fluides':'Statique des fluides','premier-principe':'Premier principe','deuxieme-principe':'Deuxième principe','changement-phase':'Changement de phase','machines-thermiques':'Machines thermiques','particules-chargees':'Particules chargées','fluides-ecoulement':'Fluides en écoulement','bilans-fluides':'Bilans sur les fluides','stabilite-systeme-lineaire':'Stabilité et réponse d’un système linéaire','modulation-amplitude':'Modulation et démodulation d’amplitude','conversion-statique':'Conversion statique : le transformateur','propagation-non-dispersive':'Propagation non dispersive','ondes-sonores':'Ondes sonores','ondes-em-vide':'Ondes EM dans le vide','propagation-dispersive':'Propagation dispersive','interferences':'Interférences à deux ondes','lois-generales-arqs':'Lois générales dans l’ARQS','circuits-lineaires':'Éléments de circuits linéaires','images-gauss':'Images et conditions de Gauss','dispositifs-optiques':'Dispositifs optiques','physique-quantique':'Physique quantique'}
+for f in 'ensembles-logique complexes calcul-algebrique entiers-rationnels calcul-matriciel polynomes-fractions espaces-vectoriels matrices-determinants complements-algebre-lineaire reduction'.split(): TH[f]='Algèbre'
+for f in 'nombres-reels suites-numeriques limites-continuite derivation fonctions-usuelles primitives-equations-differentielles developpements-limites integration-segment series-numeriques fonctions-deux-variables espaces-normes integration-intervalle fonctions-vectorielles suites-series-fonctions series-entieres integrales-parametre equations-differentielles-lineaires calcul-differentiel'.split(): TH[f]='Analyse'
+for f in 'espaces-prehilbertiens endomorphismes-euclidiens'.split(): TH[f]='Géométrie'
+for f in 'denombrement probabilites-univers-fini probabilites'.split(): TH[f]='Probabilités'
+SHORT={'lois-newton':'Lois de Newton','mouvement-point':"Mouvement d’un point",'energie-mecanique':'Puissance, travail et énergie mécanique','oscillateur-mecanique':'Oscillateur mécanique','moment-cinetique':'Moment cinétique','forces-centrales':'Forces centrales','referentiel-non-galileen':'Référentiel non galiléen','systeme-points':'Système de points','descriptions-systeme-equilibre':'Descriptions microscopique et macroscopique','statique-fluides':'Statique des fluides','premier-principe':'Premier principe','deuxieme-principe':'Deuxième principe','changement-phase':'Changement de phase','machines-thermiques':'Machines thermiques','particules-chargees':'Particules chargées','fluides-ecoulement':'Fluides en écoulement','bilans-fluides':'Bilans sur les fluides','stabilite-systeme-lineaire':'Stabilité et réponse d’un système linéaire','modulation-amplitude':'Modulation et démodulation d’amplitude','conversion-statique':'Conversion statique : le transformateur','propagation-non-dispersive':'Propagation non dispersive','ondes-sonores':'Ondes sonores','ondes-em-vide':'Ondes EM dans le vide','propagation-dispersive':'Propagation dispersive','interferences':'Interférences à deux ondes','lois-generales-arqs':'Lois générales dans l’ARQS','circuits-lineaires':'Éléments de circuits linéaires','images-gauss':'Images et conditions de Gauss','dispositifs-optiques':'Dispositifs optiques','physique-quantique':'Physique quantique','ensembles-logique':'Ensembles et logique','complexes':'Nombres complexes','calcul-algebrique':'Calcul algébrique','entiers-rationnels':'Entiers et rationnels','limites-continuite':'Limites et continuité','derivation':'Dérivation','fonctions-usuelles':'Fonctions usuelles et convexes','primitives-equations-differentielles':'Primitives et équations différentielles','calcul-matriciel':'Calcul matriciel et systèmes','polynomes-fractions':'Polynômes et fractions','developpements-limites':'Développements limités','espaces-vectoriels':'Espaces vectoriels','integration-segment':'Intégration sur un segment','probabilites-univers-fini':'Probabilités, univers fini','complements-algebre-lineaire':'Compléments d’algèbre linéaire','reduction':'Réduction','espaces-normes':'Espaces normés','integration-intervalle':'Intégration sur un intervalle','fonctions-vectorielles':'Fonctions vectorielles et arcs','suites-series-fonctions':'Suites et séries de fonctions','endomorphismes-euclidiens':'Endomorphismes d’un espace euclidien','integrales-parametre':'Intégrales à paramètre','equations-differentielles-lineaires':'Équations différentielles'}
 q=qrcode.QRCode(border=0,error_correction=qrcode.constants.ERROR_CORRECT_M);q.add_data('https://prepago.site');q.make()
 m=q.get_matrix();QR=f'<svg class=qr viewBox="0 0 {len(m)} {len(m)}" shape-rendering=crispEdges><path d="'+''.join(f'M{x} {y}h1v1h-1z' for y,r in enumerate(m) for x,c in enumerate(r) if c)+'"/></svg>'
 CSS=open(D+'/course.css').read()
@@ -34,10 +39,11 @@ fonts=''.join(f"@font-face{{font-family:Manrope;font-weight:{w};src:url(fonts/ma
 STYLE=fonts+'''
 @page{size:A4;margin:0}*{box-sizing:border-box}html,body{margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 :root{--tone:#6B3FBB;--tone-bg:#F3EBFF;--ag-text:#121E35;--ag-font:Manrope,Arial;--fs:10.5pt}
+.maths{--tone:#2451C6;--tone-bg:#E9EEFF}
 .pg{width:210mm;height:297mm;padding:10mm 11mm 9mm;display:flex;flex-direction:column;font:500 var(--fs)/1.38 Manrope,Arial;color:#121E35;background:#fff;overflow:hidden}
 .top{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:10pt}
 .br{display:flex;align-items:center;gap:2mm;font-weight:800;font-size:14pt;letter-spacing:-.02em}.br img{height:8mm}
-.top>span{color:#6B3FBB}
+.top>span{color:var(--tone)}
 h1{font:800 23pt/1.12 Manrope;letter-spacing:-.025em;margin:3.5mm 0 4mm;padding-bottom:3.5mm;border-bottom:.6mm solid #121E35;text-wrap:balance}
 .bd{flex:1;min-height:0;display:grid;grid-template-columns:113mm 1fr;gap:6.5mm}
 .l,.r{min-height:0;min-width:0;display:flex;flex-direction:column}
@@ -45,8 +51,8 @@ h1{font:800 23pt/1.12 Manrope;letter-spacing:-.025em;margin:3.5mm 0 4mm;padding-
 .row:first-child{border-top:0}.row>div:first-child>b{display:block;font-weight:700;line-height:1.25}.row small{display:block;font-size:.85em;color:#46536A;line-height:1.3}
 .f{white-space:normal}.f .katex{font-size:1.1em}
 .r{justify-content:space-between;gap:3mm}
-.r h2{font:800 1.14em/1.2 Manrope;margin:0 0 1.4mm;color:#6B3FBB}
-.r ol,.r ul{margin:0;padding-left:1.35em}.r li{margin:0 0 .9mm}.r li::marker{font-weight:800;color:#6B3FBB}
+.r h2{font:800 1.14em/1.2 Manrope;margin:0 0 1.4mm;color:var(--tone)}
+.r ol,.r ul{margin:0;padding-left:1.35em}.r li{margin:0 0 .9mm}.r li::marker{font-weight:800;color:var(--tone)}
 .tr{border:.45mm solid #9A4F06;border-radius:2.5mm;padding:2.6mm 3mm 1.8mm}.tr h2{color:#9A4F06}.tr li::marker{color:#9A4F06}
 .r .katex{font-size:1.04em}
 .ft{display:flex;align-items:center;gap:4mm;margin-top:4mm;padding-top:3mm;border-top:.6mm solid #121E35;font-size:10pt;line-height:1.35}.qr{width:15mm;height:15mm;flex:none}.ft b{font-weight:800;font-size:12pt}.ft div{flex:1}
@@ -66,7 +72,7 @@ TRAPS={'oscillateurs':['Oscillation : une égalité. Démarrage : une inégalit�
 def inner(e): return e.decode_contents().strip()
 pages=[];meta=[]
 for n,(k,f) in enumerate(co,1):
-    s=BeautifulSoup(open(f'{D}/cours/physique/{f}.html').read(),'html.parser')
+    s=BeautifulSoup(open(f'{D}/cours/{folder(k)}/{f}.html').read(),'html.parser')
     c=s.select_one('[data-course-panel=course]');su=s.select_one('[data-course-panel=summary]')
     rows=''
     for r in su.select('.co-rows>div'):
@@ -90,9 +96,9 @@ for n,(k,f) in enumerate(co,1):
     for x in FIG[f]:
         if isinstance(x,tuple): g+='<div class=pair>'+''.join(f'<figure>{sv[i]}{cap[j]}</figure>' for j,i in enumerate(x))+'</div>'
         else: g+=str(sv[x])
-    lv=' · '.join(y for y,q in(('PCSI','sup'),('PSI','spe')) if (f'psi:{q}:physics:'+k.split(':')[-1],f) in co)
+    lv=' · '.join(y for y,q in(('PCSI','sup'),('PSI','spe')) if (f"psi:{q}:{k.split(':')[2]}:{k.split(':')[-1]}",f) in co)
     title=SHORT.get(f,names[k]);meta.append((n,f,lv,title))
-    pages.append(f'''<div class=pg data-f="{f}"><div class=top><div class=br><img src="branding/prepago-mark.png">Prepago</div><span>Fiche de physique · {lv} · {TH.get(f,'Mécanique')}</span></div><h1>{title}</h1>
+    pages.append(f'''<div class="pg {folder(k)}" data-f="{f}"><div class=top><div class=br><img src="branding/prepago-mark.png">Prepago</div><span>Fiche de {folder(k)} · {lv} · {TH.get(f,'Mécanique')}</span></div><h1>{title}</h1>
 <div class=bd><div class=l>{rows}</div><div class=r><div class="co figs"><div class="co-body figs">{g}</div></div><div><h2>La méthode</h2>{M}{CK}</div><div class=tr><h2>Les 3 pièges</h2><ul>{''.join(f'<li>{x}</li>' for x in L)}</ul></div><div class=nt><h2>Mes notes</h2></div></div></div>
 <div class=ft>{QR}<div><b>prepago.site</b><br>Le cours complet et 8 exos corrigés sur ce chapitre. Gratuit.</div></div></div>''')
 open(D+'/_p.html','w').write(f'<!doctype html><html lang=fr><meta charset=utf8><link rel=stylesheet href="vendor/katex-0.16.47/katex.min.css"><style>{CSS}</style><style>{STYLE}</style><script src="vendor/katex-0.16.47/katex.min.js"></script><script src="vendor/katex-0.16.47/auto-render.min.js"></script><body><div id=page>{"".join(pages)}</div>')

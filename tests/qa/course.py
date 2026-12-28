@@ -31,15 +31,15 @@ def click(page, selector, wait=350):
     page.wait_for_timeout(wait)
 
 
-def physics(site, viewport='wide', **config):
+def matiere(site, viewport='wide', name='Physique', **config):
     page, problems = site.workspace(viewport, **{'filiere': 'PSI', **config})
     goto_page(page, 'subjects')
-    click(page, '.in-subject-open[aria-label="Ouvrir Physique"]')
+    click(page, f'.in-subject-open[aria-label="Ouvrir {name}"]')
     return page, problems
 
 
 def course(site, viewport='wide', key=CHAPTER.removeprefix('c-curr-'), **config):
-    page, problems = physics(site, viewport, **config)
+    page, problems = matiere(site, viewport, 'Mathématiques' if ':math:' in key else 'Physique', **config)
     if ':spe:' in key:
         click(page, '.in-year[data-learning-level=spe]')
     click(page, f'.in-chapter[data-chapter-card="c-curr-{key}"] [data-course-open]', 1200)
@@ -87,8 +87,8 @@ with Site() as site:
         check(f'{path}: each exercise has a hint and a correction', exercises and body.count('<summary>Indice') == body.count('<summary>Correction') == exercises, exercises)
 
     # ---- From the chapter list ---------------------------------------------------------------
-    page, problems = physics(site)
-    sup = [key for key, _ in courses if ':sup:' in key]
+    page, problems = matiere(site)
+    sup = [key for key, _ in courses if ':sup:physics:' in key]
     check('only chapters with a course show the button', len(sup) == 31 and count(page, '[data-course-open]') == 31 and count(page, ROW + ' [data-course-open]') == 1, count(page, '[data-course-open]'))
     height = page.evaluate("s => document.querySelector(s).getBoundingClientRect().height", ROW)
     check('the row stays short', height <= 96, height)
@@ -175,7 +175,7 @@ with Site() as site:
     page.context.close()
 
     # ---- The printable fiche ----------------------------------------------------------------------
-    listed = set(re.findall(r"file: '/cours/physique/([\w-]+)\.html", (ROOT / 'course.js').read_text()))
+    listed = set(re.findall(r"file: '/cours/(?:physique|maths)/([\w-]+)\.html", (ROOT / 'course.js').read_text()))
     made = {f.name[len('Prepago-fiche-'):-4] for f in (ROOT / 'cours/fiches').glob('*.pdf')}
     check('every chapter has its printable fiche', listed == made, listed ^ made)
     for viewport in ('wide', 'phone'):
@@ -200,7 +200,7 @@ with Site() as site:
     page.context.close()
 
     # ---- No connection ------------------------------------------------------------------------------
-    page, problems = physics(site)
+    page, problems = matiere(site)
     page.route('**/cours/physique/**', lambda route: route.abort())
     click(page, ROW + ' [data-course-open]', 700)
     check('without a connection, the page says so', 'ne s’est pas chargé' in (text(page, '.co-body') or ''), text(page, '.co-body'))
@@ -210,15 +210,25 @@ with Site() as site:
     page.context.close()
 
     # ---- Other filières -------------------------------------------------------------------------------
-    page, problems = physics(site, filiere='MP')
+    page, problems = matiere(site, filiere='MP')
     check('MP does not get the PCSI course', count(page, '.in-chapter') > 5 and count(page, '[data-course-open]') == 0)
     page.context.close()
 
     # ---- The other chapters, with their moving figures: electronics in Spé, mechanics and thermodynamics in both years ----
-    page, problems = physics(site)
+    page, problems = matiere(site)
     click(page, '.in-year[data-learning-level=spe]')
-    spe = [key for key, _ in courses if ':spe:' in key]
+    spe = [key for key, _ in courses if ':spe:physics:' in key]
     check('the second-year list opens its 26 courses', len(spe) == 26 and count(page, '[data-course-open]') == 26, count(page, '[data-course-open]'))
+    page.context.close()
+    # Maths: 21 chapters in the first year, 12 in the second, in the blue of the subject.
+    page, problems = matiere(site, name='Mathématiques')
+    check('maths: the first-year list opens its 21 courses', count(page, '[data-course-open]') == count(page, '.in-chapter') == 21, count(page, '[data-course-open]'))
+    click(page, '.in-year[data-learning-level=spe]')
+    check('maths: the second-year list opens its 12 courses', count(page, '[data-course-open]') == count(page, '.in-chapter') == 12, count(page, '[data-course-open]'))
+    page.context.close()
+    page, problems = course(site, key='psi:sup:math:3325418bfb')
+    colours = page.evaluate("['.co-key', '.co-step[aria-pressed=true]'].map((s, i) => getComputedStyle(document.querySelector(s))[i ? 'color' : 'backgroundColor'])")
+    check('a maths course is blue, a physics course violet', colours == ['rgb(233, 238, 255)', 'rgb(36, 81, 198)'], colours)
     page.context.close()
     # chapter, figure, then (position of the slider, what the figure says)
     MOVES = [
@@ -278,6 +288,39 @@ with Site() as site:
         ('sup:physics:947ae6a8b4', 'dipElecPoint', [(0, 'θ = 0° · V = 1,00 V₀, E = 2,00 E₀'), (60, 'θ = 60° · V = 0,50 V₀, E = 1,32 E₀'), (90, 'θ = 90° · V = 0,00 V₀, E = 1,00 E₀'), (180, 'θ = 180° · V = −1,00 V₀, E = 2,00 E₀')]),
         ('sup:physics:11ccc4e6d4', 'magnetoFil', [(4, 'r = 0,4 a · courant enlacé : 16 % de I · B = 40 % du maximum'), (10, 'r = 1,0 a · courant enlacé : 100 % de I · B = 100 % du maximum'), (16, 'r = 1,6 a · courant enlacé : 100 % de I · B = 63 % du maximum'), (24, 'r = 2,4 a · courant enlacé : 100 % de I · B = 42 % du maximum')]),
         ('sup:physics:20af70ecdf', 'dipMagChamp', [(0, 'θ = 0° · B = 2,00 B₀, dans le sens du moment'), (45, 'θ = 45° · B = 1,58 B₀'), (90, 'θ = 90° · B = 1,00 B₀, opposé au moment'), (180, 'θ = 180° · B = 2,00 B₀, dans le sens du moment')]),
+        ('sup:math:b901bdf472', 'ensLogAntecedents', [(-2, 'm = −1 · aucun antécédent'), (0, 'm = 0 · un seul antécédent'), (4, 'm = 2 · deux antécédents'), (8, 'm = 4 · deux antécédents')]),
+        ('sup:math:3325418bfb', 'complexesRoots', [(2, 'n = 2 · un écart de 180° entre deux solutions'), (3, 'n = 3 · un écart de 120° entre deux solutions'), (7, 'n = 7 · un écart de 51,4° entre deux solutions'), (12, 'n = 12 · un écart de 30° entre deux solutions')]),
+        ('sup:math:d5b2314475', 'calcAlgTelescope', [(1, 'n = 1 · somme = 1/2'), (4, 'n = 4 · somme = 4/5'), (9, 'n = 9 · somme = 9/10'), (12, 'n = 12 · somme = 12/13')]),
+        ('sup:math:bba813b31f', 'entEuclide', [(14, '42 ∧ 14 = 14 · 1 division'), (25, '42 ∧ 25 = 1 · 4 divisions'), (26, '42 ∧ 26 = 2 · 6 divisions'), (30, '42 ∧ 30 = 6 · 3 divisions')]),
+        ('sup:math:d258fb4670', 'reelsSup', [(1, 'ε = 0,5 · 2/3 dépasse 0,5'), (4, 'ε = 0,2 · 5/6 dépasse 0,8'), (6, 'ε = 0,1 · 10/11 dépasse 0,9'), (8, 'ε = 0,05 · 20/21 dépasse 0,95')]),
+        ('sup:math:ba54e0d7a5', 'suitesBande', [(0, 'ε = 2,2 · à partir de N = 1'), (3, 'ε = 0,5 · à partir de N = 4'), (5, 'ε = 0,25 · à partir de N = 8'), (8, 'ε = 0,1 · à partir de N = 20')]),
+        ('sup:math:2a09b8ea11', 'limcontEpsilon', [(10, 'ε = 1 · f : η = 0,41 · g : η = 0,6'), (5, 'ε = 0,5 · f : η = 0,22 · g : η = 0,1'), (4, 'ε = 0,4 · f : η = 0,18 · g : aucun η'), (1, 'ε = 0,1 · f : η = 0,04 · g : aucun η')]),
+        ('sup:math:72a428984b', 'deriveeSecante', [(0, 'h = −2 · pente 0'), (6, 'h = −0,01 · pente 0,995'), (10, 'h = 0,5 · pente 1,25'), (13, 'h = 2 · pente 2')]),
+        ('sup:math:2059552ec0', 'usuellesPentes', [(-12, 'abscisse −3 · pente 0,32 · moins que la tangente'), (0, 'abscisse 0 · pente 1,00 · la tangente en A'), (4, 'abscisse 1 · pente 1,72 · plus que la tangente'), (6, 'abscisse 1,5 · pente 2,32 · plus que la tangente')]),
+        ('sup:math:8c06149866', 'primEdoCauchy', [(-3, 'y(0) = −3 · λ = −2'), (-1, 'y(0) = −1 · λ = 0'), (1.5, 'y(0) = 1,5 · λ = 2,5'), (3, 'y(0) = 3 · λ = 4')]),
+        ('sup:math:323d427cd2', 'calcMatPivot', [(12, 'λ = 0 · le système de départ'), (6, 'λ = −3 · x a disparu, on lit y = 1'), (11, 'λ = −0,5 · y a disparu, on lit x = 2'), (16, 'λ = 2 · la droite tourne, le point reste')]),
+        ('sup:math:e6cca2cb94', 'polyRoots', [(-5, 'c = −2,5 · 1 racine réelle et 2 racines conjuguées'), (0, 'c = 0 · 3 racines réelles simples'), (4, 'c = 2 · 1 racine simple et 1 racine double'), (7, 'c = 3,5 · 1 racine réelle et 2 racines conjuguées')]),
+        ('sup:math:911d267d91', 'dlTaylor', [(0, 'n = 0 · erreur en 0,5 : 0,41'), (1, 'n = 1 · erreur en 0,5 : 0,095'), (3, 'n = 3 · erreur en 0,5 : 0,011'), (8, 'n = 8 · erreur en 0,5 : 0,00015')]),
+        ('sup:math:da54ee715b', 'evRang', [(0, 'k = −1 · dim Ker u = 0, rg u = 2'), (3, 'k = 0,5 · dim Ker u = 0, rg u = 2'), (4, 'k = 1 · dim Ker u = 1, rg u = 1'), (6, 'k = 2 · dim Ker u = 0, rg u = 2')]),
+        ('sup:math:eb62e6d3da', 'matDetArea', [(0, 'y = −2 · det = −5, sens indirect'), (5, 'y = 0,5 · det = 0, parallélogramme plat'), (6, 'y = 1 · det = 1, sens direct'), (8, 'y = 2 · det = 3, sens direct')]),
+        ('sup:math:83aeff3212', 'prehilbertProjection', [(0, 't = 0 · distance ≈ 7,07'), (3, 't = 3 · distance ≈ 5,39'), (8, 't = 8 · distance ≈ 5,83'), (5, 't = 5 · distance minimale 5')]),
+        ('sup:math:239597a35c', 'integEncadre', [(0, 'n = 1 · 0,000 ≤ aire ≤ 1,000'), (3, 'n = 4 · 0,218 ≤ aire ≤ 0,469'), (7, 'n = 10 · 0,285 ≤ aire ≤ 0,385'), (11, 'n = 50 · 0,323 ≤ aire ≤ 0,344')]),
+        ('sup:math:25a22df480', 'serieRiemann', [(0, 'α = 0,5 · diverge'), (3, 'α = 1 · diverge'), (4, 'α = 1,2 · converge, S ≈ 5,592'), (6, 'α = 2 · converge, S ≈ 1,645')]),
+        ('sup:math:ba40284025', 'deuxVarGradient', [(0, 'θ = 0° · pente 2'), (60, 'θ = 60° · pente 1'), (90, 'θ = 90° · pente 0'), (180, 'θ = 180° · pente −2')]),
+        ('sup:math:bf396cef23', 'denombCombinaisons', [(0, 'p = 0 · 1 liste ÷ 0! = 1 partie'), (2, 'p = 2 · 12 listes ÷ 2! = 6 parties'), (3, 'p = 3 · 24 listes ÷ 3! = 4 parties'), (4, 'p = 4 · 24 listes ÷ 4! = 1 partie')]),
+        ('sup:math:85d764ce3f', 'probaFiniBinomiale', [(2, 'p = 0,1 · espérance 1 · écart-type 0,95'), (6, 'p = 0,3 · espérance 3 · écart-type 1,45'), (10, 'p = 0,5 · espérance 5 · écart-type 1,58'), (20, 'p = 1 · espérance 10 · écart-type 0')]),
+        ('spe:math:8bfa7fbea6', 'compLinStable', [(45, '45° · D n’est pas stable'), (0, '0° · D est stable, le zéro apparaît'), (135, '135° · D est stable, le zéro apparaît'), (90, '90° · D n’est pas stable')]),
+        ('spe:math:43c7cc7ad9', 'reducParam', [(10, 't = 1 · diagonalisable sur ℝ'), (5, 't = 0 · non diagonalisable, même sur ℂ'), (2, 't = −0,64 · diagonalisable sur ℂ, pas sur ℝ'), (8, 't = 0,36 · diagonalisable sur ℝ')]),
+        ('spe:math:bc3b3d3236', 'normesPuissance', [(1, 'n = 1 · ‖f‖∞ = 1 · ‖f‖₁ = 0,5'), (4, 'n = 4 · ‖f‖∞ = 1 · ‖f‖₁ = 0,2'), (9, 'n = 9 · ‖f‖∞ = 1 · ‖f‖₁ = 0,1'), (24, 'n = 24 · ‖f‖∞ = 1 · ‖f‖₁ = 0,04')]),
+        ('spe:math:defce0f0b9', 'intervRiemann', [(1, 'α = 0,5 · converge en 0, diverge en +∞'), (3, 'α = 1 · diverge en 0 et en +∞'), (4, 'α = 1,2 · converge en +∞, diverge en 0'), (6, 'α = 2 · converge en +∞, diverge en 0')]),
+        ('spe:math:2ec599c791', 'vectVitesse', [(0, 't = 0 · vitesse 3'), (8, 't = 2π/3 · vitesse 1,73, point double'), (12, 't = π · vitesse 1'), (16, 't = 4π/3 · vitesse 1,73, point double')]),
+        ('spe:math:d47ace55b2', 'ssfBosses', [(0, 'n = 1 · max de gₙ : 0,25 · max de fₙ : 0,25'), (4, 'n = 6 · max de gₙ : 0,34 · max de fₙ : 0,057'), (6, 'n = 15 · max de gₙ : 0,36 · max de fₙ : 0,024'), (9, 'n = 60 · max de gₙ : 0,36 · max de fₙ : 0,006')]),
+        ('spe:math:8b5a5f505f', 'sentDisque', [(0, '1 terme · écart 0,390 en 0,8 et 0,6 en 1,2'), (1, '2 termes · écart 0,250 en 0,8 et 0,8 en 1,2'), (4, '5 termes · écart 0,065 en 0,8 et 2,5 en 1,2'), (12, '13 termes · écart 0,002 en 0,8 et 46,9 en 1,2')]),
+        ('spe:math:c28de6ce1e', 'euclidienSpectral', [(0, '0° · ⟨u(x), x⟩ = 2'), (30, '30° · ⟨u(x), x⟩ ≈ 2,87'), (45, '45° · vecteur propre : u(x) = 3x'), (135, '135° · vecteur propre : u(x) = x')]),
+        ('spe:math:db2bd44ee8', 'ipGamma', [(0, 'x = 0,25 · Γ(x) = 3,63 · dépasse φ'), (3, 'x = 1 · Γ(x) = 1,00 · sous φ'), (6, 'x = 2,5 · Γ(x) = 1,33 · sous φ'), (9, 'x = 4 · Γ(x) = 6,00 · dépasse φ')]),
+        ('spe:math:1078234936', 'probaLimites', [(0, 'n = 1 · écart-type de la moyenne : 1'), (2, 'n = 4 · écart-type de la moyenne : 0,5'), (5, 'n = 25 · écart-type de la moyenne : 0,2'), (7, 'n = 100 · écart-type de la moyenne : 0,1')]),
+        ('spe:math:acac03c765', 'eqDiffSpectre', [(-2, 'λ₂ = −2 · toutes les solutions tendent vers 0'), (-0.5, 'λ₂ = −0,5 · toutes les solutions tendent vers 0'), (0, 'λ₂ = 0 · toutes les solutions sont bornées'), (0.5, 'λ₂ = 0,5 · des solutions partent à l’infini')]),
+        ('spe:math:d3c55fefaf', 'calcDiffHessienne', [(-2, 'r = −2 · λ = −3 et −1 : maximum local strict'), (0, 'r = 0 · λ = −1 et 1 : point-col'), (1, 'r = 1 · λ = 0 et 2 : on ne conclut pas'), (2, 'r = 2 · λ = 1 et 3 : minimum local strict')]),
     ]
     for chapter_id, lab, expected in MOVES:
         page, problems = course(site, key=f'psi:{chapter_id}')

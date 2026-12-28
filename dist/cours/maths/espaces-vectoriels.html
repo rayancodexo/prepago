@@ -1,0 +1,448 @@
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<!-- Espaces vectoriels et applications linéaires. PCSI, programme officiel de mathématiques, partie 3.2.
+     Texte, formules en LaTeX entre \( \) ou \[ \], figures en SVG. Le reste est fait par /course.js. -->
+<div data-course-panel="course">
+<p data-course-lead>Des flèches, des polynômes, des suites, des fonctions : on les additionne et on les multiplie par un nombre. Ce chapitre les étudie tous en même temps. L’idée centrale est la <b>dimension</b> : combien de nombres faut-il pour décrire un objet ?</p>
+
+<section data-title="1. Espaces vectoriels">
+<div>
+<h2>1. Les espaces vectoriels</h2>
+<p>Dans tout le chapitre, \(\mathbb K\) désigne \(\mathbb R\) ou \(\mathbb C\). Un élément de \(\mathbb K\) s’appelle un <b>scalaire</b>.</p>
+<p>Un <b>\(\mathbb K\)-espace vectoriel</b> est un ensemble \(E\) avec deux opérations : une addition \({E\times E\to E}\) et une multiplication par un scalaire \({\mathbb K\times E\to E}\). Pour tous \({x,y,z\in E}\) et tous \({\lambda,\mu\in\mathbb K}\), elles vérifient :</p>
+<ul><li>\({x+y=y+x}\) et \({(x+y)+z=x+(y+z)}\) ;</li><li>il existe un vecteur nul \(0_E\) tel que \({x+0_E=x}\) ;</li><li>chaque \(x\) a un opposé \(-x\), avec \({x+(-x)=0_E}\) ;</li><li>\({1\,x=x}\) et \({\lambda(\mu x)=(\lambda\mu)x}\) ;</li><li>\({\lambda(x+y)=\lambda x+\lambda y}\) et \({(\lambda+\mu)x=\lambda x+\mu x}\).</li></ul>
+<p>Les éléments de \(E\) sont des <b>vecteurs</b>. En clair : on calcule comme avec les vecteurs du plan. En particulier :</p>
+<div class="co-key">\[\lambda x=0_E\iff \lambda=0\ \text{ou}\ x=0_E\]</div>
+<h3>Les espaces à connaître</h3>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th>Espace</th><th>Un vecteur est...</th></tr></thead><tbody>
+<tr><td>\(\mathbb K^n\)</td><td>une liste \((x_1,\dots,x_n)\)</td></tr>
+<tr><td>\(\mathbb K[X]\)</td><td>un polynôme</td></tr>
+<tr><td>\(\mathcal M_{n,p}(\mathbb K)\)</td><td>une matrice</td></tr>
+<tr><td>\(E^A\), avec \(A\) non vide et \(E\) un espace vectoriel</td><td>une fonction de \(A\) dans \(E\)</td></tr>
+<tr><td>\(\mathbb K^A\)</td><td>une fonction de \(A\) dans \(\mathbb K\)</td></tr>
+<tr><td>\(\mathbb K^{\mathbb N}\)</td><td>une suite</td></tr>
+</tbody></table></div>
+<p>Dans \(E^A\), on calcule point par point : \({(f+g)(a)=f(a)+g(a)}\) et \({(\lambda f)(a)=\lambda f(a)}\). Le vecteur nul est la fonction nulle.</p>
+<h3>Combinaison linéaire</h3>
+<p>Une <b>combinaison linéaire</b> de \({x_1,\dots,x_n}\) est un vecteur de la forme :</p>
+<div class="co-key">\[\lambda_1x_1+\cdots+\lambda_nx_n,\quad \lambda_i\in\mathbb K\]</div>
+<p>Exemple dans \(\mathbb R[X]\) : \({X^2+3X=(X^2+X)+2(X)}\) est combinaison linéaire de \({X^2+X}\) et de \(X\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>\(0\) peut désigner le nombre, la liste nulle, la fonction nulle ou la matrice nulle. Demande-toi toujours dans quel espace tu es.</div><div><b>Pour réussir</b>On ne vérifie presque jamais toutes ces règles. On montre plutôt que l’ensemble est un sous-espace d’un espace connu (partie 2).</div></aside>
+</section>
+
+<section data-title="2. Sous-espaces">
+<div>
+<h2>2. Les sous-espaces vectoriels</h2>
+<p>Une partie \(F\) de \(E\) est un <b>sous-espace vectoriel</b> de \(E\) si elle est non vide et stable par les deux opérations. C’est alors un espace vectoriel. En pratique, on vérifie :</p>
+<div class="co-key">\[0_E\in F\]\[\forall x,y\in F,\ \forall\lambda,\mu\in\mathbb K,\ \lambda x+\mu y\in F\]</div>
+<p>En clair : on peut faire des combinaisons linéaires sans jamais sortir de \(F\).</p>
+<p><b>Exemple.</b> Soit \({F=\{(x,y,z)\in\mathbb R^3 : x+y-z=0\}}\). D’abord \({(0,0,0)\in F}\). Soit \({v=(x,y,z)}\) et \({v'=(x',y',z')}\) dans \(F\), et \({\lambda,\mu\in\mathbb R}\). Pour \({\lambda v+\mu v'}\), le calcul donne :\[\lambda(x+y-z)+\mu(x'+y'-z')=0\]Donc \({\lambda v+\mu v'\in F}\) : \(F\) est un sous-espace de \(\mathbb R^3\).</p>
+<h3>Les exemples de base</h3>
+<ul><li>Le <b>sous-espace nul</b> \(\{0_E\}\), et \(E\) lui-même.</li><li>Une <b>droite vectorielle</b> de \(\mathbb R^2\) ou de \(\mathbb R^3\) : les \(\lambda a\), avec \({\lambda\in\mathbb R}\) et \({a\ne0}\) fixé.</li><li>Un <b>plan vectoriel</b> de \(\mathbb R^3\) : les \({\lambda a+\mu b}\), avec \(a\) et \(b\) non colinéaires.</li><li>\(\mathbb K_n[X]\), les polynômes de degré au plus \(n\) : un sous-espace de \(\mathbb K[X]\).</li></ul>
+<h3>Intersection</h3>
+<p>L’<b>intersection</b> d’une famille quelconque de sous-espaces de \(E\) est un sous-espace de \(E\).</p>
+<p>Conséquence : l’ensemble des solutions d’un <b>système linéaire homogène</b> à \(p\) inconnues est un sous-espace de \(\mathbb K^p\). Chaque équation donne un sous-espace, et on prend l’intersection.</p>
+<h3>Sous-espace engendré</h3>
+<p>Soit \((x_i)_{i\in I}\) une famille finie de vecteurs de \(E\). L’ensemble de ses combinaisons linéaires est un sous-espace, noté \(\operatorname{vect}(x_i)_{i\in I}\). C’est le plus petit qui contient les \(x_i\) :</p>
+<div class="co-key">\[\text{si }F\text{ est un sous-espace et }x_i\in F\text{ pour tout }i,\]\[\text{alors }\operatorname{vect}(x_i)_{i\in I}\subset F\]</div>
+<p>Par convention, \({\operatorname{vect}(\varnothing)=\{0_E\}}\).</p>
+<p><b>Exemple.</b> On reprend \({x+y-z=0}\), donc \({z=x+y}\) : \({(x,y,x+y)=x(1,0,1)+y(0,1,1)}\). Ainsi \({F=\operatorname{vect}((1,0,1),(0,1,1))}\). On obtient en prime que \(F\) est un sous-espace.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>L’<b>union</b> de deux sous-espaces n’est pas un sous-espace en général. Dans \(\mathbb R^2\), prends les deux axes : \({(1,0)+(0,1)=(1,1)}\) n’est sur aucun des deux.</div><div><b class="is-trap">Piège</b>Les polynômes de degré <b>exactement</b> \(n\) (avec \({n\ge1}\)) ne forment pas un sous-espace : \({X^n+(1-X^n)=1}\).</div><div><b>Le test rapide</b>Regarde d’abord si \(0_E\) est dedans. Sinon, c’est fini : ce n’est pas un sous-espace.</div></aside>
+</section>
+
+<section data-title="3. Libre, base">
+<div>
+<h2>3. Familles génératrices, libres, bases</h2>
+<p>Soit \({(x_1,\dots,x_p)}\) une famille finie de vecteurs de \(E\).</p>
+<ul><li>Elle est <b>génératrice</b> de \(E\) si \({\operatorname{vect}(x_1,\dots,x_p)=E}\) : tout vecteur de \(E\) s’écrit avec elle.</li><li>Elle est <b>libre</b> si la seule combinaison linéaire nulle est celle où tous les coefficients sont nuls :</li></ul>
+<div class="co-key">\[\forall(\lambda_1,\dots,\lambda_p)\in\mathbb K^p,\]\[\sum_{i=1}^p\lambda_ix_i=0_E\implies\lambda_1=\cdots=\lambda_p=0\]</div>
+<ul><li>Elle est <b>liée</b> si elle n’est pas libre. Pour \({p\ge2}\), cela veut dire qu’<b>un</b> des vecteurs est combinaison linéaire des autres.</li></ul>
+<p>On dit aussi que les vecteurs sont linéairement indépendants, ou dépendants.</p>
+<p><b>Exemple.</b> Dans \(\mathbb R^3\), soit \({a=(1,1,0)}\), \({b=(0,1,1)}\). Si \({\lambda a+\mu b=0}\), alors \({(\lambda,\lambda+\mu,\mu)=(0,0,0)}\), donc \({\lambda=\mu=0}\). La famille \((a,b)\) est libre. Avec \({c=(1,2,1)=a+b}\), la famille \((a,b,c)\) est liée.</p>
+<h3>Ajouter un vecteur</h3>
+<p>Si \({(x_1,\dots,x_p)}\) est <b>libre</b>, alors pour tout \({x\in E}\) :</p>
+<div class="co-key">\[(x_1,\dots,x_p,x)\text{ libre}\iff x\notin\operatorname{vect}(x_1,\dots,x_p)\]</div>
+<details><summary>Voir la démonstration</summary><p>Si \(x\) est dans \(\operatorname{vect}(x_1,\dots,x_p)\), la nouvelle famille est liée.</p><p>Sinon, soit \({\lambda_1x_1+\cdots+\lambda_px_p+\lambda x=0_E}\). Si \({\lambda\ne0}\), on divise par \(\lambda\) et \(x\) est combinaison des \(x_i\) : impossible. Donc \({\lambda=0}\). Comme \({(x_1,\dots,x_p)}\) est libre, les autres coefficients sont nuls aussi.</p></details>
+<h3>Polynômes de degrés distincts</h3>
+<p>Des polynômes <b>non nuls</b> de degrés deux à deux distincts forment une famille libre. En effet, dans une combinaison à coefficients non tous nuls, le terme de plus haut degré ne peut pas être compensé.</p>
+<h3>Base et coordonnées</h3>
+<p>Une <b>base</b> de \(E\) est une famille libre <b>et</b> génératrice. Alors tout \({x\in E}\) s’écrit d’une <b>unique</b> façon :</p>
+<div class="co-key">\[x=x_1e_1+\cdots+x_ne_n\]</div>
+<p>Les scalaires \({x_1,\dots,x_n}\) sont les <b>coordonnées</b> de \(x\) dans la base \({(e_1,\dots,e_n)}\).</p>
+<p>Les <b>bases canoniques</b> :</p>
+<ul><li>de \(\mathbb K^n\) : \({(e_1,\dots,e_n)}\), où \(e_i\) a un \(1\) à la place \(i\) et des \(0\) ailleurs ;</li><li>de \(\mathcal M_{n,p}(\mathbb K)\) : les matrices élémentaires \(E_{i,j}\) ;</li><li>de \(\mathbb K_n[X]\) : \({(1,X,\dots,X^n)}\).</li></ul>
+<p>Plus généralement, si \({\deg P_k=k}\) pour tout \({k\in\{0,\dots,n\}}\), alors \({(P_0,\dots,P_n)}\) est une base de \(\mathbb K_n[X]\). On dit que les degrés sont <b>échelonnés</b>. La famille est libre, et la partie 5 donnera la fin en une ligne.</p>
+<p><b>Exemple.</b> \({(1,X-1,(X-1)^2)}\) est une base de \(\mathbb R_2[X]\). On a \({X^2=1+2(X-1)+(X-1)^2}\) : les coordonnées de \(X^2\) y sont \((1,2,1)\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Trois vecteurs peuvent être liés sans que deux d’entre eux soient colinéaires. Regarde \({a,b,a+b}\) dans l’exemple.</div><div><b>À retenir</b>Une famille qui contient \(0_E\) est liée. Une famille d’un seul vecteur \(x\) est libre si et seulement si \({x\ne0_E}\).</div><div><b>Pour réussir</b>Écris toujours : « Soit \({\lambda_1,\dots,\lambda_p}\) tels que la combinaison soit nulle. » Puis montre qu’ils sont tous nuls.</div></aside>
+</section>
+
+<section data-title="4. Sommes">
+<div>
+<h2>4. Somme de deux sous-espaces</h2>
+<p>Soit \(F\) et \(G\) deux sous-espaces de \(E\). Leur <b>somme</b> est :</p>
+<div class="co-key">\[F+G=\{y+z\ ;\ y\in F,\ z\in G\}\]</div>
+<p>C’est un sous-espace de \(E\), le plus petit qui contient \(F\) et \(G\).</p>
+<h3>Somme directe</h3>
+<p>La somme est <b>directe</b> si \({F\cap G=\{0_E\}}\). On la note alors \({F\oplus G}\).</p>
+<p><b>Théorème.</b> La somme est directe si et seulement si tout vecteur de \({F+G}\) s’écrit d’une <b>unique</b> façon \({y+z}\), avec \({y\in F}\) et \({z\in G}\).</p>
+<details><summary>Voir la démonstration</summary><p>Supposons \({F\cap G=\{0_E\}}\). Si \({y+z=y'+z'}\), alors \({y-y'=z'-z}\). Ce vecteur est dans \(F\) et dans \(G\), donc il est nul : \({y=y'}\) et \({z=z'}\).</p><p>Réciproquement, supposons l’écriture unique. Soit \({x\in F\cap G}\). Alors \({0_E=0_E+0_E=x+(-x)}\), avec \({x\in F}\) et \({-x\in G}\). Par unicité, \({x=0_E}\).</p></details>
+<h3>Sous-espaces supplémentaires</h3>
+<p>\(F\) et \(G\) sont <b>supplémentaires</b> dans \(E\) si \({E=F\oplus G}\), c’est-à-dire :</p>
+<div class="co-key">\[E=F+G\quad\text{et}\quad F\cap G=\{0_E\}\]</div>
+<p>En clair : tout \({x\in E}\) se découpe d’une seule façon, \({x=x_F+x_G}\).</p>
+<div class="co-cards"><div><svg viewBox="0 0 440 262" style="max-width:440px" role="img" aria-label="Dans le plan, le vecteur x est la somme de son morceau dans la droite F et de son morceau dans la droite G"><path class="v"  d="M21.0 219.8L411.6 122.1"/><text class="it vt" x="392" y="112" font-size="20" >F</text><path class="w" style="stroke:#B8620E" d="M85.0 272.0L195.0 30.0"/><text class="it" x="207" y="42" font-size="20" style="fill:#B8620E">G</text><path class="dash"  d="M350 40L300 150"/><path class="dash"  d="M350 40L170 85"/><path d="M120 195L300 150" style="fill:none;stroke:var(--tone);stroke-width:3"/><path d="M-6 9L0 0L6 9" transform="translate(300 150) rotate(76.0)" style="fill:none;stroke:var(--tone);stroke-width:3"/><path d="M120 195L170 85" style="fill:none;stroke:#B8620E;stroke-width:3"/><path d="M-6 9L0 0L6 9" transform="translate(170 85) rotate(24.4)" style="fill:none;stroke:#B8620E;stroke-width:3"/><path d="M120 195L350 40" style="fill:none;stroke:#121E35;stroke-width:2.4"/><path d="M-6 9L0 0L6 9" transform="translate(350 40) rotate(56.0)" style="fill:none;stroke:#121E35;stroke-width:2.4"/><text class="it" x="358" y="42" font-size="20" >x</text><text class="it vt" x="292" y="178" font-size="20" >x<tspan font-size="70%" dy="5">F</tspan></text><text class="it" x="136" y="89" font-size="20" style="fill:#B8620E">x<tspan font-size="70%" dy="5">G</tspan></text><circle cx="120" cy="195" r="4" fill="#121E35"/><text class="it" x="116" y="225" font-size="20" >0</text></svg><p>Dans le plan : deux droites distinctes</p></div><div><svg viewBox="0 0 440 320" style="max-width:440px" role="img" aria-label="Dans l’espace, le vecteur x est la somme d’un vecteur du plan F et d’un vecteur de la droite G"><path class="w" style="stroke:#B8620E" d="M214.7 233.0L205.2 295.2"/><path class="dash" style="stroke:#B8620E" d="M222 185L214.7 233.0"/><path d="M10 233L310 233L434 137L134 137Z" style="fill:var(--tone);fill-opacity:0.13;stroke:var(--tone);stroke-width:1.4"/><path class="w" style="stroke:#B8620E" d="M222 185L245.2 32.8"/><text class="it" x="254" y="44" font-size="20" style="fill:#B8620E">G</text><text class="it vt" x="44" y="224" font-size="20" >F</text><path class="dash"  d="M298 90L282 195"/><path class="dash"  d="M298 90L238 80"/><path d="M222 185L282 195" style="fill:none;stroke:var(--tone);stroke-width:3"/><path d="M-6 9L0 0L6 9" transform="translate(282 195) rotate(99.5)" style="fill:none;stroke:var(--tone);stroke-width:3"/><path d="M222 185L238 80" style="fill:none;stroke:#B8620E;stroke-width:3"/><path d="M-6 9L0 0L6 9" transform="translate(238 80) rotate(8.7)" style="fill:none;stroke:#B8620E;stroke-width:3"/><path d="M222 185L298 90" style="fill:none;stroke:#121E35;stroke-width:2.4"/><path d="M-6 9L0 0L6 9" transform="translate(298 90) rotate(38.7)" style="fill:none;stroke:#121E35;stroke-width:2.4"/><text class="it" x="306" y="94" font-size="20" >x</text><text class="it vt" x="276" y="222" font-size="20" >x<tspan font-size="70%" dy="5">F</tspan></text><text class="it" x="202" y="86" font-size="20" style="fill:#B8620E">x<tspan font-size="70%" dy="5">G</tspan></text><circle cx="222" cy="185" r="4" fill="#121E35"/><text class="it" x="198" y="191" font-size="20" >0</text></svg><p>Dans l’espace : un plan et une droite qui n’est pas dedans</p></div></div>
+<p><b>Exemple.</b> Dans \(\mathbb R^3\), soit \(F\) le plan \({x+y+z=0}\) et \({G=\operatorname{vect}((1,1,1))}\).</p>
+<ul><li><b>Analyse.</b> Soit \({v=(x,y,z)}\). Si \({v=f+\lambda(1,1,1)}\) avec \({f\in F}\), on additionne les trois coordonnées : \({x+y+z=3\lambda}\). Donc \({\lambda=\frac{x+y+z}3}\) : au plus une écriture.</li><li><b>Synthèse.</b> Avec ce \(\lambda\), le vecteur \({f=v-\lambda(1,1,1)}\) a une somme de coordonnées nulle, donc \({f\in F}\). L’écriture existe.</li></ul>
+<p>Donc \({\mathbb R^3=F\oplus G}\). Par exemple \({(4,1,1)=(2,-1,-1)+(2,2,2)}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>On dit <b>un</b> supplémentaire, pas <b>le</b>. Une droite du plan en a une infinité : toutes les autres droites vectorielles.</div><div><b class="is-trap">Piège</b>Supplémentaire n’est pas complémentaire. Un vecteur peut être hors de \(F\) et hors de \(G\) : c’est même le cas de \(x\) sur la figure.</div><div><b>À retenir</b>Analyse : je suppose l’écriture et je trouve les morceaux. Synthèse : je vérifie qu’ils conviennent.</div></aside>
+</section>
+
+<section data-title="5. Dimension">
+<div>
+<h2>5. Bases et dimension</h2>
+<p>\(E\) est <b>de dimension finie</b> s’il possède une famille génératrice <b>finie</b>.</p>
+<p><b>Théorème.</b> Soit \((x_i)_{1\le i\le n}\) une famille génératrice de \(E\). Soit \({I\subset\{1,\dots,n\}}\) tel que \((x_i)_{i\in I}\) soit libre. Alors il existe \(J\), avec \({I\subset J\subset\{1,\dots,n\}}\), tel que \((x_i)_{i\in J}\) soit une <b>base</b> de \(E\).</p>
+<details><summary>Voir la démonstration</summary><p>Parmi les parties \(J\) qui contiennent \(I\) et donnent une famille libre, on en prend une avec le plus d’éléments possible. Il y en a, car \(I\) convient.</p><p>Soit \({k\notin J}\). Par maximalité, ajouter \(x_k\) donne une famille liée. Donc \({x_k\in\operatorname{vect}(x_i)_{i\in J}}\) d’après la partie 3.</p><p>Tous les \(x_k\) sont alors dans \(\operatorname{vect}(x_i)_{i\in J}\). Ce sous-espace contient donc \({\operatorname{vect}(x_1,\dots,x_n)=E}\). La famille \((x_i)_{i\in J}\) est libre et génératrice.</p></details>
+<p>On en tire deux théorèmes, valables si \(E\) est de dimension finie :</p>
+<ul><li><b>Base extraite</b> : de toute famille génératrice finie, on peut extraire une base. (On prend \({I=\varnothing}\).)</li><li><b>Base incomplète</b> : toute famille libre peut être complétée en une base. (On lui ajoute une famille génératrice, puis on applique le théorème.)</li></ul>
+<p>En particulier, tout espace de dimension finie a une base. Pour \({E=\{0_E\}}\), c’est la famille vide.</p>
+<h3>Toutes les bases ont la même taille</h3>
+<p><b>Théorème.</b> Dans un espace engendré par \(n\) vecteurs, toute famille de \({n+1}\) vecteurs est liée.</p>
+<details><summary>Voir la démonstration</summary><p>Soit \({(x_1,\dots,x_n)}\) génératrice et \({y_1,\dots,y_{n+1}}\) des vecteurs. On écrit \({y_j=\sum_{i=1}^na_{i,j}x_i}\). Alors :\[\sum_{j=1}^{n+1}\lambda_jy_j=\sum_{i=1}^n\Bigl(\sum_{j=1}^{n+1}a_{i,j}\lambda_j\Bigr)x_i\]</p><p>On cherche des \(\lambda_j\) qui annulent les \(n\) parenthèses. C’est un système homogène de \(n\) équations à \({n+1}\) inconnues. Il y a moins d’équations que d’inconnues : après le pivot, il reste une inconnue libre. Donc il existe une solution non nulle, et la famille est liée.</p></details>
+<p>Donc une famille libre n’a jamais plus de vecteurs qu’une famille génératrice. Deux bases ont alors le même nombre de vecteurs. Ce nombre est la <b>dimension</b> de \(E\), notée \(\dim E\). C’est le nombre de degrés de liberté.</p>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th>Espace</th><th>Dimension</th></tr></thead><tbody>
+<tr><td>\(\{0_E\}\)</td><td>\(0\)</td></tr>
+<tr><td>\(\mathbb K^n\)</td><td>\(n\)</td></tr>
+<tr><td>\(\mathbb K_n[X]\)</td><td>\(n+1\)</td></tr>
+<tr><td>\(\mathcal M_{n,p}(\mathbb K)\)</td><td>\(np\)</td></tr>
+<tr><td>Solutions sur un intervalle \(I\) de \({y'=a(x)y}\), avec \(a\) continue sur \(I\)</td><td>\(1\)</td></tr>
+<tr><td>Solutions sur \(\mathbb R\) de \({y''+ay'+by=0}\), avec \(a,b\) constants</td><td>\(2\)</td></tr>
+<tr><td>Suites telles que \({u_{n+2}=au_{n+1}+bu_n}\), avec \(a,b\) constants</td><td>\(2\)</td></tr>
+</tbody></table></div>
+<details><summary>Pourquoi 1, 2 et 2 ?</summary><p><b>Ordre 1.</b> Soit \(A\) une primitive de \(a\) sur \(I\). Les solutions sont les \({x\mapsto\lambda e^{A(x)}}\) : une droite, de base \(e^A\).</p><p><b>Ordre 2.</b> Le chapitre sur les équations différentielles donne toutes les solutions sous la forme \({\lambda f+\mu g}\), avec deux fonctions \(f\) et \(g\) non proportionnelles. Donc \((f,g)\) est une base.</p><p><b>Suites.</b> Soit \(U\) la solution avec \({(u_0,u_1)=(1,0)}\) et \(V\) celle avec \({(u_0,u_1)=(0,1)}\). Une solution \(W\) est fixée par ses deux premiers termes, donc \({W=w_0U+w_1V}\). Si \({\lambda U+\mu V=0}\), les deux premiers termes donnent \({\lambda=\mu=0}\). Donc \((U,V)\) est une base.</p></details>
+<h3>Le raccourci à utiliser partout</h3>
+<p>Si \({\dim E=n}\) et si la famille a <b>exactement \(n\) vecteurs</b> :</p>
+<div class="co-key">\[\text{base}\iff\text{libre}\iff\text{génératrice}\]</div>
+<p>En effet, une famille libre se complète en une base, qui a \(n\) vecteurs : on n’a rien ajouté. De même, d’une famille génératrice de \(n\) vecteurs, on n’enlève rien.</p>
+<p><b>Exemple.</b> Des polynômes \({P_0,\dots,P_n}\) avec \({\deg P_k=k}\) forment une famille libre de \({n+1}\) vecteurs, et \({\dim\mathbb K_n[X]=n+1}\). C’est donc une base.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>\({\dim\mathbb K_n[X]=n+1}\), pas \(n\) : il y a aussi le terme constant.</div><div><b class="is-trap">Piège</b>\(\mathbb K[X]\) n’est pas de dimension finie : \({(1,X,\dots,X^n)}\) est libre pour <b>tout</b> \(n\).</div><div><b>Au concours</b>Cite le nombre de vecteurs et la dimension. Sans cette phrase, « libre donc base » est faux.</div></aside>
+</section>
+
+<section data-title="6. Dans un sous-espace">
+<div>
+<h2>6. Dimension et sous-espaces</h2>
+<p><b>Théorème.</b> Soit \(E\) de dimension finie et \(F\) un sous-espace de \(E\). Alors \(F\) est de dimension finie et :</p>
+<div class="co-key">\[\dim F\le\dim E\]\[\dim F=\dim E\iff F=E\]</div>
+<details><summary>Voir la démonstration</summary><p>Soit \({n=\dim E}\). Une famille libre de \(F\) est libre dans \(E\), donc elle a au plus \(n\) vecteurs. On en prend une avec le plus de vecteurs possible, disons \(p\).</p><p>Si on ajoute un vecteur de \(F\), elle devient liée. Donc ce vecteur est dans son \(\operatorname{vect}\). La famille engendre \(F\) : c’est une base de \(F\), et \({\dim F=p\le n}\).</p><p>Si \({p=n}\), cette base de \(F\) est une famille libre de \(n\) vecteurs de \(E\). C’est une base de \(E\), donc \({F=E}\).</p></details>
+<p>On connaît donc tous les sous-espaces :</p>
+<ul><li>de \(\mathbb R^2\) : \(\{0\}\), les droites vectorielles, \(\mathbb R^2\) ;</li><li>de \(\mathbb R^3\) : \(\{0\}\), les droites vectorielles, les plans vectoriels, \(\mathbb R^3\).</li></ul>
+<h3>Deux façons de décrire un sous-espace</h3>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th></th><th>Forme</th><th>Pour trouver la dimension</th></tr></thead><tbody>
+<tr><td><b>Paramètres</b></td><td>\(\operatorname{vect}(v_1,\dots,v_p)\)</td><td>extraire une base (partie 7)</td></tr>
+<tr><td><b>Équations</b></td><td>un système homogène</td><td>résoudre, puis compter les paramètres libres</td></tr>
+</tbody></table></div>
+<p><b>Des équations aux paramètres.</b> Dans \(\mathbb R^4\), soit \(F\) défini par \({x+y-z+t=0}\) et \({x-y=0}\). On obtient \({y=x}\) et \({t=z-2x}\). Donc :\[(x,x,z,z-2x)=x(1,1,0,-2)+z(0,0,1,1)\]Ces deux vecteurs sont non colinéaires : \({\dim F=2}\).</p>
+<p><b>Des paramètres aux équations.</b> Soit \({G=\operatorname{vect}((1,0,1),(0,1,2))}\) dans \(\mathbb R^3\). \((x,y,z)\) est dans \(G\) si et seulement si il existe \(\alpha,\beta\) avec \({x=\alpha}\), \({y=\beta}\), \({z=\alpha+2\beta}\). L’équation est \({z=x+2y}\).</p>
+<h3>La formule de Grassmann</h3>
+<p>Soit \(F\) et \(G\) deux sous-espaces <b>de dimension finie</b> de \(E\). Alors \({F+G}\) aussi, et :</p>
+<div class="co-key">\[\dim(F+G)=\dim F+\dim G-\dim(F\cap G)\]</div>
+<details><summary>Voir la démonstration</summary><p>Soit \({(e_1,\dots,e_r)}\) une base de \({F\cap G}\). On la complète en une base de \(F\) avec \({f_1,\dots,f_s}\), et en une base de \(G\) avec \({g_1,\dots,g_t}\).</p><p>La famille de tous les \({e_i,f_j,g_k}\) engendre \({F+G}\). Montrons qu’elle est libre. Soit :\[\sum a_ie_i+\sum b_jf_j+\sum c_kg_k=0_E\]</p><p>Alors \({\sum c_kg_k}\) est dans \(G\), et aussi dans \(F\) car il vaut \({-\sum a_ie_i-\sum b_jf_j}\). Il est donc combinaison des \(e_i\). Comme les \(e_i\) et les \(g_k\) forment une base de \(G\), tous les \(c_k\) sont nuls. Il reste une combinaison nulle dans la base de \(F\) : les \(a_i\) et les \(b_j\) sont nuls.</p><p>Donc \({\dim(F+G)=r+s+t=(r+s)+(r+t)-r}\).</p></details>
+<div class="co-fig"><svg viewBox="0 0 440 330" style="max-width:440px" role="img" aria-label="Deux plans distincts de l’espace se coupent selon une droite"><path d="M20 215L280 215L390 135L130 135Z" style="fill:var(--tone);fill-opacity:0.13;stroke:var(--tone);stroke-width:1.4"/><path d="M138 315L162 115L272 35L248 235Z" style="fill:#B8620E;fill-opacity:0.16;stroke:#B8620E;stroke-width:1.4"/><path class="w" style="stroke-width:3.4" d="M111.5 243.0L309.5 99.0"/><circle cx="205" cy="175" r="4" fill="#121E35"/><text class="it" x="211" y="197" font-size="20" >0</text><text class="it vt" x="50" y="206" font-size="20" >F</text><text class="it" x="236" y="86" font-size="20" style="fill:#B8620E">G</text><text class="it" x="318" y="88" font-size="20" >F ∩ G</text></svg></div>
+<p><b>Exemple.</b> Soit \(F\) et \(G\) deux plans distincts de \(\mathbb R^3\). Alors \({F+G}\) contient strictement \(F\), donc il est de dimension 3. Ainsi \({\dim(F\cap G)=2+2-3=1}\) : les plans se coupent selon une droite.</p>
+<h3>Supplémentaires et dimension</h3>
+<p>Soit \(E\) de dimension finie. Tout sous-espace \(F\) possède un supplémentaire : on complète une base de \(F\), et les vecteurs ajoutés engendrent un supplémentaire. Tous les supplémentaires de \(F\) ont la même dimension, \({\dim E-\dim F}\).</p>
+<p>Pour montrer \({E=F\oplus G}\), deux conditions sur trois suffisent :</p>
+<ul><li>\({F\cap G=\{0_E\}}\) ;</li><li>\({F+G=E}\) ;</li><li>\({\dim F+\dim G=\dim E}\).</li></ul>
+<h3>Base adaptée</h3>
+<ul><li>À un sous-espace \(F\) : une base de \(E\) dont les premiers vecteurs forment une base de \(F\).</li><li>À une décomposition \({E=F\oplus G}\) : une base de \(F\) suivie d’une base de \(G\). C’est toujours une base de \(E\).</li></ul>
+</div>
+<aside><div><b>Pour montrer \({F=G}\)</b>Montre une seule inclusion, puis l’égalité des dimensions. C’est presque toujours plus court.</div><div><b class="is-trap">Piège</b>\({\dim F+\dim G=\dim E}\) ne suffit pas. Dans \(\mathbb R^2\), prends \({F=G}\) une droite : \({1+1=2}\), mais la somme n’est pas directe.</div><div><b>À retenir</b>\({\dim(F\oplus G)=\dim F+\dim G}\).</div></aside>
+</section>
+
+<section data-title="7. Rang et Gauss">
+<div>
+<h2>7. Rang d’une famille, algorithme de Gauss</h2>
+<p>Le <b>rang</b> d’une famille finie de vecteurs est la dimension du sous-espace qu’elle engendre :</p>
+<div class="co-key">\[\operatorname{rg}(x_1,\dots,x_p)=\dim\operatorname{vect}(x_1,\dots,x_p)\]</div>
+<ul><li>\({\operatorname{rg}(x_1,\dots,x_p)\le p}\), avec égalité si et seulement si la famille est <b>libre</b>.</li><li>Si \(E\) est de dimension finie, \({\operatorname{rg}(x_1,\dots,x_p)\le\dim E}\), avec égalité si et seulement si la famille est <b>génératrice</b> de \(E\).</li></ul>
+<h3>Encadrer un rang sans calcul</h3>
+<ul><li><b>Majorer</b> : une relation linéaire non triviale donne \({\operatorname{rg}\le p-1}\).</li><li><b>Minorer</b> : une sous-famille libre de \(r\) vecteurs donne \({\operatorname{rg}\ge r}\).</li></ul>
+<p><b>Exemple.</b> \({a=(1,1,1)}\), \({b=(1,2,3)}\), \({c=(3,4,5)}\). On voit \({c=2a+b}\), donc le rang est au plus 2. \((a,b)\) est libre, donc il est au moins 2. Le rang vaut 2.</p>
+<h3>Extraire une base avec Gauss</h3>
+<p>On écrit les vecteurs <b>en colonnes</b>, puis on échelonne avec des opérations sur les <b>lignes</b>. Ces opérations ne changent pas les relations entre les colonnes. Les vecteurs de départ placés aux <b>colonnes des pivots</b> forment une sous-famille libre maximale. C’est donc une base de \(\operatorname{vect}\).</p>
+<p><b>Exemple.</b> \({v_1=(1,2,1)}\), \({v_2=(2,4,2)}\), \({v_3=(1,3,0)}\), \({v_4=(0,1,-1)}\) :\[\begin{pmatrix}1&amp;2&amp;1&amp;0\\2&amp;4&amp;3&amp;1\\1&amp;2&amp;0&amp;-1\end{pmatrix}\]\({L_2\leftarrow L_2-2L_1}\), \({L_3\leftarrow L_3-L_1}\), puis \({L_3\leftarrow L_3+L_2}\) :\[\begin{pmatrix}\mathbf 1&amp;2&amp;1&amp;0\\0&amp;0&amp;\mathbf 1&amp;1\\0&amp;0&amp;0&amp;0\end{pmatrix}\]Les pivots sont aux colonnes 1 et 3. Le rang vaut 2 et \((v_1,v_3)\) est une base extraite. On lit même les autres : \({v_2=2v_1}\) et \({v_4=v_3-v_1}\).</p>
+<h3>Compléter une famille libre avec Gauss</h3>
+<p>On écrit la famille libre, <b>puis</b> la base canonique, et on extrait une base. Les vecteurs de la famille libre, placés devant, sont tous gardés. Avec \({(v_1,v_3)}\) :\[\begin{pmatrix}1&amp;1&amp;1&amp;0&amp;0\\2&amp;3&amp;0&amp;1&amp;0\\1&amp;0&amp;0&amp;0&amp;1\end{pmatrix}\]Les mêmes opérations donnent :\[\begin{pmatrix}\mathbf 1&amp;1&amp;1&amp;0&amp;0\\0&amp;\mathbf 1&amp;-2&amp;1&amp;0\\0&amp;0&amp;\mathbf{-3}&amp;1&amp;1\end{pmatrix}\]Pivots aux colonnes 1, 2 et 3 : \((v_1,v_3,e_1)\) est une base de \(\mathbb R^3\).</p>
+<h3>En Python</h3>
+<pre>from fractions import Fraction
+
+def pivots(A):               # A : liste de lignes
+    M = [[Fraction(a) for a in ligne] for ligne in A]
+    n, p, r, cols = len(M), len(M[0]), 0, []
+    for j in range(p):
+        i = r                # cherche un pivot en colonne j
+        while i &lt; n and M[i][j] == 0:
+            i += 1
+        if i &lt; n:
+            M[r], M[i] = M[i], M[r]
+            for k in range(r + 1, n):
+                c = M[k][j] / M[r][j]
+                M[k] = [a - c * b for a, b in zip(M[k], M[r])]
+            cols.append(j)
+            r += 1
+    return cols              # son nombre d'éléments est le rang
+
+A = [[1, 2, 1, 0], [2, 4, 3, 1], [1, 2, 0, -1]]
+print(pivots(A))   # [0, 2] : colonnes 1 et 3</pre>
+</div>
+<aside><div><b class="is-trap">Piège</b>Garde les vecteurs <b>de départ</b>, pas les colonnes de la matrice échelonnée. Le pivot dit seulement lesquels choisir.</div><div><b>Le même outil</b>L’algorithme de Gauss sert aussi à inverser une matrice : on échelonne \((A\mid I_n)\), comme dans le chapitre sur le calcul matriciel. Les \(n\) colonnes de \({A\in\mathcal M_n(\mathbb K)}\) forment une base si et seulement si on trouve \(n\) pivots.</div></aside>
+</section>
+
+<section data-title="8. Applications linéaires">
+<div>
+<h2>8. Les applications linéaires</h2>
+<p>Soit \(E\) et \(F\) deux \(\mathbb K\)-espaces vectoriels. Une application \({u:E\to F}\) est <b>linéaire</b> si :</p>
+<div class="co-key">\[\forall x,y\in E,\ \forall\lambda,\mu\in\mathbb K,\]\[u(\lambda x+\mu y)=\lambda u(x)+\mu u(y)\]</div>
+<p>En clair : \(u\) respecte les combinaisons linéaires. On a toujours \({u(0_E)=0_F}\).</p>
+<p><b>Exemples.</b> \({(x,y)\mapsto(x+y,2x)}\), la dérivation \({P\mapsto P'}\) sur \(\mathbb K[X]\), l’évaluation \({f\mapsto f(0)}\), le produit \({X\mapsto AX}\).</p>
+<h3>Opérations</h3>
+<ul><li>L’ensemble \(\mathcal L(E,F)\) des applications linéaires de \(E\) dans \(F\) est un espace vectoriel.</li><li>La composée \({v\circ u}\) de deux applications linéaires est linéaire.</li><li>La composition est <b>bilinéaire</b> : \({v\circ(\lambda u_1+\mu u_2)=\lambda\,v\circ u_1+\mu\,v\circ u_2}\) et \({(\lambda v_1+\mu v_2)\circ u=\lambda\,v_1\circ u+\mu\,v_2\circ u}\).</li></ul>
+<p>Un <b>isomorphisme</b> est une application linéaire <b>bijective</b>. Sa réciproque est alors linéaire aussi.</p>
+<details><summary>Voir la démonstration pour la réciproque</summary><p>Soit \({y,y'\in F}\) et \({\lambda,\mu\in\mathbb K}\). On pose \({x=u^{-1}(y)}\) et \({x'=u^{-1}(y')}\). Alors \({u(\lambda x+\mu x')=\lambda y+\mu y'}\). On applique \(u^{-1}\) : \({u^{-1}(\lambda y+\mu y')=\lambda u^{-1}(y)+\mu u^{-1}(y')}\).</p></details>
+<h3>Noyau et image</h3>
+<p>Soit \({u\in\mathcal L(E,F)}\). Si \(E'\) est un sous-espace de \(E\), son <b>image directe</b> \(u(E')\) est un sous-espace de \(F\). Si \(F'\) est un sous-espace de \(F\), son <b>image réciproque</b> \({\{x\in E:u(x)\in F'\}}\) est un sous-espace de \(E\). Deux cas sont essentiels :</p>
+<div class="co-key">\[\operatorname{Ker} u=\{x\in E:u(x)=0_F\}\]\[\operatorname{Im} u=\{u(x)\ ;\ x\in E\}\]</div>
+<p>\(\operatorname{Ker} u\) est le <b>noyau</b>, un sous-espace de \(E\). \(\operatorname{Im} u\) est l’<b>image</b>, un sous-espace de \(F\).</p>
+<div class="co-key">\[u\text{ injective}\iff\operatorname{Ker} u=\{0_E\}\]\[u\text{ surjective}\iff\operatorname{Im} u=F\]</div>
+<details><summary>Voir la démonstration pour le noyau</summary><p>Si \(u\) est injective et \({u(x)=0_F=u(0_E)}\), alors \({x=0_E}\).</p><p>Réciproquement, soit \({\operatorname{Ker} u=\{0_E\}}\). Si \({u(x)=u(y)}\), alors \({u(x-y)=0_F}\), donc \({x-y=0_E}\) et \({x=y}\).</p></details>
+<h3>Calculer l’image</h3>
+<p>Si \((x_i)_{i\in I}\) est une famille <b>génératrice</b> finie de \(E\), alors :</p>
+<div class="co-key">\[\operatorname{Im} u=\operatorname{vect}(\{u(x_i),\ i\in I\})\]</div>
+<p>De plus, l’image d’une base de \(E\) par un isomorphisme est une base de \(F\).</p>
+<p><b>Exemple.</b> Soit \({u(x,y,z)=(x-y,\,y-z,\,z-x)}\), de \(\mathbb R^3\) dans \(\mathbb R^3\).</p>
+<ul><li><b>Noyau.</b> \({u(x,y,z)=0}\) équivaut à \({x=y=z}\) : \({\operatorname{Ker} u=\operatorname{vect}((1,1,1))}\). Donc \(u\) n’est pas injective.</li><li><b>Image.</b> \({u(e_1)=(1,0,-1)}\), \({u(e_2)=(-1,1,0)}\), \({u(e_3)=(0,-1,1)}\). Leur somme est nulle, donc on garde les deux premiers, qui sont non colinéaires. \(\operatorname{Im} u\) est un plan, d’équation \({a+b+c=0}\).</li></ul>
+</div>
+<aside><div><b class="is-trap">Piège</b>Le critère \({\operatorname{Ker} u=\{0_E\}}\) n’est valable que pour une application <b>linéaire</b>. \({x\mapsto x^2}\) ne s’annule qu’en 0 sur \(\mathbb R\), mais n’est pas injective.</div><div><b>Pour réussir</b>Noyau : résous \({u(x)=0}\). Image : calcule les images des vecteurs d’une base, puis extrais une base.</div></aside>
+</section>
+
+<section data-title="9. Endomorphismes">
+<div>
+<h2>9. Endomorphismes et groupe linéaire</h2>
+<p>Un <b>endomorphisme</b> de \(E\) est une application linéaire de \(E\) dans \(E\). Leur ensemble \({\mathcal L(E)=\mathcal L(E,E)}\) est un espace vectoriel, stable par la composition.</p>
+<ul><li>On note \(vu\) la composée \({v\circ u}\).</li><li>On note \({u^0=\mathrm{id}_E}\) et \({u^{k+1}=u\,u^k}\) pour \({k\in\mathbb N}\).</li><li>L’<b>identité</b> \(\mathrm{id}_E\) envoie \(x\) sur \(x\).</li><li>L’<b>homothétie</b> \(\lambda.\mathrm{id}_E\) envoie \(x\) sur \(\lambda x\). Elle commute avec tous les endomorphismes.</li></ul>
+<h3>L’ordre compte</h3>
+<p>Si \(E\) n’est pas de dimension \(0\) ou \(1\), la composition n’est pas commutative dans \(\mathcal L(E)\). Dans \(\mathbb R^2\), soit \({u(x,y)=(0,x)}\) et \({v(x,y)=(y,0)}\) :\[vu(x,y)=(x,0)\qquad uv(x,y)=(0,y)\]</p>
+<p>La même idée marche avec deux vecteurs d’une base, dès que \({\dim E\ge2}\).</p>
+<h3>Automorphismes</h3>
+<p>Un <b>automorphisme</b> est un endomorphisme bijectif. Leur ensemble est le <b>groupe linéaire</b> \(\mathrm{GL}(E)\). On vérifie :</p>
+<ul><li>\({\mathrm{id}_E\in\mathrm{GL}(E)}\) ;</li><li>si \({u,v\in\mathrm{GL}(E)}\), alors \({vu\in\mathrm{GL}(E)}\) et \({(vu)^{-1}=u^{-1}v^{-1}}\) ;</li><li>si \({u\in\mathrm{GL}(E)}\), alors \({u^{-1}\in\mathrm{GL}(E)}\).</li></ul>
+<p>Pour \({u\in\mathrm{GL}(E)}\) et \({k\in\mathbb N}\), on pose \({u^{-k}=(u^{-1})^k}\). Ainsi \(u^k\) existe pour tout \({k\in\mathbb Z}\).</p>
+<p><b>Exemple.</b> Soit \({u\in\mathcal L(E)}\) avec \({u^2-3u+2\,\mathrm{id}_E=0}\). Alors \({u(3\,\mathrm{id}_E-u)=2\,\mathrm{id}_E}\), et de même dans l’autre ordre. Donc \(u\) est bijectif et \({u^{-1}=\frac12(3\,\mathrm{id}_E-u)}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>\({(u+v)^2=u^2+uv+vu+v^2}\). Ce n’est \({u^2+2uv+v^2}\) que si \({uv=vu}\).</div><div><b class="is-trap">Piège</b>\(\mathrm{GL}(E)\) n’est pas un sous-espace de \(\mathcal L(E)\) si \({E\ne\{0_E\}}\) : l’application nulle n’est pas bijective.</div><div><b>Hors programme</b>La définition générale d’un groupe. Tu dois juste savoir vérifier les trois points de la liste.</div></aside>
+</section>
+
+<section data-title="10. Projections">
+<div>
+<h2>10. Projections et symétries</h2>
+<p>Soit \({E=F\oplus G}\). Tout \({x\in E}\) s’écrit \({x=x_F+x_G}\) de façon unique.</p>
+<ul><li>La <b>projection</b> sur \(F\) parallèlement à \(G\), ou <b>projecteur</b>, est \({p(x)=x_F}\).</li><li>La <b>symétrie</b> par rapport à \(F\) parallèlement à \(G\) est \({s(x)=x_F-x_G}\).</li></ul>
+<div class="co-cards"><div><svg viewBox="0 0 440 282" style="max-width:440px" role="img" aria-label="Dans le plan, p de x est sur la droite F, et s de x est de l’autre côté de F, le long de la direction G"><path class="v"  d="M21.0 219.8L411.6 122.1"/><text class="it vt" x="392" y="112" font-size="20" >F</text><path class="w" style="stroke:#B8620E" d="M85.0 272.0L195.0 30.0"/><text class="it" x="207" y="42" font-size="20" style="fill:#B8620E">G</text><path class="dash"  d="M350 40L250 260"/><path d="M120 195L350 40" style="fill:none;stroke:#121E35;stroke-width:2.4"/><path d="M-6 9L0 0L6 9" transform="translate(350 40) rotate(56.0)" style="fill:none;stroke:#121E35;stroke-width:2.4"/><path d="M120 195L300 150" style="fill:none;stroke:var(--tone);stroke-width:3"/><path d="M-6 9L0 0L6 9" transform="translate(300 150) rotate(76.0)" style="fill:none;stroke:var(--tone);stroke-width:3"/><path d="M120 195L250 260" style="fill:none;stroke:#B8620E;stroke-width:3"/><path d="M-6 9L0 0L6 9" transform="translate(250 260) rotate(116.6)" style="fill:none;stroke:#B8620E;stroke-width:3"/><text class="it" x="358" y="44" font-size="20" >x</text><text class="it vt" x="310" y="174" font-size="20" >p(x)</text><text class="it" x="260" y="268" font-size="20" style="fill:#B8620E">s(x)</text><circle cx="120" cy="195" r="4" fill="#121E35"/><text class="it" x="116" y="225" font-size="20" >0</text></svg><p>Dans le plan</p></div><div><svg viewBox="0 0 440 320" style="max-width:440px" role="img" aria-label="Dans l’espace, p de x est dans le plan F, et s de x est de l’autre côté du plan"><path class="w" style="stroke:#B8620E" d="M214.7 233.0L205.2 295.2"/><path class="dash" style="stroke:#B8620E" d="M222 185L214.7 233.0"/><path d="M10 233L310 233L434 137L134 137Z" style="fill:var(--tone);fill-opacity:0.13;stroke:var(--tone);stroke-width:1.4"/><path class="w" style="stroke:#B8620E" d="M222 185L245.2 32.8"/><text class="it" x="254" y="44" font-size="20" style="fill:#B8620E">G</text><text class="it vt" x="44" y="224" font-size="20" >F</text><path class="dash"  d="M298 90L266 300"/><path d="M222 185L298 90" style="fill:none;stroke:#121E35;stroke-width:2.4"/><path d="M-6 9L0 0L6 9" transform="translate(298 90) rotate(38.7)" style="fill:none;stroke:#121E35;stroke-width:2.4"/><path d="M222 185L282 195" style="fill:none;stroke:var(--tone);stroke-width:3"/><path d="M-6 9L0 0L6 9" transform="translate(282 195) rotate(99.5)" style="fill:none;stroke:var(--tone);stroke-width:3"/><path d="M222 185L266 300" style="fill:none;stroke:#B8620E;stroke-width:3"/><path d="M-6 9L0 0L6 9" transform="translate(266 300) rotate(159.1)" style="fill:none;stroke:#B8620E;stroke-width:3"/><text class="it" x="306" y="94" font-size="20" >x</text><text class="it vt" x="292" y="203" font-size="20" >p(x)</text><text class="it" x="276" y="308" font-size="20" style="fill:#B8620E">s(x)</text><circle cx="222" cy="185" r="4" fill="#121E35"/><text class="it" x="198" y="191" font-size="20" >0</text></svg><p>Dans l’espace, avec \(F\) un plan et \(G\) une droite</p></div></div>
+<p>Ce sont des endomorphismes de \(E\), et \({s=2p-\mathrm{id}_E}\). On retrouve \(F\) et \(G\) ainsi :</p>
+<div class="co-key">\[F=\operatorname{Im} p=\operatorname{Ker}(p-\mathrm{id}_E),\quad G=\operatorname{Ker} p\]\[F=\operatorname{Ker}(s-\mathrm{id}_E),\quad G=\operatorname{Ker}(s+\mathrm{id}_E)\]</div>
+<h3>Les reconnaître par un calcul</h3>
+<p>Soit \(p\) et \(s\) dans \(\mathcal L(E)\).</p>
+<div class="co-key">\[p\text{ est un projecteur}\iff p^2=p\]\[s\text{ est une symétrie}\iff s^2=\mathrm{id}_E\]</div>
+<p>Alors \(p\) est la projection sur \(\operatorname{Im} p\) parallèlement à \(\operatorname{Ker} p\), et en particulier \({E=\operatorname{Im} p\oplus\operatorname{Ker} p}\).</p>
+<details><summary>Voir la démonstration</summary><p><b>Sens direct.</b> \({p(x_F)=x_F}\), donc \({p^2=p}\). Et \({s(x_F-x_G)=x_F+x_G}\), donc \({s^2=\mathrm{id}_E}\).</p><p><b>Réciproque pour \(p\).</b> Soit \({p^2=p}\). Si \({x\in\operatorname{Im} p\cap\operatorname{Ker} p}\), alors \({x=p(y)}\), et \({x=p(y)=p^2(y)=p(x)=0_E}\). La somme est directe.</p><p>Pour tout \(x\), on écrit \({x=p(x)+(x-p(x))}\). Le premier terme est dans \(\operatorname{Im} p\). Le second est dans \(\operatorname{Ker} p\), car \({p(x)-p^2(x)=0_E}\). Donc \({E=\operatorname{Im} p\oplus\operatorname{Ker} p}\), et \(p(x)\) est bien le morceau de \(x\) dans \(\operatorname{Im} p\).</p><p><b>Réciproque pour \(s\).</b> Soit \({s^2=\mathrm{id}_E}\) et \({p=\frac12(s+\mathrm{id}_E)}\). Alors \({p^2=\frac14(s^2+2s+\mathrm{id}_E)=\frac14(2s+2\,\mathrm{id}_E)=p}\). Donc \(p\) est un projecteur, et \({s=2p-\mathrm{id}_E}\) est la symétrie associée.</p></details>
+<p><b>Exemple.</b> On reprend \({x+y+z=0}\) et \({\operatorname{vect}((1,1,1))}\) (partie 4). On a \({p(v)=v-\frac{x+y+z}3(1,1,1)}\), donc :\[\begin{aligned}p(x,y,z)=\tfrac13(&amp;2x-y-z,\\&amp;-x+2y-z,\,-x-y+2z)\end{aligned}\]\[\begin{aligned}s(x,y,z)=\tfrac13(&amp;x-2y-2z,\\&amp;-2x+y-2z,\,-2x-2y+z)\end{aligned}\]</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Vérifie d’abord que l’application est <b>linéaire</b>. \({x\mapsto|x|}\) vérifie \({f\circ f=f}\) sur \(\mathbb R\), mais ce n’est pas un projecteur.</div><div><b>À retenir</b>Pour un projecteur : \({x\in\operatorname{Im} p\iff p(x)=x}\).</div></aside>
+</section>
+
+<section data-title="11. Construire u">
+<div>
+<h2>11. Construire une application linéaire</h2>
+<h3>Par les images d’une base</h3>
+<p><b>Théorème.</b> Soit \(E\) de dimension finie, \((e_i)_{i\in I}\) une <b>base</b> de \(E\) et \((f_i)_{i\in I}\) une famille de vecteurs de \(F\). Alors il existe une et une seule \({u\in\mathcal L(E,F)}\) telle que :</p>
+<div class="co-key">\[\forall i\in I,\quad u(e_i)=f_i\]</div>
+<p>En effet, si \({x=\sum x_ie_i}\), on est obligé de poser \({u(x)=\sum x_if_i}\). Et cette formule définit bien une application linéaire.</p>
+<p>Les images de la base disent tout sur \(u\) :</p>
+<ul><li>\(u\) est injective \(\iff\) \((u(e_i))_{i\in I}\) est libre ;</li><li>\(u\) est surjective \(\iff\) \((u(e_i))_{i\in I}\) est génératrice de \(F\) ;</li><li>\(u\) est bijective \(\iff\) \((u(e_i))_{i\in I}\) est une base de \(F\).</li></ul>
+<details><summary>Voir la démonstration</summary><p>Injective : \({u\bigl(\sum x_ie_i\bigr)=\sum x_iu(e_i)}\). Le noyau est réduit à \(0_E\) si et seulement si la seule combinaison nulle des \(u(e_i)\) est celle où tous les \(x_i\) sont nuls. C’est la définition de libre.</p><p>Surjective : \({\operatorname{Im} u=\operatorname{vect}(\{u(e_i),i\in I\})}\). Bijective : on réunit les deux.</p></details>
+<h3>Par morceaux</h3>
+<p>Soit \({E=E_1\oplus E_2}\), \({u_1\in\mathcal L(E_1,F)}\) et \({u_2\in\mathcal L(E_2,F)}\). Il existe une unique \({u\in\mathcal L(E,F)}\) égale à \(u_1\) sur \(E_1\) et à \(u_2\) sur \(E_2\). C’est \({u(x_1+x_2)=u_1(x_1)+u_2(x_2)}\).</p>
+<p>La projection est le cas \({u_1(x)=x}\), \({u_2(x)=0}\).</p>
+<h3>Espaces isomorphes</h3>
+<p>\(E\) et \(F\) sont <b>isomorphes</b> s’il existe un isomorphisme de \(E\) sur \(F\). Si \(E\) et \(F\) sont de dimension finie :</p>
+<div class="co-key">\[E\text{ et }F\text{ isomorphes}\iff\dim E=\dim F\]</div>
+<p>Un isomorphisme envoie une base sur une base. Réciproquement, on envoie une base de \(E\) sur une base de \(F\). Donc tout \(\mathbb K\)-espace de dimension \({n\ge1}\) est isomorphe à \(\mathbb K^n\) : la dimension classe tous ces espaces. Par exemple, \({(a,b,c)\mapsto a+bX+cX^2}\) est un isomorphisme de \(\mathbb R^3\) sur \(\mathbb R_2[X]\).</p>
+<h3>Dimension de \(\mathcal L(E,F)\)</h3>
+<p>Si \(E\) et \(F\) sont de dimension finie, \(\mathcal L(E,F)\) aussi :</p>
+<div class="co-key">\[\dim\mathcal L(E,F)=\dim E\times\dim F\]</div>
+<details><summary>Voir la démonstration</summary><p>Soit \({(e_1,\dots,e_p)}\) une base de \(E\) et \({(f_1,\dots,f_n)}\) une base de \(F\). Soit \(u_{i,j}\) l’application linéaire qui envoie \(e_j\) sur \(f_i\), et les autres vecteurs de la base sur \(0_F\).</p><p>Si \({u(e_j)=\sum_ia_{i,j}f_i}\) pour tout \(j\), alors \(u\) et \({\sum_{i,j}a_{i,j}u_{i,j}}\) ont les mêmes images sur la base : elles sont égales. Et ces coefficients \(a_{i,j}\) sont uniques. Les \(np\) applications \(u_{i,j}\) forment donc une base. (Si \(E\) ou \(F\) est nul, les deux membres valent 0.)</p></details>
+</div>
+<aside><div><b>Pour montrer \({u=v}\)</b>Montre que \(u\) et \(v\) sont égales sur une <b>base</b>. Pas besoin de tester tous les vecteurs.</div><div><b class="is-trap">Piège</b>On ne peut pas choisir librement les images d’une famille <b>liée</b>. Si \({c=a+b}\), alors \(u(c)\) est imposé : \({u(a)+u(b)}\).</div></aside>
+</section>
+
+<section data-title="12. Théorème du rang">
+<div>
+<h2>12. Le théorème du rang</h2>
+<p>\({u\in\mathcal L(E,F)}\) est <b>de rang fini</b> si \(\operatorname{Im} u\) est de dimension finie. Son <b>rang</b> est \({\operatorname{rg}(u)=\dim\operatorname{Im} u}\).</p>
+<h3>La forme géométrique</h3>
+<p><b>Théorème.</b> Soit \({u\in\mathcal L(E,F)}\) et \(S\) un supplémentaire de \(\operatorname{Ker} u\) dans \(E\). Alors \(u\) induit un <b>isomorphisme de \(S\) sur \(\operatorname{Im} u\)</b>.</p>
+<div class="co-fig"><svg viewBox="0 0 440 294" style="max-width:440px" role="img" aria-label="u envoie tout le noyau sur 0, et le supplémentaire S sur l’image, de façon bijective"><rect class="w" x="14" y="44" width="190" height="196" rx="18"/><rect class="w" x="256" y="44" width="170" height="196" rx="18"/><path class="w" style="stroke:#B8620E;stroke-width:3.4" d="M62 230L148 110"/><path class="v" style="stroke-width:3.4" d="M26 192L192 146"/><path class="v" style="stroke-width:3.4" d="M270 200L414 142"/><circle cx="105" cy="170" r="4" fill="#121E35"/><circle cx="345" cy="170" r="4" fill="#121E35"/><text class="it" x="118" y="100" font-size="20" style="fill:#B8620E"><tspan font-style="normal" font-family="KaTeX_Main">Ker</tspan> u</text><text class="it vt" x="172" y="138" font-size="20" >S</text><text class="it vt" x="356" y="132" font-size="20" ><tspan font-style="normal" font-family="KaTeX_Main">Im</tspan> u</text><text class="it" x="30" y="72" font-size="20" >E</text><text class="it" x="394" y="72" font-size="20" >F</text><text class="it" x="98" y="200" font-size="20" >0</text><text class="it" x="356" y="194" font-size="20" >0</text><path class="v" d="M196 150C225 128 250 150 272 188"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(272 188) rotate(152)"/><path class="w" style="stroke:#B8620E" d="M78 214C150 285 290 275 338 184"/><path class="w" style="stroke:#B8620E" d="M-6 9L0 0L6 9" transform="translate(339 182) rotate(27)"/><text class="sm" style="font-size:16px" x="220" y="26" text-anchor="middle" fill="currentColor">S → Im u : isomorphisme</text><text class="sm" style="font-size:16px" x="214" y="286" text-anchor="middle">tout le noyau va sur 0</text></svg></div>
+<p><b>Démonstration.</b> Soit \({v:S\to\operatorname{Im} u}\), \({x\mapsto u(x)}\).</p>
+<ul><li><b>Injective.</b> \({\operatorname{Ker} v=S\cap\operatorname{Ker} u=\{0_E\}}\).</li><li><b>Surjective.</b> Soit \({y=u(x)}\). On écrit \({x=k+s}\) avec \({k\in\operatorname{Ker} u}\) et \({s\in S}\). Alors \({y=u(k)+u(s)=v(s)}\).</li></ul>
+<h3>Le théorème du rang</h3>
+<p>Si \(E\) est <b>de dimension finie</b> et \({u\in\mathcal L(E,F)}\), alors \(u\) est de rang fini et :</p>
+<div class="co-key">\[\dim E=\dim\operatorname{Ker} u+\operatorname{rg}(u)\]</div>
+<p>En effet, \(\operatorname{Ker} u\) a un supplémentaire \(S\), de dimension \({\dim E-\dim\operatorname{Ker} u}\), et \(S\) est isomorphe à \(\operatorname{Im} u\).</p>
+<p>Bouge \(k\) pour \({u(x,y)=(x+y,\,x+ky)}\), de \(\mathbb R^2\) dans \(\mathbb R^2\). Ce que l’image perd, le noyau le gagne.</p>
+<div class="co-fig co-lab" data-lab="evRang">
+<div class="co-row"><label for="evK"><b>Bouge \(k\) :</b></label><output for="evK"></output></div>
+<div class="co-row"><input id="evK" type="range" min="0" max="6" step="1" value="4"></div>
+<div><svg data-plot="depart" viewBox="0 0 420 300" role="img" aria-label="Le plan de départ : un quadrillage, les vecteurs e1 et e2, et le noyau de u"></svg><p>Départ : la grille et le noyau</p></div>
+<div><svg data-plot="arrivee" viewBox="0 0 300 300" role="img" aria-label="Le plan d’arrivée : l’image de la grille par u"></svg><p>Arrivée : l’image de la grille</p></div>
+<div class="co-row is-picks"><button type="button" data-q="0">\(k=-1\)</button><button type="button" data-q="4">\(k=1\)</button><button type="button" data-q="6">\(k=2\)</button></div>
+</div>
+<h3>Conséquence 1 : injective = surjective</h3>
+<p>Soit \({u\in\mathcal L(E,F)}\), avec \(E\) et \(F\) de <b>même dimension finie</b>. Alors :</p>
+<div class="co-key">\[u\text{ bijective}\iff u\text{ injective}\iff u\text{ surjective}\]</div>
+<p>En effet, \({\dim\operatorname{Ker} u=0}\) équivaut à \({\operatorname{rg}(u)=\dim E=\dim F}\), donc à \({\operatorname{Im} u=F}\).</p>
+<p>Pour \({u\in\mathcal L(E)}\), avec \(E\) de dimension finie, être inversible à gauche (il existe \({v\in\mathcal L(E)}\) avec \({vu=\mathrm{id}_E}\)), être inversible à droite (\({uv=\mathrm{id}_E}\)) et être inversible sont équivalents. Car \({vu=\mathrm{id}_E}\) rend \(u\) injectif, et \({uv=\mathrm{id}_E}\) rend \(u\) surjectif. Dans les deux cas, \({v=u^{-1}}\).</p>
+<h3>Conséquence 2 : rang d’une composée</h3>
+<p>Soit \(E,F,G\) de dimension finie, \({u\in\mathcal L(E,F)}\) et \({v\in\mathcal L(F,G)}\). Alors :</p>
+<div class="co-key">\[\operatorname{rg}(v\circ u)\le\min(\operatorname{rg}(u),\operatorname{rg}(v))\]</div>
+<p>Et le rang ne change pas si on compose par un <b>isomorphisme</b>, à gauche ou à droite.</p>
+<details><summary>Voir la démonstration</summary><p>\({\operatorname{Im}(v\circ u)=v(\operatorname{Im} u)}\). C’est inclus dans \(\operatorname{Im} v\), donc \({\operatorname{rg}(v\circ u)\le\operatorname{rg}(v)}\). Et c’est l’image de \(\operatorname{Im} u\) par la restriction de \(v\) : le théorème du rang donne \({\dim v(\operatorname{Im} u)\le\dim\operatorname{Im} u=\operatorname{rg}(u)}\).</p><p>Si \(v\) est un isomorphisme, \({u=v^{-1}\circ(v\circ u)}\), donc \({\operatorname{rg}(u)\le\operatorname{rg}(v\circ u)}\) : égalité. Si \(u\) est un isomorphisme, \({v=(v\circ u)\circ u^{-1}}\) donne \({\operatorname{rg}(v)\le\operatorname{rg}(v\circ u)}\).</p></details>
+<h3>Les équations linéaires</h3>
+<p>Une <b>équation linéaire</b> est de la forme \({u(x)=a}\), avec \({u\in\mathcal L(E,F)}\), \({a\in F}\) et \({x\in E}\) inconnu. L’ensemble des solutions est soit <b>vide</b>, soit :</p>
+<div class="co-key">\[x_0+\operatorname{Ker} u=\{x_0+y\ ;\ y\in\operatorname{Ker} u\}\]</div>
+<p>où \(x_0\) est <b>une</b> solution particulière. En effet, \({u(x)=a=u(x_0)}\) équivaut à \({x-x_0\in\operatorname{Ker} u}\).</p>
+<div class="co-fig"><svg viewBox="0 0 440 260" style="max-width:440px" role="img" aria-label="Les solutions forment une droite parallèle au noyau, qui passe par la solution particulière x zéro"><path class="w" style="stroke:#B8620E" d="M30.0 251.0L397.5 104.0"/><path class="v" style="stroke-width:3.4" d="M47.5 177.0L400.0 36.0"/><path class="dash"  d="M270 155L340 60"/><path d="M120 215L190 120" style="fill:none;stroke:#121E35;stroke-width:2.4"/><path d="M-6 9L0 0L6 9" transform="translate(190 120) rotate(36.4)" style="fill:none;stroke:#121E35;stroke-width:2.4"/><path d="M120 215L270 155" style="fill:none;stroke:#B8620E;stroke-width:3"/><path d="M-6 9L0 0L6 9" transform="translate(270 155) rotate(68.2)" style="fill:none;stroke:#B8620E;stroke-width:3"/><circle cx="190" cy="120" r="6" fill="var(--tone)"/><circle cx="340" cy="60" r="6" fill="var(--tone)"/><circle cx="120" cy="215" r="4" fill="#121E35"/><text class="it" x="118" y="241" font-size="20" >0</text><text class="it" x="160" y="110" font-size="20" >x<tspan font-size="70%" dy="5"><tspan font-style="normal" font-family="KaTeX_Main">0</tspan></tspan></text><text class="it" x="264" y="181" font-size="20" style="fill:#B8620E">y</text><text class="it" x="306" y="46" font-size="20" >x<tspan font-size="70%" dy="5"><tspan font-style="normal" font-family="KaTeX_Main">0</tspan></tspan><tspan dy="-5"> + y</tspan></text><text class="it" x="340" y="152" font-size="20" style="fill:#B8620E"><tspan font-style="normal" font-family="KaTeX_Main">Ker</tspan> u</text><text class="it vt" x="14" y="138" font-size="20" >x<tspan font-size="70%" dy="5"><tspan font-style="normal" font-family="KaTeX_Main">0</tspan></tspan><tspan dy="-5"> + </tspan><tspan font-style="normal" font-family="KaTeX_Main">Ker</tspan> u</text></svg></div>
+<p>Tu connais déjà quatre exemples :</p>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th>Équation</th><th>\(u(x)\)</th><th>\(\operatorname{Ker} u\)</th></tr></thead><tbody>
+<tr><td>Système \({AX=B}\)</td><td>\(AX\)</td><td>solutions de \({AX=0}\)</td></tr>
+<tr><td>\({y'+a(x)y=b(x)}\)</td><td>\({y'+ay}\)</td><td>une droite</td></tr>
+<tr><td>\({y''+ay'+by=f(x)}\)</td><td>\({y''+ay'+by}\)</td><td>dimension 2</td></tr>
+<tr><td>\({u_{n+1}=au_n+b}\)</td><td>la suite \((u_{n+1}-au_n)\)</td><td>les suites \((\lambda a^n)\)</td></tr>
+</tbody></table></div>
+<p><b>Exemple.</b> \({u_{n+1}=2u_n+3}\). La suite constante \(-3\) convient. Donc les solutions sont les suites \({u_n=-3+\lambda2^n}\), avec \({\lambda\in\mathbb K}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Le théorème ne dit <b>pas</b> que \({E=\operatorname{Ker} u\oplus\operatorname{Im} u}\). Pour \({u(x,y)=(y,0)}\), noyau et image sont la même droite.</div><div><b class="is-trap">Piège</b>En dimension infinie, « injective = surjective » est faux. Sur \(\mathbb K[X]\), \({P\mapsto P'}\) est surjective mais pas injective : elle annule les constantes.</div><div><b>Hors programme</b>Le mot « sous-espace affine » en général. Retiens l’image : la solution est \(\operatorname{Ker} u\) déplacé de \(x_0\).</div></aside>
+</section>
+
+<section data-title="13. Hyperplans">
+<div>
+<h2>13. Formes linéaires et hyperplans</h2>
+<p>Une <b>forme linéaire</b> sur \(E\) est une application linéaire de \(E\) dans \(\mathbb K\). Exemples : \({(x,y,z)\mapsto2x-y}\), \({P\mapsto P(1)}\).</p>
+<p>Si \({(e_1,\dots,e_n)}\) est une base de \(E\), l’application \({x\mapsto x_i}\), qui donne la \(i\)-ième coordonnée, est la \(i\)-ième <b>forme coordonnée</b>. Toute forme linéaire est combinaison de ces formes :</p>
+<div class="co-key">\[\varphi(x)=a_1x_1+\cdots+a_nx_n,\quad a_i=\varphi(e_i)\]</div>
+<p>Un <b>hyperplan</b> de \(E\) est le noyau d’une forme linéaire <b>non nulle</b>.</p>
+<h3>Hyperplan et droite</h3>
+<p><b>Théorème.</b> Soit \(H\) un hyperplan de \(E\). Pour toute droite \(D\) non contenue dans \(H\), \({E=H\oplus D}\). Réciproquement, tout supplémentaire d’une droite est un hyperplan.</p>
+<details><summary>Voir la démonstration</summary><p>Soit \({H=\operatorname{Ker}\varphi}\) et \({D=\operatorname{vect}(a)}\), avec \({a\notin H}\), donc \({\varphi(a)\ne0}\).</p><p>Si \({\lambda a\in H}\), alors \({\lambda\varphi(a)=0}\), donc \({\lambda=0}\) : \({H\cap D=\{0_E\}}\). Pour \({x\in E}\), on pose \({\lambda=\frac{\varphi(x)}{\varphi(a)}}\). Alors \({\varphi(x-\lambda a)=0}\), donc \({x=(x-\lambda a)+\lambda a}\) est dans \({H+D}\).</p><p>Réciproquement, soit \({E=H\oplus D}\) avec \({D=\operatorname{vect}(a)}\), \({a\ne0_E}\). Tout \(x\) s’écrit d’une seule façon \({x=h+\lambda a}\). L’application \({\varphi:x\mapsto\lambda}\) est linéaire, non nulle car \({\varphi(a)=1}\), et son noyau est \(H\).</p></details>
+<p>Donc, si \({\dim E=n}\) avec \({n\ge1}\), les hyperplans de \(E\) sont exactement les sous-espaces de dimension \({n-1}\).</p>
+<h3>Équation d’un hyperplan</h3>
+<p>Dans une base de \(E\), un hyperplan a une équation :</p>
+<div class="co-key">\[a_1x_1+\cdots+a_nx_n=0,\quad (a_1,\dots,a_n)\ne(0,\dots,0)\]</div>
+<ul><li>Dans \(\mathbb R^2\), les hyperplans sont les <b>droites vectorielles</b> : \({ax+by=0}\).</li><li>Dans \(\mathbb R^3\), ce sont les <b>plans vectoriels</b> : \({ax+by+cz=0}\).</li></ul>
+<p>Deux équations donnent le même hyperplan si et seulement si leurs coefficients sont proportionnels.</p>
+<details><summary>Pourquoi ?</summary><p>Soit \({\varphi,\psi}\) deux formes linéaires non nulles de même noyau \(H\), et \({a\notin H}\). Soit \({c=\frac{\psi(a)}{\varphi(a)}}\), qui est non nul. Les formes \(\psi\) et \(c\varphi\) sont égales sur \(H\) (elles y sont nulles) et en \(a\). Comme \({E=H\oplus\operatorname{vect}(a)}\), \({\psi=c\varphi}\). La réciproque est immédiate.</p></details>
+<p><b>Exemple.</b> Une équation du plan \({\operatorname{vect}((1,2,0),(0,1,1))}\) ? On cherche \({ax+by+cz}\), nulle en ces deux vecteurs : \({a+2b=0}\) et \({b+c=0}\). Avec \({b=1}\) : \({a=-2}\), \({c=-1}\). Le plan est \({-2x+y-z=0}\).</p>
+</div>
+<aside><div><b>Gain de temps</b>\({\{P\in\mathbb K_n[X]:P(1)=0\}}\) est le noyau d’une forme linéaire non nulle. Sa dimension est \({(n+1)-1=n}\), sans calcul.</div><div><b class="is-trap">Piège</b>Dans \(\mathbb R^3\), <b>une</b> équation non nulle donne un plan. Pour une droite, il en faut deux.</div></aside>
+</section>
+
+<section data-title="La méthode">
+<div>
+<h2>La méthode pour tous les exercices</h2>
+<ol><li><b>Montrer un sous-espace :</b> \(\operatorname{vect}\), noyau, image ou intersection. Sinon : \(0_E\) dedans, puis \({\lambda x+\mu y}\).</li><li><b>Trouver une base :</b> des équations, résous-les. Une famille, applique Gauss et lis les pivots.</li><li><b>Montrer une base :</b> bon nombre de vecteurs, puis seulement libre.</li><li><b>Montrer \({E=F\oplus G}\) :</b> intersection nulle et dimensions. Sans dimension finie : analyse, synthèse.</li><li><b>Étudier \(u\) :</b> linéaire, puis noyau, puis rang par le théorème, puis image.</li><li><b>Montrer que \(u\) est bijective :</b> mêmes dimensions finies, puis \({\operatorname{Ker} u=\{0_E\}}\).</li><li><b>Relation sur \(u\) :</b> \({u^2=u}\) projecteur, \({u^2=\mathrm{id}_E}\) symétrie, sinon isole \(\mathrm{id}_E\) pour trouver \(u^{-1}\).</li></ol>
+</div>
+<aside><div><b>Le contrôle</b>Vérifie \({\dim\operatorname{Ker} u+\operatorname{rg}(u)=\dim E}\). L’espace de <b>départ</b>, pas celui d’arrivée. Si l’égalité est fausse, il y a une erreur dans le noyau ou dans l’image.</div><div><b>Avant de citer la dimension</b>Écris que l’espace est de dimension finie. La plupart des théorèmes en ont besoin.</div></aside>
+</section>
+</div>
+
+<div data-course-panel="summary">
+<div class="co-bar"><div><h2>La fiche</h2><p>Cache les formules, dis-les de tête, puis vérifie.</p></div><button type="button" class="in-button" data-course-hide>Tout cacher</button></div>
+<div class="co-rows">
+<div><div><b>Sous-espace</b><small>\(F\subset E\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(0_E\in F\) et \({\lambda x+\mu y\in F}\) pour tous \({x,y\in F}\), \({\lambda,\mu\in\mathbb K}\)</span></button></div>
+<div><div><b>Famille libre</b><small>Avec les quantificateurs</small></div><button type="button" class="co-formula" aria-pressed="false"><span>Pour tous \(\lambda_i\) : \({\sum\lambda_ix_i=0_E}\) implique tous les \({\lambda_i=0}\)</span></button></div>
+<div><div><b>Supplémentaires</b><small>\(E=F\oplus G\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({E=F+G}\) et \({F\cap G=\{0_E\}}\) : écriture unique \({x=x_F+x_G}\)</span></button></div>
+<div><div><b>Dimensions à connaître</b><small>\(\mathbb K^n\), \(\mathbb K_n[X]\), \(\mathcal M_{n,p}(\mathbb K)\), \(\mathcal L(E,F)\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(n,\quad n+1,\quad np,\quad \dim E\times\dim F\)</span></button></div>
+<div><div><b>Raccourci pour une base</b><small>\(n\) vecteurs, \({\dim E=n}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>base \(\iff\) libre \(\iff\) génératrice</span></button></div>
+<div><div><b>Égalité de sous-espaces</b><small>\({F\subset G}\), \(G\) de dimension finie</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\dim F=\dim G\iff F=G\)</span></button></div>
+<div><div><b>Grassmann</b><small>\(F\) et \(G\) de dimension finie</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\dim(F+G)=\dim F+\dim G\)<br>\({}-\dim(F\cap G)\)</span></button></div>
+<div><div><b>Rang d’une famille</b><small>\(p\) vecteurs de \(E\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\operatorname{rg}(x_1,\dots,x_p)=\dim\operatorname{vect}(x_1,\dots,x_p)}\)<br>Il vaut \(p\) \(\iff\) libre</span></button></div>
+<div><div><b>Injective, surjective, image</b><small>\((x_i)\) génératrice de \(E\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\operatorname{Ker} u=\{0_E\}\qquad\operatorname{Im} u=F\)<br>\(\operatorname{Im} u=\operatorname{vect}(\{u(x_i),i\in I\})\)</span></button></div>
+<div><div><b>Projecteur, symétrie</b><small>\(p,s\in\mathcal L(E)\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(p^2=p\qquad s^2=\mathrm{id}_E\qquad s=2p-\mathrm{id}_E\)</span></button></div>
+<div><div><b>Théorème du rang</b><small>\(E\) de dimension finie, \(u\in\mathcal L(E,F)\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\dim E=\dim\operatorname{Ker} u+\operatorname{rg}(u)\)</span></button></div>
+<div><div><b>Même dimension finie</b><small>\(\dim E=\dim F\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(u\) bijective \(\iff\) injective \(\iff\) surjective</span></button></div>
+<div><div><b>Équation linéaire</b><small>\({u(x)=a}\), avec \(x_0\) une solution</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(x_0+\operatorname{Ker} u\)</span></button></div>
+<div><div><b>Hyperplan</b><small>\({\dim E=n}\), avec \(n\ge1\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\operatorname{Ker}\varphi}\) avec \({\varphi\ne0}\), de dimension \(n-1\)</span></button></div>
+</div>
+<p class="co-traps"><b>Les 3 pièges.</b> L’union de deux sous-espaces n’est pas un sous-espace en général. Le théorème du rang donne des dimensions, pas une somme directe entre le noyau et l’image. L’équivalence entre injective et surjective demande des dimensions finies égales.</p>
+</div>
+
+<div data-course-panel="easy">
+<h2>Exercices faciles</h2><p class="co-muted">Cherche d’abord seul. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>1. Sous-espace ou pas ?</h3>
+<p>Dans chaque cas, dis si l’ensemble est un sous-espace vectoriel, et démontre-le.</p>
+<ol><li>\({A=\{(x,y,z)\in\mathbb R^3:x+2y-z=0\}}\). Si oui, donne une base et la dimension.</li><li>\({B=\{(x,y)\in\mathbb R^2:x+y=1\}}\).</li><li>\({C=\{(x,y)\in\mathbb R^2:xy=0\}}\).</li><li>\({D=\{f\in\mathcal C(\mathbb R,\mathbb R):f(0)=2f(1)\}}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Teste d’abord le vecteur nul. S’il est dedans, teste une somme de deux vecteurs simples.</p></details>
+<details><summary>Correction</summary><ol><li><b>Oui.</b> \({z=x+2y}\), donc \({(x,y,z)=x(1,0,1)+y(0,1,2)}\). Ainsi \({A=\operatorname{vect}((1,0,1),(0,1,2))}\) : c’est un sous-espace. Ces deux vecteurs ne sont pas colinéaires, donc ils forment une base de \(A\), et \({\dim A=2}\).</li><li><b>Non.</b> \({0+0\ne1}\), donc \({(0,0)\notin B}\).</li><li><b>Non.</b> \((1,0)\) et \((0,1)\) sont dans \(C\). Leur somme \((1,1)\) n’y est pas, car \({1\times1\ne0}\).</li><li><b>Oui.</b> \(D\) est une partie de l’espace vectoriel \(\mathbb R^{\mathbb R}\). La fonction nulle est continue et vérifie \({0=2\times0}\). Soit \({f,g\in D}\) et \({\lambda,\mu\in\mathbb R}\). La fonction \({h=\lambda f+\mu g}\) est continue et \({h(0)=\lambda\,2f(1)+\mu\,2g(1)=2h(1)}\). Donc \({h\in D}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>2. Extraire et compléter une base</h3>
+<p>Dans \(\mathbb R^4\), soit \({v_1=(1,0,1,2)}\), \({v_2=(1,1,0,1)}\), \({v_3=(2,1,1,3)}\), \({v_4=(0,1,-1,0)}\) et \({F=\operatorname{vect}(v_1,v_2,v_3,v_4)}\).</p>
+<ol><li>Trouve le rang de \({(v_1,v_2,v_3,v_4)}\) et une base de \(F\) extraite de cette famille.</li><li>Trouve une équation de \(F\).</li><li>Complète la base de \(F\) en une base de \(\mathbb R^4\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Mets les vecteurs en colonnes et échelonne. Si \({\dim F=3}\), \(F\) est un hyperplan de \(\mathbb R^4\) : une seule équation suffit.</p></details>
+<details><summary>Correction</summary><ol><li>On place les vecteurs en colonnes :\[\begin{pmatrix}1&amp;1&amp;2&amp;0\\0&amp;1&amp;1&amp;1\\1&amp;0&amp;1&amp;-1\\2&amp;1&amp;3&amp;0\end{pmatrix}\]\({L_3\leftarrow L_3-L_1}\) et \({L_4\leftarrow L_4-2L_1}\), puis \({L_3\leftarrow L_3+L_2}\) et \({L_4\leftarrow L_4+L_2}\), puis \({L_3\leftrightarrow L_4}\) :\[\begin{pmatrix}\mathbf1&amp;1&amp;2&amp;0\\0&amp;\mathbf1&amp;1&amp;1\\0&amp;0&amp;0&amp;\mathbf1\\0&amp;0&amp;0&amp;0\end{pmatrix}\]Les pivots sont aux colonnes 1, 2 et 4. Le rang vaut <b>3</b> et \((v_1,v_2,v_4)\) est une base de \(F\). On lit aussi \({v_3=v_1+v_2}\).</li><li>\({\dim F=3=4-1}\), donc \(F\) est un hyperplan, d’équation \({ax+by+cz+dt=0}\). On écrit que \(v_1,v_2,v_4\) la vérifient : \({a+c+2d=0}\), \({a+b+d=0}\), \({b-c=0}\). Donc \({c=b}\). Les deux premières donnent \({a+b+2d=0}\) et \({a+b+d=0}\), d’où \({d=0}\) et \({a=-b}\). Avec \({b=1}\), une équation de \(F\) est \({-x+y+z=0}\).</li><li>\({e_1=(1,0,0,0)}\) ne vérifie pas l’équation, donc \({e_1\notin F=\operatorname{vect}(v_1,v_2,v_4)}\). La famille \((v_1,v_2,v_4)\) est libre, donc \((v_1,v_2,v_4,e_1)\) est libre. Elle a 4 vecteurs et \({\dim\mathbb R^4=4}\) : c’est une base de \(\mathbb R^4\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>3. Un hyperplan de polynômes</h3>
+<p>Soit \({E=\mathbb R_3[X]}\) et \({H=\{P\in E:P(1)=0\}}\).</p>
+<ol><li>Montre que \(H\) est un hyperplan de \(E\). Quelle est sa dimension ?</li><li>Donne une équation de \(H\) dans la base canonique \({(1,X,X^2,X^3)}\).</li><li>Montre que \({(X-1,\,(X-1)^2,\,(X-1)^3)}\) est une base de \(H\).</li><li>Trouve les coordonnées de \({X^3-1}\) dans cette base.</li><li>Montre que \({E=H\oplus\operatorname{vect}(1)}\) et décompose \({X^3+X}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>\({P\mapsto P(1)}\) est une forme linéaire. Pour la question 4, pose \({Y=X-1}\).</p></details>
+<details><summary>Correction</summary><ol><li>Soit \({\varphi:E\to\mathbb R}\), \({P\mapsto P(1)}\). Elle est linéaire : \({(\lambda P+\mu Q)(1)=\lambda P(1)+\mu Q(1)}\). Elle n’est pas nulle, car \({\varphi(1)=1}\). Donc \({H=\operatorname{Ker}\varphi}\) est un hyperplan, et \({\dim H=4-1=3}\).</li><li>Si \({P=a_0+a_1X+a_2X^2+a_3X^3}\), l’équation est \({a_0+a_1+a_2+a_3=0}\).</li><li>Ces trois polynômes s’annulent en 1, donc ils sont dans \(H\). Ils sont non nuls et de degrés distincts 1, 2, 3 : la famille est libre. Elle a 3 vecteurs et \({\dim H=3}\) : c’est une base de \(H\).</li><li>Avec \({X=Y+1}\) : \({(Y+1)^3-1=Y^3+3Y^2+3Y}\). Les coordonnées de \({X^3-1}\) sont \((3,3,1)\).</li><li>\({\varphi(1)=1\ne0}\), donc la droite \(\operatorname{vect}(1)\) n’est pas contenue dans \(H\). D’après le cours, \({E=H\oplus\operatorname{vect}(1)}\). Pour \({P=X^3+X}\), \({P(1)=2}\), donc :\[X^3+X=\underbrace{(X^3+X-2)}_{\in H}+\underbrace{2}_{\in\operatorname{vect}(1)}\]</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>4. Noyau, image, équation</h3>
+<p>Soit \({u:\mathbb R^3\to\mathbb R^3}\), \({u(x,y,z)=(x+2y-z,\,2x+y+z,\,x-y+2z)}\).</p>
+<ol><li>Montre que \(u\) est linéaire.</li><li>Trouve une base de \(\operatorname{Ker} u\), puis le rang de \(u\). Est-elle bijective ?</li><li>Trouve une base et une équation de \(\operatorname{Im} u\).</li><li>\(\operatorname{Ker} u\) et \(\operatorname{Im} u\) sont-ils supplémentaires dans \(\mathbb R^3\) ?</li><li>Résous \({u(x,y,z)=(3,3,0)}\), puis \({u(x,y,z)=(1,0,0)}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Additionne les deux premières équations du noyau. Pour la question 5, commence par regarder si le second membre est dans l’image.</p></details>
+<details><summary>Correction</summary><ol><li>Soit \({v=(x,y,z)}\), \({v'=(x',y',z')}\) et \({\lambda,\mu\in\mathbb R}\). La première coordonnée de \({u(\lambda v+\mu v')}\) est \({(\lambda x+\mu x')+2(\lambda y+\mu y')-(\lambda z+\mu z')}\), c’est-à-dire \({\lambda(x+2y-z)+\mu(x'+2y'-z')}\). Le même calcul marche pour les deux autres. Donc \({u(\lambda v+\mu v')=\lambda u(v)+\mu u(v')}\).</li><li>On résout \({u(x,y,z)=0}\). La troisième équation est la deuxième moins la première : on peut l’enlever. La somme des deux premières donne \({3x+3y=0}\), donc \({y=-x}\), puis \({z=x+2y=-x}\). Réciproquement, \((x,-x,-x)\) convient. Donc \({\operatorname{Ker} u=\operatorname{vect}((1,-1,-1))}\), de base \({((1,-1,-1))}\). Le théorème du rang donne \({\operatorname{rg}(u)=3-1=2}\). \(u\) n’est pas injective, donc pas bijective.</li><li>\({u(e_1)=(1,2,1)}\) et \({u(e_2)=(2,1,-1)}\) sont dans \(\operatorname{Im} u\) et non colinéaires. Comme \({\operatorname{rg}(u)=2}\), ils forment une base de \(\operatorname{Im} u\). Ces deux vecteurs vérifient \({a-b+c=0}\). Cette équation est celle d’un plan, et \(\operatorname{Im} u\) est un plan inclus dedans : c’est donc l’équation de \(\operatorname{Im} u\).</li><li>\((1,-1,-1)\) ne vérifie pas \({a-b+c=0}\), car \({1+1-1=1}\). Donc \({\operatorname{Ker} u\cap\operatorname{Im} u=\{0\}}\). De plus \({1+2=3}\). Donc <b>oui</b>, \({\mathbb R^3=\operatorname{Ker} u\oplus\operatorname{Im} u}\).</li><li>\({3-3+0=0}\) : \((3,3,0)\) est dans l’image. Avec \({y=0}\), les deux premières équations donnent \({3x=6}\), donc \({x=2}\) et \({z=-1}\). La troisième est vraie : \({2-2=0}\). Les solutions sont :\[\{(2,0,-1)+\lambda(1,-1,-1)\ ;\ \lambda\in\mathbb R\}\]\({1-0+0\ne0}\) : \((1,0,0)\) n’est pas dans l’image. La seconde équation n’a <b>aucune</b> solution.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>5. Reconnaître un projecteur</h3>
+<p>Soit \({p:\mathbb R^2\to\mathbb R^2}\), \({p(x,y)=(3x-2y,\,3x-2y)}\). On admet que \(p\) est linéaire.</p>
+<ol><li>Montre que \(p\) est un projecteur.</li><li>Sur quelle droite \(F\), et parallèlement à quelle droite \(G\) ?</li><li>Décompose \((1,0)\) dans \({\mathbb R^2=F\oplus G}\).</li><li>Donne \(s(x,y)\), où \(s\) est la symétrie par rapport à \(F\) parallèlement à \(G\).</li><li>Que valent \(s^{-1}\) et \(s^{2027}\) ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Calcule \(p(a,a)\). Puis \({F=\operatorname{Im} p}\) et \({G=\operatorname{Ker} p}\).</p></details>
+<details><summary>Correction</summary><ol><li>Pour tout réel \(a\), \({p(a,a)=(3a-2a,3a-2a)=(a,a)}\). Or \(p(x,y)\) est de la forme \((a,a)\), avec \({a=3x-2y}\). Donc \({p(p(x,y))=p(x,y)}\). \(p\) est linéaire et \({p^2=p}\) : c’est un projecteur.</li><li>\({\operatorname{Im} p\subset\operatorname{vect}((1,1))}\) et \({p(1,1)=(1,1)}\), donc \({F=\operatorname{Im} p=\operatorname{vect}((1,1))}\). \({p(x,y)=0}\) équivaut à \({3x=2y}\), donc \({G=\operatorname{Ker} p=\operatorname{vect}((2,3))}\).</li><li>\({p(1,0)=(3,3)}\). Donc \({(1,0)=(3,3)+(-2,-3)}\), avec \({(3,3)\in F}\) et \({(-2,-3)\in G}\).</li><li>\({s=2p-\mathrm{id}}\), donc \({s(x,y)=(6x-4y-x,\,6x-4y-y)}\), c’est-à-dire \({s(x,y)=(5x-4y,\,6x-5y)}\).</li><li>\(s\) est une symétrie, donc \({s^2=\mathrm{id}}\) et \({s^{-1}=s}\). Comme \({2027=2\times1013+1}\), \({s^{2027}=(s^2)^{1013}s=s}\).</li></ol></details></div></article>
+</div>
+
+<div data-course-panel="advanced">
+<h2>Exercices avancés</h2><p class="co-muted">Plusieurs questions qui s’enchaînent, comme au concours.</p>
+
+<article class="co-exo"><div><h3>6. Un endomorphisme qui finit par s’annuler</h3>
+<p>Soit \(E\) un \(\mathbb K\)-espace vectoriel de dimension \({n\ge2}\). Soit \({u\in\mathcal L(E)}\) tel que \({u^n=0}\) et \({u^{n-1}\ne0}\).</p>
+<ol><li>Montre qu’il existe \({x\in E}\) tel que \({\mathcal B=(x,u(x),\dots,u^{n-1}(x))}\) soit une base de \(E\).</li><li>Soit \({k\in\{1,\dots,n-1\}}\). Montre que \({\operatorname{Im} u^k=\operatorname{vect}(u^k(x),\dots,u^{n-1}(x))}\). Déduis-en \(\operatorname{rg}(u^k)\) et \({\dim\operatorname{Ker} u^k}\).</li><li>Soit \({v\in\mathcal L(E)}\) tel que \({uv=vu}\). Montre qu’il existe \({a_0,\dots,a_{n-1}\in\mathbb K}\) tels que \({v=a_0\mathrm{id}_E+a_1u+\cdots+a_{n-1}u^{n-1}}\).</li><li>Soit \(\mathcal C\) l’ensemble des \(v\) qui commutent avec \(u\). Montre que \(\mathcal C\) est un sous-espace de \(\mathcal L(E)\) et trouve sa dimension.</li><li>Vérifie que la dérivation \({P\mapsto P'}\) sur \(\mathbb R_{n-1}[X]\) est un exemple. Quel \(x\) peut-on prendre ?</li></ol></div>
+<div><details><summary>Indice</summary><p>1. Prends \(x\) avec \({u^{n-1}(x)\ne0}\). Dans une combinaison nulle, applique \(u^{n-1}\), puis \(u^{n-2}\), etc.<br>3. Décompose \(v(x)\) dans la base \(\mathcal B\), puis compare deux applications sur cette base.</p></details>
+<details><summary>Correction</summary><ol><li>\({u^{n-1}\ne0}\), donc il existe \(x\) tel que \({u^{n-1}(x)\ne0_E}\). Soit \({\lambda_0x+\lambda_1u(x)+\cdots+\lambda_{n-1}u^{n-1}(x)=0_E}\). Supposons les \(\lambda_i\) non tous nuls, et soit \(j\) le plus petit indice avec \({\lambda_j\ne0}\). On applique \(u^{n-1-j}\). Pour \({i>j}\), le terme contient \(u^{n-1-j+i}(x)\), avec \({n-1-j+i\ge n}\) : il est nul. Il reste \({\lambda_ju^{n-1}(x)=0_E}\), donc \({\lambda_j=0}\) : contradiction. La famille est libre. Elle a \(n\) vecteurs et \({\dim E=n}\) : c’est une base.</li><li>\(\mathcal B\) engendre \(E\), donc \(\operatorname{Im} u^k\) est engendrée par les \({u^k(u^i(x))=u^{k+i}(x)}\), pour \({0\le i\le n-1}\). Ceux avec \({k+i\ge n}\) sont nuls. Il reste \({u^k(x),\dots,u^{n-1}(x)}\). C’est une sous-famille de la base \(\mathcal B\), donc elle est libre. Elle a \({n-k}\) vecteurs : \({\operatorname{rg}(u^k)=n-k}\). Le théorème du rang donne \({\dim\operatorname{Ker} u^k=n-(n-k)=k}\).</li><li>\(\mathcal B\) est une base, donc il existe \({a_0,\dots,a_{n-1}}\) tels que \({v(x)=a_0x+a_1u(x)+\cdots+a_{n-1}u^{n-1}(x)}\). Soit \({w=a_0\mathrm{id}_E+\cdots+a_{n-1}u^{n-1}}\). Alors \({v(x)=w(x)}\). Comme \(v\) commute avec \(u\), il commute avec chaque \(u^i\), et \(w\) aussi. Donc :\[\begin{aligned}v(u^i(x))&amp;=u^i(v(x))\\&amp;=u^i(w(x))=w(u^i(x))\end{aligned}\]\(v\) et \(w\) sont égales sur la base \(\mathcal B\), donc \({v=w}\).</li><li>L’application nulle commute avec \(u\). Si \({v,w\in\mathcal C}\), alors \({u(\lambda v+\mu w)=\lambda vu+\mu wu=(\lambda v+\mu w)u}\) par bilinéarité. Donc \(\mathcal C\) est un sous-espace. D’après 3, \({\mathcal C\subset\operatorname{vect}(\mathrm{id}_E,u,\dots,u^{n-1})}\), et l’autre inclusion est vraie car les puissances de \(u\) commutent avec \(u\). Cette famille est libre : si \({\sum\lambda_iu^i=0}\), on applique en \(x\), et \(\mathcal B\) libre donne tous les \({\lambda_i=0}\). Donc \({\dim\mathcal C=n}\).</li><li>\({\dim\mathbb R_{n-1}[X]=n}\). La dérivation est linéaire, et elle envoie \(\mathbb R_{n-1}[X]\) dans lui-même. Dériver \(n\) fois un polynôme de degré au plus \({n-1}\) donne 0, donc \({u^n=0}\). Et \({u^{n-1}(X^{n-1})=(n-1)!\ne0}\). On peut prendre \({x=X^{n-1}}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>7. Une différence pour calculer une somme</h3>
+<p>Soit \({n\ge1}\) et \({E=\mathbb R_n[X]}\). Pour \({P\in E}\), on pose \({\Delta(P)=P(X+1)-P(X)}\).</p>
+<ol><li>Montre que \(\Delta\) est un endomorphisme de \(E\).</li><li>Montre que si \({\deg P=d\ge1}\), alors \({\deg\Delta(P)=d-1}\). Déduis-en \(\operatorname{Ker}\Delta\).</li><li>Montre que \({\operatorname{Im}\Delta=\mathbb R_{n-1}[X]}\). \(\Delta\) est-elle un automorphisme de \(E\) ?</li><li>On prend \({n=3}\). Résous l’équation \({\Delta(P)=X^2}\).</li><li>Déduis-en une formule pour \({S_N=0^2+1^2+\cdots+N^2}\), avec \({N\in\mathbb N}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>2. Développe \({(X+1)^k-X^k}\) avec la formule du binôme.<br>3. Une inclusion et l’égalité des dimensions.<br>5. Somme télescopique.</p></details>
+<details><summary>Correction</summary><ol><li>Si \({\deg P\le n}\), alors \(P(X+1)\) est aussi de degré au plus \(n\), donc \({\Delta(P)\in E}\). De plus, pour \({P,Q\in E}\) et \({\lambda,\mu\in\mathbb R}\) :\[\begin{aligned}&amp;\Delta(\lambda P+\mu Q)\\&amp;=\lambda P(X+1)+\mu Q(X+1)\\&amp;\quad-\lambda P-\mu Q\\&amp;=\lambda\Delta(P)+\mu\Delta(Q)\end{aligned}\]</li><li>Pour \({k\ge1}\), \({\Delta(X^k)=(X+1)^k-X^k}\) commence par \(kX^{k-1}\) : son degré est \({k-1}\). De plus \({\Delta(1)=0}\). Soit \({P=a_dX^d+\cdots+a_0}\) avec \({a_d\ne0}\) et \({d\ge1}\). Alors \({\Delta(P)=\sum_{k=1}^da_k\Delta(X^k)}\) a pour terme de degré \({d-1}\) le terme \(da_dX^{d-1}\), qui est non nul, et rien au-dessus. Donc \({\deg\Delta(P)=d-1}\).<br>Si \({\deg P\ge1}\), alors \({\Delta(P)\ne0}\). Et les constantes sont dans le noyau. Donc \({\operatorname{Ker}\Delta=\mathbb R_0[X]}\), la droite des polynômes constants.</li><li>D’après 2, \({\operatorname{Im}\Delta\subset\mathbb R_{n-1}[X]}\). \(E\) est de dimension finie \({n+1}\), donc le théorème du rang donne \({\operatorname{rg}(\Delta)=(n+1)-1=n=\dim\mathbb R_{n-1}[X]}\). Une inclusion et la même dimension finie : \({\operatorname{Im}\Delta=\mathbb R_{n-1}[X]}\). \(\Delta\) n’est pas injective, donc ce n’est <b>pas</b> un automorphisme.</li><li>\({X^2\in\mathbb R_2[X]=\operatorname{Im}\Delta}\), donc il y a des solutions. On cherche \({P_0=aX^3+bX^2+cX}\) :\[\begin{aligned}\Delta(P_0)=\ &amp;3aX^2+(3a+2b)X\\&amp;+(a+b+c)\end{aligned}\]Donc \({a=\frac13}\), \({b=-\frac12}\), \({c=\frac16}\). Les solutions sont \({P_0+\operatorname{Ker}\Delta}\) :\[P=\tfrac13X^3-\tfrac12X^2+\tfrac16X+\lambda,\quad\lambda\in\mathbb R\]</li><li>Pour tout \({k\in\mathbb N}\), \({k^2=P_0(k+1)-P_0(k)}\). La somme est télescopique : \({S_N=P_0(N+1)-P_0(0)=P_0(N+1)}\). Or \({P_0=\frac16X(X-1)(2X-1)}\), donc :\[S_N=\frac{N(N+1)(2N+1)}6\]</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>8. Quand deux rangs s’additionnent</h3>
+<p>Soit \(E\) un \(\mathbb K\)-espace vectoriel de dimension finie \({n\ge1}\), et \({u,v\in\mathcal L(E)}\).</p>
+<ol><li>Montre que \({\operatorname{Im}(u+v)\subset\operatorname{Im} u+\operatorname{Im} v}\). Déduis-en \({\operatorname{rg}(u+v)\le\operatorname{rg}(u)+\operatorname{rg}(v)}\).</li><li>Montre que \({|\operatorname{rg}(u)-\operatorname{rg}(v)|\le\operatorname{rg}(u+v)}\).</li></ol>
+<p>On suppose maintenant \({u+v=\mathrm{id}_E}\) et \({\operatorname{rg}(u)+\operatorname{rg}(v)\le n}\).</p>
+<ol start="3"><li>Montre que \({E=\operatorname{Im} u\oplus\operatorname{Im} v}\).</li><li>Montre que \({u^2=u}\) et \({vu=0}\), puis que \({\operatorname{Ker} u=\operatorname{Im} v}\). Qui sont \(u\) et \(v\) ?</li><li>Réciproquement, soit \(p\) un projecteur de \(E\). Montre que \({\operatorname{rg}(p)+\operatorname{rg}(\mathrm{id}_E-p)=n}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>1. Grassmann.<br>2. \({u=(u+v)+(-v)}\).<br>4. Écris \(u(x)\) de deux façons dans \({\operatorname{Im} u\oplus\operatorname{Im} v}\).</p></details>
+<details><summary>Correction</summary><ol><li>Pour \({x\in E}\), \({(u+v)(x)=u(x)+v(x)\in\operatorname{Im} u+\operatorname{Im} v}\), d’où l’inclusion. Avec la formule de Grassmann, \({\operatorname{rg}(u+v)\le\dim(\operatorname{Im} u+\operatorname{Im} v)}\), et cette dimension vaut \({\operatorname{rg}(u)+\operatorname{rg}(v)-\dim(\operatorname{Im} u\cap\operatorname{Im} v)}\). Elle est donc au plus \({\operatorname{rg}(u)+\operatorname{rg}(v)}\).</li><li>\({\operatorname{Im}(-v)=\operatorname{Im} v}\), donc \({\operatorname{rg}(-v)=\operatorname{rg}(v)}\). On applique 1 à \({u=(u+v)+(-v)}\) : \({\operatorname{rg}(u)\le\operatorname{rg}(u+v)+\operatorname{rg}(v)}\). Donc \({\operatorname{rg}(u)-\operatorname{rg}(v)\le\operatorname{rg}(u+v)}\). On échange les rôles de \(u\) et \(v\) : \({\operatorname{rg}(v)-\operatorname{rg}(u)\le\operatorname{rg}(u+v)}\). D’où le résultat.</li><li>Pour tout \(x\), \({x=u(x)+v(x)}\), donc \({E=\operatorname{Im} u+\operatorname{Im} v}\). Grassmann donne :\[\begin{aligned}\dim(\operatorname{Im} u\cap\operatorname{Im} v)&amp;=\operatorname{rg}(u)+\operatorname{rg}(v)-n\\&amp;\le0\end{aligned}\]Cette dimension est donc nulle, et \({\operatorname{Im} u\cap\operatorname{Im} v=\{0_E\}}\). La somme est directe.</li><li>Soit \({x\in E}\) et \({y=u(x)}\). Comme \({u+v=\mathrm{id}_E}\), \({y=u(y)+v(y)}\), avec \({u(y)\in\operatorname{Im} u}\) et \({v(y)\in\operatorname{Im} v}\). Mais aussi \({y=y+0_E}\), avec \({y\in\operatorname{Im} u}\) et \({0_E\in\operatorname{Im} v}\). Par unicité, \({u(y)=y}\) et \({v(y)=0_E}\). Donc \({u^2=u}\) et \({vu=0}\).<br>Ensuite \({uv=u(\mathrm{id}_E-u)=u-u^2=0}\), donc \({\operatorname{Im} v\subset\operatorname{Ker} u}\). Et \({\dim\operatorname{Ker} u=n-\operatorname{rg}(u)=\operatorname{rg}(v)}\), car \({\operatorname{rg}(u)+\operatorname{rg}(v)=n}\) d’après 3. Donc \({\operatorname{Ker} u=\operatorname{Im} v}\).<br>\(u\) est la projection sur \(\operatorname{Im} u\) parallèlement à \(\operatorname{Im} v\). Et \({v=\mathrm{id}_E-u}\) envoie \({x=x_1+x_2}\) sur \(x_2\) : c’est la projection sur \(\operatorname{Im} v\) parallèlement à \(\operatorname{Im} u\).</li><li>\({\operatorname{Im}(\mathrm{id}_E-p)=\operatorname{Ker} p}\). En effet, \({p(x-p(x))=p(x)-p^2(x)=0_E}\). Et si \({p(x)=0_E}\), alors \({x=(\mathrm{id}_E-p)(x)}\). Le théorème du rang donne \({\operatorname{rg}(p)+\dim\operatorname{Ker} p=n}\), donc \({\operatorname{rg}(p)+\operatorname{rg}(\mathrm{id}_E-p)=n}\).</li></ol></details></div></article>
+</div>

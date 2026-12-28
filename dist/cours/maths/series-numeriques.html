@@ -1,0 +1,319 @@
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<!-- Séries numériques. PCSI, programme officiel de mathématiques, partie 3.6.
+     Texte, formules en LaTeX entre \( \) ou \[ \], figures en SVG. Le reste est fait par /course.js. -->
+<div data-course-panel="course">
+<p data-course-lead>Peut-on additionner une infinité de nombres et trouver un résultat fini ? Parfois oui : 1 + 1/2 + 1/4 + 1/8 + ... donne 2. Parfois non : 1 + 1/2 + 1/3 + 1/4 + ... dépasse tous les nombres. Ce chapitre t’apprend à trancher.</p>
+
+<section data-title="1. Sommes partielles">
+<div>
+<h2>1. Une série, c’est une suite de sommes</h2>
+<p>Soit \((u_k)_{k\in\mathbb N}\) une suite de nombres complexes. On additionne ses termes un par un. On obtient les <b>sommes partielles</b> :</p>
+<div class="co-key">\[S_n=\sum_{k=0}^nu_k=u_0+u_1+\cdots+u_n\]</div>
+<p>La <b>série de terme général</b> \(u_k\), ou série associée à la suite \((u_k)\), se note \(\sum u_k\). Étudier la série, c’est étudier la suite \((S_n)\).</p>
+<ul><li>La série <b>converge</b> si \((S_n)\) a une limite finie \({S\in\mathbb C}\).</li><li>Sinon, elle <b>diverge</b>.</li></ul>
+<p>Dire si elle converge ou diverge, c’est donner sa <b>nature</b>.</p>
+<h3>Somme et reste</h3>
+<p>Si la série converge, sa <b>somme</b> est la limite \(S\). Son <b>reste</b> d’ordre \(n\) est ce qui manque à \(S_n\) :</p>
+<div class="co-key">\[S=\sum_{k=0}^{+\infty}u_k\]\[R_n=S-S_n=\sum_{k=n+1}^{+\infty}u_k\]</div>
+<p>On a toujours \({R_n\to0}\), car \({S_n\to S}\).</p>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 186" role="img" aria-label="Segment de longueur 2 rempli par des morceaux de longueur 1, un demi, un quart et ainsi de suite : S_2 est la partie déjà remplie, R_2 ce qui reste"><path class="ax" d="M40 92H560"/><path d="M40.0 92H300.0" style="fill:none;stroke:var(--tone);stroke-width:8;opacity:1"/><path d="M300.0 92H430.0" style="fill:none;stroke:var(--tone);stroke-width:8;opacity:0.55"/><path d="M430.0 92H495.0" style="fill:none;stroke:var(--tone);stroke-width:8;opacity:1"/><path d="M495.0 92H527.5" style="fill:none;stroke:#B8620E;stroke-width:8;opacity:0.55"/><path d="M527.5 92H543.8" style="fill:none;stroke:#B8620E;stroke-width:8;opacity:1"/><path d="M543.8 92H551.9" style="fill:none;stroke:#B8620E;stroke-width:8;opacity:0.55"/><path d="M551.9 92H555.9" style="fill:none;stroke:#B8620E;stroke-width:8;opacity:1"/><path d="M555.9 92H558.0" style="fill:none;stroke:#B8620E;stroke-width:8;opacity:0.55"/><path d="M558.0 92H559.0" style="fill:none;stroke:#B8620E;stroke-width:8;opacity:1"/><path class="ax" d="M40.0 78V106"/><path class="ax" d="M300.0 78V106"/><path class="ax" d="M430.0 78V106"/><path class="ax" d="M495.0 78V106"/><path class="ax" d="M527.5 78V106"/><path class="ax" d="M543.8 78V106"/><path class="ax" d="M551.9 78V106"/><path class="ax" d="M560.0 78V106"/><text class="sm" x="170.0" y="66" text-anchor="middle">1</text><text class="sm" x="365.0" y="66" text-anchor="middle">½</text><text class="sm" x="462.5" y="66" text-anchor="middle">¼</text><text class="sm" x="560" y="66" text-anchor="middle">2</text><path class="v" d="M40 128V138H492.0V128"/><path class="v" style="stroke:#B8620E" d="M498.0 128V138H560V128"/><text class="it vt" x="267.5" y="170" text-anchor="middle">S<tspan font-size="70%" dy="5" style="font-style:normal">2</tspan></text><text class="it" style="fill:#B8620E" x="527.5" y="170" text-anchor="middle">R<tspan font-size="70%" dy="5" style="font-style:normal">2</tspan></text></svg></div>
+<p><b>Exemple.</b> Pour \({u_k=\frac1{2^k}}\) : \({S_n=2-\frac1{2^n}}\). Donc la série converge, \({S=2}\) et \({R_n=\frac1{2^n}}\).</p>
+<h3>Le début ne compte pas pour la nature</h3>
+<p>Une série peut commencer à un rang \(n_0\) : on la note \({\sum_{n\ge n_0}u_n}\). Si tu changes un nombre fini de termes, la nature ne change pas. La somme, elle, change.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Ne confonds pas trois objets. \(\sum u_k\) est la série. \(S_n\) est une somme finie. \({\sum_{k=0}^{+\infty}u_k}\) est un nombre, qui existe <b>seulement si</b> la série converge.</div><div><b>À retenir</b>\({u_n=S_n-S_{n-1}}\) pour \(n\ge1\). Les sommes partielles redonnent les termes.</div></aside>
+</section>
+
+<section data-title="2. Premiers tests">
+<div>
+<h2>2. Le terme général et les séries géométriques</h2>
+<p><b>Théorème.</b> Si \(\sum u_n\) converge, alors \({u_n\to0}\).</p>
+<p><b>Démonstration.</b> Pour \(n\ge1\), \({u_n=S_n-S_{n-1}\to S-S=0}\).</p>
+<p>Donc, si \((u_n)\) ne tend pas vers 0, la série diverge. On dit qu’elle <b>diverge grossièrement</b>. C’est le premier test à faire.</p>
+<p><b>Exemple.</b> \({\sum\frac{n}{2n+1}}\) diverge grossièrement, car \({\frac n{2n+1}\to\frac12}\). Même chose pour \(\sum(-1)^n\) : le terme général n’a pas de limite.</p>
+<h3>La réciproque est fausse</h3>
+<p>\({\frac1n\to0}\), et pourtant la <b>série harmonique</b> \({\sum_{n\ge1}\frac1n}\) diverge. En effet, si \({H_n=\sum_{k=1}^n\frac1k}\) :\[H_{2n}-H_n=\sum_{k=n+1}^{2n}\frac1k\ge n\times\frac1{2n}=\frac12\]Si \((H_n)\) convergeait, cette différence tendrait vers 0. C’est impossible.</p>
+<h3>Les séries géométriques</h3>
+<p>Soit \({z\in\mathbb C}\). La série \({\sum_{n\ge0}z^n}\) converge <b>si, et seulement si</b>, \({|z|&lt;1}\). Dans ce cas :</p>
+<div class="co-key">\[\sum_{n=0}^{+\infty}z^n=\frac1{1-z}\]</div>
+<p><b>Démonstration.</b></p>
+<ul><li>Si \({|z|\ge1}\), alors \({|z^n|=|z|^n\ge1}\). Le terme général ne tend pas vers 0 : la série diverge grossièrement.</li><li>Si \({|z|&lt;1}\), alors \({z\ne1}\) et \({S_n=\dfrac{1-z^{n+1}}{1-z}}\). Or \({|z^{n+1}|=|z|^{n+1}\to0}\), donc \({S_n\to\dfrac1{1-z}}\).</li></ul>
+<p>Si la somme commence au rang \(p\), on factorise par le premier terme :\[\sum_{n=p}^{+\infty}z^n=\frac{z^p}{1-z}\]</p>
+<p><b>Exemple.</b> Avec \({z=\frac i2}\), \({|z|=\frac12&lt;1}\) et la somme vaut \({\dfrac1{1-\frac i2}=\dfrac{2}{2-i}=\dfrac{4+2i}5}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>« \({u_n\to0}\), donc la série converge » est l’erreur la plus grave du chapitre. Pense toujours à \(\frac1n\).</div><div><b>À retenir</b>Somme géométrique : <b>premier terme</b> divisé par \({1-\text{raison}}\).</div></aside>
+</section>
+
+<section data-title="3. Calculer une somme">
+<div>
+<h2>3. Linéarité et télescopage</h2>
+<h3>Combiner des séries convergentes</h3>
+<p>Si \(\sum u_n\) et \(\sum v_n\) convergent, alors pour tous \({\lambda,\mu\in\mathbb C}\), la série \({\sum(\lambda u_n+\mu v_n)}\) converge et :</p>
+<div class="co-key">\[\sum_{n=0}^{+\infty}(\lambda u_n+\mu v_n)\]\[=\lambda\sum_{n=0}^{+\infty}u_n+\mu\sum_{n=0}^{+\infty}v_n\]</div>
+<p>Autrement dit, les séries convergentes forment un <b>espace vectoriel</b>, et la somme est une application <b>linéaire</b>. Il suffit de passer à la limite dans les sommes partielles.</p>
+<p>Conséquences utiles :</p>
+<ul><li>convergente + divergente = <b>divergente</b> ;</li><li>divergente + divergente : on ne peut rien dire ;</li><li>\(\sum u_n\) converge si, et seulement si, \({\sum\mathrm{Re}(u_n)}\) et \({\sum\mathrm{Im}(u_n)}\) convergent.</li></ul>
+<h3>Le lien entre suite et série</h3>
+<p>La suite \((u_n)\) et la <b>série télescopique</b> \({\sum(u_k-u_{k+1})}\) ont <b>la même nature</b>. En effet, tout se simplifie sauf les bouts :</p>
+<div class="co-key">\[\sum_{k=0}^n(u_k-u_{k+1})=u_0-u_{n+1}\]</div>
+<p>Si \({u_n\to\ell}\), la somme de la série vaut donc \({u_0-\ell}\).</p>
+<p><b>Exemple 1.</b> Pour \(k\ge1\), \({\dfrac1{k(k+1)}=\dfrac1k-\dfrac1{k+1}}\). Donc la série converge et :\[\sum_{k=1}^{+\infty}\frac1{k(k+1)}=1-0=1\]</p>
+<p><b>Exemple 2.</b> \({\ln\left(1+\frac1k\right)=\ln(k+1)-\ln k}\). La suite \((\ln k)\) diverge, donc \({\sum_{k\ge1}\ln\left(1+\frac1k\right)}\) diverge. Pourtant, son terme général tend vers 0.</p>
+<p>Ce lien marche dans les deux sens. Pour prouver qu’une suite converge, tu peux étudier la série des différences \({\sum(u_{k+1}-u_k)}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>N’écris jamais \({\sum_{k=1}^{+\infty}\frac1k-\sum_{k=1}^{+\infty}\frac1{k+1}}\). Ces deux séries divergent. Travaille sur la somme <b>finie</b>, puis passe à la limite.</div><div><b>Au concours</b>Devant une fraction en \(k\), décompose-la en éléments simples, puis cherche un télescopage.</div></aside>
+</section>
+
+<section data-title="4. Termes positifs">
+<div>
+<h2>4. Séries à termes positifs</h2>
+<p>Ici, \({u_n\ge0}\) pour tout \(n\). Alors \({S_{n+1}-S_n=u_{n+1}\ge0}\) : la suite \((S_n)\) est <b>croissante</b>. Le théorème de la limite monotone donne :</p>
+<div class="co-key">\[\sum u_n\text{ converge}\iff(S_n)\text{ est majorée}\]</div>
+<p>Dans ce cas, \({S_n\le S}\) pour tout \(n\). Sinon, \({S_n\to+\infty}\). On convient alors d’écrire \({\sum_{n=0}^{+\infty}u_n=+\infty}\).</p>
+<p>Avec cette convention, la somme d’une série à termes positifs a toujours un sens, fini ou infini.</p>
+<h3>L’ordre des termes ne compte pas</h3>
+<p>Une suite \((v_n)\) est une <b>permutation</b> de \((u_n)\) s’il existe une bijection \({\sigma:\mathbb N\to\mathbb N}\) telle que \({v_n=u_{\sigma(n)}}\) pour tout \(n\). Ce sont les mêmes termes, dans un autre ordre.</p>
+<p><b>Théorème.</b> Si \({u_n\ge0}\) et si \(\sum u_n\) converge, alors \(\sum u_{\sigma(n)}\) converge aussi, et :</p>
+<div class="co-key">\[\sum_{n=0}^{+\infty}u_{\sigma(n)}=\sum_{n=0}^{+\infty}u_n\]</div>
+<details><summary>Voir la démonstration</summary><p>Soit \(N\in\mathbb N\) et soit \(M\) le plus grand des entiers \({\sigma(0),\dots,\sigma(N)}\). Ces entiers sont <b>distincts</b> et compris entre 0 et \(M\). Les termes sont positifs, donc :\[\sum_{n=0}^Nu_{\sigma(n)}\le\sum_{k=0}^Mu_k\le\sum_{k=0}^{+\infty}u_k\]</p><p>Les sommes partielles de \(\sum v_n\) sont majorées. Donc \(\sum v_n\) converge, et sa somme est inférieure ou égale à celle de \(\sum u_n\).</p><p>Mais \({u_n=v_{\sigma^{-1}(n)}}\) : la suite \((u_n)\) est aussi une permutation de \((v_n)\). On échange les rôles et on obtient l’autre inégalité.</p></details>
+</div>
+<aside><div><b class="is-trap">Piège</b>Pour des termes de signe quelconque, « sommes partielles majorées » ne suffit pas. Pour \(\sum(-1)^n\), les sommes valent 1 ou 0, et la série diverge.</div><div><b>À retenir</b>Tout reste vrai si \({u_n\ge0}\) seulement à partir d’un certain rang : \({(S_n)}\) est croissante après ce rang. Si les termes sont tous négatifs, étudie \(\sum(-u_n)\).</div></aside>
+</section>
+
+<section data-title="5. Comparer">
+<div>
+<h2>5. Comparer deux séries à termes positifs</h2>
+<p>L’idée : on compare la série étudiée à une série déjà connue.</p>
+<h3>Terme à terme</h3>
+<p><b>Théorème.</b> On suppose \({0\le u_n\le v_n}\) à partir d’un certain rang.</p>
+<ul><li>Si \(\sum v_n\) converge, alors \(\sum u_n\) converge.</li><li>Si \(\sum u_n\) diverge, alors \(\sum v_n\) diverge.</li></ul>
+<p>Si l’inégalité est vraie dès le rang 0, on a aussi \({\sum_{n=0}^{+\infty}u_n\le\sum_{n=0}^{+\infty}v_n}\).</p>
+<p><b>Démonstration.</b> On peut supposer l’inégalité vraie dès le rang 0. Si \(\sum v_n\) converge, alors \({\sum_{k=0}^nu_k\le\sum_{k=0}^nv_k\le\sum_{k=0}^{+\infty}v_k}\). Les sommes partielles de \(\sum u_n\) sont majorées, donc la série converge. Le deuxième point est la contraposée.</p>
+<h3>Domination et équivalence</h3>
+<p>On suppose \({u_n\ge0}\) et \({v_n\ge0}\) à partir d’un certain rang.</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>On sait que</th><th>On conclut</th></tr></thead><tbody>
+<tr><td>\({u_n=O(v_n)}\)<br>(en particulier \({u_n=o(v_n)}\))</td><td>Si \(\sum v_n\) converge, alors \(\sum u_n\) converge.<br>Si \(\sum u_n\) diverge, alors \(\sum v_n\) diverge.</td></tr>
+<tr><td>\({u_n\sim v_n}\)</td><td>\(\sum u_n\) et \(\sum v_n\) ont <b>la même nature</b>.</td></tr>
+</tbody></table></div>
+<details><summary>Voir la démonstration</summary><p><b>Domination.</b> Il existe \(C&gt;0\) tel que \({0\le u_n\le C\,v_n}\) à partir d’un certain rang. Or \(\sum v_n\) et \({\sum C\,v_n}\) ont la même nature. On applique la comparaison terme à terme.</p><p><b>Équivalence.</b> Si \({u_n\sim v_n}\), alors \({u_n=O(v_n)}\) et \({v_n=O(u_n)}\). On applique la domination dans les deux sens.</p></details>
+<p><b>Exemples.</b></p>
+<ul><li>\({\frac1{n^2}\sim\frac1{n(n+1)}}\), et \({\sum\frac1{n(n+1)}}\) converge (partie 3). Donc \({\sum_{n\ge1}\frac1{n^2}}\) converge.</li><li>\({\dfrac1{2^n-n}\sim\dfrac1{2^n}}\) et ces termes sont positifs. Donc \({\sum\frac1{2^n-n}}\) converge.</li><li>\({\sin\frac1n\sim\frac1n}\) avec \({\sin\frac1n&gt;0}\) pour \(n\ge1\). Donc \({\sum_{n\ge1}\sin\frac1n}\) diverge.</li></ul>
+</div>
+<aside><div><b class="is-trap">Piège</b>Écris toujours que les termes sont <b>positifs</b>. Sans signe constant, deux termes équivalents peuvent donner deux natures différentes (exercice 7).</div><div><b class="is-trap">Piège</b>Le sens compte. Être plus <b>petit</b> qu’une série divergente ne prouve rien.</div><div><b>À retenir</b>L’équivalent donne la nature, pas la somme : \({\sum_{n\ge1}\frac1{n^2}}\) et \({\sum_{n\ge1}\frac1{n(n+1)}}\) n’ont pas la même somme.</div></aside>
+</section>
+
+<section data-title="6. Les intégrales">
+<div>
+<h2>6. Encadrer par des intégrales</h2>
+<p>Soit \(f\) une fonction <b>continue et décroissante</b> sur \([0,+\infty[\). Pour \({t\in[k,k+1]}\), on a \({f(t)\le f(k)}\). Pour \({t\in[k-1,k]}\), on a \({f(t)\ge f(k)}\). On intègre, avec \(k\ge1\) :</p>
+<div class="co-key">\[\int_k^{k+1}f(t)\,dt\le f(k)\le\int_{k-1}^kf(t)\,dt\]</div>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 292" role="img" aria-label="Courbe décroissante de f : le rectangle de hauteur f(k) entre k − 1 et k est sous la courbe, celui entre k et k + 1 dépasse la courbe"><rect x="185" y="161.6" width="125" height="88.4" fill="var(--tone)" opacity=".22"/><rect x="310" y="161.6" width="125" height="88.4" fill="#B8620E" opacity=".22"/><path class="w" style="stroke:var(--tone)" d="M185 250V161.6H310"/><path class="w" style="stroke:#B8620E" d="M310 161.6H435V250"/><path class="ax" d="M310 250V161.6"/><path class="ax" d="M60 14V250H586"/><path class="dash" d="M60 161.6H185"/><path class="curve" d="M97.5 46.0L103.8 53.6L110.0 60.6L116.2 67.1L122.5 73.2L128.8 78.9L135.0 84.2L141.2 89.3L147.5 94.0L153.8 98.5L160.0 102.7L166.2 106.6L172.5 110.4L178.8 114.0L185.0 117.4L191.2 120.6L197.5 123.7L203.8 126.7L210.0 129.5L216.2 132.1L222.5 134.7L228.8 137.1L235.0 139.5L241.3 141.8L247.5 143.9L253.8 146.0L260.0 148.0L266.2 149.9L272.5 151.8L278.8 153.6L285.0 155.3L291.2 156.9L297.5 158.6L303.8 160.1L310.0 161.6L316.3 163.0L322.5 164.5L328.8 165.8L335.0 167.1L341.2 168.4L347.5 169.6L353.8 170.8L360.0 172.0L366.2 173.1L372.5 174.2L378.8 175.3L385.0 176.3L391.3 177.3L397.5 178.3L403.8 179.3L410.0 180.2L416.2 181.1L422.5 182.0L428.8 182.9L435.0 183.7L441.3 184.5L447.5 185.3L453.8 186.1L460.0 186.9L466.2 187.6L472.5 188.3L478.8 189.0L485.0 189.7L491.2 190.4L497.5 191.1L503.8 191.7L510.0 192.3L516.2 193.0L522.5 193.6L528.8 194.2L535.0 194.8L541.2 195.3L547.5 195.9L553.8 196.4L560.0 197.0L566.2 197.5L572.5 198.0L578.8 198.5"/><text class="it" x="52" y="169.6" text-anchor="end">f(k)</text><text class="it vt" x="150" y="62">f</text><text class="it" x="185" y="280" text-anchor="middle">k − 1</text><text class="it" x="310" y="280" text-anchor="middle">k</text><text class="it" x="435" y="280" text-anchor="middle">k + 1</text><text class="sm vt" x="247.5" y="222" text-anchor="middle">dessous</text><text class="sm" style="fill:#B8620E" x="372.5" y="222" text-anchor="middle">dessus</text></svg></div>
+<p>On additionne ces inégalités. La relation de Chasles donne :</p>
+<div class="co-key">\[\int_0^{n+1}f(t)\,dt\le\sum_{k=0}^nf(k)\]\[\sum_{k=0}^nf(k)\le f(0)+\int_0^nf(t)\,dt\]</div>
+<p>Si \(f\) est <b>croissante</b>, les inégalités changent de sens. Si \(f\) est définie sur \([1,+\infty[\), on part de 1. Si de plus \({f\ge0}\) est décroissante, la série \(\sum f(n)\) converge si, et seulement si, la suite \({\left(\int_0^nf(t)\,dt\right)}\) est majorée.</p>
+<h3>Les séries de Riemann</h3>
+<p>Soit \({\alpha\in\mathbb R}\).</p>
+<div class="co-key">\[\sum_{n\ge1}\frac1{n^\alpha}\text{ converge}\iff\alpha&gt;1\]</div>
+<details><summary>Voir la démonstration</summary><p>Si \({\alpha\le0}\), \({\frac1{n^\alpha}\ge1}\) : divergence grossière.</p><p>Si \({\alpha&gt;0}\), \({f:t\mapsto\frac1{t^\alpha}}\) est continue, positive et décroissante sur \([1,+\infty[\). On regarde la suite \({I_n=\int_1^nf(t)\,dt}\).</p><ul><li>\({\alpha=1}\) : \({I_n=\ln n\to+\infty}\). La série diverge.</li><li>\({\alpha\ne1}\) : \({I_n=\dfrac{n^{1-\alpha}-1}{1-\alpha}}\). Si \({\alpha&lt;1}\), \({I_n\to+\infty}\) et la série diverge. Si \({\alpha&gt;1}\), \({I_n\le\dfrac1{\alpha-1}}\) et la série converge.</li></ul></details>
+<div class="co-fig co-lab" data-lab="serieRiemann">
+<div class="co-row"><label for="serA"><b>Change \(\alpha\) :</b></label><output for="serA"></output></div>
+<div class="co-row"><input id="serA" type="range" min="0" max="8" step="1" value="6"></div>
+<div><svg data-plot="sommes" viewBox="0 0 420 300" role="img" aria-label="Les 40 premières sommes partielles de la série de Riemann pour la valeur de alpha choisie"></svg><p>Les sommes partielles \(S_n\), jusqu’à \({n=40}\)</p></div>
+<div><svg data-plot="aires" viewBox="0 0 300 300" role="img" aria-label="Rectangles d’aire 1 sur n puissance alpha sous la courbe de 1 sur t puissance alpha"></svg><p>Chaque rectangle a pour aire \(\frac1{k^\alpha}\)</p></div>
+<div class="co-row is-picks"><button type="button" data-q="3">Série harmonique</button><button type="button" data-q="4">Juste après 1</button><button type="button" data-q="6">Carrés</button></div>
+</div>
+<p>Compare \({\alpha=1}\) et \({\alpha=1{,}2}\). Les points se ressemblent, mais une série diverge et l’autre converge. Le dessin ne prouve rien : il faut le théorème.</p>
+<h3>Estimer une somme partielle ou un reste</h3>
+<p><b>Somme partielle.</b> Avec \({f(t)=\frac1t}\) :\[\ln(n+1)\le\sum_{k=1}^n\frac1k\le1+\ln n\]On divise par \(\ln n\) : \({\sum_{k=1}^n\frac1k\sim\ln n}\). La série harmonique diverge très lentement.</p>
+<p><b>Reste.</b> Si \({\alpha&gt;1}\) et \(n\ge1\), on encadre \({\sum_{k=n+1}^N\frac1{k^\alpha}}\), puis \({N\to+\infty}\) :</p>
+<div class="co-key">\[\frac1{(\alpha-1)(n+1)^{\alpha-1}}\le R_n\]\[R_n\le\frac1{(\alpha-1)\,n^{\alpha-1}}\]</div>
+<p>Donc \({R_n\sim\dfrac1{(\alpha-1)\,n^{\alpha-1}}}\). Pour \({\sum\frac1{n^2}}\), \({R_n\sim\frac1n}\) : avec 100 termes, il manque encore environ \(0{,}01\).</p>
+</div>
+<aside><div><b>Au concours</b>Compare avec Riemann. Cherche \({\alpha&gt;1}\) tel que \({n^\alpha u_n\to0}\) : alors \({u_n=o\left(\frac1{n^\alpha}\right)}\), et \(\sum u_n\) converge si \({u_n\ge0}\).</div><div><b>Exemple express</b>\({u_n=\dfrac{\ln n}{n^{3/2}}}\). On a \({n^{5/4}u_n=\dfrac{\ln n}{n^{1/4}}\to0}\) et \({\frac54&gt;1}\) : la série converge.</div><div><b class="is-trap">Piège</b>Vérifie la monotonie de \(f\) <b>avant</b> d’encadrer. Sans elle, l’encadrement est faux.</div></aside>
+</section>
+
+<section data-title="7. D’Alembert">
+<div>
+<h2>7. Comparer les quotients : la règle de d’Alembert</h2>
+<h3>La comparaison logarithmique</h3>
+<p>Ici, tous les termes sont <b>strictement positifs</b> à partir d’un certain rang.</p>
+<p><b>Théorème.</b> On suppose qu’à partir d’un certain rang :</p>
+<div class="co-key">\[\frac{u_{n+1}}{u_n}\le\frac{v_{n+1}}{v_n}\]</div>
+<p>Si \(\sum v_n\) converge, alors \(\sum u_n\) converge. Si \(\sum u_n\) diverge, alors \(\sum v_n\) diverge.</p>
+<p><b>Démonstration.</b> L’hypothèse s’écrit \({\dfrac{u_{n+1}}{v_{n+1}}\le\dfrac{u_n}{v_n}}\). La suite \({\left(\frac{u_n}{v_n}\right)}\) est donc décroissante à partir d’un rang \(n_0\). Pour \(n\ge n_0\), \({0&lt;u_n\le\dfrac{u_{n_0}}{v_{n_0}}\,v_n}\). On conclut avec la comparaison terme à terme.</p>
+<h3>La règle de d’Alembert</h3>
+<p>On suppose \({u_n&gt;0}\) à partir d’un certain rang, et \({\dfrac{u_{n+1}}{u_n}\to\ell}\), avec \(\ell\ge0\) réel ou \({\ell=+\infty}\).</p>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th>Limite</th><th>Conclusion</th></tr></thead><tbody>
+<tr><td>\({\ell&lt;1}\)</td><td>\(\sum u_n\) <b>converge</b></td></tr>
+<tr><td>\({\ell&gt;1}\)</td><td>\(\sum u_n\) <b>diverge</b> grossièrement</td></tr>
+<tr><td>\({\ell=1}\)</td><td><b>on ne sait pas</b></td></tr>
+</tbody></table></div>
+<details><summary>Voir la démonstration</summary><p><b>Cas \({\ell&lt;1}\).</b> On choisit \(q\) avec \({\ell&lt;q&lt;1}\). À partir d’un certain rang, \({\dfrac{u_{n+1}}{u_n}\le q=\dfrac{q^{n+1}}{q^n}}\). La série géométrique \(\sum q^n\) converge, donc \(\sum u_n\) converge par comparaison logarithmique.</p><p><b>Cas \({\ell&gt;1}\).</b> À partir d’un certain rang, \({u_{n+1}\ge u_n&gt;0}\). La suite est croissante et strictement positive : elle ne tend pas vers 0.</p><p><b>Cas \({\ell=1}\).</b> Pour \(\frac1n\) et \(\frac1{n^2}\), le quotient tend vers 1. La première série diverge, la seconde converge.</p></details>
+<p><b>Exemple.</b> \({u_n=\dfrac{n!}{n^n}}\) pour \(n\ge1\). On a \({u_n&gt;0}\) et :\[\frac{u_{n+1}}{u_n}=\frac{(n+1)\,n^n}{(n+1)^{n+1}}=\left(\frac n{n+1}\right)^n\]\[=e^{-n\ln\left(1+\frac1n\right)}\to\frac1e&lt;1\]La série converge. En prime, \({\frac{n!}{n^n}\to0}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>\({\dfrac{u_{n+1}}{u_n}&lt;1}\) pour tout \(n\) ne suffit pas. C’est vrai pour \(\frac1n\), qui diverge. Il faut que la <b>limite</b> soit \({&lt;1}\).</div><div><b>Au concours</b>Pense à d’Alembert quand il y a une <b>factorielle</b> ou une <b>puissance</b> \(a^n\). Pour une fraction en \(n\), le quotient tend vers 1 : prends plutôt un équivalent.</div></aside>
+</section>
+
+<section data-title="8. Séries alternées">
+<div>
+<h2>8. Les séries alternées</h2>
+<p>Une série réelle est <b>alternée</b> si ses termes changent de signe à chaque rang. Elle s’écrit \({\sum(-1)^na_n}\) ou \({\sum(-1)^{n+1}a_n}\), avec \({a_n\ge0}\).</p>
+<p><b>Critère spécial de Leibniz.</b> Si la suite réelle \((a_n)\) est <b>décroissante</b> et <b>tend vers 0</b>, alors \({\sum(-1)^na_n}\) <b>converge</b>. De plus, pour tout \(n\) :</p>
+<div class="co-key">\[S_{2n+1}\le S\le S_{2n}\]\[|R_n|\le a_{n+1}\]</div>
+<p>Et \(R_n\) a le signe de son premier terme \({(-1)^{n+1}a_{n+1}}\) (il peut être nul).</p>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 300" role="img" aria-label="Sommes partielles de 1 − 1/2 + 1/3 − … : les rangs pairs descendent vers S, les rangs impairs montent vers S"><path class="ax" d="M50 12V262H590"/><path class="dash" d="M50 157.4H590"/><path class="ax" style="stroke:#B9C3D6" d="M74 25.5L112 240.5L150 97.2L188 204.7L226 118.7L264 190.3L302 128.9L340 182.7L378 134.9L416 177.9L454 138.8L492 174.6L530 141.5L568 172.3"/><circle cx="74.0" cy="25.5" r="6" fill="var(--tone)"/><circle cx="112.0" cy="240.5" r="6" fill="#B8620E"/><circle cx="150.0" cy="97.2" r="6" fill="var(--tone)"/><circle cx="188.0" cy="204.7" r="6" fill="#B8620E"/><circle cx="226.0" cy="118.7" r="6" fill="var(--tone)"/><circle cx="264.0" cy="190.3" r="6" fill="#B8620E"/><circle cx="302.0" cy="128.9" r="6" fill="var(--tone)"/><circle cx="340.0" cy="182.7" r="6" fill="#B8620E"/><circle cx="378.0" cy="134.9" r="6" fill="var(--tone)"/><circle cx="416.0" cy="177.9" r="6" fill="#B8620E"/><circle cx="454.0" cy="138.8" r="6" fill="var(--tone)"/><circle cx="492.0" cy="174.6" r="6" fill="#B8620E"/><circle cx="530.0" cy="141.5" r="6" fill="var(--tone)"/><circle cx="568.0" cy="172.3" r="6" fill="#B8620E"/><text class="it" x="18" y="165.4">S</text><text class="it" x="572" y="288">n</text><text class="sm vt" x="200" y="56">rangs pairs : ils descendent</text><text class="sm" style="fill:#B8620E" x="200" y="246">rangs impairs : ils montent</text></svg></div>
+<p><b>Démonstration.</b> Comme \((a_n)\) décroît vers 0, on a \({a_n\ge0}\). Les sommes d’indices pairs et impairs sont <b>adjacentes</b> :</p>
+<ul><li>\({S_{2n+2}-S_{2n}=a_{2n+2}-a_{2n+1}\le0}\) : \((S_{2n})\) décroît ;</li><li>\({S_{2n+3}-S_{2n+1}=a_{2n+2}-a_{2n+3}\ge0}\) : \((S_{2n+1})\) croît ;</li><li>\({S_{2n}-S_{2n+1}=a_{2n+1}\to0}\).</li></ul>
+<p>Elles ont donc la même limite \(S\), et \({S_n\to S}\). De plus, \({S_{2n+1}\le S\le S_{2n}}\).</p>
+<p>Pour le reste : \({-a_{2n+1}=S_{2n+1}-S_{2n}\le R_{2n}\le0}\). De même, \({S_{2n+1}\le S\le S_{2n+2}}\) donne \({0\le R_{2n+1}\le a_{2n+2}}\).</p>
+<p><b>Exemple.</b> \({\sum_{n\ge0}\frac{(-1)^n}{n+1}}\) converge, car \({\left(\frac1{n+1}\right)}\) décroît vers 0. Sa somme est \(\ln2\), et \({|R_n|\le\frac1{n+2}}\).</p>
+<details><summary>Pourquoi ln 2 ?</summary><p>On a \({\frac1{k+1}=\int_0^1t^k\,dt}\). La somme géométrique de raison \(-t\) donne :\[S_n=\int_0^1\frac{1-(-t)^{n+1}}{1+t}\,dt\]\[S_n=\ln2-\int_0^1\frac{(-t)^{n+1}}{1+t}\,dt\]La dernière intégrale est, en valeur absolue, au plus \({\int_0^1t^{n+1}\,dt=\frac1{n+2}\to0}\).</p></details>
+</div>
+<aside><div><b class="is-trap">Piège</b>La <b>décroissance</b> est indispensable. Pour \(n\ge2\), \({\frac{(-1)^n}{\sqrt n}+\frac1n}\) change de signe à chaque rang et tend vers 0. Pourtant, sa série diverge : convergente + divergente.</div><div><b>Au concours</b>Écris les trois points : signe alterné, \((a_n)\) décroissante, limite 0. Si \((a_n)\) ne décroît qu’à partir du rang \(n_0\), la série converge, mais les résultats sur \(R_n\) valent pour \({n\ge n_0-1}\).</div></aside>
+</section>
+
+<section data-title="9. Convergence absolue">
+<div>
+<h2>9. La convergence absolue</h2>
+<p>Pour des termes réels de signe quelconque, ou complexes, on étudie d’abord les modules. Ils sont positifs, donc les parties 4 à 7 s’appliquent.</p>
+<p><b>Définition.</b> \(\sum u_n\) est <b>absolument convergente</b> si \({\sum|u_n|}\) converge. On dit aussi que la suite \((u_n)\) est <b>sommable</b>.</p>
+<div class="co-key">\[\sum|u_n|\text{ converge}\]\[\implies\sum u_n\text{ converge}\]</div>
+<p><b>Démonstration.</b> Pour \({x\in\mathbb R}\), on pose \({x^+=\max(x,0)}\) et \({x^-=\max(-x,0)}\). Ils sont positifs, \({x=x^+-x^-}\), et \({x^\pm\le|x|}\).</p>
+<p>On a \({|\mathrm{Re}(u_n)|\le|u_n|}\) et \({|\mathrm{Im}(u_n)|\le|u_n|}\). Les quatre suites \({\mathrm{Re}(u_n)^+}\), \({\mathrm{Re}(u_n)^-}\), \({\mathrm{Im}(u_n)^+}\) et \({\mathrm{Im}(u_n)^-}\) sont donc positives et majorées par \(|u_n|\). Par comparaison, leurs quatre séries convergent. Or :\[u_n=\mathrm{Re}(u_n)^+-\mathrm{Re}(u_n)^-\]\[\qquad+\,i\left(\mathrm{Im}(u_n)^+-\mathrm{Im}(u_n)^-\right)\]Par linéarité, \(\sum u_n\) converge.</p>
+<h3>La réciproque est fausse</h3>
+<p>\({\sum_{n\ge1}\frac{(-1)^n}n}\) converge (Leibniz), mais \({\sum\frac1n}\) diverge. Cette série converge sans converger absolument.</p>
+<h3>La domination, version complexe</h3>
+<p>Soient \((u_n)\) une suite <b>complexe</b> et \((v_n)\) une suite de réels <b>positifs</b>. Si \({u_n=O(v_n)}\) et si \(\sum v_n\) converge, alors \(\sum u_n\) converge absolument, donc converge.</p>
+<p>En effet, \({|u_n|\le C\,v_n}\) à partir d’un certain rang.</p>
+<p><b>Exemple.</b> Pour \({\theta\in\mathbb R}\), \({\left|\dfrac{e^{in\theta}}{n^2}\right|=\dfrac1{n^2}}\). Donc \({\sum_{n\ge1}\frac{e^{in\theta}}{n^2}}\) converge absolument.</p>
+<h3>Quand la convergence n’est pas absolue</h3>
+<p>Un développement limité peut découper \(u_n\) en morceaux connus. <b>Exemple.</b> Pour \(n\ge2\) :\[\ln\left(1+\frac{(-1)^n}n\right)=\frac{(-1)^n}n+O\left(\frac1{n^2}\right)\]La première série converge (Leibniz), la seconde converge absolument. Donc la série converge.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Si \({\sum|u_n|}\) diverge, tu ne peux pas conclure pour \(\sum u_n\). Exception : si \({|u_n|\not\to0}\), la divergence est grossière.</div><div><b>Au concours</b>« \({u_n=O\left(\frac1{n^2}\right)}\), donc \(\sum u_n\) converge absolument » : une seule ligne, valable même pour des complexes.</div></aside>
+</section>
+
+<section data-title="10. Suites sommables">
+<div>
+<h2>10. Suites sommables et exponentielle</h2>
+<p>La <b>somme d’une suite sommable</b> \((u_n)\) est \({\sum_{n=0}^{+\infty}u_n}\). Avec la convention de la partie 4, « \((u_n)\) est sommable » s’écrit \({\sum_{n=0}^{+\infty}|u_n|&lt;+\infty}\).</p>
+<p><b>Inégalité triangulaire.</b> Si \((u_n)\) est sommable :</p>
+<div class="co-key">\[\left|\sum_{n=0}^{+\infty}u_n\right|\le\sum_{n=0}^{+\infty}|u_n|\]</div>
+<p>Elle est vraie pour les sommes partielles. On passe à la limite.</p>
+<h3>On peut changer l’ordre</h3>
+<p><b>Théorème (admis).</b> Si \((u_n)\) est sommable et si \(\sigma\) est une bijection de \(\mathbb N\) sur \(\mathbb N\), alors \((u_{\sigma(n)})\) est sommable, et :</p>
+<div class="co-key">\[\sum_{n=0}^{+\infty}u_{\sigma(n)}=\sum_{n=0}^{+\infty}u_n\]</div>
+<p>Sans la convergence absolue, c’est faux : changer l’ordre peut changer la somme. Tu le verras dans l’exercice 6.</p>
+<h3>La série exponentielle</h3>
+<p>Pour tout \({z\in\mathbb C}\), la série \({\sum_{n\ge0}\frac{z^n}{n!}}\) est absolument convergente, et :</p>
+<div class="co-key">\[e^z=\sum_{n=0}^{+\infty}\frac{z^n}{n!}\]</div>
+<p><b>Convergence.</b> Si \({z=0}\), c’est clair. Sinon, \({a_n=\frac{|z|^n}{n!}&gt;0}\) et \({\dfrac{a_{n+1}}{a_n}=\dfrac{|z|}{n+1}\to0&lt;1}\). La règle de d’Alembert conclut.</p>
+<details><summary>Pourquoi la somme <span class="co-nowrap">est-elle</span> l’exponentielle ?</summary><p>La formule de Taylor avec reste intégral, pour \({t\mapsto e^{tz}}\) sur \([0,1]\), donne :\[e^z=\sum_{k=0}^n\frac{z^k}{k!}+\frac{z^{n+1}}{n!}\int_0^1(1-t)^ne^{tz}\,dt\]</p><p>Or \({|e^{tz}|=e^{t\,\mathrm{Re}(z)}\le e^{|z|}}\) pour \({t\in[0,1]}\). Le reste est donc, en module, au plus :\[\frac{|z|^{n+1}}{n!}\times\frac{e^{|z|}}{n+1}=\frac{|z|^{n+1}}{(n+1)!}\,e^{|z|}\to0\]car le terme général d’une série convergente tend vers 0.</p></details>
+<div class="co-fig"><svg viewBox="0 0 320 290" style="max-width:360px" role="img" aria-label="Sommes partielles de la série exponentielle pour z égal i pi, dans le plan complexe : une ligne brisée à angles droits qui s’enroule autour du point −1"><path class="ax" d="M14 166H306M222 276V14"/><path class="v" d="M268.0 166.0L268.0 34.1L41.0 34.1L41.0 251.1L227.7 251.1L227.7 144.0L166.3 144.0L166.3 169.2L177.1 169.2L177.1 165.7L175.9 165.7L175.9 166.0L176.0 166.0L176.0 166.0"/><circle cx="268.0" cy="166.0" r="4.5" fill="var(--tone)"/><circle cx="268.0" cy="34.1" r="4.5" fill="var(--tone)"/><circle cx="41.0" cy="34.1" r="4.5" fill="var(--tone)"/><circle cx="41.0" cy="251.1" r="4.5" fill="var(--tone)"/><circle cx="227.7" cy="251.1" r="4.5" fill="var(--tone)"/><circle cx="227.7" cy="144.0" r="4.5" fill="var(--tone)"/><circle cx="166.3" cy="144.0" r="4.5" fill="var(--tone)"/><circle cx="176.0" cy="166.0" r="6" fill="#B8620E"/><text class="it" x="277" y="188" font-size="18">S<tspan font-size="70%" dy="5" style="font-style:normal">0</tspan></text><text class="it" x="277" y="36" font-size="18">S<tspan font-size="70%" dy="5" style="font-style:normal">1</tspan></text><text class="it" x="35" y="22" font-size="18">S<tspan font-size="70%" dy="5" style="font-style:normal">2</tspan></text><text class="it" x="35" y="275" font-size="18">S<tspan font-size="70%" dy="5" style="font-style:normal">3</tspan></text><text class="it" x="237" y="265" font-size="18">S<tspan font-size="70%" dy="5" style="font-style:normal">4</tspan></text><text class="sm" style="fill:#B8620E" x="168" y="190" text-anchor="end">−1</text></svg></div>
+<p>Sur la figure, \({z=i\pi}\). Chaque terme tourne d’un quart de tour. Les sommes partielles s’enroulent et arrivent à \({e^{i\pi}=-1}\).</p>
+</div>
+<aside><div><b>Pour les probabilités</b>Une variable aléatoire peut prendre une infinité de valeurs. Ses probabilités forment alors une suite positive de somme 1, comme \({\sum_{n=1}^{+\infty}\frac1{2^n}=1}\). La sommabilité servira à définir l’espérance.</div><div><b>Exemple express</b>\({\sum_{n=0}^{+\infty}\frac{(-1)^n2^n}{n!}=e^{-2}}\).</div><div><b>En deuxième année</b>Le produit de deux séries (produit de Cauchy) n’est pas au programme de première année.</div></aside>
+</section>
+
+<section data-title="11. Développement décimal">
+<div>
+<h2>11. L’écriture décimale d’un réel</h2>
+<p>Que veut dire \({\frac13=0{,}333\ldots}\) ? C’est une somme de série : \({\sum_{n=1}^{+\infty}\frac3{10^n}}\).</p>
+<p>Soit \((a_n)_{n\ge1}\) une suite de <b>chiffres</b>, à valeurs dans \({\{0,1,\dots,9\}}\). Comme \({0\le a_n10^{-n}\le9\times10^{-n}}\), la série \({\sum a_n10^{-n}}\) converge.</p>
+<p><b>Théorème.</b> Pour tout réel \({x&gt;0}\), il existe une suite de chiffres \((a_n)\) telle que :</p>
+<div class="co-key">\[x=\lfloor x\rfloor+\sum_{n=1}^{+\infty}a_n10^{-n}\]</div>
+<p>On peut la choisir <b>propre</b> : les \(a_n\) ne sont pas tous égaux à 9 à partir d’un certain rang. Alors elle est <b>unique</b>, et :</p>
+<div class="co-key">\[a_n=\lfloor10^nx\rfloor-10\lfloor10^{n-1}x\rfloor\]</div>
+<details><summary>Voir la démonstration</summary><p>On pose \({A_n=\lfloor10^nx\rfloor}\) et \({a_n=A_n-10A_{n-1}}\) pour \(n\ge1\).</p><p><b>Ce sont des chiffres.</b> \({A_{n-1}\le10^{n-1}x&lt;A_{n-1}+1}\) donne \({10A_{n-1}\le10^nx&lt;10A_{n-1}+10}\). Donc \({10A_{n-1}\le A_n&lt;10A_{n-1}+10}\), et \({a_n\in\{0,\dots,9\}}\).</p><p><b>La somme est \(x\).</b> \({a_n10^{-n}=\frac{A_n}{10^n}-\frac{A_{n-1}}{10^{n-1}}}\) : c’est un télescopage. Donc \({\sum_{n=1}^Na_n10^{-n}=\frac{A_N}{10^N}-\lfloor x\rfloor}\). Or \({x-10^{-N}&lt;\frac{A_N}{10^N}\le x}\), donc \({\frac{A_N}{10^N}\to x}\).</p><p><b>Elle est propre.</b> Si \({a_n=9}\) pour tout \(n&gt;N\), alors \({x=\frac{A_N}{10^N}+\sum_{n=N+1}^{+\infty}9\times10^{-n}=\frac{A_N}{10^N}+10^{-N}}\). C’est contraire à \({10^Nx&lt;A_N+1}\).</p><p><b>Unicité.</b> Soit \((b_n)\) une suite propre qui convient. Le reste \({\sum_{n=N+1}^{+\infty}b_n10^{-n}}\) est positif et <b>strictement</b> inférieur à \(10^{-N}\), car un des \(b_n\) est différent de 9. Donc \({B_N=10^N\left(\lfloor x\rfloor+\sum_{n=1}^Nb_n10^{-n}\right)}\) est un entier qui vérifie \({B_N\le10^Nx&lt;B_N+1}\). Ainsi \({B_N=A_N}\) pour tout \(N\), et \({b_n=B_n-10B_{n-1}=a_n}\).</p><p><b>Lien avec les décimaux.</b> Si un développement finit par des 9 après le rang \(N\), on a vu que \({10^Nx}\) est un entier. Donc \(x\) est décimal. Un réel non décimal n’a que son développement propre.</p></details>
+<h3>Le cas des nombres décimaux</h3>
+<p>Un nombre <b>décimal</b> s’écrit \(\frac p{10^N}\), avec \({p\in\mathbb Z}\) et \({N\in\mathbb N}\).</p>
+<ul><li>Si \(x\) n’est <b>pas</b> décimal, il a un seul développement, et il est propre.</li><li>Si \(x\) est décimal et non entier, il en a exactement deux. Le propre finit par des 0. L’autre finit par des 9.</li></ul>
+<p><b>Exemple.</b> \({0{,}5=0{,}4999\ldots}\) En effet :\[\frac4{10}+\sum_{n=2}^{+\infty}\frac9{10^n}=\frac4{10}+\frac{9\times\frac1{100}}{1-\frac1{10}}=\frac5{10}\]</p>
+<p><b>Exemple.</b> \({0{,}363636\ldots}\) est la somme d’une série géométrique :\[\sum_{n=1}^{+\infty}\frac{36}{100^n}=36\times\frac{\frac1{100}}{1-\frac1{100}}=\frac{36}{99}=\frac4{11}\]</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>\({0{,}999\ldots=1}\), exactement. Ce n’est pas « presque 1 ». Pour \({x=1}\), avec \({\lfloor x\rfloor=1}\) imposé, le seul développement est \({1{,}000\ldots}\)</div><div><b>Pour x négatif</b>On écrit le développement propre de \(-x\), puis on met le signe moins devant.</div></aside>
+</section>
+
+<section data-title="La méthode">
+<div>
+<h2>La méthode pour trouver la nature d’une série</h2>
+<ol><li><b>Le terme général</b> <span class="co-nowrap">tend-il</span> vers 0 ? Si non, divergence grossière. C’est fini.</li><li><b>Le type.</b> Géométrique, Riemann, exponentielle, télescopique ? Conclus tout de suite.</li><li><b>Le signe.</b> Positif : passe à l’étape 4. Sinon, étudie d’abord \({|u_n|}\) avec l’étape 4.</li><li><b>L’outil</b> pour des termes positifs. D’abord un <b>équivalent</b>. Avec \(n!\) ou \(a^n\) : <b>d’Alembert</b>. Avec un \(\ln\) : \({n^\alpha u_n}\) ou une <b>intégrale</b>.</li><li><b>Pas de convergence absolue ?</b> Essaie <b>Leibniz</b>, ou un développement limité qui découpe \(u_n\).</li><li><b>La somme</b>, si on la demande : télescopage, série géométrique ou exponentielle.</li></ol>
+</div>
+<aside><div><b>Le réflexe</b>Avant chaque théorème, écris le signe de \(u_n\). C’est l’hypothèse que l’on oublie le plus.</div><div><b>Le contrôle</b>Pour une somme calculée, additionne les 4 ou 5 premiers termes. Tu dois t’approcher du résultat.</div></aside>
+</section>
+</div>
+
+<div data-course-panel="summary">
+<div class="co-bar"><div><h2>La fiche</h2><p>Cache les formules, dis-les de tête, puis vérifie.</p></div><button type="button" class="in-button" data-course-hide>Tout cacher</button></div>
+<div class="co-rows">
+<div><div><b>Convergence, somme, reste</b><small>Avec \({S_n=\sum_{k=0}^nu_k}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(S_n\to S\in\mathbb C\qquad R_n=S-S_n\to0\)</span></button></div>
+<div><div><b>Condition nécessaire</b><small>Sinon, divergence grossière</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\sum u_n\) converge \(\implies u_n\to0\)</span></button></div>
+<div><div><b>Série géométrique</b><small>\(z\in\mathbb C\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>Converge si, et seulement si, \({|z|&lt;1}\)<br>\(\displaystyle\sum_{n=0}^{+\infty}z^n=\frac1{1-z}\)</span></button></div>
+<div><div><b>Télescopage</b><small>La suite et la série ont la même nature</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\displaystyle\sum_{k=0}^n(u_k-u_{k+1})=u_0-u_{n+1}\)</span></button></div>
+<div><div><b>Termes positifs</b><small>\({u_n\ge0}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\sum u_n\) converge \(\iff(S_n)\) majorée</span></button></div>
+<div><div><b>Comparaison</b><small>Termes positifs, à partir d’un certain rang</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({u_n\le v_n}\) ou \({u_n=O(v_n)}\) : \(\sum v_n\) converge \(\implies\sum u_n\) converge<br>\({u_n\sim v_n}\) : même nature</span></button></div>
+<div><div><b>Riemann</b><small>\(\alpha\in\mathbb R\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\displaystyle\sum_{n\ge1}\frac1{n^\alpha}\) converge \(\iff\alpha&gt;1\)</span></button></div>
+<div><div><b>Série et intégrale</b><small>\(f\) continue et décroissante</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\displaystyle\int_k^{k+1}f\le f(k)\le\int_{k-1}^kf\)</span></button></div>
+<div><div><b>Comparaison logarithmique</b><small>\({u_n&gt;0}\) et \({v_n&gt;0}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\dfrac{u_{n+1}}{u_n}\le\dfrac{v_{n+1}}{v_n}\) et \(\sum v_n\) converge<br>\(\implies\sum u_n\) converge</span></button></div>
+<div><div><b>Règle de d’Alembert</b><small>\({u_n&gt;0}\) et \({\frac{u_{n+1}}{u_n}\to\ell}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\ell&lt;1}\) : converge<br>\({\ell&gt;1}\) : diverge<br>\({\ell=1}\) : on ne sait pas</span></button></div>
+<div><div><b>Critère de Leibniz</b><small>\((a_n)\) décroissante, de limite 0</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\sum(-1)^na_n\) converge, \({|R_n|\le a_{n+1}}\)<br>\(R_n\) a le signe de \((-1)^{n+1}\)</span></button></div>
+<div><div><b>Convergence absolue</b><small>\((u_n)\) est sommable</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\sum|u_n|\) converge \(\implies\sum u_n\) converge<br>\(\displaystyle\Bigl|\sum_{n=0}^{+\infty}u_n\Bigr|\le\sum_{n=0}^{+\infty}|u_n|\)</span></button></div>
+<div><div><b>Permutation des termes</b><small>\(\sigma\) bijection de \(\mathbb N\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\((u_n)\) sommable : \(\displaystyle\sum_{n=0}^{+\infty}u_{\sigma(n)}=\sum_{n=0}^{+\infty}u_n\)</span></button></div>
+<div><div><b>Exponentielle</b><small>Pour tout \(z\in\mathbb C\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(e^z=\displaystyle\sum_{n=0}^{+\infty}\frac{z^n}{n!}\)</span></button></div>
+<div><div><b>Développement décimal propre</b><small>\({x&gt;0}\), pas de 9 à l’infini</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(x=\lfloor x\rfloor+\displaystyle\sum_{n=1}^{+\infty}a_n10^{-n}\)<br>\(a_n=\lfloor10^nx\rfloor-10\lfloor10^{n-1}x\rfloor\)</span></button></div>
+</div>
+<p class="co-traps"><b>Les 3 pièges.</b> Un terme général qui tend vers 0 ne prouve pas la convergence. Les équivalents et d’Alembert demandent des termes de signe constant. Une série peut converger sans converger absolument.</p>
+</div>
+
+<div data-course-panel="easy">
+<h2>Exercices faciles</h2><p class="co-muted">Cherche d’abord seul. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>1. Cinq sommes à calculer</h3>
+<p>Pour les questions 1 à 4, justifie la convergence, puis calcule la somme.</p>
+<ol><li>\({\displaystyle\sum_{n=2}^{+\infty}\left(\frac23\right)^n}\)</li><li>\({\displaystyle\sum_{n=0}^{+\infty}\frac{3-2^n}{5^n}}\)</li><li>\({\displaystyle\sum_{n=0}^{+\infty}\left(\frac{1+i}2\right)^n}\)</li><li>\({\displaystyle\sum_{n=1}^{+\infty}\frac1{n(n+2)}}\)</li><li>Écris \({x=2{,}1454545\ldots}\) comme une fraction.</li></ol></div>
+<div><details><summary>Indice</summary><p>4 : décompose en éléments simples. 5 : \({x=2{,}1+\sum_{n=1}^{+\infty}\frac{45}{10^{2n+1}}}\).</p></details>
+<details><summary>Correction</summary><ol><li>Série géométrique, \({\left|\frac23\right|&lt;1}\) : elle converge. La somme vaut \({\dfrac{\left(\frac23\right)^2}{1-\frac23}=\dfrac49\times3=\dfrac43}\).</li><li>\({\dfrac{3-2^n}{5^n}=3\left(\dfrac15\right)^n-\left(\dfrac25\right)^n}\). Les deux séries géométriques convergent. Par linéarité, la somme vaut \({3\times\dfrac54-\dfrac53=\dfrac{25}{12}}\).</li><li>\({\left|\dfrac{1+i}2\right|=\dfrac{\sqrt2}2&lt;1}\) : la série converge. La somme vaut\[\frac1{1-\frac{1+i}2}=\frac2{1-i}=1+i\]</li><li>\({\dfrac1{n(n+2)}=\dfrac12\left(\dfrac1n-\dfrac1{n+2}\right)}\). Pour \(N\ge1\), il reste les deux premiers et les deux derniers termes :\[S_N=\frac12\left(1+\frac12-\frac1{N+1}-\frac1{N+2}\right)\]Donc \({S_N\to\dfrac34}\). La série converge et sa somme vaut \(\dfrac34\).</li><li>La série \({\sum\frac{45}{10}\times\frac1{100^n}}\) est géométrique de raison \({\frac1{100}}\), donc elle converge :\[x=\frac{21}{10}+\frac{45}{10}\times\frac{\frac1{100}}{1-\frac1{100}}\]\[x=\frac{21}{10}+\frac{45}{990}=\frac{21}{10}+\frac1{22}=\frac{118}{55}\]</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>2. Six natures à trouver</h3>
+<p>Donne la nature de chaque série (\(n\ge1\)).</p>
+<ol><li>\({\displaystyle\sum\frac n{n^2+1}}\)</li><li>\({\displaystyle\sum\frac{\sqrt{n+1}-\sqrt n}n}\)</li><li>\({\displaystyle\sum\left(1-\cos\frac1n\right)}\)</li><li>\({\displaystyle\sum\left(1+\frac1n\right)^{-n}}\)</li><li>\({\displaystyle\sum\frac{\ln n}{n^2}}\)</li><li>\({\displaystyle\sum\frac{2+\sin n}{\sqrt n}}\)</li></ol></div>
+<div><details><summary>Indice</summary><p>Vérifie d’abord si le terme tend vers 0. Ensuite, cherche un équivalent ou un encadrement par une série de Riemann.</p></details>
+<details><summary>Correction</summary><p>Tous les termes sont positifs. On note \(u_n\) le terme général.</p><ol><li>\({u_n\sim\dfrac1n}\) et \({\sum\frac1n}\) diverge. Donc la série <b>diverge</b>.</li><li>\({u_n=\dfrac1{n\left(\sqrt{n+1}+\sqrt n\right)}\sim\dfrac1{2n^{3/2}}}\). C’est une série de Riemann avec \({\frac32&gt;1}\). Donc la série <b>converge</b>.</li><li>\({\cos x=1-\dfrac{x^2}2+o(x^2)}\) en 0, donc \({u_n\sim\dfrac1{2n^2}}\). La série <b>converge</b>.</li><li>\({u_n=e^{-n\ln\left(1+\frac1n\right)}\to e^{-1}\ne0}\). La série <b>diverge</b> grossièrement.</li><li>\({n^{3/2}u_n=\dfrac{\ln n}{\sqrt n}\to0}\), donc \({u_n=o\left(\dfrac1{n^{3/2}}\right)}\). Or \({\frac32&gt;1}\) : la série <b>converge</b>.</li><li>\({2+\sin n\ge1}\), donc \({u_n\ge\dfrac1{\sqrt n}\ge0}\). Or \({\sum\frac1{\sqrt n}}\) diverge (\({\frac12\le1}\)). La série <b>diverge</b>.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>3. Avec des quotients</h3>
+<ol><li>Donne la nature de \({\displaystyle\sum\frac{n^5}{3^n}}\).</li><li>Donne la nature de \({\displaystyle\sum\frac{(n!)^2}{(2n)!}}\).</li><li>Donne la nature de \({\displaystyle\sum\frac{n!}{10^n}}\).</li><li>Soit \({x&gt;0}\). Donne la nature de \({\displaystyle\sum_{n\ge1}\frac{x^n}n}\) selon \(x\).</li><li>Peut-on conclure avec d’Alembert pour \({\displaystyle\sum\frac{n+1}{n^3+2}}\) ? Que faire ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Simplifie \(\frac{u_{n+1}}{u_n}\) avant de chercher la limite. À la question 4, traite \({x=1}\) à part.</p></details>
+<details><summary>Correction</summary><p>Les termes sont strictement positifs pour \(n\ge1\).</p><ol><li>\({\dfrac{u_{n+1}}{u_n}=\dfrac13\left(\dfrac{n+1}n\right)^5\to\dfrac13&lt;1}\). La série <b>converge</b>.</li><li>\({\dfrac{u_{n+1}}{u_n}=\dfrac{(n+1)^2}{(2n+1)(2n+2)}}\). On simplifie par \({n+1}\) : c’est \({\dfrac{n+1}{2(2n+1)}\to\dfrac14&lt;1}\). La série <b>converge</b>.</li><li>\({\dfrac{u_{n+1}}{u_n}=\dfrac{n+1}{10}\to+\infty}\). La série <b>diverge</b> grossièrement.</li><li>\({\dfrac{u_{n+1}}{u_n}=\dfrac{n\,x}{n+1}\to x}\). Si \({x&lt;1}\), la série converge. Si \({x&gt;1}\), elle diverge. Si \({x=1}\), d’Alembert ne conclut pas, mais c’est la série harmonique : elle diverge.<br>Donc la série converge si, et seulement si, \({x&lt;1}\).</li><li>Non : le quotient tend vers 1. On prend un équivalent : \({\dfrac{n+1}{n^3+2}\sim\dfrac1{n^2}}\). La série <b>converge</b>.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>4. Encadrer avec une intégrale</h3>
+<ol><li>Justifie que \({\sum_{n\ge1}\frac1{n^3}}\) converge. On note \(R_n\) son reste.</li><li>Montre que, pour \(n\ge1\), \({\dfrac1{2(n+1)^2}\le R_n\le\dfrac1{2n^2}}\).</li><li>Donne un équivalent de \(R_n\).</li><li>Trouve un rang \(n\) pour lequel tu es sûr que \({R_n\le10^{-4}}\).</li><li>Montre que \({\sum_{n\ge2}\frac1{n\ln n}}\) diverge.</li></ol></div>
+<div><details><summary>Indice</summary><p>5 : une primitive de \({t\mapsto\frac1{t\ln t}}\) sur \(]1,+\infty[\) est \({t\mapsto\ln(\ln t)}\).</p></details>
+<details><summary>Correction</summary><ol><li>Série de Riemann avec \({\alpha=3&gt;1}\) : elle converge.</li><li>\({f:t\mapsto\frac1{t^3}}\) est continue et décroissante sur \([1,+\infty[\). Pour \(k\ge2\) : \({\int_k^{k+1}f(t)\,dt\le f(k)\le\int_{k-1}^kf(t)\,dt}\). On additionne de \({k=n+1}\) à \(N\) :\[\int_{n+1}^{N+1}\frac{dt}{t^3}\le\sum_{k=n+1}^N\frac1{k^3}\le\int_n^N\frac{dt}{t^3}\]Une primitive de \(\frac1{t^3}\) est \(-\frac1{2t^2}\). Donc :\[\frac1{2(n+1)^2}-\frac1{2(N+1)^2}\le\sum_{k=n+1}^N\frac1{k^3}\]\[\sum_{k=n+1}^N\frac1{k^3}\le\frac1{2n^2}-\frac1{2N^2}\]On fait tendre \(N\) vers \(+\infty\) et on obtient le résultat.</li><li>On multiplie par \({2n^2&gt;0}\) : \({\left(\dfrac n{n+1}\right)^2\le2n^2R_n\le1}\). Par encadrement, \({2n^2R_n\to1}\). Donc \({R_n\sim\dfrac1{2n^2}}\).</li><li>Il suffit que \({\dfrac1{2n^2}\le10^{-4}}\), c’est-à-dire \({n^2\ge5000}\). Or \({70^2=4900}\) et \({71^2=5041}\). Le rang \({n=71}\) convient.</li><li>\({g:t\mapsto\frac1{t\ln t}}\) est continue et positive sur \([2,+\infty[\). Elle est décroissante, car \({t\mapsto t\ln t}\) est croissante et strictement positive. Donc, pour \(n\ge2\) :\[\sum_{k=2}^n\frac1{k\ln k}\ge\int_2^{n+1}\frac{dt}{t\ln t}\]L’intégrale vaut \({\ln(\ln(n+1))-\ln(\ln2)}\), qui tend vers \(+\infty\). La série <b>diverge</b>.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>5. Signes et complexes</h3>
+<p>Chaque série <span class="co-nowrap">converge-t-elle</span> absolument ? <span class="co-nowrap">Converge-t-elle</span> ?</p>
+<ol><li>\({\displaystyle\sum_{n\ge1}\frac{(-1)^n}{\sqrt n}}\)</li><li>\({\displaystyle\sum_{n\ge1}\frac{(-1)^nn}{n+1}}\)</li><li>\({\displaystyle\sum_{n\ge1}\frac{\cos n}{n\sqrt n}}\)</li><li>\({\displaystyle\sum_{n\ge0}\frac{(3+4i)^n}{n!}}\) (donne aussi la somme)</li><li>Soit \({S=\displaystyle\sum_{n=1}^{+\infty}\frac{(-1)^{n-1}}{n^3}}\). Justifie que \(S\) existe, puis encadre \(S\) avec une largeur d’au plus \(10^{-2}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>5 : utilise la majoration du reste et son signe. Cherche le premier terme plus petit que \(10^{-2}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({\sum\frac1{\sqrt n}}\) diverge (\({\frac12\le1}\)) : pas de convergence absolue. La série est alternée, et \({\left(\frac1{\sqrt n}\right)}\) est décroissante de limite 0. D’après Leibniz, elle <b>converge</b>.</li><li>\({|u_n|=\dfrac n{n+1}\to1}\), donc \((u_n)\) ne tend pas vers 0. La série <b>diverge</b> grossièrement, et elle ne converge pas absolument.</li><li>\({|u_n|\le\dfrac1{n^{3/2}}}\) et \({\frac32&gt;1}\). La série <b>converge absolument</b>, donc elle converge.</li><li>C’est la série exponentielle avec \({z=3+4i}\). Elle <b>converge absolument</b>, donc elle converge. Sa somme est \({e^{3+4i}=e^3(\cos4+i\sin4)}\).</li><li>\({\left|\dfrac{(-1)^{n-1}}{n^3}\right|=\dfrac1{n^3}}\) et \({3&gt;1}\) : la série converge absolument, donc \(S\) existe.<br>Elle est aussi alternée et \({\left(\frac1{n^3}\right)}\) décroît vers 0. Le reste après 4 termes a le signe du 5<sup>e</sup> terme, \({+\frac1{125}}\), et \({0\le R_4\le\frac1{125}=0{,}008}\). Or :\[S_4=1-\frac18+\frac1{27}-\frac1{64}=0{,}8964\ldots\]Donc \({0{,}896\le S\le0{,}905}\). La largeur est \(0{,}009\).</li></ol></details></div></article>
+</div>
+
+<div data-course-panel="advanced">
+<h2>Exercices avancés</h2><p class="co-muted">Le niveau du concours. Prends une feuille, et avance question par question.</p>
+
+<article class="co-exo"><div><h3>6. La constante d’Euler, et une somme qui change</h3>
+<p>Pour \(n\ge1\), on pose \({H_n=\displaystyle\sum_{k=1}^n\frac1k}\) et \({t_n=H_n-\ln n}\).</p>
+<ol><li>Montre que \({t_{n+1}-t_n=\dfrac1{n+1}+\ln\left(1-\dfrac1{n+1}\right)}\).</li><li>Donne un équivalent de \({t_{n+1}-t_n}\). Déduis-en que \((t_n)\) converge. On note \(\gamma\) sa limite.</li><li>Montre que, pour \(N\ge1\), \({\displaystyle\sum_{k=1}^{2N}\frac{(-1)^{k-1}}k=H_{2N}-H_N}\).</li><li>Déduis-en que \({\displaystyle\sum_{k=1}^{+\infty}\frac{(-1)^{k-1}}k=\ln2}\).</li><li>On change l’ordre : un terme positif, puis deux termes négatifs.\[1-\frac12-\frac14+\frac13-\frac16-\frac18+\cdots\]On note \(T_n\) ses sommes partielles. Montre que\[T_{3N}=\sum_{p=1}^N\left(\frac1{2p-1}-\frac1{4p-2}-\frac1{4p}\right)\]puis que \({T_{3N}\to\frac12\ln2}\).</li><li>Conclus : cette nouvelle série <span class="co-nowrap">converge-t-elle</span> ? Pourquoi n’y <span class="co-nowrap">a-t-il</span> pas de contradiction avec le cours ?</li></ol></div>
+<div><details><summary>Indice</summary><p>3 : ajoute puis retire deux fois les termes de rang pair. 5 : \({\frac1{2p-1}-\frac1{4p-2}=\frac1{4p-2}}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({t_{n+1}-t_n=\dfrac1{n+1}-\ln\dfrac{n+1}n}\), c’est-à-dire \({\dfrac1{n+1}+\ln\dfrac n{n+1}}\). Or \({\dfrac n{n+1}=1-\dfrac1{n+1}}\).</li><li>On pose \({h=\frac1{n+1}\to0}\). Comme \({\ln(1-h)=-h-\dfrac{h^2}2+o(h^2)}\) :\[t_{n+1}-t_n\sim-\frac1{2(n+1)^2}\sim-\frac1{2n^2}\]Donc \({t_n-t_{n+1}\sim\frac1{2n^2}}\), avec \({t_n-t_{n+1}&gt;0}\) à partir d’un certain rang. Par comparaison avec une série de Riemann (\({2&gt;1}\)), \({\sum(t_n-t_{n+1})}\) converge. Cette série télescopique a la même nature que la suite \((t_n)\). Donc \((t_n)\) converge.</li><li>Dans la somme, les termes de rang impair ont le signe \(+\), ceux de rang pair le signe \(-\). Donc :\[\sum_{k=1}^{2N}\frac{(-1)^{k-1}}k=\sum_{k=1}^{2N}\frac1k-2\sum_{p=1}^N\frac1{2p}\]C’est bien \({H_{2N}-H_N}\).</li><li>\({H_{2N}-H_N=t_{2N}+\ln(2N)-t_N-\ln N}\), donc \({H_{2N}-H_N=t_{2N}-t_N+\ln2}\). Cette quantité tend vers \({\gamma-\gamma+\ln2=\ln2}\).<br>La série est alternée et \({\left(\frac1k\right)}\) décroît vers 0 : elle converge (Leibniz). Sa somme est la limite des sommes partielles paires, donc \(\ln2\).</li><li>Le \(p\)-ième bloc contient le \(p\)-ième terme positif, \(\frac1{2p-1}\), et les deux termes négatifs suivants, \(-\frac1{4p-2}\) et \(-\frac1{4p}\). Cela donne la formule. Ensuite :\[\frac1{2p-1}-\frac1{4p-2}-\frac1{4p}=\frac1{4p-2}-\frac1{4p}\]\[=\frac12\left(\frac1{2p-1}-\frac1{2p}\right)\]On additionne : \({T_{3N}=\dfrac12\displaystyle\sum_{k=1}^{2N}\frac{(-1)^{k-1}}k\to\frac12\ln2}\).</li><li>\({T_{3N+1}=T_{3N}+\dfrac1{2N+1}}\) et \({T_{3N+2}=T_{3N+1}-\dfrac1{4N+2}}\) ont la même limite que \(T_{3N}\). Donc la nouvelle série converge, et sa somme est \({\frac12\ln2\ne\ln2}\).<br>Le théorème de permutation demande la <b>convergence absolue</b>. Ici, \({\sum\left|\frac{(-1)^{k-1}}k\right|=\sum\frac1k}\) diverge. Il n’y a pas de contradiction.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>7. Un paramètre et un faux équivalent</h3>
+<p>Soit \({\alpha&gt;0}\). Pour \(n\ge2\), on pose \({u_n=\dfrac{(-1)^n}{n^\alpha+(-1)^n}}\) et \({v_n=\dfrac{(-1)^n}{n^\alpha}}\).</p>
+<ol><li>Vérifie que \(u_n\) est bien défini. Montre que \({u_n\sim v_n}\).</li><li>Pour quelles valeurs de \(\alpha\) la série \(\sum u_n\) <span class="co-nowrap">converge-t-elle</span> absolument ?</li><li>Donne la nature de \(\sum v_n\).</li><li>Montre que \({v_n-u_n=\dfrac1{n^\alpha\left(n^\alpha+(-1)^n\right)}}\).</li><li>Déduis-en la nature de \(\sum u_n\) selon \(\alpha\).</li><li>On prend \({\alpha=\frac12}\). Qu’est-ce que cet exemple montre sur les équivalents ? Pourquoi le critère de Leibniz ne <span class="co-nowrap">s’applique-t-il</span> pas à \(\sum u_n\) ?</li></ol></div>
+<div><details><summary>Indice</summary><p>4 : utilise \({(-1)^n\times(-1)^n=1}\). 5 : \({v_n-u_n}\) est de signe constant, donc un équivalent suffit.</p></details>
+<details><summary>Correction</summary><ol><li>Pour \(n\ge2\) et \({\alpha&gt;0}\), \({n^\alpha&gt;1}\), donc \({n^\alpha+(-1)^n&gt;0}\) : \(u_n\) existe. De plus :\[\frac{u_n}{v_n}=\frac{n^\alpha}{n^\alpha+(-1)^n}=\frac1{1+\frac{(-1)^n}{n^\alpha}}\to1\]</li><li>\({|u_n|=\dfrac1{n^\alpha+(-1)^n}\sim\dfrac1{n^\alpha}}\), et ces termes sont positifs. D’après Riemann, \(\sum u_n\) converge absolument si, et seulement si, \({\alpha&gt;1}\).</li><li>\({\left(\frac1{n^\alpha}\right)}\) est décroissante et tend vers 0, car \({\alpha&gt;0}\). D’après le critère de Leibniz, \(\sum v_n\) converge pour tout \({\alpha&gt;0}\).</li><li>On met au même dénominateur :\[v_n-u_n=\frac{(-1)^n\left[n^\alpha+(-1)^n-n^\alpha\right]}{n^\alpha\left(n^\alpha+(-1)^n\right)}\]Le numérateur vaut \({(-1)^n(-1)^n=1}\).</li><li>\({v_n-u_n&gt;0}\) et \({v_n-u_n\sim\dfrac1{n^{2\alpha}}}\). Donc \({\sum(v_n-u_n)}\) converge si, et seulement si, \({2\alpha&gt;1}\).<br>Or \({u_n=v_n-(v_n-u_n)}\) et \(\sum v_n\) converge.<br>Si \({\alpha&gt;\frac12}\), \(\sum u_n\) <b>converge</b> (différence de deux séries convergentes).<br>Si \({\alpha\le\frac12}\), \(\sum u_n\) <b>diverge</b> (convergente moins divergente).</li><li>\({u_n\sim v_n}\), \(\sum v_n\) converge et \(\sum u_n\) diverge. Le théorème des équivalents est donc <b>faux</b> si le signe n’est pas constant.<br>La série \(\sum u_n\) est alternée et \({|u_n|\to0}\). Mais, si \((|u_n|)\) était décroissante à partir d’un certain rang, \(\sum u_n\) convergerait d’après Leibniz. Ce n’est pas le cas. C’est donc la <b>décroissance</b> qui manque. Par exemple, \({|u_2|=\frac1{\sqrt2+1}\approx0{,}41}\) et \({|u_3|=\frac1{\sqrt3-1}\approx1{,}37}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>8. Autour du nombre e</h3>
+<p>On rappelle que \({e=\displaystyle\sum_{k=0}^{+\infty}\frac1{k!}}\). On note \(S_n\) les sommes partielles et \(R_n\) les restes.</p>
+<ol><li>Soit \(n\ge1\). Montre que, pour \(k\ge n+1\), \({\dfrac1{k!}\le\dfrac1{(n+1)!}\times\dfrac1{(n+1)^{k-n-1}}}\). Déduis-en \({0&lt;R_n\le\dfrac1{n\times n!}}\).</li><li>Trouve un rang \(n\) tel que \(S_n\) approche \(e\) à \(10^{-6}\) près.</li><li>On suppose que \({e=\dfrac pq}\), avec \(p\) et \(q\) entiers, \({q\ge2}\). Montre que \({q!\,R_q}\) est un entier. Conclus.</li><li>Soit \({\lambda&gt;0}\) et \({p_n=e^{-\lambda}\dfrac{\lambda^n}{n!}}\). Montre que \({\displaystyle\sum_{n=0}^{+\infty}p_n=1}\) et que \({\displaystyle\sum_{n=0}^{+\infty}n\,p_n=\lambda}\).</li><li>Calcule \({\displaystyle\sum_{n=0}^{+\infty}n^2p_n}\).</li><li>Soit \({z\in\mathbb C}\). Montre que \({|e^z-1-z|\le\dfrac{|z|^2}2\,e^{|z|}}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>4 et 5 : \({\frac n{n!}=\frac1{(n-1)!}}\) et \({n^2=n(n-1)+n}\). 6 : inégalité triangulaire, et \({(k+2)!\ge2\times k!}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({k!=(n+1)!\times(n+2)\times\cdots\times k}\). Les \({k-n-1}\) derniers facteurs sont \({\ge n+1}\). Donc \({k!\ge(n+1)!\,(n+1)^{k-n-1}}\), et on passe à l’inverse.<br>On additionne pour \(k\ge n+1\). À droite, on reconnaît une série géométrique de raison \({\frac1{n+1}&lt;1}\) :\[R_n\le\frac1{(n+1)!}\times\frac1{1-\frac1{n+1}}\]\[R_n\le\frac1{(n+1)!}\times\frac{n+1}n=\frac1{n\times n!}\]De plus, \({R_n\ge\frac1{(n+1)!}&gt;0}\).</li><li>Il suffit que \({n\times n!\ge10^6}\). Or \({8\times8!=322\,560}\) et \({9\times9!=3\,265\,920}\). Donc \({n=9}\) convient.</li><li>\({q!\,R_q=q!\,e-q!\,S_q}\). D’une part, \({q!\,e=p\,(q-1)!}\) est un entier. D’autre part, \({q!\,S_q=\sum_{k=0}^q\frac{q!}{k!}}\) est un entier, car \(k!\) divise \(q!\) si \({k\le q}\). Donc \({q!\,R_q}\) est un entier.<br>Mais la question 1 donne \({0&lt;q!\,R_q\le\dfrac1q&lt;1}\). Il n’y a pas d’entier dans \(]0,1[\). C’est absurde. Tout rationnel s’écrit \(\frac pq\) avec \({q\ge2}\), quitte à multiplier en haut et en bas par 2. Donc <b>\(e\) est irrationnel</b>.</li><li>La série exponentielle converge, donc \({\sum_{n=0}^{+\infty}p_n=e^{-\lambda}e^\lambda=1}\).<br>Le terme \({n=0}\) de \({\sum n\,p_n}\) est nul. Pour \(n\ge1\), \({n\,p_n=\lambda\,e^{-\lambda}\dfrac{\lambda^{n-1}}{(n-1)!}=\lambda\,p_{n-1}}\). La série converge donc, et sa somme vaut \({\lambda\sum_{n=1}^{+\infty}p_{n-1}=\lambda}\).</li><li>Pour \(n\ge2\), \({n(n-1)p_n=\lambda^2p_{n-2}}\). Les termes \({n=0}\) et \({n=1}\) sont nuls. Donc \({\sum n(n-1)p_n}\) converge, de somme \(\lambda^2\). Comme \({n^2=n(n-1)+n}\), la linéarité donne :\[\sum_{n=0}^{+\infty}n^2p_n=\lambda^2+\lambda\]</li><li>\({e^z-1-z=\displaystyle\sum_{n=2}^{+\infty}\frac{z^n}{n!}}\), et cette série converge absolument. L’inégalité triangulaire donne :\[|e^z-1-z|\le\sum_{n=2}^{+\infty}\frac{|z|^n}{n!}\]\[=|z|^2\sum_{k=0}^{+\infty}\frac{|z|^k}{(k+2)!}\]Or \({(k+2)!=(k+2)(k+1)\,k!\ge2\times k!}\). Donc :\[|e^z-1-z|\le\frac{|z|^2}2\sum_{k=0}^{+\infty}\frac{|z|^k}{k!}=\frac{|z|^2}2\,e^{|z|}\]</li></ol></details></div></article>
+</div>

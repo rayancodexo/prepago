@@ -1,0 +1,381 @@
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<!-- Probabilité sur un univers fini. PCSI, programme officiel de mathématiques, partie 3.9.
+     Texte, formules en LaTeX entre \( \) ou \[ \], figures en SVG. Le reste est fait par /course.js. -->
+<div data-course-panel="course">
+<p data-course-lead>Une pièce, un dé, un bus trop plein, un mail suspect : tu ne sais pas ce qui va arriver. Mais tu peux calculer à quoi t’attendre. Il suffit de bien décrire l’expérience, puis d’appliquer quelques formules simples.</p>
+
+<section data-title="1. Univers et événements">
+<div>
+<h2>1. Décrire une expérience aléatoire</h2>
+<p>Une <b>expérience aléatoire</b> est une expérience dont on ne peut pas prévoir le résultat. Chaque résultat possible s’appelle une <b>issue</b> (ou un aléa).</p>
+<ul><li>L’<b>univers</b> \(\Omega\) est l’ensemble des issues. Dans tout le chapitre, \(\Omega\) est <b>fini et non vide</b>.</li><li>Un <b>événement</b> est une partie de \(\Omega\). L’ensemble des événements est donc \(\mathcal P(\Omega)\).</li><li>Le couple \({(\Omega,\mathcal P(\Omega))}\) s’appelle un <b>espace probabilisable</b>.</li></ul>
+<p>Au départ, un événement est une phrase, vraie ou fausse selon le résultat. On l’identifie à l’ensemble des issues qui la rendent vraie.</p>
+<p><b>Exemple.</b> On lance un dé : \({\Omega=\llbracket 1,6\rrbracket }\). La phrase « le résultat est pair » devient \({A=\{2,4,6\}}\).</p>
+<h3>Choisir l’univers</h3>
+<ul><li>On lance deux dés, un rouge et un bleu : \({\Omega=\llbracket 1,6\rrbracket ^2}\), avec 36 issues.</li><li>On lance \(n\) fois une pièce : \({\Omega=\{0,1\}^n}\), avec \(2^n\) issues.</li><li>On tire 3 boules à la fois parmi 8 : \(\Omega\) est l’ensemble des parties à 3 éléments, avec \({\dbinom83=56}\) issues.</li></ul>
+<h3>Le dictionnaire</h3>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th>Événement</th><th>Logique</th><th>Ensemble</th></tr></thead><tbody>
+<tr><td>contraire de \(A\)</td><td>non</td><td>\({\overline A=\Omega\setminus A}\)</td></tr>
+<tr><td>\(A\) et \(B\)</td><td>et (conjonction)</td><td>\({A\cap B}\)</td></tr>
+<tr><td>\(A\) ou \(B\)</td><td>ou (disjonction)</td><td>\({A\cup B}\)</td></tr>
+<tr><td>certain</td><td>toujours vrai</td><td>\(\Omega\)</td></tr>
+<tr><td>impossible</td><td>toujours faux</td><td>\(\emptyset\)</td></tr>
+</tbody></table></div>
+</div>
+<aside><div><b>Exemple express</b>Le contraire de « au moins un six » est « aucun six ».</div><div><b class="is-trap">Piège</b>Le « ou » des maths est large : \({A\cup B}\) contient aussi les issues où \(A\) et \(B\) arrivent ensemble.</div><div><b>À retenir</b>\({\overline{A\cup B}=\overline A\cap\overline B}\)<br>\({\overline{A\cap B}=\overline A\cup\overline B}\)</div></aside>
+</section>
+
+<section data-title="2. Systèmes complets">
+<div>
+<h2>2. Événements incompatibles, systèmes complets</h2>
+<p>Deux événements \(A\) et \(B\) sont <b>incompatibles</b> s’ils ne peuvent pas se réaliser en même temps : \({A\cap B=\emptyset}\).</p>
+<p>Pour une famille de plus de deux événements, il y a deux notions différentes :</p>
+<ul><li><b>incompatibles</b> : ils ne se réalisent jamais <b>tous</b> ensemble, \({\bigcap\limits_{i\in I}A_i=\emptyset}\) ;</li><li><b>incompatibles deux à deux</b> : \({A_i\cap A_j=\emptyset}\) dès que \({i\neq j}\). C’est plus fort.</li></ul>
+<h3>Découper l’univers en cas</h3>
+<p>Soit \(I\) une partie finie de \(\mathbb N\). Une famille d’événements \({(A_i)_{i\in I}}\) est un <b>système complet d’événements</b> si :</p>
+<div class="co-key">\[\forall(i,j)\in I^2,\ i\neq j\implies A_i\cap A_j=\emptyset\]\[\bigcup_{i\in I}A_i=\Omega\]</div>
+<p>En clair : à chaque expérience, <b>un et un seul</b> des \(A_i\) se réalise. Les \(A_i\) forment une partition de \(\Omega\).</p>
+<div class="co-fig"><svg viewBox="0 0 420 248" style="max-width:420px" role="img" aria-label="Un univers découpé en quatre événements A1 à A4. L’événement B est coupé en morceaux, un par case"><clipPath id="pfa"><ellipse cx="200" cy="128" rx="138" ry="62"/></clipPath><rect x="20" y="24" width="360" height="208" rx="4" style="fill:#fff"/><rect clip-path="url(#pfa)" x="20" y="24" width="100" height="208" fill="#DCE6FB"/><rect clip-path="url(#pfa)" x="120" y="24" width="110" height="208" fill="#F6E3CF"/><rect clip-path="url(#pfa)" x="230" y="24" width="70" height="208" fill="#DCE6FB"/><rect clip-path="url(#pfa)" x="300" y="24" width="80" height="208" fill="#F6E3CF"/><rect class="w" x="20" y="24" width="360" height="208" rx="4"/><path class="w" d="M120 24V232"/><path class="w" d="M230 24V232"/><path class="w" d="M300 24V232"/><ellipse class="v" style="stroke-width:3" cx="200" cy="128" rx="138" ry="62"/><text class="it" x="70" y="52" font-size="20" text-anchor="middle">A<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan></text><text class="it" x="175" y="52" font-size="20" text-anchor="middle">A<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">2</tspan></text><text class="it" x="265" y="52" font-size="20" text-anchor="middle">A<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">3</tspan></text><text class="it" x="340" y="52" font-size="20" text-anchor="middle">A<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">4</tspan></text><text class="it" x="175" y="134" font-size="22" text-anchor="middle" style="fill:var(--tone)">B</text><text class="it" x="392" y="46" font-size="20" >Ω</text></svg></div>
+<p><b>Exemple.</b> Pour un dé, \({\{1,2\}}\), \({\{3,4,5\}}\) et \(\{6\}\) forment un système complet. Et, pour tout événement \(A\), le couple \({(A,\overline A)}\) aussi : c’est le plus utilisé.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Pour un dé, prends \({\{1,2\}}\), \({\{2,3\}}\) et \({\{1,3\}}\). Aucun résultat n’est dans les trois : ils sont incompatibles. Mais ils ne le sont pas deux à deux.</div><div><b>Le réflexe</b>L’énoncé dit « selon la première boule » ou « selon le temps qu’il fait » ? Écris tout de suite le système complet.</div><div><b>À savoir</b>La définition n’interdit pas qu’un des \(A_i\) soit vide. Cela ne change rien aux formules.</div></aside>
+</section>
+
+<section data-title="3. Probabilité">
+<div>
+<h2>3. Mesurer les chances : la probabilité</h2>
+<p>Une <b>probabilité</b> sur \({(\Omega,\mathcal P(\Omega))}\) est une application \({\mathbf P:\mathcal P(\Omega)\to[0,1]}\) telle que :</p>
+<div class="co-key">\[\mathbf P(\Omega)=1\]\[A\cap B=\emptyset\implies \mathbf P(A\cup B)=\mathbf P(A)+\mathbf P(B)\]</div>
+<p>La deuxième propriété s’appelle l’<b>additivité</b>. Le triplet \({(\Omega,\mathcal P(\Omega),\mathbf P)}\) est un <b>espace probabilisé</b>. Le nombre \(\mathbf P(A)\) mesure la chance de voir \(A\) se réaliser.</p>
+<p>Par récurrence, si \({A_1,\dots,A_n}\) sont incompatibles <b>deux à deux</b> :</p>
+<div class="co-key">\[\mathbf P\Bigl(\bigcup_{i=1}^nA_i\Bigr)=\sum_{i=1}^n\mathbf P(A_i)\]</div>
+<h3>Les règles de calcul</h3>
+<ul><li>\({\mathbf P(\emptyset)=0}\) et \({\mathbf P(\overline A)=1-\mathbf P(A)}\).</li><li>\({\mathbf P(B\setminus A)=\mathbf P(B)-\mathbf P(A\cap B)}\).</li><li>Si \({A\subset B}\), alors \({\mathbf P(A)\le \mathbf P(B)}\).</li></ul>
+<details><summary>Voir la démonstration</summary><p>\(\Omega\) et \(\emptyset\) sont incompatibles : \({\mathbf P(\Omega)=\mathbf P(\Omega)+\mathbf P(\emptyset)}\), donc \({\mathbf P(\emptyset)=0}\).</p><p>\(A\) et \(\overline A\) sont incompatibles, de réunion \(\Omega\) : \({1=\mathbf P(A)+\mathbf P(\overline A)}\).</p><p>\(B\) est la réunion disjointe de \({A\cap B}\) et de \({B\setminus A}\) : \({\mathbf P(B)=\mathbf P(A\cap B)+\mathbf P(B\setminus A)}\). Si \({A\subset B}\), alors \({A\cap B=A}\), donc \({\mathbf P(B)-\mathbf P(A)=\mathbf P(B\setminus A)\ge0}\).</p></details>
+<h3>Il suffit de connaître les issues</h3>
+<p>Soit \({(p_\omega)_{\omega\in\Omega}}\) une famille de réels <b>positifs</b>, de <b>somme 1</b>. Il existe une unique probabilité \(\mathbf P\) telle que \({\mathbf P(\{\omega\})=p_\omega}\) pour toute issue \(\omega\). Elle est donnée par :</p>
+<div class="co-key">\[\mathbf P(A)=\sum_{a\in A}\mathbf P(\{a\})\]</div>
+<details><summary>Voir la démonstration</summary><p><b>Unicité.</b> \(A\) est la réunion disjointe des \(\{a\}\), avec \({a\in A}\). L’additivité impose la formule.</p><p><b>Existence.</b> On pose \({\mathbf P(A)=\sum\limits_{a\in A}p_a}\). Les \(p_\omega\) sont positifs et de somme 1, donc \({\mathbf P(A)\in[0,1]}\) et \({\mathbf P(\Omega)=1}\). Si \({A\cap B=\emptyset}\), la somme sur \({A\cup B}\) se coupe en deux : \(\mathbf P\) est additive.</p></details>
+<p><b>Exemple : un dé truqué.</b> Le 6 sort avec la probabilité \(x\) et les autres faces avec la probabilité \(\dfrac x5\). La somme vaut 1 : \({5\times\dfrac x5+x=1}\), donc \({x=\dfrac12}\). La probabilité d’un résultat pair est \({\dfrac1{10}+\dfrac1{10}+\dfrac12=\dfrac7{10}}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>N’additionne \(\mathbf P(A)\) et \(\mathbf P(B)\) que si \(A\) et \(B\) sont incompatibles. Sinon, tu comptes \({A\cap B}\) deux fois.</div><div><b>Le réflexe</b>« Au moins un... » : calcule plutôt la probabilité du contraire, « aucun ».</div></aside>
+</section>
+
+<section data-title="4. Équiprobabilité et crible">
+<div>
+<h2>4. Équiprobabilité et formule du crible</h2>
+<p>Il y a <b>équiprobabilité</b> quand toutes les issues ont la même probabilité. Cette probabilité, dite <b>uniforme</b>, vaut \(\dfrac1{|\Omega|}\) pour chaque issue. Donc :</p>
+<div class="co-key">\[\mathbf P(A)=\frac{|A|}{|\Omega|}=\frac{\text{nombre de cas favorables}}{\text{nombre de cas possibles}}\]</div>
+<p>Il ne reste qu’à compter : c’est le chapitre sur le dénombrement qui travaille.</p>
+<p><b>Exemple.</b> On lance deux dés équilibrés. L’événement « la somme vaut 7 » contient les couples \({(1,6)}\), \({(2,5)}\), \({(3,4)}\), \({(4,3)}\), \({(5,2)}\) et \({(6,1)}\). Sa probabilité est \({\dfrac6{36}=\dfrac16}\).</p>
+<h3>La formule du crible de Poincaré</h3>
+<p>Pour des événements quelconques \(A\), \(B\) et \(C\) :</p>
+<div class="co-key">\[\mathbf P(A\cup B)=\mathbf P(A)+\mathbf P(B)-\mathbf P(A\cap B)\]\[\begin{aligned}\mathbf P(A\cup B\cup C)={}&amp;\mathbf P(A)+\mathbf P(B)+\mathbf P(C)\\&amp;-\mathbf P(A\cap B)-\mathbf P(A\cap C)\\&amp;-\mathbf P(B\cap C)+\mathbf P(A\cap B\cap C)\end{aligned}\]</div>
+<details><summary>Voir la démonstration</summary><p><b>Deux événements.</b> \({A\cup B}\) est la réunion disjointe de \(A\) et de \({B\setminus A}\). Donc \({\mathbf P(A\cup B)=\mathbf P(A)+\mathbf P(B)-\mathbf P(A\cap B)}\).</p><p><b>Trois événements.</b> On applique la formule à \({A\cup B}\) et \(C\) : \[\begin{aligned}\mathbf P(A\cup B\cup C)={}&amp;\mathbf P(A\cup B)+\mathbf P(C)\\&amp;-\mathbf P\bigl((A\cup B)\cap C\bigr)\end{aligned}\]Or \({(A\cup B)\cap C=(A\cap C)\cup(B\cap C)}\). Une nouvelle application donne : \[\begin{aligned}\mathbf P\bigl((A\cup B)\cap C\bigr)={}&amp;\mathbf P(A\cap C)+\mathbf P(B\cap C)\\&amp;-\mathbf P(A\cap B\cap C)\end{aligned}\]On remplace, et on obtient la formule.</p></details>
+<p><b>Exemple.</b> On choisit au hasard un entier de \({\llbracket 1,30\rrbracket }\). Quelle est la probabilité qu’il soit divisible par 2, par 3 ou par 5 ?</p>
+<div class="co-fig"><svg viewBox="0 0 420 300" style="max-width:420px" role="img" aria-label="Trois ensembles qui se croisent : multiples de 2, de 3 et de 5 entre 1 et 30, avec le nombre d’entiers dans chaque zone"><rect class="w" x="14" y="12" width="392" height="276" rx="4"/><circle cx="160" cy="112" r="76" style="fill:var(--tone);fill-opacity:.1;stroke:var(--tone);stroke-width:2.4"/><circle cx="250" cy="112" r="76" style="fill:#B8620E;fill-opacity:.1;stroke:#B8620E;stroke-width:2.4"/><circle cx="205" cy="186" r="76" style="fill:#55637A;fill-opacity:.1;stroke:#55637A;stroke-width:2.4"/><text class="sm" x="122" y="100" text-anchor="middle" style="font-size:18px;font-weight:700">8</text><text class="sm" x="288" y="100" text-anchor="middle" style="font-size:18px;font-weight:700">4</text><text class="sm" x="205" y="236" text-anchor="middle" style="font-size:18px;font-weight:700">2</text><text class="sm" x="205" y="86" text-anchor="middle" style="font-size:18px;font-weight:700">4</text><text class="sm" x="152" y="164" text-anchor="middle" style="font-size:18px;font-weight:700">2</text><text class="sm" x="258" y="164" text-anchor="middle" style="font-size:18px;font-weight:700">1</text><text class="sm" x="205" y="142" text-anchor="middle" style="font-size:18px;font-weight:700">1</text><text class="sm" x="376" y="268" text-anchor="middle" style="font-size:18px;font-weight:700">8</text><text class="sm" x="24" y="40" >multiples de 2</text><text class="sm" x="396" y="40" text-anchor="end">multiples de 3</text><text class="sm" x="286" y="238" >multiples de 5</text></svg></div>
+<p>Il y a 15 multiples de 2, 10 de 3 et 6 de 5. Il y a 5 multiples de 6, 3 de 10, 2 de 15 et 1 de 30. Donc :\[\frac{15+10+6-5-3-2+1}{30}=\frac{22}{30}=\frac{11}{15}\]</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Pour la somme de deux dés, l’univers \({\llbracket 2,12\rrbracket }\) est permis, mais ses issues ne sont <b>pas</b> équiprobables : 2 a une chance sur 36, et 7 en a six. Garde les 36 couples.</div><div><b>Au concours</b>Écris « les issues sont équiprobables » <b>avant</b> de diviser deux cardinaux. Les mots « au hasard » ou « équilibré » le justifient.</div></aside>
+</section>
+
+<section data-title="5. Conditionner">
+<div>
+<h2>5. Probabilité conditionnelle</h2>
+<p>Tu apprends que \(B\) est réalisé. L’univers se réduit alors à \(B\). Si \(\mathbf P(B)&gt;0\), la <b>probabilité conditionnelle de \(A\) sachant \(B\)</b> est :</p>
+<div class="co-key">\[\mathbf P_B(A)=\frac{\mathbf P(A\cap B)}{\mathbf P(B)}\]</div>
+<p>On écrit aussi \(\mathbf P(A|B)\). L’application \(\mathbf P_B\) est elle-même une <b>probabilité</b> sur \(\mathcal P(\Omega)\) : toutes les règles des parties 3 et 4 s’appliquent. Par exemple \({\mathbf P_B(\overline A)=1-\mathbf P_B(A)}\).</p>
+<details><summary>Voir la démonstration</summary><p>\({A\cap B\subset B}\), donc \({0\le\mathbf P(A\cap B)\le\mathbf P(B)}\) et \({\mathbf P_B(A)\in[0,1]}\). De plus \({\mathbf P_B(\Omega)=\dfrac{\mathbf P(B)}{\mathbf P(B)}=1}\).</p><p>Si \(A\) et \(A'\) sont incompatibles, \({A\cap B}\) et \({A'\cap B}\) aussi, et leur réunion est \({(A\cup A')\cap B}\). On divise l’additivité de \(\mathbf P\) par \(\mathbf P(B)\).</p></details>
+<p><b>Exemple.</b> Dans une classe, 60 % des élèves suivent la chaîne de maths, et 45 % la suivent et réussissent le devoir. Parmi ceux qui la suivent, la part de réussite est \({\dfrac{0{,}45}{0{,}60}=0{,}75}\).</p>
+<h3>La formule des probabilités composées</h3>
+<p>Pour deux événements, \({\mathbf P(A\cap B)=\mathbf P(A)\,\mathbf P_A(B)}\) si \(\mathbf P(A)&gt;0\). On avance ainsi étape par étape. Si \({n\ge2}\) et \({\mathbf P(A_1\cap\dots\cap A_{n-1})\neq0}\) :</p>
+<div class="co-key">\[\mathbf P\Bigl(\bigcap_{i=1}^nA_i\Bigr)=\mathbf P(A_1)\,\mathbf P_{A_1}(A_2)\cdots\mathbf P_{A_1\cap\dots\cap A_{n-1}}(A_n)\]</div>
+<details><summary>Voir la démonstration</summary><p>Pour \({k\le n-1}\), on note \({B_k=A_1\cap\dots\cap A_k}\). Il contient \({B_{n-1}}\), donc \({\mathbf P(B_k)\ge\mathbf P(B_{n-1})&gt;0}\) : toutes les probabilités conditionnelles existent.</p><p>Avec \({B_n=A_1\cap\dots\cap A_n}\), le membre de droite vaut \[\mathbf P(B_1)\times\frac{\mathbf P(B_2)}{\mathbf P(B_1)}\times\cdots\times\frac{\mathbf P(B_n)}{\mathbf P(B_{n-1})}\]Tout se simplifie : il reste \(\mathbf P(B_n)\).</p></details>
+<p><b>Exemple.</b> Une urne contient 5 boules vertes et 3 rouges. On tire 3 boules, une par une, sans remise. La probabilité d’avoir trois vertes est \({\dfrac58\times\dfrac47\times\dfrac36=\dfrac5{28}}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>\(\mathbf P_B(A)\) et \(\mathbf P_A(B)\) sont différents. Presque tous les pilotes sont adultes, mais très peu d’adultes sont pilotes.</div><div><b class="is-trap">Piège</b>« \(A\) sachant \(B\) » n’est <b>pas</b> un événement. C’est la probabilité qui change, pas l’ensemble \(A\).</div></aside>
+</section>
+
+<section data-title="6. Totales et Bayes">
+<div>
+<h2>6. Probabilités totales et formule de Bayes</h2>
+<h3>Additionner les cas</h3>
+<p>Soit \({(A_i)_{1\le i\le n}}\) un <b>système complet</b>. Pour tout événement \(B\) :</p>
+<div class="co-key">\[\mathbf P(B)=\sum_{i=1}^n\mathbf P(B\cap A_i)=\sum_i\mathbf P(A_i)\,\mathbf P_{A_i}(B)\]</div>
+<p>Dans la deuxième somme, on ne garde que les \(A_i\) de probabilité non nulle.</p>
+<details><summary>Voir la démonstration</summary><p>La réunion des \(A_i\) est \(\Omega\), donc \(B\) est la réunion des \({B\cap A_i}\). Ces événements sont incompatibles deux à deux, comme les \(A_i\). L’additivité donne la première somme.</p><p>Si \({\mathbf P(A_i)=0}\), alors \({\mathbf P(B\cap A_i)=0}\) car \({B\cap A_i\subset A_i}\) : on peut enlever ce terme. Sinon, \({\mathbf P(B\cap A_i)=\mathbf P(A_i)\,\mathbf P_{A_i}(B)}\).</p></details>
+<h3>Remonter à la cause</h3>
+<p>On suppose que \({A_1,\dots,A_n}\) est un système complet d’événements de probabilités <b>non nulles</b>, et que \({\mathbf P(B)\neq0}\). Alors, pour tout \(j\) :</p>
+<div class="co-key">\[\mathbf P_B(A_j)=\frac{\mathbf P_{A_j}(B)\,\mathbf P(A_j)}{\sum\limits_i\mathbf P_{A_i}(B)\,\mathbf P(A_i)}\]</div>
+<p>C’est la <b>formule de Bayes</b>. En haut, \({\mathbf P(A_j\cap B)}\). En bas, \(\mathbf P(B)\), calculé avec les probabilités totales.</p>
+<h3>Exemple : le filtre anti-spam</h3>
+<p>Dans une boîte mail, 20 % des messages sont des spams (événement \(S\)). Le mot « gratuit » (événement \(G\)) est dans 40 % des spams et dans 5 % des autres messages.</p>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 296" role="img" aria-label="Arbre de probabilités : spam ou non, puis présence ou non du mot gratuit. Les deux chemins qui mènent à G ont les probabilités 0,08 et 0,04"><path class="w" style="stroke:var(--tone);stroke-width:3.4" d="M24 150L150 78"/><path class="w" style="stroke:#B8620E;stroke-width:3.4" d="M24 150L150 222"/><path class="w" style="stroke:var(--tone);stroke-width:3.4" d="M186 66L318 36"/><path class="w"  d="M186 78L318 110"/><path class="w" style="stroke:#B8620E;stroke-width:3.4" d="M186 216L318 190"/><path class="w"  d="M186 230L318 264"/><text class="it" x="168" y="80" font-size="27" text-anchor="middle">S</text><text class="it" x="168" y="232" font-size="27" text-anchor="middle">S</text><path class="w" style="stroke-width:1.6" d="M163 209h13"/><text class="it" x="338" y="43" font-size="27" text-anchor="middle">G</text><text class="it" x="338" y="119" font-size="27" text-anchor="middle">G</text><path class="w" style="stroke-width:1.6" d="M333 96h13"/><text class="it" x="338" y="197" font-size="27" text-anchor="middle">G</text><text class="it" x="338" y="273" font-size="27" text-anchor="middle">G</text><path class="w" style="stroke-width:1.6" d="M333 250h13"/><circle cx="24" cy="150" r="5" fill="#121E35"/><text class="sm" x="74" y="92" text-anchor="middle">0,2</text><text class="sm" x="74" y="222" text-anchor="middle">0,8</text><text class="sm" x="246" y="38" text-anchor="middle">0,4</text><text class="sm" x="246" y="122" text-anchor="middle">0,6</text><text class="sm" x="246" y="190" text-anchor="middle">0,05</text><text class="sm" x="246" y="276" text-anchor="middle">0,95</text><text class="sm" x="372" y="43" style="fill:var(--tone);font-weight:700">0,2 × 0,4 = 0,08</text><text class="sm" x="372" y="119" >0,12</text><text class="sm" x="372" y="197" style="fill:#B8620E;font-weight:700">0,8 × 0,05 = 0,04</text><text class="sm" x="372" y="273" >0,76</text></svg></div>
+<ul><li>On multiplie le long d’un chemin, puis on additionne les chemins qui finissent par \(G\) : \({\mathbf P(G)=0{,}08+0{,}04=0{,}12}\).</li><li>Un message contient « gratuit ». C’est un spam avec la probabilité \({\mathbf P_G(S)=\dfrac{0{,}08}{0{,}12}=\dfrac23}\).</li></ul>
+</div>
+<aside><div><b>Le réflexe</b>L’énoncé donne les effets sachant la cause. On te demande la cause sachant l’effet : c’est Bayes.</div><div><b>Au concours</b>Un arbre aide à chercher, mais ne suffit pas. Écris « \({(S,\overline S)}\) est un système complet », puis la formule.</div></aside>
+</section>
+
+<section data-title="7. Indépendance">
+<div>
+<h2>7. Événements indépendants</h2>
+<p>\(A\) et \(B\) sont <b>indépendants</b> si :</p>
+<div class="co-key">\[\mathbf P(A\cap B)=\mathbf P(A)\,\mathbf P(B)\]</div>
+<p>Si \(\mathbf P(B)&gt;0\), cela s’écrit aussi \({\mathbf P_B(A)=\mathbf P(A)}\) : savoir que \(B\) est réalisé ne change rien aux chances de \(A\).</p>
+<p><b>L’indépendance dépend de la probabilité.</b> Prends \({A=\{2,4,6\}}\) et \({B=\{1,2,3,4\}}\) pour un dé.</p>
+<ul><li>Dé équilibré : \({\mathbf P(A\cap B)=\frac13=\frac12\times\frac23}\). Ils sont indépendants.</li><li>Dé truqué de la partie 3 : \({\mathbf P(A\cap B)=0{,}2}\), mais \({\mathbf P(A)\,\mathbf P(B)=0{,}7\times0{,}4=0{,}28}\). Ils ne le sont plus.</li></ul>
+<h3>Plusieurs événements</h3>
+<p>\({A_1,\dots,A_n}\) sont <b>(mutuellement) indépendants</b> si, pour <b>toute</b> partie non vide \(J\) de \({\llbracket 1,n\rrbracket }\) :</p>
+<div class="co-key">\[\mathbf P\Bigl(\bigcap_{i\in J}A_i\Bigr)=\prod_{i\in J}\mathbf P(A_i)\]</div>
+<p>Avec \({J=\{i,j\}}\), on voit que l’indépendance mutuelle entraîne l’indépendance deux à deux. <b>La réciproque est fausse.</b></p>
+<p><b>Contre-exemple.</b> On lance deux fois une pièce équilibrée. \(A\) : « pile au premier lancer ». \(B\) : « pile au second ». \(C\) : « deux résultats égaux ». Chacun a la probabilité \(\frac12\), et chaque intersection de deux a la probabilité \(\frac14\). Mais \({\mathbf P(A\cap B\cap C)=\frac14}\), et non \(\frac18\).</p>
+<h3>Passer au contraire</h3>
+<p>Si \({A_1,\dots,A_n}\) sont mutuellement indépendants, alors \({B_1,\dots,B_n}\) le sont aussi, avec \({B_i=A_i}\) ou \({B_i=\overline{A_i}}\), au choix pour chaque \(i\).</p>
+<details><summary>Voir la démonstration</summary><p>Il suffit de remplacer <b>un seul</b> événement, par exemple \(A_1\) par \(\overline{A_1}\). On recommence ensuite avec les autres.</p><p>Si \(1\notin J\), rien ne change. Si \({J=\{1\}}\), il n’y a rien à vérifier. Sinon, on pose \({K=J\setminus\{1\}}\) et \({D=\bigcap\limits_{i\in K}A_i}\). Alors : \[\begin{aligned}\mathbf P(\overline{A_1}\cap D)&amp;=\mathbf P(D)-\mathbf P(A_1\cap D)\\&amp;=\mathbf P(D)-\mathbf P(A_1)\,\mathbf P(D)\\&amp;=\mathbf P(\overline{A_1})\prod_{i\in K}\mathbf P(A_i)\end{aligned}\]</p></details>
+<p><b>Exemple.</b> On lance 4 fois un dé équilibré, lancers indépendants. La probabilité d’avoir au moins un six est \({1-\left(\dfrac56\right)^4\approx0{,}52}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Incompatibles ne veut <b>pas</b> dire indépendants. Si \(A\) et \(B\) sont incompatibles, avec des probabilités non nulles, ils ne sont jamais indépendants : \({0\neq\mathbf P(A)\,\mathbf P(B)}\).</div><div><b class="is-trap">Piège</b>Tester seulement \({J=\llbracket 1,n\rrbracket }\) ne suffit pas. Avec \({A=B}\), \({\mathbf P(A)=\frac12}\) et \({C=\emptyset}\), la formule à trois est vraie : \({0=0}\). Pourtant \(A\) et \(B\) ne sont pas indépendants.</div></aside>
+</section>
+
+<section data-title="8. Variable aléatoire et loi">
+<div>
+<h2>8. Une variable aléatoire et sa loi</h2>
+<p>Souvent, seul un nombre t’intéresse : un gain, une somme, un nombre de succès. Une <b>variable aléatoire réelle</b> est une application \({X:\Omega\to\mathbb R}\).</p>
+<p>L’ensemble de ses valeurs \(X(\Omega)\) est fini, car \(\Omega\) est fini. Pour \({H\subset\mathbb R}\), on note :</p>
+\[\{X\in H\}=X^{-1}(H)=\{\omega\in\Omega,\ X(\omega)\in H\}\]
+<p>On écrit aussi \({(X\in H)}\) ou \({[X\in H]}\). De même pour \({[X=x]}\) et \({[X\le x]}\). Ce sont des <b>événements</b>.</p>
+<h3>Le système complet associé</h3>
+<p>Les événements \({[X=x]}\), pour \({x\in X(\Omega)}\), forment un système complet : chaque issue donne une valeur de \(X\), et une seule. Donc :</p>
+<div class="co-key">\[\sum_{x\in X(\Omega)}\mathbf P(X=x)=1\]</div>
+<h3>La loi</h3>
+<p>La <b>loi</b> de \(X\) est l’application \(\mathbf P_X\) définie, pour \({A\subset X(\Omega)}\), par \({\mathbf P_X(A)=\mathbf P(X\in A)}\). C’est une probabilité sur \({(X(\Omega),\mathcal P(X(\Omega)))}\). Elle est déterminée par les \({\mathbf P(X=x)}\) :</p>
+<div class="co-key">\[\mathbf P(X\in A)=\sum_{x\in A}\mathbf P(X=x)\]</div>
+<p>Donner la loi de \(X\), c’est donc donner <b>l’ensemble \(X(\Omega)\)</b> et <b>chaque \({\mathbf P(X=x)}\)</b>.</p>
+<p><b>Exemple.</b> On lance 3 fois une pièce équilibrée. \(X\) est le nombre de piles. Il y a 8 issues équiprobables.</p>
+<div class="co-scroll"><table class="co-tight"><tbody>
+<tr><td>\(x\)</td><td>0</td><td>1</td><td>2</td><td>3</td></tr>
+<tr><td>\({\mathbf P(X=x)}\)</td><td>\(\frac18\)</td><td>\(\frac38\)</td><td>\(\frac38\)</td><td>\(\frac18\)</td></tr>
+</tbody></table></div>
+<h3>Fabriquer de nouvelles variables</h3>
+<p>Si \(f\) est définie sur un domaine qui contient \(X(\Omega)\), on note \(f(X)\) la variable \(f\circ X\). Pour \({Y=f(X)}\), on regroupe les \(x\) qui donnent le même \(y\) :\[\mathbf P(Y=y)=\sum_{\substack{x\in X(\Omega)\\f(x)=y}}\mathbf P(X=x)\]</p>
+<p><b>Exemple.</b> \(X\) prend les valeurs \({-2,-1,0,1,2}\) avec la probabilité \(\frac15\). Alors \({Y=X^2}\) prend les valeurs 0, 1 et 4, avec les probabilités \(\frac15\), \(\frac25\) et \(\frac25\).</p>
+<p>La <b>somme</b> \({S=X+Y}\) de deux variables définies sur le même \(\Omega\) est aussi une variable. Le système complet des \({[X=x]}\) donne :\[\mathbf P(S=s)=\sum_{x\in X(\Omega)}\mathbf P\bigl([X=x]\cap[Y=s-x]\bigr)\]</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Même loi ne veut pas dire même variable. Pour 3 lancers d’une pièce équilibrée, le nombre de piles et le nombre de faces ont la même loi. Pourtant ils ne sont jamais égaux !</div><div><b class="is-trap">Piège</b>Les lois de \(X\) et de \(Y\) seules ne donnent pas la loi de \({X+Y}\). Si \(X\) vaut \(\pm1\) à pile ou face, \({Y=X}\) et \({Y=-X}\) ont la même loi. Mais \({X+Y}\) vaut \(\pm2\) dans un cas, et 0 dans l’autre.</div><div><b>Le contrôle</b>La somme de toutes les probabilités de la loi doit faire 1. Vérifie-le toujours.</div></aside>
+</section>
+
+<section data-title="9. Fonction de répartition">
+<div>
+<h2>9. La fonction de répartition</h2>
+<p>Elle répond à la question : quelle est la probabilité de ne pas dépasser \(x\) ?</p>
+<div class="co-key">\[F_X:x\in\mathbb R\longmapsto\mathbf P(X\le x)\]</div>
+<p>Voici celle du nombre de piles en 3 lancers. Elle monte d’un coup à chaque valeur de \(X\).</p>
+<div class="co-fig"><svg viewBox="0 0 420 262" style="max-width:420px" role="img" aria-label="Fonction de répartition en escalier du nombre de piles en trois lancers, avec des sauts en 0, 1, 2 et 3"><path class="ax" d="M56 14V226H410"/><path class="ax" style="stroke:#D5DCE7" d="M56 203.0H402"/><text class="sm" x="48" y="208" text-anchor="end">1/8</text><path class="ax" style="stroke:#D5DCE7" d="M56 134.0H402"/><text class="sm" x="48" y="139" text-anchor="end">1/2</text><path class="ax" style="stroke:#D5DCE7" d="M56 65.0H402"/><text class="sm" x="48" y="70" text-anchor="end">7/8</text><path class="ax" style="stroke:#D5DCE7" d="M56 42.0H402"/><text class="sm" x="48" y="47" text-anchor="end">1</text><path class="curve" d="M58 226.0H112"/><path class="dash" style="stroke:#B8620E;stroke-width:2.2" d="M112 226.0V203.0"/><path class="dash" style="stroke:#B8620E;stroke-width:2.2" d="M190 203.0V134.0"/><path class="dash" style="stroke:#B8620E;stroke-width:2.2" d="M268 134.0V65.0"/><path class="dash" style="stroke:#B8620E;stroke-width:2.2" d="M346 65.0V42.0"/><path class="curve" d="M112 203.0H190"/><path class="curve" d="M190 134.0H268"/><path class="curve" d="M268 65.0H346"/><path class="curve" d="M346 42.0H402"/><circle cx="112" cy="226.0" r="4.5" fill="#fff" style="stroke:var(--tone);stroke-width:2"/><circle cx="112" cy="203.0" r="5" fill="var(--tone)"/><text class="sm" x="112" y="250" text-anchor="middle">0</text><circle cx="190" cy="203.0" r="4.5" fill="#fff" style="stroke:var(--tone);stroke-width:2"/><circle cx="190" cy="134.0" r="5" fill="var(--tone)"/><text class="sm" x="190" y="250" text-anchor="middle">1</text><circle cx="268" cy="134.0" r="4.5" fill="#fff" style="stroke:var(--tone);stroke-width:2"/><circle cx="268" cy="65.0" r="5" fill="var(--tone)"/><text class="sm" x="268" y="250" text-anchor="middle">2</text><circle cx="346" cy="65.0" r="4.5" fill="#fff" style="stroke:var(--tone);stroke-width:2"/><circle cx="346" cy="42.0" r="5" fill="var(--tone)"/><text class="sm" x="346" y="250" text-anchor="middle">3</text><text class="sm" x="200" y="176" style="fill:#B8620E">saut 3/8</text><text class="sm" x="278" y="107" style="fill:#B8620E">saut 3/8</text><text class="it" x="66" y="24" font-size="20" >F<tspan font-size="70%" dy="5">X</tspan></text><text class="it" x="398" y="250" font-size="20" >x</text></svg></div>
+<p>On range les valeurs de \(X\) : \(x_1&lt;x_2&lt;\dots&lt;x_r\).</p>
+<ul><li>\(F_X\) est une fonction <b>en escalier, croissante</b>, à valeurs dans \({[0,1]}\).</li><li>\({F_X(x)=0}\) si \(x&lt;x_1\), et \({F_X(x)=1}\) si \({x\ge x_r}\).</li><li>Elle est constante sur chaque \({[x_i,x_{i+1}[}\). Au point \(x_i\), elle est continue à droite.</li><li>Pour \(a&lt;b\) : \({\mathbf P(a&lt;X\le b)=F_X(b)-F_X(a)}\).</li></ul>
+<h3>Les sauts donnent la loi</h3>
+<div class="co-key">\[\mathbf P(X=x_1)=F_X(x_1)\]\[\mathbf P(X=x_i)=F_X(x_i)-F_X(x_{i-1})\quad(i\ge2)\]</div>
+<p>L’endroit du saut est une valeur de \(X\) (si sa probabilité n’est pas nulle). La hauteur du saut est sa probabilité. Donc la fonction de répartition <b>caractérise la loi</b> : deux variables qui ont la même fonction de répartition ont la même loi.</p>
+<h3>Exemple : le plus grand de deux dés</h3>
+<p>Soit \(M\) le maximum de deux dés équilibrés. Pour \({k\in\llbracket 1,6\rrbracket }\), \({[M\le k]}\) signifie que les <b>deux</b> dés sont inférieurs ou égaux à \(k\). Il y a \(k^2\) couples :\[\mathbf P(M\le k)=\frac{k^2}{36}\]\[\mathbf P(M=k)=\frac{k^2-(k-1)^2}{36}=\frac{2k-1}{36}\]</p>
+</div>
+<aside><div><b>Le réflexe</b>Pour un <b>maximum</b>, passe par \({[M\le k]}\). Pour un <b>minimum</b>, passe par \({[m\ge k]}\). Une seule condition s’applique alors à tous les dés.</div><div><b class="is-trap">Piège</b>\(F_X\) est définie sur \(\mathbb R\) tout entier, pas seulement sur \(X(\Omega)\). Ici \({F_X(1{,}7)=F_X(1)=\frac12}\).</div></aside>
+</section>
+
+<section data-title="10. Espérance">
+<div>
+<h2>10. L’espérance : la moyenne attendue</h2>
+<p>L’<b>espérance</b> de \(X\) est la moyenne de ses valeurs, pondérée par leurs probabilités :</p>
+<div class="co-key">\[\mathbf E(X)=\sum_{x\in X(\Omega)}x\,\mathbf P(X=x)\]\[\mathbf E(X)=\sum_{\omega\in\Omega}X(\omega)\,\mathbf P(\{\omega\})\]</div>
+<p>La première formule sert à <b>calculer</b>, la seconde à <b>démontrer</b>.</p>
+<details><summary>Pourquoi les deux sont égales</summary><p>On regroupe les issues qui donnent la même valeur \(x\) : \[\begin{aligned}\sum_{\omega\in\Omega}X(\omega)\mathbf P(\{\omega\})&amp;=\sum_{x\in X(\Omega)}\ \sum_{\omega\in[X=x]}x\,\mathbf P(\{\omega\})\\&amp;=\sum_{x\in X(\Omega)}x\,\mathbf P(X=x)\end{aligned}\]</p></details>
+<p><b>Exemple.</b> Un jeu coûte 5 DH. On lance un dé équilibré. Le 6 rapporte 20 DH, le reste rien. Le gain \(G\) vaut 15 ou \({-5}\) : \({\mathbf E(G)=15\times\frac16-5\times\frac56=-\frac53}\). En moyenne, tu perds environ 1,67 DH par partie.</p>
+<h3>Les propriétés</h3>
+<ul><li><b>Linéarité :</b> \({\mathbf E(aX+bY)=a\,\mathbf E(X)+b\,\mathbf E(Y)}\), pour \({a,b}\) réels.</li><li><b>Positivité :</b> si \({X\ge0}\), alors \({\mathbf E(X)\ge0}\).</li><li><b>Croissance :</b> si \({X\le Y}\), alors \({\mathbf E(X)\le\mathbf E(Y)}\).</li></ul>
+<details><summary>Voir la démonstration</summary><p><b>Linéarité :</b> la somme \({\sum\limits_\omega\bigl(aX(\omega)+bY(\omega)\bigr)\mathbf P(\{\omega\})}\) se coupe en deux.</p><p><b>Positivité :</b> tous les termes \(X(\omega)\mathbf P(\{\omega\})\) sont positifs.</p><p><b>Croissance :</b> \({Y-X\ge0}\), donc \({\mathbf E(Y)-\mathbf E(X)=\mathbf E(Y-X)\ge0}\).</p></details>
+<h3>Le théorème de transfert</h3>
+<p>Pour l’espérance de \(f(X)\), pas besoin de la loi de \(f(X)\) :</p>
+<div class="co-key">\[\mathbf E(f(X))=\sum_{x\in X(\Omega)}f(x)\,\mathbf P(X=x)\]\[\mathbf E(aX+b)=a\,\mathbf E(X)+b\]</div>
+<p>La démonstration est la même : on part de \(\sum\limits_\omega f(X(\omega))\mathbf P(\{\omega\})\), puis on regroupe par valeur de \(X\).</p>
+<p><b>Exemple.</b> Pour les 3 lancers : \({\mathbf E(X^2)=\dfrac{0\times1+1\times3+4\times3+9\times1}8=3}\).</p>
+<h3>Le produit de variables indépendantes</h3>
+<p>\(X\) et \(Y\) sont <b>indépendantes</b> si, pour tout \({(x,y)\in X(\Omega)\times Y(\Omega)}\), \({[X=x]}\) et \({[Y=y]}\) sont indépendants. <b>Dans ce cas</b> :</p>
+<div class="co-key">\[\mathbf E(XY)=\mathbf E(X)\,\mathbf E(Y)\]</div>
+<details><summary>Voir la démonstration</summary><p>On regroupe les issues selon la valeur du couple \({(X,Y)}\) : \[\mathbf E(XY)=\sum_{x,\,y}xy\,\mathbf P\bigl([X=x]\cap[Y=y]\bigr)\]Par indépendance, chaque probabilité vaut \({\mathbf P(X=x)\,\mathbf P(Y=y)}\). La double somme se factorise : \[\Bigl(\sum_xx\,\mathbf P(X=x)\Bigr)\Bigl(\sum_yy\,\mathbf P(Y=y)\Bigr)\]C’est \({\mathbf E(X)\,\mathbf E(Y)}\).</p></details>
+</div>
+<aside><div><b class="is-trap">Piège</b>La linéarité est <b>toujours</b> vraie. La formule du produit demande l’indépendance. Si \(X\) vaut \(\pm1\) à pile ou face et \({Y=X}\) : \({\mathbf E(XY)=1}\), mais \({\mathbf E(X)\,\mathbf E(Y)=0}\).</div><div><b class="is-trap">Piège</b>\({\mathbf E(XY)=\mathbf E(X)\,\mathbf E(Y)}\) ne prouve pas l’indépendance. Si \(X\) vaut \({-1}\), 0 ou 1 avec la probabilité \(\frac13\), essaie \({Y=X^2}\) : les deux côtés valent 0, mais \(Y\) dépend de \(X\).</div><div><b class="is-trap">Piège</b>En général, \({\mathbf E(X^2)\neq\mathbf E(X)^2}\). Ici : 3 contre \(\frac94\).</div></aside>
+</section>
+
+<section data-title="11. Variance">
+<div>
+<h2>11. La variance : mesurer la dispersion</h2>
+<p>Deux variables peuvent avoir la même moyenne et ne pas se ressembler du tout.</p>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 270" role="img" aria-label="Deux lois de même moyenne 0 : la première est serrée, de variance un demi ; la seconde est étalée, de variance 5"><path class="ax" d="M20 200H280"/><path class="ax" d="M42 200v6"/><path class="ax" d="M78 200v6"/><path class="ax" d="M114 200v6"/><path class="ax" d="M150 200v6"/><path class="ax" d="M186 200v6"/><path class="ax" d="M222 200v6"/><path class="ax" d="M258 200v6"/><rect x="104" y="127.5" width="20" height="72.5" fill="var(--tone)"/><rect x="140" y="55.0" width="20" height="145.0" fill="var(--tone)"/><rect x="176" y="127.5" width="20" height="72.5" fill="var(--tone)"/><text class="sm" x="42" y="232" text-anchor="middle">−3</text><text class="sm" x="258" y="232" text-anchor="middle">3</text><path d="M150 210l-10 17h20z" fill="#B8620E"/><text class="sm" x="150" y="256" text-anchor="middle" style="fill:#B8620E">moyenne 0</text><text class="sm" x="150" y="32" text-anchor="middle" style="font-weight:700">V = 1/2</text><path class="ax" d="M320 200H580"/><path class="ax" d="M342 200v6"/><path class="ax" d="M378 200v6"/><path class="ax" d="M414 200v6"/><path class="ax" d="M450 200v6"/><path class="ax" d="M486 200v6"/><path class="ax" d="M522 200v6"/><path class="ax" d="M558 200v6"/><rect x="332" y="127.5" width="20" height="72.5" fill="var(--tone)"/><rect x="404" y="127.5" width="20" height="72.5" fill="var(--tone)"/><rect x="476" y="127.5" width="20" height="72.5" fill="var(--tone)"/><rect x="548" y="127.5" width="20" height="72.5" fill="var(--tone)"/><text class="sm" x="342" y="232" text-anchor="middle">−3</text><text class="sm" x="558" y="232" text-anchor="middle">3</text><path d="M450 210l-10 17h20z" fill="#B8620E"/><text class="sm" x="450" y="256" text-anchor="middle" style="fill:#B8620E">moyenne 0</text><text class="sm" x="450" y="32" text-anchor="middle" style="font-weight:700">V = 5</text></svg></div>
+<p>On note \({m=\mathbf E(X)}\). La <b>variance</b> est la moyenne des carrés des écarts à \(m\). L’<b>écart-type</b> est sa racine, dans la même unité que \(X\) :</p>
+<div class="co-key">\[V(X)=\mathbf E\bigl((X-m)^2\bigr)\ge0\]\[\sigma(X)=\sqrt{V(X)}\]</div>
+<p>En pratique, on calcule avec la <b>formule de Koenig-Huygens</b>. Et on connaît l’effet d’une transformation affine :</p>
+<div class="co-key">\[V(X)=\mathbf E(X^2)-\mathbf E(X)^2\]\[V(aX+b)=a^2\,V(X)\]</div>
+<details><summary>Voir la démonstration</summary><p><b>Koenig-Huygens.</b> \({(X-m)^2=X^2-2mX+m^2}\). Par linéarité, \({V(X)=\mathbf E(X^2)-2m\,\mathbf E(X)+m^2}\). Or \({\mathbf E(X)=m}\), donc \({V(X)=\mathbf E(X^2)-m^2}\).</p><p><b>Affine.</b> \({\mathbf E(aX+b)=am+b}\), donc \({aX+b-(am+b)=a(X-m)}\). On élève au carré et on prend l’espérance.</p></details>
+<p><b>Exemple.</b> Pour les 3 lancers : \({\mathbf E(X)=\frac32}\) et \({\mathbf E(X^2)=3}\), donc \({V(X)=3-\frac94=\frac34}\).</p>
+<h3>Centrer et réduire</h3>
+<ul><li>\(X\) est <b>centrée</b> si \({\mathbf E(X)=0}\). La variable centrée associée à \(X\) est \({\widetilde X=X-\mathbf E(X)}\).</li><li>\(X\) est <b>centrée réduite</b> si \({\mathbf E(X)=0}\) et \({V(X)=1}\). Si \({\sigma(X)\neq0}\), on note :</li></ul>
+<div class="co-key">\[X^*=\frac{X-\mathbf E(X)}{\sigma(X)}\]</div>
+<p>\(X^*\) est centrée réduite : \({\mathbf E(X^*)=\dfrac{\mathbf E(X)-\mathbf E(X)}{\sigma(X)}=0}\) et \({V(X^*)=\dfrac{V(X)}{\sigma(X)^2}=1}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>\({V(aX+b)}\) n’est pas \({aV(X)+b}\). Le \(b\) disparaît, car décaler ne disperse pas. Le \(a\) passe au carré, et \({\sigma(aX+b)=|a|\,\sigma(X)}\).</div><div><b>Le contrôle</b>Une variance négative ? Tu as fait une erreur, souvent entre \(\mathbf E(X^2)\) et \(\mathbf E(X)^2\).</div><div><b>Variance nulle</b>\({V(X)=0}\) veut dire \({\mathbf P(X=m)=1}\) : une somme de termes positifs n’est nulle que si chaque terme est nul.</div></aside>
+</section>
+
+<section data-title="12. Les lois usuelles">
+<div>
+<h2>12. Les lois usuelles</h2>
+<p>On note \({q=1-p}\).</p>
+<div class="co-scroll"><table class="co-stack co-tight"><thead><tr><th>Loi</th><th>Probabilités</th><th>Espérance, variance</th></tr></thead><tbody>
+<tr><td><b>Certaine</b><br>\(X\) vaut \(c\)</td><td>\({\mathbf P(X=c)=1}\)</td><td>\({\mathbf E(X)=c}\)<br>\({V(X)=0}\)</td></tr>
+<tr><td><b>Bernoulli</b><br>\({X\hookrightarrow\mathcal B(p)}\)<br>\({p\in[0,1]}\)</td><td>\({\mathbf P(X=1)=p}\)<br>\({\mathbf P(X=0)=q}\)</td><td>\({\mathbf E(X)=p}\)<br>\({V(X)=pq}\)</td></tr>
+<tr><td><b>Binomiale</b><br>\({X\hookrightarrow\mathcal B(n,p)}\)<br>\({n\in\mathbb N^*}\)<br>\({p\in[0,1]}\)</td><td>\({\mathbf P(X=k)=\dbinom nkp^kq^{n-k}}\)<br>pour \({k\in\llbracket 0,n\rrbracket }\)</td><td>\({\mathbf E(X)=np}\)<br>\({V(X)=npq}\)</td></tr>
+<tr><td><b>Uniforme</b><br>\({X\hookrightarrow\mathcal U(\llbracket a,b\rrbracket )}\)<br>\({(a,b)\in\mathbb Z^2}\)<br>\({a\le b}\)</td><td>\({\mathbf P(X=k)=\dfrac1N}\)<br>pour \({k\in\llbracket a,b\rrbracket }\)<br>avec \({N=b-a+1}\)</td><td>\({\mathbf E(X)=\dfrac{a+b}2}\)<br>\({V(X)=\dfrac{N^2-1}{12}}\)</td></tr>
+</tbody></table></div>
+<h3>Bernoulli : succès ou échec</h3>
+<p>Une <b>épreuve de Bernoulli</b> a deux issues : succès, avec la probabilité \(p\), ou échec, avec la probabilité \(q\). \(X\) vaut 1 en cas de succès, 0 sinon. Comme \({X^2=X}\), on a \({V(X)=p-p^2=pq}\).</p>
+<p><b>Lien avec l’indicatrice.</b> Pour un événement \(A\), \(\mathbf 1_A\) vaut 1 si \(A\) est réalisé et 0 sinon. Donc \({\mathbf 1_A\hookrightarrow\mathcal B(\mathbf P(A))}\) et \({\mathbf E(\mathbf 1_A)=\mathbf P(A)}\). Dans l’autre sens, une variable \(X\) à valeurs dans \({\{0,1\}}\) est l’indicatrice de \({[X=1]}\).</p>
+<h3>Binomiale : compter les succès</h3>
+<p>On répète \(n\) fois la même épreuve de Bernoulli, de façon <b>indépendante</b>. Le nombre \(X\) de succès suit la loi \({\mathcal B(n,p)}\). Bouge \(p\) :</p>
+<div class="co-fig co-lab" data-lab="probaFiniBinomiale">
+<div class="co-row"><label for="coPFp"><b>Bouge \(p\) (ici \({n=10}\)) :</b></label><output for="coPFp"></output></div>
+<div class="co-row"><input id="coPFp" type="range" min="0" max="20" step="1" value="6"></div>
+<div><svg data-plot="loi" viewBox="0 0 420 300" role="img" aria-label="Diagramme en bâtons de la loi binomiale de paramètres 10 et p, avec son espérance"></svg><p>La loi, son espérance et la zone à un écart-type</p></div>
+<div><svg data-plot="repartition" viewBox="0 0 300 300" role="img" aria-label="Fonction de répartition de la même loi binomiale"></svg><p>Sa fonction de répartition</p></div>
+<div class="co-row is-picks"><button type="button" data-q="2">Succès rare</button><button type="button" data-q="10">Pile ou face</button><button type="button" data-q="20">Succès certain</button></div>
+</div>
+<p>La loi est toujours centrée autour de \(np\). Elle est la plus étalée pour \({p=\frac12}\). Pour \({p=0}\) ou \({p=1}\), il n’y a plus de hasard.</p>
+<details><summary>D’où vient la formule ?</summary><p>On choisit les \(k\) épreuves qui sont des succès : \(\dbinom nk\) choix. Par indépendance, chaque choix a la probabilité \({p^kq^{n-k}}\). Ces cas sont incompatibles deux à deux, donc on additionne.</p><p>La somme vaut bien 1, par la formule du <b>binôme de Newton</b> : \(\sum\limits_{k=0}^n\dbinom nkp^kq^{n-k}=(p+q)^n=1\).</p></details>
+<details><summary>Espérance et variance de la loi binomiale</summary><p>Pour \({k\ge1}\), \({k\dbinom nk=n\dbinom{n-1}{k-1}}\). Donc : \[\begin{aligned}\mathbf E(X)&amp;=np\sum_{k=1}^n\binom{n-1}{k-1}p^{k-1}q^{n-k}\\&amp;=np(p+q)^{n-1}=np\end{aligned}\]</p><p>Pour \({k\ge2}\), \({k(k-1)\dbinom nk=n(n-1)\dbinom{n-2}{k-2}}\). De la même façon, si \({n\ge2}\), \({\mathbf E(X(X-1))=n(n-1)p^2}\). C’est vrai aussi si \({n=1}\) : tout est nul.</p><p>Donc \({\mathbf E(X^2)=n(n-1)p^2+np}\), puis \({V(X)=n(n-1)p^2+np-n^2p^2=np(1-p)}\).</p></details>
+<h3>Uniforme : tous à égalité</h3>
+<p>Un dé équilibré suit \({\mathcal U(\llbracket 1,6\rrbracket )}\) : \({\mathbf E(X)=\frac72}\) et \({V(X)=\frac{35}{12}}\).</p>
+<details><summary>Voir la démonstration</summary><p><b>Sur \({\llbracket 1,n\rrbracket }\).</b> \({\mathbf E(U)=\dfrac1n\times\dfrac{n(n+1)}2=\dfrac{n+1}2}\) et \({\mathbf E(U^2)=\dfrac{(n+1)(2n+1)}6}\). Donc \[\begin{aligned}V(U)&amp;=\frac{(n+1)(2n+1)}6-\frac{(n+1)^2}4\\&amp;=\frac{n^2-1}{12}\end{aligned}\]</p><p><b>Sur \({\llbracket a,b\rrbracket }\).</b> On pose \({n=b-a+1}\). Alors \({U=X-a+1\hookrightarrow\mathcal U(\llbracket 1,n\rrbracket )}\) et \({X=U+a-1}\). Donc \({\mathbf E(X)=\dfrac{n+1}2+a-1=\dfrac{a+b}2}\) et \({V(X)=V(U)}\).</p></details>
+</div>
+<aside><div><b>Au concours</b>Pour justifier une loi binomiale, écris quatre choses : \(n\) épreuves, <b>identiques</b>, <b>indépendantes</b>, et \(X\) compte les succès. Puis donne \(n\) et \(p\).</div><div><b class="is-trap">Piège</b>Des tirages <b>sans remise</b> ne sont pas indépendants : ce n’est pas une loi binomiale.</div><div><b>Exemple : un graphe aléatoire</b>10 élèves. Chaque paire est amie avec la probabilité 0,2, indépendamment. Le nombre d’amitiés suit \({\mathcal B(45;\,0{,}2)}\) : 9 en moyenne. Avec une indicatrice par trio, il y a en moyenne \({\dbinom{10}3\times0{,}2^3=0{,}96}\) trio d’amis.</div></aside>
+</section>
+
+<section data-title="13. Simuler en Python">
+<div>
+<h2>13. Simuler le hasard en Python</h2>
+<p>Une simulation permet de tester un modèle ou de vérifier un calcul. <code>random()</code> donne un réel au hasard dans \({[0,1[}\). Il est inférieur à \(p\) avec la probabilité \(p\) : voilà une épreuve de Bernoulli.</p>
+<pre>from random import random, seed
+
+def binomiale(n, p):
+    """Nombre de succès en n épreuves indépendantes."""
+    succes = 0
+    for _ in range(n):
+        if random() &lt; p:
+            succes += 1
+    return succes
+
+seed(1)                 # pour retrouver les mêmes tirages
+N, n, p = 10000, 10, 0.3
+compte = [0] * (n + 1)
+for _ in range(N):
+    compte[binomiale(n, p)] += 1
+
+for k in range(5):
+    print(k, compte[k] / N)
+print("moyenne", sum(k * compte[k] for k in range(n + 1)) / N)</pre>
+<p>Ce programme affiche :</p>
+<pre>0 0.0283
+1 0.1243
+2 0.2298
+3 0.2693
+4 0.1971
+moyenne 2.9977</pre>
+<p>Les fréquences sont proches des probabilités, et la moyenne est proche de \({np=3}\).</p>
+<p>Deux autres outils utiles : <code>randint(a, b)</code> suit la loi \({\mathcal U(\llbracket a,b\rrbracket )}\), bornes comprises. Et <code>shuffle(L)</code> mélange une liste : c’est une permutation choisie au hasard.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Une simulation donne une idée, pas une preuve. Les fréquences changent à chaque exécution.</div><div><b class="is-trap">Piège</b><code>range(a, b)</code> s’arrête à \({b-1}\), mais <code>randint(a, b)</code> peut donner \(b\).</div></aside>
+</section>
+
+<section data-title="La méthode">
+<div>
+<h2>La méthode pour tous les exercices</h2>
+<ol><li><b>Le modèle :</b> décris \(\Omega\) et la probabilité. Les issues <span class="co-nowrap">sont-elles</span> équiprobables ? Des épreuves indépendantes ?</li><li><b>Les noms :</b> donne une lettre à chaque événement, et traduis la question avec \({\cap}\), \({\cup}\) et le contraire.</li><li><b>La formule :</b> <ul><li>« ou » : additivité ou crible ;</li><li>« et », étapes successives : probabilités composées ;</li><li>« selon les cas » : probabilités totales ;</li><li>« sachant l’effet, la cause » : Bayes.</li></ul></li><li><b>La variable :</b> commence par \(X(\Omega)\). Reconnais une loi usuelle, sinon calcule chaque \({\mathbf P(X=x)}\).</li><li><b>La moyenne :</b> cherche d’abord une somme d’indicatrices ou la linéarité, puis la formule de transfert.</li><li><b>La variance :</b> Koenig-Huygens.</li></ol>
+</div>
+<aside><div><b>Le contrôle</b>Une probabilité est entre 0 et 1. Une loi a pour somme 1. L’espérance est entre la plus petite et la plus grande valeur. La variance est positive.</div><div><b>Au concours</b>Cite la formule par son nom et vérifie son hypothèse : système complet, indépendance, probabilité non nulle.</div></aside>
+</section>
+</div>
+
+<div data-course-panel="summary">
+<div class="co-bar"><div><h2>La fiche</h2><p>Cache les formules, dis-les de tête, puis vérifie.</p></div><button type="button" class="in-button" data-course-hide>Tout cacher</button></div>
+<div class="co-rows">
+<div><div><b>Système complet</b><small>Un et un seul des \(A_i\) se réalise</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({A_i\cap A_j=\emptyset}\) si \({i\neq j}\)<br>\({\bigcup\limits_iA_i=\Omega}\)</span></button></div>
+<div><div><b>Équiprobabilité</b><small>\(\Omega\) fini, issues équiprobables</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\mathbf P(A)=\dfrac{|A|}{|\Omega|}}\)</span></button></div>
+<div><div><b>Crible</b><small>Deux événements quelconques</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\mathbf P(A\cup B)=\mathbf P(A)+\mathbf P(B)-\mathbf P(A\cap B)}\)</span></button></div>
+<div><div><b>Probabilité conditionnelle</b><small>\(\mathbf P(B)&gt;0\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\mathbf P_B(A)=\dfrac{\mathbf P(A\cap B)}{\mathbf P(B)}}\)</span></button></div>
+<div><div><b>Probabilités composées</b><small>Trois événements, \({\mathbf P(A_1\cap A_2)\neq0}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\mathbf P(A_1\cap A_2\cap A_3)=}\) \({\mathbf P(A_1)\,\mathbf P_{A_1}(A_2)\,\mathbf P_{A_1\cap A_2}(A_3)}\)</span></button></div>
+<div><div><b>Probabilités totales</b><small>\((A_i)\) système complet, on enlève les \(A_i\) de probabilité nulle</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\mathbf P(B)=\sum\limits_i\mathbf P(A_i)\,\mathbf P_{A_i}(B)}\)</span></button></div>
+<div><div><b>Bayes</b><small>Système complet de probabilités non nulles, \({\mathbf P(B)\neq0}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\mathbf P_B(A_j)=\dfrac{\mathbf P(A_j)\,\mathbf P_{A_j}(B)}{\sum\limits_i\mathbf P(A_i)\,\mathbf P_{A_i}(B)}\)</span></button></div>
+<div><div><b>Indépendance mutuelle</b><small>Pour <b>toute</b> partie non vide \(J\) de \({\llbracket 1,n\rrbracket }\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\mathbf P\Bigl(\bigcap\limits_{i\in J}A_i\Bigr)=\prod\limits_{i\in J}\mathbf P(A_i)}\)</span></button></div>
+<div><div><b>Fonction de répartition</b><small>En escalier, croissante, de 0 à 1</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({F_X(x)=\mathbf P(X\le x)}\)<br>Hauteur du saut en \(x\) : \({\mathbf P(X=x)}\)</span></button></div>
+<div><div><b>Espérance et transfert</b><small>\(f\) définie sur \(X(\Omega)\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\mathbf E(f(X))=\sum\limits_{x\in X(\Omega)}f(x)\,\mathbf P(X=x)}\)</span></button></div>
+<div><div><b>Règles de l’espérance</b><small>Le produit demande \(X\) et \(Y\) <b>indépendantes</b></small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\mathbf E(aX+bY)=a\mathbf E(X)+b\mathbf E(Y)}\)<br>\({\mathbf E(XY)=\mathbf E(X)\mathbf E(Y)}\)</span></button></div>
+<div><div><b>Variance</b><small>Koenig-Huygens, puis transformation affine</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({V(X)=\mathbf E(X^2)-\mathbf E(X)^2}\)<br>\({V(aX+b)=a^2V(X)}\)</span></button></div>
+<div><div><b>Variable centrée réduite</b><small>\({\sigma(X)=\sqrt{V(X)}\neq0}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({X^*=\dfrac{X-\mathbf E(X)}{\sigma(X)}}\)</span></button></div>
+<div><div><b>Bernoulli et binomiale</b><small>\({q=1-p}\). Moyennes : \(p\) et \(np\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\mathbf P(X=k)=\dbinom nkp^kq^{n-k}}\)<br>Variances : \(pq\) et \(npq\)</span></button></div>
+<div><div><b>Uniforme sur \({\llbracket a,b\rrbracket }\)</b><small>\({a\le b}\) entiers</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\mathbf E(X)=\frac{a+b}2}\)<br>\({V(X)=\frac{(b-a+1)^2-1}{12}}\)</span></button></div>
+</div>
+<p class="co-traps"><b>Les 3 pièges.</b> Incompatibles et indépendants sont deux notions différentes. L’indépendance deux à deux ne donne pas l’indépendance mutuelle. La formule de l’espérance d’un produit demande l’indépendance, la linéarité ne demande rien.</p>
+</div>
+
+<div data-course-panel="easy">
+<h2>Exercices faciles</h2><p class="co-muted">Cherche d’abord seul. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>1. Une poignée de stylos</h3>
+<p>Une trousse contient 5 stylos bleus et 4 stylos noirs. On prend 3 stylos à la fois, au hasard.</p>
+<ol><li>Donne l’univers et la probabilité.</li><li>Quelle est la probabilité d’avoir exactement 2 bleus ?</li><li>Quelle est la probabilité d’avoir au moins un noir ?</li><li>On note \(A\) : « il y a au moins un bleu » et \(B\) : « il y a au moins un noir ». Calcule \({\mathbf P(A\cap B)}\) avec la formule du crible.</li></ol></div>
+<div><details><summary>Indice</summary><p>On compte des parties à 3 éléments. Pour « au moins un », passe au contraire. À la question 4, que vaut \({A\cup B}\) ?</p></details>
+<details><summary>Correction</summary><ol><li>On distingue les 9 stylos. \(\Omega\) est l’ensemble des parties à 3 éléments : \({|\Omega|=\dbinom93=84}\). On prend au hasard, donc les issues sont équiprobables : \(\mathbf P\) est la probabilité uniforme.</li><li>On choisit 2 bleus parmi 5, puis 1 noir parmi 4 : \({\dbinom52\dbinom41=40}\) cas. La probabilité est \({\dfrac{40}{84}=\dfrac{10}{21}}\).</li><li>Le contraire est « 3 bleus » : \({\dbinom53=10}\) cas. La probabilité est \({1-\dfrac{10}{84}=\dfrac{37}{42}}\).</li><li>\(\overline A\) est « 3 noirs » : \({\dbinom43=4}\) cas, donc \({\mathbf P(A)=\dfrac{80}{84}}\). Et \({\mathbf P(B)=\dfrac{74}{84}}\). Parmi 3 stylos, il y a toujours un bleu ou un noir : \({A\cup B=\Omega}\). Donc \[\begin{aligned}\mathbf P(A\cap B)&amp;=\mathbf P(A)+\mathbf P(B)\\&amp;\quad-\mathbf P(A\cup B)\\&amp;=\frac{80+74-84}{84}=\frac56\end{aligned}\]</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>2. Savoir ou deviner</h3>
+<p>Dans un QCM, chaque question a 4 réponses, dont une seule est juste. Un élève connaît la réponse avec la probabilité 0,6 : il répond alors juste. Sinon, il répond au hasard.</p>
+<ol><li>Quelle est la probabilité que sa réponse soit juste ?</li><li>La réponse est juste. Quelle est la probabilité qu’il la connaissait ?</li><li>Reprends la question 2 si l’élève connaît la réponse avec la probabilité \({p\in{}]0,1[}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Le système complet est \({(C,\overline C)}\), où \(C\) est « il connaît la réponse ».</p></details>
+<details><summary>Correction</summary><ol><li>On note \(C\) : « il connaît la réponse » et \(J\) : « la réponse est juste ». On a \({\mathbf P(C)=0{,}6}\), \({\mathbf P_C(J)=1}\) et \({\mathbf P_{\overline C}(J)=\frac14}\). \({(C,\overline C)}\) est un système complet, de probabilités non nulles. Par les probabilités totales : \[\mathbf P(J)=0{,}6\times1+0{,}4\times0{,}25=0{,}7\]</li><li>\({\mathbf P(J)\neq0}\). La formule de Bayes donne \(\mathbf P_J(C)=\dfrac{\mathbf P_C(J)\,\mathbf P(C)}{\mathbf P(J)}=\dfrac{0{,}6}{0{,}7}=\dfrac67\approx0{,}86\).</li><li>\(p\) et \({1-p}\) ne sont pas nuls. De même : \[\mathbf P_J(C)=\frac p{p+\frac{1-p}4}=\frac{4p}{1+3p}\]Contrôle : \({p=0{,}6}\) redonne \({\dfrac{2{,}4}{2{,}8}=\dfrac67}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>3. Avec ou sans remise</h3>
+<p>Une urne contient 4 boules blanches et 3 noires. On tire des boules une par une, <b>sans remise</b>. On note \(B_i\) : « la \(i\)-ième boule est blanche ».</p>
+<ol><li>Quelle est la probabilité que les trois premières soient blanches ?</li><li>Calcule \(\mathbf P(B_2)\).</li><li>\(B_1\) et \(B_2\) <span class="co-nowrap">sont-ils</span> indépendants ?</li><li>Que devient cette réponse si on remet chaque boule après le tirage ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Question 1 : probabilités composées. Question 2 : probabilités totales, selon la première boule.</p></details>
+<details><summary>Correction</summary><ol><li>\({\mathbf P(B_1\cap B_2)\neq0}\), donc on peut écrire la formule des probabilités composées. Après une blanche, il reste 3 blanches sur 6 boules, puis 2 sur 5 : \[\begin{aligned}\mathbf P(B_1\cap B_2\cap B_3)&amp;=\mathbf P(B_1)\,\mathbf P_{B_1}(B_2)\\&amp;\quad\times\mathbf P_{B_1\cap B_2}(B_3)\\&amp;=\frac47\times\frac36\times\frac25=\frac4{35}\end{aligned}\]</li><li>\({(B_1,\overline{B_1})}\) est un système complet, de probabilités \(\frac47\) et \(\frac37\). Donc \(\mathbf P(B_2)=\dfrac47\times\dfrac36+\dfrac37\times\dfrac46=\dfrac{24}{42}=\dfrac47\).</li><li>\({\mathbf P_{B_1}(B_2)=\frac12}\), mais \({\mathbf P(B_2)=\frac47}\). Ils ne sont pas indépendants : tirer une blanche en laisse moins pour la suite.</li><li>Avec remise, l’urne est la même à chaque tirage. \({\mathbf P_{B_1}(B_2)=\frac47=\mathbf P(B_2)}\) : les événements \(B_1\) et \(B_2\) sont indépendants.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>4. De la fonction de répartition à la loi</h3>
+<p>Une variable aléatoire \(X\) a pour fonction de répartition :\[F_X(x)=\begin{cases}0&amp;\text{si }x&lt;-1\\\frac14&amp;\text{si }-1\le x&lt;0\\\frac12&amp;\text{si }0\le x&lt;2\\1&amp;\text{si }x\ge2\end{cases}\]</p>
+<ol><li>Donne la loi de \(X\) (les valeurs de probabilité non nulle).</li><li>Calcule \({\mathbf P(-1&lt;X\le1)}\).</li><li>Calcule \(\mathbf E(X)\), \(V(X)\) et \(\sigma(X)\), puis écris \(X^*\).</li><li>Donne la loi de \({Y=X^2}\), puis calcule \(\mathbf E(Y)\) de deux façons.</li><li>Donne l’espérance et la variance de \({Z=3-2X}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Une valeur de \(X\) est l’endroit d’un saut. Sa probabilité est la hauteur du saut.</p></details>
+<details><summary>Correction</summary><ol><li>Les sauts sont en \({-1}\), 0 et 2. \({\mathbf P(X=-1)=\frac14}\), \(\mathbf P(X=0)=\frac12-\frac14=\frac14\) et \(\mathbf P(X=2)=1-\frac12=\frac12\). La somme fait bien 1.</li><li>\(\mathbf P(-1&lt;X\le1)=F_X(1)-F_X(-1)=\frac12-\frac14=\frac14\).</li><li>\({\mathbf E(X)=-\frac14+0+1=\frac34}\). \({\mathbf E(X^2)=\frac14+0+2=\frac94}\). Par Koenig-Huygens, \({V(X)=\frac94-\frac9{16}=\frac{27}{16}}\) et \({\sigma(X)=\frac{3\sqrt3}4\approx1{,}30}\). Donc \({X^*=\dfrac{X-\frac34}{\frac{3\sqrt3}4}=\dfrac{4X-3}{3\sqrt3}}\).</li><li>\(Y\) prend les valeurs 0, 1 et 4 : \({\mathbf P(Y=0)=\frac14}\), \({\mathbf P(Y=1)=\frac14}\), \({\mathbf P(Y=4)=\frac12}\). Avec sa loi : \({\mathbf E(Y)=\frac14+4\times\frac12=\frac94}\). Par transfert, on retrouve \({\mathbf E(X^2)=\frac94}\).</li><li>\({\mathbf E(Z)=3-2\times\frac34=\frac32}\). \({V(Z)=(-2)^2\times\frac{27}{16}=\frac{27}4}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>5. Le minibus trop vendu</h3>
+<p>Un minibus a 20 places, numérotées de 1 à 20. La compagnie vend 22 billets. Chaque client se présente avec la probabilité 0,9, indépendamment des autres. \(X\) est le nombre de clients présents.</p>
+<ol><li>Quelle est la loi de \(X\) ? Donne \(\mathbf E(X)\) et \(V(X)\).</li><li>Quelle est la probabilité que des clients restent sans place ?</li><li>La compagnie gagne 50 DH par billet vendu et rend 150 DH à chaque client sans place. Quel est son gain moyen ?</li><li>Un contrôleur choisit au hasard un numéro de place \(N\). Donne la loi, l’espérance et la variance de \(N\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Il manque des places si \({X=21}\) ou \({X=22}\). Le nombre de clients sans place vaut alors 1 ou 2.</p></details>
+<details><summary>Correction</summary><ol><li>On répète 22 fois la même épreuve de Bernoulli, « le client se présente », de probabilité 0,9. Les épreuves sont indépendantes et \(X\) compte les succès : \({X\hookrightarrow\mathcal B(22;\,0{,}9)}\). Donc \({\mathbf E(X)=22\times0{,}9=19{,}8}\) et \({V(X)=22\times0{,}9\times0{,}1=1{,}98}\).</li><li>\({[X=21]}\) et \({[X=22]}\) sont incompatibles. \[\begin{aligned}\mathbf P(X\ge21)&amp;=22\times0{,}9^{21}\times0{,}1+0{,}9^{22}\\&amp;\approx0{,}241+0{,}098=0{,}339\end{aligned}\]</li><li>Soit \(R\) le nombre de clients sans place. Il vaut 1 si \({X=21}\), 2 si \({X=22}\), et 0 sinon. Donc \({\mathbf E(R)\approx0{,}2407+2\times0{,}0985\approx0{,}438}\). Le gain est \({G=22\times50-150R}\). Par linéarité, \({\mathbf E(G)=1100-150\,\mathbf E(R)\approx1034}\) DH.</li><li>Les 20 places sont équiprobables : \({N\hookrightarrow\mathcal U(\llbracket 1,20\rrbracket )}\). \({\mathbf E(N)=\dfrac{21}2=10{,}5}\) et \({V(N)=\dfrac{20^2-1}{12}=33{,}25}\).</li></ol></details></div></article>
+</div>
+
+<div data-course-panel="advanced">
+<h2>Exercices avancés</h2><p class="co-muted">Les mêmes idées, avec plus d’étapes. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>6. Un message qui se déforme</h3>
+<p>Un message est un bit, 0 ou 1. Il passe par des relais successifs. Chaque relais inverse le bit avec la probabilité \({p\in{}]0,1[}\), indépendamment des autres relais. On note \(J_n\) : « après \(n\) relais, le bit est égal au bit de départ », et \({u_n=\mathbf P(J_n)}\). Donc \({u_0=1}\).</p>
+<ol><li>Montre que \({u_{n+1}=(1-2p)\,u_n+p}\) pour tout \({n\in\mathbb N}\).</li><li>Déduis-en \(u_n\) en fonction de \(n\), puis la limite de \((u_n)\). Interprète.</li><li>Après 2 relais, le bit est juste. Quelle est la probabilité que le premier relais l’ait inversé ?</li><li>Soit \({n\ge1}\) et \(N\) le nombre d’inversions en \(n\) relais. Donne la loi de \(N\). Écris \(J_n\) avec \(N\).</li><li>Déduis-en la valeur de \({\sum\limits_{\substack{0\le k\le n\\k\text{ pair}}}\dbinom nkp^k(1-p)^{n-k}}\). Retrouve ce résultat avec la formule du binôme.</li></ol></div>
+<div><details><summary>Indice</summary><p>\({(J_n,\overline{J_n})}\) est un système complet. Le bit reste juste s’il n’est pas inversé. Un bit faux redevient juste s’il est inversé.</p></details>
+<details><summary>Correction</summary><ol><li>On note \(I_n\) : « le relais \(n\) inverse le bit ». \({(J_n,\overline{J_n})}\) est un système complet, donc \[\begin{aligned}u_{n+1}={}&amp;\mathbf P(J_{n+1}\cap J_n)\\&amp;+\mathbf P(J_{n+1}\cap\overline{J_n})\end{aligned}\]Or \({J_{n+1}\cap J_n=\overline{I_{n+1}}\cap J_n}\) et \({J_{n+1}\cap\overline{J_n}=I_{n+1}\cap\overline{J_n}}\). Le relais \({n+1}\) est indépendant des précédents, donc de \(J_n\). Ainsi \[\begin{aligned}u_{n+1}&amp;=(1-p)u_n+p(1-u_n)\\&amp;=(1-2p)u_n+p\end{aligned}\]</li><li>La suite est arithmético-géométrique. Le point fixe \(\ell\) vérifie \({\ell=(1-2p)\ell+p}\), donc \({\ell=\frac12}\) car \({p\neq0}\). Alors \({u_{n+1}-\frac12=(1-2p)\left(u_n-\frac12\right)}\). Comme \({u_0-\frac12=\frac12}\) : \[u_n=\frac12+\frac12(1-2p)^n\]\(0&lt;p&lt;1\), donc \({|1-2p|&lt;1}\) et \({u_n\to\frac12}\). Après beaucoup de relais, le bit reçu ne dit plus rien : c’est comme tirer à pile ou face.</li><li>\(J_2\) est réalisé si aucun relais n’inverse, ou si les deux inversent : \({\mathbf P(J_2)=(1-p)^2+p^2&gt;0}\). De plus \({I_1\cap J_2=I_1\cap I_2}\). Donc \[\mathbf P_{J_2}(I_1)=\frac{\mathbf P(I_1\cap I_2)}{\mathbf P(J_2)}=\frac{p^2}{(1-p)^2+p^2}\]</li><li>On répète \(n\) épreuves de Bernoulli identiques et indépendantes. Le succès est « le relais inverse le bit », de probabilité \(p\). Donc \({N\hookrightarrow\mathcal B(n,p)}\). Deux inversions s’annulent : \(J_n\) est l’événement « \(N\) est pair ».</li><li>La somme vaut \({\mathbf P(N\text{ pair})=u_n=\dfrac{1+(1-2p)^n}2}\).<br>Vérification : on pose \({q=1-p}\). Alors \[\begin{aligned}&amp;(q+p)^n+(q-p)^n\\&amp;=\sum_{k=0}^n\binom nk\bigl(1+(-1)^k\bigr)p^kq^{n-k}\end{aligned}\]Les termes où \(k\) est impair sont nuls, les autres sont doublés. Le membre de gauche vaut \({1+(1-2p)^n}\). On retrouve le résultat.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>7. Les téléphones mélangés</h3>
+<p>Avant un devoir, \(n\) élèves (\({n\ge2}\)) déposent leur téléphone dans une boîte. À la sortie, chacun en reprend un au hasard. On modélise la distribution par une permutation \(s\) choisie avec la probabilité uniforme sur l’ensemble \(S_n\) des permutations de \({\llbracket 1,n\rrbracket }\) : l’élève \(i\) reçoit le téléphone \(s(i)\). On note \(A_i\) : « l’élève \(i\) reçoit son téléphone », \({X_i=\mathbf 1_{A_i}}\), et \(X\) le nombre d’élèves qui reçoivent leur téléphone.</p>
+<ol><li>Calcule \(\mathbf P(A_i)\), puis \({\mathbf P(A_i\cap A_j)}\) pour \({i\neq j}\). Ces événements <span class="co-nowrap">sont-ils</span> indépendants ?</li><li>Exprime \(X\) avec les \(X_i\), puis calcule \(\mathbf E(X)\).</li><li>Montre que \({\mathbf E(X^2)=2}\), puis donne \(V(X)\).</li><li>\(X\) <span class="co-nowrap">suit-elle</span> une loi binomiale ? Peut-elle valoir \({n-1}\) ?</li><li>Ici \({n=3}\). Calcule \({\mathbf P(X\ge1)}\) avec la formule du crible, puis donne la loi de \(X\). Vérifie l’espérance.</li></ol></div>
+<div><details><summary>Indice</summary><p>Une permutation qui fixe \(i\) est une permutation des \({n-1}\) autres. Pour \(X^2\), développe le carré d’une somme, et remarque que \({X_iX_j=\mathbf 1_{A_i\cap A_j}}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({|S_n|=n!}\) et les permutations sont équiprobables. Celles qui fixent \(i\) sont \({(n-1)!}\) : \({\mathbf P(A_i)=\dfrac{(n-1)!}{n!}=\dfrac1n}\). Celles qui fixent \(i\) et \(j\) sont \({(n-2)!}\) : \({\mathbf P(A_i\cap A_j)=\dfrac1{n(n-1)}}\). Or \({\mathbf P(A_i)\,\mathbf P(A_j)=\dfrac1{n^2}\neq\dfrac1{n(n-1)}}\). Ils ne sont pas indépendants.</li><li>\({X=\sum\limits_{i=1}^nX_i}\) et \({\mathbf E(X_i)=\mathbf P(A_i)=\dfrac1n}\). Par linéarité, \({\mathbf E(X)=n\times\dfrac1n=1}\). L’indépendance n’est pas nécessaire.</li><li>\({X^2=\sum\limits_{i}X_i^2+\sum\limits_{i\neq j}X_iX_j}\). Or \({X_i^2=X_i}\), et \(X_iX_j\) est l’indicatrice de \({A_i\cap A_j}\). La deuxième somme a \({n(n-1)}\) termes. Par linéarité : \[\begin{aligned}\mathbf E(X^2)&amp;=n\times\frac1n+\frac{n(n-1)}{n(n-1)}\\&amp;=2\end{aligned}\]Donc \({V(X)=2-1^2=1}\).</li><li>\(X\) ne peut pas valoir \({n-1}\) : si \({n-1}\) élèves ont leur téléphone, le dernier a aussi le sien. Donc \({\mathbf P(X=n-1)=0}\), alors que \({\mathbf P(X=n)=\dfrac1{n!}&gt;0}\) et \({\mathbf P(X\neq n)&gt;0}\). Pour une loi \({\mathcal B(r,p)}\) avec \(0&lt;p&lt;1\), toutes les valeurs de \({\llbracket 0,r\rrbracket }\) ont une probabilité non nulle. Ici la plus grande valeur est \(n\), donc \({r=n}\), et \({n-1}\) est de probabilité nulle : ce n’est pas une loi binomiale. Les cas \({p=0}\) et \({p=1}\) donnent une loi certaine, ce qui est exclu aussi car \({V(X)=1}\).</li><li>\({[X\ge1]=A_1\cup A_2\cup A_3}\). De plus \({\mathbf P(A_1\cap A_2\cap A_3)=\frac1{3!}=\frac16}\). La formule du crible donne : \[\mathbf P(X\ge1)=3\times\frac13-3\times\frac16+\frac16=\frac23\]Donc \({\mathbf P(X=0)=\frac13}\). On a \({\mathbf P(X=3)=\frac16}\), \({\mathbf P(X=2)=0}\), et enfin \(\mathbf P(X=1)=\frac23-\frac16=\frac12\).<br>Vérification : \({\mathbf E(X)=1\times\frac12+3\times\frac16=1}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>8. Marche aléatoire et concentration</h3>
+<p>Un point part de 0 sur un axe. À chaque étape, il avance de 1 ou recule de 1, avec la probabilité \(\frac12\), indépendamment des autres étapes. \(S_n\) est sa position après \(n\) étapes (\({n\ge1}\)), et \(X_n\) le nombre de pas en avant.</p>
+<ol><li>Donne la loi de \(X_n\). Exprime \(S_n\) avec \(X_n\), puis calcule \(\mathbf E(S_n)\) et \(V(S_n)\).</li><li>Calcule \({\mathbf P(S_n=0)}\) selon la parité de \(n\). Fais le calcul pour \({n=4}\).</li><li>Soit \(Y\) une variable aléatoire <b>positive</b> et \(a&gt;0\). Montre que \({a\,\mathbf 1_{[Y\ge a]}\le Y}\). Déduis-en \({\mathbf P(Y\ge a)\le\dfrac{\mathbf E(Y)}a}\).</li><li>Montre que, pour tout \(a&gt;0\), \({\mathbf P(|S_n|\ge a)\le\dfrac n{a^2}}\). Applique ce résultat à \({n=100}\) et \({a=20}\).</li><li>On lance \(n\) fois une pièce équilibrée. \(X_n\) est le nombre de piles. Trouve un entier \(n\) pour lequel la fréquence \(\dfrac{X_n}n\) est à moins de 0,05 de \(\frac12\) avec une probabilité d’au moins 95 %.</li></ol></div>
+<div><details><summary>Indice</summary><p>Question 3 : compare les deux variables selon que \({Y\ge a}\) ou non. Question 4 : applique la question 3 à \({Y=S_n^2}\). Question 5 : traduis la condition avec \(S_n\).</p></details>
+<details><summary>Correction</summary><ol><li>On répète \(n\) épreuves de Bernoulli identiques et indépendantes, et \(X_n\) compte les pas en avant : \({X_n\hookrightarrow\mathcal B\left(n,\frac12\right)}\). Il y a \({n-X_n}\) pas en arrière, donc \({S_n=X_n-(n-X_n)=2X_n-n}\). On en déduit \({\mathbf E(S_n)=2\times\dfrac n2-n=0}\) et \({V(S_n)=2^2\times\dfrac n4=n}\).</li><li>\([S_n=0]=\left[X_n=\dfrac n2\right]\). Si \(n\) est impair, c’est impossible : \({\mathbf P(S_n=0)=0}\). Si \({n=2r}\), \({\mathbf P(S_{2r}=0)=\dbinom{2r}r\dfrac1{4^r}}\). Pour \({n=4}\) : \({\dfrac6{16}=\dfrac38}\).</li><li>Soit \({\omega\in\Omega}\). Si \({Y(\omega)\ge a}\), l’indicatrice vaut 1 et \({a\le Y(\omega)}\). Sinon, elle vaut 0 et \({0\le Y(\omega)}\), car \(Y\) est positive. L’inégalité est vraie partout. Par croissance et linéarité de l’espérance : \[a\,\mathbf E\bigl(\mathbf 1_{[Y\ge a]}\bigr)=a\,\mathbf P(Y\ge a)\le\mathbf E(Y)\]On divise par \(a&gt;0\).</li><li>\({[|S_n|\ge a]=[S_n^2\ge a^2]}\) car \(a&gt;0\). La variable \(S_n^2\) est positive et \(a^2&gt;0\), donc \({\mathbf P(|S_n|\ge a)\le\dfrac{\mathbf E(S_n^2)}{a^2}}\). Comme \({\mathbf E(S_n)=0}\), on a \({\mathbf E(S_n^2)=V(S_n)=n}\). D’où le résultat.<br>Pour \({n=100}\) et \({a=20}\) : \({\mathbf P(|S_{100}|\ge20)\le\dfrac{100}{400}=\dfrac14}\). La vraie valeur est environ 0,057 : cette majoration est simple, mais large.</li><li>\({\dfrac{X_n}n-\dfrac12=\dfrac{S_n}{2n}}\). La question 4 avec \({a=0{,}1\,n}\) donne : \[\begin{aligned}&amp;\mathbf P\Bigl(\Bigl|\frac{X_n}n-\frac12\Bigr|\ge0{,}05\Bigr)\\&amp;=\mathbf P(|S_n|\ge0{,}1\,n)\\&amp;\le\frac n{0{,}01\,n^2}=\frac{100}n\end{aligned}\]On veut \({\dfrac{100}n\le0{,}05}\), donc \({n\ge2000}\). L’entier \({n=2000}\) convient. Plus on lance, plus la fréquence se concentre autour de la probabilité.</li></ol></details></div></article>
+</div>

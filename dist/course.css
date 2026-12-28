@@ -3,7 +3,8 @@
    The base is one column, for phones and older browsers. The page then widens with its own width (container queries),
    because the menu takes part of the screen. */
 
-#page .co{--co-line:#E2E7EF;--co-grey:#55637A;--co-amber:#9A4F06;--co-green:#1E7A52;container:course/inline-size;display:block;max-width:none;margin:0;color:var(--ag-text)}
+#page .co{--co-line:#E2E7EF;--co-grey:#55637A;--co-amber:#9A4F06;--co-green:#1E7A52;--co-ink:#6B3FBB;container:course/inline-size;display:block;max-width:none;margin:0;color:var(--ag-text)}
+#page .co.tone-blue{--co-ink:var(--tone)}
 
 /* A course fills the screen: no menu, no search, only its own bar. */
 body:has(#page>.co) :is(#sidebar,.topbar,.studio-bottom-nav){display:none!important}
@@ -21,9 +22,9 @@ body:has(#page>.co) #page{max-width:none!important;margin:0!important;padding:0!
 #page .co-step:last-child{border-radius:5px 11px 11px 5px}
 #page .co-step em{display:none;font-style:normal}
 #page .co-step span::first-letter{text-transform:uppercase}
-#page .co-step:hover{color:#6B3FBB}
-#page .co-step.is-done{background:#F3EBFF;color:#6B3FBB}
-#page .co-step[aria-pressed=true]{color:#6B3FBB;box-shadow:inset 0 0 0 1.5px var(--tone)}
+#page .co-step:hover{color:var(--co-ink)}
+#page .co-step.is-done{background:var(--tone-bg);color:var(--co-ink)}
+#page .co-step[aria-pressed=true]{color:var(--co-ink);box-shadow:inset 0 0 0 1.5px var(--tone)}
 #page .co-step[aria-pressed=true]:not(.is-done){background:#fff}
 
 #page .co-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:20px 48px;max-width:1184px;margin:0 auto;padding:24px 16px 56px}
@@ -50,7 +51,7 @@ body:has(#page>.co) #page{max-width:none!important;margin:0!important;padding:0!
 #page .co .katex .co-mark{font-family:var(--ag-font)}
 #page .co .katex-display{margin:14px 0;padding:5px 3px;overflow-x:auto;overflow-y:hidden}
 #page .co .co-nowrap{white-space:nowrap}
-#page .co-key{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 34px;margin:20px 0;padding:10px;border-radius:16px;background:#F3EBFF}
+#page .co-key{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 34px;margin:20px 0;padding:10px;border-radius:16px;background:var(--tone-bg)}
 #page .co-body details{margin:0 0 14px;padding:0 18px;border:1px solid var(--co-line);border-radius:12px;background:#fff}
 #page .co-body summary{padding:13px 0;font-size:15px;font-weight:700;cursor:pointer}
 #page .co-body details[open]>:last-child{margin-bottom:16px}
@@ -120,12 +121,12 @@ body:has(#page>.co) #page{max-width:none!important;margin:0!important;padding:0!
 #page .co-toc[hidden]{display:none}
 #page .co-toc strong{display:none}
 #page .co-toc button{flex:none;min-height:44px;padding:11px 0;border:0;background:none;color:var(--co-grey);font-size:14px;font-weight:500;line-height:1.4;text-align:left}
-#page .co-toc button:hover{color:#6B3FBB}
+#page .co-toc button:hover{color:var(--co-ink)}
 #page .co-toc button[aria-current]{color:var(--ag-text);font-weight:700}
 #page .co-body section{display:grid;grid-template-columns:minmax(0,1fr);gap:20px 40px;align-items:start;margin-bottom:48px}
 #page .co-body section>:first-child>:last-child{margin-bottom:0}
 #page .co-body aside{display:flex;flex-direction:column;gap:20px;font-size:15px;line-height:1.55}
-#page .co-body aside b:first-child{display:block;color:#6B3FBB}
+#page .co-body aside b:first-child{display:block;color:var(--co-ink)}
 #page .co-body aside b.is-trap{color:var(--co-amber)}
 #page .co-body aside .katex-display{margin:4px 0;padding-left:0;text-align:left}
 #page .co-body aside .katex-display>.katex{text-align:left}

@@ -106,7 +106,7 @@
   function courseLink(subject, chapter) {
     const courses = window.PrepagoCourse;
     if (!courses?.has(chapter)) return '';
-    return `<span class="in-course"><button type="button" data-course-open="${esc(chapter.id)}" data-subject-id="${esc(subject.id)}" aria-label="Ouvrir le cours : ${esc(chapter.name)}">${icon('book', 16)}Ouvrir le cours</button><small>avec ${courses.extra(chapter)}</small></span>`;
+    return `<span class="in-course"><button type="button" data-course-open="${esc(chapter.id)}" data-subject-id="${esc(subject.id)}" aria-label="Ouvrir le cours : ${esc(chapter.name)}">${icon('book', 16)}Ouvrir le cours</button><small>avec ${courses.extra(chapter)}</small>${courses.hasTutor?.(chapter) ? `<button type="button" data-it-revision="${esc(chapter.id)}" data-subject-id="${esc(subject.id)}">Fiche et exercices</button>` : ""}</span>`;
   }
 
   function chapterRow(subject, chapter) {
@@ -194,6 +194,7 @@
       <div class="in-years" role="group" aria-label="Année">${subjectOrganization.levels.map(year).join('')}${unsorted.length ? `<button type="button" class="in-year is-unsorted" data-learning-level="unclassified" aria-pressed="${learningSubjectLevel === 'unclassified'}"><span><strong>À classer</strong><b>${unsorted.length}</b></span><small>Choisis Sup ou Spé pour chaque chapitre.</small></button>` : ''}</div>
       ${programmeSubjectNote(subject)}
       ${englishWorksheets(subject)}
+      ${subject.chapters.some(c => Number.isInteger(window.PrepagoIT?.[c.curriculumId])) ? `<div class="it-banner"><div><strong>Préparation CNC · Informatique</strong><small>3 sujets blancs chronométrés avec indices, corrigés et barème sur 20</small></div><div class="it-actions"><button type="button" class="it-btn" data-it-archive="${esc(state.curriculum.activeTrack)}">Annales CNC</button><button type="button" class="it-btn" data-it-exams>Sujets blancs</button></div></div>` : ''}
       <div class="in-bar-row">${chips}<div class="in-tools"><label class="in-search">${icon('search', 18)}<input type="search" id="chapterQuery" value="${esc(chapterQuery)}" placeholder="Rechercher un chapitre" aria-label="Rechercher un chapitre"></label><select id="chapterFilter" aria-label="Filtrer les chapitres">${option('all', 'Tous les chapitres')}${option('open', 'À travailler')}${option('done', 'Maîtrisés')}</select></div></div>
       <p class="in-sr" id="chapterCount" role="status"></p>
       <div class="in-chapters">${rows.length ? list : `<div class="in-empty"><strong>Aucun chapitre ici pour le moment</strong><p>Ajoute ton premier chapitre pour suivre ton cours et tes exercices.</p>${add}</div>`}<p id="chapterNoResults" class="in-empty" hidden>Aucun chapitre dans cette vue. Essaie un autre nom ou un autre filtre.</p></div>
@@ -235,6 +236,13 @@
   };
 
   document.addEventListener('click', event => {
+    const archive = event.target.closest('[data-it-archive]');
+    if (archive && ['MP','PSI','TSI'].includes(archive.dataset.itArchive)) {
+      cncView = {screen:'years', filiere:archive.dataset.itArchive, subject:'Informatique', year:null};
+      navigate('cnc');
+      window.scrollTo(0,0);
+      return;
+    }
     const step = event.target.closest('#page .in-step');
     if (step && !step.disabled) justDone = { chapter: step.dataset.chapterId, step: step.dataset.learningStep || 'done' };
   }, true);

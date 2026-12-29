@@ -184,6 +184,9 @@
     'mp:spe:physics:75451a1d9b': { file: '/cours/physique/etats-non-stationnaires.html?v=1', extra: 'fiche et 8 exos corrigés' },
     'mp:spe:physics:831c19c31a': { file: '/cours/physique/mesures-incertitudes.html?v=1', extra: 'fiche et 8 exos corrigés' }
   };
+  for (const [key, id] of Object.entries(window.PrepagoIT || {})) {
+    COURSES[key] = {file: '/cours/informatique/' + id + '.html?v=2', extra: 'quiz, fiche et 3 exercices corrigés', computing: true, ...COURSES[key]};
+  }
   const PARTS = {
     course: { tab: 'Cours', todo: 'J’ai fini le cours', done: 'Cours terminé', next: 'le résumé' },
     summary: { tab: 'Résumé', todo: 'Je connais la fiche', done: 'Résumé terminé', next: 'les exos faciles' },
@@ -2408,7 +2411,7 @@ mpNormeOperateur(lab) {
   /* ---- The page ----------------------------------------------------------------------------- */
   function mount(subject, chapter) {
     const page = document.querySelector('#page'), pieces = piecesOf(chapter);
-    const lesson = courseOf(chapter).tutor;
+    const lesson = !view.revision && courseOf(chapter).tutor;
     if (lesson) {
       const opened = view;
       page.innerHTML = `<div class="in-page co tone-${subjectStyle(subject.name).tone}">
@@ -2457,7 +2460,7 @@ mpNormeOperateur(lab) {
     $('.co-main>header').append($('[data-course-lead]'));
     /* The one-page PDF of the chapter, made by tools/fiches.py. */
     const slug = /([\w-]+)\.html/.exec(pieces[number].file)[1];
-    $('.co-main>header').insertAdjacentHTML('beforeend', `<a class="in-button co-print" href="/cours/fiches/Prepago-fiche-${slug}.pdf" target="_blank" rel="noopener">${icon('file', 18)}Imprimer la fiche</a>`);
+    if (!pieces[number].computing) $('.co-main>header').insertAdjacentHTML('beforeend', `<a class="in-button co-print" href="/cours/fiches/Prepago-fiche-${slug}.pdf" target="_blank" rel="noopener">${icon('file', 18)}Imprimer la fiche</a>`);
     const ids = `data-subject-id="${esc(view.subjectId)}" data-chapter-id="${esc(view.chapterId)}"`;
     const following = pieces[number + 1];
     LEARNING_STEPS.forEach((step, i) => {
@@ -2518,7 +2521,7 @@ mpNormeOperateur(lab) {
   /* The ticks and buttons follow the chapter's saved steps. */
   function refresh() {
     const { chapter } = find(view.subjectId, view.chapterId);
-    if (!chapter || courseOf(chapter)?.tutor) return;
+    if (!chapter || (!view.revision && courseOf(chapter)?.tutor)) return;
     LEARNING_STEPS.forEach(step => {
       const done = Boolean(chapter.steps?.[step.key]), tab = $(`.co-step[data-course-part="${step.key}"]`), finish = $(`.co-end [data-learning-step="${step.key}"]`);
       tab.className = `co-step${done ? ' is-done' : ''}`;
@@ -2537,19 +2540,19 @@ mpNormeOperateur(lab) {
   }
 
   /* ---- Opening and closing -------------------------------------------------------------------- */
-  function open(subjectId, chapterId, { part = 'course', piece = 0, push = true } = {}) {
+  function open(subjectId, chapterId, { part = 'course', piece = 0, revision = false, push = true } = {}) {
     const { subject, chapter } = find(subjectId, chapterId);
     if (!courseOf(chapter)) return;
     if (currentPage !== 'subjects') navigate('subjects');
     if (learningSubjectId !== subjectId) openLearningChapter(subjectId, chapterId);
-    view = { subjectId, chapterId, part: PARTS[part] ? part : 'course', piece: piecesOf(chapter)[piece] ? piece : 0, root: null, ready: false };
+    view = { subjectId, chapterId, revision, part: PARTS[part] ? part : 'course', piece: piecesOf(chapter)[piece] ? piece : 0, root: null, ready: false };
     if (push) { // opened by the student, not brought back by the browser
       if (!courseOf(chapter).tutor) {
         state.lastStudy = { subject: subject.id, chapter: chapter.id };
         save();
       }
       /* The address stays the same; this entry lets the Back button of a phone return to the chapters. */
-      history.pushState({ ...history.state, prepagoCourse: { subjectId, chapterId, part: view.part, piece: view.piece } }, '');
+      history.pushState({ ...history.state, prepagoCourse: { subjectId, chapterId, revision, part: view.part, piece: view.piece } }, '');
     }
     render();
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -2579,7 +2582,7 @@ mpNormeOperateur(lab) {
 
   window.addEventListener('popstate', event => {
     const wanted = event.state?.prepagoCourse;
-    if (wanted) { if (view?.chapterId !== wanted.chapterId) open(wanted.subjectId, wanted.chapterId, { part: wanted.part, piece: wanted.piece, push: false }); }
+    if (wanted) { if (view?.chapterId !== wanted.chapterId) open(wanted.subjectId, wanted.chapterId, { revision: wanted.revision, part: wanted.part, piece: wanted.piece, push: false }); }
     else if (view?.root?.isConnected) close();
   });
   /* Phones reload a tab left in the background: the course that was open comes back, until the student does something else. */
@@ -2588,11 +2591,13 @@ mpNormeOperateur(lab) {
   window.addEventListener('pointerdown', forget, { once: true, capture: true });
   window.addEventListener('keydown', forget, { once: true, capture: true });
   window.addEventListener('prepago:state-replaced', () => setTimeout(() => {
-    if (reopen && !view) open(reopen.subjectId, reopen.chapterId, { part: reopen.part, piece: reopen.piece, push: false });
+    if (reopen && !view) open(reopen.subjectId, reopen.chapterId, { revision: reopen.revision, part: reopen.part, piece: reopen.piece, push: false });
   }));
 
   document.addEventListener('click', event => {
     const at = selector => event.target.closest(selector);
+    const revision = at('[data-it-revision]');
+    if (revision) { open(revision.dataset.subjectId, revision.dataset.itRevision, { revision: true }); return; }
     const entry = at('[data-course-open]');
     if (entry) { open(entry.dataset.subjectId, entry.dataset.courseOpen); return; }
     if (!view?.root?.contains(event.target)) return;
@@ -2617,5 +2622,5 @@ mpNormeOperateur(lab) {
     $('[data-course-hide]').textContent = formulas.some(hidden) ? 'Tout montrer' : 'Tout cacher';
   });
 
-  window.PrepagoCourse = Object.freeze({ has: chapter => Boolean(courseOf(chapter)), extra: chapter => courseOf(chapter)?.extra || '', open, show });
+  window.PrepagoCourse = Object.freeze({ hasTutor: chapter => Boolean(courseOf(chapter)?.tutor && courseOf(chapter)?.computing), has: chapter => Boolean(courseOf(chapter)), extra: chapter => courseOf(chapter)?.extra || '', open, show });
 })();

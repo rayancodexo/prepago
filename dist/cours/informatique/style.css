@@ -1,0 +1,64 @@
+.it-content p,.it-paper p{white-space:pre-line;overflow-wrap:anywhere}
+.it-code{display:block;background:#102444;color:#eefaff;padding:18px;border-radius:13px;overflow:auto;max-width:100%;font:14px/1.65 Consolas,monospace;white-space:pre;tab-size:4}
+.it-code code{font:inherit;color:inherit}
+.it-content section{margin:0 0 28px}
+.it-banner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;background:#edf4ff;border:1px solid #d3e4ff;color:#122e55;border-radius:16px;padding:20px;margin:14px 0}
+.it-banner strong{display:block;font-size:18px}
+.it-banner small{font-size:14px}
+.it-btn,#page .it-btn{border:0;border-radius:10px;padding:11px 16px;background:#1758d8;color:white;font:600 14px/1.4 system-ui;cursor:pointer}
+.it-dialog{width:min(790px,96vw);max-width:96vw;max-height:91dvh;box-sizing:border-box;margin:auto;background:white;color:#132d50;overflow:auto;border:0;padding:0;border-radius:18px;font:16px/1.6 Inter,system-ui;overscroll-behavior:contain}
+body:has(.it-dialog[open]){overflow:hidden}
+.it-dialog::backdrop{background:#091e41a6}
+.it-dialog header,.it-time{display:flex;gap:8px;justify-content:space-between;align-items:center;background:#eff5ff;padding:12px 18px}
+.it-time{position:sticky;top:0;margin:-12px -12px 12px;background:#122e55;color:white;border-radius:10px;font-variant-numeric:tabular-nums}
+.it-paper{padding:clamp(18px,4vw,32px)}
+.it-paper h2,.it-paper h3{line-height:1.3;margin:0 0 10px;font-weight:700;color:#102b54}
+.it-paper h2{font-size:25px}
+.it-paper h3{font-size:18px}
+.it-paper p{margin:0 0 15px}
+.it-paper section{border-top:1px solid #dde6f3;padding:22px 0}
+.it-choice{background:white;color:#163159;display:grid;text-align:left;padding:17px;margin-top:12px;gap:5px;border:1px solid #d6e0ee;border-radius:14px;width:100%;font:inherit;cursor:pointer}
+.it-choice:hover{background:#f3f8ff;border-color:#447fe4}
+.it-choice small,.it-choice span,.it-paper summary{font-size:14px;color:#1956c7;cursor:pointer}
+.it-paper textarea,.it-paper select{padding:10px;background:white;border:1px solid #b7c8df;border-radius:8px;color:#123158;font:16px/1.5 Consolas,monospace}
+.it-paper textarea{width:100%;box-sizing:border-box;resize:vertical}
+.it-key{background:#eff8f6;padding:16px;border-radius:12px;margin-top:10px}
+.it-key[hidden]{display:none}
+.it-actions{display:flex;flex-wrap:wrap;gap:8px}
+#page .it-actions [data-it-exams],.it-actions [data-it-exams]{background:white;color:#154daa;border:1px solid #bccfed}
+
+.it-content{min-width:0;overflow-wrap:anywhere;--it-blue:#2057c3}
+.it-content [hidden]{display:none!important}
+.it-content .it-kicker{font:700 11px/1.5 system-ui;letter-spacing:.12em;text-transform:uppercase;color:var(--it-blue);margin-bottom:7px}
+.it-content :is(.it-trace,.it-quiz){background:linear-gradient(115deg,#f1f6ff,#f5fafc);color:#112f57;padding:clamp(15px,3vw,25px);border:1px solid #d6e5fc;border-radius:18px;margin:20px 0 32px}
+.it-content :is(.it-trace,.it-quiz) strong{display:block;font-size:18px;line-height:1.45;font-weight:700;margin-bottom:16px;white-space:pre-line}
+.it-content button:is([data-it-step],[data-it-answer],[data-it-next],[data-it-copy]){cursor:pointer;font:600 14px/1.45 system-ui;letter-spacing:normal;text-transform:none;min-width:0;white-space:normal}
+.it-trace-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.it-content button:is([data-it-step],[data-it-answer]){display:flex;align-items:center;gap:9px;text-align:left;padding:11px 12px;background:white;color:#24436c;border:1px solid #cbdaf0;border-radius:11px;width:100%;overflow-wrap:anywhere}
+.it-content button:is([data-it-step],[data-it-answer]) b{display:grid;place-items:center;height:24px;flex:0 0 24px;background:#e9f1ff;border-radius:7px;color:#1949b6;font-size:12px}
+.it-content button:is([data-it-step],[data-it-answer]):hover{border-color:#397aee}
+.it-content button[data-it-step][aria-pressed=true]{background:#225bd5;color:white;border-color:#225bd5}
+.it-result{padding:17px;margin:12px 0 8px;border-radius:11px;background:#122a4e;color:#e2f7ff;white-space:pre-wrap;font:15px/1.65 Consolas,monospace}
+.it-content button[data-it-next]{display:block;margin-left:auto;padding:8px 0;background:none;border:none;color:var(--it-blue)}
+.it-content button[data-it-answer]{margin:8px 0;white-space:pre-wrap}
+.it-content button[data-it-answer=false][aria-pressed=true]{background:#fff4e4;border-color:#c27724}
+.it-content button[data-it-answer=true][aria-pressed=true]{background:#ddf8ee;border-color:#158364}
+.it-feedback{margin-top:15px;color:#814408;white-space:pre-line}
+.it-success .it-feedback{color:#096449}
+.it-editor{border-radius:14px;background:#101f39;overflow:hidden;margin:14px 0 24px;max-width:100%}
+.it-editor>div{display:flex;justify-content:space-between;align-items:center;padding:9px 16px;color:#b8d8ff;background:#1c3355;font:13px system-ui}
+.it-content button[data-it-copy]{padding:4px 10px;background:#294773;color:white;border:1px solid #4d6992;border-radius:8px;font-size:12px}
+#page .co-body .it-editor pre.it-code,.it-editor pre.it-code{background:transparent;color:#f5f8ff;border:none;margin:0;padding:16px;font:14px/1.75 Consolas,monospace;white-space:pre;overflow:auto}
+.it-editor pre.it-code code{background:none;color:inherit;padding:0;font:inherit;white-space:pre}
+.it-keyword{color:#d7adff}.it-literal{color:#71edd3}.it-comment{color:#a3b7d1}
+.it-draft{display:block;font-size:14px;font-weight:650;margin:16px 0}
+.it-draft small{font-weight:400}
+.it-draft textarea{display:block;box-sizing:border-box;width:100%;padding:14px;background:#f8faff;color:#172e52;border:1px solid #bfcee7;border-radius:12px;resize:vertical;margin-top:6px;font:16px/1.6 Consolas,monospace}
+.it-content :is(button,textarea,summary):focus-visible{outline:3px solid #4084fa;outline-offset:3px}
+@media(max-width:680px){.it-trace-tabs{grid-template-columns:1fr}.it-content button[data-it-step]{padding:8px 10px}.it-result{font-size:14px;padding:12px}}
+
+#page .co-body .it-content section{display:block;margin-bottom:34px}
+#page .co-body .it-content section h3{margin-top:0}
+#page .co-body .it-content .it-trace,#page .co-body .it-content .it-quiz{margin-bottom:36px}
+.it-content button[data-it-step]{min-height:44px}
+.it-content .it-trace-tabs{align-items:stretch}

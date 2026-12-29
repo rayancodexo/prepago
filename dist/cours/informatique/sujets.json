@@ -1,0 +1,215 @@
+[
+  {
+    "title": "Surveillance d’un bassin d’irrigation",
+    "minutes": 90,
+    "intro": "Un capteur relève chaque minute le niveau d’eau en centimètres. Un niveau entier compris entre 0 et 300 est valide. La valeur −1 signale une perte de mesure. On étudie la série brute R = [42, 46, -1, 51, 54, 52, 44, 56, 58, 60]. La première mesure est valide. Les indices commencent à 0. Rédige en Python 3, puis en SQL pour les deux dernières questions. Justifie les coûts annoncés.",
+    "questions": [
+      {
+        "title": "Contrôler le flux",
+        "points": 2,
+        "q": "Écrire controle(r) qui renvoie les indices des pertes et lève ValueError si la série est vide, si sa première valeur est perdue ou si une valeur autre que −1 sort de la plage autorisée. Donner le résultat sur R et deux tests aux bornes.",
+        "hint": "Distingue une perte signalée d’une valeur impossible.",
+        "solution": "R contient une seule perte à l’indice 2. On teste la première lecture avant le parcours. Grâce au ou court-circuité, le cas vide ne déclenche pas d’accès à r[0]. Les bornes 0 et 300 sont acceptées, 301 doit lever une exception.",
+        "code": "def controle(r):\n    if not r or r[0] == -1:\n        raise ValueError(\"Départ invalide\")\n    pertes = []\n    for i, x in enumerate(r):\n        if x == -1:\n            pertes.append(i)\n        elif not 0 <= x <= 300:\n            raise ValueError(\"Hors plage\")\n    return pertes\n\nassert controle([0, 300]) == []\nassert controle([300, -1, 0]) == [1]"
+      },
+      {
+        "title": "Reconstruire la chronologie",
+        "points": 2,
+        "q": "Sur une série contrôlée, remplacer chaque perte par la dernière mesure valide, sans modifier r. Écrire reconstruire(r), donner la série X obtenue sur R et expliquer pourquoi deux pertes consécutives sont bien traitées.",
+        "hint": "Le dernier élément déjà écrit contient toute l’information nécessaire.",
+        "solution": "X = [42, 46, 46, 51, 54, 52, 44, 56, 58, 60]. Après chaque ajout, la dernière case de la sortie contient la dernière valeur valide lue. Une perte prolonge cette valeur même après une autre perte. Le traitement prend un temps linéaire et conserve les indices temporels.",
+        "code": "def reconstruire(r):\n    sortie = []\n    for x in r:\n        sortie.append(sortie[-1] if x == -1 else x)\n    return sortie"
+      },
+      {
+        "title": "Calculer une moyenne glissante",
+        "points": 2,
+        "q": "Pour 1 ≤ k ≤ n, écrire moyennes(x, k) qui calcule la moyenne de chaque bloc de k valeurs par sommation directe. Combien produit-on de moyennes ? Donner les trois premières pour X et k = 3, puis le coût en fonction de n et k.",
+        "hint": "Le dernier bloc commence en n − k inclus.",
+        "solution": "Les sommes des trois premiers blocs valent 134, 143 et 151. Les moyennes sont donc 134/3, 143/3 et 151/3. Chaque bloc demande k lectures et il y a n − k + 1 départs, soit un coût en Θ((n − k + 1)k).",
+        "code": "def moyennes(x, k):\n    return [sum(x[i:i+k]) / k\n            for i in range(len(x) - k + 1)]"
+      },
+      {
+        "title": "Éviter les recalculs",
+        "points": 3,
+        "q": "Construire un tableau P de sommes préfixes, de longueur n + 1 et commençant par 0. En déduire rapides(x, k) en temps linéaire. Justifier la formule et calculer la moyenne du bloc d’indices 3 à 5 sur X.",
+        "hint": "Deux sommes partant de 0 ont une partie commune que l’on peut soustraire.",
+        "solution": "P[j] est la somme des j premières mesures. Dans P[i+k] − P[i], les i premiers termes disparaissent, laissant exactement les k valeurs cherchées. P[6] − P[3] = 291 − 134 = 157, donc la moyenne vaut 157/3. La construction puis l’extraction prennent Θ(n) au total et le tableau auxiliaire occupe Θ(n) cases.",
+        "code": "def rapides(x, k):\n    p = [0]\n    for valeur in x:\n        p.append(p[-1] + valeur)\n    return [(p[i+k] - p[i]) / k\n            for i in range(len(x) - k + 1)]"
+      },
+      {
+        "title": "Déclencher une alerte",
+        "points": 3,
+        "q": "Une alerte débute à la première minute où deux moyennes successives de longueur k sont toutes deux au moins égales à s. La date d’une moyenne est celle de sa dernière mesure. Écrire alerte(x, k, s) renvoyant cette minute ou None. Calculer le résultat pour X, k = 3 et s = 51.",
+        "hint": "Une moyenne de rang i dans la liste commence à i et se termine à i + k − 1.",
+        "solution": "Les sommes mobiles sont 134, 143, 151, 157, 150, 152, 158 et 174. Le seuil sur une somme vaut 153. Le premier dépassement est isolé. Les deux derniers blocs commencent aux indices 6 et 7 et se terminent à 8 et 9. L’alerte arrive donc à 9. Commencer la boucle à 1 évite de comparer la première moyenne à la dernière.",
+        "code": "def alerte(x, k, s):\n    m = rapides(x, k)\n    for i in range(1, len(m)):\n        if m[i-1] >= s and m[i] >= s:\n            return i + k - 1\n    return None"
+      },
+      {
+        "title": "Réduire la mémoire du détecteur",
+        "points": 3,
+        "q": "En supposant x déjà disponible et s entier, écrire une version de l’alerte en O(n) avec O(1) espace auxiliaire, sans création de tranches. Justifier son invariant et traiter les cas k = 1 et k = n.",
+        "hint": "Quand la fenêtre avance, une mesure sort et une seule entre. Mémorise également un booléen.",
+        "solution": "Avant la mise à jour à l’indice j, total couvre les indices j − k à j − 1 et precedent décrit ce bloc. En retirant x[j−k] et en ajoutant x[j], on obtient le bloc finissant en j. Le produit k × s évite les divisions. Avec k = 1 on compare deux valeurs voisines. Avec k = n la boucle est vide et aucune paire n’existe.",
+        "code": "def alerte_directe(x, k, s):\n    total = 0\n    for i in range(k):\n        total += x[i]\n    precedent = total >= k * s\n    for j in range(k, len(x)):\n        total += x[j] - x[j-k]\n        actuel = total >= k * s\n        if precedent and actuel:\n            return j\n        precedent = actuel\n    return None"
+      },
+      {
+        "title": "Archiver les mesures",
+        "points": 2,
+        "q": "On dispose de Bassin(id, nom) et Releve(bassin, instant, niveau). Chaque couple (bassin, instant) est unique et niveau vaut −1 en cas de perte. Proposer les clés primaires et la clé étrangère. Extraire les valeurs valides du bassin 7 entre les minutes 60 incluse et 120 exclue, par ordre chronologique.",
+        "hint": "Un même instant peut concerner plusieurs bassins.",
+        "solution": "Les identifiants sont Bassin.id et le couple (Releve.bassin, Releve.instant). La colonne Releve.bassin référence Bassin.id. L’intervalle semi-ouvert évite de compter deux fois la minute 120 dans deux heures consécutives.",
+        "code": "SELECT instant, niveau\nFROM Releve\nWHERE bassin = 7 AND instant >= 60 AND instant < 120\n  AND niveau BETWEEN 0 AND 300\nORDER BY instant;"
+      },
+      {
+        "title": "Repérer les capteurs défaillants",
+        "points": 3,
+        "q": "Pour chaque bassin, afficher son identifiant, son nom, le nombre de relevés enregistrés et le nombre de pertes signalées, même s’il n’a aucun relevé. Classer par pertes décroissantes puis par identifiant. Expliquer pourquoi COUNT(*) serait trompeur.",
+        "hint": "Une jointure externe conserve les bassins sans correspondance. Compte une colonne non nulle du côté des relevés.",
+        "solution": "LEFT JOIN conserve tous les bassins. Pour un bassin vide, la ligne produite contient des NULL côté Releve. COUNT(*) renverrait 1, alors que COUNT(r.instant) donne bien 0. Le CASE vaut 1 uniquement pour une perte explicite. Une minute absente de la base ne constitue donc pas une perte signalée.",
+        "code": "SELECT b.id, b.nom, COUNT(r.instant) AS total,\n       SUM(CASE WHEN r.niveau = -1 THEN 1 ELSE 0 END) AS pertes\nFROM Bassin AS b\nLEFT JOIN Releve AS r ON r.bassin = b.id\nGROUP BY b.id, b.nom\nORDER BY pertes DESC, b.id;"
+      }
+    ]
+  },
+  {
+    "title": "Acheminement sur un réseau de relais",
+    "minutes": 105,
+    "intro": "Une équipe installe sept relais numérotés de 0 à 6. Chaque liaison est bidirectionnelle et transmet un message en une seconde. Les paires sont données dans l’ordre E = [(0,1), (0,2), (1,3), (2,3), (2,4), (3,5), (4,5)]. Le graphe est simple, sans boucle ni doublon. Pour les généralisations, n désigne le nombre de sommets et m le nombre de liaisons. Traite les voisins dans l’ordre d’ajout. Python 3 et SQL sont attendus.",
+    "questions": [
+      {
+        "title": "Modéliser les liaisons",
+        "points": 2,
+        "q": "Écrire voisins(n, e) qui construit une liste de listes d’adjacence. Donner les voisins de 2 et de 6 sur l’exemple. Justifier la somme des degrés et l’espace utilisé.",
+        "hint": "Chaque paire ajoute un voisin à chacune des deux extrémités.",
+        "solution": "On obtient [0, 3, 4] pour 2 et [] pour 6. Chaque arête est inscrite deux fois, donc la somme des degrés vaut 2m = 14. Les n listes et leurs 2m entrées occupent Θ(n + m) cases. La compréhension crée des listes indépendantes, contrairement à [[]] * n.",
+        "code": "def voisins(n, e):\n    g = [[] for _ in range(n)]\n    for a, b in e:\n        g[a].append(b)\n        g[b].append(a)\n    return g"
+      },
+      {
+        "title": "Tracer la diffusion",
+        "points": 2,
+        "q": "On enfile 0, marqué dès son insertion. À chaque retrait en tête, on ajoute en queue ses voisins encore non marqués en les marquant aussitôt. Donner le contenu de la file après chaque retrait et les distances depuis 0. Utiliser −1 pour une destination inaccessible.",
+        "hint": "Quand 2 est traité, 3 est déjà marqué.",
+        "solution": "Après les retraits de 0, 1, 2, 3, 4 et 5, la file vaut successivement [1, 2], [2, 3], [3, 4], [4, 5], [5] et []. Les distances sont [0, 1, 1, 2, 2, 3, -1]. Marquer à l’insertion empêche d’ajouter une seconde fois 3 depuis 2 ou 5 depuis 4.",
+        "code": ""
+      },
+      {
+        "title": "Programmer le parcours",
+        "points": 3,
+        "q": "Écrire parcours(g, s) qui renvoie les distances et le tableau des premiers prédécesseurs depuis s. Utiliser −1 pour les prédécesseurs absents. Justifier la minimalité des distances et analyser le temps d’exécution sans utiliser pop(0).",
+        "hint": "Une liste et un indice de tête suffisent. Les sommets sont traités par couches de distance.",
+        "solution": "Quand un sommet à distance d est traité, ses nouveaux voisins reçoivent d + 1. Un chemin plus court les aurait déjà découverts depuis une couche précédente. Un sommet entre au plus une fois dans la file et chaque liste accessible est parcourue une fois. Le coût est O(n + m) en temps et O(n) en mémoire auxiliaire.",
+        "code": "def parcours(g, s):\n    dist = [-1] * len(g)\n    pred = [-1] * len(g)\n    dist[s] = 0\n    file = [s]\n    tete = 0\n    while tete < len(file):\n        u = file[tete]\n        tete += 1\n        for v in g[u]:\n            if dist[v] == -1:\n                dist[v] = dist[u] + 1\n                pred[v] = u\n                file.append(v)\n    return dist, pred"
+      },
+      {
+        "title": "Reconstituer la route choisie",
+        "points": 2,
+        "q": "À partir de pred renvoyé pour la source s, écrire route(pred, s, cible) qui restitue les sommets traversés dans le bon ordre ou [] si la cible est inaccessible. Donner les routes de 0 vers 5, 6 et 0.",
+        "hint": "L’absence de prédécesseur est normale pour la source. Vérifie si la remontée l’a atteinte.",
+        "solution": "Pour 5, la remontée donne 5, 3, 1, 0. La route est [0, 1, 3, 5]. Pour 6 on rencontre −1 sans avoir rejoint 0, donc []. Pour 0 on obtient [0]. Ajouter en fin puis inverser évite le coût quadratique des insertions en tête.",
+        "code": "def route(pred, s, cible):\n    trajet = []\n    u = cible\n    while u != -1:\n        trajet.append(u)\n        if u == s:\n            return trajet[::-1]\n        u = pred[u]\n    return []"
+      },
+      {
+        "title": "Compter les routes minimales",
+        "points": 3,
+        "q": "On souhaite compter tous les plus courts chemins depuis s. Donner la règle de mise à jour lorsqu’un voisin a déjà été atteint à la bonne distance. Écrire nombres(g, s) en un parcours et calculer le résultat pour s = 0.",
+        "hint": "Chaque chemin minimal vers v se termine par une arête issue de la couche précédente. Il existe un chemin de longueur nulle de s à s.",
+        "solution": "Il faut additionner les nombres de chemins vers tous les prédécesseurs situés exactement une couche avant v. Les différentes dernières arêtes distinguent ces chemins. Le second if s’applique aussi à un sommet tout juste découvert. Les comptes obtenus sont [1, 1, 1, 2, 1, 3, 0]. Deux routes arrivent à 5 par 3 et une par 4.",
+        "code": "def nombres(g, s):\n    d = [-1] * len(g)\n    nb = [0] * len(g)\n    d[s], nb[s] = 0, 1\n    file = [s]\n    i = 0\n    while i < len(file):\n        u = file[i]\n        i += 1\n        for v in g[u]:\n            if d[v] == -1:\n                d[v] = d[u] + 1\n                file.append(v)\n            if d[v] == d[u] + 1:\n                nb[v] += nb[u]\n    return nb"
+      },
+      {
+        "title": "Raccorder les zones isolées",
+        "points": 3,
+        "q": "Écrire zones(g) qui renvoie les composantes connexes sans relancer un parcours global pour chaque sommet. Combien de liaisons nouvelles au minimum faut-il pour rendre connexe un réseau non vide de c composantes ? Justifier et appliquer à E.",
+        "hint": "Lance un parcours local seulement depuis un sommet encore inconnu. Une arête relie au plus deux composantes.",
+        "solution": "On trouve [0, 1, 2, 3, 4, 5] et [6]. Une liaison (5, 6) suffit. En général il faut au moins c − 1 arêtes, chacune diminuant le nombre de composantes d’au plus une unité. Relier un représentant de la première à chacun des autres représentants atteint cette borne. Le marquage partagé garantit un temps O(n + m).",
+        "code": "def zones(g):\n    vus = [False] * len(g)\n    resultat = []\n    for s in range(len(g)):\n        if vus[s]:\n            continue\n        bloc = [s]\n        vus[s] = True\n        i = 0\n        while i < len(bloc):\n            u = bloc[i]\n            i += 1\n            for v in g[u]:\n                if not vus[v]:\n                    vus[v] = True\n                    bloc.append(v)\n        resultat.append(bloc)\n    return resultat"
+      },
+      {
+        "title": "Interroger les liaisons",
+        "points": 2,
+        "q": "La base contient Relais(id, ville) et Liaison(a, b) avec a < b et une seule ligne par arête. Proposer les contraintes de clé. Extraire les voisins du relais 2, classés par identifiant, et vérifier le résultat.",
+        "hint": "Le relais 2 peut être enregistré dans l’une ou l’autre colonne.",
+        "solution": "Relais.id et le couple (a, b) sont les clés primaires. Chacune des colonnes a et b référence Relais.id. Ajouter CHECK (a < b) impose l’ordre canonique. La première sélection trouve 3 et 4, la seconde 0. Le tri final donne 0, 3, 4.",
+        "code": "SELECT b AS voisin FROM Liaison WHERE a = 2\nUNION ALL\nSELECT a AS voisin FROM Liaison WHERE b = 2\nORDER BY voisin;"
+      },
+      {
+        "title": "Auditer les relais fragiles",
+        "points": 3,
+        "q": "Sans supposer que les villes sont distinctes, écrire une requête donnant id, ville et degré des relais ayant moins de deux voisins, isolés compris. Expliquer pourquoi un filtre WHERE sur le degré ne convient pas. Appliquer à E.",
+        "hint": "Empile les deux colonnes d’extrémités sans supprimer les doublons, puis conserve tous les relais.",
+        "solution": "Une ligne par extrémité permet de compter les incidences. UNION supprimerait les répétitions d’un même identifiant, faussant son degré. La jointure externe conserve 6 avec un décompte nul. HAVING filtre après le regroupement, alors que WHERE agirait avant le calcul. Seul 6 satisfait la condition.",
+        "code": "WITH Extremites AS (\n    SELECT a AS id FROM Liaison\n    UNION ALL\n    SELECT b AS id FROM Liaison\n)\nSELECT r.id, r.ville, COUNT(e.id) AS degre\nFROM Relais AS r\nLEFT JOIN Extremites AS e ON e.id = r.id\nGROUP BY r.id, r.ville\nHAVING COUNT(e.id) < 2\nORDER BY r.id;"
+      }
+    ]
+  },
+  {
+    "title": "Dimensionner la batterie d’une navette",
+    "minutes": 100,
+    "intro": "Une navette parcourt un axe de D = 170 km. Les bornes intérieures sont fournies en vrac dans B = [105, 35, 90, 55, 140, 90]. Les positions sont des kilomètres entiers. La navette part chargée au km 0 et chaque arrêt recharge complètement la batterie. Une charge permet de parcourir au plus A km, avec A entier positif. Aucun arrêt n’est compté au départ ni à l’arrivée. On cherche la plus petite autonomie permettant au plus K arrêts. Utilise Python 3 et SQL.",
+    "questions": [
+      {
+        "title": "Préparer l’itinéraire",
+        "points": 2,
+        "q": "Écrire positions(b, d) qui trie les positions, élimine les doublons, ajoute le départ et l’arrivée et refuse toute borne hors de l’intervalle ouvert ]0, d[. Ne pas modifier b. Donner le résultat P pour B et D. Justifier la complexité.",
+        "hint": "Une fois la copie triée, les positions identiques sont consécutives.",
+        "solution": "P = [0, 35, 55, 90, 105, 140, 170]. Le tri d’une copie de m positions coûte O(m log m) dans le pire cas. Le balayage qui suit coûte O(m). La dernière position insérée suffit pour détecter les doublons.",
+        "code": "def positions(b, d):\n    if d <= 0:\n        raise ValueError(\"Distance invalide\")\n    p = [0]\n    for x in sorted(b):\n        if not 0 < x < d:\n            raise ValueError(\"Borne hors trajet\")\n        if x != p[-1]:\n            p.append(x)\n    p.append(d)\n    return p"
+      },
+      {
+        "title": "Tester la possibilité physique",
+        "points": 2,
+        "q": "En autorisant autant d’arrêts que nécessaire, établir une condition nécessaire et suffisante sur A. Écrire minimum_libre(p) et appliquer le résultat à P. Qu’arrive-t-il sans borne intérieure ?",
+        "hint": "Examine le plus grand intervalle dépourvu de recharge.",
+        "solution": "Un écart supérieur à A est infranchissable. Réciproquement, si chaque écart est au plus égal à A, recharger à chaque borne suffit. Les écarts sont 35, 20, 35, 15, 35 et 30. Leur maximum vaut 35. Sans borne, l’unique écart vaut D.",
+        "code": "def minimum_libre(p):\n    return max(p[i] - p[i-1] for i in range(1, len(p)))"
+      },
+      {
+        "title": "Choisir les arrêts",
+        "points": 3,
+        "q": "À chaque étape on rejoint le point le plus éloigné accessible, y compris l’arrivée. Écrire arrets(p, a) renvoyant les positions de recharge ou None si la route est impossible. Éviter tout redémarrage du balayage. Donner les résultats pour A = 34, 64 et 65.",
+        "hint": "Conserve un indice de départ et avance tant que la position suivante reste atteignable. Si l’indice ne bouge pas, le véhicule est bloqué.",
+        "solution": "À 34, le premier intervalle est infranchissable. À 64, les arrêts sont [55, 105, 140]. À 65, on atteint directement 170 depuis 105, donc [55, 105]. L’indice j ne recule jamais. Il avance au plus n − 1 fois et chaque tour extérieur ajoute au plus un test infructueux, d’où O(n) pour n positions.",
+        "code": "def arrets(p, a):\n    i = 0\n    resultat = []\n    while i < len(p) - 1:\n        j = i\n        while j + 1 < len(p) and p[j+1] - p[i] <= a:\n            j += 1\n        if j == i:\n            return None\n        if j < len(p) - 1:\n            resultat.append(p[j])\n        i = j\n    return resultat"
+      },
+      {
+        "title": "Prouver l’optimalité",
+        "points": 3,
+        "q": "Montrer par récurrence qu’après r étapes, la position obtenue par la stratégie précédente est au moins celle de toute stratégie réalisable après r étapes. Une navette arrivée reste sur place. Déduire la minimalité du nombre d’arrêts et préciser quelle hypothèse sur les recharges intervient.",
+        "hint": "Si la prochaine cible concurrente est déjà derrière la navette gloutonne, la comparaison est acquise. Sinon, compare les distances restantes.",
+        "solution": "Au rang 0 les deux navettes sont en 0. Supposons la position gloutonne g au moins égale à la position concurrente c. Si la cible suivante t est au plus g, la stratégie gloutonne est déjà assez avancée. Sinon, t − g ≤ t − c ≤ A, donc elle peut atteindre t et choisit au moins aussi loin. L’induction s’applique à toute route réalisable. Si l’autre arrive en r étapes, la stratégie gloutonne est arrivée au plus tard au même rang, donc en au plus r − 1 arrêts. La recharge complète rend la même autonomie A disponible à chaque départ.",
+        "code": ""
+      },
+      {
+        "title": "Chercher la plus petite autonomie",
+        "points": 3,
+        "q": "Pour K ≥ 0, montrer que la possibilité de voyager avec au plus K arrêts est monotone en A. Programmer autonomie(p, k) par dichotomie sur les entiers entre minimum_libre(p) et D. Donner l’invariant, la terminaison et la complexité.",
+        "hint": "Si le milieu convient, il peut encore être la réponse. S’il échoue, il doit sortir de l’intervalle.",
+        "solution": "Un trajet faisable reste faisable avec une autonomie plus grande. Le minimum cherché reste dans [bas, haut] car D permet toujours le trajet direct. Le résultat glouton donne le minimum d’arrêts, donc un échec exclut toutes les autonomies inférieures ou égales au milieu. Chaque itération réduit strictement la largeur et la divise au moins par deux. Le coût est O(n log(D + 1)) et l’espace auxiliaire O(n) avec arrets.",
+        "code": "def autonomie(p, k):\n    bas, haut = minimum_libre(p), p[-1]\n    while bas < haut:\n        milieu = (bas + haut) // 2\n        traj = arrets(p, milieu)\n        if traj is not None and len(traj) <= k:\n            haut = milieu\n        else:\n            bas = milieu + 1\n    return bas"
+      },
+      {
+        "title": "Certifier la décision",
+        "points": 2,
+        "q": "Pour K = 2 et P, donner la suite des milieux testés par autonomie avec le résultat de chaque test. Certifier la valeur finale avec deux essais voisins. Vérifier aussi les extrêmes K = 0 et K = 5.",
+        "hint": "Commence avec [35, 170]. À chaque refus la borne inférieure devient le milieu augmenté de 1.",
+        "solution": "On teste 102 (oui), 68 (oui), 51 (non), 60 (non), 64 (non), 66 (oui), 65 (oui). L’intervalle se réduit à [65, 65]. À 64, trois arrêts sont indispensables et à 65, deux suffisent. Sans recharge il faut 170. Avec cinq arrêts on peut utiliser les cinq bornes distinctes, donc 35 suffit et est nécessaire.",
+        "code": "p = positions([105, 35, 90, 55, 140, 90], 170)\nassert autonomie(p, 2) == 65\nassert autonomie(p, 0) == 170\nassert autonomie(p, 5) == 35"
+      },
+      {
+        "title": "Préparer le trajet depuis la base",
+        "points": 2,
+        "q": "La table Borne(id, km, active) admet plusieurs bornes au même kilomètre. La table Recharge(id, borne, jour, energie) enregistre des recharges en kWh, avec jour au format AAAA-MM-JJ. Les deux id sont des clés primaires. Indiquer la clé étrangère et extraire les kilomètres intérieurs distincts avec au moins une borne active (active = 1) pour D = 170, dans l’ordre.",
+        "hint": "Le filtrage des bornes actives doit précéder l’élimination des doublons.",
+        "solution": "Recharge.borne référence Borne.id. La colonne km ne permet pas d’identifier une borne. WHERE élimine les positions hors trajet et les bornes indisponibles. DISTINCT garde un seul kilomètre si plusieurs bornes y fonctionnent.",
+        "code": "SELECT DISTINCT km\nFROM Borne\nWHERE active = 1 AND km > 0 AND km < 170\nORDER BY km;"
+      },
+      {
+        "title": "Comparer les consommations",
+        "points": 3,
+        "q": "Afficher les kilomètres dont les bornes, actives ou non aujourd’hui, ont fourni au total au moins 100 kWh en mars 2026. Afficher le kilomètre, la somme d’énergie et le nombre de bornes distinctes utilisées. Trier par énergie décroissante puis par kilomètre croissant. Expliquer la différence entre compter les recharges et compter les bornes.",
+        "hint": "Une borne peut apparaître sur plusieurs lignes de Recharge. Utilise un intervalle de dates dont la borne supérieure est exclue.",
+        "solution": "Le regroupement par km additionne toutes les bornes d’un même site. Le filtre temporel précède la somme tandis que le test des 100 kWh intervient après. COUNT(*) dénombrerait les opérations. COUNT(DISTINCT b.id) ne compte chaque borne utilisée qu’une fois, quel que soit son nombre de sessions.",
+        "code": "SELECT b.km, SUM(r.energie) AS total,\n       COUNT(DISTINCT b.id) AS nb_bornes\nFROM Borne AS b\nJOIN Recharge AS r ON r.borne = b.id\nWHERE r.jour >= '2026-03-01' AND r.jour < '2026-04-01'\nGROUP BY b.km\nHAVING SUM(r.energie) >= 100\nORDER BY total DESC, b.km;"
+      }
+    ]
+  }
+]

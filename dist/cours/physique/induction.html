@@ -82,6 +82,10 @@
 <h3>Couplage partiel, couplage parfait</h3>
 <p>On mesure le couplage avec \({k=\dfrac{|M|}{\sqrt{L_1L_2}}}\), compris entre 0 et 1. Si \({R_2\ll L_2\omega}\), l’inductance vue vaut \({L_1(1-k^2)}\).</p>
 <ul><li><b>Partiel</b> (\({k&lt;1}\)) : des lignes de champ passent à côté. Il reste une <b>inductance de fuite</b>.</li><li><b>Parfait</b> (\({k=1}\)) : aucune fuite. Le secondaire compense le flux du primaire, et l’inductance vue disparaît.</li></ul>
+<h3>Le transformateur de tension</h3>
+<p><b>MP.</b> Deux bobines de \(N_1\) et \(N_2\) spires entourent le même noyau de fer. Modèle parfait : pas de fuite, pas de pertes. Chaque spire voit le même flux \(\varphi\). En convention récepteur, avec des bobines orientées dans le même sens, \({u_1=N_1\dfrac{d\varphi}{dt}}\) et \({u_2=N_2\dfrac{d\varphi}{dt}}\), donc :</p>
+<div class="co-key">\[\frac{u_2}{u_1}=\frac{N_2}{N_1}\]</div>
+<p>Il faut un flux <b>variable</b> : un transformateur ne marche pas en continu.</p>
 </div>
 <aside><div><b>Le même signe</b>\(M^2\) apparaît, pas \(M\) : \(\underline Z\) ne dépend pas des sens choisis. C’est un bon contrôle.</div><div><b>La suite</b>Le transformateur parfait est étudié dans « Conversion électromagnétique statique ».</div></aside>
 </section>
@@ -193,6 +197,11 @@
 </tbody></table></div>
 <p>Quand un conducteur passe devant l’aimant suivant, \(\vec B\) change de sens. Le <b>collecteur</b> et ses balais inversent alors le courant dans ce conducteur. La force garde ainsi le même sens de rotation.</p>
 <p>À vide et sans frottement, la vitesse se stabilise quand la f.é.m. compense la tension du générateur, comme \({v=\dfrac E{Ba}}\) sur les rails. Si on entraîne le rotor, la machine devient génératrice : elle est <b>réversible</b>.</p>
+<h3>Le haut-parleur</h3>
+<p><b>MP.</b> C’est un rail de Laplace qui vibre. La tige devient une bobine collée à une membrane de masse totale \(m\), dans le champ d’un aimant. Un ressort \(k\) la ramène. L’air et les frottements exercent \({-\alpha v}\). Avec \(x\) l’écart à l’équilibre, \({v=\dot x}\) et \(a\) la longueur de fil dans le champ, la force est \(iaB\) et la f.é.m. \(-Bav\) :</p>
+<div class="co-key">\[u=Ri+L\frac{di}{dt}+Bav\]\[m\frac{dv}{dt}=iaB-kx-\alpha v\]</div>
+<p>On multiplie la première par \(i\), la seconde par \(v\), et on ajoute. Les termes \(Bavi\) s’éliminent :\[ui=Ri^2+\alpha v^2+\frac{d}{dt}\left(\frac12Li^2+\frac12mv^2+\frac12kx^2\right)\]</p>
+<p>En moyenne, en régime sinusoïdal, la puissance électrique donne l’effet Joule et \({\alpha\langle v^2\rangle}\), dont une partie est le <b>son</b>. Dans l’autre sens, la membrane poussée par le son crée une f.é.m. : c’est un microphone.</p>
 </div>
 <aside><div><b>Où le trouver</b>Vélos électriques, ordinateurs, pompes à sang : un moteur plat, léger, qui réagit vite.</div><div><b>La suite</b>Les équations de la machine à courant continu sont dans « Conversion électromécanique ».</div></aside>
 </section>

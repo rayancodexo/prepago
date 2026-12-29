@@ -187,6 +187,8 @@ plt.show()</pre>
 <p>Un plan porte \(+\sigma\), un autre, parallèle, \(-\sigma\). On superpose. À l’extérieur, les deux champs se compensent. Entre les plans, ils s’ajoutent :</p>
 <div class="co-key">\[E=\frac{\sigma}{\varepsilon_0}\]</div>
 <p>\(\vec E\) va du plan \(+\) vers le plan \(-\). Pour une distance \(e\), la tension est \({U=Ee}\). Avec des armatures de surface \(S\) et \({Q=\sigma S=CU}\), on trouve \({C=\dfrac{\varepsilon_0S}{e}}\).</p>
+<p><b>MPSI.</b> Pour charger le condensateur, on fait passer des charges \(dq\) sous la tension \(q/C\). L’énergie reçue est \({\displaystyle\int_0^Q\frac qC\,dq}\), donc :\[\mathcal E=\frac{Q^2}{2C}=\frac12CU^2\]</p>
+<p>On remplace \(C\) et \({U=Ee}\) : \({\mathcal E=\dfrac{\varepsilon_0E^2}{2}\times Se}\). Or \(Se\) est le volume entre les plans. L’énergie est donc dans le champ, avec la <b>densité volumique</b> :\[u_e=\frac{\varepsilon_0E^2}{2}\]</p>
 </div>
 <aside><div><b>Ordre de grandeur</b>\({\sigma=1\ \mathrm{\mu C\cdot m^{-2}}}\) sur un plan donne \({E=5{,}6\times10^4\ \mathrm{V\cdot m^{-1}}}\). L’air devient conducteur vers \({3\times10^6}\) : on ne peut pas dépasser environ \({50\ \mathrm{\mu C\cdot m^{-2}}}\) sur un plan.</div><div><b>Quand prendre le plan ?</b>Un disque ressemble à un plan illimité si \({|z|\ll R}\).</div><div><b>Hors programme</b>Les relations de passage générales. Ici, tu lis seulement le saut sur des exemples.</div></aside>
 </section>
@@ -260,6 +262,9 @@ plt.show()</pre>
 <p>Une force est <b>conservative</b> si elle dérive ainsi d’une énergie potentielle. C’est la même idée qu’avec le travail en mécanique : le travail ne dépend pas du chemin suivi. Les deux définitions disent la même chose. La force électrostatique et le poids sont conservatifs.</p>
 <p>Si seule cette force travaille, l’énergie mécanique \({\frac12mv^2+qV}\) est constante. Un électron part du repos et gagne 1,0 kV de potentiel :\[\frac12mv^2=eU\]</p>
 <p>Alors \({v=\sqrt{\dfrac{2eU}{m}}=1{,}9\times10^7\ \mathrm{m\cdot s^{-1}}}\).</p>
+<h3>L’énergie d’un ensemble de charges</h3>
+<p><b>MPSI.</b> Deux charges à la distance \(r_{12}\) ont l’énergie d’interaction \({E_p=\dfrac{q_1q_2}{4\pi\varepsilon_0r_{12}}}\). C’est le travail à fournir pour les amener là, depuis l’infini. Pour plusieurs charges, on ajoute toutes les <b>paires</b>, une seule fois chacune :\[E_p=\sum_{i&lt;j}\frac{q_iq_j}{4\pi\varepsilon_0r_{ij}}=\frac12\sum_iq_iV_i\]</p>
+<p>\(V_i\) est le potentiel créé en \(i\) par les <b>autres</b> charges. Le \(\frac12\) évite de compter chaque paire deux fois.</p>
 </div>
 <aside><div><b>L’électronvolt</b>\({1\ \mathrm{eV}=1{,}6\times10^{-19}\ \mathrm J}\) : l’énergie gagnée par un électron accéléré sous 1 V.</div><div><b class="is-trap">Piège</b>Une charge positive va vers les potentiels bas. Un électron va vers les potentiels <b>hauts</b>. Tous deux, partis du repos, vont vers les \(E_p\) basses.</div></aside>
 </section>

@@ -187,6 +187,14 @@
 <div class="co-row is-picks"><button type="button" data-q="-12">Loin à gauche</button><button type="button" data-q="0">\(M\) arrive en \(A\)</button><button type="button" data-q="6">À droite</button></div>
 </div>
 <p>Ici \({f=\exp}\) et \({A=(0,1)}\). La pente augmente toujours. Quand \(M\) arrive en \(A\), la corde devient la tangente, de pente 1.</p>
+<h3>Barycentre, partie convexe, épigraphe</h3>
+<p><b>MPSI.</b> Soit \({A_1,\dots,A_n}\) des points de \(\mathbb R^2\) et \({\lambda_1,\dots,\lambda_n}\) des réels de somme \({s\ne0}\). Leur <b>barycentre</b> est le point \({G=\dfrac1s\displaystyle\sum_{i=1}^n\lambda_iA_i}\) : c’est une moyenne pondérée, calculée sur chaque coordonnée.</p>
+<p>Une partie \(C\) de \(\mathbb R^2\) est <b>convexe</b> si, pour tous \(A\), \(B\) dans \(C\), le segment \([A,B]\) est dans \(C\) : \({(1-\lambda)A+\lambda B\in C}\) pour tout \({\lambda\in[0,1]}\).</p>
+<p><b>Caractérisation.</b> \(C\) est convexe si, et seulement si, tout barycentre de points de \(C\) à coefficients <b>positifs</b> est dans \(C\).</p>
+<details><summary>Voir la démonstration</summary><p>Si la propriété est vraie, on l’applique à deux points avec les coefficients \({1-\lambda}\) et \(\lambda\) : \(C\) est convexe.</p><p>Réciproquement, soit \(C\) convexe. On divise par \(s\) : on peut supposer la somme égale à 1. On fait une récurrence sur \(n\). Pour \({n=1}\), c’est clair. Au rang \({n+1}\), si \({\lambda_{n+1}=1}\), alors \({G=A_{n+1}}\). Sinon, soit \({\mu=1-\lambda_{n+1}&gt;0}\). Le point \({G'=\sum_{i=1}^n\frac{\lambda_i}\mu A_i}\) est dans \(C\) par hypothèse de récurrence. Donc \({G=\mu G'+\lambda_{n+1}A_{n+1}}\) est dans \(C\).</p></details>
+<p>L’<b>épigraphe</b> de \(f\) est la partie du plan située au-dessus du graphe : \({\{(x,y)\in\mathbb R^2:x\in I,\ y\ge f(x)\}}\).</p>
+<div class="co-key">\[f\text{ convexe sur }I\]\[\iff\text{l’épigraphe de }f\text{ est convexe}\]</div>
+<details><summary>Voir la démonstration</summary><p>Soit \(f\) convexe, \((x,y)\) et \((x',y')\) dans l’épigraphe, et \({\lambda\in[0,1]}\). Alors \(f((1-\lambda)x+\lambda x')\le(1-\lambda)f(x)+\lambda f(x')\) \(\le(1-\lambda)y+\lambda y'\). Le point \({(1-\lambda)(x,y)+\lambda(x',y')}\) est donc dans l’épigraphe.</p><p>Réciproquement, les points \((x,f(x))\) et \((x',f(x'))\) sont dans l’épigraphe. Leur segment aussi : c’est exactement l’inégalité de convexité.</p></details>
 </div>
 <aside><div><b>À retenir</b>Convexe : la courbe « sourit ». Concave : elle « fait la grimace ».</div><div><b class="is-trap">Piège</b>La convexité se définit sur un <b>intervalle</b> : il faut que toute la corde soit au-dessus d’un morceau de courbe.</div><div><b class="is-trap">Piège</b>« Non convexe » ne veut pas dire « concave ». \(\sin\) n’est ni l’un ni l’autre sur \([0,2\pi]\).</div></aside>
 </section>

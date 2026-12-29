@@ -127,7 +127,7 @@ with Site() as site:
     sup = count(page, '.in-chapter')
     check('the two years list different chapters', spe >= 5 and sup >= 5 and page.evaluate("state.subjects.find(s => s.name === 'Mathématiques').chapters.length") == spe + sup, (sup, spe))
     tallest = page.evaluate("Math.max(...[...document.querySelectorAll('.in-chapter')].map(c => c.getBoundingClientRect().height))")
-    check('a chapter is one short line', tallest <= 96, tallest)
+    check('a chapter stays short, with its course button and next step', tallest <= 112, tallest)
     check('five steps per chapter', count(page, '.in-chapter:first-child .in-step') == 5)
     click(page, '[data-learning-level=spe]')
     before = page.evaluate('state.xp')

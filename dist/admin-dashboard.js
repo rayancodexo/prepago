@@ -35,7 +35,8 @@
  }
  function content(){
   const years=Array.from({length:10},(_,i)=>new Date().getFullYear()-i),papers=visible();
-  return `<div class="admin-content-actions"><button class="primary-btn" data-admin-annale>Ajouter ou modifier une annale</button><span>Les cases indiquent les années avec un sujet publié.</span></div><div class="admin-coverage">${['MP','PSI','TSI','ECS','ECT'].map(f=>`<section class="admin-panel"><h2>${f} <small>${f==='ECS'||f==='ECT'?'CNAEM':'CNC'}</small></h2><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Matière</th>${years.map(y=>`<th>${y}</th>`).join('')}</tr></thead><tbody>${(CNC_SUBJECTS[f]||[]).map(s=>`<tr><td>${esc(s)}</td>${years.map(y=>{const r=papers.find(p=>p.filiere===f&&p.subject===s&&p.year===y);return `<td title="${r?(r.correction_path||r.correction_url?'Sujet et corrigé':'Sujet seul'):'Sujet manquant'}"><span class="admin-coverage-dot ${r?'filled':''}">${r?(r.correction_path||r.correction_url?'✓':'•'):'—'}</span></td>`}).join('')}</tr>`).join('')}</tbody></table></div></section>`).join('')}</div>`;
+  const workshop=`<section class="admin-panel" data-admin-python-workshop><h2>Informatique</h2><p>Version de travail · 8 exercices et corrigés</p><button type="button" class="secondary-btn" data-admin-workshop-open aria-expanded="false" aria-controls="adminPythonWorkshop">Atelier Python</button><div id="adminPythonWorkshop" data-admin-workshop-body hidden></div></section>`;
+  return workshop + `<div class="admin-content-actions"><button class="primary-btn" data-admin-annale>Ajouter ou modifier une annale</button><span>Les cases indiquent les années avec un sujet publié.</span></div><div class="admin-coverage">${['MP','PSI','TSI','ECS','ECT'].map(f=>`<section class="admin-panel"><h2>${f} <small>${f==='ECS'||f==='ECT'?'CNAEM':'CNC'}</small></h2><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Matière</th>${years.map(y=>`<th>${y}</th>`).join('')}</tr></thead><tbody>${(CNC_SUBJECTS[f]||[]).map(s=>`<tr><td>${esc(s)}</td>${years.map(y=>{const r=papers.find(p=>p.filiere===f&&p.subject===s&&p.year===y);return `<td title="${r?(r.correction_path||r.correction_url?'Sujet et corrigé':'Sujet seul'):'Sujet manquant'}"><span class="admin-coverage-dot ${r?'filled':''}">${r?(r.correction_path||r.correction_url?'✓':'•'):'—'}</span></td>`}).join('')}</tr>`).join('')}</tbody></table></div></section>`).join('')}</div>`;
  }
  function history(){return `<section class="admin-panel"><h2>Historique des accès</h2>${(snapshot?.activity||[]).map(a=>`<article class="admin-audit"><strong>${esc(a.full_name||'Compte étudiant')}</strong><span>${statuses[a.previous_access.status]||a.previous_access.status} → ${statuses[a.new_access.status]||a.new_access.status} · fin : ${date(a.new_access.ends_at)}</span><p>${esc(a.reason)}</p><small>${date(a.created_at)}</small></article>`).join('')||'<p>Aucune modification d’accès.</p>'}</section>`}
  function reportList(){
@@ -47,6 +48,21 @@
   return `<div class="admin-overview-grid"><section class="admin-panel"><h2>Diagnostics partagés</h2><p>Les étudiants activent ce partage dans Mon compte. Les diagnostics contiennent la page et un code, sans contenu de travail.</p>${diagnostics.slice(0,30).map(r=>`<article class="support-report"><strong class="admin-diagnostic-code">${esc(r.title)}</strong><small> · ${esc(r.page)} · ${date(r.created_at)}</small></article>`).join('')||'<p>Aucun diagnostic reçu.</p>'}</section><section class="admin-panel"><h2>Qualité des annales</h2><p>${papers.length} sujets publiés · ${papers.filter(r=>!r.correction_url&&!r.correction_path).length} corrigés manquants.</p>${contentHealth?`<p>Vérification du ${date(contentHealth.checked_at)} : ${contentHealth.checked_links} liens contrôlés, ${contentHealth.available_links} disponibles, ${contentHealth.broken_links} introuvables et ${contentHealth.unverified_links} à vérifier.</p>${contentHealth.issues.map(r=>`<article class="support-report"><strong>${esc(r.filiere)} · ${esc(r.subject)} · ${r.year}</strong><p>${r.document==='correction'?'Corrigé':'Sujet'} : ${r.status==='broken'?'lien introuvable':'accès non confirmé'}</p></article>`).join('')}`:'<p>Vérification des liens indisponible.</p>'}<button class="secondary-btn" data-admin-tab="content">Voir la couverture des contenus</button></section></div>`;
  }
  function draw(){if(!enabled||!dialog.open)return;dialog.innerHTML=`<header class="admin-heading"><div><span>PREPAGO · ADMINISTRATION</span><h1 id="adminTitle">Piloter Prepago</h1></div><div><button class="secondary-btn" data-admin-refresh>Actualiser</button><button class="secondary-btn" data-admin-close>Fermer</button></div></header><nav class="admin-tabs" aria-label="Administration">${[['overview','Vue d’ensemble'],['stats','Statistiques'],['students','Étudiants'],['content','Contenus'],['reports','Signalements'],['health','État du service'],['history','Historique'],['instagram','Instagram']].map(([id,label])=>`<button data-admin-tab="${id}" aria-pressed="${tab===id}">${label}</button>`).join('')}<button data-admin-promos>Codes promo</button></nav><p id="adminStatus" role="status"></p><div class="admin-body">${snapshot?({overview,stats:()=>'<div id="stats" aria-label="Statistiques">Chargement…</div>',students:accounts,content,reports:reportList,health,history,instagram:()=>'<div id="adminInstagram"></div>'}[tab]||overview)():'Chargement de l’administration…'}</div>`;
+ if(tab==='content'&&snapshot){
+   const workshop=dialog.querySelector('[data-admin-python-workshop]');
+   const button=workshop.querySelector('[data-admin-workshop-open]');
+   const body=workshop.querySelector('[data-admin-workshop-body]');
+   button.addEventListener('click',()=>{
+     body.hidden=!body.hidden;
+     button.setAttribute('aria-expanded',String(!body.hidden));
+     if(body.hidden)return;
+     import('./admin-python-workshop.js?v=1').then(m=>{
+       if(body.isConnected&&enabled&&dialog.open)m.load(body,client);
+     }).catch(()=>{
+       if(body.isConnected)body.textContent='Chargement impossible. Actualise la page.';
+     });
+   });
+ }
  if(tab==='stats'&&snapshot){
    const root=dialog.querySelector('#stats');
    import('./statistiques.js?v=1').then(m=>{

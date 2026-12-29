@@ -1,0 +1,33 @@
+#page .py-main {max-width:800px; overflow-wrap:anywhere}
+#page .py-main header {margin-bottom:24px}
+#page .py-label {color:var(--co-ink);font-weight:700}
+#page .py-main code {font: .94em Consolas,monospace;background:#e8edf6;padding:2px 4px;border-radius:4px}
+#page .py-box {margin:16px 0 22px;background:white;border:1px solid var(--co-line);border-radius:15px;overflow:hidden}
+#page .py-box textarea,#page .py-box pre {box-sizing:border-box;display:block;width:100%;margin:0;padding:16px;color:#e4f3ff;background:#162439;font:16px/1.55 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;border:0;tab-size:4}
+#page .py-box textarea:focus {outline:2px solid #78adff;outline-offset:-3px}
+#page .py-actions {display:flex;flex-wrap:wrap;gap:6px;padding:10px}
+#page .py-actions button,#page .py-main fieldset button {min-height:44px;padding:8px 12px;border-radius:9px;font-size:14px;font-weight:600;cursor:pointer}
+#page .py-actions button:not(.in-primary),#page .py-main fieldset button {background:white;color:var(--ag-text);border:1px solid #c3cddc}
+#page .py-actions button:disabled {opacity:.5;cursor:wait}
+#page .py-box pre[role] {color:var(--ag-text);background:#eff3fa}
+#page .py-main pre:empty,#page .py-main fieldset p:empty {display:none}
+#page .py-main .py-trap {padding:12px 16px;border-left:3px solid #e3a344;background:#fffaee}
+#page .py-main fieldset {margin:18px 0 24px;padding:0;border:none;min-width:0}
+#page .py-main legend {padding:0;font-weight:600}
+#page .py-main fieldset button {margin:8px 8px 0 0;max-width:100%;text-align:left}
+#page .py-main fieldset button[aria-pressed=true] {border-color:var(--co-ink);color:var(--co-ink);background:var(--tone-bg)}
+#page .py-main fieldset p,#page .py-help p,#page .py-help summary {margin:0;padding:10px}
+#page .py-help summary {cursor:pointer;font-weight:bold}
+#page .py-main .py-good {color:#12653e!important}
+#page .py-main .py-bad,#page .py-warning {color:#a23821!important}
+@container course (max-width:420px) {
+  #page .co-top:has(+ .co-wrap .py-main)>div {gap:2px;padding-inline:4px}
+  #page .co-top:has(+ .co-wrap .py-main) .co-step {font-size:12px;padding:0 2px}
+}
+#page .py-box textarea,#page .py-box pre {font-family:Consolas,monospace!important}
+#page .py-select {width:100%;min-width:0;padding:10px;background:white;color:var(--ag-text);font-size:16px;min-height:44px;border:1px solid #c3cddc;border-radius:10px}
+#page .py-picker ~ .co-toc {display:none}
+@container course (min-width:981px) {
+  #page .py-picker {display:none}
+  #page .py-picker ~ .co-toc {display:flex}
+}

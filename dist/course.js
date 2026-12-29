@@ -8,7 +8,10 @@
   const { icon, subjectStyle } = window.PrepagoInside;
   const KATEX = '/vendor/katex-0.16.47/';
 
+  const lists = { tutor: '/cours/informatique/listes.json?v=1', extra: 'Les listes · Python interactif' };
   const COURSES = {
+    'mp:sup:computing:9231f953c1': lists,
+    'psi:sup:computing:9231f953c1': lists,
     'psi:sup:physics:ce45f3202d': { file: '/cours/physique/regime-transitoire.html?v=2', extra: 'fiche et 8 exos corrigés' },
     'psi:sup:physics:348c760d5c': { file: '/cours/physique/mouvement-point.html?v=2', extra: 'fiche et 8 exos corrigés' },
     'psi:sup:physics:a27440e8b4': { file: '/cours/physique/lois-newton.html?v=2', extra: 'fiche et 8 exos corrigés' },
@@ -2405,6 +2408,21 @@ mpNormeOperateur(lab) {
   /* ---- The page ----------------------------------------------------------------------------- */
   function mount(subject, chapter) {
     const page = document.querySelector('#page'), pieces = piecesOf(chapter);
+    const lesson = courseOf(chapter).tutor;
+    if (lesson) {
+      const opened = view;
+      page.innerHTML = `<div class="in-page co tone-${subjectStyle(subject.name).tone}">
+        <div class="co-top"><div><button type="button" class="co-back" data-course-close aria-label="Retour à Informatique">${icon('left', 18)}<span>Informatique</span></button><div class="co-steps"></div></div></div>
+        <div class="co-wrap"><p role="status">Chargement du cours…</p></div>
+      </div>`;
+      opened.root = page.firstElementChild;
+      import('/python-tutor.js?v=1').then(module => {
+        if (view === opened) return module.mount(opened.root, lesson);
+      }).catch(() => {
+        if (view === opened) $('.co-wrap').textContent = 'Le cours ne se charge pas. Vérifie ta connexion et rouvre le cours.';
+      });
+      return;
+    }
     page.innerHTML = `<div class="in-page co tone-${subjectStyle(subject.name).tone}">
       <div class="co-top"><div>
         <button type="button" class="co-back" data-course-close aria-label="Retour à ${esc(subject.name)}">${icon('left', 18)}<span>${esc(subject.name)}</span></button>
@@ -2500,7 +2518,7 @@ mpNormeOperateur(lab) {
   /* The ticks and buttons follow the chapter's saved steps. */
   function refresh() {
     const { chapter } = find(view.subjectId, view.chapterId);
-    if (!chapter) return;
+    if (!chapter || courseOf(chapter)?.tutor) return;
     LEARNING_STEPS.forEach(step => {
       const done = Boolean(chapter.steps?.[step.key]), tab = $(`.co-step[data-course-part="${step.key}"]`), finish = $(`.co-end [data-learning-step="${step.key}"]`);
       tab.className = `co-step${done ? ' is-done' : ''}`;
@@ -2526,8 +2544,10 @@ mpNormeOperateur(lab) {
     if (learningSubjectId !== subjectId) openLearningChapter(subjectId, chapterId);
     view = { subjectId, chapterId, part: PARTS[part] ? part : 'course', piece: piecesOf(chapter)[piece] ? piece : 0, root: null, ready: false };
     if (push) { // opened by the student, not brought back by the browser
-      state.lastStudy = { subject: subject.id, chapter: chapter.id };
-      save();
+      if (!courseOf(chapter).tutor) {
+        state.lastStudy = { subject: subject.id, chapter: chapter.id };
+        save();
+      }
       /* The address stays the same; this entry lets the Back button of a phone return to the chapters. */
       history.pushState({ ...history.state, prepagoCourse: { subjectId, chapterId, part: view.part, piece: view.piece } }, '');
     }

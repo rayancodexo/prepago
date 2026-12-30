@@ -142,6 +142,7 @@ function connectAccount() {
     const track=window.PrepagoCurriculum?.normalizeTrack(data.filiere)
     if (track==='PSI' && !chosenTrack && !find('.try-entry input').value) trackChange(track)
     if (data.subscription_status==='cancelled') return
+    window.PrepagoMembership.profile(data)
     if (data.subscription_plan==='ai_plus' && data.subscription_status==='active' &&
         (!data.subscription_ends_at || Date.parse(data.subscription_ends_at)>Date.now())) {
       description.textContent='Ton offre actuelle · Prepago AI+'
@@ -162,7 +163,12 @@ function connectAccount() {
     }
     description.textContent=id?'Retrouve tes révisions et tes annales dans ton espace.':guestDescription
     // The auth callback must release its session lock before querying Supabase.
-    if (id) setTimeout(()=>loadProfile(id),0)
+    window.PrepagoMembership.reset()
+    if (id) setTimeout(async () => {
+      if (currentId!==id) return
+      await loadProfile(id)
+      if (currentId===id) window.PrepagoMembership.show(client,id)
+    },0)
   })
 }
 connectAccount()

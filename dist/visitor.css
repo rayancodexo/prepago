@@ -61,21 +61,3 @@
 }
 
 .public-page .feature-ui.ui-timer :is(.public-kicker,strong span){color:#e5ecff}
-
-/* The three offers, on / and /tarifs/. */
-.public-page .pricing-stage.offers {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:20px;max-width:1120px}
-.public-page .price-card.offer {display:flex;flex-direction:column;padding:30px 26px;text-align:left}
-.public-page .price-card.offer.featured {border-color:#8fb0f2;box-shadow:0 9px 40px #14347014}
-.public-page .offer .price-name {display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:26px}
-.public-page .offer .soon-badge {position:static;float:none;margin:0}
-#prepagoLanding .studio-pricing>.section-head p {margin-inline:auto}
-.public-page .price-card.offer h3 {font-size:18px;line-height:1.4;font-weight:600;letter-spacing:-.015em;margin:14px 0 0;min-height:2.8em;color:var(--ink)}
-.public-page .offer .price {font-size:52px;margin:20px 0 6px}
-.public-page .price-card.offer .offer-term {margin:0 0 22px;color:var(--ink)}
-.public-page .price-card.offer ul {margin:0 0 26px;padding:22px 0 0;border-top:1px solid var(--hairline);align-content:start}
-.public-page .price-card.offer>.public-button {width:100%;margin:auto 0 0;justify-content:center;text-align:center}
-.public-page .price-card.offer .offer-foot {margin:auto 0 0}
-@media(max-width:900px) {
-  .public-page .pricing-stage.offers {grid-template-columns:minmax(0,1fr);max-width:520px}
-  .public-page .price-card.offer h3 {min-height:0}
-}

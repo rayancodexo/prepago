@@ -1,6 +1,6 @@
-/* Offers and limits. Change the numbers here. The public pages (/, /tarifs/) repeat the prices:
+/* Offers and limits. Change the numbers here. /offres/ (hidden until the offers go on sale) repeats the prices:
    tests/qa/course_pass.py checks they agree.
-   Offers: the organizer is free, the course pass is paid once per school year, AI+ is monthly.
+   Offers: Gratuit is the organizer, Prépa adds the courses, Prépa + IA adds the AI to Prépa.
    Plans: free, organizer (subscription_plan 'standard') and ai_plus. While FREE_TIER_OPEN is
    false, every student who reaches the workspace (trial, promo or active access) uses the
    organizer limits: nobody is on the free plan yet. */
@@ -10,13 +10,14 @@
   const COLLE_OPEN = false;
   /* Mode Épreuve: false hides it from the menus and sends its page to Concours. Set to true to bring it back. */
   const EPREUVE_OPEN = false;
-  /* Course pass: false leaves every course open to everyone. Set to true to lock them, but only once
+  /* Prépa (the course pass): false leaves every course open to everyone. Set to true to lock them, but only once
      the course_pass migration is applied and students have a way to pay.
      This locks the screen only: the files in /cours/ are still public addresses. */
   const COURSE_PASS_OPEN = false;
-  const PRICES = {coursePass: 200, aiPlusMonthly: 99}; // DH
-  /* Open without the pass: the first chapter of each year, in maths and in physics. */
-  const FREE_COURSES = ['psi:sup:math:b901bdf472', 'psi:spe:math:8bfa7fbea6', 'psi:sup:physics:ce45f3202d', 'psi:spe:physics:d0a98fd288'];
+  const PRICES = {prepa: 100, prepaIA: 249}; // DH per month
+  /* Open without the pass: the first chapter of each year, in maths and in physics. Other subjects are never locked. */
+  const FREE_COURSES = ['psi:sup:math:b901bdf472', 'psi:spe:math:8bfa7fbea6', 'psi:sup:physics:ce45f3202d', 'psi:spe:physics:d0a98fd288',
+    'mp:sup:math:8bf37b338e', 'mp:spe:math:12cdb104bc', 'mp:sup:physics:b2a2ccaa41', 'mp:spe:physics:5f557c694a'];
   const LIMITS = {
     free: {
       colleSoloPerWeek: 3,   // solo colles per week (Monday to Sunday)
@@ -47,10 +48,12 @@
   // Local checks turn the lock on with window.__QA.coursePassOpen.
   const coursePassOpen = () => COURSE_PASS_OPEN || root.__QA?.coursePassOpen === true;
   const hasCoursePass = profile => Date.parse(profile?.course_pass_ends_at || '') > Date.now();
-  const canOpenCourse = (key, account) => !coursePassOpen() || FREE_COURSES.includes(key) || account?.isAdmin === true || hasCoursePass(account?.profile);
-  /* A pass bought today runs to 31 August, the end of the school year. */
-  function schoolYearEnd(today = new Date()) {
-    return new Date(today.getFullYear() + (today.getMonth() >= 8 ? 1 : 0), 7, 31, 23, 59, 59);
+  const canOpenCourse = (key, account) => !coursePassOpen() || !/:(math|physics):/.test(key) || FREE_COURSES.includes(key) || account?.isAdmin === true
+    || hasCoursePass(account?.profile) || planOf(account?.profile) === 'ai_plus';
+  /* A month paid today ends the same day next month, or on that month's last day. */
+  function monthEnd(today = new Date()) {
+    const last = new Date(today.getFullYear(), today.getMonth() + 2, 0).getDate();
+    return new Date(today.getFullYear(), today.getMonth() + 1, Math.min(today.getDate(), last), 23, 59, 59);
   }
   const limitsOf = profile => LIMITS[planOf(profile)];
   /* {ok:true} or {ok:false, feature, plan, message} for the upgrade screen. usage.collesThisWeek
@@ -68,7 +71,7 @@
     return {ok: true, feature, plan};
   }
   root.PrepagoPlans = {
-    PRICES, FREE_COURSES, coursePassOpen, hasCoursePass, canOpenCourse, schoolYearEnd,
+    PRICES, FREE_COURSES, coursePassOpen, hasCoursePass, canOpenCourse, monthEnd,
     FREE_TIER_OPEN, COLLE_OPEN, EPREUVE_OPEN, LIMITS, NAMES, hasAccess, planOf, limitsOf, check,
     /* For tests and previews only: force a plan in this tab. */
     setOverride(plan) { override = LIMITS[plan] ? plan : null; }

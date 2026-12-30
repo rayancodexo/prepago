@@ -26,6 +26,8 @@
 <p>Une <b>combinaison linéaire</b> de \({x_1,\dots,x_n}\) est un vecteur de la forme :</p>
 <div class="co-key">\[\lambda_1x_1+\cdots+\lambda_nx_n,\quad \lambda_i\in\mathbb K\]</div>
 <p>Exemple dans \(\mathbb R[X]\) : \({X^2+3X=(X^2+X)+2(X)}\) est combinaison linéaire de \({X^2+X}\) et de \(X\).</p>
+<p><b>MPSI.</b> <b>Produit.</b> Si \({E_1,\dots,E_n}\) sont des \(\mathbb K\)-espaces vectoriels, \({E_1\times\cdots\times E_n}\) en est un aussi. On calcule sur chaque composante : \((x_1,\dots,x_n)+\lambda(y_1,\dots,y_n)\) \({=(x_1+\lambda y_1,\dots,x_n+\lambda y_n)}\).</p>
+<p><b>MPSI.</b> <b>Famille infinie.</b> Une famille de scalaires \((\lambda_i)_{i\in I}\) est <b>à support fini</b> (ou presque nulle) si \({\lambda_i\ne0}\) seulement pour un nombre fini d’indices. Une combinaison linéaire de \((x_i)_{i\in I}\) est alors \({\sum_{i\in I}\lambda_ix_i}\), avec \((\lambda_i)\) à support fini. C’est toujours une somme <b>finie</b>.</p>
 </div>
 <aside><div><b class="is-trap">Piège</b>\(0\) peut désigner le nombre, la liste nulle, la fonction nulle ou la matrice nulle. Demande-toi toujours dans quel espace tu es.</div><div><b>Pour réussir</b>On ne vérifie presque jamais toutes ces règles. On montre plutôt que l’ensemble est un sous-espace d’un espace connu (partie 2).</div></aside>
 </section>
@@ -74,6 +76,7 @@
 <ul><li>de \(\mathbb K^n\) : \({(e_1,\dots,e_n)}\), où \(e_i\) a un \(1\) à la place \(i\) et des \(0\) ailleurs ;</li><li>de \(\mathcal M_{n,p}(\mathbb K)\) : les matrices élémentaires \(E_{i,j}\) ;</li><li>de \(\mathbb K_n[X]\) : \({(1,X,\dots,X^n)}\).</li></ul>
 <p>Plus généralement, si \({\deg P_k=k}\) pour tout \({k\in\{0,\dots,n\}}\), alors \({(P_0,\dots,P_n)}\) est une base de \(\mathbb K_n[X]\). On dit que les degrés sont <b>échelonnés</b>. La famille est libre, et la partie 5 donnera la fin en une ligne.</p>
 <p><b>Exemple.</b> \({(1,X-1,(X-1)^2)}\) est une base de \(\mathbb R_2[X]\). On a \({X^2=1+2(X-1)+(X-1)^2}\) : les coordonnées de \(X^2\) y sont \((1,2,1)\).</p>
+<p><b>MPSI.</b> Les mots « génératrice », « libre » et « base » gardent leur sens pour une famille infinie, avec des coefficients à support fini. Une famille infinie est libre si, et seulement si, toutes ses sous-familles finies sont libres. <b>Exemple.</b> \((X^n)_{n\in\mathbb N}\) est la base canonique de \(\mathbb K[X]\). Plus généralement, si \({\deg P_n=n}\) pour tout \(n\), \((P_n)_{n\in\mathbb N}\) est une base de \(\mathbb K[X]\).</p>
 </div>
 <aside><div><b class="is-trap">Piège</b>Trois vecteurs peuvent être liés sans que deux d’entre eux soient colinéaires. Regarde \({a,b,a+b}\) dans l’exemple.</div><div><b>À retenir</b>Une famille qui contient \(0_E\) est liée. Une famille d’un seul vecteur \(x\) est libre si et seulement si \({x\ne0_E}\).</div><div><b>Pour réussir</b>Écris toujours : « Soit \({\lambda_1,\dots,\lambda_p}\) tels que la combinaison soit nulle. » Puis montre qu’ils sont tous nuls.</div></aside>
 </section>
@@ -128,6 +131,9 @@
 <div class="co-key">\[\text{base}\iff\text{libre}\iff\text{génératrice}\]</div>
 <p>En effet, une famille libre se complète en une base, qui a \(n\) vecteurs : on n’a rien ajouté. De même, d’une famille génératrice de \(n\) vecteurs, on n’enlève rien.</p>
 <p><b>Exemple.</b> Des polynômes \({P_0,\dots,P_n}\) avec \({\deg P_k=k}\) forment une famille libre de \({n+1}\) vecteurs, et \({\dim\mathbb K_n[X]=n+1}\). C’est donc une base.</p>
+<p><b>MPSI.</b> <b>Dimension d’un produit.</b> Si \({E_1,\dots,E_n}\) sont de dimension finie :</p>
+<div class="co-key">\[\dim(E_1\times\cdots\times E_n)=\dim E_1+\cdots+\dim E_n\]</div>
+<details><summary>Voir la démonstration</summary><p>Pour deux espaces : soit \((e_i)\) une base de \(E\) et \((f_j)\) une base de \(F\). Tout \((x,y)\) s’écrit d’une seule façon avec les vecteurs \((e_i,0_F)\) et \((0_E,f_j)\). Ils forment donc une base de \({E\times F}\), qui a \({\dim E+\dim F}\) vecteurs. On conclut par récurrence.</p></details>
 </div>
 <aside><div><b class="is-trap">Piège</b>\({\dim\mathbb K_n[X]=n+1}\), pas \(n\) : il y a aussi le terme constant.</div><div><b class="is-trap">Piège</b>\(\mathbb K[X]\) n’est pas de dimension finie : \({(1,X,\dots,X^n)}\) est libre pour <b>tout</b> \(n\).</div><div><b>Au concours</b>Cite le nombre de vecteurs et la dimension. Sans cette phrase, « libre donc base » est faux.</div></aside>
 </section>
@@ -242,8 +248,9 @@ print(pivots(A))   # [0, 2] : colonnes 1 et 3</pre>
 <ul><li>\({\mathrm{id}_E\in\mathrm{GL}(E)}\) ;</li><li>si \({u,v\in\mathrm{GL}(E)}\), alors \({vu\in\mathrm{GL}(E)}\) et \({(vu)^{-1}=u^{-1}v^{-1}}\) ;</li><li>si \({u\in\mathrm{GL}(E)}\), alors \({u^{-1}\in\mathrm{GL}(E)}\).</li></ul>
 <p>Pour \({u\in\mathrm{GL}(E)}\) et \({k\in\mathbb N}\), on pose \({u^{-k}=(u^{-1})^k}\). Ainsi \(u^k\) existe pour tout \({k\in\mathbb Z}\).</p>
 <p><b>Exemple.</b> Soit \({u\in\mathcal L(E)}\) avec \({u^2-3u+2\,\mathrm{id}_E=0}\). Alors \({u(3\,\mathrm{id}_E-u)=2\,\mathrm{id}_E}\), et de même dans l’autre ordre. Donc \(u\) est bijectif et \({u^{-1}=\frac12(3\,\mathrm{id}_E-u)}\).</p>
+<p><b>MPSI.</b> \({(\mathcal L(E),+,\circ)}\) est un <b>anneau</b>, de neutre \(\mathrm{id}_E\) pour \(\circ\). Le groupe de ses éléments inversibles est \(\mathrm{GL}(E)\). Si \({uv=vu}\), la formule du binôme est vraie :\[(u+v)^n=\sum_{k=0}^n\binom nk\,u^kv^{n-k}\]</p>
 </div>
-<aside><div><b class="is-trap">Piège</b>\({(u+v)^2=u^2+uv+vu+v^2}\). Ce n’est \({u^2+2uv+v^2}\) que si \({uv=vu}\).</div><div><b class="is-trap">Piège</b>\(\mathrm{GL}(E)\) n’est pas un sous-espace de \(\mathcal L(E)\) si \({E\ne\{0_E\}}\) : l’application nulle n’est pas bijective.</div><div><b>Hors programme</b>La définition générale d’un groupe. Tu dois juste savoir vérifier les trois points de la liste.</div></aside>
+<aside><div><b class="is-trap">Piège</b>\({(u+v)^2=u^2+uv+vu+v^2}\). Ce n’est \({u^2+2uv+v^2}\) que si \({uv=vu}\).</div><div><b class="is-trap">Piège</b>\(\mathrm{GL}(E)\) n’est pas un sous-espace de \(\mathcal L(E)\) si \({E\ne\{0_E\}}\) : l’application nulle n’est pas bijective.</div><div><b>Groupe</b>PCSI : la définition générale est hors programme, sache juste vérifier les trois points de la liste. MPSI : elle est au programme.</div></aside>
 </section>
 
 <section data-title="10. Projections">
@@ -334,7 +341,7 @@ print(pivots(A))   # [0, 2] : colonnes 1 et 3</pre>
 </tbody></table></div>
 <p><b>Exemple.</b> \({u_{n+1}=2u_n+3}\). La suite constante \(-3\) convient. Donc les solutions sont les suites \({u_n=-3+\lambda2^n}\), avec \({\lambda\in\mathbb K}\).</p>
 </div>
-<aside><div><b class="is-trap">Piège</b>Le théorème ne dit <b>pas</b> que \({E=\operatorname{Ker} u\oplus\operatorname{Im} u}\). Pour \({u(x,y)=(y,0)}\), noyau et image sont la même droite.</div><div><b class="is-trap">Piège</b>En dimension infinie, « injective = surjective » est faux. Sur \(\mathbb K[X]\), \({P\mapsto P'}\) est surjective mais pas injective : elle annule les constantes.</div><div><b>Hors programme</b>Le mot « sous-espace affine » en général. Retiens l’image : la solution est \(\operatorname{Ker} u\) déplacé de \(x_0\).</div></aside>
+<aside><div><b class="is-trap">Piège</b>Le théorème ne dit <b>pas</b> que \({E=\operatorname{Ker} u\oplus\operatorname{Im} u}\). Pour \({u(x,y)=(y,0)}\), noyau et image sont la même droite.</div><div><b class="is-trap">Piège</b>En dimension infinie, « injective = surjective » est faux. Sur \(\mathbb K[X]\), \({P\mapsto P'}\) est surjective mais pas injective : elle annule les constantes.</div><div><b>Sous-espace affine</b>Hors programme en PCSI, au programme en MPSI. Retiens déjà l’image : la solution est \(\operatorname{Ker} u\) déplacé de \(x_0\).</div></aside>
 </section>
 
 <section data-title="13. Hyperplans">

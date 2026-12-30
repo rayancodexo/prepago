@@ -1,0 +1,1521 @@
+{
+  "title": "Les listes",
+  "lead": "Comment retrouver une note parmi celles de toute une classe ? Commence par lire une liste. Apprends ensuite à la modifier, à la parcourir et à la trier.",
+  "parts": [
+    {
+      "title": "Lire une valeur",
+      "lesson": [
+        "Une liste garde les valeurs dans l’ordre. Écris-les entre crochets. La liste vide s’écrit `[]`.",
+        "Chaque position a un numéro, appelé indice. Le premier indice est `0`.",
+        "`len(notes)` donne le nombre de notes. Si la liste contient trois notes, leurs indices sont `0`, `1` et `2`."
+      ],
+      "example": "notes = [12, 16, 9]\nprint(len(notes))\nprint(notes[0])\nprint(notes[len(notes) - 1])",
+      "mistake": "`notes[len(notes)]` dépasse la fin de la liste. Vérifie aussi que la liste contient une note avant de lire la première.",
+      "quiz": [
+        {
+          "question": "Que vaut `notes[1]` pour `notes = [12, 16, 9]` ?",
+          "correct": 1,
+          "options": [
+            {
+              "label": "12",
+              "why": "12 est la première note. Son indice est 0."
+            },
+            {
+              "label": "16",
+              "why": "L’indice 1 désigne la deuxième note."
+            },
+            {
+              "label": "9",
+              "why": "9 est la troisième note. Son indice est 2."
+            }
+          ]
+        },
+        {
+          "question": "Que vaut `len([8, 8, 5])` ?",
+          "correct": 2,
+          "options": [
+            {
+              "label": "2",
+              "why": "Les deux 8 occupent chacun une place."
+            },
+            {
+              "label": "8",
+              "why": "8 est une valeur de la liste. La longueur compte les places."
+            },
+            {
+              "label": "3",
+              "why": "La liste contient trois éléments."
+            }
+          ]
+        },
+        {
+          "question": "Que se passe-t-il avec `L = []` puis `print(L[0])` ?",
+          "correct": 0,
+          "options": [
+            {
+              "label": "IndexError",
+              "why": "La liste est vide. Aucun indice ne permet de lire une valeur."
+            },
+            {
+              "label": "0",
+              "why": "0 est l’indice demandé. La liste ne contient aucun nombre."
+            },
+            {
+              "label": "[]",
+              "why": "Les crochets avec un indice demandent un élément. Pour afficher la liste, écris `print(L)`."
+            }
+          ]
+        }
+      ],
+      "practice": {
+        "title": "La première note",
+        "prompt": "Renvoie la première note de `notes`. Si la liste est vide, renvoie `-1`.",
+        "fn": "premiere",
+        "starter": "def premiere(notes):\n    # À toi de jouer\n    pass\n\nprint(premiere([12, 16, 9]))",
+        "solution": "def premiere(notes):\n    if len(notes) == 0:\n        return -1\n    return notes[0]\n\nprint(premiere([12, 16, 9]))",
+        "hints": [
+          "Teste la longueur avant de lire l’indice 0."
+        ],
+        "tests": [
+          {
+            "args": [
+              []
+            ],
+            "expected": -1
+          },
+          {
+            "args": [
+              [
+                10
+              ]
+            ],
+            "expected": 10
+          },
+          {
+            "args": [
+              [
+                8,
+                8
+              ]
+            ],
+            "expected": 8
+          },
+          {
+            "args": [
+              [
+                12,
+                16,
+                9
+              ]
+            ],
+            "expected": 12
+          }
+        ]
+      }
+    },
+    {
+      "title": "Construire une liste",
+      "lesson": [
+        "Pour parcourir `notes`, écris `for n in notes:`. À chaque tour, `n` prend la valeur suivante.",
+        "Pars de `[]`. À chaque tour, `append` ajoute une valeur à la fin. Pour retirer et récupérer la dernière valeur, utilise `pop()` sur une liste non vide.",
+        "Une compréhension écrit cette construction en une ligne. Par exemple, `[n + 1 for n in notes]` ajoute un point à chaque note.",
+        "Pour répéter une valeur, utilise `*`. Ainsi, `[0] * 3` donne `[0, 0, 0]`."
+      ],
+      "example": "notes = [12, 16, 9]\nbonus = []\nfor n in notes:\n    bonus.append(n + 1)\nprint(bonus)\nprint(bonus.pop())\nprint(bonus)",
+      "mistake": "`bonus = bonus.append(10)` remplace ta liste par `None`. Écris simplement `bonus.append(10)`.",
+      "quiz": [
+        {
+          "question": "Que donne `[3] * 2` ?",
+          "correct": 2,
+          "options": [
+            {
+              "label": "[6]",
+              "why": "Pour doubler le nombre, écris `[3 * 2]`."
+            },
+            {
+              "label": "[3, 2]",
+              "why": "2 indique le nombre de répétitions. Il ne devient pas un élément."
+            },
+            {
+              "label": "[3, 3]",
+              "why": "Python répète deux fois la liste `[3]`."
+            }
+          ]
+        },
+        {
+          "question": "Avec `L = [4, 7]`, que renvoie `L.pop()` ?",
+          "correct": 0,
+          "options": [
+            {
+              "label": "7",
+              "why": "Le dernier élément est retiré et renvoyé."
+            },
+            {
+              "label": "[4]",
+              "why": "C’est ce qui reste dans `L` après l’appel."
+            },
+            {
+              "label": "4",
+              "why": "4 est le premier élément. Sans indice, `pop()` retire le dernier."
+            }
+          ]
+        },
+        {
+          "question": "Que vaut `[x + 1 for x in [2, 5]]` ?",
+          "correct": 1,
+          "options": [
+            {
+              "label": "[2, 5, 1]",
+              "why": "Pour ajouter 1 à la fin, utilise `append(1)`."
+            },
+            {
+              "label": "[3, 6]",
+              "why": "On calcule 2 + 1 puis 5 + 1."
+            },
+            {
+              "label": "[3, 5]",
+              "why": "La boucle traite aussi la deuxième valeur."
+            }
+          ]
+        }
+      ],
+      "practice": {
+        "title": "Le double de chaque valeur",
+        "prompt": "Renvoie une nouvelle liste. Multiplie chaque nombre de `L` par deux. Garde le même ordre.",
+        "fn": "doubles",
+        "starter": "def doubles(L):\n    # À toi de jouer\n    pass\n\nprint(doubles([2, -3, 0]))",
+        "solution": "def doubles(L):\n    return [2 * x for x in L]\n\nprint(doubles([2, -3, 0]))",
+        "hints": [
+          "Dans la compréhension, place le calcul avant `for x in L`."
+        ],
+        "tests": [
+          {
+            "args": [
+              []
+            ],
+            "expected": []
+          },
+          {
+            "args": [
+              [
+                4
+              ]
+            ],
+            "expected": [
+              8
+            ]
+          },
+          {
+            "args": [
+              [
+                1,
+                1
+              ]
+            ],
+            "expected": [
+              2,
+              2
+            ]
+          },
+          {
+            "args": [
+              [
+                2,
+                -3,
+                0
+              ]
+            ],
+            "expected": [
+              4,
+              -6,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copier une liste",
+      "lesson": [
+        "`L[a:b]` copie une tranche de `L`. Elle commence à l’indice `a` et s’arrête avant `b`. Sans borne, `L[:]` copie toute la liste.",
+        "`+` met deux listes bout à bout. C’est la concaténation. Tu peux ainsi réunir deux tranches.",
+        "Une copie simple garde les mêmes éléments. Si un élément est une liste, les deux copies partagent cette liste intérieure.",
+        "Une copie profonde recopie aussi les listes intérieures. Pour des lignes de nombres, copie chaque ligne avec `ligne[:]`."
+      ],
+      "example": "notes = [[12, 16], [9, 14]]\nsimple = notes[:]\nprofonde = [ligne[:] for ligne in notes]\nnotes[0][0] = 20\nprint(simple)\nprint(profonde)",
+      "mistake": "`B = L` donne un autre nom à la même liste. Si tu modifies `B[0]`, tu modifies aussi `L[0]`.",
+      "quiz": [
+        {
+          "question": "Que vaut `[7, 8, 9, 10][1:3]` ?",
+          "correct": 0,
+          "options": [
+            {
+              "label": "[8, 9]",
+              "why": "On garde les indices 1 et 2."
+            },
+            {
+              "label": "[8, 9, 10]",
+              "why": "La borne 3 est exclue."
+            },
+            {
+              "label": "[7, 8]",
+              "why": "La tranche commence à l’indice 1, qui contient 8."
+            }
+          ]
+        },
+        {
+          "question": "Que donne `[1, 2] + [3, 4]` ?",
+          "correct": 2,
+          "options": [
+            {
+              "label": "[4, 6]",
+              "why": "Python ne fait pas les additions terme à terme."
+            },
+            {
+              "label": "[[1, 2], [3, 4]]",
+              "why": "La concaténation conserve les éléments des deux listes au même niveau."
+            },
+            {
+              "label": "[1, 2, 3, 4]",
+              "why": "Les éléments de la seconde liste suivent ceux de la première."
+            }
+          ]
+        },
+        {
+          "question": "On écrit `L = [[5]]`, puis `B = L[:]` et `B[0][0] = 9`. Que vaut `L` ?",
+          "correct": 1,
+          "options": [
+            {
+              "label": "[[5]]",
+              "why": "La copie simple partage la ligne intérieure."
+            },
+            {
+              "label": "[[9]]",
+              "why": "La ligne modifiée est aussi celle de `L`."
+            },
+            {
+              "label": "[9]",
+              "why": "Seul le nombre change. La ligne reste une liste."
+            }
+          ]
+        }
+      ],
+      "practice": {
+        "title": "Déplacer le premier élément",
+        "prompt": "Place le premier élément de `L` à la fin. Renvoie la nouvelle liste. Si `L` est vide, renvoie `[]`.",
+        "fn": "decaler",
+        "starter": "def decaler(L):\n    # À toi de jouer\n    pass\n\nprint(decaler([12, 16, 9]))",
+        "solution": "def decaler(L):\n    return L[1:] + L[:1]\n\nprint(decaler([12, 16, 9]))",
+        "hints": [
+          "`L[:1]` donne une liste avec le premier élément, ou `[]` si la liste est vide."
+        ],
+        "tests": [
+          {
+            "args": [
+              []
+            ],
+            "expected": []
+          },
+          {
+            "args": [
+              [
+                7
+              ]
+            ],
+            "expected": [
+              7
+            ]
+          },
+          {
+            "args": [
+              [
+                2,
+                2,
+                2,
+                1
+              ]
+            ],
+            "expected": [
+              2,
+              2,
+              1,
+              2
+            ]
+          },
+          {
+            "args": [
+              [
+                12,
+                16,
+                9
+              ]
+            ],
+            "expected": [
+              16,
+              9,
+              12
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Chercher de gauche à droite",
+      "lesson": [
+        "La recherche séquentielle compare la valeur cherchée à chaque élément. La liste peut être dans le désordre.",
+        "Avec `range(len(L))`, tu parcours les indices. Dès que la valeur apparaît, renvoie son indice.",
+        "Si la boucle finit sans succès, renvoie `-1`. Ici, ce code signale une absence."
+      ],
+      "example": "def chercher(L, cible):\n    for i in range(len(L)):\n        if L[i] == cible:\n            return i\n    return -1\n\nprint(chercher([12, 16, 9, 16], 16))\nprint(chercher([], 16))",
+      "mistake": "Si tu places `return -1` dans la boucle après le test, la recherche s’arrête dès le premier échec.",
+      "quiz": [
+        {
+          "question": "Quel est le premier indice de 6 dans `[3, 6, 6]` ?",
+          "correct": 1,
+          "options": [
+            {
+              "label": "0",
+              "why": "L’indice 0 contient 3."
+            },
+            {
+              "label": "1",
+              "why": "On rencontre le premier 6 à l’indice 1."
+            },
+            {
+              "label": "2",
+              "why": "C’est l’indice du deuxième 6."
+            }
+          ]
+        },
+        {
+          "question": "Combien de valeurs faut-il examiner pour constater que 8 est absent de `[7, 10, 2]` par recherche séquentielle ?",
+          "correct": 2,
+          "options": [
+            {
+              "label": "1",
+              "why": "La première valeur ne suffit pas. Le 8 pourrait venir après."
+            },
+            {
+              "label": "2",
+              "why": "La liste est dans le désordre. Il faut aussi lire la dernière valeur."
+            },
+            {
+              "label": "3",
+              "why": "On doit vérifier chaque valeur avant de conclure."
+            }
+          ]
+        },
+        {
+          "question": "Où faut-il placer `return -1` dans `chercher` ?",
+          "correct": 0,
+          "options": [
+            {
+              "label": "Après la boucle",
+              "why": "Tous les indices ont alors été essayés. Une liste vide est aussi traitée."
+            },
+            {
+              "label": "Avant la boucle",
+              "why": "La fonction s’arrêterait avant de lire la liste."
+            },
+            {
+              "label": "Dans la boucle, après le test",
+              "why": "Le premier échec terminerait la recherche."
+            }
+          ]
+        }
+      ],
+      "practice": {
+        "title": "La première note suffisante",
+        "prompt": "Renvoie le premier indice où la note atteint ou dépasse 10. Renvoie `-1` si aucune note ne convient.",
+        "fn": "admis",
+        "starter": "def admis(notes):\n    # À toi de jouer\n    pass\n\nprint(admis([7, 9, 11, 14]))",
+        "solution": "def admis(notes):\n    for i in range(len(notes)):\n        if notes[i] >= 10:\n            return i\n    return -1\n\nprint(admis([7, 9, 11, 14]))",
+        "hints": [
+          "Cherche le premier indice `i` tel que `notes[i] >= 10`."
+        ],
+        "tests": [
+          {
+            "args": [
+              []
+            ],
+            "expected": -1
+          },
+          {
+            "args": [
+              [
+                10
+              ]
+            ],
+            "expected": 0
+          },
+          {
+            "args": [
+              [
+                8,
+                12,
+                12
+              ]
+            ],
+            "expected": 1
+          },
+          {
+            "args": [
+              [
+                7,
+                9
+              ]
+            ],
+            "expected": -1
+          },
+          {
+            "args": [
+              [
+                7,
+                9,
+                11,
+                14
+              ]
+            ],
+            "expected": 2
+          }
+        ]
+      }
+    },
+    {
+      "title": "Chercher par dichotomie",
+      "lesson": [
+        "Si la liste est triée par ordre croissant, compare la cible à la valeur du milieu. Tu peux écarter la moitié de la zone en un seul test.",
+        "Les indices `g` et `d` délimitent la zone, bornes comprises. Calcule l’indice du milieu avec `(g + d) // 2`.",
+        "Si la valeur lue est trop petite, cherche à droite. Sinon, si elle est trop grande, cherche à gauche. Quand `g > d`, la zone est vide."
+      ],
+      "example": "def existe(L, cible):\n    g, d = 0, len(L) - 1\n    while g <= d:\n        m = (g + d) // 2\n        if L[m] == cible:\n            return True\n        if L[m] < cible:\n            g = m + 1\n        else:\n            d = m - 1\n    return False\n\nprint(existe([9, 12, 16], 16))",
+      "mistake": "Avec `g = m`, la zone peut rester identique. Écarte l’indice déjà testé avec `g = m + 1`.",
+      "quiz": [
+        {
+          "question": "Dans quelle liste peut-on appliquer directement la dichotomie de l’exemple ?",
+          "correct": 2,
+          "options": [
+            {
+              "label": "[9, 7, 3]",
+              "why": "Cette liste est décroissante. Les directions de recherche seraient inversées."
+            },
+            {
+              "label": "[2, 8, 5]",
+              "why": "5 est plus petit que 8 et vient après lui."
+            },
+            {
+              "label": "[3, 7, 7, 9]",
+              "why": "Les valeurs ne diminuent jamais. Les répétitions sont permises."
+            }
+          ]
+        },
+        {
+          "question": "On cherche 12 dans `[2, 4, 6, 9, 12]`. Le milieu contient 6. Quelle zone reste à tester ?",
+          "correct": 0,
+          "options": [
+            {
+              "label": "[9, 12]",
+              "why": "12 dépasse 6. On garde les indices à droite du milieu."
+            },
+            {
+              "label": "[2, 4]",
+              "why": "Ces nombres sont encore plus petits que 6."
+            },
+            {
+              "label": "[6, 9, 12]",
+              "why": "On a déjà écarté 6. La nouvelle zone commence juste après."
+            }
+          ]
+        },
+        {
+          "question": "Que reste-t-il à tester quand `g == d` ?",
+          "correct": 1,
+          "options": [
+            {
+              "label": "Aucune valeur",
+              "why": "La zone est vide seulement si `g > d`."
+            },
+            {
+              "label": "Une valeur",
+              "why": "Les deux bornes désignent le même indice, encore inclus."
+            },
+            {
+              "label": "Deux valeurs",
+              "why": "Les deux bornes coïncident. Elles ne désignent qu’une seule case."
+            }
+          ]
+        }
+      ],
+      "practice": {
+        "title": "Retrouver un indice",
+        "prompt": "`L` est triée par ordre croissant. La cible apparaît au plus une fois. Utilise la dichotomie. Renvoie l’indice de `cible` ou `-1` en son absence.",
+        "fn": "indice",
+        "starter": "def indice(L, cible):\n    # À toi de jouer\n    pass\n\nprint(indice([1, 3, 4, 8], 8))",
+        "solution": "def indice(L, cible):\n    g, d = 0, len(L) - 1\n    while g <= d:\n        m = (g + d) // 2\n        if L[m] == cible:\n            return m\n        if L[m] < cible:\n            g = m + 1\n        else:\n            d = m - 1\n    return -1\n\nprint(indice([1, 3, 4, 8], 8))",
+        "hints": [
+          "Reprends la recherche de l’exemple. Quand tu trouves la cible, renvoie `m`."
+        ],
+        "tests": [
+          {
+            "args": [
+              [],
+              3
+            ],
+            "expected": -1
+          },
+          {
+            "args": [
+              [
+                3
+              ],
+              3
+            ],
+            "expected": 0
+          },
+          {
+            "args": [
+              [
+                1,
+                1,
+                4
+              ],
+              4
+            ],
+            "expected": 2
+          },
+          {
+            "args": [
+              [
+                1,
+                2,
+                4
+              ],
+              3
+            ],
+            "expected": -1
+          },
+          {
+            "args": [
+              [
+                2,
+                3,
+                8
+              ],
+              2
+            ],
+            "expected": 0
+          },
+          {
+            "args": [
+              [
+                1,
+                3,
+                4,
+                8
+              ],
+              8
+            ],
+            "expected": 3
+          }
+        ]
+      }
+    },
+    {
+      "title": "Trier des valeurs",
+      "lesson": [
+        "Un tri en place réorganise la liste elle-même avec peu de mémoire en plus. Un tri stable garde l’ordre de départ des éléments de même valeur.",
+        "Le tri par insertion prend une valeur et la glisse à sa place dans la partie déjà triée. L’exemple décale seulement les valeurs plus grandes. Ce tri est stable et en place.",
+        "Le tri par sélection place à chaque tour le minimum restant. Le tri à bulles échange des voisins mal rangés. Ces deux tris et le tri par insertion sont quadratiques dans le pire cas. Doubler la taille peut multiplier le travail par quatre.",
+        "Le tri par comptage compte les apparitions de chaque valeur. Il est linéaire si la plage des valeurs reste fixe. C’est pratique pour des notes entières de 0 à 20."
+      ],
+      "example": "notes = [12, 16, 9]\nfor i in range(1, len(notes)):\n    x = notes[i]\n    j = i\n    while j > 0 and notes[j - 1] > x:\n        notes[j] = notes[j - 1]\n        j -= 1\n    notes[j] = x\nprint(notes)",
+      "mistake": "Sans `x = notes[i]`, le premier décalage écrase la note à insérer. Garde-la à part avant de décaler.",
+      "quiz": [
+        {
+          "question": "Aya puis Ali ont la même note. Que garantit un tri stable par note ?",
+          "correct": 1,
+          "options": [
+            {
+              "label": "Ali passe devant Aya.",
+              "why": "Cela inverserait l’ordre des deux élèves à égalité."
+            },
+            {
+              "label": "Aya reste devant Ali.",
+              "why": "Le tri conserve leur ordre de départ."
+            },
+            {
+              "label": "Aya et Ali gardent leurs indices.",
+              "why": "D’autres notes peuvent se placer avant les leurs."
+            }
+          ]
+        },
+        {
+          "question": "Quel tri cherche le minimum restant pour le placer au début de la zone à trier ?",
+          "correct": 0,
+          "options": [
+            {
+              "label": "Le tri par sélection",
+              "why": "Il sélectionne le plus petit élément de cette zone."
+            },
+            {
+              "label": "Le tri par insertion",
+              "why": "Il prend la valeur suivante et cherche sa place dans la partie déjà triée."
+            },
+            {
+              "label": "Le tri à bulles",
+              "why": "Il compare des voisins et échange ceux qui sont mal rangés."
+            }
+          ]
+        },
+        {
+          "question": "Combien de compteurs faut-il pour les notes entières de 0 à 20, avec un compteur par note ?",
+          "correct": 2,
+          "options": [
+            {
+              "label": "20",
+              "why": "Il faut aussi compter les zéros."
+            },
+            {
+              "label": "Autant que d’élèves",
+              "why": "Tous les élèves ayant la même note utilisent le même compteur."
+            },
+            {
+              "label": "21",
+              "why": "Il y a 21 valeurs possibles, de 0 à 20 inclus."
+            }
+          ]
+        }
+      ],
+      "practice": {
+        "title": "Un passage du tri à bulles",
+        "prompt": "Copie `L`. De gauche à droite, compare chaque paire de voisins une fois. Si la valeur de gauche est plus grande, échange les deux. Renvoie la copie après ce seul passage.",
+        "fn": "passage",
+        "starter": "def passage(L):\n    # À toi de jouer\n    pass\n\nprint(passage([4, 3, 2, 1]))",
+        "solution": "def passage(L):\n    B = L[:]\n    for i in range(len(B) - 1):\n        if B[i] > B[i + 1]:\n            B[i], B[i + 1] = B[i + 1], B[i]\n    return B\n\nprint(passage([4, 3, 2, 1]))",
+        "hints": [
+          "Compare `B[i]` et `B[i + 1]`. Arrête-toi quand le second indice atteint la dernière case."
+        ],
+        "tests": [
+          {
+            "args": [
+              []
+            ],
+            "expected": []
+          },
+          {
+            "args": [
+              [
+                5
+              ]
+            ],
+            "expected": [
+              5
+            ]
+          },
+          {
+            "args": [
+              [
+                2,
+                2,
+                1
+              ]
+            ],
+            "expected": [
+              2,
+              1,
+              2
+            ]
+          },
+          {
+            "args": [
+              [
+                1,
+                2,
+                3
+              ]
+            ],
+            "expected": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "args": [
+              [
+                4,
+                3,
+                2,
+                1
+              ]
+            ],
+            "expected": [
+              3,
+              2,
+              1,
+              4
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "easy": [
+    {
+      "title": "La dernière note",
+      "prompt": "Renvoie la dernière valeur de `L`. Renvoie `-1` si la liste est vide.",
+      "fn": "derniere",
+      "starter": "def derniere(L):\n    # À toi de jouer\n    pass\n\nprint(derniere([8, 10, 14]))",
+      "solution": "def derniere(L):\n    if len(L) == 0:\n        return -1\n    return L[len(L) - 1]\n\nprint(derniere([8, 10, 14]))",
+      "hints": [
+        "Commence par traiter la liste vide.",
+        "Compte les éléments avec `len(L)`.",
+        "Le dernier indice vaut `len(L) - 1`."
+      ],
+      "tests": [
+        {
+          "args": [
+            []
+          ],
+          "expected": -1
+        },
+        {
+          "args": [
+            [
+              6
+            ]
+          ],
+          "expected": 6
+        },
+        {
+          "args": [
+            [
+              1,
+              3,
+              3
+            ]
+          ],
+          "expected": 3
+        },
+        {
+          "args": [
+            [
+              8,
+              10,
+              14
+            ]
+          ],
+          "expected": 14
+        }
+      ]
+    },
+    {
+      "title": "Deux fois la même série",
+      "prompt": "Renvoie une liste qui contient deux fois de suite les éléments de `L`. Par exemple, `[1, 2]` donne `[1, 2, 1, 2]`.",
+      "fn": "repeter",
+      "starter": "def repeter(L):\n    # À toi de jouer\n    pass\n\nprint(repeter([2, 6, 4]))",
+      "solution": "def repeter(L):\n    return L * 2\n\nprint(repeter([2, 6, 4]))",
+      "hints": [
+        "Garde la liste entière comme unité à répéter.",
+        "Pense à l’effet de `*` sur une liste.",
+        "Applique le facteur 2 à `L`."
+      ],
+      "tests": [
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              9
+            ]
+          ],
+          "expected": [
+            9,
+            9
+          ]
+        },
+        {
+          "args": [
+            [
+              5,
+              5
+            ]
+          ],
+          "expected": [
+            5,
+            5,
+            5,
+            5
+          ]
+        },
+        {
+          "args": [
+            [
+              2,
+              6,
+              4
+            ]
+          ],
+          "expected": [
+            2,
+            6,
+            4,
+            2,
+            6,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Garder les notes suffisantes",
+      "prompt": "Renvoie la liste des notes supérieures ou égales à 10. Garde leur ordre et les répétitions.",
+      "fn": "suffisantes",
+      "starter": "def suffisantes(notes):\n    # À toi de jouer\n    pass\n\nprint(suffisantes([9, 18, 10, 6, 11]))",
+      "solution": "def suffisantes(notes):\n    resultat = []\n    for n in notes:\n        if n >= 10:\n            resultat.append(n)\n    return resultat\n\nprint(suffisantes([9, 18, 10, 6, 11]))",
+      "hints": [
+        "Pars d’une liste vide.",
+        "Parcours les notes avec `for n in notes:`.",
+        "Si `n >= 10`, ajoute `n` avec `append`."
+      ],
+      "tests": [
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              4
+            ]
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              10
+            ]
+          ],
+          "expected": [
+            10
+          ]
+        },
+        {
+          "args": [
+            [
+              14,
+              7,
+              14
+            ]
+          ],
+          "expected": [
+            14,
+            14
+          ]
+        },
+        {
+          "args": [
+            [
+              9,
+              18,
+              10,
+              6,
+              11
+            ]
+          ],
+          "expected": [
+            18,
+            10,
+            11
+          ]
+        }
+      ]
+    }
+  ],
+  "medium": [
+    {
+      "title": "Tous les indices",
+      "prompt": "Renvoie les indices où `cible` apparaît dans `L`. Range-les du plus petit au plus grand. Renvoie `[]` si la cible est absente.",
+      "fn": "positions",
+      "starter": "def positions(L, cible):\n    # À toi de jouer\n    pass\n\nprint(positions([8, 4, 3, 4], 4))",
+      "solution": "def positions(L, cible):\n    indices = []\n    for i in range(len(L)):\n        if L[i] == cible:\n            indices.append(i)\n    return indices\n\nprint(positions([8, 4, 3, 4], 4))",
+      "hints": [
+        "Parcours les indices avec `range(len(L))`.",
+        "Quand `L[i] == cible`, ajoute `i` au résultat. Continue la recherche."
+      ],
+      "tests": [
+        {
+          "args": [
+            [],
+            4
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              4
+            ],
+            4
+          ],
+          "expected": [
+            0
+          ]
+        },
+        {
+          "args": [
+            [
+              1,
+              3
+            ],
+            4
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              4,
+              4,
+              4
+            ],
+            4
+          ],
+          "expected": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "args": [
+            [
+              8,
+              4,
+              3,
+              4
+            ],
+            4
+          ],
+          "expected": [
+            1,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Retirer la dernière note de chaque ligne",
+      "prompt": "Chaque ligne contient les notes d’un élève. Copie chaque ligne. Retire sa dernière note si elle existe. Renvoie les nouvelles lignes. Garde les lignes vides.",
+      "fn": "raccourcir",
+      "starter": "def raccourcir(lignes):\n    # À toi de jouer\n    pass\n\nprint(raccourcir([[12, 7, 15], [], [8, 9]]))",
+      "solution": "def raccourcir(lignes):\n    copie = [ligne[:] for ligne in lignes]\n    for ligne in copie:\n        if len(ligne) > 0:\n            ligne.pop()\n    return copie\n\nprint(raccourcir([[12, 7, 15], [], [8, 9]]))",
+      "hints": [
+        "Copie les lignes une à une avec une compréhension.",
+        "Teste la longueur de chaque copie avant d’appeler `pop()`."
+      ],
+      "tests": [
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              [
+                9
+              ]
+            ]
+          ],
+          "expected": [
+            []
+          ]
+        },
+        {
+          "args": [
+            [
+              [
+                5,
+                5
+              ],
+              [
+                5,
+                5
+              ]
+            ]
+          ],
+          "expected": [
+            [
+              5
+            ],
+            [
+              5
+            ]
+          ]
+        },
+        {
+          "args": [
+            [
+              [
+                12,
+                7,
+                15
+              ],
+              [],
+              [
+                8,
+                9
+              ]
+            ]
+          ],
+          "expected": [
+            [
+              12,
+              7
+            ],
+            [],
+            [
+              8
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Trier par sélection",
+      "prompt": "Copie `L`. À chaque tour, trouve le plus petit élément de la zone encore à trier. Échange-le avec le premier élément de cette zone. Renvoie la copie triée par ordre croissant.",
+      "fn": "selection",
+      "starter": "def selection(L):\n    # À toi de jouer\n    pass\n\nprint(selection([1, -3, 4, 0]))",
+      "solution": "def selection(L):\n    B = L[:]\n    for i in range(len(B) - 1):\n        k = i\n        for j in range(i + 1, len(B)):\n            if B[j] < B[k]:\n                k = j\n        B[i], B[k] = B[k], B[i]\n    return B\n\nprint(selection([1, -3, 4, 0]))",
+      "hints": [
+        "Au tour `i`, la zone à trier commence à l’indice `i`.",
+        "Garde l’indice du minimum dans `k`. Attends la fin de la recherche pour faire l’échange."
+      ],
+      "tests": [
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              2
+            ]
+          ],
+          "expected": [
+            2
+          ]
+        },
+        {
+          "args": [
+            [
+              2,
+              2,
+              1
+            ]
+          ],
+          "expected": [
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "args": [
+            [
+              1,
+              -3,
+              4,
+              0
+            ]
+          ],
+          "expected": [
+            -3,
+            0,
+            1,
+            4
+          ]
+        }
+      ]
+    }
+  ],
+  "hard": [
+    {
+      "title": "La première occurrence par dichotomie",
+      "prompt": "`L` est triée par ordre croissant. Cherche par dichotomie le premier indice de `cible`. La valeur peut se répéter. Renvoie `-1` si elle est absente.",
+      "fn": "premier_indice",
+      "starter": "def premier_indice(L, cible):\n    # À toi de jouer\n    pass\n\nprint(premier_indice([2, 7, 7, 7, 9], 7))",
+      "solution": "def premier_indice(L, cible):\n    g, d = 0, len(L) - 1\n    reponse = -1\n    while g <= d:\n        m = (g + d) // 2\n        if L[m] < cible:\n            g = m + 1\n        else:\n            if L[m] == cible:\n                reponse = m\n            d = m - 1\n    return reponse\n\nprint(premier_indice([2, 7, 7, 7, 9], 7))",
+      "hints": [
+        "Quand tu trouves la cible, garde son indice et continue à gauche."
+      ],
+      "tests": [
+        {
+          "args": [
+            [],
+            7
+          ],
+          "expected": -1
+        },
+        {
+          "args": [
+            [
+              7
+            ],
+            7
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              8
+            ],
+            7
+          ],
+          "expected": -1
+        },
+        {
+          "args": [
+            [
+              7,
+              7,
+              7,
+              7
+            ],
+            7
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              3,
+              7
+            ],
+            7
+          ],
+          "expected": 3
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              8
+            ],
+            7
+          ],
+          "expected": -1
+        },
+        {
+          "args": [
+            [
+              2,
+              7,
+              7,
+              7,
+              9
+            ],
+            7
+          ],
+          "expected": 1
+        }
+      ]
+    },
+    {
+      "title": "Arrêter les bulles au bon moment",
+      "prompt": "Trie une copie de `L` par ordre croissant avec le tri à bulles. Après chaque passage, écarte la dernière case de la zone traitée. Arrête-toi dès qu’un passage ne fait aucun échange. Renvoie la copie triée.",
+      "fn": "bulles",
+      "starter": "def bulles(L):\n    # À toi de jouer\n    pass\n\nprint(bulles([3, 1, 0, -4]))",
+      "solution": "def bulles(L):\n    B = L[:]\n    for fin in range(len(B) - 1, 0, -1):\n        echange = False\n        for i in range(fin):\n            if B[i] > B[i + 1]:\n                B[i], B[i + 1] = B[i + 1], B[i]\n                echange = True\n        if not echange:\n            break\n    return B\n\nprint(bulles([3, 1, 0, -4]))",
+      "hints": [
+        "Au début de chaque passage, mets un indicateur à `False`. Passe-le à `True` au premier échange."
+      ],
+      "tests": [
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              8
+            ]
+          ],
+          "expected": [
+            8
+          ]
+        },
+        {
+          "args": [
+            [
+              5,
+              2,
+              5,
+              2
+            ]
+          ],
+          "expected": [
+            2,
+            2,
+            5,
+            5
+          ]
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "expected": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "args": [
+            [
+              3,
+              1,
+              0,
+              -4
+            ]
+          ],
+          "expected": [
+            -4,
+            0,
+            1,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Trier les notes par comptage",
+      "prompt": "Les notes sont des entiers de 0 à 20. Trie-les par comptage. Renvoie une nouvelle liste dans l’ordre croissant. Garde toutes les répétitions.",
+      "fn": "comptage",
+      "starter": "def comptage(notes):\n    # À toi de jouer\n    pass\n\nprint(comptage([12, 9, 17, 12, 6]))",
+      "solution": "def comptage(notes):\n    effectifs = [0] * 21\n    for note in notes:\n        effectifs[note] += 1\n    resultat = []\n    for note in range(21):\n        for i in range(effectifs[note]):\n            resultat.append(note)\n    return resultat\n\nprint(comptage([12, 9, 17, 12, 6]))",
+      "hints": [
+        "Utilise chaque note comme indice de son compteur. Puis lis les compteurs dans l’ordre."
+      ],
+      "tests": [
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              20
+            ]
+          ],
+          "expected": [
+            20
+          ]
+        },
+        {
+          "args": [
+            [
+              20,
+              0,
+              20,
+              0
+            ]
+          ],
+          "expected": [
+            0,
+            0,
+            20,
+            20
+          ]
+        },
+        {
+          "args": [
+            [
+              12,
+              9,
+              17,
+              12,
+              6
+            ]
+          ],
+          "expected": [
+            6,
+            9,
+            12,
+            12,
+            17
+          ]
+        }
+      ]
+    }
+  ],
+  "cnc": [
+    {
+      "title": "Additionner les valeurs",
+      "source": "CNC 2022 · MP · Informatique · Exercice, p. 1, Q2 (énoncé reformulé)",
+      "url": "https://prepahelp.com/annales/cnc/mp/2022/info",
+      "prompt": "Écris `somme(X)`. La liste `X` contient des nombres réels. Renvoie leur somme. Le sujet interdit `sum()`. Les tests vérifient le résultat. Vérifie aussi que ton code respecte cette consigne.",
+      "fn": "somme",
+      "starter": "def somme(X):\n    pass\n\nprint(somme([4, -2, 4]))",
+      "solution": "def somme(X):\n    total = 0\n    for valeur in X:\n        total += valeur\n    return total\n\nprint(somme([4, -2, 4]))",
+      "hints": [
+        "Quel total as-tu avant de lire la première valeur ?"
+      ],
+      "steps": [
+        "Pars de `total = 0`. Si la liste est vide, ce total reste nul.",
+        "Ajoute chaque valeur au total. Pour `[4, -2, 4]`, le total passe à 4, puis à 2, puis à 6.",
+        "Place `return total` après la boucle. Tu renvoies ainsi la somme de toute la liste."
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              4,
+              -2,
+              4
+            ]
+          ],
+          "expected": 6
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              -3
+            ]
+          ],
+          "expected": -3
+        },
+        {
+          "args": [
+            [
+              1.5,
+              1.5,
+              -0.5
+            ]
+          ],
+          "expected": 2.5
+        },
+        {
+          "args": [
+            [
+              -5,
+              5,
+              0
+            ]
+          ],
+          "expected": 0
+        }
+      ]
+    },
+    {
+      "title": "Compter les valeurs au-dessus de la moyenne",
+      "source": "CNC 2022 · MP · Informatique · Exercice, p. 1, Q5 (énoncé reformulé)",
+      "url": "https://prepahelp.com/annales/cnc/mp/2022/info",
+      "prompt": "Écris `compte(X)`. Renvoie le nombre de valeurs de `X` strictement supérieures à sa moyenne. On prend une liste non vide de nombres réels. Une liste vide n’a pas de moyenne.",
+      "fn": "compte",
+      "starter": "def compte(X):\n    pass\n\nprint(compte([2, 4, 6]))",
+      "solution": "def compte(X):\n    total = 0\n    for valeur in X:\n        total += valeur\n    moyenne = total / len(X)\n    nombre = 0\n    for valeur in X:\n        if valeur > moyenne:\n            nombre += 1\n    return nombre\n\nprint(compte([2, 4, 6]))",
+      "hints": [
+        "Parcours la liste deux fois. Calcule d’abord la moyenne. Ensuite, compte les valeurs qui la dépassent."
+      ],
+      "steps": [
+        "Additionne les valeurs. Pour `[2, 4, 6]`, tu obtiens 12.",
+        "Divise le total par `len(X)`. La moyenne vaut ici 4.",
+        "Pars de zéro. Ajoute 1 au compteur chaque fois que `valeur > moyenne`. La valeur 4 ne compte pas.",
+        "Renvoie le compteur. Seul 6 dépasse 4. Le résultat est donc 1."
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              2,
+              4,
+              6
+            ]
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            [
+              7
+            ]
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              3,
+              3,
+              3
+            ]
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              -5,
+              -2,
+              -2
+            ]
+          ],
+          "expected": 2
+        },
+        {
+          "args": [
+            [
+              0.5,
+              1.5,
+              1.5,
+              2.5
+            ]
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            [
+              1,
+              4,
+              4,
+              4
+            ]
+          ],
+          "expected": 3
+        }
+      ]
+    }
+  ]
+}

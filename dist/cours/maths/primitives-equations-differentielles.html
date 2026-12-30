@@ -245,8 +245,16 @@
 <p>\({y_p=\mathrm{Re}\bigl((1-3i)\,e^{ix}\bigr)=\cos x+3\sin x}\).</p>
 <h3>Le problème de Cauchy</h3>
 <p>Il faut maintenant <b>deux</b> conditions au même point : \({y(x_0)=y_0}\) et \({y'(x_0)=y_0'}\), avec \({(x_0,y_0,y_0')\in I\times\mathbb K^2}\).</p>
-<p><b>Théorème (admis).</b> Si \(f\) est continue sur l’intervalle \(I\), ce problème a <b>une et une seule</b> solution sur \(I\).</p>
+<p><b>Théorème (admis en PCSI, démontré plus bas pour la MPSI).</b> Si \(f\) est continue sur l’intervalle \(I\), ce problème a <b>une et une seule</b> solution sur \(I\).</p>
 <p><b>Exemple.</b> \({y''+4y=8}\), \({y(0)=0}\), \({y'(0)=2}\). Solutions : \({y=2+\lambda\cos2x+\mu\sin2x}\). Les conditions donnent \({2+\lambda=0}\) et \({2\mu=2}\). Donc \({y=2-2\cos2x+\sin2x}\).</p>
+<h3>La variation des constantes (méthode de Lagrange)</h3>
+<p><b>MPSI.</b> Elle marche pour <b>tout</b> second membre \(f\) continu sur \(I\). Soit \((y_1,y_2)\) un système fondamental de solutions de l’équation homogène. On cherche \({y=\lambda(x)\,y_1+\mu(x)\,y_2}\), avec \(\lambda\) et \(\mu\) dérivables telles que :</p>
+<div class="co-key">\[\begin{cases}\lambda'y_1+\mu'y_2=0\\\lambda'y_1'+\mu'y_2'=f\end{cases}\]</div>
+<p>On résout ce système en \({(\lambda',\mu')}\), puis on prend des primitives. On pose \({w=y_1y_2'-y_1'y_2}\), qui ne s’annule jamais. Alors \({\lambda'=-\dfrac{f\,y_2}w}\) et \({\mu'=\dfrac{f\,y_1}w}\). Avec \({x_0\in I}\), une solution particulière est :</p>
+<div class="co-key">\[y_p(x)=\int_{x_0}^x\frac{y_1(t)\,y_2(x)-y_2(t)\,y_1(x)}{w(t)}\,f(t)\,dt\]</div>
+<details><summary>Voir la démonstration</summary><p><b>\(w\) ne s’annule pas.</b> Avec \({y_1=e^{r_1x}}\) et \({y_2=e^{r_2x}}\), \({w=(r_2-r_1)e^{(r_1+r_2)x}}\). Avec \({e^{rx}}\) et \({x\,e^{rx}}\), \({w=e^{2rx}}\). Avec \({e^{\alpha x}\cos\omega x}\) et \({e^{\alpha x}\sin\omega x}\), \({w=\omega\,e^{2\alpha x}}\).</p><p><b>\(y\) est solution.</b> La première ligne du système donne \({y'=\lambda y_1'+\mu y_2'}\). La seconde donne \({y''=\lambda y_1''+\mu y_2''+f}\). Comme \(y_1\) et \(y_2\) sont solutions de l’équation homogène, \({y''+ay'+by=f}\).</p></details>
+<details><summary>Démontrer le théorème de Cauchy</summary><p>Les solutions sont les \({y=y_p+\alpha y_1+\beta y_2}\), avec \(\alpha\), \(\beta\) dans \(\mathbb K\). Pour la solution \(y_p\) ci-dessus, \({y_p(x_0)=0}\) et \({y_p'(x_0)=0}\). Les conditions initiales s’écrivent :\[\begin{cases}\alpha y_1(x_0)+\beta y_2(x_0)=y_0\\\alpha y_1'(x_0)+\beta y_2'(x_0)=y_0'\end{cases}\]</p><p>Le déterminant de ce système est \({w(x_0)\ne0}\). Il y a donc un seul couple \((\alpha,\beta)\) : la solution existe et elle est unique.</p></details>
+<p><b>Exemple.</b> \({y''+y=\dfrac1{\cos x}}\) sur \({\left]-\frac\pi2,\frac\pi2\right[}\). On prend \({y_1=\cos}\) et \({y_2=\sin}\), donc \({w=1}\). On trouve \({\lambda'=-\tan x}\) et \({\mu'=1}\). Donc \({y_p=\cos x\,\ln(\cos x)+x\sin x}\).</p>
 </div>
 <aside><div><b class="is-trap">Piège</b>Teste <b>d’abord</b> si \(\lambda\) est racine. Si tu oublies le \(x^m\), tu tombes sur une équation impossible comme \({0=1}\).</div><div><b class="is-trap">Piège</b>\(\cos(\omega x)\) avec \(i\omega\) racine : c’est le cas \({m=1}\). La solution contient un \(x\) : c’est la <b>résonance</b>.</div><div><b>À l’ordre 1 aussi</b>Pour \({y'+ay=P(x)e^{\lambda x}}\), avec \(a\) constant, cherche \({Q(x)e^{\lambda x}}\). Si \({\lambda=-a}\), ajoute un facteur \(x\).</div></aside>
 </section>

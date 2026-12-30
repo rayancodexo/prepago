@@ -188,6 +188,21 @@
 <p><b>Exemple.</b> Pour \({\theta\in\mathbb R}\), \({\left|\dfrac{e^{in\theta}}{n^2}\right|=\dfrac1{n^2}}\). Donc \({\sum_{n\ge1}\frac{e^{in\theta}}{n^2}}\) converge absolument.</p>
 <h3>Quand la convergence n’est pas absolue</h3>
 <p>Un développement limité peut découper \(u_n\) en morceaux connus. <b>Exemple.</b> Pour \(n\ge2\) :\[\ln\left(1+\frac{(-1)^n}n\right)=\frac{(-1)^n}n+O\left(\frac1{n^2}\right)\]La première série converge (Leibniz), la seconde converge absolument. Donc la série converge.</p>
+<h3>Sommer les relations de comparaison</h3>
+<p><b>MPSI.</b> Soit \((u_n)\) une suite complexe et \((v_n)\) une suite de réels <b>positifs</b>.</p>
+<p><b>Si \(\sum v_n\) converge</b>, on compare les <b>restes</b> :</p>
+<div class="co-key">\[u_n=O(v_n)\implies\sum_{k=n+1}^{+\infty}u_k=O\left(\sum_{k=n+1}^{+\infty}v_k\right)\]</div>
+<p><b>Si \(\sum v_n\) diverge</b>, on compare les <b>sommes partielles</b> :</p>
+<div class="co-key">\[u_n=O(v_n)\implies\sum_{k=0}^nu_k=O\left(\sum_{k=0}^nv_k\right)\]</div>
+<p>Les deux énoncés restent vrais si on remplace partout \(O\) par \(o\), ou partout par \(\sim\).</p>
+<details><summary>Voir la démonstration</summary><p><b>Cas convergent, \({u_n=o(v_n)}\).</b> \(\sum u_n\) converge absolument. Soit \({\varepsilon&gt;0}\). Il existe \(N\) tel que \({|u_k|\le\varepsilon v_k}\) pour \({k\ge N}\). Pour \({n\ge N}\), \({\left|\sum_{k=n+1}^{+\infty}u_k\right|\le\varepsilon\sum_{k=n+1}^{+\infty}v_k}\).</p><p><b>Cas divergent, \({u_n=o(v_n)}\).</b> Avec le même \(N\), pour \({n\ge N}\) :\[\left|\sum_{k=0}^nu_k\right|\le\sum_{k=0}^{N}|u_k|+\varepsilon\sum_{k=0}^nv_k\]Le premier terme est une constante, et \({\sum_{k=0}^nv_k\to+\infty}\). Pour \(n\) assez grand, le tout est au plus \({2\varepsilon\sum_{k=0}^nv_k}\).</p><p>Pour \(O\), on remplace \(\varepsilon\) par une constante \({C&gt;0}\). Pour \(\sim\), on applique le cas \(o\) à \({u_n-v_n=o(v_n)}\).</p></details>
+<p><b>Exemple.</b> Si \({u_n\to\ell}\), alors \({u_n-\ell=o(1)}\), et \(\sum1\) diverge. Donc \({\sum_{k=0}^n(u_k-\ell)=o(n)}\) : la moyenne \({\frac1{n+1}\sum_{k=0}^nu_k}\) tend vers \(\ell\).</p>
+<h3>La sommation par parties</h3>
+<p><b>MPSI.</b> C’est l’intégration par parties des sommes. On pose \({B_k=b_1+\cdots+b_k}\). Pour \({n\ge2}\) :</p>
+<div class="co-key">\[\sum_{k=1}^na_kb_k=a_nB_n+\sum_{k=1}^{n-1}(a_k-a_{k+1})B_k\]</div>
+<details><summary>Voir la démonstration</summary><p>Avec \({B_0=0}\), \({b_k=B_k-B_{k-1}}\). Donc \({\sum_{k=1}^na_kb_k=\sum_{k=1}^na_kB_k-\sum_{k=1}^{n}a_kB_{k-1}}\). Dans la seconde somme, on décale l’indice : c’est \({\sum_{k=1}^{n-1}a_{k+1}B_k}\).</p></details>
+<p><b>Exemple.</b> Soit \({\theta\in\mathbb R\setminus2\pi\mathbb Z}\). Montrons que \({\sum_{n\ge1}\frac{e^{in\theta}}n}\) converge. On prend \({a_k=\frac1k}\) et \({b_k=e^{ik\theta}}\). La somme géométrique donne \({|B_k|\le M=\dfrac2{|1-e^{i\theta}|}}\).</p>
+<p>Alors \({a_nB_n\to0}\). De plus, \({|(a_k-a_{k+1})B_k|\le M\left(\frac1k-\frac1{k+1}\right)}\), et cette série télescopique converge. La série \({\sum(a_k-a_{k+1})B_k}\) converge donc absolument. Ainsi, \({\sum_{n\ge1}\frac{e^{in\theta}}n}\) converge, mais pas absolument.</p>
 </div>
 <aside><div><b class="is-trap">Piège</b>Si \({\sum|u_n|}\) diverge, tu ne peux pas conclure pour \(\sum u_n\). Exception : si \({|u_n|\not\to0}\), la divergence est grossière.</div><div><b>Au concours</b>« \({u_n=O\left(\frac1{n^2}\right)}\), donc \(\sum u_n\) converge absolument » : une seule ligne, valable même pour des complexes.</div></aside>
 </section>

@@ -56,6 +56,8 @@
 <p>Ce sont les <b>forces d’inertie</b>. Aucun objet ne les exerce : elles viennent seulement du choix du référentiel. Mais dans \(\mathcal R'\), elles comptent comme les autres.</p>
 <h3>Quels référentiels sont galiléens ?</h3>
 <p>Si \(\mathcal R'\) est en translation rectiligne <b>uniforme</b> par rapport à \(\mathcal R\), alors \({\vec a_e=\vec a_c=\vec0}\) : il est galiléen aussi. Aucune expérience de mécanique ne permet de distinguer les deux. C’est le <b>principe de relativité galiléenne</b>.</p>
+<p><b>MPSI.</b> En pratique, un référentiel n’est galiléen qu’<b>à peu près</b>. Du meilleur au moins bon :</p>
+<ul><li><b>Copernic</b> : centre de masse du système solaire, axes vers des étoiles lointaines. Pour les planètes et les sondes.</li><li><b>Kepler</b> (héliocentrique) : mêmes axes, centre du Soleil.</li><li><b>Géocentrique</b> : mêmes axes, centre de la Terre. Bon si le mouvement est court devant un an : un satellite.</li><li><b>Terrestre</b> : lié au sol. Bon si le mouvement est court devant un jour : une balle.</li></ul>
 </div>
 <aside><div><b class="is-trap">Piège</b>N’ajoute jamais de force d’inertie quand tu travailles dans le référentiel galiléen. C’est l’un ou l’autre.</div><div><b>Les vraies forces</b>Un poids, une tension, une réaction ont la même valeur dans tous les référentiels.</div></aside>
 </section>
@@ -100,6 +102,11 @@
 <p>La Terre fait un tour en 23 h 56 min : \(\Omega=7{,}3\times10^{-5}\ \mathrm{rad\cdot s^{-1}}\).</p>
 <ul><li><b>Centrifuge</b> : elle est déjà <b>comprise dans le poids</b>. À l’équateur, elle enlève \({0{,}034\ \mathrm{m\cdot s^{-2}}}\) à \(g\), soit 0,3 %.</li><li><b>Coriolis</b> : pour un objet à \({10\ \mathrm{m\cdot s^{-1}}}\), au plus \({1{,}5\times10^{-3}\ \mathrm{m\cdot s^{-2}}}\). On la néglige pour une balle. Elle compte pour ce qui dure : les vents, les courants marins.</li></ul>
 <p>Dans l’hémisphère nord, elle dévie vers la <b>droite</b>. C’est elle qui fait tourner les dépressions sur les cartes météo.</p>
+<h3>Les marées</h3>
+<p><b>MPSI.</b> Le référentiel géocentrique est en translation : il accélère, car la Lune attire la Terre. Pour une masse \(m\) d’eau au point M, on ajoute donc \(-m\,\vec{\mathcal G}_L(T)\), où \(T\) est le centre de la Terre. Avec l’attraction de la Lune en M, il reste la <b>force de marée</b> :</p>
+<div class="co-key">\[\vec F_m=m\left(\vec{\mathcal G}_L(M)-\vec{\mathcal G}_L(T)\right)\]</div>
+<p>Du côté de la Lune, l’eau est plus attirée que le centre. Du côté opposé, elle l’est moins. Il y a donc <b>deux</b> bourrelets, et à peu près deux marées hautes par jour. Sur l’axe Terre-Lune, avec \(R_T\) le rayon de la Terre et \(d\) la distance à la Lune :\[\frac{F_m}{m}\simeq\frac{2GM_LR_T}{d^3}\simeq1{,}1\times10^{-6}\ \mathrm{m\cdot s^{-2}}\]</p>
+<p>Le Soleil agit aussi, environ deux fois moins : il est bien plus lourd, mais \(d^3\) l’emporte. Quand les trois astres sont alignés, les effets s’ajoutent : ce sont les grandes marées.</p>
 </div>
 <aside><div><b class="is-trap">Piège</b>N’ajoute pas la force centrifuge si tu utilises \(m\vec g\) : elle y est déjà.</div><div><b>Le lavabo</b>Non, Coriolis ne choisit pas le sens du tourbillon dans ton lavabo. Elle est bien trop faible.</div></aside>
 </section>

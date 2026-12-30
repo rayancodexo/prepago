@@ -34,6 +34,11 @@ body:has(#page>.co) #page{max-width:none!important;margin:0!important;padding:0!
 #page .co h1:focus{outline:0}
 #page .co [data-course-lead]{max-width:34em;margin:14px 0 0;color:var(--co-grey);font-size:17px;line-height:1.65}
 #page .co-print{margin-top:18px}
+#page .co-pieces{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+#page .co-pieces button{min-height:52px;padding:7px 14px;border:1px solid #C3CDDC;border-radius:12px;background:#fff;color:var(--ag-text);font:inherit;font-size:15px;font-weight:700;line-height:1.3;text-align:left;cursor:pointer}
+#page .co-pieces small{display:block;color:#46536A;font-size:13px;font-weight:600}
+#page .co-pieces [aria-pressed=true]{border-color:var(--tone);background:var(--tone-bg);color:var(--tone)}
+#page .co-pieces [aria-pressed=true] small{color:inherit}
 
 /* ---- Text --------------------------------------------------------------------------------- */
 #page .co-body{min-width:0;color:var(--ag-text);font-size:16px;line-height:1.65}

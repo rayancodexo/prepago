@@ -2455,6 +2455,11 @@ mpNormeOperateur(lab) {
       if (current()) body.innerHTML = '<div class="in-empty"><strong>Le cours ne s’est pas chargé</strong><p>Vérifie ta connexion, puis réessaie.</p><button type="button" class="in-button" data-course-retry>Réessayer</button></div>';
       return;
     }
+    // Capture the original statement while its formulas are still plain LaTeX.
+    const exercises = body.querySelectorAll('.co-exo, .it-content:is([data-course-panel="easy"], [data-course-panel="advanced"]) > section');
+    for (const exercise of exercises) {
+      window.PrepagoVoltExercises?.attach(exercise, chapter.curriculumId, typeset);
+    }
     if (!pieces[number].computing) {
       for (const level of ['easy', 'advanced']) {
         $(`[data-course-panel="${level}"]`)?.insertAdjacentHTML('beforeend', `

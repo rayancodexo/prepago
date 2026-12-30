@@ -210,3 +210,50 @@ footer a:first-of-type{margin-left:auto}
 .plan .action{padding-inline:9px}
 .paid .note{font-size:12px}
 #volt,.pg-try{scroll-margin-top:18px}
+
+.plan{
+  --plan-glow:#244fea40;
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.premium{--plan-glow:#7c4dcc65}
+.plan .action{transition:box-shadow .2s ease,filter .2s ease}
+.premium .peek{transition:height .22s ease-out}
+.plan a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.paid .action:focus-visible,.premium .action:focus-visible{outline-color:white}
+.plan:has(:focus-visible){
+  z-index:2;
+  transform:translateY(-7px);
+  box-shadow:0 16px 34px var(--plan-glow);
+}
+.plan:has(:focus-visible) .action[href]{
+  box-shadow:0 0 0 3px var(--plan-glow);
+  filter:brightness(1.06);
+}
+.premium:has(:focus-visible) .peek{height:74px}
+
+@media(hover:hover) and (pointer:fine){
+  .plan:hover{
+    z-index:2;
+    transform:translateY(-7px);
+    box-shadow:0 16px 34px var(--plan-glow);
+  }
+  .plan:hover .action[href]{
+    box-shadow:0 0 0 3px var(--plan-glow);
+    filter:brightness(1.06);
+  }
+  .premium:hover .peek{height:74px}
+  /* Keep the pointer over the card when it lifts from its bottom edge. */
+  .plan:hover::after{
+    content:'';
+    position:absolute;
+    inset:100% 0 auto;
+    height:7px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  .plan,.plan .action,.premium .peek{transition:none}
+  .plan:hover,.plan:has(:focus-visible){transform:none}
+  .plan:hover::after{display:none}
+  .premium:hover .peek,.premium:has(:focus-visible) .peek{height:60px}
+}

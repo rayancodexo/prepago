@@ -43,4 +43,27 @@
 }
 
 #page .volt-feedback strong { display: block; color: #2046be; margin-bottom: 5px }
+#page .volt-exercise [hidden] { display: none }
+#page .volt-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px }
+#page .volt-actions button, #page .volt-question button {
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 1px solid #cedaff;
+  border-radius: 9px;
+  background: #fff;
+  color: #2046be;
+  font-weight: 700;
+}
+#page .volt-question { margin-top: 14px }
+#page .volt-question textarea {
+  display: block;
+  width: 100%;
+  margin: 6px 0 10px;
+  padding: 8px;
+  border: 1px solid #b5c6eb;
+  border-radius: 9px;
+  font: inherit;
+  resize: vertical;
+}
+#page .volt-answer:not(:empty) { margin-top: 10px }
 @media print { #page .volt-exercise { display: none } }

@@ -46,6 +46,7 @@ h3{font-size:23px}
 .action{display:inline-flex;align-items:center;justify-content:center;background:var(--blue);color:white;font-weight:800;padding:14px 22px;border-radius:13px;font-size:16px}
 .plan .action{width:100%}
 .free .action{background:#eef2ff;color:#1944bf}
+.free .action:not([href]){background:#f1f4fa;color:#53648b}
 .paid .action{background:white;color:#1d44ce}
 .premium .action{background:#d4caff;color:#211745}
 .features{margin-top:21px;font-size:14px}

@@ -2455,6 +2455,15 @@ mpNormeOperateur(lab) {
       if (current()) body.innerHTML = '<div class="in-empty"><strong>Le cours ne s’est pas chargé</strong><p>Vérifie ta connexion, puis réessaie.</p><button type="button" class="in-button" data-course-retry>Réessayer</button></div>';
       return;
     }
+    if (!pieces[number].computing) {
+      for (const level of ['easy', 'advanced']) {
+        $(`[data-course-panel="${level}"]`)?.insertAdjacentHTML('beforeend', `
+          <aside class="plan-exercises">
+            <span><strong>Exercices supplémentaires</strong> · Bientôt disponible</span>
+            <a href="/tarifs/#essai">Débloquer avec Prépa ↗</a>
+          </aside>`);
+      }
+    }
     const plan = $$('section[data-title]');
     $('.co-main').insertAdjacentHTML('beforebegin', `<nav class="co-toc" aria-label="Plan du cours"><strong>Dans ce cours</strong>${plan.map((section, i) => `<button type="button" data-course-jump="${i}">${section.dataset.title}</button>`).join('')}</nav>`);
     $('.co-main>header').append($('[data-course-lead]'));

@@ -1,0 +1,14 @@
+body .sidebar-footer .plan-link, .plan-exercises a {
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  background:#eaf1ff; color:#204bc4; padding:10px 14px; border-radius:10px;
+  font:700 14px/1.4 Manrope, sans-serif; text-decoration:none;
+}
+body .sidebar-footer .plan-link { margin-bottom:6px; flex-shrink:0; }
+body .sidebar-footer .plan-link:hover, .plan-exercises a:hover { background:#dce8ff; }
+.plan-exercises {
+  display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between;
+  gap:12px; padding:18px 0; border-top:1px solid #dae2f2; font-size:14px;
+}
+@media print { .plan-exercises { display:none } }
+body #sidebar .plan-link { width:100%; max-width:100px; gap:4px; padding:6px 2px; margin:0; font-size:12px; line-height:1.2; text-align:center; }
+@media (max-width:1023px) { body #sidebar .plan-link img { display:none } }

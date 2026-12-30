@@ -111,11 +111,60 @@ function nextHint(){
 document.querySelectorAll('.options button').forEach((button,i)=>button.onclick=()=>selectStyle(i))
 find('.jump').addEventListener('click',comparePlans)
 find('#hintVolt').addEventListener('click',nextHint)
+let chosenTrack=false
 document.querySelectorAll('.switch button').forEach(button => {
-  button.addEventListener('click', () => trackChange(button.textContent.trim()))
+  button.addEventListener('click', () => {
+    chosenTrack=true
+    trackChange(button.textContent.trim())
+  })
 })
 trackChange('MP')
 selectStyle(0)
 
+// Read only the signed-in student's pricing context. Trying another track
+// here must never change their programme or overwrite an exercise in progress.
+function connectAccount() {
+  if (!window.supabase) return
+  const client=window.supabase.createClient(
+    'https://szrrrqqpmjourdbckojw.supabase.co',
+    'sb_publishable_sHZmN-PcQfQSomxWKJo3IA_BrvYYbh-',
+    {auth:{detectSessionInUrl:false}}
+  )
+  const header=find('header a'),closing=find('.closing a'),free=find('.free .action')
+  const guestLinks=[header,closing,free].map(link=>[link,link.getAttribute('href'),link.textContent])
+  const description=find('.closing p'),guestDescription=description.textContent
+  let currentId=null
+  async function loadProfile(id) {
+    const {data}=await client.from('profiles')
+      .select('filiere,subscription_plan,subscription_status,subscription_ends_at')
+      .eq('id',id).single()
+    if (!data || currentId!==id) return
+    const track=window.PrepagoCurriculum?.normalizeTrack(data.filiere)
+    if (track==='PSI' && !chosenTrack && !find('.try-entry input').value) trackChange(track)
+    if (data.subscription_status==='cancelled') return
+    if (data.subscription_plan==='ai_plus' && data.subscription_status==='active' &&
+        (!data.subscription_ends_at || Date.parse(data.subscription_ends_at)>Date.now())) {
+      description.textContent='Ton offre actuelle · Prepago AI+'
+      return
+    }
+    free.removeAttribute('href')
+    free.textContent='Ton offre actuelle'
+  }
+  client.auth.onAuthStateChange((event,session)=>{
+    const id=session?.user?.id || null
+    if (id===currentId) return
+    currentId=id
+    chosenTrack=false
+    trackChange('MP')
+    for(const [link,href,label] of guestLinks) {
+      link.href=id?'/':href
+      link.textContent=id?'Retour à mon espace':label
+    }
+    description.textContent=id?'Retrouve tes révisions et tes annales dans ton espace.':guestDescription
+    // The auth callback must release its session lock before querying Supabase.
+    if (id) setTimeout(()=>loadProfile(id),0)
+  })
+}
+connectAccount()
 
 })()

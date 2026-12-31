@@ -74,7 +74,7 @@
     'psi:sup:math:d5b2314475': { file: '/cours/maths/calcul-algebrique.html?v=1', extra: 'fiche et 8 exos corrigés' },
     'psi:sup:math:bba813b31f': { file: '/cours/maths/entiers-rationnels.html?v=1', extra: 'fiche et 8 exos corrigés' },
     'psi:sup:math:d258fb4670': { file: '/cours/maths/nombres-reels.html?v=1', extra: 'fiche et 8 exos corrigés' },
-    'psi:sup:math:ba54e0d7a5': { file: '/cours/maths/suites-numeriques.html?v=3', extra: 'fiche et 12 exos corrigés' },
+    'psi:sup:math:ba54e0d7a5': { file: '/cours/maths/suites-numeriques.html?v=4', extra: 'fiche et 12 exos corrigés' },
     'psi:sup:math:2a09b8ea11': { file: '/cours/maths/limites-continuite.html?v=1', extra: 'fiche et 8 exos corrigés' },
     'psi:sup:math:72a428984b': { file: '/cours/maths/derivation.html?v=2', extra: 'fiche et 8 exos corrigés' },
     'psi:sup:math:2059552ec0': { file: '/cours/maths/fonctions-usuelles.html?v=2', extra: 'fiche et 8 exos corrigés' },
@@ -105,7 +105,7 @@
     /* MP. Its first year is MPSI. A chapter of the programme that needs several courses lists them in parts. */
     'mp:sup:math:8bf37b338e': { parts: [{ title: 'Logique et ensembles', file: '/cours/maths/ensembles-logique.html?v=1' }, { title: 'Relations', file: '/cours/maths/relations-binaires.html?v=1' }], extra: '2 cours et 16 exos corrigés' },
     'mp:sup:math:4e38fac7d8': { parts: [{ title: 'Nombres réels', file: '/cours/maths/nombres-reels.html?v=1' }, { title: 'Nombres complexes', file: '/cours/maths/complexes.html?v=1' }, { title: 'Calcul algébrique', file: '/cours/maths/calcul-algebrique.html?v=1' }], extra: '3 cours et 24 exos corrigés' },
-    'mp:sup:math:ba54e0d7a5': { file: '/cours/maths/suites-numeriques.html?v=3', extra: 'fiche et 12 exos corrigés' },
+    'mp:sup:math:ba54e0d7a5': { file: '/cours/maths/suites-numeriques.html?v=4', extra: 'fiche et 12 exos corrigés' },
     'mp:sup:math:479aa92544': { parts: [{ title: 'Limites et continuité', file: '/cours/maths/limites-continuite.html?v=1' }, { title: 'Dérivation', file: '/cours/maths/derivation.html?v=2' }, { title: 'Fonctions usuelles', file: '/cours/maths/fonctions-usuelles.html?v=2' }, { title: 'Primitives et équations différentielles', file: '/cours/maths/primitives-equations-differentielles.html?v=2' }], extra: '4 cours et 32 exos corrigés' },
     'mp:sup:math:f04ee343ea': { parts: [{ title: 'Arithmétique', file: '/cours/maths/arithmetique-entiers.html?v=1' }, { title: 'Groupes, anneaux et corps', file: '/cours/maths/structures-algebriques.html?v=1' }, { title: 'Calcul matriciel et systèmes', file: '/cours/maths/calcul-matriciel.html?v=2' }], extra: '3 cours et 24 exos corrigés' },
     'mp:sup:math:e6cca2cb94': { file: '/cours/maths/polynomes-arithmetique.html?v=1', extra: 'fiche et 8 exos corrigés' },

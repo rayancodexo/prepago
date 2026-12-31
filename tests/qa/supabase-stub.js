@@ -13,7 +13,7 @@
     full_name: cfg.name === undefined ? 'Yasmine El Idrissi' : cfg.name, filiere: cfg.filiere === null ? null : (cfg.filiere || 'MP'),
     trial_started_at: null, trial_ends_at: null,
     subscription_status: cfg.mode === 'cancelled' ? 'cancelled' : inactive ? 'inactive' : 'promo',
-    subscription_ends_at: inactive ? null : days(21), subscription_plan: cfg.plan || 'standard', course_pass_ends_at: cfg.passEnds || null,
+    subscription_ends_at: inactive ? null : days(21), subscription_plan: cfg.plan || 'standard',
   };
   let workspace = cfg.state ? { data: cfg.state, updated_at: stamp() } : null;
   let settings = { config: { work: 25, break: 5, dailyHours: 4, cycles: 1, streakMinutes: 30, sound: true, subjectId: '', chapterId: '', goal: '', notes: '' } };
@@ -32,6 +32,7 @@
     if (name === 'cnc_exams') return cfg.exams || [];
     if (name === 'support_reports') return cfg.reports || [];
     if (name === 'promo_codes') return [];
+    if (name === 'plan_subscriptions') return Date.parse(cfg.passEnds || '') > Date.now() ? [{ plan: 'prepa', paid_until: cfg.passEnds, auto_renew: false }] : []; // the row rule hides an ended one
     return [];
   }
   /* Colle and Épreuve tables: a tiny in-memory database kept in localStorage, so two pages of
@@ -209,7 +210,9 @@
       if (rpc[name]) { try { return ok(rpc[name](args || {})); } catch (e) { return { data: null, error: e }; } }
       return { data: null, error: { code: 'QA_UNSTUBBED', message: 'unstubbed rpc ' + name } };
     },
-    storage: { from: bucket => ({ async createSignedUrl() { return ok({ signedUrl: 'about:blank' }); }, async upload(path, file) { (window.__QA_UPLOADS = window.__QA_UPLOADS || []).push({ bucket, path, type: file && file.type }); return ok({ path }); } }) },
+    storage: { from: bucket => ({ async createSignedUrl(path) { calls.push({ signed: `${bucket}/${path}` }); return ok({ signedUrl: 'about:blank' }); },
+      // Private courses: course_pass.py answers /__private/, with the same rule as the database.
+      async download(path) { calls.push({ download: `${bucket}/${path}` }); const answer = await fetch(`/__private/${bucket}/${path}`); return answer.ok ? ok(await answer.blob()) : { data: null, error: { message: 'Object not found' } }; }, async upload(path, file) { (window.__QA_UPLOADS = window.__QA_UPLOADS || []).push({ bucket, path, type: file && file.type }); return ok({ path }); } }) },
     functions: { async invoke(name, o) {
       calls.push({ fn: name, body: o && o.body });
       if (!cfg.aiEnabled) return ok({ allowed: false, enabled: false, used_today: 0, daily_limit: 10, mode: 'text' });

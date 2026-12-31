@@ -21,7 +21,7 @@
       <h2 id="coursePassTitle">Ce chapitre fait partie de l’offre Prépa</h2>
       <p><b>${window.PrepagoPlans.PRICES.prepa} DH / mois</b>, tarif de lancement la première année.</p>
       <ul>${['Tous les cours de maths et de physique', 'La fiche de chaque chapitre, à imprimer', 'Les exercices avec indice et correction'].map(p => `<li>${uiIcon('check')}<span>${p}</span></li>`).join('')}</ul>
-      <a class="in-primary" href="/offres/">Voir les offres</a>
+      <a class="in-primary" href="/tarifs/">Voir les offres</a>
       <p class="co-pass-free">Le premier chapitre de chaque année est gratuit, en maths et en physique.</p>
     </div>`;
   }

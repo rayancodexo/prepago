@@ -5,7 +5,7 @@ name: Publish site
 on:
   push:
     branches: [main]
-    paths: ['dist/**', '.github/workflows/publish.yml']
+    paths: ['dist/**', 'tools/lock_courses.py', '.github/workflows/publish.yml']
   workflow_dispatch:
 
 permissions:
@@ -23,11 +23,14 @@ jobs:
       - name: Copy dist/ to the gh-pages branch
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: |
           set -euo pipefail
           sha=$(git rev-parse --short HEAD)
           out=$(mktemp -d)
           cp -a dist/. "$out/"
+          # Once the lock is on, the paid courses go to private storage instead of the site.
+          python3 tools/lock_courses.py publish "$out"
           cd "$out"
           git init -q -b gh-pages
           git config user.name "github-actions[bot]"

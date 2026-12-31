@@ -161,10 +161,10 @@ async function loadPrepa(id, target) {
 async function loadCoursePass(id, target) {
   if (!window.PrepagoPlans?.coursePassOpen()) return;
   try {
-    const {data, error} = await supabase.from('profiles').select('course_pass_ends_at').eq('id', id).maybeSingle();
-    if (error || !data || currentUser?.id !== id) return;
+    const {data, error} = await supabase.from('plan_subscriptions').select('paid_until').eq('user_id', id).maybeSingle();
+    if (error || currentUser?.id !== id) return;
     const before = window.PrepagoPlans.hasCoursePass(target);
-    target.course_pass_ends_at = data.course_pass_ends_at || null;
+    target.course_pass_ends_at = data?.paid_until || null; // the database only returns a subscription that is running
     if (before !== window.PrepagoPlans.hasCoursePass(target)) window.dispatchEvent(new Event('prepago:course-pass'));
   } catch (_) { /* the courses stay as they were */ }
 }
@@ -446,6 +446,7 @@ async function loadUserData(session) {
   if (roleResult.error) throw roleResult.error;
   if (generation !== sessionGeneration || currentUser?.id !== userId) return;
   window.PrepagoPromos?.connect(supabase, userId, roleResult.data?.role === 'admin');
+  window.PrepagoCourse?.connect(supabase);
   void loadCoursePass(userId, profile);
   window.PrepagoAccount = { profile, email: currentUser.email, isAdmin:roleResult.data?.role === 'admin', statusLabel, friendlyError,
     async changePassword(values) {

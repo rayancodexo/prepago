@@ -31,7 +31,7 @@
     'psi:sup:physics:78c0a0cd08': { file: '/cours/physique/machines-thermiques.html?v=1', extra: 'fiche et 8 exos corrigés' },
     'psi:spe:physics:d0a98fd288': { file: '/cours/physique/fluides-ecoulement.html?v=1', extra: 'fiche et 8 exos corrigés' },
     'psi:spe:physics:099aa62cdc': { file: '/cours/physique/cinematique-fluides.html?v=1', extra: 'fiche et 8 exos corrigés' },
-    'psi:spe:physics:71c12f098a': { file: '/cours/physique/dynamique-fluides.html?v=1', extra: 'fiche et 8 exos corrigés' },
+    'psi:spe:physics:71c12f098a': { file: '/cours/physique/dynamique-fluides.html?v=2', extra: 'fiche et 12 exos corrigés' },
     'psi:spe:physics:55bd7a9b80': { file: '/cours/physique/bilans-fluides.html?v=1', extra: 'fiche et 8 exos corrigés' },
     'psi:spe:physics:13d6b2e813': { file: '/cours/physique/stabilite-systeme-lineaire.html?v=1', extra: 'fiche et 8 exos corrigés' },
     'psi:spe:physics:85f72f7cee': { file: '/cours/physique/oscillateurs.html?v=1', extra: 'fiche et 8 exos corrigés' },
@@ -56,7 +56,7 @@
     'psi:spe:physics:26366ffaf8': { file: '/cours/physique/reseau-plan.html?v=1', extra: 'fiche et 8 exos corrigés' },
     'psi:spe:physics:831c19c31a': { file: '/cours/physique/mesures-incertitudes.html?v=1', extra: 'fiche et 8 exos corrigés' },
     'psi:sup:physics:935022c8e1': { file: '/cours/physique/lois-generales-arqs.html?v=1', extra: 'fiche et 8 exos corrigés' },
-    'psi:sup:physics:997cc38ddd': { file: '/cours/physique/circuits-lineaires.html?v=1', extra: 'fiche et 8 exos corrigés' },
+    'psi:sup:physics:997cc38ddd': { file: '/cours/physique/circuits-lineaires.html?v=2', extra: 'fiche et 12 exos corrigés' },
     'psi:sup:physics:e7617ecdcc': { file: '/cours/physique/sinusoidal-force.html?v=1', extra: 'fiche et 8 exos corrigés' },
     'psi:sup:physics:e396a71f99': { file: '/cours/physique/filtrage-lineaire.html?v=1', extra: 'fiche et 8 exos corrigés' },
     'psi:sup:physics:753a575e87': { file: '/cours/physique/amplificateur-lineaire-integre.html?v=1', extra: 'fiche et 8 exos corrigés' },
@@ -74,7 +74,7 @@
     'psi:sup:math:d5b2314475': { file: '/cours/maths/calcul-algebrique.html?v=1', extra: 'fiche et 8 exos corrigés' },
     'psi:sup:math:bba813b31f': { file: '/cours/maths/entiers-rationnels.html?v=1', extra: 'fiche et 8 exos corrigés' },
     'psi:sup:math:d258fb4670': { file: '/cours/maths/nombres-reels.html?v=1', extra: 'fiche et 8 exos corrigés' },
-    'psi:sup:math:ba54e0d7a5': { file: '/cours/maths/suites-numeriques.html?v=2', extra: 'fiche et 8 exos corrigés' },
+    'psi:sup:math:ba54e0d7a5': { file: '/cours/maths/suites-numeriques.html?v=3', extra: 'fiche et 12 exos corrigés' },
     'psi:sup:math:2a09b8ea11': { file: '/cours/maths/limites-continuite.html?v=1', extra: 'fiche et 8 exos corrigés' },
     'psi:sup:math:72a428984b': { file: '/cours/maths/derivation.html?v=2', extra: 'fiche et 8 exos corrigés' },
     'psi:sup:math:2059552ec0': { file: '/cours/maths/fonctions-usuelles.html?v=2', extra: 'fiche et 8 exos corrigés' },
@@ -105,7 +105,7 @@
     /* MP. Its first year is MPSI. A chapter of the programme that needs several courses lists them in parts. */
     'mp:sup:math:8bf37b338e': { parts: [{ title: 'Logique et ensembles', file: '/cours/maths/ensembles-logique.html?v=1' }, { title: 'Relations', file: '/cours/maths/relations-binaires.html?v=1' }], extra: '2 cours et 16 exos corrigés' },
     'mp:sup:math:4e38fac7d8': { parts: [{ title: 'Nombres réels', file: '/cours/maths/nombres-reels.html?v=1' }, { title: 'Nombres complexes', file: '/cours/maths/complexes.html?v=1' }, { title: 'Calcul algébrique', file: '/cours/maths/calcul-algebrique.html?v=1' }], extra: '3 cours et 24 exos corrigés' },
-    'mp:sup:math:ba54e0d7a5': { file: '/cours/maths/suites-numeriques.html?v=2', extra: 'fiche et 8 exos corrigés' },
+    'mp:sup:math:ba54e0d7a5': { file: '/cours/maths/suites-numeriques.html?v=3', extra: 'fiche et 12 exos corrigés' },
     'mp:sup:math:479aa92544': { parts: [{ title: 'Limites et continuité', file: '/cours/maths/limites-continuite.html?v=1' }, { title: 'Dérivation', file: '/cours/maths/derivation.html?v=2' }, { title: 'Fonctions usuelles', file: '/cours/maths/fonctions-usuelles.html?v=2' }, { title: 'Primitives et équations différentielles', file: '/cours/maths/primitives-equations-differentielles.html?v=2' }], extra: '4 cours et 32 exos corrigés' },
     'mp:sup:math:f04ee343ea': { parts: [{ title: 'Arithmétique', file: '/cours/maths/arithmetique-entiers.html?v=1' }, { title: 'Groupes, anneaux et corps', file: '/cours/maths/structures-algebriques.html?v=1' }, { title: 'Calcul matriciel et systèmes', file: '/cours/maths/calcul-matriciel.html?v=2' }], extra: '3 cours et 24 exos corrigés' },
     'mp:sup:math:e6cca2cb94': { file: '/cours/maths/polynomes-arithmetique.html?v=1', extra: 'fiche et 8 exos corrigés' },
@@ -132,7 +132,7 @@
     'mp:spe:math:acac03c765': { file: '/cours/maths/systemes-differentiels-lineaires.html?v=1', extra: 'fiche et 8 exos corrigés' },
     'mp:spe:math:deab6e51be': { file: '/cours/maths/differentielle-optimisation.html?v=1', extra: 'fiche et 8 exos corrigés' },
     'mp:sup:physics:b2a2ccaa41': { file: '/cours/physique/lois-generales-arqs.html?v=1', extra: 'fiche et 8 exos corrigés' },
-    'mp:sup:physics:752952a21c': { file: '/cours/physique/circuits-lineaires.html?v=1', extra: 'fiche et 8 exos corrigés' },
+    'mp:sup:physics:752952a21c': { file: '/cours/physique/circuits-lineaires.html?v=2', extra: 'fiche et 12 exos corrigés' },
     'mp:sup:physics:ce45f3202d': { file: '/cours/physique/regime-transitoire.html?v=2', extra: 'fiche et 8 exos corrigés' },
     'mp:sup:physics:e7617ecdcc': { file: '/cours/physique/sinusoidal-force.html?v=1', extra: 'fiche et 8 exos corrigés' },
     'mp:sup:physics:e396a71f99': { file: '/cours/physique/filtrage-lineaire.html?v=1', extra: 'fiche et 8 exos corrigés' },
@@ -207,12 +207,35 @@
 
   /* ---- Files and formulas, loaded with the first course ------------------------------------ */
   const files = new Map();
+  let client = null;
+  /* Once the offer is on sale, the paid courses and fiches are in private storage: the database checks the student's plan.
+     The free chapters stay on the site. Returns the path in storage, or null for a file of the site. */
+  const FREE_FILES = new Set(window.PrepagoPlans.FREE_COURSES.flatMap(key => (COURSES[key].parts || [COURSES[key]]).map(piece => slugOf(piece.file))));
+  function slugOf(url) { return url.split('/').pop().split(/[.?]/)[0]; }
+  const stored = (url, slug = slugOf(url)) => window.PrepagoPlans.coursePassOpen() && /^\/cours\/(maths|physique|fiches)\//.test(url) && !FREE_FILES.has(slug.replace('Prepago-fiche-', ''))
+    ? url.slice('/cours/'.length).split('?')[0] : null;
+  async function read(url) {
+    const path = stored(url);
+    if (!path) { const answer = await fetch(url); if (!answer.ok) throw new Error(`course ${answer.status}`); return answer.text(); }
+    const { data, error } = await client.storage.from('courses').download(path);
+    if (error) throw error;
+    return data.text();
+  }
+  /* The tab opens on the click itself, or the browser would block it. */
+  async function openFiche(url) {
+    const tab = window.open('', '_blank');
+    if (tab) tab.opener = null;
+    try {
+      const { data, error } = await client.storage.from('courses').createSignedUrl(stored(url), 300);
+      if (error) throw error;
+      if (tab) tab.location.replace(data.signedUrl); else location.assign(data.signedUrl);
+    } catch { tab?.close(); showToast('La fiche ne s’est pas ouverte. Vérifie ta connexion, puis réessaie.'); }
+  }
   function file(url) {
     if (!files.has(url)) {
-      files.set(url, fetch(url).then(answer => {
-        if (!answer.ok) throw new Error(`course ${answer.status}`);
-        return answer.text().then(text => text.replace(/^<meta charset="utf-8"><meta http-equiv="Content-Security-Policy"[^>]*>\s*/, ''));
-      }).catch(error => { files.delete(url); throw error; }));
+      files.set(url, read(url)
+        .then(text => text.replace(/^<meta charset="utf-8"><meta http-equiv="Content-Security-Policy"[^>]*>\s*/, ''))
+        .catch(error => { files.delete(url); throw error; }));
     }
     return files.get(url);
   }
@@ -2459,6 +2482,20 @@ mpNormeOperateur(lab) {
       if (current()) body.innerHTML = '<div class="in-empty"><strong>Le cours ne s’est pas chargé</strong><p>Vérifie ta connexion, puis réessaie.</p><button type="button" class="in-button" data-course-retry>Réessayer</button></div>';
       return;
     }
+    // Capture the original statement while its formulas are still plain LaTeX.
+    const exercises = body.querySelectorAll('.co-exo, .it-content:is([data-course-panel="easy"], [data-course-panel="advanced"]) > section');
+    for (const exercise of exercises) {
+      window.PrepagoVoltExercises?.attach(exercise, chapter.curriculumId, typeset);
+    }
+    if (!pieces[number].computing && !(window.PrepagoPlans.coursePassOpen() && window.PrepagoPlans.hasPrepa(window.PrepagoAccount))) {
+      for (const level of ['easy', 'advanced']) {
+        $(`[data-course-panel="${level}"]`)?.insertAdjacentHTML('beforeend', `
+          <aside class="plan-exercises">
+            <span><strong>Exercices supplémentaires</strong> · Bientôt disponible</span>
+            <a href="/tarifs/#essai">Débloquer avec Prépa ↗</a>
+          </aside>`);
+      }
+    }
     const plan = $$('section[data-title]');
     $('.co-main').insertAdjacentHTML('beforebegin', `<nav class="co-toc" aria-label="Plan du cours"><strong>Dans ce cours</strong>${plan.map((section, i) => `<button type="button" data-course-jump="${i}">${section.dataset.title}</button>`).join('')}</nav>`);
     $('.co-main>header').append($('[data-course-lead]'));
@@ -2612,6 +2649,8 @@ mpNormeOperateur(lab) {
     if (entry) { open(entry.dataset.subjectId, entry.dataset.courseOpen); return; }
     if (!view?.root?.contains(event.target)) return;
     if (at('[data-course-close]')) { if (history.state?.prepagoCourse) history.back(); else close(); return; }
+    const fiche = at('.co-print');
+    if (fiche && stored(fiche.getAttribute('href'))) { event.preventDefault(); void openFiche(fiche.getAttribute('href')); return; }
     const part = at('[data-course-part]');
     if (part) { showPart(part.dataset.coursePart, true); return; }
     const piece = at('[data-course-piece]');
@@ -2632,5 +2671,5 @@ mpNormeOperateur(lab) {
     $('[data-course-hide]').textContent = formulas.some(hidden) ? 'Tout montrer' : 'Tout cacher';
   });
 
-  window.PrepagoCourse = Object.freeze({ hasTutor: chapter => Boolean(courseOf(chapter)?.tutor && courseOf(chapter)?.computing), has: chapter => Boolean(courseOf(chapter)), extra: chapter => courseOf(chapter)?.extra || '', locked, open, show });
+  window.PrepagoCourse = Object.freeze({ hasTutor: chapter => Boolean(courseOf(chapter)?.tutor && courseOf(chapter)?.computing), has: chapter => Boolean(courseOf(chapter)), extra: chapter => courseOf(chapter)?.extra || '', locked, open, show, connect(next) { client = next; } });
 })();

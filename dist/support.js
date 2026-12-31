@@ -13,7 +13,7 @@
   function optedIn(){try{return Boolean(userId)&&localStorage.getItem(preferenceKey())==='true';}catch{return false;}}
   function clear(){generation++;client=null;userId=null;admin=false;busy=false;rows=[];reportContext={};diagnosticTimes.clear();dialog.close();dialog.innerHTML='';}
   function connect(c,id,isAdmin){clear();client=c;userId=id;admin=isAdmin===true;announceTransfer();}
-  /* Set by /offres/ when a student says the bank transfer is done. */
+  /* Set by /tarifs/ when a student says the bank transfer is done. */
   function announceTransfer(){
     try{if(!sessionStorage.getItem('prepago-transfer'))return;sessionStorage.removeItem('prepago-transfer');}catch{return;}
     void open({transfer:true,title:'Virement offre Prépa, 100 DH',details:'J’ai fait le virement de 100 DH.\nNom sur le compte bancaire : \nDate du virement : '});

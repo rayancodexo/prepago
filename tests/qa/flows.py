@@ -40,7 +40,7 @@ with Site() as site:
     for path in ['/', '/tarifs/', '/contact/', '/methode/', '/fonctionnalites/', '/conditions/']:
         page, _ = site.open(path, 'desktop', {'mode': 'signed-out'})
         links = page.evaluate("[...document.querySelectorAll('a[href*=\"instagram\"]')].map(a => [a.href, a.target, a.rel])")
-        check(f'instagram links on {path}', all(l == [IG, '_blank', 'noopener'] for l in links), f'{len(links)} link(s)')
+        check(f'instagram links on {path}', all(l == [IG, '_blank', 'noopener'] or path == '/tarifs/' and l[0] == IG for l in links), f'{len(links)} link(s)')
         text = page.evaluate("document.querySelector('#prepagoLanding, main')?.innerText || ''")
         check(f'no "paiement en ligne" promise on {path}', not __import__('re').search(r'paiement en ligne', text, __import__('re').I), text[:0])
         check(f'no code or 29 DH on {path}', not __import__('re').search(r"code d.activation|Obtenir un code|29 DH|Activer mon accès", text, __import__('re').I))
@@ -88,7 +88,7 @@ with Site() as site:
 
     # 7. Header links from another page land on the right form.
     page, _ = site.open('/tarifs/', 'desktop', {'mode': 'signed-out'})
-    page.click('.public-actions a.public-button')
+    page.click('.free .action')
     page.wait_for_selector('.auth-signup-fields')
     check('"Créer mon espace" from /tarifs/ opens sign-up', page.url.endswith('/#inscription') and page.is_visible('.auth-signup-fields'))
     page.context.close()

@@ -1,0 +1,15 @@
+.pay { width: min(520px, 94vw); max-height: 92vh; margin: auto; padding: 26px; border: none; border-radius: 26px; color: #14224a; overflow: auto }
+.pay::backdrop { background: #18143f99 }
+.pay-top { display: flex; justify-content: space-between; align-items: start; gap: 16px }
+.pay h2 { font-size: 25px }
+.pay-top button { width: 44px; height: 44px; flex: none; margin: -8px -8px 0 0; font-size: 28px; line-height: 1 }
+.pay ol { padding: 0; margin: 20px 0; list-style: none; counter-reset: step; display: grid; gap: 18px }
+.pay li { counter-increment: step; position: relative; padding-left: 44px }
+.pay li::before { content: counter(step); position: absolute; left: 0; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: #e4ebff; color: var(--blue); font-weight: 800 }
+.pay p { color: var(--muted); font-size: 14px }
+.pay dl { margin: 10px 0; padding: 12px 14px; background: #f0f4ff; border-radius: 14px }
+.pay dl div { display: flex; justify-content: space-between; gap: 14px; padding: 4px 0 }
+.pay dt { color: var(--muted) }
+.pay dd { margin: 0; font-weight: 800; text-align: right; overflow-wrap: anywhere }
+.pay [data-copy] { min-height: 44px; color: var(--blue); font-weight: 800 }
+.pay-sent { width: 100%; min-height: 52px; border-radius: 14px; background: var(--blue); color: white; font-weight: 800 }

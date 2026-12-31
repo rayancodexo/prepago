@@ -98,10 +98,9 @@
     return copy.textContent.trim();
   }
 
-  function attach(article, chapter, typeset) {
-    const statement = statementOf(article);
+  function tutorFor(chapter, statement) {
     const [, level, subject] = chapter.split(':');
-    async function askVolt(studentQuestion) {
+    return async function askVolt(studentQuestion) {
       const tutor = window.PrepagoAILive;
       if (!window.PrepagoAICore?.hasWorkspaceAccess(window.PrepagoAccount)) {
         throw new Error('Les questions personnalisées sont réservées à Prépa + IA.');
@@ -118,10 +117,14 @@
       ].join('\n');
       const result = await tutor.ask({mode: 'hint', level, subject, chapter, question});
       return result.answer;
-    }
+    };
+  }
+
+  function attach(article, chapter, typeset) {
+    const askVolt = tutorFor(chapter, statementOf(article));
     const hints = window.PrepagoPreparedHints?.read(article);
     if (hints?.length) mount(article, hints, askVolt, typeset);
   }
 
-  window.PrepagoVoltExercises = Object.freeze({ attach });
+  window.PrepagoVoltExercises = Object.freeze({ attach, tutorFor });
 })();

@@ -2579,7 +2579,30 @@ mpNormeOperateur(lab) {
         <button type="button" class="co-link is-quiet" data-course-report>Signaler une erreur</button></footer>`);
     });
     const user = window.PrepagoAccount?.userId;
-    if (pieces[number].computing) window.PrepagoITReview?.(body, user && 'prepago.cards.v1.' + user + '.' + slug);
+    if (pieces[number].computing) {
+      window.PrepagoITReview?.(body, user && 'prepago.cards.v1.' + user + '.' + slug);
+      if (!$('.co-step[data-course-part="methods"]')) {
+        $('.co-step[data-course-part="course"]').insertAdjacentHTML('afterend',
+          '<button type="button" class="co-step" data-course-part="methods">Méthode guidée</button>');
+      }
+      const panel = document.createElement('div');
+      panel.dataset.coursePanel = 'methods';
+      panel.className = 'im-guide';
+      panel.hidden = true;
+      body.append(panel);
+      panel.textContent = 'Préparation de la méthode…';
+      const start = async () => {
+        try {
+          const guide = await import('/cours/informatique/guide.js?v=1');
+          await guide.mount(panel, slug, chapter.curriculumId, user, typeset);
+        } catch (error) {
+          console.error(error);
+          panel.innerHTML = '<button type="button" class="it-btn">Réessayer de charger la méthode</button>';
+          panel.firstChild.onclick = start;
+        }
+      };
+      void start();
+    }
     if (user && !pieces[number].computing && window.PrepagoCourseTools) {
       const root = opened.root;
       window.PrepagoCourseTools({root, slug, chapter:chapter.curriculumId, typeset, user});

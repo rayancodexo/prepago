@@ -99,16 +99,29 @@ const topSearchResults=document.querySelector('#topSearchResults');
 function searchStudyContent(query){
  const value=query.trim().toLocaleLowerCase('fr');
  if(!value)return [];
- return state.subjects.flatMap(subject=>{
+ const normalize=text=>text.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+ const words=normalize(value).split(/\s+/);
+ const matches=text=>words.every(word=>normalize(text).includes(word));
+ const courses=[], exercises=[];
+ const regular=state.subjects.flatMap(subject=>{
+  for(const chapter of subject.chapters||[]){
+   const id=window.PrepagoIT?.[chapter.curriculumId], title=window.PrepagoITExtensions?.[id];
+   if(!title)continue;
+   if(matches(title))courses.push({subject,chapter,title,part:'course'});
+   window.PrepagoITTasks[id].forEach((prompt,i)=>{
+    if(matches(title+' '+prompt))exercises.push({subject,chapter,title:title+' · Exercice '+(i+1),part:i?'advanced':'easy',target:i?i-1:0});
+   });
+  }
   const subjectMatch=subject.name.toLocaleLowerCase('fr').includes(value)?[{subject,chapter:null}]:[];
   const chapters=(subject.chapters||[]).filter(chapter=>chapter.name.toLocaleLowerCase('fr').includes(value)).map(chapter=>({subject,chapter}));
   return [...subjectMatch,...chapters];
- }).slice(0,6);
+ });
+ return [...regular,...courses,...exercises].slice(0,6);
 }
 function showSearchResults(){
  const results=searchStudyContent(topSearch.value);
  if(!topSearch.value.trim()){topSearchResults.hidden=true;return}
- topSearchResults.innerHTML=results.length?results.map(({subject,chapter})=>`<button type="button" data-search-subject="${subject.id}" ${chapter?`data-search-chapter="${chapter.id}"`:''}><span>${uiIcon(chapter?'note':'subjects')}</span><span><strong>${esc(chapter?.name||subject.name)}</strong>${chapter?`<small>${esc(subject.name)}</small>`:'<small>Matière</small>'}</span></button>`).join(''):'<p>Aucun résultat</p>';
+ topSearchResults.innerHTML=results.length?results.map(({subject,chapter,title,part,target})=>`<button type="button" data-search-subject="${subject.id}" ${chapter?`data-search-chapter="${chapter.id}"`:''} ${part?`data-part="${part}" data-target="${target??''}"`:''}><span>${uiIcon(chapter?'note':'subjects')}</span><span><strong>${esc(title||chapter?.name||subject.name)}</strong>${chapter?`<small>${esc(subject.name)}</small>`:'<small>Matière</small>'}</span></button>`).join(''):'<p>Aucun résultat</p>';
  topSearchResults.hidden=false;
 }
 topSearch?.addEventListener('input',showSearchResults);
@@ -120,7 +133,13 @@ document.addEventListener('click',event=>{
   currentPage='subjects';openLearningChapter(result.dataset.searchSubject,result.dataset.searchChapter);
   if(result.dataset.searchChapter)state.lastStudy={subject:learningSubjectId,chapter:result.dataset.searchChapter};
   document.querySelectorAll('.nav-item').forEach(item=>item.classList.toggle('active',item.dataset.page==='subjects'));
-  topSearchResults.hidden=true;topSearch.value='';render();
+  topSearchResults.hidden=true;topSearch.value='';
+  if(result.dataset.part){
+   const {searchSubject,searchChapter,part,target}=result.dataset;
+   window.PrepagoCourse.open(searchSubject,searchChapter,{piece:1,part,revision:true,target:target===''?undefined:Number(target)});
+   return;
+  }
+  render();
   if(result.dataset.searchChapter)document.querySelector(`[data-chapter-card="${result.dataset.searchChapter}"]`)?.scrollIntoView({block:'center',behavior:'smooth'});
   return;
  }

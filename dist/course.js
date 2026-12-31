@@ -184,8 +184,15 @@
     'mp:spe:physics:75451a1d9b': { file: '/cours/physique/etats-non-stationnaires.html?v=1', extra: 'fiche et 8 exos corrigés' },
     'mp:spe:physics:831c19c31a': { file: '/cours/physique/mesures-incertitudes.html?v=1', extra: 'fiche et 8 exos corrigés' }
   };
+  const foundations = {1:'Premiers programmes', 3:'Correction et terminaison', 4:'Types composés', 14:'Principes de la programmation dynamique', 16:'Représenter un graphe', 19:'Modèle relationnel'};
   for (const [key, id] of Object.entries(window.PrepagoIT || {})) {
-    COURSES[key] = {file: '/cours/informatique/' + id + '.html?v=2', extra: 'quiz, fiche et 3 exercices corrigés', computing: true, ...COURSES[key]};
+    const base = {file: '/cours/informatique/' + id + '.html?v=2', computing: true, title: foundations[id]};
+    const title = window.PrepagoITExtensions?.[id];
+    const course = COURSES[key] = {...base, extra: 'quiz, cartes de révision et 3 exercices corrigés', ...COURSES[key]};
+    if (title) {
+      course.parts = [base, {file: '/cours/informatique/suite-' + id + '.html?v=1', computing: true, title}];
+      course.extra = (course.tutor ? 'Python interactif, ' : '') + '2 cours dont « ' + title + ' », 2 quiz et 6 exercices corrigés';
+    }
   }
   const PARTS = {
     methods: { tab: 'Méthodes et astuces' },
@@ -2572,6 +2579,7 @@ mpNormeOperateur(lab) {
         <button type="button" class="co-link is-quiet" data-course-report>Signaler une erreur</button></footer>`);
     });
     const user = window.PrepagoAccount?.userId;
+    if (pieces[number].computing) window.PrepagoITReview?.(body, user && 'prepago.cards.v1.' + user + '.' + slug);
     if (user && !pieces[number].computing && window.PrepagoCourseTools) {
       const root = opened.root;
       window.PrepagoCourseTools({root, slug, chapter:chapter.curriculumId, typeset, user});
@@ -2579,6 +2587,15 @@ mpNormeOperateur(lab) {
     }
     opened.ready = true;
     showPart(opened.part);
+    if (opened.target != null) {
+      const task = body.querySelectorAll('.it-content[data-course-panel="' + opened.part + '"] > section')[opened.target];
+      opened.target = null;
+      if (task) {
+        task.tabIndex = -1;
+        task.focus({preventScroll:true});
+        window.scrollTo({top:under(task),behavior:'instant'});
+      }
+    }
     $$('[data-lab]').forEach(lab => LABS[lab.dataset.lab]?.(lab));
   }
 
@@ -2644,12 +2661,12 @@ mpNormeOperateur(lab) {
   }
 
   /* ---- Opening and closing -------------------------------------------------------------------- */
-  function open(subjectId, chapterId, { part = 'course', piece = 0, revision = false, push = true } = {}) {
+  function open(subjectId, chapterId, { part = 'course', piece = 0, target, revision = false, push = true } = {}) {
     const { subject, chapter } = find(subjectId, chapterId);
     if (!courseOf(chapter)) return;
     if (currentPage !== 'subjects') navigate('subjects');
     if (learningSubjectId !== subjectId) openLearningChapter(subjectId, chapterId);
-    view = { subjectId, chapterId, revision, part: PARTS[part] ? part : 'course', piece: piecesOf(chapter)[piece] ? piece : 0, root: null, ready: false };
+    view = { target, subjectId, chapterId, revision, part: PARTS[part] ? part : 'course', piece: piecesOf(chapter)[piece] ? piece : 0, root: null, ready: false };
     if (push) { // opened by the student, not brought back by the browser
       if (!courseOf(chapter).tutor) {
         state.lastStudy = { subject: subject.id, chapter: chapter.id };
@@ -2726,5 +2743,5 @@ mpNormeOperateur(lab) {
     $('[data-course-hide]').textContent = formulas.some(hidden) ? 'Tout montrer' : 'Tout cacher';
   });
 
-  window.PrepagoCourse = Object.freeze({ hasTutor: chapter => Boolean(courseOf(chapter)?.tutor && courseOf(chapter)?.computing), has: chapter => Boolean(courseOf(chapter)), extra: chapter => courseOf(chapter)?.extra || '', open, show });
+  window.PrepagoCourse = Object.freeze({ files: chapter => piecesOf(chapter).map(p => p?.file?.split('?')[0]), hasTutor: chapter => Boolean(courseOf(chapter)?.tutor && courseOf(chapter)?.computing), has: chapter => Boolean(courseOf(chapter)), extra: chapter => courseOf(chapter)?.extra || '', open, show });
 })();

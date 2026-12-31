@@ -98,3 +98,66 @@ document.addEventListener('click',async event=>{
     setTimeout(()=>button.textContent='Copier',2400)
   }
 })
+
+// The existing revision sheet remains available under the practice deck.
+window.PrepagoITReview = function (body, key) {
+  const sheet = body.querySelector('[data-course-panel="summary"]')
+  const cards = [...sheet.querySelectorAll('details')].map(item => ({
+    question: item.querySelector('summary').textContent.replace(/^Repère \d+ · /, ''),
+    answer: item.querySelector('p').textContent
+  }))
+  if (!cards.length) return
+  const deck = document.createElement('div')
+  deck.className = 'it-deck'
+  deck.innerHTML = `<div class="it-kicker">Rappel actif</div>
+    <div aria-live="polite" aria-atomic="true">
+      <small></small><progress aria-label="Cartes retenues"></progress>
+      <strong></strong><p></p>
+    </div>
+    <div class="it-controls">
+      <button type="button" class="it-btn" data-card="show">Voir la réponse</button>
+      <button type="button" class="it-btn" data-card="retry">À revoir</button>
+      <button type="button" class="it-btn" data-card="known">Je savais</button>
+      <button type="button" class="it-btn" data-card="reset">Recommencer</button>
+      <button type="button" class="it-btn" data-course-part="easy">Passer aux exercices →</button>
+    </div>`
+  sheet.querySelector('h2').after(deck)
+  const meter = deck.querySelector('progress')
+  meter.max = cards.length
+  const all = cards.map((_, i) => i)
+  let queue = all.slice()
+  if (key) {
+    try {
+      const saved = JSON.parse(localStorage.getItem(key))
+      if (saved?.day === new Date().toDateString() && Array.isArray(saved.queue) &&
+          saved.queue.every(i => all.includes(i)) && new Set(saved.queue).size === saved.queue.length)
+        queue = saved.queue
+    } catch {}
+  }
+  function paint(reveal = false) {
+    const card = cards[queue[0]]
+    meter.value = cards.length - queue.length
+    deck.querySelector('small').textContent = meter.value + ' / ' + cards.length + ' retenues'
+    deck.querySelector('strong').textContent = card ? card.question : 'Toutes les cartes sont retenues pour aujourd’hui.'
+    const answer = deck.querySelector('p')
+    answer.hidden = card && !reveal
+    answer.textContent = !card ? 'Reviens demain pour les revoir de mémoire.' : reveal ? card.answer : ''
+    for (const button of deck.querySelectorAll('button')) {
+      const action = button.dataset.card
+      button.hidden = card ? (reveal ? !['retry','known'].includes(action) : action !== 'show') : Boolean(action && action !== 'reset')
+    }
+  }
+  deck.addEventListener('click', event => {
+    const action = event.target.dataset.card
+    if (!action) return
+    if (action === 'reset') queue = all.slice()
+    if (action === 'known') queue.shift()
+    if (action === 'retry') queue.push(queue.shift())
+    if (key) {
+      try { localStorage.setItem(key, JSON.stringify({day:new Date().toDateString(), queue})) } catch {}
+    }
+    paint(action === 'show')
+    deck.querySelector('button:not([hidden])').focus({preventScroll:true})
+  })
+  paint()
+}

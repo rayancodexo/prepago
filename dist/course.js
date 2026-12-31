@@ -188,6 +188,7 @@
     COURSES[key] = {file: '/cours/informatique/' + id + '.html?v=2', extra: 'quiz, fiche et 3 exercices corrigés', computing: true, ...COURSES[key]};
   }
   const PARTS = {
+    methods: { tab: 'Méthodes et astuces' },
     course: { tab: 'Cours', todo: 'J’ai fini le cours', done: 'Cours terminé', next: 'le résumé' },
     summary: { tab: 'Résumé', todo: 'Je connais la fiche', done: 'Résumé terminé', next: 'les exos faciles' },
     easy: { tab: '<em>Exos </em>faciles', todo: 'J’ai fait les exos faciles', done: 'Exos faciles terminés', next: 'les exos avancés' },
@@ -2438,6 +2439,47 @@ mpNormeOperateur(lab) {
     void load();
   }
 
+  function addMathsMethods(body, slug) {
+    const source = body.querySelector('section[data-title="La méthode"]');
+    if (!source) return;
+    const summary = $('.co-step[data-course-part="summary"]');
+    if (!$('.co-step[data-course-part="methods"]')) {
+      summary.insertAdjacentHTML('afterend', `<button type="button" class="co-step" data-course-part="methods">${PARTS.methods.tab}</button>`);
+    }
+    const panel = document.createElement('div');
+    panel.dataset.coursePanel = 'methods';
+    panel.hidden = true;
+    const method = source.cloneNode(true);
+    method.removeAttribute('data-title');
+    panel.append(method);
+
+    const advice = window.PrepagoMathsTips?.[slug];
+    if (advice) {
+      const tip = document.createElement('div');
+      tip.className = 'co-tip';
+      tip.innerHTML = '<h2>Astuce</h2><p></p><h3>Exemple</h3><div></div>';
+      tip.querySelector('p').textContent = advice[0];
+      tip.lastElementChild.textContent = advice[1];
+      panel.append(tip);
+    }
+    const traps = [...body.querySelectorAll('[data-course-panel="course"] aside b.is-trap')]
+      .filter(label => !source.contains(label));
+    if (traps.length) {
+      const details = document.createElement('details');
+      details.innerHTML = '<summary>Pièges à éviter</summary><ul></ul>';
+      for (const label of traps) {
+        const item = document.createElement('li');
+        const copy = label.parentElement.cloneNode(true);
+        copy.querySelector('b.is-trap').remove();
+        item.append(...copy.childNodes);
+        details.lastElementChild.append(item);
+      }
+      panel.append(details);
+    }
+    panel.insertAdjacentHTML('beforeend', '<footer class="co-end"><button type="button" class="in-primary" data-course-part="easy">Passer aux exercices</button></footer>');
+    body.append(panel);
+  }
+
   async function load() {
     const opened = view, body = $('.co-body'), { chapter } = find(view.subjectId, view.chapterId), pieces = piecesOf(chapter), number = view.piece;
     const current = () => view === opened && opened.piece === number;
@@ -2474,6 +2516,7 @@ mpNormeOperateur(lab) {
     $('.co-main>header').append($('[data-course-lead]'));
     /* The one-page PDF of the chapter, made by tools/fiches.py. */
     const slug = /([\w-]+)\.html/.exec(pieces[number].file)[1];
+    if (pieces[number].file.startsWith('/cours/maths/')) addMathsMethods(body, slug);
     if (!pieces[number].computing) $('.co-main>header').insertAdjacentHTML('beforeend', `<a class="in-button co-print" href="/cours/fiches/Prepago-fiche-${slug}.pdf" target="_blank" rel="noopener">${icon('file', 18)}Imprimer la fiche</a>`);
     const ids = `data-subject-id="${esc(view.subjectId)}" data-chapter-id="${esc(view.chapterId)}"`;
     const following = pieces[number + 1];
@@ -2521,6 +2564,7 @@ mpNormeOperateur(lab) {
   }
 
   function showPart(part, move = false) {
+    if (view.ready && part === 'methods' && !$('[data-course-panel="methods"]')) part = 'course';
     view.part = part;
     if (!view.ready) { refresh(); return; }
     $$('[data-course-panel]').forEach(panel => { panel.hidden = panel.dataset.coursePanel !== part; });
@@ -2536,6 +2580,7 @@ mpNormeOperateur(lab) {
   function refresh() {
     const { chapter } = find(view.subjectId, view.chapterId);
     if (!chapter || (!view.revision && courseOf(chapter)?.tutor)) return;
+    $('.co-step[data-course-part="methods"]')?.setAttribute('aria-pressed', String(view.part === 'methods'));
     LEARNING_STEPS.forEach(step => {
       const done = Boolean(chapter.steps?.[step.key]), tab = $(`.co-step[data-course-part="${step.key}"]`), finish = $(`.co-end [data-learning-step="${step.key}"]`);
       tab.className = `co-step${done ? ' is-done' : ''}`;

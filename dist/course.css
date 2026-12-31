@@ -217,3 +217,35 @@ body:has(#page>.co) #page{max-width:none!important;margin:0!important;padding:0!
   #page .co-toc button{min-height:0}
   #page .co-exo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0 36px;align-items:start}
 }
+
+/* The maths reference tab is optional and earns no XP. */
+#page .co-body .co-tip {
+  margin: 0 0 24px;
+  padding: clamp(16px, 3vw, 28px);
+  background: #eef4ff;
+  border-left: 4px solid #2451c6;
+  border-radius: 0 16px 16px 0;
+  overflow-wrap: anywhere;
+}
+#page .co-tip h2 { color: #2046be }
+#page .co-tip h3 { margin-top: 16px }
+#page .co-body [data-course-panel="methods"] section { margin-bottom: 24px }
+#page .co-body [data-course-panel="methods"] li { margin-bottom: 12px }
+#page .co-steps:has([data-course-part="methods"]) { min-width: 0 }
+@container course (max-width: 960px) {
+  #page .co-steps:has([data-course-part="methods"]) {
+    display: grid;
+    flex: 1;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  #page .co-steps:has([data-course-part="methods"]) .co-step {
+    padding: 0 2px;
+    border-radius: 7px;
+    font-size: clamp(11px, 2.9vw, 13px);
+  }
+  #page .co-step[data-course-part="methods"] { grid-column: 1 / -1; grid-row: 2 }
+  #page .co-top > div:has([data-course-part="methods"]) { gap: 4px }
+}
+@container course (max-width: 540px) {
+  #page .co-steps:has([data-course-part="methods"]) .co-step svg { display: none }
+}

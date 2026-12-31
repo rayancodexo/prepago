@@ -2534,9 +2534,18 @@ mpNormeOperateur(lab) {
     $$('.co-pieces button').forEach((button, i) => button.setAttribute('aria-pressed', String(i === number)));
     body.innerHTML = '<p class="in-muted" role="status">Chargement du cours…</p>';
     try {
-      const [html] = await Promise.all([file(pieces[number].file), math()]);
+      const [html, , visual] = await Promise.all([file(pieces[number].file), math(),
+        pieces[number].computing && import('/cours/informatique/declic.js?v=1').catch(error => console.error(error))]);
       if (!current()) return;
       body.innerHTML = html;
+      if (visual) {
+        try {
+          visual.mount(body.querySelector('[data-course-panel="course"]'), pieces[number].file.split('/').pop().split('.')[0]);
+        } catch (error) {
+          console.error(error);
+          body.innerHTML = html;
+        }
+      }
     } catch {
       if (current()) body.innerHTML = '<div class="in-empty"><strong>Le cours ne s’est pas chargé</strong><p>Vérifie ta connexion, puis réessaie.</p><button type="button" class="in-button" data-course-retry>Réessayer</button></div>';
       return;
@@ -2684,14 +2693,14 @@ mpNormeOperateur(lab) {
   }
 
   /* ---- Opening and closing -------------------------------------------------------------------- */
-  function open(subjectId, chapterId, { part = 'course', piece = 0, target, revision = false, push = true } = {}) {
+  function open(subjectId, chapterId, { part = 'course', piece = 0, target, revision = true, push = true } = {}) {
     const { subject, chapter } = find(subjectId, chapterId);
     if (!courseOf(chapter)) return;
     if (currentPage !== 'subjects') navigate('subjects');
     if (learningSubjectId !== subjectId) openLearningChapter(subjectId, chapterId);
     view = { target, subjectId, chapterId, revision, part: PARTS[part] ? part : 'course', piece: piecesOf(chapter)[piece] ? piece : 0, root: null, ready: false };
     if (push) { // opened by the student, not brought back by the browser
-      if (!courseOf(chapter).tutor) {
+      if (revision || !courseOf(chapter).tutor) {
         state.lastStudy = { subject: subject.id, chapter: chapter.id };
         save();
       }
@@ -2740,10 +2749,10 @@ mpNormeOperateur(lab) {
 
   document.addEventListener('click', event => {
     const at = selector => event.target.closest(selector);
-    const revision = at('[data-it-revision]');
-    if (revision) { open(revision.dataset.subjectId, revision.dataset.itRevision, { revision: true }); return; }
+    const tutor = at('[data-it-tutor]');
+    if (tutor) { open(tutor.dataset.subjectId, tutor.dataset.itTutor, {revision:false}); return; }
     const entry = at('[data-course-open]');
-    if (entry) { open(entry.dataset.subjectId, entry.dataset.courseOpen); return; }
+    if (entry) { open(entry.dataset.subjectId, entry.dataset.courseOpen, {revision:true}); return; }
     if (!view?.root?.contains(event.target)) return;
     if (at('[data-course-close]')) { if (history.state?.prepagoCourse) history.back(); else close(); return; }
     const part = at('[data-course-part]');

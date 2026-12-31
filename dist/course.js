@@ -74,7 +74,7 @@
     'psi:sup:math:d5b2314475': { file: '/cours/maths/calcul-algebrique.html?v=1', extra: 'fiche et 8 exos corrigés' },
     'psi:sup:math:bba813b31f': { file: '/cours/maths/entiers-rationnels.html?v=1', extra: 'fiche et 8 exos corrigés' },
     'psi:sup:math:d258fb4670': { file: '/cours/maths/nombres-reels.html?v=1', extra: 'fiche et 8 exos corrigés' },
-    'psi:sup:math:ba54e0d7a5': { file: '/cours/maths/suites-numeriques.html?v=3', extra: 'fiche et 12 exos corrigés' },
+    'psi:sup:math:ba54e0d7a5': { file: '/cours/maths/suites-numeriques.html?v=4', extra: 'fiche et 12 exos corrigés' },
     'psi:sup:math:2a09b8ea11': { file: '/cours/maths/limites-continuite.html?v=1', extra: 'fiche et 8 exos corrigés' },
     'psi:sup:math:72a428984b': { file: '/cours/maths/derivation.html?v=2', extra: 'fiche et 8 exos corrigés' },
     'psi:sup:math:2059552ec0': { file: '/cours/maths/fonctions-usuelles.html?v=2', extra: 'fiche et 8 exos corrigés' },
@@ -105,7 +105,7 @@
     /* MP. Its first year is MPSI. A chapter of the programme that needs several courses lists them in parts. */
     'mp:sup:math:8bf37b338e': { parts: [{ title: 'Logique et ensembles', file: '/cours/maths/ensembles-logique.html?v=1' }, { title: 'Relations', file: '/cours/maths/relations-binaires.html?v=1' }], extra: '2 cours et 16 exos corrigés' },
     'mp:sup:math:4e38fac7d8': { parts: [{ title: 'Nombres réels', file: '/cours/maths/nombres-reels.html?v=1' }, { title: 'Nombres complexes', file: '/cours/maths/complexes.html?v=1' }, { title: 'Calcul algébrique', file: '/cours/maths/calcul-algebrique.html?v=1' }], extra: '3 cours et 24 exos corrigés' },
-    'mp:sup:math:ba54e0d7a5': { file: '/cours/maths/suites-numeriques.html?v=3', extra: 'fiche et 12 exos corrigés' },
+    'mp:sup:math:ba54e0d7a5': { file: '/cours/maths/suites-numeriques.html?v=4', extra: 'fiche et 12 exos corrigés' },
     'mp:sup:math:479aa92544': { parts: [{ title: 'Limites et continuité', file: '/cours/maths/limites-continuite.html?v=1' }, { title: 'Dérivation', file: '/cours/maths/derivation.html?v=2' }, { title: 'Fonctions usuelles', file: '/cours/maths/fonctions-usuelles.html?v=2' }, { title: 'Primitives et équations différentielles', file: '/cours/maths/primitives-equations-differentielles.html?v=2' }], extra: '4 cours et 32 exos corrigés' },
     'mp:sup:math:f04ee343ea': { parts: [{ title: 'Arithmétique', file: '/cours/maths/arithmetique-entiers.html?v=1' }, { title: 'Groupes, anneaux et corps', file: '/cours/maths/structures-algebriques.html?v=1' }, { title: 'Calcul matriciel et systèmes', file: '/cours/maths/calcul-matriciel.html?v=2' }], extra: '3 cours et 24 exos corrigés' },
     'mp:sup:math:e6cca2cb94': { file: '/cours/maths/polynomes-arithmetique.html?v=1', extra: 'fiche et 8 exos corrigés' },
@@ -198,6 +198,7 @@
   let view = null; // the open course: { subjectId, chapterId, part, piece, root, ready }; piece is the number of the course in a chapter in parts
   const courseOf = chapter => COURSES[chapter?.curriculumId] || null;
   const piecesOf = chapter => courseOf(chapter)?.parts || [courseOf(chapter)];
+  const locked = chapter => Boolean(courseOf(chapter)) && !window.PrepagoPlans.canOpenCourse(chapter.curriculumId, window.PrepagoAccount);
   const $ = selector => view?.root?.querySelector(selector);
   const $$ = selector => [...(view?.root?.querySelectorAll(selector) || [])];
   function find(subjectId, chapterId) {
@@ -207,12 +208,35 @@
 
   /* ---- Files and formulas, loaded with the first course ------------------------------------ */
   const files = new Map();
+  let client = null;
+  /* Once the offer is on sale, the paid courses and fiches are in private storage: the database checks the student's plan.
+     The free chapters stay on the site. Returns the path in storage, or null for a file of the site. */
+  const FREE_FILES = new Set(window.PrepagoPlans.FREE_COURSES.flatMap(key => (COURSES[key].parts || [COURSES[key]]).map(piece => slugOf(piece.file))));
+  function slugOf(url) { return url.split('/').pop().split(/[.?]/)[0]; }
+  const stored = (url, slug = slugOf(url)) => window.PrepagoPlans.coursePassOpen() && /^\/cours\/(maths|physique|fiches)\//.test(url) && !FREE_FILES.has(slug.replace('Prepago-fiche-', ''))
+    ? url.slice('/cours/'.length).split('?')[0] : null;
+  async function read(url) {
+    const path = stored(url);
+    if (!path) { const answer = await fetch(url); if (!answer.ok) throw new Error(`course ${answer.status}`); return answer.text(); }
+    const { data, error } = await client.storage.from('courses').download(path);
+    if (error) throw error;
+    return data.text();
+  }
+  /* The tab opens on the click itself, or the browser would block it. */
+  async function openFiche(url) {
+    const tab = window.open('', '_blank');
+    if (tab) tab.opener = null;
+    try {
+      const { data, error } = await client.storage.from('courses').createSignedUrl(stored(url), 300);
+      if (error) throw error;
+      if (tab) tab.location.replace(data.signedUrl); else location.assign(data.signedUrl);
+    } catch { tab?.close(); showToast('La fiche ne s’est pas ouverte. Vérifie ta connexion, puis réessaie.'); }
+  }
   function file(url) {
     if (!files.has(url)) {
-      files.set(url, fetch(url).then(answer => {
-        if (!answer.ok) throw new Error(`course ${answer.status}`);
-        return answer.text().then(text => text.replace(/^<meta charset="utf-8"><meta http-equiv="Content-Security-Policy"[^>]*>\s*/, ''));
-      }).catch(error => { files.delete(url); throw error; }));
+      files.set(url, read(url)
+        .then(text => text.replace(/^<meta charset="utf-8"><meta http-equiv="Content-Security-Policy"[^>]*>\s*/, ''))
+        .catch(error => { files.delete(url); throw error; }));
     }
     return files.get(url);
   }
@@ -2525,6 +2549,9 @@ mpNormeOperateur(lab) {
     $('.ct-panel')?.remove();
     opened.root.classList.remove('ct-ready','ct-closed');
     $$('.co-pieces button').forEach((button, i) => button.setAttribute('aria-pressed', String(i === number)));
+    view.locked = locked(chapter);
+    $('.co-steps').hidden = view.locked;
+    if (view.locked) { body.innerHTML = window.PrepagoUpgrade.coursePass(); return; }
     body.innerHTML = '<p class="in-muted" role="status">Chargement du cours…</p>';
     try {
       const [html] = await Promise.all([file(pieces[number].file), math()]);
@@ -2539,7 +2566,7 @@ mpNormeOperateur(lab) {
     for (const exercise of exercises) {
       window.PrepagoVoltExercises?.attach(exercise, chapter.curriculumId, typeset);
     }
-    if (!pieces[number].computing) {
+    if (!pieces[number].computing && !(window.PrepagoPlans.coursePassOpen() && window.PrepagoPlans.hasPrepa(window.PrepagoAccount))) {
       for (const level of ['easy', 'advanced']) {
         $(`[data-course-panel="${level}"]`)?.insertAdjacentHTML('beforeend', `
           <aside class="plan-exercises">
@@ -2698,6 +2725,12 @@ mpNormeOperateur(lab) {
     if (reopen && !view) open(reopen.subjectId, reopen.chapterId, { revision: reopen.revision, part: reopen.part, piece: reopen.piece, push: false });
   }));
 
+  /* The pass is read just after the workspace opens, or arrives while the student is here. */
+  window.addEventListener('prepago:course-pass', () => {
+    if (view?.root?.isConnected) { if (view.locked) void load(); }
+    else if (currentPage === 'subjects') render();
+  });
+
   document.addEventListener('click', event => {
     const at = selector => event.target.closest(selector);
     const revision = at('[data-it-revision]');
@@ -2706,6 +2739,8 @@ mpNormeOperateur(lab) {
     if (entry) { open(entry.dataset.subjectId, entry.dataset.courseOpen); return; }
     if (!view?.root?.contains(event.target)) return;
     if (at('[data-course-close]')) { if (history.state?.prepagoCourse) history.back(); else close(); return; }
+    const fiche = at('.co-print');
+    if (fiche && stored(fiche.getAttribute('href'))) { event.preventDefault(); void openFiche(fiche.getAttribute('href')); return; }
     const part = at('[data-course-part]');
     if (part) { showPart(part.dataset.coursePart, true); return; }
     const piece = at('[data-course-piece]');
@@ -2726,5 +2761,5 @@ mpNormeOperateur(lab) {
     $('[data-course-hide]').textContent = formulas.some(hidden) ? 'Tout montrer' : 'Tout cacher';
   });
 
-  window.PrepagoCourse = Object.freeze({ hasTutor: chapter => Boolean(courseOf(chapter)?.tutor && courseOf(chapter)?.computing), has: chapter => Boolean(courseOf(chapter)), extra: chapter => courseOf(chapter)?.extra || '', open, show });
+  window.PrepagoCourse = Object.freeze({ hasTutor: chapter => Boolean(courseOf(chapter)?.tutor && courseOf(chapter)?.computing), has: chapter => Boolean(courseOf(chapter)), extra: chapter => courseOf(chapter)?.extra || '', locked, open, show, connect(next) { client = next; } });
 })();

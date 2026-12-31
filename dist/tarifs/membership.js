@@ -66,6 +66,7 @@
     }
 
     for (const [plan, name] of Object.entries(names)) {
+      if (plan === 'prepa' && window.PrepagoTransfer?.open) continue // on sale: nothing to wait for
       if (plan === active?.plan || (legacyAI && plan === 'prepa_ai')) continue
       const button = document.createElement('button')
       let joined = requests.data.some(row => row.plan === plan)

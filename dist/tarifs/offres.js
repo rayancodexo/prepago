@@ -76,7 +76,7 @@ function trackChange(track) {
   const mp = track === 'MP'
   document.querySelectorAll('.switch button').forEach(button=>button.setAttribute('aria-pressed',button.textContent===track))
   find('#track').textContent = mp?'MPSI et MP':'PSI'
-  find('#courses').innerHTML = (mp?['92 cours de maths et de physique','92 fiches à imprimer','736 exercices avec indices et corrigés']:['Cours de maths et de physique','Fiches à imprimer','Exercices avec indices et corrigés']).map(item=>`<li>${item}</li>`).join('') + '<li>Corrigés du CNC <small>Bientôt</small></li>'
+  find('#courses').innerHTML = (mp?['92 cours de maths et de physique','92 fiches à imprimer','744 exercices avec indices et corrigés']:['Cours de maths et de physique','Fiches à imprimer','Exercices avec indices et corrigés']).map(item=>`<li>${item}</li>`).join('') + '<li>Corrigés du CNC <small>Bientôt</small></li>'
   find('#faqTrack').textContent = mp?'Les 92 cours couvrent les maths et la physique en MPSI et en MP.':'Tu retrouves les cours, fiches et exercices de maths et de physique en PSI.'
   window.setExerciseTrack(track)
 }

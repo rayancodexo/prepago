@@ -278,4 +278,51 @@
 <ol><li>Montre que la partie à gauche de \(A\), entrée \(V_0\) comprise, équivaut à un Thévenin \({\left(\dfrac{V_0}{2}\,;\,R\right)}\).</li><li><span class="co-nowrap">Déduis-en</span> le générateur équivalent vu de \(B\), puis vu de \(S\).</li><li>Que vaut la résistance de sortie ? <span class="co-nowrap">Dépend-elle</span> du nombre d’étages ?</li><li>Calcule \(V_S\) pour le nombre 101 (\({V_2=E}\), \({V_1=0}\), \({V_0=E}\)).</li><li>Vérifie ce résultat avec la loi des nœuds en potentiels, écrite en \(S\), en \(B\) et en \(A\).</li></ol></div>
 <div><details><summary>Indice</summary><p>À chaque nœud, deux branches de résistance \(2R\) sont en parallèle. Passe en Norton, ajoute, reviens en Thévenin.</p></details>
 <details><summary>Correction</summary><ol><li>En \(A\) : une branche \({(V_0\,;\,2R)}\) en parallèle avec \(2R\) vers la masse. Diviseur à vide : \({V_0\,\dfrac{2R}{4R}=\dfrac{V_0}{2}}\). Résistance : \({\dfrac{2R}{2}=R}\).</li><li>La résistance \(R\) entre \(A\) et \(B\) s’ajoute en série : \({\left(\dfrac{V_0}2\,;\,2R\right)}\), en parallèle avec \({(V_1\,;\,2R)}\). En Norton : \({\eta=\dfrac{V_0/2+V_1}{2R}}\) et résistance \(R\). Vu de \(B\) : \({\left(\dfrac{V_0}{4}+\dfrac{V_1}{2}\,;\,R\right)}\). On recommence jusqu’à \(S\) :\[V_S=\frac{V_2}{2}+\frac{V_1}{4}+\frac{V_0}{8}\]</li><li>\({R_s=R=10\ \mathrm{k\Omega}}\). Chaque étage redonne \(R\) : elle ne dépend pas du nombre d’étages.</li><li>\({V_S=5{,}0\left(\dfrac12+\dfrac18\right)=3{,}125\ \mathrm V}\), soit \({\dfrac58E}\). Et 101 en binaire, c’est justement 5.</li><li>On multiplie chaque loi par \(2R\).<br>En \(S\) : \({(V_2-V_S)+2(V_B-V_S)=0}\), donc \(V_B=\dfrac{3V_S-V_2}{2}=2{,}188\ \mathrm V\).<br>En \(B\) : \((V_1-V_B)+2(V_A-V_B)+2(V_S-V_B)=0\), donc \(V_A=\dfrac{5V_B-2V_S-V_1}{2}=2{,}344\ \mathrm V\).<br>En \(A\) : \((V_0-V_A)+(0-V_A)+2(V_B-V_A)\) vaut \({V_0-4V_A+2V_B=0}\). C’est vérifié.</li></ol></details></div></article>
+<article class="co-exo"><div><h3>9. Quelle charge reçoit le plus de puissance ?</h3>
+<p>Un générateur de Thévenin de tension \(E=12\,\mathrm V\) et de résistance interne \(r=6\,\Omega\) alimente une résistance réglable \(R>0\).</p>
+<ol><li>Exprime la puissance \(P(R)\) dissipée dans la charge.</li><li>Détermine son maximum et le rendement du montage à ce point.</li><li>On exige un rendement d’au moins 75 %. Quelle puissance maximale peut-on alors obtenir ?</li></ol></div>
+<div><details><summary>Indice</summary>
+<p data-volt-hint>Le même courant traverse la résistance interne et la charge. Quelle partie du circuit doit figurer dans la puissance utile ?</p>
+<p data-volt-hint>Utilise \(I=E/(R+r)\) et \(P=RI^2\). Pour le rendement, compare \(P\) à la puissance \(EI\) fournie par la source idéale.</p>
+<p data-volt-hint>Le signe de \(P'(R)\) est celui de \(r-R\). Traduis ensuite \(R/(R+r)\geq 3/4\) en une borne sur \(R\) et situe cette borne par rapport au maximum.</p></details>
+<details><summary>Correction</summary>
+<ol><li>La loi des mailles donne \(E=(R+r)I\). Ainsi \(P(R)=E^2R/(R+r)^2\).</li>
+<li>On obtient \(P'(R)=E^2(r-R)/(R+r)^3\). La puissance croît puis décroît, avec un maximum en \(R=r=6\,\Omega\). Le courant vaut alors \(1\,\mathrm A\) et la charge reçoit \(6\,\mathrm W\). Le rendement \(\eta=P/(EI)=R/(R+r)\) vaut 50 %. La résistance interne dissipe les 6 W restants.</li>
+<li>La contrainte impose \(4R\geq 3(R+r)\), soit \(R\geq18\,\Omega\). Sur cet intervalle la puissance décroît. À \(R=18\,\Omega\), le courant vaut \(0{,}50\,\mathrm A\) et \(P_{\max}=18\times 0{,}50^2=4{,}5\,\mathrm W\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>10. Deux alimentations en parallèle</h3>
+<p>Deux générateurs de Thévenin ont leurs bornes négatives à la masse et leurs bornes positives reliées au point A. Le premier a pour paramètres \(E_1=12\,\mathrm V\), \(r_1=1\,\Omega\), le second \(E_2=9\,\mathrm V\), \(r_2=2\,\Omega\). On relie une charge \(R=6\,\Omega\) entre A et la masse.</p>
+<ol><li>Calcule la tension \(U\) au point A et les courants fournis par chaque générateur.</li><li>Quel générateur reçoit de l’énergie à ses bornes ?</li><li>Pour quelle valeur de \(R\) le courant dans le second générateur s’annule-t-il ?</li></ol></div>
+<div><details><summary>Indice</summary>
+<p data-volt-hint>Oriente les deux courants vers A. Un résultat négatif aura un sens physique.</p>
+<p data-volt-hint>Pour chaque branche, écris \(I_k=(E_k-U)/r_k\), puis relie leur somme au courant de charge.</p>
+<p data-volt-hint>Résous \(12-U+(9-U)/2=U/6\) en unités SI. Pour la dernière question, remplace \(U\) par \(E_2\) et laisse \(R\) variable.</p></details>
+<details><summary>Correction</summary>
+<ol><li>Au nœud A, \(I_1+I_2=U/R\). En multipliant l’équation numérique par 6, il vient \(72-6U+27-3U=U\), donc \(U=9{,}9\,\mathrm V\). On trouve \(I_1=2{,}1\,\mathrm A\) et \(I_2=-0{,}45\,\mathrm A\). La charge reçoit bien \(1{,}65\,\mathrm A\).</li>
+<li>Le courant entre par la borne positive du second générateur. Celui-ci absorbe à ses bornes \(-UI_2=4{,}455\,\mathrm W\).</li>
+<li>Si \(I_2=0\), alors \(U=9\,\mathrm V\). Le premier générateur fournit seul \((12-9)/1=3\,\mathrm A\), d’où \(R=9/3=3\,\Omega\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>11. Protéger une entrée de mesure</h3>
+<p>Une source idéale de 15 V alimente en série \(R_1\) puis \(R_2=10\,\mathrm{k}\Omega\) reliée à la masse. Une entrée de mesure de résistance \(R_e=40\,\mathrm{k}\Omega\) est branchée en parallèle sur \(R_2\). Sa tension limite est 3 V.</p>
+<ol><li>Calcule la valeur minimale de \(R_1\) quand l’entrée est branchée.</li><li>Avec cette valeur, quelle tension apparaît au point de mesure si on débranche l’entrée ?</li><li>Choisis \(R_1\) parmi 33, 39 et 47 kΩ pour maximiser la tension mesurée tout en respectant 3 V dans les deux configurations. Les résistances sont supposées exactes.</li></ol></div>
+<div><details><summary>Indice</summary>
+<p data-volt-hint>Regarde quelles résistances partagent les mêmes bornes lorsque l’appareil est branché.</p>
+<p data-volt-hint>Remplace la branche basse par \(R_b=R_2R_e/(R_2+R_e)\) en charge, puis par \(R_2\) à vide.</p>
+<p data-volt-hint>Pour chaque configuration, résous \(15R_b/(R_1+R_b)\leq3\). Quelle configuration impose la plus grande valeur minimale ?</p></details>
+<details><summary>Correction</summary>
+<ol><li>En charge, \(R_b=10\times40/(10+40)=8\,\mathrm{k}\Omega\). Le diviseur donne \(U=15R_b/(R_1+R_b)\) en volts. La contrainte équivaut à \(R_1\geq4R_b\), soit \(32\,\mathrm{k}\Omega\) au minimum.</li>
+<li>À vide, \(U=15\times10/(32+10)\simeq3{,}57\,\mathrm V\). La tension augmente car la branche basse est devenue plus résistante.</li>
+<li>À vide, il faut \(R_1\geq40\,\mathrm{k}\Omega\). Seule la valeur de 47 kΩ convient. On mesure \(120/55\simeq2{,}18\,\mathrm V\) en charge et \(150/57\simeq2{,}63\,\mathrm V\) à vide.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>12. Une échelle de résistances sans fin</h3>
+<p>On part d’une sortie ouverte. À chaque étape, on place une résistance \(R\) en parallèle avec le réseau précédent, puis on ajoute une résistance \(R\) en série avec l’ensemble. On note \(X_n\) la résistance équivalente après \(n\) étapes, avec \(R>0\).</p>
+<ol><li>Calcule \(X_1\) et \(X_2\).</li><li>Pose \(x_n=X_n/R\) et établis une relation de récurrence.</li><li>Montre que la suite converge, puis détermine la résistance limite.</li></ol></div>
+<div><details><summary>Indice</summary>
+<p data-volt-hint>Une sortie ouverte ne laisse passer aucun courant. Dessine les deux premières étapes en commençant par la droite.</p>
+<p data-volt-hint>La partie parallèle a pour résistance \(RX_n/(R+X_n)\). Après ajout de la résistance en série, divise le tout par \(R\).</p>
+<p data-volt-hint>Étudie \(f(x)=1+x/(1+x)\) sur les réels positifs. Compare \(x_2\) à \(x_1\), puis utilise la croissance de \(f\) et la borne \(f(x)>1\).</p></details>
+<details><summary>Correction</summary>
+<ol><li>La première étape met deux résistances en série, donc \(X_1=2R\). À la seconde, \(X_2=R+2R^2/(3R)=5R/3\).</li>
+<li>La règle d’association donne \(X_{n+1}=R+RX_n/(R+X_n)\), soit \(x_{n+1}=1+x_n/(1+x_n)\).</li>
+<li>Pour \(x>0\), \(f'(x)=1/(1+x)^2>0\). Comme \(x_2&lt;x_1\), la croissance de \(f\) transmet cette inégalité à chaque rang. La suite décroît et reste supérieure à 1. Par continuité, sa limite vérifie \(\ell=1+\ell/(1+\ell)\), donc \(\ell^2-\ell-1=0\). Seule la racine positive convient. La résistance limite vaut \(R(1+\sqrt5)/2\simeq1{,}618R\).</li></ol></details></div></article>
 </div>

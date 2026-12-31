@@ -191,3 +191,11 @@ body:has(.it-dialog[open]){overflow:hidden}
   #page .dc-code .dc-expand:not([hidden]){display:block;background:#1b365d;color:#e3efff;border:0;width:calc(100% - 20px);margin:7px auto 0;font-size:13px}
   #page .dc-lines:not(.dc-full) .dc-away{display:none}
 }
+
+/* Keep code LTR while students switch the explanation language. */
+.dc-language{display:flex;background:#eef3fb;gap:4px;padding:4px;border-radius:13px;margin-bottom:16px}
+#page .dc-code .dc-language button{flex:1;min-width:0;padding:7px 6px;color:#465e7c;background:transparent;border-color:transparent;border-radius:10px}
+#page .dc-code .dc-language button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #16396314;color:#1d4bb6;border-color:#abc6f6}
+#page .dc-code .dc-language button[lang=ary],#page .co-body .dc-side p[lang=ary]{font-family:"Segoe UI",Tahoma,Arial,sans-serif!important;letter-spacing:normal!important;font-size:18px;line-height:1.85}
+#page .co-body .dc-side p[lang=ary]{text-align:right;color:#243d5c;font-weight:400}
+#page .dc-side bdi{font:500 15px/1.6 Consolas,monospace!important;unicode-bidi:isolate;color:#184b86;background:#f0f5fc;border-radius:5px;padding:1px 4px;overflow-wrap:anywhere}

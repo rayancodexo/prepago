@@ -1,4 +1,4 @@
-import lessons from './explications.js?v=1'
+import lessons from './explications.js?v=2'
 
 function goTo(element) {
   element.focus({preventScroll:true})
@@ -60,12 +60,12 @@ function visual({title,intro,frames}, code) {
   return section
 }
 
-function reader(course,blocks,first) {
+function reader(course,{blocks,darija,first=0}) {
   const section = document.createElement('section')
-  section.dataset.title = 'Code en français'
+  section.dataset.title = 'Code expliqué'
   section.className = 'dc-code'
   section.innerHTML = `
-    <h2 tabindex="-1">Code en français</h2>
+    <h2 tabindex="-1">Code expliqué</h2>
     <div class="dc-tabs"></div>
     <div class="dc-pair">
       <div class="dc-source">
@@ -74,6 +74,10 @@ function reader(course,blocks,first) {
         <button type="button" class="dc-expand" aria-expanded="false">Afficher tout le code</button>
       </div>
       <div class="dc-side">
+        <div class="dc-language" role="group" aria-label="Langue de l’explication">
+          <button type="button" lang="fr">Français</button>
+          <button type="button" lang="ary" dir="rtl">الدارجة</button>
+        </div>
         <div aria-live="polite" aria-atomic="true">
           <div class="dc-header"></div>
           <div class="dc-current" dir="ltr"></div>
@@ -119,6 +123,39 @@ function reader(course,blocks,first) {
   order.unshift(...order.splice(first,1))
   if (blocks.length>1) order.forEach(i=>get('.dc-tabs').append(examples[i].tab))
   let active=0, current=0, buttons
+  const user=window.PrepagoAccount?.userId
+  const key=user && 'prepago.codeLanguage.'+user
+  let language='fr'
+  if (key) {
+    try { if (localStorage.getItem(key)==='ary') language='ary' } catch {}
+  }
+  const languages=section.querySelectorAll('.dc-language button')
+  for (const button of languages) {
+    button.onclick=()=>{
+      language=button.lang
+      if (key) try { localStorage.setItem(key,language) } catch {}
+      translate()
+    }
+  }
+  function translate() {
+    const paragraph=get('.dc-side p')
+    const moroccan=language==='ary'
+    languages.forEach(b=>b.setAttribute('aria-pressed',String(b.lang===language)))
+    paragraph.lang=language
+    paragraph.dir=moroccan?'rtl':'ltr'
+    if (!moroccan) {
+      paragraph.textContent=blocks[active][current]
+      return
+    }
+    // Keep operators, parentheses and variable names in source order inside RTL prose.
+    paragraph.replaceChildren(...darija[active][current].split('`').map((part,i)=>{
+      if (i%2===0) return part
+      const token=document.createElement('bdi')
+      token.dir='ltr'
+      token.textContent=part
+      return token
+    }))
+  }
   function select(i) {
     active=i
     const {heading,lines,lang}=examples[i]
@@ -154,7 +191,7 @@ function reader(course,blocks,first) {
     const row=examples[active].lines[j]
     get('.dc-side .dc-header').textContent='Ligne '+row.n+' sur '+examples[active].lines.at(-1).n
     get('.dc-current').textContent=buttons[j].lastElementChild.textContent.trim()
-    get('.dc-side p').textContent=blocks[active][j]
+    translate()
     prev.disabled=j===0 && active===first
     next.textContent=j<buttons.length-1?'Ligne suivante →':active!==order.at(-1)?'Autre exemple →':'Revoir le code ↺'
   }
@@ -187,7 +224,7 @@ function reader(course,blocks,first) {
 
 export function mount(course,slug) {
   const lesson=lessons[slug]
-  const code=reader(course,lesson.blocks,lesson.first??0)
+  const code=reader(course,lesson)
   const story=visual(lesson,code)
   const trace=course.querySelector('.it-trace')
   const lead=course.querySelector('[data-course-lead]')

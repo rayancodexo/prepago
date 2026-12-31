@@ -2535,7 +2535,7 @@ mpNormeOperateur(lab) {
     body.innerHTML = '<p class="in-muted" role="status">Chargement du cours…</p>';
     try {
       const [html, , visual] = await Promise.all([file(pieces[number].file), math(),
-        pieces[number].computing && import('/cours/informatique/declic.js?v=1').catch(error => console.error(error))]);
+        pieces[number].computing && import('/cours/informatique/declic.js?v=2').catch(error => console.error(error))]);
       if (!current()) return;
       body.innerHTML = html;
       if (visual) {

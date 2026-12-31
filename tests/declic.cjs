@@ -24,6 +24,7 @@ const fs=require('node:fs');
   await page.goto('http://localhost/#dashboard');
   await page.waitForFunction(()=>window.PrepagoCourse && state.subjects?.length)
   const data={...require('../tools/declic-a.cjs'),...require('../tools/declic-b.cjs'),...require('../tools/declic-c.cjs')}
+  const darija={...require('../tools/darija-a.cjs'),...require('../tools/darija-b.cjs'),...require('../tools/darija-c.cjs')}
   const seen=new Set()
   for(const track of ['PSI','TSI']){
     if(track==='TSI'){
@@ -38,6 +39,7 @@ const fs=require('node:fs');
       seen.add(slug)
       await page.evaluate(l=>PrepagoCourse.open(l.subject,l.chapter,{piece:l.piece}),lesson)
       await page.waitForSelector('.dc-story')
+      assert.equal(await page.locator('.dc-language [aria-pressed=true]').getAttribute('lang'),'fr')
       for(const width of [1280,360]){
         await page.setViewportSize({width,height:840})
         if(process.env.PREVIEW && ['1','20'].includes(slug)){
@@ -45,7 +47,7 @@ const fs=require('node:fs');
           await page.screenshot({path:'../tmp/course-'+slug+'-'+width+'.png'})
           await page.locator('.dc-code').screenshot({path:'../tmp/code-'+slug+'-'+width+'.png'})
         }
-        await page.evaluate(({frames,blocks,title,first=0})=>{
+        await page.evaluate(({frames,blocks,title,first=0,translations})=>{
           const q=s=>document.querySelector(s)
           const fit=()=>{
             if(document.documentElement.scrollWidth>innerWidth+1)throw Error('overflow '+title+innerWidth+' '+document.documentElement.scrollWidth+JSON.stringify([...document.querySelectorAll('#page *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,15).map(e=>[e.className,e.tagName,e.getBoundingClientRect().right])))
@@ -66,9 +68,29 @@ const fs=require('node:fs');
               buttons[j].click()
               if(q('.dc-side p').textContent!==explanation)throw Error('line '+j)
               fit()
+              const before=q('.dc-current').textContent
+              q('.dc-language [lang=ary]').click()
+              const p=q('.dc-side p')
+              if(p.dir!=='rtl'||p.lang!=='ary'||p.textContent!==translations[index][j].replaceAll('`',''))throw Error('Darija '+title+' '+j)
+              if(q('.dc-current').textContent!==before || buttons[j].getAttribute('aria-pressed')!=='true')throw Error('Line changed')
+              if(p.scrollWidth>p.clientWidth+1)throw Error('Darija overflow '+title+' '+j)
+              fit()
+              q('.dc-language [lang=fr]').click()
+              if(p.dir!=='ltr'||p.textContent!==explanation)throw Error('French reset '+title)
             })
           })
-        },data[slug])
+        },{...data[slug],translations:darija[slug]})
+        if(slug==='1'||slug==='suite-19'){
+          await page.click('.dc-language [lang=ary]')
+          await page.click('.dc-side .dc-next')
+          await page.waitForSelector('.dc-side p[lang=ary]')
+          if(process.env.PREVIEW)await page.locator('.dc-side').screenshot({path:'../tmp/darija-'+slug+'-'+width+'.png'})
+          if(slug==='1' && width===1280){
+            await page.reload()
+            await page.waitForSelector('.dc-side p[lang=ary]')
+          }
+          await page.click('.dc-language [lang=fr]')
+        }
       }
       await page.click('[data-course-close]')
       await page.waitForSelector('.dc-story',{state:'detached'})

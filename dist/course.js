@@ -2480,6 +2480,41 @@ mpNormeOperateur(lab) {
     body.append(panel);
   }
 
+  function resizeTools(root, user) {
+    const panel = root.querySelector('.ct-panel');
+    const grip = document.createElement('div');
+    grip.className = 'ct-grip';
+    grip.tabIndex = 0;
+    grip.setAttribute('role','separator');
+    grip.setAttribute('aria-label','Largeur des outils');
+    grip.setAttribute('aria-orientation','vertical');
+    grip.setAttribute('aria-valuemin','300');
+    grip.setAttribute('aria-valuemax','470');
+    panel.prepend(grip);
+    const key = 'prepago:tools-width:' + user;
+    let width = 336;
+    function set(value) {
+      width = Math.max(300, Math.min(470, Math.round(value)));
+      root.style.setProperty('--tools-width', width + 'px');
+      grip.setAttribute('aria-valuenow', width);
+    }
+    function saveWidth() { try { localStorage.setItem(key, width); } catch {} }
+    try { set(Number(localStorage.getItem(key)) || width); } catch { set(width); }
+    grip.onpointerdown = e => {
+      if (e.button !== 0) return;
+      grip.setPointerCapture(e.pointerId);
+      const start = e.clientX, initial = panel.offsetWidth;
+      grip.onpointermove = event => set(initial + start - event.clientX);
+    };
+    grip.onlostpointercapture = () => { grip.onpointermove = null; saveWidth(); };
+    grip.onkeydown = event => {
+      if (!['ArrowRight','ArrowLeft'].includes(event.key)) return;
+      event.preventDefault();
+      set(width + (event.key === 'ArrowLeft' ? 16 : -16));
+      saveWidth();
+    };
+  }
+
   async function load() {
     const opened = view, body = $('.co-body'), { chapter } = find(view.subjectId, view.chapterId), pieces = piecesOf(chapter), number = view.piece;
     const current = () => view === opened && opened.piece === number;
@@ -2487,6 +2522,8 @@ mpNormeOperateur(lab) {
     $('header [data-course-lead]')?.remove();
     $('.co-print')?.remove();
     $('.co-toc')?.remove();
+    $('.ct-panel')?.remove();
+    opened.root.classList.remove('ct-ready','ct-closed');
     $$('.co-pieces button').forEach((button, i) => button.setAttribute('aria-pressed', String(i === number)));
     body.innerHTML = '<p class="in-muted" role="status">Chargement du cours…</p>';
     try {
@@ -2534,6 +2571,12 @@ mpNormeOperateur(lab) {
         ${next ? `<button type="button" class="co-link" data-course-part="${next.key}">Étape suivante : ${PARTS[step.key].next}${icon('right', 18)}</button>` : `<button type="button" class="in-primary" data-chapter-finish ${ids}></button>`}
         <button type="button" class="co-link is-quiet" data-course-report>Signaler une erreur</button></footer>`);
     });
+    const user = window.PrepagoAccount?.userId;
+    if (user && !pieces[number].computing && window.PrepagoCourseTools) {
+      const root = opened.root;
+      window.PrepagoCourseTools({root, slug, chapter:chapter.curriculumId, typeset, user});
+      resizeTools(root, user);
+    }
     opened.ready = true;
     showPart(opened.part);
     $$('[data-lab]').forEach(lab => LABS[lab.dataset.lab]?.(lab));
@@ -2550,7 +2593,9 @@ mpNormeOperateur(lab) {
     const line = $('.co-top').offsetHeight + 120, plan = $$('section[data-title]');
     const atEnd = window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
     const now = atEnd ? plan.length - 1 : Math.max(0, plan.findLastIndex ? plan.findLastIndex(section => section.getBoundingClientRect().top <= line) : 0);
+    if (view.root.querySelector('.co-toc [aria-current]')?.dataset.courseJump === String(now)) return;
     $$('.co-toc button').forEach((item, i) => { if (i === now) item.setAttribute('aria-current', 'true'); else item.removeAttribute('aria-current'); });
+    view.root.oncoursemark?.();
   }
   window.addEventListener('scroll', () => { if (view?.root?.isConnected) mark(); }, { passive: true });
 

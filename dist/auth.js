@@ -433,7 +433,7 @@ async function loadUserData(session) {
   if (roleResult.error) throw roleResult.error;
   if (generation !== sessionGeneration || currentUser?.id !== userId) return;
   window.PrepagoPromos?.connect(supabase, userId, roleResult.data?.role === 'admin');
-  window.PrepagoAccount = { profile, email: currentUser.email, isAdmin:roleResult.data?.role === 'admin', statusLabel, friendlyError,
+  window.PrepagoAccount = { userId: currentUser.id, profile, email: currentUser.email, isAdmin:roleResult.data?.role === 'admin', statusLabel, friendlyError,
     async changePassword(values) {
       if (values.password.length < 8) throw {code:'weak_password'};
       if (values.password !== values.confirmation) throw {code:'password_mismatch'};

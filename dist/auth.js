@@ -448,7 +448,7 @@ async function loadUserData(session) {
   window.PrepagoPromos?.connect(supabase, userId, roleResult.data?.role === 'admin');
   window.PrepagoCourse?.connect(supabase);
   void loadCoursePass(userId, profile);
-  window.PrepagoAccount = { profile, email: currentUser.email, isAdmin:roleResult.data?.role === 'admin', statusLabel, friendlyError,
+  window.PrepagoAccount = { userId: currentUser.id, profile, email: currentUser.email, isAdmin:roleResult.data?.role === 'admin', statusLabel, friendlyError,
     async changePassword(values) {
       if (values.password.length < 8) throw {code:'weak_password'};
       if (values.password !== values.confirmation) throw {code:'password_mismatch'};

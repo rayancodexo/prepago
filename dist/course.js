@@ -188,6 +188,7 @@
     COURSES[key] = {file: '/cours/informatique/' + id + '.html?v=2', extra: 'quiz, fiche et 3 exercices corrigés', computing: true, ...COURSES[key]};
   }
   const PARTS = {
+    methods: { tab: 'Méthodes et astuces' },
     course: { tab: 'Cours', todo: 'J’ai fini le cours', done: 'Cours terminé', next: 'le résumé' },
     summary: { tab: 'Résumé', todo: 'Je connais la fiche', done: 'Résumé terminé', next: 'les exos faciles' },
     easy: { tab: '<em>Exos </em>faciles', todo: 'J’ai fait les exos faciles', done: 'Exos faciles terminés', next: 'les exos avancés' },
@@ -2462,6 +2463,82 @@ mpNormeOperateur(lab) {
     void load();
   }
 
+  function addMathsMethods(body, slug) {
+    const source = body.querySelector('section[data-title="La méthode"]');
+    if (!source) return;
+    const summary = $('.co-step[data-course-part="summary"]');
+    if (!$('.co-step[data-course-part="methods"]')) {
+      summary.insertAdjacentHTML('afterend', `<button type="button" class="co-step" data-course-part="methods">${PARTS.methods.tab}</button>`);
+    }
+    const panel = document.createElement('div');
+    panel.dataset.coursePanel = 'methods';
+    panel.hidden = true;
+    const method = source.cloneNode(true);
+    method.removeAttribute('data-title');
+    panel.append(method);
+
+    const advice = window.PrepagoMathsTips?.[slug];
+    if (advice) {
+      const tip = document.createElement('div');
+      tip.className = 'co-tip';
+      tip.innerHTML = '<h2>Astuce</h2><p></p><h3>Exemple</h3><div></div>';
+      tip.querySelector('p').textContent = advice[0];
+      tip.lastElementChild.textContent = advice[1];
+      panel.append(tip);
+    }
+    const traps = [...body.querySelectorAll('[data-course-panel="course"] aside b.is-trap')]
+      .filter(label => !source.contains(label));
+    if (traps.length) {
+      const details = document.createElement('details');
+      details.innerHTML = '<summary>Pièges à éviter</summary><ul></ul>';
+      for (const label of traps) {
+        const item = document.createElement('li');
+        const copy = label.parentElement.cloneNode(true);
+        copy.querySelector('b.is-trap').remove();
+        item.append(...copy.childNodes);
+        details.lastElementChild.append(item);
+      }
+      panel.append(details);
+    }
+    panel.insertAdjacentHTML('beforeend', '<footer class="co-end"><button type="button" class="in-primary" data-course-part="easy">Passer aux exercices</button></footer>');
+    body.append(panel);
+  }
+
+  function resizeTools(root, user) {
+    const panel = root.querySelector('.ct-panel');
+    const grip = document.createElement('div');
+    grip.className = 'ct-grip';
+    grip.tabIndex = 0;
+    grip.setAttribute('role','separator');
+    grip.setAttribute('aria-label','Largeur des outils');
+    grip.setAttribute('aria-orientation','vertical');
+    grip.setAttribute('aria-valuemin','300');
+    grip.setAttribute('aria-valuemax','470');
+    panel.prepend(grip);
+    const key = 'prepago:tools-width:' + user;
+    let width = 336;
+    function set(value) {
+      width = Math.max(300, Math.min(470, Math.round(value)));
+      root.style.setProperty('--tools-width', width + 'px');
+      grip.setAttribute('aria-valuenow', width);
+    }
+    function saveWidth() { try { localStorage.setItem(key, width); } catch {} }
+    try { set(Number(localStorage.getItem(key)) || width); } catch { set(width); }
+    grip.onpointerdown = e => {
+      if (e.button !== 0) return;
+      grip.setPointerCapture(e.pointerId);
+      const start = e.clientX, initial = panel.offsetWidth;
+      grip.onpointermove = event => set(initial + start - event.clientX);
+    };
+    grip.onlostpointercapture = () => { grip.onpointermove = null; saveWidth(); };
+    grip.onkeydown = event => {
+      if (!['ArrowRight','ArrowLeft'].includes(event.key)) return;
+      event.preventDefault();
+      set(width + (event.key === 'ArrowLeft' ? 16 : -16));
+      saveWidth();
+    };
+  }
+
   async function load() {
     const opened = view, body = $('.co-body'), { chapter } = find(view.subjectId, view.chapterId), pieces = piecesOf(chapter), number = view.piece;
     const current = () => view === opened && opened.piece === number;
@@ -2469,6 +2546,8 @@ mpNormeOperateur(lab) {
     $('header [data-course-lead]')?.remove();
     $('.co-print')?.remove();
     $('.co-toc')?.remove();
+    $('.ct-panel')?.remove();
+    opened.root.classList.remove('ct-ready','ct-closed');
     $$('.co-pieces button').forEach((button, i) => button.setAttribute('aria-pressed', String(i === number)));
     view.locked = locked(chapter);
     $('.co-steps').hidden = view.locked;
@@ -2501,6 +2580,7 @@ mpNormeOperateur(lab) {
     $('.co-main>header').append($('[data-course-lead]'));
     /* The one-page PDF of the chapter, made by tools/fiches.py. */
     const slug = /([\w-]+)\.html/.exec(pieces[number].file)[1];
+    if (pieces[number].file.startsWith('/cours/maths/')) addMathsMethods(body, slug);
     if (!pieces[number].computing) $('.co-main>header').insertAdjacentHTML('beforeend', `<a class="in-button co-print" href="/cours/fiches/Prepago-fiche-${slug}.pdf" target="_blank" rel="noopener">${icon('file', 18)}Imprimer la fiche</a>`);
     const ids = `data-subject-id="${esc(view.subjectId)}" data-chapter-id="${esc(view.chapterId)}"`;
     const following = pieces[number + 1];
@@ -2518,6 +2598,12 @@ mpNormeOperateur(lab) {
         ${next ? `<button type="button" class="co-link" data-course-part="${next.key}">Étape suivante : ${PARTS[step.key].next}${icon('right', 18)}</button>` : `<button type="button" class="in-primary" data-chapter-finish ${ids}></button>`}
         <button type="button" class="co-link is-quiet" data-course-report>Signaler une erreur</button></footer>`);
     });
+    const user = window.PrepagoAccount?.userId;
+    if (user && !pieces[number].computing && window.PrepagoCourseTools) {
+      const root = opened.root;
+      window.PrepagoCourseTools({root, slug, chapter:chapter.curriculumId, typeset, user});
+      resizeTools(root, user);
+    }
     opened.ready = true;
     showPart(opened.part);
     $$('[data-lab]').forEach(lab => LABS[lab.dataset.lab]?.(lab));
@@ -2534,7 +2620,9 @@ mpNormeOperateur(lab) {
     const line = $('.co-top').offsetHeight + 120, plan = $$('section[data-title]');
     const atEnd = window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
     const now = atEnd ? plan.length - 1 : Math.max(0, plan.findLastIndex ? plan.findLastIndex(section => section.getBoundingClientRect().top <= line) : 0);
+    if (view.root.querySelector('.co-toc [aria-current]')?.dataset.courseJump === String(now)) return;
     $$('.co-toc button').forEach((item, i) => { if (i === now) item.setAttribute('aria-current', 'true'); else item.removeAttribute('aria-current'); });
+    view.root.oncoursemark?.();
   }
   window.addEventListener('scroll', () => { if (view?.root?.isConnected) mark(); }, { passive: true });
 
@@ -2548,6 +2636,7 @@ mpNormeOperateur(lab) {
   }
 
   function showPart(part, move = false) {
+    if (view.ready && part === 'methods' && !$('[data-course-panel="methods"]')) part = 'course';
     view.part = part;
     if (!view.ready) { refresh(); return; }
     $$('[data-course-panel]').forEach(panel => { panel.hidden = panel.dataset.coursePanel !== part; });
@@ -2563,6 +2652,7 @@ mpNormeOperateur(lab) {
   function refresh() {
     const { chapter } = find(view.subjectId, view.chapterId);
     if (!chapter || (!view.revision && courseOf(chapter)?.tutor)) return;
+    $('.co-step[data-course-part="methods"]')?.setAttribute('aria-pressed', String(view.part === 'methods'));
     LEARNING_STEPS.forEach(step => {
       const done = Boolean(chapter.steps?.[step.key]), tab = $(`.co-step[data-course-part="${step.key}"]`), finish = $(`.co-end [data-learning-step="${step.key}"]`);
       tab.className = `co-step${done ? ' is-done' : ''}`;

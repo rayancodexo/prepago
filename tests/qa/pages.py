@@ -179,6 +179,8 @@ with Site() as site:
     page, problems = site.workspace('wide')
     goto_page(page, 'focus')
     page.wait_for_timeout(600)
+    check('portal opens across the viewport', page.evaluate("document.querySelector('#pgStudio').getBoundingClientRect().left === 0"))
+    page.keyboard.press('Escape')
     room = page.evaluate("(() => { const r = document.querySelector('#page #pgStudio').getBoundingClientRect(), s = document.querySelector('#sidebar').getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom), Math.round(s.right), innerWidth, innerHeight]; })()")
     check('the room fills the page beside the menu', room[0] == room[4] and room[1] == 0 and room[2] == room[5] and room[3] == room[6], room)
     check('nothing else on the page', page.evaluate("document.querySelector('#page').children.length === 1 && !document.querySelector('.fc-history, .fc-setup')") and page.evaluate("[...document.querySelectorAll('#pgStudio button')].every(b => !/statistiques/i.test(b.textContent))"))

@@ -34,6 +34,11 @@
    Until they are in, anything that is not the landing page stays out of sight. */
 html.app-styles-pending body:not(.landing-view) > :not(#prepagoLanding) { visibility: hidden; }
 html.app-booting body:not(.landing-view) .auth-form-panel { visibility: hidden; }
+/* The global style timeout may expire before the room stylesheet arrives.
+   Only that stylesheet can reveal the room and dismiss its fallback. */
+:where(#pgStudio) { display: none; }
+.focus-room > .fsWait { position: fixed; inset: 0; z-index: 2000; display: grid; place-content: center; justify-items: center; gap: 16px; color: white; background: #0f1a2c; }
+.fsWait button { padding: 12px 18px; color: white; background: #2451c6; border: none; border-radius: 24px; }
 /* The workspace reserves the scrollbar's width on wide screens; do the same before it loads so nothing shifts. */
 @media (min-width: 768px) { html { scrollbar-gutter: stable; } }
 </style>
@@ -43,7 +48,7 @@ html.app-booting body:not(.landing-view) .auth-form-panel { visibility: hidden; 
 <link rel="stylesheet" href="/visitor.css?v=1">
 <link rel="stylesheet" href="/atlas-motion.css?v=1">
 <link rel="stylesheet" data-href="/study.css?v=2" media="print" data-app-style>
-<link rel="stylesheet" data-href="/focus-studio.css?v=2" media="print" data-app-style>
+<link rel="stylesheet" data-href="/focus-studio.css?v=4" media="print" data-app-style>
 <link rel="stylesheet" data-href="/inside.css?v=3" media="print" data-app-style>
 <link rel="stylesheet" data-href="/cours/informatique/style.css?v=6" media="print" data-app-style>
 <link rel="stylesheet" data-href="/course.css?v=8" media="print" data-app-style>
@@ -267,7 +272,7 @@ html.app-booting body:not(.landing-view) .auth-form-panel { visibility: hidden; 
     </section>
   </div>
   <div class="toast" id="toast" role="status"></div>
-  <script src="/boot/workspace.js?v=21"></script>
+  <script src="/boot/workspace.js?v=23"></script>
 </body>
 </html>
 

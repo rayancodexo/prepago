@@ -9,8 +9,16 @@
   /* The written exams usually start in mid-May. Used until the student sets their own date. */
   const CNC_ESTIMATE = { month: 5, day: 14 };
 
-  let mirroredAt = Date.now();
-  window.addEventListener('prepago:study-changed', () => { mirroredAt = Date.now(); });
+  // Retry and errors change only the card. Preserve any open planning form.
+  function refreshHero() {
+    const card = document.querySelector('.home-hero');
+    if (currentPage === 'overview' && card) card.outerHTML = hero();
+  }
+  window.addEventListener('prepago:focus-startup', refreshHero);
+  window.addEventListener('prepago:study-changed', () => {
+    // connections.js already refreshes the dashboard when there is no modal.
+    if (!document.querySelector('#modalBackdrop')?.hidden) refreshHero();
+  });
 
   const plural = (n, word) => `${n} ${word}${n > 1 ? 's' : ''}`;
   const clock = seconds => {
@@ -82,8 +90,8 @@
   }
 
   function liveSecondsLeft() {
-    const left = Number(focusRun?.left) || 0;
-    return focusRun?.running ? left - (Date.now() - mirroredAt) / 1000 : left;
+    // Use the same timestamp projection as the room, without subtracting elapsed time twice.
+    return window.PrepagoFocus.remaining();
   }
 
   /* ---- Icons (Lucide, outline) -------------------------------------------------------- */
@@ -126,13 +134,26 @@
   }
 
   function hero() {
+    const status = window.PrepagoFocus?.sessionState() || 'error';
+    if (status === 'loading' || status === 'error') {
+      const pending = status === 'loading';
+      return `<section class="home-hero" data-focus-state="${status}" aria-labelledby="homeHeroTitle">
+        <div class="home-hero-copy" role="status">
+          <p class="home-hero-label">Concentration</p>
+          <h2 id="homeHeroTitle">${pending ? 'Chargement de ta session…' : 'Session indisponible'}</h2>
+          <p class="home-hero-line">${pending ? 'Synchronisation en cours' : 'Vérifie ta connexion puis réessaie.'}</p>
+        </div>
+        <div class="home-ring" aria-hidden="true"><svg viewBox="0 0 120 120"><circle class="home-ring-track" cx="60" cy="60" r="58"/></svg><strong>…</strong></div>
+        <button type="button" class="home-hero-button" data-home-start="retry" ${pending ? 'disabled' : ''}>${pending ? 'Chargement…' : 'Réessayer'}</button>
+      </section>`;
+    }
     const model = heroModel();
     const left = model.live ? Math.max(0, liveSecondsLeft()) : model.duration;
     const fraction = model.duration ? Math.min(1, left / model.duration) : 1;
     const attrs = [`data-home-start="${model.start}"`];
     if (model.subject) attrs.push(`data-subject="${esc(model.subject)}"`, `data-chapter="${esc(model.chapter)}"`, `data-goal="${esc(model.goal)}"`);
     if (model.task) attrs.push(`data-task-id="${esc(model.task)}"`);
-    return `<section class="home-hero" aria-labelledby="homeHeroTitle">
+    return `<section class="home-hero" data-focus-state="${status}" aria-labelledby="homeHeroTitle">
       <div class="home-hero-copy">
         <p class="home-hero-label">${esc(model.label)}</p>
         <h2 id="homeHeroTitle">${esc(model.title)}</h2>
@@ -491,6 +512,11 @@
     const button = event.target.closest('[data-home-start]');
     if (!button) return;
     const kind = button.dataset.homeStart;
+    if (kind === 'retry') {
+      if (window.PrepagoFocus) window.PrepagoFocus.retry();
+      else location.reload();
+      return;
+    }
     if (kind === 'resume' || kind === 'free') { navigate('focus'); return; }
     if (kind === 'chapter') {
       const subject = state.subjects.find(item => item.id === button.dataset.subject);
@@ -516,6 +542,7 @@
     const duration = Number(ring.dataset.homeLive) || 1;
     const left = Math.max(0, liveSecondsLeft());
     ring.querySelector('strong').textContent = clock(left);
+    ring.setAttribute('aria-label', `Temps restant : ${clock(left)}`);
     ring.querySelector('.home-ring-value').setAttribute('stroke-dashoffset', (RING * (1 - Math.min(1, left / duration))).toFixed(2));
   }, 1000);
 

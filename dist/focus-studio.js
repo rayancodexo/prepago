@@ -61,14 +61,29 @@ const icon=(k,size=21)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 2
 const button=(id,k,title,label='')=>`<button type="button" data-action="${id}" title="${title}" aria-label="${title}">${icon(k)}${label}</button>`;
 const clockText=s=>[Math.floor(s/60),s%60].map(x=>String(x).padStart(2,'0')).join(':');
 
+let portal=true,dim=20,size=100;
 let view=0,track='piano',volumes=[35,0,0],muted=true;
-try{const pref=JSON.parse(localStorage.getItem('pgRoomSettings'));if(pref){if(VIEWS[pref.view])view=pref.view;if(['piano','guitar'].includes(pref.track))track=pref.track;if(Array.isArray(pref.volumes)&&pref.volumes.length===3)volumes=pref.volumes.map(n=>Math.min(100,Math.max(0,Number(n)||0)))}}catch{}
-function remember(){try{localStorage.setItem('pgRoomSettings',JSON.stringify({view,track,volumes}))}catch{}}
+try{const pref=JSON.parse(localStorage.getItem('pgRoomSettings'));if(pref){portal=pref.portal!==false;if(Number.isFinite(pref.dim))dim=Math.max(0,Math.min(80,pref.dim));if(Number.isFinite(pref.size))size=Math.max(70,Math.min(110,pref.size));if(VIEWS[pref.view])view=pref.view;if(['piano','guitar'].includes(pref.track))track=pref.track;if(Array.isArray(pref.volumes)&&pref.volumes.length===3)volumes=pref.volumes.map(n=>Math.min(100,Math.max(0,Number(n)||0)))}}catch{}
+function remember(){try{localStorage.setItem('pgRoomSettings',JSON.stringify({view,track,volumes,portal,dim,size}))}catch{}}
 
 let el=null,handlers=null,model=null,zen=false,wide=false,wasRunning=false,custom=0;
 const find=q=>el?.querySelector(q),act=k=>find(`[data-action="${k}"]`);
 
-function setImage(){remember();find('.fsBackdrop').style.backgroundImage=`url("/media/focus/${VIEWS[view][0]}.webp")`;act('scenes').querySelector('span').textContent=VIEWS[view][1];el.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.view===view))}
+// Warm only the selected landscape, without delaying the session or the landing page.
+const landscape=()=>`/media/focus/${VIEWS[view][0]}.webp`;
+const preview=new Image();
+preview.fetchPriority='low';preview.src=landscape();
+function setImage(){remember();find('.fsBackdrop').style.backgroundImage=`url("${landscape()}")`;act('scenes').querySelector('span').textContent=VIEWS[view][1];act('scenes').setAttribute('aria-label','Personnaliser la salle · '+VIEWS[view][1]);el.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.view===view))}
+function appearance(){
+ el.style.setProperty('--room-shade',dim/100);
+ el.style.setProperty('--room-scale',size/100);
+ for(const [name,value] of Object.entries({dim,size})){
+  const input=find('[data-room="'+name+'"]');
+  input.value=value;input.nextElementSibling.textContent=value+' %';
+ }
+ find('[data-room="portal"]').checked=portal;
+ remember();
+}
 function setVolume(i,v){volumes[i]=v;const input=find(`[data-layer="${i}"]`);if(input){input.value=v;input.nextElementSibling.textContent=v+' %'}}
 function applySound(){remember();if(!el)return;const txt=muted?'Activer le son':'Couper le son';act('audio').innerHTML=icon(muted?'mute':'sound');act('audio').title=txt;act('audio').setAttribute('aria-label',txt);act('listen').textContent=txt;el.querySelectorAll('[data-track]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.track===track));if(muted)sound.stop();else sound.set(track,...volumes.map(n=>n/100))}
 function hidePanels(){el?.querySelectorAll('.fsPanel').forEach(n=>n.hidden=true)}
@@ -86,7 +101,7 @@ async function fullscreen(){
 function paintSubjects(){
  const list=handlers?.subjects?.()||[],subject=list.find(s=>s.id===model.subjectId);
  const chip=(id,name)=>`<button type="button" data-subject="${esc(id)}" aria-pressed="${id===(model.subjectId||'')}">${esc(name)}</button>`;
- const row=c=>`<button type="button" data-chapter="${esc(c.id)}" aria-pressed="${c.id===(model.chapterId||'')}"><span>${esc(c.name)}</span>${c.id===(model.chapterId||'')?icon('check',18):c.started?'<small>En cours</small>':c.done?'<small>Maîtrisé</small>':''}</button>`;
+ const row=c=>`<button type="button" data-chapter="${esc(c.id)}" aria-pressed="${c.id===(model.chapterId||'')}"><span>${esc(c.name)}</span>${c.id===(model.chapterId||'')?icon('check',18):c.started?'<small>En cours</small>':c.done?'<small>Terminé</small>':''}</button>`;
  const order=c=>c.started?0:c.done?2:1;
  find('.fsSubjectList').innerHTML=chip('','Étude libre')+list.map(s=>chip(s.id,s.name)).join('');
  const chapters=find('.fsChapterList');chapters.hidden=!subject;
@@ -95,7 +110,7 @@ function paintSubjects(){
 
 function keys(e){
  if(e.key!=='Escape'||!el||document.querySelector('dialog[open],#modalBackdrop:not([hidden])'))return;
- if(find('.fsPanel:not([hidden])'))hidePanels();
+ if(find('.fsPanel:not([hidden])')){const prefs=!find('.fsViews').hidden;hidePanels();if(prefs)act('scenes').focus()}
  else if(custom){custom=0;paintTimes()}
  else if(zen)zenMode(false);
  else if(wide)void fullscreen();
@@ -105,25 +120,32 @@ function keys(e){
 
 function build(){
  el=document.createElement('section');el.id='pgStudio';el.setAttribute('aria-label','Salle de concentration');
- el.innerHTML=`<div class="fsBackdrop"></div><div class="fsTop"><div>${button('zen','zen','Masquer les commandes')}${button('full','full','Plein écran')}</div></div>`+
+ el.innerHTML=`<div class="fsBackdrop"></div><div class="fsStartup" hidden><p role="status"></p><button type="button" data-action="retry">Réessayer</button></div><div class="fsTop">${button("home","close","Retour à l’accueil")}<div>${button('zen','zen','Masquer les commandes')}${button('full','full','Plein écran')}</div></div>`+
  `<div class="fsCenter"><h1 class="fsMode"></h1><button type="button" class="fsTitle" data-action="subject" aria-haspopup="dialog"><span></span>${icon('down',20)}</button><p class="fsDetail"></p><div class="fsClock" role="timer" aria-label="Temps restant"></div><div class="fsTimes" role="group" aria-label="Durée de la session"></div><div class="fsPlay">${button('primary','play','Démarrer')}${button('secondary','stop','Terminer')}</div></div>`+
- `<div class="fsDock">${button('scenes','scene','Choisir un paysage','<span></span>')}<div>${button('audio','mute','Activer le son')}${button('mix','mix','Ambiance sonore','<span>Ambiance</span>')}</div></div>`+
+ `<div class="fsDock">${button('scenes','scene','Personnaliser la salle','<span></span>')}<div>${button('audio','mute','Activer le son')}${button('mix','mix','Ambiance sonore','<span>Ambiance</span>')}</div></div>`+
  `<div class="fsPanel fsSubjects" role="dialog" aria-label="Choisir une matière" hidden><div class="fsHeader">Tu travailles sur quoi ?${button('dismiss','close','Fermer')}</div><div class="fsSubjectList"></div><div class="fsChapterList" hidden></div></div>`+
- `<div class="fsPanel fsViews" role="dialog" aria-label="Choisir un paysage" hidden><div class="fsHeader">Paysage${button('dismiss','close','Fermer')}</div><div class="fsChoices">${VIEWS.map(([file,name],i)=>`<button type="button" data-view="${i}"><img src="/media/focus/${file}-thumb.webp" alt="" loading="lazy" width="160" height="85">${name}</button>`).join('')}</div></div>`+
+ `<div class="fsPanel fsViews" role="dialog" aria-label="Choisir un paysage" hidden><div class="fsHeader">Ma salle${button('dismiss','close','Fermer')}</div><div class="fsPrefs"><label>Entrée portail en plein écran<input type="checkbox" data-room="portal"></label><label>Ombre<input type="range" min="0" max="80" step="5" data-room="dim"><output></output></label><label>Chrono<input type="range" min="70" max="110" step="5" data-room="size"><output></output></label></div><div class="fsChoices">${VIEWS.map(([file,name],i)=>`<button type="button" data-view="${i}"><img src="/media/focus/${file}-thumb.webp" alt="" loading="lazy" width="160" height="85">${name}</button>`).join('')}</div></div>`+
  `<div class="fsPanel fsSounds" role="dialog" aria-label="Ambiance sonore" hidden><div class="fsHeader">Ambiance sonore${button('dismiss','close','Fermer')}</div><div class="fsTracks"><button type="button" data-track="piano">Piano doux</button><button type="button" data-track="guitar">Guitare</button></div>${['Musique','Bruit brun','Pluie'].map((n,i)=>`<label>${n}<input type="range" min="0" max="100" step="1" data-layer="${i}" value="${volumes[i]}"><output>${volumes[i]} %</output></label>`).join('')}<label class="fsBell"><input type="checkbox" data-end-sound>Son à la fin de la session</label><button type="button" data-action="listen"></button></div><div class="fsNotice" role="status" hidden><span></span><button type="button" data-action="retry">Réessayer</button></div>`;
- el.addEventListener('input',e=>{const b=e.target;if(!b.hasAttribute('data-layer'))return;volumes[+b.dataset.layer]=+b.value;b.nextElementSibling.textContent=b.value+' %';muted=!volumes.some(Boolean);applySound()});
+ el.addEventListener('input',e=>{const b=e.target;if(b.dataset.room){
+   if(b.dataset.room==='portal')portal=b.checked;
+   if(b.dataset.room==='dim')dim=+b.value;
+   if(b.dataset.room==='size')size=+b.value;
+   appearance();return;
+  }
+  if(!b.hasAttribute('data-layer'))return;volumes[+b.dataset.layer]=+b.value;b.nextElementSibling.textContent=b.value+' %';muted=!volumes.some(Boolean);applySound()});
  el.addEventListener('change',e=>{if(e.target.hasAttribute('data-end-sound'))handlers?.endSound(e.target.checked)});
  el.addEventListener('click',e=>{
   const b=e.target.closest('button');
   if(!b){if(!e.target.closest('.fsPanel')){hidePanels();if(zen)zenMode(false)}return}
   if(b.disabled)return;
-  if(b.dataset.view){view=+b.dataset.view;setImage();hidePanels();return}
+  if(b.dataset.view){view=+b.dataset.view;setImage();hidePanels();act('scenes').focus();return}
   if(b.dataset.track){track=b.dataset.track;muted=false;if(!volumes[0])setVolume(0,35);applySound();return}
   if('subject' in b.dataset){handlers?.subject(b.dataset.subject);if(!b.dataset.subject)hidePanels();return}
   if('chapter' in b.dataset){handlers?.subject(model.subjectId,b.dataset.chapter);hidePanels();act('primary').focus({preventScroll:true});return}
   if(b.dataset.preset){custom=0;if(b.getAttribute('aria-pressed')!=='true')handlers?.preset(b.dataset.preset);return}
   if(b.dataset.step){custom=Math.min(180,Math.max(5,custom+Number(b.dataset.step)));paintTimes();find(`[data-step="${b.dataset.step}"]`)?.focus();return}
   switch(b.dataset.action){
+   case 'home':navigate('overview');break;
    case 'full':void fullscreen();break;
    case 'zen':zenMode(!zen);break;
    case 'retry':handlers?.action('retry');break;
@@ -132,9 +154,9 @@ function build(){
    case 'keep':{const n=custom;custom=0;handlers?.duration(n);break}
    case 'subject':if(togglePanel('.fsSubjects')){paintSubjects();find('.fsSubjectList [aria-pressed=true]')?.focus({preventScroll:true})}break;
    case 'mix':togglePanel('.fsSounds');break;
-   case 'scenes':togglePanel('.fsViews');break;
+   case 'scenes':if(togglePanel('.fsViews'))find('[data-room=portal]').focus();break;
    case 'listen':case 'audio':muted=!muted;if(!muted&&!volumes.some(Boolean))setVolume(0,35);applySound();break;
-   case 'dismiss':hidePanels();break;
+   case 'dismiss':hidePanels();if(b.closest('.fsViews'))act('scenes').focus();break;
   }
  });
 }
@@ -151,6 +173,16 @@ function paintTimes(){
 
 function paint(){
  if(!el||!model)return;const m=model;
+ el.dataset.focusState=m.state;
+ const startup=find('.fsStartup'),pending=m.state==='loading'||m.state==='error';
+ startup.hidden=!pending;
+ find('.fsTop>div').hidden=pending;
+ for(const selector of ['.fsCenter','.fsDock'])find(selector).hidden=pending;
+ if(pending){
+  startup.querySelector('p').textContent=m.notice||'Chargement de ta session…';
+  startup.querySelector('button').hidden=!m.notice;
+  return;
+ }
  el.classList.toggle('fsBreak',!!m.rest);
  find('.fsMode').textContent=m.mode;
  const title=find('.fsTitle');title.firstElementChild.textContent=m.title;title.disabled=!!m.locked;title.title=m.locked?'':'Changer de matière ou de chapitre';
@@ -160,7 +192,7 @@ function paint(){
  if(!find('.fsSubjects').hidden){if(m.locked)hidePanels();else paintSubjects()}
  find('[data-end-sound]').checked=!!m.endSound;
  const notice=find('.fsNotice');notice.hidden=!m.notice;notice.firstElementChild.textContent=m.notice||'';
- const p=act('primary'),s=act('secondary'),label=m.connecting?'Connexion…':m.primary.label;
+ const p=act('primary'),s=act('secondary'),label=m.primary.label;
  p.dataset.fcAction=m.primary.action;p.innerHTML=icon(m.primary.icon)+label;p.title=label;p.setAttribute('aria-label',label);p.disabled=!!m.busy;
  s.hidden=!m.secondary;if(m.secondary){s.dataset.fcAction=m.secondary.action;s.innerHTML=icon(m.secondary.icon);s.title=m.secondary.label;s.setAttribute('aria-label',m.secondary.label);s.disabled=!!m.busy}
  // A work session that just ended: quiet the room and bring the controls back.
@@ -175,7 +207,24 @@ window.PrepagoFocusStudio={
   handlers=h;model=next;
   if(el&&el.parentNode===host){paint();return}
   if(el)this.close();
-  handlers=h;model=next;build();host.append(el);
+  handlers=h;model=next;build();
+  const wait=document.createElement('div');
+  wait.className='fsWait';
+  wait.innerHTML='<span role="status">Ouverture de la salle…</span><button type="button">Retour à l’accueil</button><button type="button">Réessayer</button>';
+  wait.children[1].onclick=()=>navigate('overview');
+  wait.children[2].onclick=()=>{
+   const sheet=document.querySelector('link[data-href^="/focus-studio.css"]');
+   if(sheet)sheet.href=sheet.dataset.href+'&retry='+Date.now();
+  };
+  host.replaceChildren(wait,el);
+  appearance();
+  setWide(portal);
+  if(portal && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+   el.classList.add('fsEnter');
+   el.addEventListener('animationend',event=>{
+    if(event.animationName==='roomPortal')event.currentTarget.classList.remove('fsEnter');
+   });
+  }
   document.addEventListener('keydown',keys,true);document.addEventListener('fullscreenchange',syncFull);
   zen=false;custom=0;wasRunning=!!next.running&&!next.rest;
   setImage();paint();applySound();
@@ -187,7 +236,7 @@ window.PrepagoFocusStudio={
   if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
   muted=true;applySound();
   document.removeEventListener('keydown',keys,true);document.removeEventListener('fullscreenchange',syncFull);
-  el.remove();el=null;model=null;zen=wide=false;custom=0;
+  el.parentNode?.querySelector('.fsWait')?.remove();el.remove();el=null;model=null;zen=wide=false;custom=0;
  }
 };
 })();

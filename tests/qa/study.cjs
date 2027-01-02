@@ -175,6 +175,20 @@ async function timer(browser) {
   assert.ok(await panel.isHidden());
   assert.ok(await trigger.evaluate(e=>document.activeElement===e));
   await p.setViewportSize({width:390,height:844});
+  const plus = p.locator('#pgStudio [data-action=add-task]');
+  const title = panel.locator('.fsTaskAdd input');
+  await plus.click();
+  assert.ok(await title.evaluate(e=>e===document.activeElement));
+  await title.fill('   ');
+  await title.press('Enter');
+  assert.equal(await p.evaluate(()=>state.tasks.length),tasks.length);
+  await title.fill('  Lire <B> & réviser  ');
+  await title.press('Enter');
+  assert.match(await panel.locator('.fsTaskList label').first().innerText(),/Lire <B> & réviser/);
+  assert.equal(await p.evaluate(()=>state.xp),xp+25);
+  await p.waitForFunction(()=>JSON.parse(sessionStorage.qaSaved||'{}').tasks?.some(t=>t.title==='Lire <B> & réviser' && t.date===todayISO() && !t.done));
+  await p.keyboard.press('Escape');
+  assert.ok(await plus.evaluate(e=>e===document.activeElement));
   await trigger.press('Enter');
   await panel.waitFor({state:'visible'});
   assert.ok(await panel.evaluate(e=>{
@@ -194,6 +208,7 @@ async function timer(browser) {
   await p.reload();
   await wait(home,'loading');
   assert.ok(await p.evaluate(()=>state.tasks.some(t=>t.id==='vocab'&&t.done)));
+  assert.equal(await p.evaluate(()=>state.tasks.filter(t=>t.title==='Lire <B> & réviser').length),1);
   await p.waitForFunction(()=>typeof window.finishLoad === 'function');
   await p.evaluate(()=>{window.finishLoad(false); delete window.finishLoad;});
   await wait(home,'error');
@@ -206,7 +221,11 @@ async function timer(browser) {
   await go('focus');
   await p.evaluate(row=>PrepagoFocus.connectAdapter({load:async()=>({rows:[{...row,status:'active',resumed_at:new Date().toISOString()}]})},'qa'),row);
   await wait(room,'active');
-  await trigger.click();
+  await plus.click();
+  await title.fill('Nouvelle tâche en séance');
+  await panel.locator('button[type=submit]').click();
+  assert.equal(await p.evaluate(()=>state.tasks.filter(t=>t.title==='Nouvelle tâche en séance').length),1);
+  assert.equal(await p.evaluate(()=>currentPage),'focus');
   await panel.waitFor({state:'visible'});
   await p.waitForFunction(()=>document.querySelector('.fsClock').innerText !== '21:02');
   assert.match(await p.innerText('.fsClock'),/21:0[01]/);
@@ -216,7 +235,7 @@ async function timer(browser) {
   await wait(home,'active');
   assert.match(await p.innerText(home),/21:0[01]/);
   await p.close();
-  console.log('Delayed cold start, retry, task panel, saved completion, paused reload and active timer passed');
+  console.log('Delayed cold start, retry, in-room task creation and completion, paused reload and active timer passed');
 }
 
 (async()=>{const b=await chromium.launch({channel:process.env.BROWSER_CHANNEL || 'msedge'});try{await run(b)}finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});

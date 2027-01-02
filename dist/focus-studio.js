@@ -92,18 +92,19 @@ function hidePanels(){
  act('tasks').setAttribute('aria-expanded','false');
 }
 function dismissPanel(){
- const trigger=!find('.fsTasks').hidden?'tasks':!find('.fsViews').hidden?'scenes':null;
+ const trigger=!find('.fsTasks').hidden?find('.fsTasks').dataset.opener:!find('.fsViews').hidden?'scenes':null;
  hidePanels();
  if(trigger)act(trigger).focus({preventScroll:true});
 }
 
 // The standard data-task change handler owns completion, XP and persistence.
 // Keep rows in place while the checklist is open, including after a check.
-function paintTasks(){
+function paintTasks(newId){
  const list=find('.fsTaskList'),today=todayISO();
  const order=new Map([...list.querySelectorAll('[data-task]')].map((n,i)=>[n.dataset.task,i]));
  const tasks=state.tasks.slice().sort((a,b)=>
-  (order.get(a.id)??Infinity)-(order.get(b.id)??Infinity) ||
+  Number(b.id===newId)-Number(a.id===newId) ||
+  (order.get(a.id)??order.size)-(order.get(b.id)??order.size) ||
   Number(Boolean(a.done))-Number(Boolean(b.done)) ||
   (a.date||'9999').localeCompare(b.date||'9999') ||
   (a.time||'99').localeCompare(b.time||'99'));
@@ -114,7 +115,7 @@ function paintTasks(){
   const date=t.date===today?'Aujourd’hui':t.date && Number.isFinite(Date.parse(t.date))?formatShort(t.date):'';
   const details=[t.subject,date,t.time,Number(t.minutes)>0?t.minutes+' min':''].filter(Boolean).join(' · ');
   return `<label><input type="checkbox" data-task="${esc(t.id)}" ${t.done?'checked':''}><span>${esc(t.title)}${details?' <small>'+esc(details)+'</small>':''}</span></label>`;
- }).join('')||'<p>Aucune tâche pour le moment. Ajoute une tâche dans ton planning.</p>';
+ }).join('')||'<p>Aucune tâche pour le moment. Ajoute ta première tâche ci-dessus.</p>';
  if(focused)list.querySelectorAll('[data-task]').forEach(n=>{if(n.dataset.task===focused)n.focus({preventScroll:true})});
 }
 function togglePanel(name){const panel=find(name),open=panel.hidden;hidePanels();panel.hidden=!open;return open}
@@ -150,13 +151,26 @@ function keys(e){
 
 function build(){
  el=document.createElement('section');el.id='pgStudio';el.setAttribute('aria-label','Salle de concentration');
- el.innerHTML=`<div class="fsBackdrop"></div><div class="fsStartup" hidden><p role="status"></p><button type="button" data-action="retry">Réessayer</button></div><div class="fsTop">${button("home","close","Retour à l’accueil")}<div><button type="button" data-action="tasks" aria-expanded="false" aria-haspopup="dialog" aria-controls="fsTasks" aria-label="Mes tâches" title="Mes tâches">${icon('tasks')}<span>Tâches</span></button>${button('zen','zen','Masquer les commandes')}${button('full','full','Plein écran')}</div></div>`+
+ el.innerHTML=`<div class="fsBackdrop"></div><div class="fsStartup" hidden><p role="status"></p><button type="button" data-action="retry">Réessayer</button></div><div class="fsTop">${button("home","close","Retour à l’accueil")}<div><button type="button" data-action="tasks" aria-expanded="false" aria-haspopup="dialog" aria-controls="fsTasks" aria-label="Mes tâches" title="Mes tâches">${icon('tasks')}<span>Tâches</span></button><button type="button" data-action="add-task" aria-label="Ajouter une tâche" title="Ajouter une tâche" aria-haspopup="dialog" aria-controls="fsTasks">${icon('plus',18)}</button>${button('zen','zen','Masquer les commandes')}${button('full','full','Plein écran')}</div></div>`+
  `<div class="fsCenter"><h1 class="fsMode"></h1><button type="button" class="fsTitle" data-action="subject" aria-haspopup="dialog"><span></span>${icon('down',20)}</button><p class="fsDetail"></p><div class="fsClock" role="timer" aria-label="Temps restant"></div><div class="fsTimes" role="group" aria-label="Durée de la session"></div><div class="fsPlay">${button('primary','play','Démarrer')}${button('secondary','stop','Terminer')}</div></div>`+
  `<div class="fsDock">${button('scenes','scene','Personnaliser la salle','<span></span>')}<div>${button('audio','mute','Activer le son')}${button('mix','mix','Ambiance sonore','<span>Ambiance</span>')}</div></div>`+
- `<div class="fsPanel fsTasks" id="fsTasks" role="dialog" aria-label="Mes tâches" hidden><div class="fsHeader">Mes tâches<small class="fsTaskCount" role="status"></small>${button('dismiss','close','Fermer')}</div><div class="fsTaskList"></div></div>`+
+ `<div class="fsPanel fsTasks" id="fsTasks" role="dialog" aria-label="Mes tâches" hidden><div class="fsHeader">Mes tâches<small class="fsTaskCount" role="status"></small>${button('dismiss','close','Fermer')}</div><form class="fsTaskAdd"><input name="title" placeholder="À faire aujourd’hui…" aria-label="Nouvelle tâche pour aujourd’hui" maxlength="180" autocomplete="off" required><button type="submit">Ajouter</button></form><div class="fsTaskList"></div></div>`+
  `<div class="fsPanel fsSubjects" role="dialog" aria-label="Choisir une matière" hidden><div class="fsHeader">Tu travailles sur quoi ?${button('dismiss','close','Fermer')}</div><div class="fsSubjectList"></div><div class="fsChapterList" hidden></div></div>`+
  `<div class="fsPanel fsViews" role="dialog" aria-label="Choisir un paysage" hidden><div class="fsHeader">Ma salle${button('dismiss','close','Fermer')}</div><div class="fsPrefs"><label>Entrée portail en plein écran<input type="checkbox" data-room="portal"></label><label>Ombre<input type="range" min="0" max="80" step="5" data-room="dim"><output></output></label><label>Chrono<input type="range" min="70" max="110" step="5" data-room="size"><output></output></label></div><div class="fsChoices">${VIEWS.map(([file,name],i)=>`<button type="button" data-view="${i}"><img src="/media/focus/${file}-thumb.webp" alt="" loading="lazy" width="160" height="85">${name}</button>`).join('')}</div></div>`+
  `<div class="fsPanel fsSounds" role="dialog" aria-label="Ambiance sonore" hidden><div class="fsHeader">Ambiance sonore${button('dismiss','close','Fermer')}</div><div class="fsTracks"><button type="button" data-track="piano">Piano doux</button><button type="button" data-track="guitar">Guitare</button></div>${['Musique','Bruit brun','Pluie'].map((n,i)=>`<label>${n}<input type="range" min="0" max="100" step="1" data-layer="${i}" value="${volumes[i]}"><output>${volumes[i]} %</output></label>`).join('')}<label class="fsBell"><input type="checkbox" data-end-sound>Son à la fin de la session</label><button type="button" data-action="listen"></button></div><div class="fsNotice" role="status" hidden><span></span><button type="button" data-action="retry">Réessayer</button></div>`;
+ find('.fsTaskAdd').onsubmit=event=>{
+  event.preventDefault();
+  const input=event.currentTarget.elements.title,title=input.value.trim();
+  if(!title){input.value='';input.reportValidity();return}
+  // Same defaults and save path as the quick add in Tâches. Leave the session untouched.
+  const id=uid('t');
+  state.tasks.push({id,title,date:todayISO(),time:'',subject:'',priority:'medium',minutes:0,done:false});
+  save();
+  input.value='';
+  paintTasks(id);
+  find('.fsTaskList').scrollTop=0;
+  input.focus({preventScroll:true});
+ };
  el.addEventListener('input',e=>{const b=e.target;if(b.dataset.room){
    if(b.dataset.room==='portal')portal=b.checked;
    if(b.dataset.room==='dim')dim=+b.value;
@@ -179,13 +193,18 @@ function build(){
    case 'home':navigate('overview');break;
    case 'full':void fullscreen();break;
    case 'tasks':
-    if(togglePanel('.fsTasks')){
+   case 'add-task':{
+    const adding=b.dataset.action==='add-task',panel=find('.fsTasks');
+    if(panel.hidden || !adding){
+     if(!togglePanel('.fsTasks'))break;
      act('tasks').setAttribute('aria-expanded','true');
      find('.fsTaskList').replaceChildren();
      paintTasks();
-     find('.fsTasks [data-action=dismiss]').focus({preventScroll:true});
     }
+    panel.dataset.opener=b.dataset.action;
+    find(adding?'.fsTaskAdd input':'.fsTasks [data-action=dismiss]').focus({preventScroll:true});
     break;
+   }
    case 'zen':zenMode(!zen);break;
    case 'retry':handlers?.action('retry');break;
    case 'primary':case 'secondary':{const a=b.dataset.fcAction;hidePanels();if(a)handlers?.action(a);break}

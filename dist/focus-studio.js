@@ -56,7 +56,7 @@ const sound=(()=>{
 /* ---- The room ---- */
 const VIEWS=[['cedres','Cèdres de l’Atlas'],['essaouira','Essaouira'],['kyoto','Kyoto'],['medina','Médina']];
 const PRESETS=[['pomodoro',25],['deep',50],['long',90]];
-const icons={close:'M6 6L18 18M6 18L18 6',full:'M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15',exit:'M4 9H9V4M15 4V9H20M20 15H15V20M9 20V15H4',zen:'M2 12Q12 -3 22 12Q12 27 2 12M12 9a3 3 0 1 0 .01 0',play:'M7 4L20 12L7 20Z',pause:'M8 5V19M16 5V19',stop:'M6 6H18V18H6Z',skip:'M5 5L15 12L5 19ZM19 5V19',sound:'M3 9H7L12 5V19L7 15H3ZM16 9Q19 12 16 15M19 5Q25 12 19 19',mute:'M3 9H7L12 5V19L7 15H3ZM16 9L22 15M22 9L16 15',mix:'M3 7H8M12 7H21M3 17H12M16 17H21M10 5a2 2 0 1 0 .01 0M14 15a2 2 0 1 0 .01 0',scene:'M3 4H21V20H3ZM3 16L9 10L14 15L17 12L21 16M15 8h1',down:'M6 9L12 15L18 9',minus:'M5 12H19',plus:'M5 12H19M12 5V19',check:'M20 6L9 17L4 12'};
+const icons={tasks:'M3 6l2 2 4-5M12 6h9M3 13l2 2 4-5M12 13h9M4 20h3M12 20h9',close:'M6 6L18 18M6 18L18 6',full:'M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15',exit:'M4 9H9V4M15 4V9H20M20 15H15V20M9 20V15H4',zen:'M2 12Q12 -3 22 12Q12 27 2 12M12 9a3 3 0 1 0 .01 0',play:'M7 4L20 12L7 20Z',pause:'M8 5V19M16 5V19',stop:'M6 6H18V18H6Z',skip:'M5 5L15 12L5 19ZM19 5V19',sound:'M3 9H7L12 5V19L7 15H3ZM16 9Q19 12 16 15M19 5Q25 12 19 19',mute:'M3 9H7L12 5V19L7 15H3ZM16 9L22 15M22 9L16 15',mix:'M3 7H8M12 7H21M3 17H12M16 17H21M10 5a2 2 0 1 0 .01 0M14 15a2 2 0 1 0 .01 0',scene:'M3 4H21V20H3ZM3 16L9 10L14 15L17 12L21 16M15 8h1',down:'M6 9L12 15L18 9',minus:'M5 12H19',plus:'M5 12H19M12 5V19',check:'M20 6L9 17L4 12'};
 const icon=(k,size=21)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" stroke="currentColor" fill="${k==='play'?'currentColor':'none'}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[k]}"/></svg>`;
 const button=(id,k,title,label='')=>`<button type="button" data-action="${id}" title="${title}" aria-label="${title}">${icon(k)}${label}</button>`;
 const clockText=s=>[Math.floor(s/60),s%60].map(x=>String(x).padStart(2,'0')).join(':');
@@ -86,7 +86,37 @@ function appearance(){
 }
 function setVolume(i,v){volumes[i]=v;const input=find(`[data-layer="${i}"]`);if(input){input.value=v;input.nextElementSibling.textContent=v+' %'}}
 function applySound(){remember();if(!el)return;const txt=muted?'Activer le son':'Couper le son';act('audio').innerHTML=icon(muted?'mute':'sound');act('audio').title=txt;act('audio').setAttribute('aria-label',txt);act('listen').textContent=txt;el.querySelectorAll('[data-track]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.track===track));if(muted)sound.stop();else sound.set(track,...volumes.map(n=>n/100))}
-function hidePanels(){el?.querySelectorAll('.fsPanel').forEach(n=>n.hidden=true)}
+function hidePanels(){
+ if(!el)return;
+ el.querySelectorAll('.fsPanel').forEach(n=>n.hidden=true);
+ act('tasks').setAttribute('aria-expanded','false');
+}
+function dismissPanel(){
+ const trigger=!find('.fsTasks').hidden?'tasks':!find('.fsViews').hidden?'scenes':null;
+ hidePanels();
+ if(trigger)act(trigger).focus({preventScroll:true});
+}
+
+// The standard data-task change handler owns completion, XP and persistence.
+// Keep rows in place while the checklist is open, including after a check.
+function paintTasks(){
+ const list=find('.fsTaskList'),today=todayISO();
+ const order=new Map([...list.querySelectorAll('[data-task]')].map((n,i)=>[n.dataset.task,i]));
+ const tasks=state.tasks.slice().sort((a,b)=>
+  (order.get(a.id)??Infinity)-(order.get(b.id)??Infinity) ||
+  Number(Boolean(a.done))-Number(Boolean(b.done)) ||
+  (a.date||'9999').localeCompare(b.date||'9999') ||
+  (a.time||'99').localeCompare(b.time||'99'));
+ const left=tasks.filter(t=>!t.done).length;
+ find('.fsTaskCount').textContent=tasks.length ? (left ? left+' à faire' : 'Tout est fait') : '';
+ const focused=document.activeElement?.dataset.task;
+ list.innerHTML=tasks.map(t=>{
+  const date=t.date===today?'Aujourd’hui':t.date && Number.isFinite(Date.parse(t.date))?formatShort(t.date):'';
+  const details=[t.subject,date,t.time,Number(t.minutes)>0?t.minutes+' min':''].filter(Boolean).join(' · ');
+  return `<label><input type="checkbox" data-task="${esc(t.id)}" ${t.done?'checked':''}><span>${esc(t.title)}${details?' <small>'+esc(details)+'</small>':''}</span></label>`;
+ }).join('')||'<p>Aucune tâche pour le moment. Ajoute une tâche dans ton planning.</p>';
+ if(focused)list.querySelectorAll('[data-task]').forEach(n=>{if(n.dataset.task===focused)n.focus({preventScroll:true})});
+}
 function togglePanel(name){const panel=find(name),open=panel.hidden;hidePanels();panel.hidden=!open;return open}
 function zenMode(on){hidePanels();zen=on;el.classList.toggle('fsZen',zen);act('zen').title=zen?'Afficher les commandes':'Masquer les commandes';act('zen').setAttribute('aria-label',act('zen').title)}
 /* Full screen covers the menu as well. Where the browser has no full screen (iPhone), the room still fills the window. */
@@ -110,7 +140,7 @@ function paintSubjects(){
 
 function keys(e){
  if(e.key!=='Escape'||!el||document.querySelector('dialog[open],#modalBackdrop:not([hidden])'))return;
- if(find('.fsPanel:not([hidden])')){const prefs=!find('.fsViews').hidden;hidePanels();if(prefs)act('scenes').focus()}
+ if(find('.fsPanel:not([hidden])'))dismissPanel();
  else if(custom){custom=0;paintTimes()}
  else if(zen)zenMode(false);
  else if(wide)void fullscreen();
@@ -120,9 +150,10 @@ function keys(e){
 
 function build(){
  el=document.createElement('section');el.id='pgStudio';el.setAttribute('aria-label','Salle de concentration');
- el.innerHTML=`<div class="fsBackdrop"></div><div class="fsStartup" hidden><p role="status"></p><button type="button" data-action="retry">Réessayer</button></div><div class="fsTop">${button("home","close","Retour à l’accueil")}<div>${button('zen','zen','Masquer les commandes')}${button('full','full','Plein écran')}</div></div>`+
+ el.innerHTML=`<div class="fsBackdrop"></div><div class="fsStartup" hidden><p role="status"></p><button type="button" data-action="retry">Réessayer</button></div><div class="fsTop">${button("home","close","Retour à l’accueil")}<div><button type="button" data-action="tasks" aria-expanded="false" aria-haspopup="dialog" aria-controls="fsTasks" aria-label="Mes tâches" title="Mes tâches">${icon('tasks')}<span>Tâches</span></button>${button('zen','zen','Masquer les commandes')}${button('full','full','Plein écran')}</div></div>`+
  `<div class="fsCenter"><h1 class="fsMode"></h1><button type="button" class="fsTitle" data-action="subject" aria-haspopup="dialog"><span></span>${icon('down',20)}</button><p class="fsDetail"></p><div class="fsClock" role="timer" aria-label="Temps restant"></div><div class="fsTimes" role="group" aria-label="Durée de la session"></div><div class="fsPlay">${button('primary','play','Démarrer')}${button('secondary','stop','Terminer')}</div></div>`+
  `<div class="fsDock">${button('scenes','scene','Personnaliser la salle','<span></span>')}<div>${button('audio','mute','Activer le son')}${button('mix','mix','Ambiance sonore','<span>Ambiance</span>')}</div></div>`+
+ `<div class="fsPanel fsTasks" id="fsTasks" role="dialog" aria-label="Mes tâches" hidden><div class="fsHeader">Mes tâches<small class="fsTaskCount" role="status"></small>${button('dismiss','close','Fermer')}</div><div class="fsTaskList"></div></div>`+
  `<div class="fsPanel fsSubjects" role="dialog" aria-label="Choisir une matière" hidden><div class="fsHeader">Tu travailles sur quoi ?${button('dismiss','close','Fermer')}</div><div class="fsSubjectList"></div><div class="fsChapterList" hidden></div></div>`+
  `<div class="fsPanel fsViews" role="dialog" aria-label="Choisir un paysage" hidden><div class="fsHeader">Ma salle${button('dismiss','close','Fermer')}</div><div class="fsPrefs"><label>Entrée portail en plein écran<input type="checkbox" data-room="portal"></label><label>Ombre<input type="range" min="0" max="80" step="5" data-room="dim"><output></output></label><label>Chrono<input type="range" min="70" max="110" step="5" data-room="size"><output></output></label></div><div class="fsChoices">${VIEWS.map(([file,name],i)=>`<button type="button" data-view="${i}"><img src="/media/focus/${file}-thumb.webp" alt="" loading="lazy" width="160" height="85">${name}</button>`).join('')}</div></div>`+
  `<div class="fsPanel fsSounds" role="dialog" aria-label="Ambiance sonore" hidden><div class="fsHeader">Ambiance sonore${button('dismiss','close','Fermer')}</div><div class="fsTracks"><button type="button" data-track="piano">Piano doux</button><button type="button" data-track="guitar">Guitare</button></div>${['Musique','Bruit brun','Pluie'].map((n,i)=>`<label>${n}<input type="range" min="0" max="100" step="1" data-layer="${i}" value="${volumes[i]}"><output>${volumes[i]} %</output></label>`).join('')}<label class="fsBell"><input type="checkbox" data-end-sound>Son à la fin de la session</label><button type="button" data-action="listen"></button></div><div class="fsNotice" role="status" hidden><span></span><button type="button" data-action="retry">Réessayer</button></div>`;
@@ -147,6 +178,14 @@ function build(){
   switch(b.dataset.action){
    case 'home':navigate('overview');break;
    case 'full':void fullscreen();break;
+   case 'tasks':
+    if(togglePanel('.fsTasks')){
+     act('tasks').setAttribute('aria-expanded','true');
+     find('.fsTaskList').replaceChildren();
+     paintTasks();
+     find('.fsTasks [data-action=dismiss]').focus({preventScroll:true});
+    }
+    break;
    case 'zen':zenMode(!zen);break;
    case 'retry':handlers?.action('retry');break;
    case 'primary':case 'secondary':{const a=b.dataset.fcAction;hidePanels();if(a)handlers?.action(a);break}
@@ -156,7 +195,7 @@ function build(){
    case 'mix':togglePanel('.fsSounds');break;
    case 'scenes':if(togglePanel('.fsViews'))find('[data-room=portal]').focus();break;
    case 'listen':case 'audio':muted=!muted;if(!muted&&!volumes.some(Boolean))setVolume(0,35);applySound();break;
-   case 'dismiss':hidePanels();if(b.closest('.fsViews'))act('scenes').focus();break;
+   case 'dismiss':dismissPanel();break;
   }
  });
 }
@@ -183,6 +222,7 @@ function paint(){
   startup.querySelector('button').hidden=!m.notice;
   return;
  }
+ if(!find('.fsTasks').hidden)paintTasks();
  el.classList.toggle('fsBreak',!!m.rest);
  find('.fsMode').textContent=m.mode;
  const title=find('.fsTitle');title.firstElementChild.textContent=m.title;title.disabled=!!m.locked;title.title=m.locked?'':'Changer de matière ou de chapitre';

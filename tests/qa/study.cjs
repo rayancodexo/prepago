@@ -133,7 +133,11 @@ async function run(browser) {
 async function timer(browser) {
   const row = {id:'timer', status:'paused', kind:'work', subject_name:'English', duration_seconds:238,
     focus_duration:1500, break_duration:300, cycles:1, cycle_index:1, started_at:new Date(Date.now()-238000).toISOString()};
-  const p = await workspace(browser,{sessions:[row], slow:true});
+  const tasks = [
+    {id:'vocab',title:'Réviser le vocabulaire',subject:'English',minutes:15,done:false},
+    {id:'reading',title:'Lire un article et résumer les arguments principaux de chaque paragraphe',subject:'English',minutes:30,done:false}
+  ];
+  const p = await workspace(browser,{sessions:[row], slow:true,state:{tasks,events:[],profileName:'QA'}});
   const wait = (selector,status) => p.waitForSelector(selector+'[data-focus-state="'+status+'"]');
   const home = '.home-hero', room = '#pgStudio';
   const go = name => p.evaluate(name=>navigate(name),name);
@@ -141,6 +145,7 @@ async function timer(browser) {
   assert.doesNotMatch(await p.innerText(home),/25:00|Maths/);
   await go('focus');
   await wait(room,'loading');
+  assert.equal(await p.locator(room).evaluate(e=>e.classList.contains('fsEnter')),false,'Respect reduced motion on entry');
   await p.waitForFunction(()=>typeof window.finishLoad === 'function');
   const height = await p.locator(room).evaluate(e=>e.offsetHeight);
   assert.equal(height,p.viewportSize().height);
@@ -156,11 +161,39 @@ async function timer(browser) {
   assert.equal(await p.innerText('.fsClock'),'21:02');
   assert.equal(await p.locator(room).evaluate(e=>e.offsetHeight),height);
   await p.waitForFunction(()=>performance.getEntriesByType('resource').some(e=>e.name.includes('/media/focus/') && e.decodedBodySize>0));
+  const trigger = p.locator('#pgStudio [data-action=tasks]');
+  const panel = p.locator('#pgStudio .fsTasks');
+  await trigger.click();
+  await panel.waitFor({state:'visible'});
+  assert.match(await panel.innerText(),/Réviser le vocabulaire/);
+  assert.match(await panel.innerText(),/Lire un article/);
+  const xp = await p.evaluate(()=>state.xp);
+  await panel.locator('input[data-task="vocab"]').click();
+  await p.waitForFunction(()=>state.tasks.find(t=>t.id==='vocab')?.done);
+  assert.equal(await p.evaluate(()=>state.xp),xp+25);
+  await p.keyboard.press('Escape');
+  assert.ok(await panel.isHidden());
+  assert.ok(await trigger.evaluate(e=>document.activeElement===e));
+  await p.setViewportSize({width:390,height:844});
+  await trigger.press('Enter');
+  await panel.waitFor({state:'visible'});
+  assert.ok(await panel.evaluate(e=>{
+    const rect=e.getBoundingClientRect();
+    return rect.left>=0 && rect.right<=innerWidth && rect.top>=0 && rect.bottom<=innerHeight &&
+      e.scrollWidth<=e.clientWidth+1 && document.documentElement.scrollWidth<=innerWidth;
+  }),'Task panel must fit a 390 px screen');
+  await p.keyboard.press('Escape');
+  assert.equal(await p.getAttribute(room,'data-focus-state'),'paused');
+  assert.equal(await p.innerText('.fsClock'),'21:02');
+  assert.equal(await p.evaluate(()=>window.__QA_CALLS.filter(c=>c.rpc==='study_action').length),0);
+  await p.waitForFunction(()=>JSON.parse(sessionStorage.qaSaved||'{}').tasks?.some(t=>t.id==='vocab'&&t.done));
+  await p.setViewportSize({width:1440,height:900});
   await go('overview');
   await wait(home,'paused');
   assert.match(await p.innerText(home),/English[\s\S]*21:02/);
   await p.reload();
   await wait(home,'loading');
+  assert.ok(await p.evaluate(()=>state.tasks.some(t=>t.id==='vocab'&&t.done)));
   await p.waitForFunction(()=>typeof window.finishLoad === 'function');
   await p.evaluate(()=>{window.finishLoad(false); delete window.finishLoad;});
   await wait(home,'error');
@@ -173,13 +206,17 @@ async function timer(browser) {
   await go('focus');
   await p.evaluate(row=>PrepagoFocus.connectAdapter({load:async()=>({rows:[{...row,status:'active',resumed_at:new Date().toISOString()}]})},'qa'),row);
   await wait(room,'active');
+  await trigger.click();
+  await panel.waitFor({state:'visible'});
   await p.waitForFunction(()=>document.querySelector('.fsClock').innerText !== '21:02');
   assert.match(await p.innerText('.fsClock'),/21:0[01]/);
+  assert.equal(await p.getAttribute(room,'data-focus-state'),'active');
+  await p.keyboard.press('Escape');
   await go('overview');
   await wait(home,'active');
   assert.match(await p.innerText(home),/21:0[01]/);
   await p.close();
-  console.log('Delayed cold start, retry, paused reload and active timer passed');
+  console.log('Delayed cold start, retry, task panel, saved completion, paused reload and active timer passed');
 }
 
 (async()=>{const b=await chromium.launch({channel:process.env.BROWSER_CHANNEL || 'msedge'});try{await run(b)}finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});

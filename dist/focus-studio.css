@@ -109,12 +109,56 @@ body[data-page] #pgStudio .fsMode{color:#fff;font:700 14px/1.3 Manrope,Inter,sys
 #pgStudio .fsPrefs input[type=checkbox]{width:20px;height:20px;margin-left:auto}
 #pgStudio .fsPrefs output{color:#c4e3ff;min-width:48px;text-align:right;font-variant-numeric:tabular-nums}
 html:has(#pgStudio.fsWide){overflow:hidden}
-@property --portal-radius{syntax:"<length>";inherits:false;initial-value:0px}
+
+/* A compact checklist, independent of the timer controls. */
+#pgStudio [data-action=tasks]{padding-inline:15px}
+#pgStudio [data-action=tasks][aria-expanded=true]{background:white;color:#162642}
+#pgStudio.fsZen [data-action=tasks]{visibility:hidden}
+#pgStudio .fsTasks{top:calc(clamp(18px,2.4vw,36px) + 56px);right:clamp(16px,2.4vw,36px);display:flex;flex-direction:column;padding-bottom:12px}
+#pgStudio .fsTasks .fsHeader{margin:0 0 6px;flex:none}
+#pgStudio .fsTaskCount{font-size:13px;color:#b4d9ff;margin-right:auto}
+#pgStudio .fsTaskList{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:0 4px}
+#pgStudio .fsTaskList label{display:flex;gap:12px;align-items:flex-start;color:#fff;font-size:15px;line-height:1.45;font-weight:600;cursor:pointer;min-height:48px;margin:0;padding:13px 0;border-top:1px solid var(--edge);overflow-wrap:anywhere}
+#pgStudio .fsTaskList input{appearance:auto;accent-color:#9ecfff;flex:none;width:19px;height:19px;margin:2px 0 0;padding:0}
+#pgStudio .fsTaskList small{display:block;color:#c0cde1;font-size:13px;font-weight:500;margin-top:3px}
+#pgStudio .fsTaskList input:checked+span{color:#b0c0d7;text-decoration:line-through}
+#pgStudio .fsTaskList p{color:#dae5f6;line-height:1.5;padding:10px 0}
+@media(max-width:540px){
+ #pgStudio [data-action=tasks]{padding:10px}
+ #pgStudio [data-action=tasks] span{display:none}
+ #pgStudio .fsTasks{top:calc(max(16px,env(safe-area-inset-top)) + 54px);right:16px}
+}
+@property --portal-radius{syntax:"<length>";inherits:true;initial-value:0px}
 @media(prefers-reduced-motion:no-preference){
- #pgStudio.fsEnter:after{
+ #pgStudio .fsTasks{animation:taskReveal .18s ease-out}
+ @keyframes taskReveal{from{opacity:0;transform:translateY(-6px)}}
+ /* Reveal the landscape first. The clock settles after the rim passes it. */
+ #pgStudio.fsEnter{animation:roomPortal 1.04s both}
+ #pgStudio.fsEnter:before,#pgStudio.fsEnter:after{
   content:'';pointer-events:none;position:absolute;z-index:6;inset:0;
-  background:radial-gradient(circle at center,transparent calc(var(--portal-radius) - 48px),#4daaff45 calc(var(--portal-radius) - 15px),#a8ecffc9 calc(var(--portal-radius) - 3px),white var(--portal-radius),#538bf29c calc(var(--portal-radius) + 4px),#071329 calc(var(--portal-radius) + 32px));
-  animation:roomPortal .8s cubic-bezier(.52,.04,.21,1) both;
  }
- @keyframes roomPortal{from{--portal-radius:-36px;opacity:1}75%{opacity:1}to{--portal-radius:76vmax;opacity:0}}
+ #pgStudio.fsEnter:before{
+  background:radial-gradient(circle at center,
+   transparent calc(var(--portal-radius) - 76px),#309dff30 calc(var(--portal-radius) - 16px),
+   #8edfff9c calc(var(--portal-radius) - 3px),#deffff var(--portal-radius),
+   #4f9affbd calc(var(--portal-radius) + 2px),#17305df5 calc(var(--portal-radius) + 15px),
+   #071329 calc(var(--portal-radius) + 88px));
+ }
+ #pgStudio.fsEnter:after{
+  background:conic-gradient(from 30deg,transparent 4%,#d8faff 16%,transparent 22% 51%,#c9abff 59%,transparent 70% 88%,#69bfff 93%,transparent);
+  mask-image:radial-gradient(circle,transparent calc(var(--portal-radius) - 7px),#000 calc(var(--portal-radius) - 2px),transparent calc(var(--portal-radius) + 8px),#000 calc(var(--portal-radius) + 10px),transparent calc(var(--portal-radius) + 11px));
+  animation:roomArc 1.04s ease-out both;
+ }
+ #pgStudio.fsEnter .fsBackdrop{animation:roomDepth 1.04s ease-out both}
+ #pgStudio.fsEnter :is(.fsCenter,.fsStartup){animation:roomSettle .45s .54s ease-out backwards}
+ #pgStudio.fsEnter :is(.fsTop,.fsDock){animation:roomControls .25s .72s ease-out backwards}
+ @keyframes roomPortal{
+  0%{--portal-radius:-32px;animation-timing-function:cubic-bezier(.2,.7,.35,1)}
+  28%{--portal-radius:13vmin;animation-timing-function:cubic-bezier(.58,.02,.17,1)}
+  100%{--portal-radius:calc(74vmax + 80px)}
+ }
+ @keyframes roomArc{from{transform:rotate(-125deg)}to{transform:rotate(75deg)}}
+ @keyframes roomDepth{from{transform:scale(1.09)}to{transform:scale(1)}}
+ @keyframes roomSettle{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+ @keyframes roomControls{from{opacity:0}to{opacity:1}}
 }

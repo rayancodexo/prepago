@@ -1,0 +1,73 @@
+/* Desktop course workspace */
+#page .ct-panel { display:none }
+@media screen and (min-width:1080px) {
+  #page .co.ct-ready {background:white;--co-ink:#2451c6;--rail:min(var(--tools-width,336px),29vw);--blue:#2451c6;color:#142445}
+  #page .co.ct-closed {--rail:44px}
+  #page .ct-ready .co-top>div {max-width:1720px;padding:0 32px;min-height:74px}
+  #page .ct-ready .co-back:before {content:"";width:32px;height:32px;background:url(/branding/prepago-mark.png) center/contain no-repeat;margin-right:12px}
+  #page .ct-ready .co-steps {margin:auto;gap:15px}
+  #page .ct-ready .co-step {background:none;box-shadow:none;border-radius:0;border-bottom:3px solid transparent;padding:0 10px;height:74px;font-size:15px;font-weight:700}
+  #page .ct-ready .co-step[aria-pressed=true]{color:var(--blue);border-color:currentColor}
+  #page .ct-ready .co-wrap {max-width:1720px;grid-template-columns:minmax(0,1fr) var(--rail);padding:0 2vw 60px 0;gap:2.5vw;align-items:start}
+  #page .ct-ready .co-wrap:has(.co-toc:not([hidden])){grid-template-columns:clamp(205px,18vw,295px) minmax(0,1fr) var(--rail)}
+  #page .ct-ready .co-toc {position:sticky;top:75px;align-self:start;flex-direction:column;gap:3px;overflow:auto;scrollbar-width:thin;background:#f8faff;border-right:1px solid #e4eaf4;height:calc(100vh - 75px);padding:34px 15px}
+  #page .ct-ready .co-toc strong{display:block;margin:0 12px 10px;font-weight:800;font-size:16px}
+  #page .ct-ready .co-toc button{border-radius:9px;min-height:40px;padding:10px 12px;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
+  #page .ct-ready .co-toc button:hover{background:#f0f4fe}
+  #page .ct-ready .co-toc button[aria-current]{color:#214ed5;background:#e8efff}
+  #page .ct-ready .co-main{width:100%;max-width:895px;margin:34px auto 0;container:reading/inline-size}
+  #page .ct-ready .co-toc[hidden]+.co-main{padding-left:3vw;max-width:1120px}
+  #page .ct-ready .co-main>header{border-bottom:1px solid #dfe6f3;padding-bottom:20px;margin-bottom:28px}
+  #page .ct-ready h1{font-size:clamp(34px,3.25vw,52px)!important;letter-spacing:-.04em!important;color:#122345}
+  #page .ct-ready [data-course-lead]{max-width:none;font:italic 20px/1.55 Georgia,serif;color:#526589}
+  #page .ct-ready .co-print{color:var(--blue);border:none;background:none;font-size:14px;min-height:28px;margin-top:12px;padding:0}
+  #page .ct-ready .co-body section{grid-template-columns:minmax(0,1fr)}
+  #page .ct-ready .co-body section>aside:not(:empty){background:#f3f7ff;border-radius:15px;padding:20px}
+  #page .ct-ready .co-body h2{font-size:26px;letter-spacing:-.03em;color:#152749}
+  #page .ct-ready [data-course-panel=course] section>div:first-child>p{font:19px/1.7 Georgia,serif;color:#192d50;max-width:none}
+  @container reading (max-width:760px){
+    #page .ct-ready :is(.co-lab,.co-exo,.co-rows>div,.co-cards){grid-template-columns:minmax(0,1fr)}
+  }
+  #page .ct-panel {display:flex;flex-direction:column;min-width:0;position:sticky;top:99px;height:calc(100vh - 120px);font-size:16px;line-height:1.55;color:#142446;overflow-wrap:anywhere}
+  #page .ct-panel [hidden]{display:none!important}
+  #page .ct-panel :is(button,select,textarea){font:inherit;color:inherit;background:white;border:1px solid #dce5f4;border-radius:9px;padding:8px 11px;max-width:100%}
+  #page .ct-panel button {cursor:pointer;color:var(--blue);font-weight:700;font-size:14px}
+  #page .ct-panel button:hover{background:#edf3ff}
+  #page .ct-panel button:disabled{opacity:.52;cursor:default}
+  #page .ct-panel .ct-primary{color:white;background:var(--blue);border-color:transparent}
+  #page .ct-panel .ct-primary:hover{background:#183c9a}
+  #page .ct-grip {width:14px;position:absolute;left:-1.5vw;top:0;height:100%;cursor:ew-resize;touch-action:none;background:linear-gradient(#e4eaf4,#e4eaf4) center/1px 100% no-repeat}
+  #page .ct-grip:after {content:"";position:absolute;height:54px;width:4px;border-radius:5px;top:42%;left:5px;background:#cad6eb}
+  #page .ct-grip:hover:after{background:var(--blue)}
+  #page .ct-head,#page .ct-row,#page .ct-tabs,#page .ct-selection{display:flex;align-items:center;gap:6px}
+  #page .ct-row,#page .ct-selection{flex-wrap:wrap;margin:8px 0}
+  #page .ct-head strong{margin-right:auto;font-size:18px;letter-spacing:-.5px}
+  #page .ct-head button{font-size:18px;line-height:1;padding:8px 10px}
+  #page .ct-tabs{flex-wrap:wrap;margin:15px 0 8px;border-bottom:1px solid #dfe7f6;gap:0}
+  #page .ct-tabs button{display:grid;justify-items:center;gap:6px;flex:1 0 auto;padding:8px 3px 10px;font-size:14px;border:0;border-radius:8px 8px 0 0;color:#536583;border-bottom:2px solid transparent}
+  #page .ct-tabs svg{width:19px;height:19px}
+  #page .ct-tabs button[aria-pressed=true]{color:var(--blue);background:#eff4ff;border-color:var(--blue)}
+  #page .ct-content{overflow:auto;scrollbar-width:thin;padding:6px 4px 16px}
+  #page .ct-content h3{font-size:18px;line-height:1.3;margin:10px 0;letter-spacing:-.5px}
+  #page .ct-content p{margin:10px 0;white-space:pre-wrap}
+  #page .ct-panel textarea{resize:vertical;min-height:96px;width:100%;padding:12px;font-size:15px}
+  #page .ct-card{padding:15px 0;border-bottom:1px solid #dfe6f3}
+  #page .ct-volt{background:url(/tarifs/volt.png) left top/200% 200%;mix-blend-mode:multiply;display:block;width:68px;height:68px;float:right}
+  #page .ct-muted,#page .ct-panel small,#page .ct-status{font-size:14px;color:#435474}
+  #page .ct-feed{max-height:35vh;overflow:auto;scrollbar-width:thin}
+  #page .ct-me,#page .ct-bot{padding:12px 14px;margin:8px 0;background:#eff4ff;max-width:94%;white-space:pre-wrap;border-radius:14px 14px 14px 3px}
+  #page .ct-me{background:#2451c6;color:white;margin-left:auto;border-radius:14px 14px 3px 14px}
+  #page .ct-closed .ct-panel>:not(.ct-head),#page .ct-closed .ct-head>:not(.ct-toggle){display:none}
+}
+@media screen and (min-width:1080px) {
+  #page .ct-content .ct-card:has(.ct-volt),#page .ct-flash {background:linear-gradient(115deg,#eaf1ff,#f3f8ff);border:0;padding:16px 18px;border-radius:16px;margin:0 0 24px}
+  #page .ct-content .ct-card:has(.ct-volt) h3{margin-top:4px;font-size:21px}
+  #page .ct-content .ct-card:has(.ct-volt) button{width:100%;margin-top:6px}
+  #page .ct-content>.ct-row strong{margin-right:auto}
+  #page .ct-content>select,#page .ct-card textarea{margin-top:12px}
+  #page .ct-content>p+.ct-primary,#page .ct-content>p+button{margin-top:12px}
+  #page .ct-content>p+h3{margin-top:22px;padding-top:18px;border-top:1px solid #e0e7f4}
+  #page .ct-content .katex{font-size:1.1em}
+  #page .ct-content p{max-width:100%;overflow-x:auto}
+  #page .ct-ready [data-course-panel=course] section>div:first-child>ul {font:18px/1.7 Georgia,serif;color:#192d50}
+}

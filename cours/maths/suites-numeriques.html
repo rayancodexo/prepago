@@ -1,0 +1,378 @@
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<!-- Suites numériques. PCSI, programme officiel de mathématiques, partie 2.6.
+     Texte, formules en LaTeX entre \( \) ou \[ \], figures en SVG. Le reste est fait par /course.js. -->
+<div data-course-panel="course">
+<p data-course-lead>Une suite, c’est une liste infinie de nombres. Elle peut décrire un phénomène jour après jour, ou approcher un réel de mieux en mieux. Une question revient toujours : que devient la suite quand le rang est très grand ?</p>
+
+<section data-title="1. Décrire une suite">
+<div>
+<h2>1. Définir et décrire une suite</h2>
+<p>Une <b>suite réelle</b> \((u_n)_{n\in\mathbb N}\) associe un réel \(u_n\) à chaque entier \(n\). Elle peut aussi commencer à un rang \(n_0\). On la définit de trois façons :</p>
+<ul><li><b>explicite</b> : une formule donne \(u_n\), par exemple \({u_n=\dfrac{n}{2^n}}\) ;</li><li><b>par récurrence</b> : un premier terme et une règle, par exemple \(u_0=2\) et \({u_{n+1}=\frac12u_n+3}\) ;</li><li><b>implicite</b> : \(u_n\) est la solution d’un problème qui dépend de \(n\).</li></ul>
+<p><b>Exemple implicite.</b> Pour \(n\ge1\), la fonction \({f_n:x\mapsto x^3+nx-1}\) est continue et strictement croissante sur \(\mathbb R\). De plus, \({f_n(0)=-1&lt;0}\) et \({f_n\left(\frac1n\right)=\frac1{n^3}&gt;0}\). L’équation \({x^3+nx=1}\) a donc une seule solution \(x_n\), et \({0&lt;x_n&lt;\frac1n}\). On ne connaît pas de formule simple, mais on connaît déjà un encadrement.</p>
+<h3>Le vocabulaire</h3>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>La suite est...</th><th>Définition</th></tr></thead><tbody>
+<tr><td><b>majorée</b></td><td>\(\exists M\in\mathbb R,\ \forall n\in\mathbb N,\ u_n\le M\)</td></tr>
+<tr><td><b>minorée</b></td><td>\(\exists m\in\mathbb R,\ \forall n\in\mathbb N,\ u_n\ge m\)</td></tr>
+<tr><td><b>bornée</b></td><td>majorée et minorée</td></tr>
+<tr><td><b>croissante</b></td><td>\(\forall n\in\mathbb N,\ u_{n+1}\ge u_n\)</td></tr>
+<tr><td><b>décroissante</b></td><td>\(\forall n\in\mathbb N,\ u_{n+1}\le u_n\)</td></tr>
+<tr><td><b>monotone</b></td><td>croissante ou décroissante</td></tr>
+<tr><td><b>stationnaire</b></td><td>constante à partir d’un certain rang :<br>\(\exists N\in\mathbb N,\ \forall n\ge N,\ u_n=u_N\)</td></tr>
+</tbody></table></div>
+<p>Avec des inégalités strictes, on dit <b>strictement</b> croissante, décroissante ou monotone.</p>
+<div class="co-key">\[(u_n)\text{ bornée}\iff(|u_n|)\text{ majorée}\]</div>
+<p>En effet, si \({m\le u_n\le M}\), alors \({|u_n|\le\max(|m|,|M|)}\). Et si \({|u_n|\le K}\), alors \({-K\le u_n\le K}\).</p>
+<h3>Trouver le sens de variation</h3>
+<ul><li>Étudie le signe de \({u_{n+1}-u_n}\) : cela marche toujours.</li><li>Si tous les termes sont <b>strictement positifs</b>, tu peux comparer \(\dfrac{u_{n+1}}{u_n}\) à 1.</li></ul>
+<p><b>Exemple.</b> Pour \(n\ge1\) et \({u_n=\dfrac n{2^n}&gt;0}\) : \({\dfrac{u_{n+1}}{u_n}=\dfrac{n+1}{2n}\le1}\). La suite est décroissante à partir du rang 1. Elle ne l’est pas strictement, car \({u_1=u_2=\frac12}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Le majorant \(M\) ne dépend pas de \(n\). Écrire \({u_n\le n+1}\) ne prouve pas que la suite est majorée.</div><div><b>Pour plus tard</b>L’étude générale des suites \({u_{n+1}=f(u_n)}\) et la notion de vitesse de convergence viennent après la dérivation.</div></aside>
+</section>
+
+<section data-title="2. La limite">
+<div>
+<h2>2. La limite, avec des \(\varepsilon\)</h2>
+<p>La suite \((u_n)\) <b>tend vers</b> le réel \(\ell\) si :</p>
+<div class="co-key">\[\forall\varepsilon&gt;0,\ \exists N\in\mathbb N,\ \forall n\ge N,\]\[|u_n-\ell|\le\varepsilon\]</div>
+<p>En mots : choisis une bande autour de \(\ell\), aussi fine que tu veux. À partir d’un certain rang, <b>tous</b> les termes sont dedans. Le rang \(N\) dépend de \(\varepsilon\).</p>
+<p>À gauche, \({u_n=1+\dfrac{2(-1)^n}{n}}\) tend vers 1. À droite, \({v_n=(-1)^n}\) ne tend pas vers 1.</p>
+<div class="co-fig co-lab" data-lab="suitesBande">
+<div class="co-row"><label for="snEps"><b>Rétrécis la bande :</b></label><output for="snEps"></output></div>
+<div class="co-row"><input id="snEps" type="range" min="0" max="8" step="1" value="3"></div>
+<div><svg data-plot="oui" viewBox="0 0 420 300" role="img" aria-label="Termes de la suite qui tend vers 1, avec la bande de demi-largeur epsilon et le rang N"></svg><p>\(u_n\) : après \(N\), tout est dans la bande</p></div>
+<div><svg data-plot="non" viewBox="0 0 300 300" role="img" aria-label="Termes de la suite (−1)^n, avec la même bande autour de 1"></svg><p>\(v_n\) : dès que \(\varepsilon&lt;2\), des termes sortent toujours</p></div>
+<div class="co-row is-picks"><button type="button" data-q="0">Bande large</button><button type="button" data-q="4">Moyenne</button><button type="button" data-q="8">Fine</button></div>
+</div>
+<p>Avec la bande large, les deux suites passent le test. C’est pour cela qu’il faut le réussir pour <b>tout</b> \(\varepsilon&gt;0\).</p>
+<p><b>Exemple.</b> Montrons que \({\frac1n\to0}\). Soit \(\varepsilon&gt;0\). On choisit un entier \({N\ge\frac1\varepsilon}\) (propriété d’Archimède). Pour \(n\ge N\) : \({\left|\frac1n-0\right|\le\frac1N\le\varepsilon}\).</p>
+<h3>Limite infinie</h3>
+<div class="co-key">\[u_n\to+\infty\iff\forall A\in\mathbb R,\ \exists N\in\mathbb N,\]\[\forall n\ge N,\ u_n\ge A\]</div>
+<p>Pour \(-\infty\), on remplace \({u_n\ge A}\) par \({u_n\le A}\).</p>
+<h3>Trois faits de base</h3>
+<ul><li><b>Unicité</b> : si une suite a une limite, finie ou infinie, elle n’en a qu’une. On peut donc écrire \({\lim u_n=\ell}\), ou \({u_n\to\ell}\).</li><li>Une suite est <b>convergente</b> si elle a une limite <b>finie</b>. Sinon, elle est <b>divergente</b>.</li><li>Toute suite convergente est <b>bornée</b>.</li></ul>
+<details><summary>Voir la démonstration</summary><p><b>Unicité.</b> Supposons \({u_n\to\ell}\) et \({u_n\to\ell'}\), deux réels avec \({\ell\ne\ell'}\). On prend \({\varepsilon=\frac{|\ell-\ell'|}{3}&gt;0}\). Pour \(n\) assez grand, \({|\ell-\ell'|\le|\ell-u_n|+|u_n-\ell'|\le2\varepsilon}\). Donc \({3\varepsilon\le2\varepsilon}\) : c’est impossible.</p><p>Une suite convergente est bornée (ci-dessous), donc elle ne tend pas vers \(\pm\infty\). Enfin, une suite ne peut pas être à la fois \({\ge1}\) et \({\le-1}\) à partir d’un certain rang : elle ne tend pas vers \(+\infty\) et vers \(-\infty\).</p><p><b>Bornée.</b> Avec \(\varepsilon=1\), il existe \(N\) tel que \({|u_n|\le|\ell|+1}\) pour tout \(n\ge N\). Avant \(N\), il n’y a qu’un nombre fini de termes. Le plus grand des nombres \({|u_0|,\dots,|u_{N}|,|\ell|+1}\) majore donc \((|u_n|)\).</p></details>
+</div>
+<aside><div><b class="is-trap">Piège</b>Divergente ne veut pas dire « qui tend vers l’infini ». La suite \(((-1)^n)\) diverge, et elle n’a aucune limite.</div><div><b class="is-trap">Piège</b>Bornée ne veut pas dire convergente. Encore \(((-1)^n)\).</div><div><b>À retenir</b>Changer un nombre fini de termes ne change pas la limite.</div></aside>
+</section>
+
+<section data-title="3. Opérations">
+<div>
+<h2>3. Calculer avec les limites</h2>
+<p>Si \({u_n\to\ell}\) et \({v_n\to\ell'}\), avec \(\ell\) et \(\ell'\) réels, alors, pour tous réels \(\lambda\) et \(\mu\) :</p>
+<div class="co-key">\[\lambda u_n+\mu v_n\to\lambda\ell+\mu\ell'\]\[u_nv_n\to\ell\ell'\]\[\frac{u_n}{v_n}\to\frac{\ell}{\ell'}\quad\text{si }\ell'\ne0\]</div>
+<p>Pour le quotient, \(v_n\) n’est pas nul à partir d’un certain rang (partie 4).</p>
+<details><summary>Voir la démonstration</summary><p><b>Combinaison linéaire.</b> Soit \(\varepsilon&gt;0\). À partir d’un certain rang, \({|u_n-\ell|\le\varepsilon'}\) et \({|v_n-\ell'|\le\varepsilon'}\), avec \({\varepsilon'=\frac{\varepsilon}{|\lambda|+|\mu|+1}}\). L’inégalité triangulaire donne \({|\lambda u_n+\mu v_n-\lambda\ell-\mu\ell'|\le(|\lambda|+|\mu|)\,\varepsilon'\le\varepsilon}\).</p><p><b>Produit.</b> \({u_nv_n-\ell\ell'=u_n(v_n-\ell')+\ell'(u_n-\ell)}\). La suite \((u_n)\) est bornée car elle converge. Les deux morceaux tendent vers 0 (produit d’une suite bornée et d’une suite de limite nulle, voir plus bas).</p><p><b>Inverse.</b> À partir d’un certain rang, \({|v_n|\ge\frac{|\ell'|}2}\). Alors \({\left|\frac1{v_n}-\frac1{\ell'}\right|=\frac{|v_n-\ell'|}{|v_n||\ell'|}\le\frac{2}{\ell'^2}|v_n-\ell'|}\), et on conclut.</p></details>
+<h3>Bornée × limite nulle</h3>
+<div class="co-key">\[(u_n)\text{ bornée et }v_n\to0\]\[\implies u_nv_n\to0\]</div>
+<p>Si \({|u_n|\le K}\) avec \(K&gt;0\), il suffit d’attendre que \({|v_n|\le\frac\varepsilon K}\). <b>Exemple :</b> \({\dfrac{\sin n}{n}\to0}\). Pourtant, on ne sait rien de la limite de \(\sin n\).</p>
+<h3>Avec l’infini</h3>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th>Si \(u_n\to\)</th><th>et \(v_n\to\)</th><th>alors</th></tr></thead><tbody>
+<tr><td>\(\ell\) réel</td><td>\(+\infty\)</td><td>\({u_n+v_n\to+\infty}\) et \({\dfrac{u_n}{v_n}\to0}\)</td></tr>
+<tr><td>\(+\infty\)</td><td>\(+\infty\)</td><td>\({u_n+v_n\to+\infty}\) et \({u_nv_n\to+\infty}\)</td></tr>
+<tr><td>\(\ell&gt;0\)</td><td>\(+\infty\)</td><td>\({u_nv_n\to+\infty}\)</td></tr>
+<tr><td>\(\ell&lt;0\)</td><td>\(+\infty\)</td><td>\({u_nv_n\to-\infty}\)</td></tr>
+</tbody></table></div>
+<p>Si \({v_n\to0}\) avec \({v_n&gt;0}\) à partir d’un certain rang, alors \({\dfrac1{v_n}\to+\infty}\). Avec \({v_n&lt;0}\), c’est \(-\infty\).</p>
+<h3>Les formes indéterminées</h3>
+<p>Ce sont \({\infty-\infty}\), \({0\times\infty}\), \(\dfrac\infty\infty\) et \(\dfrac00\). Le tableau ne conclut pas : tout peut arriver.</p>
+<ul><li>\({n^2-n\to+\infty}\), mais \({(n+1)-n\to1}\).</li><li>\({\dfrac1n\times n^2\to+\infty}\), mais \({\dfrac1{n^2}\times n\to0}\).</li></ul>
+<p>Pour lever l’indétermination, <b>factorise par le terme dominant</b>, ou utilise la quantité conjuguée :\[\frac{3n^2-n}{n^2+5}=\frac{3-\frac1n}{1+\frac5{n^2}}\to3\]\[\sqrt{n+1}-\sqrt n=\frac{1}{\sqrt{n+1}+\sqrt n}\to0\]</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Si \({v_n\to0}\) et change toujours de signe, \(\dfrac1{v_n}\) n’a pas de limite. Exemple : \({v_n=\dfrac{(-1)^n}n}\).</div><div><b>Vu au lycée</b>Pour \(a&gt;0\) et \(q&gt;1\) : \({\dfrac{\ln n}{n^a}\to0}\) et \({\dfrac{n^a}{q^n}\to0}\).</div><div><b class="is-trap">Piège</b>\(1^\infty\) est aussi une forme indéterminée. Pour une puissance, écris \({u^v=e^{v\ln u}}\).</div></aside>
+</section>
+
+<section data-title="4. Inégalités">
+<div>
+<h2>4. Limites et inégalités</h2>
+<h3>Passer à la limite</h3>
+<p>On suppose \({u_n\to\ell}\) et \({v_n\to\ell'}\), deux réels. Si \({u_n\le v_n}\) à partir d’un certain rang, alors :</p>
+<div class="co-key">\[\ell\le\ell'\]</div>
+<p>Seules les inégalités <b>larges</b> passent à la limite. On a \({\frac1n&gt;0}\) pour tout \(n\ge1\), mais la limite est 0.</p>
+<h3>Du signe de la limite au signe de la suite</h3>
+<p>Si \({u_n\to\ell}\) avec \({\ell&gt;0}\), alors \({u_n&gt;0}\) à partir d’un certain rang. Et même mieux, pour \(n\) assez grand :</p>
+<div class="co-key">\[u_n\in\left]\frac\ell2,\frac{3\ell}2\right[\]</div>
+<details><summary>Voir les démonstrations</summary><p><b>Le signe.</b> On prend \({\varepsilon=\frac\ell3&gt;0}\) dans la définition. Pour \(n\) assez grand, \({\frac{2\ell}3\le u_n\le\frac{4\ell}3}\). Ce segment est contenu dans \({\left]\frac\ell2,\frac{3\ell}2\right[}\).</p><p><b>Le passage à la limite.</b> Si on avait \({\ell&gt;\ell'}\), alors \({u_n-v_n\to\ell-\ell'&gt;0}\). On aurait donc \({u_n-v_n&gt;0}\) à partir d’un certain rang. C’est contraire à \({u_n\le v_n}\).</p></details>
+<h3>Le théorème d’encadrement</h3>
+<p>Si \({v_n\le u_n\le w_n}\) à partir d’un certain rang, et si \((v_n)\) et \((w_n)\) convergent vers la <b>même</b> limite \(\ell\), alors \((u_n)\) <b>converge</b> et \({u_n\to\ell}\). Ce théorème prouve que la limite existe.</p>
+<p>La forme la plus utile :</p>
+<div class="co-key">\[|u_n-\ell|\le v_n\text{ et }v_n\to0\]\[\implies u_n\to\ell\]</div>
+<details><summary>Voir la démonstration</summary><p>Soit \(\varepsilon&gt;0\). À partir d’un certain rang, \({\ell-\varepsilon\le v_n}\), \({w_n\le\ell+\varepsilon}\) et \({v_n\le u_n\le w_n}\). Donc \({\ell-\varepsilon\le u_n\le\ell+\varepsilon}\), c’est-à-dire \({|u_n-\ell|\le\varepsilon}\).</p><p>La deuxième forme : \({\ell-v_n\le u_n\le\ell+v_n}\).</p></details>
+<p><b>Exemple.</b> Soit \({S_n=\displaystyle\sum_{k=1}^n\frac{n}{n^2+k}}\) pour \(n\ge1\). Il y a \(n\) termes. Chacun est entre \(\dfrac n{n^2+n}\) et \(\dfrac n{n^2+1}\). Donc :\[\frac{n^2}{n^2+n}\le S_n\le\frac{n^2}{n^2+1}\]Les deux bords tendent vers 1, donc \({S_n\to1}\).</p>
+<h3>Vers l’infini, un seul côté suffit</h3>
+<ul><li>Si \({u_n\ge v_n}\) à partir d’un certain rang et \({v_n\to+\infty}\), alors \({u_n\to+\infty}\).</li><li>Si \({u_n\le v_n}\) à partir d’un certain rang et \({v_n\to-\infty}\), alors \({u_n\to-\infty}\).</li></ul>
+<p><b>Exemple.</b> \({n+\cos n\ge n-1}\), donc \({n+\cos n\to+\infty}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Écris \({\ell\le\ell'}\) seulement si tu sais <b>déjà</b> que les deux limites existent. Si tu ne le sais pas, il faut l’encadrement.</div><div><b>Exemple express</b>La suite implicite de la partie 1 : \({0&lt;x_n&lt;\frac1n}\), donc \({x_n\to0}\).</div><div><b>Au concours</b>La majoration \({|u_n-\ell|\le v_n}\) donne aussi l’erreur commise. Plus \((v_n)\) va vite vers 0, meilleure est l’approximation.</div></aside>
+</section>
+
+<section data-title="5. Limite monotone">
+<div>
+<h2>5. Le théorème de la limite monotone</h2>
+<p><b>Toute suite monotone possède une limite</b>, finie ou infinie.</p>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th>Suite</th><th>Condition</th><th>Conclusion</th></tr></thead><tbody>
+<tr><td rowspan="2">Croissante</td><td>majorée</td><td>converge vers \(\sup\{u_n,\ n\in\mathbb N\}\)</td></tr>
+<tr><td>non majorée</td><td>tend vers \(+\infty\)</td></tr>
+<tr><td rowspan="2">Décroissante</td><td>minorée</td><td>converge vers \(\inf\{u_n,\ n\in\mathbb N\}\)</td></tr>
+<tr><td>non minorée</td><td>tend vers \(-\infty\)</td></tr>
+</tbody></table></div>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 300" role="img" aria-label="Suite croissante majorée par M : ses termes montent vers ℓ, le plus petit des majorants, sans atteindre M"><path class="ax" d="M44 16V262H590"/><path class="dash" d="M44 37.0H590M44 82.0H590"/><text class="it" x="14" y="44.0">M</text><text class="it vt" x="18" y="90.0">ℓ</text><text class="sm" x="590" y="29.0" text-anchor="end">un majorant</text><text class="sm vt" x="590" y="140.0" text-anchor="end">la limite : le plus petit majorant</text><text class="it" x="572" y="290">n</text><circle cx="60.0" cy="238.0" r="5" fill="var(--tone)"/><circle cx="90.0" cy="199.0" r="5" fill="var(--tone)"/><circle cx="120.0" cy="169.8" r="5" fill="var(--tone)"/><circle cx="150.0" cy="147.8" r="5" fill="var(--tone)"/><circle cx="180.0" cy="131.4" r="5" fill="var(--tone)"/><circle cx="210.0" cy="119.0" r="5" fill="var(--tone)"/><circle cx="240.0" cy="109.8" r="5" fill="var(--tone)"/><circle cx="270.0" cy="102.8" r="5" fill="var(--tone)"/><circle cx="300.0" cy="97.6" r="5" fill="var(--tone)"/><circle cx="330.0" cy="93.7" r="5" fill="var(--tone)"/><circle cx="360.0" cy="90.8" r="5" fill="var(--tone)"/><circle cx="390.0" cy="88.6" r="5" fill="var(--tone)"/><circle cx="420.0" cy="86.9" r="5" fill="var(--tone)"/><circle cx="450.0" cy="85.7" r="5" fill="var(--tone)"/><circle cx="480.0" cy="84.8" r="5" fill="var(--tone)"/><circle cx="510.0" cy="84.1" r="5" fill="var(--tone)"/><circle cx="540.0" cy="83.6" r="5" fill="var(--tone)"/><circle cx="570.0" cy="83.2" r="5" fill="var(--tone)"/></svg></div>
+<p><b>Démonstration.</b> Soit \((u_n)\) une suite croissante.</p>
+<ul><li><b>Cas majoré.</b> L’ensemble des termes est non vide et majoré. Il a donc une borne supérieure \(\ell\). Soit \(\varepsilon&gt;0\). Comme \({\ell-\varepsilon}\) n’est pas un majorant, il existe \(N\) tel que \({u_N&gt;\ell-\varepsilon}\). Pour \(n\ge N\), la croissance donne \({\ell-\varepsilon&lt;u_N\le u_n\le\ell}\). Donc \({|u_n-\ell|\le\varepsilon}\).</li><li><b>Cas non majoré.</b> Soit \(A\in\mathbb R\). Il existe \(N\) tel que \({u_N&gt;A}\). Pour \(n\ge N\), \({u_n\ge u_N&gt;A}\). Donc \({u_n\to+\infty}\).</li></ul>
+<p>Pour une suite décroissante, on applique ce résultat à \((-u_n)\).</p>
+<p><b>Exemple.</b> Soit \({H_n=\displaystyle\sum_{k=1}^n\frac1k}\) pour \(n\ge1\). La suite est croissante. De plus :\[H_{2n}-H_n=\sum_{k=n+1}^{2n}\frac1k\ge n\times\frac1{2n}=\frac12\]Si \(H_n\) convergeait vers \(\ell\), la différence tendrait vers \({\ell-\ell=0}\). C’est impossible. Donc \({H_n\to+\infty}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Croissante et majorée par \(M\) ne donne pas \({u_n\to M}\). On sait seulement que \({u_n\le\ell\le M}\).</div><div><b class="is-trap">Piège</b>Il faut la bonne borne. « Croissante et positive » ne prouve pas la convergence. « Décroissante et positive » la prouve.</div><div><b>À retenir</b>Ce théorème prouve que la limite existe <b>sans la calculer</b>.</div></aside>
+</section>
+
+<section data-title="6. Suites adjacentes">
+<div>
+<h2>6. Les suites adjacentes</h2>
+<p>Deux suites réelles \((u_n)\) et \((v_n)\) sont <b>adjacentes</b> si :</p>
+<ul><li>l’une est croissante (disons \((u_n)\)) ;</li><li>l’autre est décroissante (disons \((v_n)\)) ;</li><li>\({v_n-u_n\to0}\).</li></ul>
+<p><b>Théorème.</b> Deux suites adjacentes convergent, et vers la même limite \(\ell\). De plus, pour tout \(n\) :</p>
+<div class="co-key">\[u_n\le\ell\le v_n\]</div>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 300" role="img" aria-label="Deux suites adjacentes : les termes u_n montent, les termes v_n descendent, et la limite ℓ est toujours entre les deux"><path class="ax" d="M44 16V262H590"/><path class="dash" d="M44 112.6H590"/><text class="it" x="16" y="120.6">ℓ</text><text class="it" x="572" y="290">n</text><path class="ax" style="stroke:#C9D3E4" d="M66 251.2V36.2"/><path class="ax" style="stroke:#C9D3E4" d="M112 197.5V90.0"/><path class="ax" style="stroke:#C9D3E4" d="M158 173.6V101.9"/><path class="ax" style="stroke:#C9D3E4" d="M204 160.2V106.4"/><path class="ax" style="stroke:#C9D3E4" d="M250 151.6V108.6"/><path class="ax" style="stroke:#C9D3E4" d="M296 145.6V109.8"/><path class="ax" style="stroke:#C9D3E4" d="M342 141.2V110.5"/><path class="ax" style="stroke:#C9D3E4" d="M388 137.9V111.0"/><path class="ax" style="stroke:#C9D3E4" d="M434 135.2V111.3"/><path class="ax" style="stroke:#C9D3E4" d="M480 133.0V111.5"/><path class="ax" style="stroke:#C9D3E4" d="M526 131.3V111.7"/><path class="ax" style="stroke:#C9D3E4" d="M572 129.8V111.9"/><circle cx="66.0" cy="251.2" r="5" fill="var(--tone)"/><circle cx="66.0" cy="36.2" r="5" fill="#B8620E"/><circle cx="112.0" cy="197.5" r="5" fill="var(--tone)"/><circle cx="112.0" cy="90.0" r="5" fill="#B8620E"/><circle cx="158.0" cy="173.6" r="5" fill="var(--tone)"/><circle cx="158.0" cy="101.9" r="5" fill="#B8620E"/><circle cx="204.0" cy="160.2" r="5" fill="var(--tone)"/><circle cx="204.0" cy="106.4" r="5" fill="#B8620E"/><circle cx="250.0" cy="151.6" r="5" fill="var(--tone)"/><circle cx="250.0" cy="108.6" r="5" fill="#B8620E"/><circle cx="296.0" cy="145.6" r="5" fill="var(--tone)"/><circle cx="296.0" cy="109.8" r="5" fill="#B8620E"/><circle cx="342.0" cy="141.2" r="5" fill="var(--tone)"/><circle cx="342.0" cy="110.5" r="5" fill="#B8620E"/><circle cx="388.0" cy="137.9" r="5" fill="var(--tone)"/><circle cx="388.0" cy="111.0" r="5" fill="#B8620E"/><circle cx="434.0" cy="135.2" r="5" fill="var(--tone)"/><circle cx="434.0" cy="111.3" r="5" fill="#B8620E"/><circle cx="480.0" cy="133.0" r="5" fill="var(--tone)"/><circle cx="480.0" cy="111.5" r="5" fill="#B8620E"/><circle cx="526.0" cy="131.3" r="5" fill="var(--tone)"/><circle cx="526.0" cy="111.7" r="5" fill="#B8620E"/><circle cx="572.0" cy="129.8" r="5" fill="var(--tone)"/><circle cx="572.0" cy="111.9" r="5" fill="#B8620E"/><text class="sm" x="130" y="42" style="fill:#B8620E">la suite v descend</text><text class="sm vt" x="180" y="222">la suite u monte</text></svg></div>
+<details><summary>Voir la démonstration</summary><p>La suite \((v_n-u_n)\) est décroissante et tend vers 0. Elle est donc positive : \({u_n\le v_n}\) pour tout \(n\).</p><p>Alors \({u_n\le v_n\le v_0}\) : \((u_n)\) est croissante et majorée, donc elle converge vers un réel \(\ell\). De même, \({v_n\ge u_n\ge u_0}\) : \((v_n)\) est décroissante et minorée, donc elle converge vers un réel \(\ell'\).</p><p>Enfin, \({\ell'-\ell=\lim(v_n-u_n)=0}\). La croissance de \((u_n)\) donne \({u_n\le\ell}\), et la décroissance de \((v_n)\) donne \({\ell\le v_n}\).</p></details>
+<p><b>Exemple</b> (celui de la figure). Pour \(n\ge1\), on pose \({u_n=\displaystyle\sum_{k=1}^n\frac1{k^2}}\) et \({v_n=u_n+\dfrac1n}\).</p>
+<ul><li>\({u_{n+1}-u_n=\dfrac1{(n+1)^2}&gt;0}\) : \((u_n)\) est croissante.</li><li>\({\dfrac1{n+1}-\dfrac1n=\dfrac{-1}{n(n+1)}}\), donc \({v_{n+1}-v_n=\dfrac1{(n+1)^2}-\dfrac1{n(n+1)}}\). C’est \({\dfrac{-1}{n(n+1)^2}&lt;0}\) : \((v_n)\) est décroissante.</li><li>\({v_n-u_n=\dfrac1n\to0}\).</li></ul>
+<p>Les deux suites convergent donc vers un même réel \(\ell\).</p>
+<h3>Approcher un réel</h3>
+<p>Comme \({0\le\ell-u_n\le v_n-u_n}\), tu connais l’erreur. Ici, \({0\le\ell-u_n\le\frac1n}\) : au rang 100, l’erreur est au plus \(0{,}01\).</p>
+<p>Autre exemple : pour tout réel \(x\), les valeurs décimales approchées par défaut et par excès\[d_n=\frac{\lfloor10^nx\rfloor}{10^n}\qquad d_n+\frac1{10^n}\]sont adjacentes, de limite \(x\). On avance d’un chiffre à chaque rang.</p>
+</div>
+<aside><div><b>Au concours</b>Écris les trois points de la définition, un par ligne, puis cite le théorème.</div><div><b class="is-trap">Piège</b>Il ne suffit pas que \({v_n-u_n\to0}\). Avec \({u_n=v_n=n}\), la différence est nulle, mais rien ne converge.</div></aside>
+</section>
+
+<section data-title="7. Suites extraites">
+<div>
+<h2>7. Les suites extraites</h2>
+<p>On garde seulement certains termes d’une suite, dans l’ordre. Une <b>suite extraite</b> de \((u_n)\) est une suite \((u_{\varphi(n)})\), où \({\varphi:\mathbb N\to\mathbb N}\) est <b>strictement croissante</b>.</p>
+<p>Exemples : \((u_{2n})\) (rangs pairs), \((u_{2n+1})\) (rangs impairs), \((u_{n+1})\), \((u_{n^2})\).</p>
+<p><b>Théorème.</b> Si \((u_n)\) a une limite, finie ou infinie, toutes ses suites extraites ont la même limite.</p>
+<details><summary>Voir la démonstration</summary><p>D’abord, \({\varphi(n)\ge n}\) pour tout \(n\), par récurrence. On a \({\varphi(0)\ge0}\). Et si \({\varphi(n)\ge n}\), alors \({\varphi(n+1)&gt;\varphi(n)\ge n}\), donc \({\varphi(n+1)\ge n+1}\).</p><p>Supposons \({u_n\to\ell}\) réel. Soit \(\varepsilon&gt;0\) et \(N\) le rang associé. Pour \(n\ge N\), \({\varphi(n)\ge n\ge N}\), donc \({|u_{\varphi(n)}-\ell|\le\varepsilon}\). Pour une limite infinie, c’est le même argument avec \(A\).</p></details>
+<h3>Montrer qu’une suite diverge</h3>
+<p>Si deux suites extraites ont des limites différentes, alors \((u_n)\) n’a <b>pas de limite</b>.</p>
+<p><b>Exemple.</b> \({u_n=(-1)^n\left(1+\dfrac1n\right)}\) : \({u_{2n}\to1}\) et \({u_{2n+1}\to-1}\). La suite diverge.</p>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 300" role="img" aria-label="La suite (−1)^n (1 + 1/n) : les termes de rang pair vont vers 1, ceux de rang impair vont vers −1"><path class="ax" d="M44 16V284M44 150H590"/><path class="dash" d="M44 88H590M44 212H590"/><text class="sm" x="34" y="94" text-anchor="end">1</text><text class="sm" x="36" y="218" text-anchor="end">−1</text><text class="it" x="574" y="142">n</text><circle cx="61.0" cy="274.0" r="5" fill="#B8620E"/><circle cx="92.0" cy="57.0" r="5" fill="var(--tone)"/><circle cx="123.0" cy="232.7" r="5" fill="#B8620E"/><circle cx="154.0" cy="72.5" r="5" fill="var(--tone)"/><circle cx="185.0" cy="224.4" r="5" fill="#B8620E"/><circle cx="216.0" cy="77.7" r="5" fill="var(--tone)"/><circle cx="247.0" cy="220.9" r="5" fill="#B8620E"/><circle cx="278.0" cy="80.2" r="5" fill="var(--tone)"/><circle cx="309.0" cy="218.9" r="5" fill="#B8620E"/><circle cx="340.0" cy="81.8" r="5" fill="var(--tone)"/><circle cx="371.0" cy="217.6" r="5" fill="#B8620E"/><circle cx="402.0" cy="82.8" r="5" fill="var(--tone)"/><circle cx="433.0" cy="216.8" r="5" fill="#B8620E"/><circle cx="464.0" cy="83.6" r="5" fill="var(--tone)"/><circle cx="495.0" cy="216.1" r="5" fill="#B8620E"/><circle cx="526.0" cy="84.1" r="5" fill="var(--tone)"/><circle cx="557.0" cy="215.6" r="5" fill="#B8620E"/><text class="sm vt" x="180" y="40">rangs pairs : vers 1</text><text class="sm" style="fill:#B8620E" x="180" y="272">rangs impairs : vers −1</text></svg></div>
+<h3>Montrer qu’une suite converge</h3>
+<p>Les rangs pairs et impairs, à eux deux, couvrent tous les rangs. D’où :</p>
+<div class="co-key">\[u_{2n}\to\ell\text{ et }u_{2n+1}\to\ell\]\[\implies u_n\to\ell\]</div>
+<details><summary>Voir la démonstration</summary><p>Pour \(\ell\) réel : soit \(\varepsilon&gt;0\). Il existe \(N_1\) tel que \({|u_{2n}-\ell|\le\varepsilon}\) pour \(n\ge N_1\), et \(N_2\) tel que \({|u_{2n+1}-\ell|\le\varepsilon}\) pour \(n\ge N_2\). On pose \({N=\max(2N_1,2N_2+1)}\).</p><p>Soit \(p\ge N\). Si \({p=2n}\), alors \({n\ge N_1}\). Si \({p=2n+1}\), alors \({n\ge N_2}\). Dans les deux cas, \({|u_p-\ell|\le\varepsilon}\). Le cas infini est identique.</p></details>
+<p><b>Exemple.</b> Soit \({S_n=\displaystyle\sum_{k=1}^n\frac{(-1)^{k+1}}k}\). Alors \({S_{2n+2}-S_{2n}=\frac1{2n+1}-\frac1{2n+2}&gt;0}\), \({S_{2n+3}-S_{2n+1}=\frac1{2n+3}-\frac1{2n+2}&lt;0}\) et \({S_{2n+1}-S_{2n}=\frac1{2n+1}\to0}\). Les suites \((S_{2n})\) et \((S_{2n+1})\) sont adjacentes : elles ont la même limite. Donc \((S_n)\) converge.</p>
+<h3>Le théorème de Bolzano-Weierstrass</h3>
+<p><b>MPSI.</b> <b>Théorème.</b> De toute suite réelle <b>bornée</b>, on peut extraire une suite <b>convergente</b>.</p>
+<details><summary>Voir la démonstration par dichotomie</summary><p>Tous les termes sont dans un segment \([a_0,b_0]\). On coupe ce segment en deux. L’une des deux moitiés, au moins, contient \(u_k\) pour une infinité d’indices \(k\). On la garde : c’est \([a_1,b_1]\). On recommence.</p><p>\((a_n)\) est croissante, \((b_n)\) est décroissante et \({b_n-a_n=\dfrac{b_0-a_0}{2^n}\to0}\). Ces suites sont adjacentes : elles tendent vers un même réel \(\ell\).</p><p>On pose \({\varphi(0)=0}\). Si \(\varphi(n)\) est choisi, on prend \({\varphi(n+1)&gt;\varphi(n)}\) tel que \({u_{\varphi(n+1)}\in[a_{n+1},b_{n+1}]}\). C’est possible, car il y a une infinité d’indices. Alors \({a_n\le u_{\varphi(n)}\le b_n}\), donc \({u_{\varphi(n)}\to\ell}\) par encadrement.</p></details>
+<p><b>Exemple.</b> \({(\cos n)}\) est bornée. Elle a donc une suite extraite convergente, même si on ne sait pas l’écrire.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Une seule suite extraite qui converge ne prouve rien pour \((u_n)\).</div><div><b class="is-trap">Piège</b>\(u_{2n+1}\) est le terme de rang \({2n+1}\). Ce n’est pas \({u_{2n}+1}\).</div><div><b>Au concours</b>Pour \((u_{2n})\) et \((u_{2n+1})\), il faut la <b>même</b> limite. Vérifie-la avant de conclure.</div></aside>
+</section>
+
+<section data-title="8. Densité et sup">
+<div>
+<h2>8. Densité et borne supérieure avec des suites</h2>
+<p>Rappel : une partie \(A\) de \(\mathbb R\) est <b>dense</b> dans \(\mathbb R\) si elle rencontre tout intervalle ouvert non vide.</p>
+<p><b>Théorème.</b> \(A\) est dense dans \(\mathbb R\) si, et seulement si :</p>
+<div class="co-key">\[\forall x\in\mathbb R,\ \exists(a_n)\in A^{\mathbb N},\ a_n\to x\]</div>
+<details><summary>Voir la démonstration</summary><p><b>Sens direct.</b> Soit \(x\in\mathbb R\). Pour chaque \(n\in\mathbb N\), l’intervalle \({\left]x-\frac1{n+1},x+\frac1{n+1}\right[}\) contient un élément \(a_n\) de \(A\). Alors \({|a_n-x|\le\frac1{n+1}\to0}\), donc \({a_n\to x}\).</p><p><b>Réciproque.</b> Soit \({]a,b[}\) un intervalle ouvert non vide, \(x\) son milieu et \((a_n)\) une suite de \(A\) qui tend vers \(x\). Avec \({\varepsilon=\frac{b-a}4}\), on a \({a_n\in]a,b[}\) pour \(n\) assez grand. Donc \(A\) rencontre \({]a,b[}\).</p></details>
+<p><b>Applications.</b> Soit \(x\in\mathbb R\) et \({d_n=\dfrac{\lfloor10^nx\rfloor}{10^n}}\). On a \({d_n\le x&lt;d_n+10^{-n}}\), donc \({d_n\to x}\).</p>
+<ul><li>Chaque \(d_n\) est décimal : l’ensemble des <b>nombres décimaux</b> est dense dans \(\mathbb R\).</li><li>Tout décimal est rationnel : \(\mathbb Q\) est dense dans \(\mathbb R\).</li></ul>
+<h3>Atteindre la borne supérieure</h3>
+<p>Soit \(X\) une partie <b>non vide</b> de \(\mathbb R\).</p>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th>Si \(X\) est...</th><th>il existe une suite d’éléments de \(X\) qui tend vers</th></tr></thead><tbody>
+<tr><td>majorée</td><td>\(\sup X\)</td></tr>
+<tr><td>non majorée</td><td>\(+\infty\)</td></tr>
+<tr><td>minorée</td><td>\(\inf X\)</td></tr>
+<tr><td>non minorée</td><td>\(-\infty\)</td></tr>
+</tbody></table></div>
+<details><summary>Voir la démonstration</summary><p><b>Majorée.</b> Soit \({s=\sup X}\). Pour tout \(n\in\mathbb N\), \({s-\frac1{n+1}}\) n’est pas un majorant de \(X\). Il existe donc \({x_n\in X}\) avec \({s-\frac1{n+1}&lt;x_n\le s}\). Par encadrement, \({x_n\to s}\).</p><p><b>Non majorée.</b> Pour tout \(n\), \(n\) n’est pas un majorant de \(X\). Il existe donc \({x_n\in X}\) avec \({x_n&gt;n}\). Par minoration, \({x_n\to+\infty}\).</p></details>
+<p><b>En pratique.</b> Si \(M\) est un majorant de \(X\) et si une suite d’éléments de \(X\) tend vers \(M\), alors \({M=\sup X}\). En effet, tout majorant \(M'\) vérifie \({x_n\le M'}\), donc \({M\le M'}\) à la limite.</p>
+<p><b>Exemple.</b> \({X=\left\{(-1)^n+\frac1n,\ n\ge1\right\}}\). Tous les éléments sont \({&gt;-1}\). Et les termes de rang impair, \({-1+\frac1{2n+1}}\), tendent vers \(-1\). Donc \({\inf X=-1}\), et cette borne n’est pas atteinte.</p>
+</div>
+<aside><div><b>Exemple express</b>Les irrationnels aussi sont denses. Pour \(x\) réel, \({d_n+\dfrac{\sqrt2}{n+1}}\) est irrationnel et tend vers \(x\).</div><div><b>À retenir</b>La borne \(\sup X\) n’est pas toujours dans \(X\). Mais on peut toujours s’en approcher avec une suite de \(X\).</div></aside>
+</section>
+
+<section data-title="9. Suites complexes">
+<div>
+<h2>9. Les suites complexes</h2>
+<p>On garde les mêmes définitions, avec le <b>module</b> à la place de la valeur absolue. Une suite complexe \((z_n)\) est <b>bornée</b> si \((|z_n|)\) est majorée. Elle <b>converge</b> vers \(\ell\in\mathbb C\) si :</p>
+<div class="co-key">\[|z_n-\ell|\to0\]</div>
+<p>Sur un dessin, \(\varepsilon\) donne un <b>disque</b> de centre \(\ell\). À partir d’un certain rang, tous les points sont dans ce disque.</p>
+<div class="co-fig"><svg viewBox="0 0 300 300" style="max-width:320px" role="img" aria-label="Les points d’affixe z_n tournent en spirale vers 0 et finissent tous dans le petit disque de centre 0"><path class="ax" d="M10 150H296M150 290V14"/><circle class="dash" cx="150" cy="150" r="35.4"/><path class="ax" style="stroke:#B9C3D6" d="M268.0 150.0L242.0 96.9L197.8 67.2L150.0 64.0L111.3 83.0L89.7 115.2L87.3 150.0L101.1 178.2L124.6 194.0L150.0 195.7L170.6 185.6L182.1 168.5L183.3 150.0L176.0 135.0L163.5 126.6L150.0 125.7L139.1 131.1L133.0 140.2L132.3 150.0L136.2 158.0L142.8 162.4L150.0 162.9L155.8 160.1L159.1 155.2L159.4 150.0L157.3 145.8L153.8 143.4L150.0 143.1L146.9 144.7L145.2 147.2L145.0 150.0"/><circle cx="268.0" cy="150.0" r="4.5" fill="#B8620E"/><circle cx="242.0" cy="96.9" r="4.5" fill="#B8620E"/><circle cx="197.8" cy="67.2" r="4.5" fill="#B8620E"/><circle cx="150.0" cy="64.0" r="4.5" fill="#B8620E"/><circle cx="111.3" cy="83.0" r="4.5" fill="#B8620E"/><circle cx="89.7" cy="115.2" r="4.5" fill="#B8620E"/><circle cx="87.3" cy="150.0" r="4.5" fill="#B8620E"/><circle cx="101.1" cy="178.2" r="4.5" fill="#B8620E"/><circle cx="124.6" cy="194.0" r="4.5" fill="#B8620E"/><circle cx="150.0" cy="195.7" r="4.5" fill="#B8620E"/><circle cx="170.6" cy="185.6" r="4.5" fill="#B8620E"/><circle cx="182.1" cy="168.5" r="4.5" fill="#B8620E"/><circle cx="183.3" cy="150.0" r="4.5" fill="var(--tone)"/><circle cx="176.0" cy="135.0" r="4.5" fill="var(--tone)"/><circle cx="163.5" cy="126.6" r="4.5" fill="var(--tone)"/><circle cx="150.0" cy="125.7" r="4.5" fill="var(--tone)"/><circle cx="139.1" cy="131.1" r="4.5" fill="var(--tone)"/><circle cx="133.0" cy="140.2" r="4.5" fill="var(--tone)"/><circle cx="132.3" cy="150.0" r="4.5" fill="var(--tone)"/><circle cx="136.2" cy="158.0" r="4.5" fill="var(--tone)"/><circle cx="142.8" cy="162.4" r="4.5" fill="var(--tone)"/><circle cx="150.0" cy="162.9" r="4.5" fill="var(--tone)"/><circle cx="155.8" cy="160.1" r="4.5" fill="var(--tone)"/><circle cx="159.1" cy="155.2" r="4.5" fill="var(--tone)"/><circle cx="159.4" cy="150.0" r="4.5" fill="var(--tone)"/><circle cx="157.3" cy="145.8" r="4.5" fill="var(--tone)"/><circle cx="153.8" cy="143.4" r="4.5" fill="var(--tone)"/><circle cx="150.0" cy="143.1" r="4.5" fill="var(--tone)"/><circle cx="146.9" cy="144.7" r="4.5" fill="var(--tone)"/><circle cx="145.2" cy="147.2" r="4.5" fill="var(--tone)"/><circle cx="145.0" cy="150.0" r="4.5" fill="var(--tone)"/><text class="it" x="264" y="172" font-size="17">z<tspan font-size="70%" dy="4" font-style="normal">0</tspan></text><text class="it" x="251" y="99" font-size="17">z<tspan font-size="70%" dy="4" font-style="normal">1</tspan></text><text class="it" x="207" y="65" font-size="17">z<tspan font-size="70%" dy="4" font-style="normal">2</tspan></text></svg></div>
+<p>Sur la figure, \({z_n=a^n}\) avec \({a=0{,}9\,e^{i\pi/6}}\). Les points tournent et tendent vers 0.</p>
+<h3>Se ramener à deux suites réelles</h3>
+<div class="co-key">\[z_n\to\ell\iff\begin{cases}\operatorname{Re}(z_n)\to\operatorname{Re}(\ell)\\ \operatorname{Im}(z_n)\to\operatorname{Im}(\ell)\end{cases}\]</div>
+<details><summary>Voir la démonstration</summary><p>Pour tout complexe \(z\) : \({|\operatorname{Re}z|\le|z|}\), \({|\operatorname{Im}z|\le|z|}\) et \({|z|\le|\operatorname{Re}z|+|\operatorname{Im}z|}\). On applique ces inégalités à \({z=z_n-\ell}\), puis le théorème d’encadrement.</p></details>
+<p><b>Exemple.</b> \({z_n=\dfrac{n+1}n+\dfrac{i}{2^n}\to1+0i=1}\).</p>
+<ul><li><b>Ce qui reste vrai :</b> l’unicité de la limite, « convergente implique bornée », les opérations sur les limites finies, « bornée × limite nulle », les suites extraites.</li><li><b>Ce qui n’a plus de sens :</b> tout ce qui utilise l’ordre. Pas de suite monotone, pas d’encadrement, pas de suites adjacentes, pas de limite \({\pm\infty}\).</li></ul>
+<h3>La suite \((a^n)\), avec \(a\in\mathbb C\)</h3>
+<ul><li>\({|a|&lt;1}\) : \({a^n\to0}\), car \({|a^n|=|a|^n\to0}\).</li><li>\({a=1}\) : la suite est constante, égale à 1.</li><li>Tous les autres cas : la suite diverge.</li></ul>
+<details><summary>Voir la démonstration</summary><p>Si \({|a|&gt;1}\), alors \({|a|^n\to+\infty}\) : la suite n’est pas bornée, donc elle diverge.</p><p>Si \({|a|=1}\), supposons que \({a^n\to\ell}\). Comme \({\bigl||a^n|-|\ell|\bigr|\le|a^n-\ell|}\), on a \({|\ell|=1}\), donc \({\ell\ne0}\). De plus, \({a^{n+1}\to\ell}\) (suite extraite) et \({a^{n+1}=a\times a^n\to a\ell}\). Par unicité, \({a\ell=\ell}\), donc \({a=1}\).</p></details>
+<p><b>MPSI.</b> Bolzano-Weierstrass reste vrai : toute suite complexe bornée a une suite extraite convergente.</p>
+<details><summary>Voir la démonstration</summary><p>Soit \({z_n=x_n+iy_n}\), bornée. Alors \((x_n)\) et \((y_n)\) sont bornées. On extrait \({x_{\varphi(n)}\to x}\). La suite \((y_{\varphi(n)})\) est bornée : on en extrait \({y_{\varphi(\psi(n))}\to y}\). La suite \((x_{\varphi(\psi(n))})\) tend toujours vers \(x\). Donc \({z_{\varphi(\psi(n))}\to x+iy}\).</p></details>
+</div>
+<aside><div><b class="is-trap">Piège</b>N’écris jamais \({z_n\le w_n}\) avec des complexes. On compare des <b>modules</b>, qui sont des réels.</div><div><b class="is-trap">Piège</b>\({|z_n|\to|\ell|}\) ne donne pas \({z_n\to\ell}\), sauf si \({\ell=0}\). Exemple : \({|i^n|=1}\), mais \((i^n)\) diverge.</div></aside>
+</section>
+
+<section data-title="10. Suites classiques">
+<div>
+<h2>10. Arithmétiques, géométriques, arithmético-géométriques</h2>
+<p>Ici, tout est vrai dans \(\mathbb R\) et dans \(\mathbb C\).</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th></th><th>Arithmétique, raison \(r\)</th><th>Géométrique, raison \(q\)</th></tr></thead><tbody>
+<tr><td><b>Règle</b></td><td>\(u_{n+1}=u_n+r\)</td><td>\(u_{n+1}=q\,u_n\)</td></tr>
+<tr><td><b>Terme de rang \(n\)</b></td><td>\(u_n=u_0+nr\)</td><td>\(u_n=u_0\,q^n\)</td></tr>
+<tr><td><b>Somme</b></td><td>\(\displaystyle\sum_{k=p}^nu_k=(n-p+1)\,\frac{u_p+u_n}2\)</td><td>\(\displaystyle\sum_{k=p}^nu_k=u_p\,\frac{1-q^{n-p+1}}{1-q}\), si \(q\ne1\)</td></tr>
+</tbody></table></div>
+<p>À partir d’un rang \(p\) : \({u_n=u_p+(n-p)r}\) et, si \(n\ge p\), \({u_n=u_p\,q^{n-p}}\). Le nombre de termes de \(p\) à \(n\) est \({n-p+1}\).</p>
+<p><b>Exemples.</b></p>\[\sum_{k=0}^n(3k+2)=(n+1)\,\frac{2+(3n+2)}2\]\[\sum_{k=2}^n3^k=9\times\frac{1-3^{n-1}}{1-3}\quad(n\ge2)\]<p>On trouve \(\dfrac{(n+1)(3n+4)}2\) et \(\dfrac{3^{n+1}-9}2\).</p>
+<p><b>Limite de \(q^n\) pour \(q\) réel.</b> C’est \(+\infty\) si \({q&gt;1}\), 1 si \({q=1}\), et 0 si \({-1&lt;q&lt;1}\). Il n’y a pas de limite si \({q\le-1}\).</p>
+<details><summary>Voir la démonstration</summary><p>Si \({q=1+h}\) avec \(h&gt;0\), la formule du binôme donne \({q^n\ge1+nh}\), donc \({q^n\to+\infty}\).</p><p>Si \({0&lt;|q|&lt;1}\), alors \({\left(\frac1{|q|}\right)^n\to+\infty}\), donc \({|q^n|\to0}\). Si \(q=0\), c’est évident.</p><p>Si \({q\le-1}\), alors \({q^{2n}\ge1}\) et \({q^{2n+1}\le-1}\). Si \((q^n)\) avait une limite, elle serait à la fois \({\ge1}\) et \({\le-1}\) : impossible.</p></details>
+<h3>Suites arithmético-géométriques</h3>
+<p>Ce sont les suites qui vérifient \({u_{n+1}=a\,u_n+b}\), avec \({a\in\mathbb C\setminus\{1\}}\) et \({b\in\mathbb C}\). Deux étapes :</p>
+<ol><li><b>La solution constante.</b> On cherche \(c\) tel que \({c=ac+b}\). Comme \({a\ne1}\), \({c=\dfrac b{1-a}}\).</li><li><b>La différence.</b> \({u_{n+1}-c=(a\,u_n+b)-(a\,c+b)=a\,(u_n-c)}\). La suite \((u_n-c)\) est géométrique de raison \(a\).</li></ol>
+<div class="co-key">\[u_n=c+a^n\,(u_0-c)\]\[c=\frac b{1-a}\]</div>
+<p><b>Exemple.</b> \({u_0=2}\) et \({u_{n+1}=\frac12u_n+3}\). On trouve \({c=\frac12c+3}\), donc \({c=6}\). Alors \({u_n=6-4\left(\frac12\right)^n\to6}\). Contrôle : \({u_1=6-2=4}\), et \({\frac12\times2+3=4}\).</p>
+<p><b>Exemple complexe.</b> \({z_{n+1}=i\,z_n+1-i}\). Ici \({c=\dfrac{1-i}{1-i}=1}\), donc \({z_n=1+i^n(z_0-1)}\). La suite revient à son point de départ tous les 4 rangs.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Si \({a=1}\), la suite est arithmétique de raison \(b\). La formule avec \(c\) n’existe pas : on diviserait par 0.</div><div><b class="is-trap">Piège</b>L’exposant dans la somme géométrique est le <b>nombre de termes</b>, pas le dernier rang.</div><div><b>À quoi ça sert</b>Un prêt, une population, un médicament : chaque étape multiplie par \(a\), puis ajoute \(b\).</div></aside>
+</section>
+
+<section data-title="11. Récurrence d’ordre 2">
+<div>
+<h2>11. Récurrences linéaires d’ordre 2</h2>
+<p>On étudie les suites qui vérifient, pour tout \(n\in\mathbb N\) :</p>
+<div class="co-key">\[u_{n+2}=\alpha\,u_{n+1}+\beta\,u_n\]</div>
+<p>avec \({(\alpha,\beta)\in\mathbb C^2}\). On prend \({\beta\ne0}\) : sinon, la suite est simplement géométrique à partir du rang 1.</p>
+<p>On cherche une solution de la forme \({u_n=\lambda^n}\), avec \({\lambda\ne0}\). On remplace, puis on divise par \(\lambda^n\). On obtient l’<b>équation caractéristique</b> :</p>
+<div class="co-key">\[\lambda^2=\alpha\,\lambda+\beta\]</div>
+<h3>Toutes les solutions</h3>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Racines</th><th>Solutions</th></tr></thead><tbody>
+<tr><td><b>Cas complexe</b><br>deux racines \({\lambda_1\ne\lambda_2}\)</td><td>\(u_n=A\,\lambda_1^n+B\,\lambda_2^n\), avec \(A,B\in\mathbb C\)</td></tr>
+<tr><td><b>Cas complexe</b><br>racine double \(\lambda\)</td><td>\(u_n=(A+Bn)\,\lambda^n\), avec \(A,B\in\mathbb C\)</td></tr>
+</tbody></table></div>
+<p>Si \(\alpha\) et \(\beta\) sont <b>réels</b>, voici les solutions <b>réelles</b>. On note \({\Delta=\alpha^2+4\beta}\).</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Cas réel</th><th>Solutions réelles, avec \(A,B\in\mathbb R\)</th></tr></thead><tbody>
+<tr><td>\({\Delta&gt;0}\) : racines réelles \({\lambda_1\ne\lambda_2}\)</td><td>\(u_n=A\,\lambda_1^n+B\,\lambda_2^n\)</td></tr>
+<tr><td>\({\Delta=0}\) : racine double \(\lambda\)</td><td>\(u_n=(A+Bn)\,\lambda^n\)</td></tr>
+<tr><td>\({\Delta&lt;0}\) : racines \({\rho\,e^{\pm i\theta}}\)</td><td>\(u_n=\rho^n\left(A\cos n\theta+B\sin n\theta\right)\)</td></tr>
+</tbody></table></div>
+<p>Dans chaque cas, \(u_0\) et \(u_1\) donnent \(A\) et \(B\), de façon unique.</p>
+<p>L’allure change selon les racines. Voici trois suites qui tendent vers 0 :</p>
+<div class="co-trio"><figure><svg viewBox="0 0 200 200" role="img" aria-label="Deux racines réelles"><path class="ax" d="M14 12V188M14 168H192"/><circle cx="18.0" cy="28.0" r="4.5" fill="var(--tone)"/><circle cx="28.6" cy="128.6" r="4.5" fill="var(--tone)"/><circle cx="39.2" cy="67.6" r="4.5" fill="var(--tone)"/><circle cx="49.9" cy="126.4" r="4.5" fill="var(--tone)"/><circle cx="60.5" cy="94.0" r="4.5" fill="var(--tone)"/><circle cx="71.1" cy="128.8" r="4.5" fill="var(--tone)"/><circle cx="81.8" cy="112.2" r="4.5" fill="var(--tone)"/><circle cx="92.4" cy="133.2" r="4.5" fill="var(--tone)"/><circle cx="103.0" cy="125.1" r="4.5" fill="var(--tone)"/><circle cx="113.6" cy="138.0" r="4.5" fill="var(--tone)"/><circle cx="124.2" cy="134.5" r="4.5" fill="var(--tone)"/><circle cx="134.9" cy="142.8" r="4.5" fill="var(--tone)"/><circle cx="145.5" cy="141.6" r="4.5" fill="var(--tone)"/><circle cx="156.1" cy="147.0" r="4.5" fill="var(--tone)"/><circle cx="166.8" cy="147.0" r="4.5" fill="var(--tone)"/><circle cx="177.4" cy="150.7" r="4.5" fill="var(--tone)"/><circle cx="188.0" cy="151.3" r="4.5" fill="var(--tone)"/></svg>Deux racines réelles</figure><figure><svg viewBox="0 0 200 200" role="img" aria-label="Racine double"><path class="ax" d="M14 12V188M14 168H192"/><circle cx="18.0" cy="168.0" r="4.5" fill="var(--tone)"/><circle cx="28.6" cy="85.0" r="4.5" fill="var(--tone)"/><circle cx="39.2" cy="43.6" r="4.5" fill="var(--tone)"/><circle cx="49.9" cy="28.0" r="4.5" fill="var(--tone)"/><circle cx="60.5" cy="28.0" r="4.5" fill="var(--tone)"/><circle cx="71.1" cy="36.8" r="4.5" fill="var(--tone)"/><circle cx="81.8" cy="49.9" r="4.5" fill="var(--tone)"/><circle cx="92.4" cy="64.6" r="4.5" fill="var(--tone)"/><circle cx="103.0" cy="79.4" r="4.5" fill="var(--tone)"/><circle cx="113.6" cy="93.2" r="4.5" fill="var(--tone)"/><circle cx="124.2" cy="105.7" r="4.5" fill="var(--tone)"/><circle cx="134.9" cy="116.6" r="4.5" fill="var(--tone)"/><circle cx="145.5" cy="126.0" r="4.5" fill="var(--tone)"/><circle cx="156.1" cy="133.8" r="4.5" fill="var(--tone)"/><circle cx="166.8" cy="140.4" r="4.5" fill="var(--tone)"/><circle cx="177.4" cy="145.8" r="4.5" fill="var(--tone)"/><circle cx="188.0" cy="150.3" r="4.5" fill="var(--tone)"/></svg>Racine double</figure><figure><svg viewBox="0 0 200 200" role="img" aria-label="Racines complexes conjuguées : la suite oscille"><path class="ax" d="M14 12V188M14 100H192"/><circle cx="18.0" cy="100.0" r="4.5" fill="var(--tone)"/><circle cx="25.1" cy="38.7" r="4.5" fill="var(--tone)"/><circle cx="32.2" cy="22.0" r="4.5" fill="var(--tone)"/><circle cx="39.2" cy="50.4" r="4.5" fill="var(--tone)"/><circle cx="46.3" cy="100.0" r="4.5" fill="var(--tone)"/><circle cx="53.4" cy="140.2" r="4.5" fill="var(--tone)"/><circle cx="60.5" cy="151.2" r="4.5" fill="var(--tone)"/><circle cx="67.6" cy="132.6" r="4.5" fill="var(--tone)"/><circle cx="74.7" cy="100.0" r="4.5" fill="var(--tone)"/><circle cx="81.8" cy="73.6" r="4.5" fill="var(--tone)"/><circle cx="88.8" cy="66.4" r="4.5" fill="var(--tone)"/><circle cx="95.9" cy="78.6" r="4.5" fill="var(--tone)"/><circle cx="103.0" cy="100.0" r="4.5" fill="var(--tone)"/><circle cx="110.1" cy="117.3" r="4.5" fill="var(--tone)"/><circle cx="117.2" cy="122.0" r="4.5" fill="var(--tone)"/><circle cx="124.2" cy="114.0" r="4.5" fill="var(--tone)"/><circle cx="131.3" cy="100.0" r="4.5" fill="var(--tone)"/><circle cx="138.4" cy="88.6" r="4.5" fill="var(--tone)"/><circle cx="145.5" cy="85.5" r="4.5" fill="var(--tone)"/><circle cx="152.6" cy="90.8" r="4.5" fill="var(--tone)"/><circle cx="159.7" cy="100.0" r="4.5" fill="var(--tone)"/><circle cx="166.8" cy="107.5" r="4.5" fill="var(--tone)"/><circle cx="173.8" cy="109.5" r="4.5" fill="var(--tone)"/><circle cx="180.9" cy="106.0" r="4.5" fill="var(--tone)"/><circle cx="188.0" cy="100.0" r="4.5" fill="var(--tone)"/></svg>Racines complexes</figure></div>
+<details><summary>Voir la démonstration</summary><p>Soit \(\lambda_1\) et \(\lambda_2\) les racines, distinctes ou non. Alors \({\lambda_1+\lambda_2=\alpha}\) et \({\lambda_1\lambda_2=-\beta}\). Aucune racine n’est nulle, car \({\beta\ne0}\). On pose \({v_n=u_{n+1}-\lambda_1u_n}\). On calcule :\[v_{n+1}=(\alpha-\lambda_1)u_{n+1}+\beta u_n\]\[v_{n+1}=\lambda_2u_{n+1}-\lambda_1\lambda_2u_n=\lambda_2v_n\]Donc \({u_{n+1}-\lambda_1u_n=K\lambda_2^n}\) : on est ramené à une suite géométrique.</p><p><b>Racines distinctes.</b> On échange les rôles : \({u_{n+1}-\lambda_2u_n=K'\lambda_1^n}\). On soustrait : \({(\lambda_1-\lambda_2)u_n=K'\lambda_1^n-K\lambda_2^n}\). C’est la forme annoncée.</p><p><b>Racine double.</b> On divise \({u_{n+1}-\lambda u_n=K\lambda^n}\) par \(\lambda^{n+1}\). La suite \(\left(\frac{u_n}{\lambda^n}\right)\) est donc arithmétique, de raison \(\frac K\lambda\). D’où \({u_n=(A+Bn)\lambda^n}\).</p><p><b>Réciproque.</b> Les suites trouvées sont bien des solutions. Pour \((n\lambda^n)\), avec \(\lambda\) racine double, on utilise \({\alpha=2\lambda}\) et \({\beta=-\lambda^2}\) : \({2\lambda(n+1)\lambda^{n+1}-\lambda^2n\lambda^n=(n+2)\lambda^{n+2}}\).</p><p><b>Unicité.</b> \({A+B=u_0}\) et \({A\lambda_1+B\lambda_2=u_1}\) ont une seule solution si \({\lambda_1\ne\lambda_2}\). Si la racine est double, \({A=u_0}\) et \({(A+B)\lambda=u_1}\), avec \({\lambda\ne0}\).</p><p><b>Cas réel.</b> Si \({\Delta\ge0}\), les calculs ci-dessus restent dans \(\mathbb R\). Si \({\Delta&lt;0}\), \({u_n=A\lambda^n+B\overline\lambda^n}\) avec \({\lambda=\rho e^{i\theta}}\). Comme \((u_n)\) est réelle, on conjugue : \({u_n=\overline B\lambda^n+\overline A\,\overline\lambda^n}\). Par unicité, \({B=\overline A}\). Donc \({u_n=2\operatorname{Re}(A\lambda^n)}\). On écrit \({2A=C-iD}\), avec \(C\) et \(D\) réels : \({u_n=\rho^n(C\cos n\theta+D\sin n\theta)}\). Réciproquement, une telle suite est réelle et de la forme \({A\lambda^n+\overline A\,\overline\lambda^n}\) : c’est une solution.</p></details>
+<p><b>Exemple 1 (Fibonacci).</b> \({F_0=0}\), \({F_1=1}\) et \({F_{n+2}=F_{n+1}+F_n}\). L’équation \({\lambda^2=\lambda+1}\) a pour racines \({\varphi=\dfrac{1+\sqrt5}2}\) et \({\psi=\dfrac{1-\sqrt5}2}\). On a \({A+B=0}\) et \({A(\varphi-\psi)=A\sqrt5=1}\). Donc :\[F_n=\frac{\varphi^n-\psi^n}{\sqrt5}\]</p>
+<p><b>Exemple 2.</b> \({u_0=0}\), \({u_1=1}\) et \({u_{n+2}=u_{n+1}-u_n}\). Ici \({\Delta=-3}\), et les racines sont \({\dfrac{1\pm i\sqrt3}2=e^{\pm i\pi/3}}\). Donc \({u_n=A\cos\frac{n\pi}3+B\sin\frac{n\pi}3}\). \({u_0=0}\) donne \({A=0}\), et \({u_1=1}\) donne \({B=\frac2{\sqrt3}}\) :\[u_n=\frac2{\sqrt3}\sin\frac{n\pi}3\]Les termes \({0,\,1,\,1,\,0,\,-1,\,-1}\) se répètent sans fin.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Attention au signe : \({u_{n+2}=\alpha u_{n+1}+\beta u_n}\) donne \({\lambda^2-\alpha\lambda-\beta=0}\).</div><div><b class="is-trap">Piège</b>Racine double : n’oublie pas le \(n\). \({A\lambda^n+B\lambda^n}\) n’a qu’une seule constante utile, \({A+B}\).</div><div><b>Le contrôle</b>Calcule \(u_2\) avec la récurrence, puis avec ta formule.</div></aside>
+</section>
+
+<section data-title="La méthode">
+<div>
+<h2>La méthode : étudier une suite</h2>
+<ol><li><b>Reconnais la suite.</b> Arithmétique, géométrique, arithmético-géométrique, ordre 2 : tu as une formule.</li><li><b>Sinon, calcule les premiers termes.</b> Devine le sens de variation, les bornes et la limite.</li><li><b>Une formule explicite ?</b> Opérations sur les limites. En cas de forme indéterminée, factorise par le terme dominant.</li><li><b>Un \(\sin\), un \((-1)^n\), une partie entière, une somme ?</b> Encadre.</li><li><b>Une limite que tu ne connais pas ?</b> Prouve la monotonie, puis la bonne borne. Ou bien cherche deux suites adjacentes.</li><li><b>Un doute sur l’existence de la limite ?</b> Regarde \((u_{2n})\) et \((u_{2n+1})\).</li></ol>
+</div>
+<aside><div><b>Le réflexe</b>Ne dis jamais « \({\lim u_n}\) » avant d’avoir prouvé que la limite existe.</div><div><b>Au concours</b>Cite le théorème par son nom, et vérifie <b>toutes</b> ses hypothèses. C’est là que sont les points.</div></aside>
+</section>
+</div>
+
+<div data-course-panel="summary">
+<div class="co-bar"><div><h2>La fiche</h2><p>Cache les formules, dis-les de tête, puis vérifie.</p></div><button type="button" class="in-button" data-course-hide>Tout cacher</button></div>
+<div class="co-rows">
+<div><div><b>Limite finie</b><small>\(u_n\to\ell\), avec \(\ell\) réel</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\forall\varepsilon&gt;0,\ \exists N,\ \forall n\ge N,\)<br>\(|u_n-\ell|\le\varepsilon\)</span></button></div>
+<div><div><b>Limite \(+\infty\)</b><small>Avec un seuil \(A\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\forall A\in\mathbb R,\ \exists N,\ \forall n\ge N,\ u_n\ge A\)</span></button></div>
+<div><div><b>Convergente implique...</b><small>Et la réciproque ?</small></div><button type="button" class="co-formula" aria-pressed="false"><span>bornée. La réciproque est fausse : \(((-1)^n)\)</span></button></div>
+<div><div><b>Bornée × limite nulle</b><small>\((u_n)\) bornée, \(v_n\to0\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(u_nv_n\to0\)</span></button></div>
+<div><div><b>Limite \(\ell&gt;0\)</b><small>Où est \(u_n\) pour \(n\) assez grand ?</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(u_n\in\left]\dfrac\ell2,\dfrac{3\ell}2\right[\), donc \(u_n&gt;0\)</span></button></div>
+<div><div><b>Encadrement</b><small>La forme la plus utile</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({|u_n-\ell|\le v_n}\) et \({v_n\to0}\) donnent \({u_n\to\ell}\)</span></button></div>
+<div><div><b>Limite monotone</b><small>Suite croissante</small></div><button type="button" class="co-formula" aria-pressed="false"><span>Majorée : converge vers son sup.<br>Non majorée : tend vers \(+\infty\)</span></button></div>
+<div><div><b>Suites adjacentes</b><small>Définition et conclusion</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\((u_n)\) croît, \((v_n)\) décroît, \({v_n-u_n\to0}\)<br>Alors \({u_n\le\ell\le v_n}\), limite commune \(\ell\)</span></button></div>
+<div><div><b>Suites extraites</b><small>Pairs et impairs</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({u_{2n}\to\ell}\) et \({u_{2n+1}\to\ell}\) donnent \({u_n\to\ell}\)<br>Deux limites différentes : pas de limite</span></button></div>
+<div><div><b>Densité</b><small>\(A\) dense dans \(\mathbb R\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>Tout réel est la limite d’une suite de \(A\)</span></button></div>
+<div><div><b>Suites complexes</b><small>\(z_n\to\ell\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({|z_n-\ell|\to0}\), ou parties réelle et imaginaire</span></button></div>
+<div><div><b>Somme géométrique</b><small>\(q\ne1\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\displaystyle\sum_{k=p}^nu_k=u_p\,\frac{1-q^{n-p+1}}{1-q}\)</span></button></div>
+<div><div><b>Arithmético-géométrique</b><small>\({u_{n+1}=au_n+b}\), \(a\ne1\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(c=\dfrac b{1-a}\qquad u_n=c+a^n(u_0-c)\)</span></button></div>
+<div><div><b>Ordre 2</b><small>\({u_{n+2}=\alpha u_{n+1}+\beta u_n}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\lambda^2=\alpha\lambda+\beta\)<br>\(A\lambda_1^n+B\lambda_2^n\), ou \((A+Bn)\lambda^n\)</span></button></div>
+<div><div><b>Ordre 2, cas réel</b><small>\({\Delta&lt;0}\), racines \(\rho\,e^{\pm i\theta}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(u_n=\rho^n(A\cos n\theta+B\sin n\theta)\)</span></button></div>
+</div>
+<p class="co-traps"><b>Les 3 pièges.</b> Une inégalité stricte devient large quand on passe à la limite. Une suite croissante majorée par \(M\) ne tend pas forcément vers \(M\). Une suite divergente ne tend pas toujours vers l’infini.</p>
+</div>
+
+<div data-course-panel="easy">
+<h2>Exercices faciles</h2><p class="co-muted">Cherche d’abord seul. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>1. Une étude complète</h3>
+<p>Pour \(n\in\mathbb N\), on pose \({u_n=\dfrac{3n+1}{n+2}}\).</p>
+<ol><li>Trouve des réels \(a\) et \(b\) tels que \({u_n=a+\dfrac b{n+2}}\).</li><li>Montre que \((u_n)\) est strictement croissante et bornée.</li><li>Montre <b>avec la définition</b> que \({u_n\to3}\).</li><li>À partir de quel rang a-t-on \({|u_n-3|\le10^{-2}}\) ?</li><li>Soit \({X=\{u_n,\ n\in\mathbb N\}}\). Donne \(\inf X\) et \(\sup X\). Ces bornes <span class="co-nowrap">sont-elles</span> atteintes ?</li></ol></div>
+<div><details><summary>Indice</summary><p>\({3n+1=3(n+2)-5}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({3n+1=3(n+2)-5}\), donc \({u_n=3-\dfrac5{n+2}}\) : \({a=3}\) et \({b=-5}\).</li><li>\({u_{n+1}-u_n=\dfrac5{n+2}-\dfrac5{n+3}}\), c’est-à-dire \({\dfrac5{(n+2)(n+3)}&gt;0}\) : la suite est strictement croissante. Donc \({u_n\ge u_0=\frac12}\). De plus, \({u_n&lt;3}\). La suite est bornée.</li><li>Soit \(\varepsilon&gt;0\). D’après la propriété d’Archimède, il existe un entier \({N\ge\frac5\varepsilon}\). Pour \(n\ge N\) :\[|u_n-3|=\frac5{n+2}\le\frac5{N+2}\le\frac5N\le\varepsilon\]Donc \({u_n\to3}\). (On a bien \(N&gt;0\).)</li><li>\({\dfrac5{n+2}\le\dfrac1{100}}\) équivaut à \({n+2\ge500}\), donc à \({n\ge498}\). C’est vrai à partir du rang 498.</li><li>\(\frac12\) minore \(X\) et \({u_0=\frac12\in X}\) : \({\inf X=\min X=\frac12}\), elle est atteinte.<br>3 est un majorant de \(X\) et la suite \((u_n)\) d’éléments de \(X\) tend vers 3 : \({\sup X=3}\). Elle n’est pas atteinte, car \({u_n&lt;3}\) pour tout \(n\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>2. Cinq limites</h3>
+<p>Étudie la limite de chaque suite (\(n\ge1\), et \(x\) est un réel fixé).</p>
+<ol><li>\({a_n=\sqrt{n^2+n}-n}\)</li><li>\({b_n=\dfrac{5^n-2^n}{5^n+3^n}}\)</li><li>\({c_n=\dfrac{n+(-1)^n}{2n+\sin n}}\)</li><li>\({d_n=n^2-n\cos n}\)</li><li>\({e_n=\dfrac{\lfloor nx\rfloor}n}\)</li></ol></div>
+<div><details><summary>Indice</summary><p>1 : quantité conjuguée. 2 et 3 : factorise par le terme dominant. 4 et 5 : encadre ou minore.</p></details>
+<details><summary>Correction</summary><ol><li>Forme \({\infty-\infty}\). On multiplie par la quantité conjuguée :\[a_n=\frac{n}{\sqrt{n^2+n}+n}\]\[a_n=\frac1{\sqrt{1+\frac1n}+1}\to\frac12\]</li><li>On factorise par \(5^n\) :\[b_n=\frac{1-\left(\frac25\right)^n}{1+\left(\frac35\right)^n}\to1\]car \({\left|\frac25\right|&lt;1}\) et \({\left|\frac35\right|&lt;1}\).</li><li>On factorise par \(n\) : \({c_n=\dfrac{1+\frac{(-1)^n}n}{2+\frac{\sin n}n}}\). Les suites \(((-1)^n)\) et \((\sin n)\) sont bornées et \({\frac1n\to0}\). Donc \({\frac{(-1)^n}n\to0}\), \({\frac{\sin n}n\to0}\) et \({c_n\to\frac12}\).</li><li>\({\cos n\le1}\) et \(n&gt;0\), donc \({d_n\ge n^2-n=n(n-1)}\). Or \({n(n-1)\to+\infty}\). Par minoration, \({d_n\to+\infty}\).</li><li>\({nx-1&lt;\lfloor nx\rfloor\le nx}\), donc \({x-\frac1n&lt;e_n\le x}\). Par encadrement, \({e_n\to x}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>3. Pairs, impairs et complexes</h3>
+<p>Chaque suite <span class="co-nowrap">converge-t-elle</span> ? Donne la limite si elle existe. (\(n\ge1\))</p>
+<ol><li>\({u_n=\cos\dfrac{n\pi}4}\)</li><li>\({v_n=n^{(-1)^n}}\)</li><li>\((w_n)\) définie par \({w_{2n}=\dfrac{n+1}{n+3}}\) et \({w_{2n+1}=\dfrac{\sqrt n}{1+\sqrt n}}\) pour \(n\in\mathbb N\).</li><li>\({z_n=\left(\dfrac{1+i}2\right)^n}\)</li><li>\({t_n=\dfrac{n+i}{n-2i}}\)</li><li>\({s_n=\left(\dfrac{3+4i}5\right)^n}\)</li></ol></div>
+<div><details><summary>Indice</summary><p>1 : regarde les rangs \(8n\) et \({8n+4}\). 4 et 6 : calcule le module de la raison.</p></details>
+<details><summary>Correction</summary><ol><li>\({u_{8n}=\cos(2n\pi)=1}\) et \({u_{8n+4}=\cos(2n\pi+\pi)=-1}\). Deux suites extraites ont des limites différentes. Donc \((u_n)\) diverge, sans limite.</li><li>\({v_{2n}=2n\to+\infty}\) et \({v_{2n+1}=\dfrac1{2n+1}\to0}\). Donc \((v_n)\) diverge, sans limite.</li><li>\({w_{2n}=\dfrac{1+\frac1n}{1+\frac3n}\to1}\). Pour \(n\ge1\), \({w_{2n+1}=\dfrac1{\frac1{\sqrt n}+1}\to1}\). Les rangs pairs et impairs ont la même limite, donc \({w_n\to1}\).</li><li>\({\left|\dfrac{1+i}2\right|=\dfrac{\sqrt2}2&lt;1}\). Donc \({|z_n|=\left(\frac{\sqrt2}2\right)^n\to0}\), et \({z_n\to0}\).</li><li>\({t_n-1=\dfrac{3i}{n-2i}}\) et \({|n-2i|=\sqrt{n^2+4}\ge n}\). Donc \({|t_n-1|\le\dfrac3n\to0}\), et \({t_n\to1}\).</li><li>\({a=\dfrac{3+4i}5}\) vérifie \({|a|=\dfrac{\sqrt{9+16}}5=1}\) et \({a\ne1}\). Si \({a^n\to\ell}\), alors \({|\ell|=1}\) donc \({\ell\ne0}\). La suite extraite \({a^{n+1}=a\,a^n}\) donne \({\ell=a\ell}\) à la limite. Donc \({a=1}\) : c’est faux. La suite diverge.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>4. Un médicament, jour après jour</h3>
+<p>Chaque matin, un patient prend 100 mg d’un médicament. En 24 heures, son corps en élimine 40 %. On note \(u_n\) la quantité (en mg) présente juste après la prise du jour \(n\), avec \({u_0=100}\).</p>
+<ol><li>Montre que \({u_{n+1}=0{,}6\,u_n+100}\).</li><li>Exprime \(u_n\) en fonction de \(n\).</li><li>Donne le sens de variation et la limite. Interprète.</li><li>À partir de quel jour \(n\) a-t-on \({u_n\ge240}\) ?</li><li>Calcule \({T_n=\displaystyle\sum_{k=0}^nu_k}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Cherche la suite constante qui vérifie la relation. Pour la question 4, utilise le logarithme : \({\ln0{,}6&lt;0}\).</p></details>
+<details><summary>Correction</summary><ol><li>Après 24 heures, il reste 60 % de \(u_n\). On ajoute la prise de 100 mg : \({u_{n+1}=0{,}6\,u_n+100}\).</li><li>Solution constante : \({c=0{,}6c+100}\), donc \({c=250}\). La suite \((u_n-250)\) est géométrique de raison \(0{,}6\) et de premier terme \({100-250=-150}\). Donc \({u_n=250-150\times0{,}6^n}\).</li><li>\({u_{n+1}-u_n=150\times0{,}6^n(1-0{,}6)}\), donc \({u_{n+1}-u_n=60\times0{,}6^n&gt;0}\) : la suite est strictement croissante. Comme \({|0{,}6|&lt;1}\), \({u_n\to250}\). La quantité monte et se stabilise vers 250 mg, sans jamais les dépasser.</li><li>\({u_n\ge240}\) équivaut à \({0{,}6^n\le\dfrac1{15}}\), donc à \({n\ln0{,}6\le-\ln15}\). On divise par \({\ln0{,}6&lt;0}\) : \({n\ge\dfrac{\ln15}{-\ln0{,}6}\approx5{,}3}\). C’est à partir du jour 6.</li><li>Il y a \({n+1}\) termes :\[T_n=250(n+1)-150\times\frac{1-0{,}6^{n+1}}{1-0{,}6}\]\[T_n=250(n+1)-375\left(1-0{,}6^{n+1}\right)\]</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>5. Quatre récurrences d’ordre 2</h3>
+<p>Trouve \(u_n\) en fonction de \(n\).</p>
+<ol><li>\({u_{n+2}=5u_{n+1}-6u_n}\), \({u_0=1}\), \({u_1=4}\).</li><li>\({u_{n+2}=4u_{n+1}-4u_n}\), \({u_0=1}\), \({u_1=6}\).</li><li>\({u_{n+2}=2u_{n+1}-4u_n}\), \({u_0=1}\), \({u_1=4}\) (forme réelle).</li><li>\({u_{n+2}=(1+i)u_{n+1}-i\,u_n}\), \({u_0=0}\), \({u_1=1-i}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Écris l’équation caractéristique. Pour la question 4, 1 est une racine évidente.</p></details>
+<details><summary>Correction</summary><ol><li>\({\lambda^2-5\lambda+6=(\lambda-2)(\lambda-3)}\). Donc \({u_n=A\,2^n+B\,3^n}\). On a \({A+B=1}\) et \({2A+3B=4}\), d’où \({B=2}\) et \({A=-1}\) :\[u_n=2\times3^n-2^n\]</li><li>\({\lambda^2-4\lambda+4=(\lambda-2)^2}\) : racine double 2. Donc \({u_n=(A+Bn)2^n}\). On a \({A=1}\) et \({2(A+B)=6}\), d’où \({B=2}\) :\[u_n=(1+2n)\,2^n\]</li><li>\({\lambda^2-2\lambda+4=0}\) : \({\Delta=-12&lt;0}\). Les racines sont \({1\pm i\sqrt3=2e^{\pm i\pi/3}}\). Donc \({u_n=2^n\left(A\cos\frac{n\pi}3+B\sin\frac{n\pi}3\right)}\). \({u_0=A=1}\) et \({u_1=2\left(\frac12+\frac{\sqrt3}2B\right)=4}\), d’où \({B=\sqrt3}\) :\[u_n=2^n\left(\cos\frac{n\pi}3+\sqrt3\sin\frac{n\pi}3\right)\]</li><li>\({\lambda^2-(1+i)\lambda+i=(\lambda-1)(\lambda-i)}\). Donc \({u_n=A+B\,i^n}\). On a \({A+B=0}\) et \({A+iB=1-i}\), d’où \({A(1-i)=1-i}\), puis \({A=1}\) et \({B=-1}\) :\[u_n=1-i^n\]</li></ol></details></div></article>
+</div>
+
+<div data-course-panel="advanced">
+<h2>Exercices avancés</h2><p class="co-muted">Les mêmes idées, avec plus d’étapes. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>6. Un nombre irrationnel comme limite</h3>
+<p>Pour \(n\ge1\), on pose \({u_n=\displaystyle\sum_{k=0}^n\frac1{k!}}\) et \({v_n=u_n+\dfrac1{n\,n!}}\).</p>
+<ol><li>Montre que \((u_n)\) et \((v_n)\) sont adjacentes. On note \(e\) leur limite commune.</li><li>Montre que \({u_n&lt;e&lt;v_n}\) pour tout \(n\ge1\).</li><li>Trouve un rang \(n\) qui donne \(e\) à \(10^{-3}\) près. Calcule \(u_n\) et \(v_n\) pour ce rang.</li><li>On suppose que \(e\) est rationnel : \({e=\dfrac pq}\), avec \(p\) et \(q\) dans \(\mathbb N^*\). En multipliant l’encadrement par \({q\,q!}\), trouve une contradiction. Conclus.</li></ol></div>
+<div><details><summary>Indice</summary><p>Question 1 : écris \({\dfrac1{n\,n!}=\dfrac{n+1}{n\,(n+1)!}}\). Question 4 : pour \({k\le q}\), \(\dfrac{q!}{k!}\) est un entier.</p></details>
+<details><summary>Correction</summary><ol><li>\({u_{n+1}-u_n=\dfrac1{(n+1)!}&gt;0}\) : \((u_n)\) est strictement croissante. Ensuite :\[v_{n+1}-v_n=\frac{\delta_n}{(n+1)!}\]avec \({\delta_n=1+\dfrac1{n+1}-\dfrac{n+1}n}\). Or \({\dfrac{n+1}n=1+\dfrac1n}\), donc \({\delta_n=\dfrac1{n+1}-\dfrac1n=\dfrac{-1}{n(n+1)}&lt;0}\). Donc \({v_{n+1}-v_n&lt;0}\) : \((v_n)\) est strictement décroissante. Enfin, \({v_n-u_n=\dfrac1{n\,n!}\to0}\), car \({0\le\dfrac1{n\,n!}\le\dfrac1n}\). Les suites sont adjacentes, donc elles convergent vers la même limite.</li><li>Le théorème donne \({u_n\le e\le v_n}\) pour tout \(n\ge1\). Avec la stricte monotonie : \({u_n&lt;u_{n+1}\le e\le v_{n+1}&lt;v_n}\).</li><li>\({0&lt;e-u_n&lt;\dfrac1{n\,n!}}\). Pour \({n=5}\), la borne vaut \({\frac1{600}&gt;10^{-3}}\). Pour \({n=6}\), elle vaut \({\frac1{4320}\approx2{,}3\times10^{-4}}\) : c’est assez. On trouve \({u_6=\dfrac{1957}{720}\approx2{,}71806}\) et \({v_6\approx2{,}71829}\).</li><li>On applique la question 2 au rang \(q\), puis on multiplie par \({q\,q!&gt;0}\) :\[q\,q!\,u_q&lt;q\,q!\,\frac pq&lt;q\,q!\,u_q+1\]Le nombre \({K=q\,q!\,u_q=q\displaystyle\sum_{k=0}^q\frac{q!}{k!}}\) est un entier. Le nombre du milieu vaut \({p\,q!}\) : c’est aussi un entier. Il serait strictement entre \(K\) et \({K+1}\), deux entiers qui se suivent. C’est impossible. Donc \(e\) est <b>irrationnel</b>.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>7. Une suite implicite</h3>
+<p>Pour \({n\in\mathbb N^*}\), on considère l’équation \({(E_n):\ e^x+x=n}\).</p>
+<ol><li>Montre que \((E_n)\) a une unique solution réelle, notée \(x_n\). Que vaut \(x_1\) ?</li><li>Montre que \((x_n)\) est strictement croissante.</li><li>Montre que \((x_n)\) ne converge pas. Conclus sur sa limite.</li><li>Montre que \({0\le x_n\le\ln n}\).</li><li>Montre que \({x_n-\ln n=\ln\left(1-\dfrac{x_n}n\right)}\). Trouve la limite de \({x_n-\ln n}\).</li><li>Déduis-en la limite de \({\dfrac{x_n}{\ln n}}\) (pour \(n\ge2\)).</li></ol></div>
+<div><details><summary>Indice</summary><p>Étudie \({f:x\mapsto e^x+x}\) sur \(\mathbb R\). Question 3 : raisonne par l’absurde et passe à la limite dans \((E_n)\).</p></details>
+<details><summary>Correction</summary><ol><li>La fonction \({f:x\mapsto e^x+x}\) est continue et strictement croissante sur \(\mathbb R\), comme somme de deux telles fonctions. Elle tend vers \(-\infty\) en \(-\infty\) et vers \(+\infty\) en \(+\infty\). Elle prend donc chaque valeur réelle une fois et une seule : \((E_n)\) a une unique solution. Comme \({f(0)=1}\), \({x_1=0}\).</li><li>\({f(x_n)=n&lt;n+1=f(x_{n+1})}\). Si on avait \({x_n\ge x_{n+1}}\), la croissance de \(f\) donnerait \({f(x_n)\ge f(x_{n+1})}\) : c’est faux. Donc \({x_n&lt;x_{n+1}}\).</li><li>Supposons \({x_n\to\ell\in\mathbb R}\). L’exponentielle est continue, donc \({e^{x_n}+x_n\to e^\ell+\ell}\), un réel. Mais \({e^{x_n}+x_n=n\to+\infty}\) : contradiction. La suite est croissante et ne converge pas. D’après le théorème de la limite monotone, \({x_n\to+\infty}\).</li><li>\((x_n)\) est croissante, donc \({x_n\ge x_1=0}\). Alors \({e^{x_n}=n-x_n\le n}\), et \({x_n\le\ln n}\).</li><li>\({e^{x_n}=n-x_n=n\left(1-\dfrac{x_n}n\right)}\). Ce nombre est strictement positif. On prend le logarithme : \({x_n=\ln n+\ln\left(1-\dfrac{x_n}n\right)}\).<br>Or \({0\le\dfrac{x_n}n\le\dfrac{\ln n}n\to0}\). Par encadrement, \({\dfrac{x_n}n\to0}\). Par continuité de \(\ln\) en 1, \({x_n-\ln n\to\ln1=0}\).</li><li>Pour \(n\ge2\), \({\dfrac{x_n}{\ln n}=1+\dfrac{x_n-\ln n}{\ln n}}\). Le numérateur tend vers 0 et le dénominateur vers \(+\infty\). Donc \({\dfrac{x_n}{\ln n}\to1}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>8. De \(\mathbb Q\) à \(\mathbb R\) par densité</h3>
+<p>Soit \({f:\mathbb R\to\mathbb R}\) une fonction <b>croissante</b> telle que, pour tous réels \(x\) et \(y\) :\[f(x+y)=f(x)+f(y)\]On pose \({a=f(1)}\).</p>
+<ol><li>Montre que \({f(0)=0}\), que \({a\ge0}\) et que \(f\) est impaire.</li><li>Montre que \({f(nx)=n\,f(x)}\) pour tout \(n\in\mathbb N\) et tout réel \(x\).</li><li>Déduis-en que \({f(r)=ar}\) pour tout rationnel \(r\).</li><li>Soit \(x\) un réel et \({d_n=\dfrac{\lfloor10^nx\rfloor}{10^n}}\). Encadre \(f(x)\) avec \(d_n\), puis montre que \({f(x)=ax}\).</li><li>Trouve toutes les fonctions croissantes \({g:\mathbb R\to\left]0,+\infty\right[}\) telles que \({g(x+y)=g(x)\,g(y)}\) pour tous réels \(x\) et \(y\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Question 3 : si \({r=\frac pq}\), calcule \({f(qr)}\) de deux façons. Question 5 : pense à \(\ln\circ g\).</p></details>
+<details><summary>Correction</summary><ol><li>Avec \({x=y=0}\) : \({f(0)=2f(0)}\), donc \({f(0)=0}\). Comme \(f\) est croissante, \({a=f(1)\ge f(0)=0}\). Enfin, \({0=f(x-x)=f(x)+f(-x)}\), donc \({f(-x)=-f(x)}\).</li><li>Par récurrence sur \(n\), à \(x\) fixé. Pour \({n=0}\) : \({f(0)=0}\). Si \({f(nx)=nf(x)}\), alors \({f((n+1)x)=f(nx)+f(x)=(n+1)f(x)}\).</li><li>Soit \({r=\dfrac pq}\) avec \(p\in\mathbb N\) et \({q\in\mathbb N^*}\). La question 2 donne \({f(qr)=q\,f(r)}\). Et \({f(qr)=f(p)=f(p\times1)=pa}\). Donc \({f(r)=\dfrac pqa=ar}\). Si \({r&lt;0}\), l’imparité donne \({f(r)=-f(-r)=-a(-r)=ar}\).</li><li>On a \({d_n\le x&lt;d_n+10^{-n}}\). Ces deux bornes sont rationnelles et \(f\) est croissante, donc :\[a\,d_n\le f(x)\le a\,(d_n+10^{-n})\]Or \({d_n\to x}\) et \({10^{-n}\to0}\). Les deux bords tendent vers \(ax\). Par passage à la limite dans les inégalités larges, \({ax\le f(x)\le ax}\). Donc \({f(x)=ax}\).</li><li><b>Analyse.</b> Si \(g\) convient, \({f=\ln\circ g}\) est définie sur \(\mathbb R\), car \({g&gt;0}\). Elle est croissante, comme composée de fonctions croissantes. Et \({f(x+y)=\ln\left(g(x)g(y)\right)=f(x)+f(y)}\). D’après la question 4, \({f(x)=ax}\) avec \({a\ge0}\), donc \({g(x)=e^{ax}}\).<br><b>Synthèse.</b> Pour \({a\ge0}\), \({x\mapsto e^{ax}}\) est croissante, strictement positive, et \({e^{a(x+y)}=e^{ax}e^{ay}}\).<br>Les solutions sont les fonctions \({x\mapsto e^{ax}}\), avec \({a\ge0}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>9. Une fraction qui cache une suite géométrique</h3>
+<p>On pose \(u_0=3\) et, pour tout \(n\ge0\), \[u_{n+1}=\frac{3u_n+2}{u_n+2}.\]</p>
+<ol><li>Montre que la suite est bien définie et que \(u_n&gt;2\).</li><li>Détermine les deux points fixes de la fonction de récurrence. Utilise-les pour construire une suite géométrique et exprimer \(u_n\) en fonction de \(n\).</li><li>À partir de quel rang a-t-on \(u_n-2&lt;10^{-3}\) ?</li></ol></div>
+<div><details><summary>Indice</summary><p data-volt-hint>Calcule d’abord la différence entre la fraction et \(2\). Quel est le signe du dénominateur si \(u_n&gt;2\) ?</p><p data-volt-hint>Si \(a\) et \(b\) sont les deux points fixes, examine le quotient \((u_n-a)/(u_n-b)\).</p><p data-volt-hint>En prenant \(a=2\), compare les numérateurs de \(u_{n+1}-2\) et de \(u_{n+1}+1\) après réduction au même dénominateur.</p></details>
+<details><summary>Correction</summary><ol><li>On a \(u_0&gt;2\). Si \(u_n&gt;2\), le dénominateur est positif et \(u_{n+1}-2=(u_n-2)/(u_n+2)&gt;0\). La récurrence est établie.</li><li>L’équation des points fixes se ramène à \((x-2)(x+1)=0\). Les deux racines sont admissibles. Comme \(u_{n+1}+1=4(u_n+1)/(u_n+2)\), on obtient \[v_n=\frac{u_n-2}{u_n+1},\qquad v_{n+1}=\frac{v_n}{4}.\]Or \(v_0=1/4\), donc \(v_n=4^{-(n+1)}\). En isolant \(u_n\), on trouve \[u_n=2+\frac{3}{4^{n+1}-1}.\]</li><li>Il faut et il suffit que \(4^{n+1}&gt;3001\). Comme \(4^5=1024\) et \(4^6=4096\), le premier rang recherché est \(n=5\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>10. Une somme de racines au dénominateur</h3>
+<p>Pour \(n\ge1\), on pose \(S_n=\displaystyle\sum_{k=1}^n\frac1{\sqrt{k}}\).</p>
+<ol><li>Encadre \(1/\sqrt{k}\) à l’aide des différences \(\sqrt{k+1}-\sqrt{k}\) et \(\sqrt{k}-\sqrt{k-1}\), pour \(k\ge1\).</li><li>Détermine la limite de \(S_n/\sqrt n\).</li><li>Montre que \(S_n-2\sqrt n\) converge vers un réel de \([-2,-1]\).</li></ol></div>
+<div><details><summary>Indice</summary><p data-volt-hint>Multiplie chaque différence par sa quantité conjuguée. Les deux numérateurs obtenus sont égaux à \(1\).</p><p data-volt-hint>Compare chaque dénominateur à \(2\sqrt k\), puis additionne les inégalités. Quels termes s’annulent ?</p><p data-volt-hint>Pour la dernière question, pose \(d_n=S_n-2\sqrt n\). Le signe de \(d_{n+1}-d_n\) se lit dans l’encadrement au rang \(k=n+1\).</p></details>
+<details><summary>Correction</summary><ol><li>On a \(\sqrt{k+1}-\sqrt k=1/(\sqrt{k+1}+\sqrt k)\) et \(\sqrt k-\sqrt{k-1}=1/(\sqrt k+\sqrt{k-1})\). Le premier dénominateur dépasse \(2\sqrt k\), le second lui est inférieur. Ainsi \[2(\sqrt{k+1}-\sqrt k)&lt;\frac1{\sqrt k}&lt;2(\sqrt k-\sqrt{k-1}).\]</li><li>En sommant, les différences se télescopent : \(2(\sqrt{n+1}-1)&lt;S_n&lt;2\sqrt n\). Après division par \(\sqrt n\), les deux bornes tendent vers \(2\). La limite vaut donc \(2\).</li><li>La borne inférieure donne \(d_n&gt;2(\sqrt{n+1}-\sqrt n)-2&gt;-2\). De plus, \[d_{n+1}-d_n=\frac1{\sqrt{n+1}}-2(\sqrt{n+1}-\sqrt n)&lt;0.\]La suite décroît à partir de \(d_1=-1\) et elle est minorée par \(-2\). Sa limite appartient à l’intervalle demandé.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>11. Deux moyennes pour approcher une racine</h3>
+<p>On part de \(a_0=1\) et \(b_0=3\). À chaque étape, on calcule simultanément \[a_{n+1}=\frac{2a_nb_n}{a_n+b_n},\qquad b_{n+1}=\frac{a_n+b_n}{2}.\]</p>
+<ol><li>Montre que \(0&lt;a_n\le a_{n+1}\le b_{n+1}\le b_n\).</li><li>Montre que \(b_n-a_n\le 2^{1-n}\), puis justifie l’existence d’une limite commune.</li><li>Identifie cette limite et donne un rang garantissant une erreur inférieure à \(10^{-4}\) sur chacun des deux termes.</li></ol></div>
+<div><details><summary>Indice</summary><p data-volt-hint>Pour deux nombres \(0&lt;a\le b\), compare leur moyenne harmonique à \(a\) en mettant au même dénominateur.</p><p data-volt-hint>Développe \((a+b)^2-4ab\). Tu peux ainsi écrire l’écart entre les moyennes sous forme d’un carré divisé par une quantité positive.</p><p data-volt-hint>Utilise \(b-a\le a+b\) pour réduire l’écart. Calcule ensuite \(a_{n+1}b_{n+1}\) avant de passer à la limite.</p></details>
+<details><summary>Correction</summary><ol><li>Les termes restent positifs par récurrence. Si \(a_n\le b_n\), alors \(a_{n+1}-a_n=a_n(b_n-a_n)/(a_n+b_n)\ge0\) et \(b_n-b_{n+1}=(b_n-a_n)/2\ge0\). Enfin \[b_{n+1}-a_{n+1}=\frac{(b_n-a_n)^2}{2(a_n+b_n)}\ge0.\]Comme \(a_0\le b_0\), ces comparaisons s’appliquent à tout rang.</li><li>L’écart est au plus la moitié du précédent puisque \((b_n-a_n)/(a_n+b_n)\le1\). À partir d’un écart initial de \(2\), on obtient \(b_n-a_n\le2^{1-n}\). Les suites sont adjacentes.</li><li>Le produit reste constant : \(a_{n+1}b_{n+1}=a_nb_n=3\). La limite commune est positive et son carré vaut \(3\), donc elle vaut \(\sqrt3\). Elle appartient à chaque intervalle \([a_n,b_n]\). Les deux erreurs sont au plus \(2^{1-n}\), qui vaut \(1/16384&lt;10^{-4}\) au rang \(15\). Ce rang suffit.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>12. À quelle vitesse la suite tend-elle vers zéro ?</h3>
+<p>On pose \(u_0=1\) et \(u_{n+1}=u_n/(1+u_n^2)\) pour \(n\ge0\).</p>
+<ol><li>Établis la convergence de \((u_n)\) et trouve sa limite.</li><li>Pose \(v_n=1/u_n^2\). Calcule \(v_{n+1}-v_n\), puis montre que \(v_n\ge1+2n\).</li><li>Sans utiliser de développement limité, calcule la limite de \(\sqrt n\,u_n\). Justifie le passage à la limite dans la moyenne qui intervient.</li></ol></div>
+<div><details><summary>Indice</summary><p data-volt-hint>Compare le dénominateur de la récurrence à \(1\). Quelle équation vérifierait une limite positive ?</p><p data-volt-hint>Écris \(1/u_{n+1}=1/u_n+u_n\) avant d’élever au carré. Additionne les accroissements de \(v_k\).</p><p data-volt-hint>Pour étudier \(\frac1n\sum_{k=0}^{n-1}u_k^2\), fixe un rang \(N\) après lequel \(u_k^2\le\varepsilon\). Sépare les \(N\) premiers termes des suivants.</p></details>
+<details><summary>Correction</summary><ol><li>Par récurrence, \(u_n&gt;0\) et \(u_{n+1}&lt;u_n\). La suite décroît et est minorée par zéro. Sa limite \(\ell\) vérifie \(\ell=\ell/(1+\ell^2)\), donc \(\ell^3=0\) et \(\ell=0\).</li><li>En développant le carré de \(1/u_n+u_n\), on obtient \(v_{n+1}-v_n=2+u_n^2\). En sommant de \(0\) à \(n-1\), \[v_n=1+2n+\sum_{k=0}^{n-1}u_k^2\ge1+2n.\]</li><li>Fixons \(\varepsilon&gt;0\) et choisissons \(N\) tel que \(u_k^2\le\varepsilon\) pour tout \(k\ge N\). Avec \(C_N=\sum_{k=0}^{N-1}u_k^2\), pour \(n&gt;N\), \[0\le\frac1n\sum_{k=0}^{n-1}u_k^2\le\frac{C_N}{n}+\varepsilon.\]Pour \(n\) assez grand, la moyenne est donc au plus \(2\varepsilon\). Elle tend vers zéro. En divisant l’identité précédente par \(n\), on trouve \(v_n/n\to2\). Enfin \(u_n&gt;0\), donc \(\sqrt n\,u_n=1/\sqrt{v_n/n}\to1/\sqrt2\).</li></ol></details></div></article>
+</div>

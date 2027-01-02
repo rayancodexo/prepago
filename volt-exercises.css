@@ -1,0 +1,69 @@
+#page .volt-exercise {
+  margin-bottom: 14px;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+#page .volt-help {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 5px 16px 5px 7px;
+  font: inherit;
+  font-weight: 800;
+  color: #2046be;
+  background: #eef3ff;
+  border: 1px solid #cedaff;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+#page .volt-help span {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #bdf5ee url('/tarifs/volt.png') -7px -2px / 96px 96px no-repeat;
+  background-blend-mode: multiply;
+}
+
+#page .volt-help:hover { background: #e0eaff }
+#page .volt-help:focus-visible { outline: 3px solid #2451c6; outline-offset: 3px }
+#page .volt-help:disabled { cursor: wait }
+
+#page .volt-feedback:not(:empty) {
+  margin-top: 10px;
+  padding: 14px 16px;
+  background: #f2f6ff;
+  color: #172650;
+  border-radius: 4px 14px 14px;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+#page .volt-feedback strong { display: block; color: #2046be; margin-bottom: 5px }
+#page .volt-exercise [hidden] { display: none }
+#page .volt-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px }
+#page .volt-actions button, #page .volt-question button {
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 1px solid #cedaff;
+  border-radius: 9px;
+  background: #fff;
+  color: #2046be;
+  font-weight: 700;
+}
+#page .volt-question { margin-top: 14px }
+#page .volt-question textarea {
+  display: block;
+  width: 100%;
+  margin: 6px 0 10px;
+  padding: 8px;
+  border: 1px solid #b5c6eb;
+  border-radius: 9px;
+  font: inherit;
+  resize: vertical;
+}
+#page .volt-answer:not(:empty) { margin-top: 10px }
+@media print { #page .volt-exercise { display: none } }

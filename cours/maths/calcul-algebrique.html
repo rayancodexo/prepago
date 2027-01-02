@@ -1,0 +1,353 @@
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<!-- Compléments de calcul algébrique. PCSI, programme officiel de mathématiques, partie 2.3.
+     Texte, formules en LaTeX entre \( \) ou \[ \], figures en SVG. Le reste est fait par /course.js. -->
+<div data-course-panel="course">
+<p data-course-lead>Ajouter cent nombres un par un, c’est long. Ce chapitre te donne les gestes qui raccourcissent un calcul : changer d’indice, télescoper, échanger deux sommes, développer avec le binôme, éliminer des inconnues. Tu les utiliseras toute l’année.</p>
+
+<section data-title="1. Somme et produit">
+<div>
+<h2>1. Écrire une somme ou un produit</h2>
+<p>On prend une <b>famille finie</b> de nombres réels ou complexes : un nombre \(a_i\) pour chaque indice \(i\) d’un ensemble fini \(I\).</p>
+<div class="co-key">\[\sum_{i=1}^{n}a_i=a_1+a_2+\dots+a_n\]\[\prod_{i=1}^{n}a_i=a_1\times a_2\times\dots\times a_n\]</div>
+<p>Si les indices sont dans un ensemble fini \(I\), on écrit \(\displaystyle\sum_{i\in I}a_i\) et \(\displaystyle\prod_{i\in I}a_i\). L’ordre des termes ne compte pas.</p>
+<p><b>Exemple.</b> Avec \(I=\{1,3,4\}\), \(\displaystyle\sum_{i\in I}i^2=1+9+16=26\) et \(\displaystyle\prod_{i\in I}i=12\).</p>
+<h3>Quand \(I\) est vide</h3>
+<div class="co-key">\[\sum_{i\in\varnothing}a_i=0\]\[\prod_{i\in\varnothing}a_i=1\]</div>
+<p>Ce sont des conventions. Ajouter 0 ou multiplier par 1 ne change rien, donc les règles de calcul restent vraies. Par exemple, \(\displaystyle\sum_{i=1}^{0}a_i=0\).</p>
+<h3>Les règles</h3>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Règle</th><th>Somme</th><th>Produit</th></tr></thead><tbody>
+<tr><td><b>Deux familles</b></td><td>\(\displaystyle\sum_{i\in I}(a_i+b_i)=\sum_{i\in I}a_i+\sum_{i\in I}b_i\)</td><td>\(\displaystyle\prod_{i\in I}a_ib_i=\prod_{i\in I}a_i\times\prod_{i\in I}b_i\)</td></tr>
+<tr><td><b>Une constante \(\lambda\)</b></td><td>\(\displaystyle\sum_{i\in I}\lambda a_i=\lambda\sum_{i\in I}a_i\)</td><td>\(\displaystyle\prod_{i=1}^{n}\lambda a_i=\lambda^{n}\prod_{i=1}^{n}a_i\)</td></tr>
+<tr><td><b>Couper en deux</b><br>(\(1\le m\lt n\))</td><td>\(\displaystyle\sum_{i=1}^{n}a_i=\sum_{i=1}^{m}a_i+\sum_{i=m+1}^{n}a_i\)</td><td>\(\displaystyle\prod_{i=1}^{n}a_i=\prod_{i=1}^{m}a_i\times\prod_{i=m+1}^{n}a_i\)</td></tr>
+</tbody></table></div>
+<p>De \(p\) à \(n\) (avec \(p\le n\)), il y a \(n-p+1\) termes. Donc \(\displaystyle\sum_{k=p}^{n}1=n-p+1\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>\(\sum a_ib_i\) n’est <b>pas</b> \(\sum a_i\times\sum b_i\). Teste avec \(a_1=a_2=b_1=b_2=1\) : on trouve 2 d’un côté, 4 de l’autre.</div><div><b>À retenir</b>L’indice est muet : \(\sum_{i=1}^n a_i=\sum_{k=1}^n a_k\). Le résultat ne contient jamais \(i\) ni \(k\).</div><div><b>Les points de suspension</b>Tu as le droit d’écrire \(a_1+\dots+a_n\). C’est même conseillé pour voir ce qui se passe.</div></aside>
+</section>
+
+<section data-title="2. Changer d’indice">
+<div>
+<h2>2. Changer d’indice et regrouper</h2>
+<p>Changer d’indice, c’est donner un autre nom aux mêmes termes. Chaque terme doit apparaître une fois, et une seule.</p>
+<div class="co-key">\[\sum_{k=p}^{n}a_{k+1}=\sum_{j=p+1}^{n+1}a_j\qquad(j=k+1)\]\[\sum_{k=0}^{n}a_{n-k}=\sum_{j=0}^{n}a_j\qquad(j=n-k)\]</div>
+<p>On remplace trois choses : l’indice dans le terme, la borne du bas et la borne du haut.</p>
+<p><b>Exemple.</b> Dans \(\displaystyle\sum_{k=3}^{n+2}(k-2)^2\), on pose \(j=k-2\). Quand \(k\) va de \(3\) à \(n+2\), \(j\) va de \(1\) à \(n\). La somme vaut \(\displaystyle\sum_{j=1}^{n}j^2\).</p>
+<h3>Regrouper des termes</h3>
+<p>Si \(I\) est la réunion de deux ensembles <b>sans élément commun</b> \(J\) et \(K\), alors :</p>
+\[\sum_{i\in I}a_i=\sum_{i\in J}a_i+\sum_{i\in K}a_i\]
+<p>Le cas classique sépare les indices pairs et les indices impairs :</p>
+\[\sum_{k=0}^{2n+1}a_k=\sum_{j=0}^{n}a_{2j}+\sum_{j=0}^{n}a_{2j+1}\]
+<p><b>Exemple.</b> Dans \(S=-1+2-3+4-\dots-(2n-1)+2n\), on groupe par deux :</p>
+\[S=\sum_{j=1}^{n}\bigl(-(2j-1)+2j\bigr)=\sum_{j=1}^{n}1=n\]
+</div>
+<aside><div><b class="is-trap">Piège</b>Poser \(j=2k\) est interdit si \(j\) parcourt ensuite tous les entiers. \(\sum_{k=0}^{n}a_{2k}\) ne contient que des indices pairs.</div><div><b>Le contrôle</b>Écris le premier et le dernier terme avant et après. Ils doivent être les mêmes, dans un ordre ou dans l’autre.</div></aside>
+</section>
+
+<section data-title="3. Télescopage">
+<div>
+<h2>3. Le télescopage : tout s’annule, sauf les bords</h2>
+<p>Si chaque terme est une différence entre deux voisins, les morceaux du milieu disparaissent. Pour \(p\le n\) :</p>
+<div class="co-key">\[\sum_{k=p}^{n}(u_{k+1}-u_k)=u_{n+1}-u_p\]</div>
+<p><b>Preuve.</b> On sépare, puis on pose \(j=k+1\) dans la première somme :</p>
+\[\sum_{j=p+1}^{n+1}u_j-\sum_{k=p}^{n}u_k=u_{n+1}-u_p\]
+<p>Pour un produit, il faut \({u_k\neq0}\) pour tout \(k\) de \(p\) à \(n\) :</p>
+<div class="co-key">\[\prod_{k=p}^{n}\frac{u_{k+1}}{u_k}=\frac{u_{n+1}}{u_p}\]</div>
+<h3>L’exemple à connaître</h3>
+<p>Pour \(k\ge1\), \(\dfrac{1}{k(k+1)}=\dfrac1k-\dfrac1{k+1}\). C’est la <b>descente</b> de \(\dfrac1k\) à \(\dfrac1{k+1}\). Donc :</p>
+\[\sum_{k=1}^{n}\frac{1}{k(k+1)}=1-\frac{1}{n+1}=\frac{n}{n+1}\]
+<div class="co-fig co-lab" data-lab="calcAlgTelescope">
+<div class="co-row"><label for="coCalcAlgTelescope"><b>Ajoute des termes :</b></label><output for="coCalcAlgTelescope"></output></div>
+<div class="co-row"><input id="coCalcAlgTelescope" type="range" min="1" max="12" step="1" value="4"></div>
+<div><svg data-plot="stairs" viewBox="0 0 420 300" role="img" aria-label="Escalier qui descend de 1 à 1 sur n plus 1 : chaque marche est un terme de la somme"></svg><p>Chaque marche colorée est un terme \(\frac1k-\frac1{k+1}\)</p></div>
+<div><svg data-plot="stack" viewBox="0 0 300 300" role="img" aria-label="Les marches empilées : leur total est la distance entre le premier et le dernier niveau"></svg><p>Les marches empilées : seuls comptent les deux bouts</p></div>
+<div class="co-row is-picks"><button type="button" data-q="1">1 terme</button><button type="button" data-q="4">4 termes</button><button type="button" data-q="12">12 termes</button></div>
+</div>
+<p><b>Un produit.</b> Pour \(n\ge2\), \({1-\dfrac1{k^2}=\dfrac{k-1}{k}\times\dfrac{k+1}{k}}\). On sépare en deux produits télescopiques :</p>
+\[\prod_{k=2}^{n}\left(1-\frac1{k^2}\right)=\frac1n\times\frac{n+1}{2}=\frac{n+1}{2n}\]
+</div>
+<aside><div><b>Au concours</b>Une fraction, une racine, un logarithme ou une factorielle dans la somme ? Cherche une différence \(u_{k+1}-u_k\).</div><div><b>Exemple express</b>\(\ln\left(1+\frac1k\right)=\ln(k+1)-\ln k\), donc \(\sum_{k=1}^{n}\ln\left(1+\frac1k\right)=\ln(n+1)\).</div><div><b class="is-trap">Piège</b>Le dernier terme qui survit est \(u_{n+1}\), pas \(u_n\).</div></aside>
+</section>
+
+<section data-title="4. Sommes usuelles">
+<div>
+<h2>4. Suites arithmétiques, géométriques et sommes usuelles</h2>
+<p>Une <b>suite</b> de nombres réels ou complexes associe un nombre \(u_n\) à chaque entier naturel \(n\) (parfois à partir d’un certain rang). On la donne par une formule, comme \(u_n=n^2\), ou de proche en proche, comme \(u_0=1\) et \(u_{n+1}=2u_n+1\).</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Suite</th><th>Définition</th><th>Terme de rang \(n\)</th></tr></thead><tbody>
+<tr><td><b>Arithmétique</b>, raison \(r\)</td><td>\(\forall n\in\mathbb N,\ u_{n+1}=u_n+r\)</td><td>\(u_n=u_0+nr\)<br>\(u_n=u_p+(n-p)r\)</td></tr>
+<tr><td><b>Géométrique</b>, raison \(q\)</td><td>\(\forall n\in\mathbb N,\ u_{n+1}=q\,u_n\)</td><td>\(u_n=u_0\,q^n\)<br>\(u_n=u_p\,q^{n-p}\) pour \(n\ge p\)</td></tr>
+</tbody></table></div>
+<p>On convient que \(q^0=1\), même si \(q=0\).</p>
+<p><b>Exemple.</b> Une suite arithmétique vérifie \(u_3=10\) et \(u_7=22\). Alors \(4r=12\), donc \(r=3\), \(u_0=1\) et \(u_n=1+3n\).</p>
+<h3>Ajouter des termes consécutifs</h3>
+<p>Pour \(p\le n\) :</p>
+<div class="co-key">\[\sum_{k=p}^{n}u_k=(n-p+1)\,\frac{u_p+u_n}{2}\quad\text{(arithmétique)}\]\[\sum_{k=p}^{n}u_k=u_p\,\frac{1-q^{\,n-p+1}}{1-q}\quad\text{(géométrique, }q\ne1)\]</div>
+<p>En mots : nombre de termes × moyenne du premier et du dernier. Puis : premier terme × \(\dfrac{1-q^{\text{nombre de termes}}}{1-q}\). Si \(q=1\), tous les termes sont égaux : la somme vaut \((n-p+1)\,u_p\).</p>
+<p><b>Exemples.</b> \(1+4+7+\dots+28\) : 10 termes, donc \(10\times\dfrac{29}{2}=145\). Et \(\displaystyle\sum_{k=2}^{6}3\times2^k=12\times\frac{1-2^5}{1-2}=372\).</p>
+<h3>Les quatre sommes à savoir par cœur</h3>
+<p>Pour \(n\in\mathbb N^*\) et \(q\in\mathbb R\) (la dernière reste vraie pour \(q\in\mathbb C\)) :</p>
+<div class="co-key">\[\sum_{k=1}^{n}k=\frac{n(n+1)}{2}\]\[\sum_{k=1}^{n}k^2=\frac{n(n+1)(2n+1)}{6}\]\[\sum_{k=1}^{n}k^3=\left(\frac{n(n+1)}{2}\right)^{2}\]\[\sum_{k=0}^{n}q^k=\begin{cases}\dfrac{1-q^{n+1}}{1-q}&amp;\text{si }q\neq1\\[2mm]n+1&amp;\text{si }q=1\end{cases}\]</div>
+<div class="co-fig"><svg viewBox="0 0 390 246" style="max-width:420px" role="img" aria-label="Un rectangle de n lignes et n plus 1 colonnes, coupé en deux escaliers identiques"><rect x="70" y="30" width="36" height="36" style="fill:var(--tone-bg);stroke:#fff;stroke-width:2"/><rect x="106" y="30" width="36" height="36" style="fill:#FBEBDD;stroke:#fff;stroke-width:2"/><rect x="142" y="30" width="36" height="36" style="fill:#FBEBDD;stroke:#fff;stroke-width:2"/><rect x="178" y="30" width="36" height="36" style="fill:#FBEBDD;stroke:#fff;stroke-width:2"/><rect x="214" y="30" width="36" height="36" style="fill:#FBEBDD;stroke:#fff;stroke-width:2"/><rect x="250" y="30" width="36" height="36" style="fill:#FBEBDD;stroke:#fff;stroke-width:2"/><rect x="70" y="66" width="36" height="36" style="fill:var(--tone-bg);stroke:#fff;stroke-width:2"/><rect x="106" y="66" width="36" height="36" style="fill:var(--tone-bg);stroke:#fff;stroke-width:2"/><rect x="142" y="66" width="36" height="36" style="fill:#FBEBDD;stroke:#fff;stroke-width:2"/><rect x="178" y="66" width="36" height="36" style="fill:#FBEBDD;stroke:#fff;stroke-width:2"/><rect x="214" y="66" width="36" height="36" style="fill:#FBEBDD;stroke:#fff;stroke-width:2"/><rect x="250" y="66" width="36" height="36" style="fill:#FBEBDD;stroke:#fff;stroke-width:2"/><rect x="70" y="102" width="36" height="36" style="fill:var(--tone-bg);stroke:#fff;stroke-width:2"/><rect x="106" y="102" width="36" height="36" style="fill:var(--tone-bg);stroke:#fff;stroke-width:2"/><rect x="142" y="102" width="36" height="36" style="fill:var(--tone-bg);stroke:#fff;stroke-width:2"/><rect x="178" y="102" width="36" height="36" style="fill:#FBEBDD;stroke:#fff;stroke-width:2"/><rect x="214" y="102" width="36" height="36" style="fill:#FBEBDD;stroke:#fff;stroke-width:2"/><rect x="250" y="102" width="36" height="36" style="fill:#FBEBDD;stroke:#fff;stroke-width:2"/><rect x="70" y="138" width="36" height="36" style="fill:var(--tone-bg);stroke:#fff;stroke-width:2"/><rect x="106" y="138" width="36" height="36" style="fill:var(--tone-bg);stroke:#fff;stroke-width:2"/><rect x="142" y="138" width="36" height="36" style="fill:var(--tone-bg);stroke:#fff;stroke-width:2"/><rect x="178" y="138" width="36" height="36" style="fill:var(--tone-bg);stroke:#fff;stroke-width:2"/><rect x="214" y="138" width="36" height="36" style="fill:#FBEBDD;stroke:#fff;stroke-width:2"/><rect x="250" y="138" width="36" height="36" style="fill:#FBEBDD;stroke:#fff;stroke-width:2"/><rect x="70" y="174" width="36" height="36" style="fill:var(--tone-bg);stroke:#fff;stroke-width:2"/><rect x="106" y="174" width="36" height="36" style="fill:var(--tone-bg);stroke:#fff;stroke-width:2"/><rect x="142" y="174" width="36" height="36" style="fill:var(--tone-bg);stroke:#fff;stroke-width:2"/><rect x="178" y="174" width="36" height="36" style="fill:var(--tone-bg);stroke:#fff;stroke-width:2"/><rect x="214" y="174" width="36" height="36" style="fill:var(--tone-bg);stroke:#fff;stroke-width:2"/><rect x="250" y="174" width="36" height="36" style="fill:#FBEBDD;stroke:#fff;stroke-width:2"/><path class="v" style="stroke-width:3" d="M70 30H106V66H142V102H178V138H214V174H250V210H70Z"/><rect class="w" x="70" y="30" width="216" height="180"/><text class="sm" x="56" y="54" text-anchor="middle" style="font-size:16px;fill:var(--tone)">1</text><text class="sm" x="56" y="90" text-anchor="middle" style="font-size:16px;fill:var(--tone)">2</text><text class="sm" x="56" y="126" text-anchor="middle" style="font-size:16px;fill:var(--tone)">3</text><text class="sm" x="56" y="162" text-anchor="middle" style="font-size:16px;fill:var(--tone)">4</text><text class="sm" x="56" y="198" text-anchor="middle" style="font-size:16px;fill:var(--tone)">5</text><text class="sm" x="178" y="236" text-anchor="middle" style="font-size:16px">n + 1 colonnes</text><text class="sm" x="300" y="118" text-anchor="start" style="font-size:16px">n lignes</text><text class="sm" x="300" y="140" text-anchor="start" style="font-size:16px">(ici n = 5)</text></svg><p>L’escalier bleu contient 1 + 2 + … + n carrés. L’escalier orange est le même, retourné. À eux deux, ils remplissent \(n(n+1)\) carrés.</p></div>
+<details><summary>Voir la démonstration</summary>
+<p><b>Somme des \(k\).</b> On écrit \(S\) à l’endroit et à l’envers, avec \({j=n+1-k}\). Donc \({2S=\sum_{k=1}^{n}\bigl(k+(n+1-k)\bigr)=n(n+1)}\). Le même retournement donne la formule arithmétique : \(u_{p+i}+u_{n-i}=u_p+u_n\).</p>
+<p><b>Somme des \(q^k\).</b> Par télescopage, \({(1-q)\sum_{k=0}^{n}q^k=\sum_{k=0}^{n}(q^k-q^{k+1})=1-q^{n+1}}\). On divise par \({1-q\neq0}\). Pour la formule géométrique, on met \(u_p\) en facteur.</p>
+<p><b>Somme des \(k^2\).</b> On part de \({(k+1)^3-k^3=3k^2+3k+1}\). On ajoute de \(1\) à \(n\). À gauche, tout se télescope :</p>\[(n+1)^3-1=3\sum_{k=1}^{n}k^2+\frac{3n(n+1)}{2}+n\]<p>On isole la somme et on factorise par \(n+1\) :</p>\[\begin{aligned}3\sum_{k=1}^{n}k^2&amp;=(n+1)\left((n+1)^2-\tfrac{3n}{2}-1\right)\\[2.5mm]&amp;=\frac{n(n+1)(2n+1)}{2}\end{aligned}\]<p>On divise par 3.</p>
+<p><b>Somme des \(k^3\).</b> Par récurrence. Pour \(n=1\), on a \(1=1\). Si la formule est vraie au rang \(n\), on ajoute \((n+1)^3\) :</p>\[\begin{aligned}&amp;\frac{n^2(n+1)^2}{4}+(n+1)^3\\[2.5mm]&amp;=\frac{(n+1)^2(n^2+4n+4)}{4}\\[2.5mm]&amp;=\left(\frac{(n+1)(n+2)}{2}\right)^2\end{aligned}\]<p>C’est la formule au rang \(n+1\).</p></details>
+<p><b>Exemple.</b> \(\displaystyle\sum_{k=1}^{n}k(k+1)=\frac{n(n+1)(2n+1)}{6}+\frac{n(n+1)}{2}=\frac{n(n+1)(n+2)}{3}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>De \(0\) à \(n\), il y a \(n+1\) termes. L’exposant de \(q\) au numérateur est donc \(n+1\).</div><div><b class="is-trap">Piège</b>Écris « \(q\neq1\) » avant de diviser par \(1-q\). Traite \(q=1\) à part.</div><div><b>Le contrôle</b>Teste toujours ta formule avec \(n=1\), puis \(n=2\).</div></aside>
+</section>
+
+<section data-title="5. Factoriser aⁿ − bⁿ">
+<div>
+<h2>5. Factoriser \(a^n-b^n\) par \(a-b\)</h2>
+<p>Pour \(a,b\in\mathbb C\) et \(n\ge2\) :</p>
+<div class="co-key">\[a^n-b^n=(a-b)\sum_{k=0}^{n-1}a^k\,b^{n-k-1}\]</div>
+<p>Dans la somme, il y a \(n\) termes. Les deux exposants ont toujours pour total \(n-1\).</p>
+<p><b>Preuve.</b> On pose \(v_k=a^k\,b^{n-k}\). En développant, on voit un télescopage :</p>
+\[(a-b)\sum_{k=0}^{n-1}a^kb^{n-k-1}=\sum_{k=0}^{n-1}(v_{k+1}-v_k)\]
+<p>La somme vaut \({v_n-v_0=a^n-b^n}\).</p>
+<h3>Les cas courants</h3>
+<ul><li>\(a^2-b^2=(a-b)(a+b)\)</li><li>\(a^3-b^3=(a-b)(a^2+ab+b^2)\)</li><li>\(a^n-1=(a-1)(1+a+\dots+a^{n-1})\)</li></ul>
+<p><b>Exemple avec des complexes.</b> Comme \(i^3=-i\), on a \({z^3+i=z^3-i^3=(z-i)(z^2+iz-1)}\).</p>
+<p><b>Exemple avec des entiers.</b> \(7^n-2^n=5\displaystyle\sum_{k=0}^{n-1}7^k2^{n-k-1}\). C’est donc toujours un multiple de 5.</p>
+</div>
+<aside><div><b>À retenir</b>Si \(n\) est <b>impair</b>, remplace \(b\) par \(-b\) : \({a^3+b^3=(a+b)(a^2-ab+b^2)}\).</div><div><b class="is-trap">Piège</b>Avec des réels, \(a^2+b^2\) ne se factorise pas par \(a+b\).</div></aside>
+</section>
+
+<section data-title="6. Sommes doubles">
+<div>
+<h2>6. Sommes doubles et sommes triangulaires</h2>
+<p>Ici, les indices sont des couples \((i,j)\). Ils sont dans un ensemble <b>fini</b> \(A\), contenu dans \(\mathbb N^2\) ou \(\mathbb Z^2\). On note :</p>
+\[\sum_{(i,j)\in A}x_{i,j}\qquad\text{et}\qquad\prod_{(i,j)\in A}x_{i,j}\]
+<p>Pour calculer, on range les points de \(A\) ligne par ligne, ou colonne par colonne. Le total est le même.</p>
+<h3>Sur un rectangle</h3>
+<div class="co-key">\[\sum_{\substack{1\le i\le n\\1\le j\le p}}x_{i,j}=\sum_{i=1}^{n}\sum_{j=1}^{p}x_{i,j}=\sum_{j=1}^{p}\sum_{i=1}^{n}x_{i,j}\]</div>
+<h3>Sur un triangle</h3>
+<div class="co-fig"><svg viewBox="0 0 440 240" style="max-width:480px" role="img" aria-label="Les points du triangle i inférieur ou égal à j, parcourus par colonnes à gauche et par lignes à droite"><rect x="126" y="88" width="24" height="114" rx="12" style="fill:var(--tone-bg);stroke:var(--tone);stroke-width:2"/><path class="ax" d="M24 210H194M24 210V46"/><circle cx="48" cy="190" r="5.5" style="fill:#121E35"/><circle cx="78" cy="190" r="5.5" style="fill:#121E35"/><circle cx="108" cy="190" r="5.5" style="fill:#121E35"/><circle cx="138" cy="190" r="5.5" style="fill:var(--tone)"/><circle cx="168" cy="190" r="5.5" style="fill:#121E35"/><circle cx="48" cy="160" r="2.5" style="fill:#B9C3D6"/><circle cx="78" cy="160" r="5.5" style="fill:#121E35"/><circle cx="108" cy="160" r="5.5" style="fill:#121E35"/><circle cx="138" cy="160" r="5.5" style="fill:var(--tone)"/><circle cx="168" cy="160" r="5.5" style="fill:#121E35"/><circle cx="48" cy="130" r="2.5" style="fill:#B9C3D6"/><circle cx="78" cy="130" r="2.5" style="fill:#B9C3D6"/><circle cx="108" cy="130" r="5.5" style="fill:#121E35"/><circle cx="138" cy="130" r="5.5" style="fill:var(--tone)"/><circle cx="168" cy="130" r="5.5" style="fill:#121E35"/><circle cx="48" cy="100" r="2.5" style="fill:#B9C3D6"/><circle cx="78" cy="100" r="2.5" style="fill:#B9C3D6"/><circle cx="108" cy="100" r="2.5" style="fill:#B9C3D6"/><circle cx="138" cy="100" r="5.5" style="fill:var(--tone)"/><circle cx="168" cy="100" r="5.5" style="fill:#121E35"/><circle cx="48" cy="70" r="2.5" style="fill:#B9C3D6"/><circle cx="78" cy="70" r="2.5" style="fill:#B9C3D6"/><circle cx="108" cy="70" r="2.5" style="fill:#B9C3D6"/><circle cx="138" cy="70" r="2.5" style="fill:#B9C3D6"/><circle cx="168" cy="70" r="5.5" style="fill:#121E35"/><text class="it" x="190" y="230" text-anchor="middle" style="font-size:19px">j</text><text class="it" x="16" y="56" text-anchor="middle" style="font-size:19px">i</text><text class="sm" x="138" y="230" text-anchor="middle" style="font-size:16px;fill:var(--tone)">j fixé</text><text class="sm" x="102" y="22" text-anchor="middle" style="font-size:16px;fill:var(--tone)">1 ≤ i ≤ j</text><rect x="274" y="148" width="114" height="24" rx="12" style="fill:#FBEBDD;stroke:#B8620E;stroke-width:2"/><path class="ax" d="M232 210H402M232 210V46"/><circle cx="256" cy="190" r="5.5" style="fill:#121E35"/><circle cx="286" cy="190" r="5.5" style="fill:#121E35"/><circle cx="316" cy="190" r="5.5" style="fill:#121E35"/><circle cx="346" cy="190" r="5.5" style="fill:#121E35"/><circle cx="376" cy="190" r="5.5" style="fill:#121E35"/><circle cx="256" cy="160" r="2.5" style="fill:#B9C3D6"/><circle cx="286" cy="160" r="5.5" style="fill:#B8620E"/><circle cx="316" cy="160" r="5.5" style="fill:#B8620E"/><circle cx="346" cy="160" r="5.5" style="fill:#B8620E"/><circle cx="376" cy="160" r="5.5" style="fill:#B8620E"/><circle cx="256" cy="130" r="2.5" style="fill:#B9C3D6"/><circle cx="286" cy="130" r="2.5" style="fill:#B9C3D6"/><circle cx="316" cy="130" r="5.5" style="fill:#121E35"/><circle cx="346" cy="130" r="5.5" style="fill:#121E35"/><circle cx="376" cy="130" r="5.5" style="fill:#121E35"/><circle cx="256" cy="100" r="2.5" style="fill:#B9C3D6"/><circle cx="286" cy="100" r="2.5" style="fill:#B9C3D6"/><circle cx="316" cy="100" r="2.5" style="fill:#B9C3D6"/><circle cx="346" cy="100" r="5.5" style="fill:#121E35"/><circle cx="376" cy="100" r="5.5" style="fill:#121E35"/><circle cx="256" cy="70" r="2.5" style="fill:#B9C3D6"/><circle cx="286" cy="70" r="2.5" style="fill:#B9C3D6"/><circle cx="316" cy="70" r="2.5" style="fill:#B9C3D6"/><circle cx="346" cy="70" r="2.5" style="fill:#B9C3D6"/><circle cx="376" cy="70" r="5.5" style="fill:#121E35"/><text class="it" x="398" y="230" text-anchor="middle" style="font-size:19px">j</text><text class="it" x="224" y="56" text-anchor="middle" style="font-size:19px">i</text><text class="sm" x="310" y="22" text-anchor="middle" style="font-size:16px;fill:#B8620E">i ≤ j ≤ n</text><text class="sm" x="396" y="165" text-anchor="start" style="font-size:16px;fill:#B8620E">i fixé</text></svg><p>Les mêmes points noirs, pour \(n=5\). À gauche : \(j\) est fixé et \(i\) va de \(1\) à \(j\). À droite : \(i\) est fixé et \(j\) va de \(i\) à \(n\).</p></div>
+<div class="co-key">\[\sum_{1\le i\le j\le n}x_{i,j}=\sum_{j=1}^{n}\sum_{i=1}^{j}x_{i,j}=\sum_{i=1}^{n}\sum_{j=i}^{n}x_{i,j}\]</div>
+<p>Avec \(i\lt j\), la diagonale disparaît : \({\displaystyle\sum_{1\le i\lt j\le n}x_{i,j}=\sum_{j=2}^{n}\sum_{i=1}^{j-1}x_{i,j}=\sum_{i=1}^{n-1}\sum_{j=i+1}^{n}x_{i,j}}\).</p>
+<p><b>Exemple.</b> On commence par \(i\), car \(\frac1j\) sort alors de la somme :</p>
+\[\sum_{1\le i\le j\le n}\frac ij=\sum_{j=1}^{n}\frac1j\sum_{i=1}^{j}i=\sum_{j=1}^{n}\frac{j+1}{2}=\frac{n(n+3)}{4}\]
+<p><b>Sur un autre ensemble.</b> Soit \(A\) l’ensemble des \((i,j)\in\mathbb Z^2\) tels que \({|i|+|j|\le1}\). Il a 5 points : \((0,0)\), \((\pm1,0)\) et \((0,\pm1)\). Donc \({\displaystyle\sum_{(i,j)\in A}(i^2+j^2)=4}\).</p>
+<h3>Produit de deux sommes finies</h3>
+<div class="co-key">\[\left(\sum_{i=1}^{n}a_i\right)\left(\sum_{j=1}^{p}b_j\right)=\sum_{\substack{1\le i\le n\\1\le j\le p}}a_i\,b_j\]</div>
+<p>Avec deux fois la même somme, on obtient le carré :</p>
+\[\left(\sum_{i=1}^{n}a_i\right)^2=\sum_{i=1}^{n}a_i^2+2\sum_{1\le i\lt j\le n}a_ia_j\]
+<p><b>Un produit double.</b> Les mêmes échanges sont permis. Ici, les exposants s’ajoutent :</p>
+\[\prod_{\substack{1\le i\le n\\1\le j\le n}}2^{\,i+j}=2^{\,n^2(n+1)}\]
+<p>En effet, \({\displaystyle\sum_{i=1}^{n}\sum_{j=1}^{n}(i+j)=n\sum_{i=1}^{n}i+n\sum_{j=1}^{n}j=n^2(n+1)}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>La borne qui dépend de l’autre indice va dans la somme <b>intérieure</b>. \(\sum_{i=1}^{j}\sum_{j=1}^{n}\) n’a aucun sens.</div><div><b class="is-trap">Piège</b>Utilise deux lettres différentes pour multiplier deux sommes.</div><div><b>Au concours</b>Une somme intérieure bloque ? Dessine les points, puis échange l’ordre.</div></aside>
+</section>
+
+<section data-title="7. Coefficients binomiaux">
+<div>
+<h2>7. Factorielle et coefficients binomiaux</h2>
+<p>La <b>factorielle</b> de \(n\in\mathbb N\) est le produit des entiers de \(1\) à \(n\) :</p>
+<div class="co-key">\[n!=\prod_{k=1}^{n}k\qquad 0!=1\]\[(n+1)!=(n+1)\,n!\]</div>
+<p>\(0!=1\) vient du produit vide. Exemples : \(5!=120\) et \(\dfrac{(n+2)!}{n!}=(n+1)(n+2)\).</p>
+<p><b>Une manipulation classique.</b> Le produit des pairs : \({\displaystyle\prod_{k=1}^{n}(2k)=2^n\,n!}\). Pour les impairs, on multiplie et on divise par les pairs :</p>
+\[\prod_{k=1}^{n}(2k-1)=\frac{(2n)!}{2^n\,n!}\]
+<h3>Le coefficient « \(p\) parmi \(n\) »</h3>
+<p>Pour \(n\in\mathbb N\) et \(p\in\mathbb Z\) :</p>
+<div class="co-key">\[\binom np=\begin{cases}\dfrac{n!}{p!\,(n-p)!}&amp;\text{si }0\le p\le n\\[2mm]0&amp;\text{si }p\lt0\text{ ou }p\gt n\end{cases}\]</div>
+<p>À la main, on simplifie d’abord. Pour \(1\le p\le n\) :</p>
+\[\binom np=\frac{n(n-1)\cdots(n-p+1)}{p!}\]
+<p>Il y a \(p\) facteurs en haut. <b>Exemple :</b> \(\dbinom{10}{3}=\dfrac{10\times9\times8}{6}=120\).</p>
+<h3>Deux relations</h3>
+<div class="co-key">\[\binom np=\binom n{n-p}\]\[p\binom np=n\binom{n-1}{p-1}\quad(n\ge1,\ p\ge1)\]</div>
+<p>Pour la première, on échange \(p!\) et \((n-p)!\). Pour la seconde, si \(1\le p\le n\) :</p>
+\[p\,\frac{n!}{p!\,(n-p)!}=\frac{n\,(n-1)!}{(p-1)!\,(n-p)!}\]
+<p>Si \(p\gt n\), les deux membres sont nuls.</p>
+</div>
+<aside><div><b>À savoir de tête</b>\[\binom n0=\binom nn=1\]\[\binom n1=n\]\[\binom n2=\frac{n(n-1)}{2}\]</div><div><b class="is-trap">Piège</b>\((2n)!\) n’est pas \(2\,n!\). Pour \(n=2\) : \(24\) contre \(4\).</div><div><b>Plus tard</b>\(\binom np\) compte les parties à \(p\) éléments d’un ensemble à \(n\) éléments. Tu le verras en dénombrement.</div></aside>
+</section>
+
+<section data-title="8. Triangle de Pascal">
+<div>
+<h2>8. Le triangle de Pascal, à la main et en Python</h2>
+<p>Pour \(n\in\mathbb N\) et \(p\in\mathbb Z\) :</p>
+<div class="co-key">\[\binom{n+1}{p}=\binom np+\binom n{p-1}\]</div>
+<div class="co-fig"><svg viewBox="0 0 440 290" style="max-width:480px" role="img" aria-label="Triangle de Pascal des lignes 0 à 6. Dans la ligne 4, 4 plus 6 donne le 10 de la ligne 5"><path d="M107 183H197V251H157V217H107Z" style="fill:var(--tone-bg);stroke:var(--tone);stroke-width:2;stroke-linejoin:round"/><text class="sm" x="30" y="66" text-anchor="middle" style="font-size:16px;fill:#5B6880">0</text><text class="sm" x="74" y="28" text-anchor="middle" style="font-size:16px;fill:#5B6880">0</text><text class="sm" x="74" y="66" text-anchor="middle" style="font-size:19px">1</text><text class="sm" x="30" y="100" text-anchor="middle" style="font-size:16px;fill:#5B6880">1</text><text class="sm" x="126" y="28" text-anchor="middle" style="font-size:16px;fill:#5B6880">1</text><text class="sm" x="74" y="100" text-anchor="middle" style="font-size:19px">1</text><text class="sm" x="126" y="100" text-anchor="middle" style="font-size:19px">1</text><text class="sm" x="30" y="134" text-anchor="middle" style="font-size:16px;fill:#5B6880">2</text><text class="sm" x="178" y="28" text-anchor="middle" style="font-size:16px;fill:#5B6880">2</text><text class="sm" x="74" y="134" text-anchor="middle" style="font-size:19px">1</text><text class="sm" x="126" y="134" text-anchor="middle" style="font-size:19px">2</text><text class="sm" x="178" y="134" text-anchor="middle" style="font-size:19px">1</text><text class="sm" x="30" y="168" text-anchor="middle" style="font-size:16px;fill:#5B6880">3</text><text class="sm" x="230" y="28" text-anchor="middle" style="font-size:16px;fill:#5B6880">3</text><text class="sm" x="74" y="168" text-anchor="middle" style="font-size:19px">1</text><text class="sm" x="126" y="168" text-anchor="middle" style="font-size:19px">3</text><text class="sm" x="178" y="168" text-anchor="middle" style="font-size:19px">3</text><text class="sm" x="230" y="168" text-anchor="middle" style="font-size:19px">1</text><text class="sm" x="30" y="202" text-anchor="middle" style="font-size:16px;fill:#5B6880">4</text><text class="sm" x="282" y="28" text-anchor="middle" style="font-size:16px;fill:#5B6880">4</text><text class="sm" x="74" y="202" text-anchor="middle" style="font-size:19px">1</text><text class="sm" x="126" y="202" text-anchor="middle" style="font-size:19px;font-weight:800;fill:var(--tone)">4</text><text class="sm" x="178" y="202" text-anchor="middle" style="font-size:19px;font-weight:800;fill:var(--tone)">6</text><text class="sm" x="230" y="202" text-anchor="middle" style="font-size:19px">4</text><text class="sm" x="282" y="202" text-anchor="middle" style="font-size:19px">1</text><text class="sm" x="30" y="236" text-anchor="middle" style="font-size:16px;fill:#5B6880">5</text><text class="sm" x="334" y="28" text-anchor="middle" style="font-size:16px;fill:#5B6880">5</text><text class="sm" x="74" y="236" text-anchor="middle" style="font-size:19px">1</text><text class="sm" x="126" y="236" text-anchor="middle" style="font-size:19px">5</text><text class="sm" x="178" y="236" text-anchor="middle" style="font-size:19px;font-weight:800;fill:var(--tone)">10</text><text class="sm" x="230" y="236" text-anchor="middle" style="font-size:19px">10</text><text class="sm" x="282" y="236" text-anchor="middle" style="font-size:19px">5</text><text class="sm" x="334" y="236" text-anchor="middle" style="font-size:19px">1</text><text class="sm" x="30" y="270" text-anchor="middle" style="font-size:16px;fill:#5B6880">6</text><text class="sm" x="386" y="28" text-anchor="middle" style="font-size:16px;fill:#5B6880">6</text><text class="sm" x="74" y="270" text-anchor="middle" style="font-size:19px">1</text><text class="sm" x="126" y="270" text-anchor="middle" style="font-size:19px">6</text><text class="sm" x="178" y="270" text-anchor="middle" style="font-size:19px">15</text><text class="sm" x="230" y="270" text-anchor="middle" style="font-size:19px">20</text><text class="sm" x="282" y="270" text-anchor="middle" style="font-size:19px">15</text><text class="sm" x="334" y="270" text-anchor="middle" style="font-size:19px">6</text><text class="sm" x="386" y="270" text-anchor="middle" style="font-size:19px">1</text><path class="ax" d="M48 36V282M48 36H408"/><text class="it" x="30" y="28" text-anchor="middle" style="font-size:19px">n</text><text class="it" x="420" y="28" text-anchor="middle" style="font-size:19px">p</text><text class="sm" x="270" y="120" text-anchor="start" style="font-size:19px;font-weight:800;fill:var(--tone)">4 + 6 = 10</text></svg></div>
+<p>Chaque nombre est la somme de celui juste au-dessus et de celui au-dessus à gauche. Avec des 1 au bord, tu construis tout le tableau <b>sans aucune division</b>. Cela prouve aussi, par récurrence, que les \(\binom np\) sont des entiers.</p>
+<details><summary>Voir la démonstration</summary><p>Si \(1\le p\le n\), on réduit au même dénominateur \(p!\,(n+1-p)!\) :</p>\[\begin{aligned}&amp;\frac{n!}{p!\,(n-p)!}+\frac{n!}{(p-1)!\,(n-p+1)!}\\[2.5mm]&amp;=\frac{n!\,\bigl((n+1-p)+p\bigr)}{p!\,(n+1-p)!}\end{aligned}\]<p>Le numérateur vaut \({n!\,(n+1)=(n+1)!}\). On reconnaît \(\binom{n+1}{p}\).</p><p>Si \(p=0\) : \(1=1+0\). Si \(p=n+1\) : \(1=0+1\). Si \(p\lt0\) ou \(p\gt n+1\) : \(0=0+0\).</p></details>
+<h3>L’algorithme</h3>
+<p>On part de la ligne \(0\), puis on fabrique chaque ligne avec la précédente.</p>
+<pre>def ligne(n):
+    """Ligne n du triangle de Pascal."""
+    L = [1]                       # ligne 0
+    for i in range(n):
+        milieu = [L[p - 1] + L[p] for p in range(1, len(L))]
+        L = [1] + milieu + [1]    # ligne i + 1
+    return L
+
+def binom(n, p):
+    if p &lt; 0 or p &gt; n:            # la convention
+        return 0
+    return ligne(n)[p]
+
+print(ligne(5))        # [1, 5, 10, 10, 5, 1]
+print(binom(10, 3))    # 120</pre>
+</div>
+<aside><div><b class="is-trap">Piège</b>Une fonction récursive qui s’appelle deux fois refait sans cesse les mêmes calculs. Garder la ligne précédente évite cela.</div><div><b>Le contrôle</b>Dans la ligne \(n\), le total vaut \(2^n\). Ligne 5 : \({1+5+10+10+5+1=32}\).</div></aside>
+</section>
+
+<section data-title="9. Formule du binôme">
+<div>
+<h2>9. La formule du binôme de Newton</h2>
+<p>Pour \(a,b\in\mathbb C\) et \(n\in\mathbb N^*\) :</p>
+<div class="co-key">\[(a+b)^n=\sum_{k=0}^{n}\binom nk\,a^k\,b^{n-k}\]</div>
+<p>Les coefficients se lisent dans la ligne \(n\) du triangle de Pascal. La formule reste vraie pour \(n=0\), avec \(a^0=b^0=1\).</p>
+<h3>La preuve par récurrence (à savoir refaire)</h3>
+<p><b>Rang 1.</b> \({\binom10a^0b^1+\binom11a^1b^0=b+a}\). C’est vrai.</p>
+<p><b>De \(n\) à \(n+1\).</b> On suppose la formule vraie au rang \(n\). On multiplie par \(a+b\) :</p>
+\[(a+b)^{n+1}=\sum_{k=0}^{n}\binom nk a^{k+1}b^{n-k}+\sum_{k=0}^{n}\binom nk a^{k}b^{n+1-k}\]
+<p>Dans la première somme, on pose \(j=k+1\). Dans la seconde, on change seulement le nom de l’indice :</p>
+\[\sum_{j=1}^{n+1}\binom n{j-1}a^{j}b^{n+1-j}+\sum_{j=0}^{n}\binom nj a^{j}b^{n+1-j}\]
+<p>Or \(\binom n{-1}=0\) et \(\binom n{n+1}=0\). On peut donc faire aller les deux sommes de \(0\) à \(n+1\). On les réunit et on applique Pascal :</p>
+\[\sum_{j=0}^{n+1}\underbrace{\left[\binom n{j-1}+\binom nj\right]}_{\binom{n+1}{j}}a^jb^{n+1-j}\]
+<p>C’est la formule au rang \(n+1\).</p>
+<h3>S’en servir</h3>
+<p><b>Développer.</b> Avec \(a=x\), \(b=-2\) et la ligne 1, 4, 6, 4, 1 :</p>
+\[(x-2)^4=x^4-8x^3+24x^2-32x+16\]
+<p><b>Calculer une somme.</b> On choisit bien \(a\) et \(b\) :</p>
+<ul><li>\(a=b=1\) : \(\displaystyle\sum_{k=0}^{n}\binom nk=2^n\)</li><li>\(a=-1\), \(b=1\), \(n\ge1\) : \(\displaystyle\sum_{k=0}^{n}(-1)^k\binom nk=0\)</li><li>\(a=x\), \(b=1\) : \(\displaystyle\sum_{k=0}^{n}\binom nk x^k=(1+x)^n\)</li></ul>
+</div>
+<aside><div><b class="is-trap">Piège</b>Dans \((a-b)^n\), le signe \((-1)^{n-k}\) accompagne \(b^{n-k}\). Mets \(-b\) entre parenthèses.</div><div><b>Au concours</b>Un \(\binom nk\) dans une somme de \(0\) à \(n\) ? Essaie de reconnaître \((a+b)^n\). S’il y a un \(k\) devant, utilise d’abord \(k\binom nk=n\binom{n-1}{k-1}\).</div><div><b>Une valeur à part</b>Pour \(n=0\), la somme alternée vaut \(1\), pas \(0\).</div></aside>
+</section>
+
+<section data-title="10. Systèmes linéaires">
+<div>
+<h2>10. Un système linéaire, c’est une intersection</h2>
+<p>\(\mathbb K\) désigne \(\mathbb R\) ou \(\mathbb C\). On étudie des systèmes de deux ou trois équations, à deux ou trois inconnues. Par exemple :</p>
+\[\begin{cases}a_1x+b_1y+c_1z=d_1\\a_2x+b_2y+c_2z=d_2\\a_3x+b_3y+c_3z=d_3\end{cases}\]
+<p>Les coefficients et les seconds membres sont dans \(\mathbb K\).</p>
+<ul><li>Une <b>solution</b> est un triplet \((x,y,z)\in\mathbb K^3\) qui vérifie <b>toutes</b> les équations. Avec deux inconnues, c’est un couple.</li><li><b>Résoudre</b>, c’est trouver l’ensemble de toutes les solutions.</li><li>Deux systèmes sont <b>équivalents</b> s’ils ont le même ensemble de solutions.</li></ul>
+<h3>Deux inconnues réelles : des droites de \(\mathbb R^2\)</h3>
+<p>Si \((a,b)\neq(0,0)\), l’équation \(ax+by=c\) est celle d’une droite. Avec deux équations de ce type, il y a trois cas :</p>
+<div class="co-trio"><figure><svg viewBox="0 0 200 200" role="img" aria-label="Deux droites sécantes"><path class="ax" d="M8 100H192M100 192V8"/><path d="M12.0 134.0L188.0 46.0" style="fill:none;stroke:var(--tone);stroke-width:4"/><path d="M52.0 12.0L188.0 148.0" style="fill:none;stroke:#B8620E;stroke-width:4"/><circle cx="120" cy="80" r="8" fill="#121E35"/></svg><figcaption>Sécantes : un seul couple</figcaption></figure><figure><svg viewBox="0 0 200 200" role="img" aria-label="Deux droites parallèles et distinctes"><path class="ax" d="M8 100H192M100 192V8"/><path d="M12.0 114.0L188.0 26.0" style="fill:none;stroke:var(--tone);stroke-width:4"/><path d="M12.0 174.0L188.0 86.0" style="fill:none;stroke:#B8620E;stroke-width:4"/></svg><figcaption>Parallèles : aucune solution</figcaption></figure><figure><svg viewBox="0 0 200 200" role="img" aria-label="Deux droites confondues"><path class="ax" d="M8 100H192M100 192V8"/><path d="M12.0 134.0L188.0 46.0" style="fill:none;stroke:var(--tone);stroke-width:4"/><path d="M12.0 134.0L188.0 46.0" style="fill:none;stroke:#B8620E;stroke-width:4;stroke-dasharray:12 12"/></svg><figcaption>Confondues : une infinité</figcaption></figure></div>
+<h3>Trois inconnues réelles : des plans de \(\mathbb R^3\)</h3>
+<p>Si \((a,b,c)\neq(0,0,0)\), l’équation \(ax+by+cz=d\) est celle d’un plan. Deux plans se coupent selon une droite, ou sont parallèles, ou sont confondus. Avec trois plans, voici trois cas à connaître :</p>
+<div class="co-trio"><figure><svg viewBox="0 0 200 200" role="img" aria-label="Trois plans qui se coupent en un seul point"><path d="M100.0 156.0L73.2 124.0L73.2 68.0L100.0 100.0Z" style="fill:#DCE8FF;fill-opacity:.93;stroke:#2F62D9;stroke-width:1.2;stroke-linejoin:round"/><path d="M100.0 100.0L160.3 85.8L133.4 53.8L73.2 68.0Z" style="fill:#E3E8F0;fill-opacity:.93;stroke:#5B6880;stroke-width:1.2;stroke-linejoin:round"/><path d="M100.0 156.0L160.3 141.7L160.3 85.8L100.0 100.0Z" style="fill:#FBE3CE;fill-opacity:.93;stroke:#B8620E;stroke-width:1.2;stroke-linejoin:round"/><path d="M39.7 114.2L100.0 100.0L73.2 68.0L12.9 82.3Z" style="fill:#E3E8F0;fill-opacity:.93;stroke:#5B6880;stroke-width:1.2;stroke-linejoin:round"/><path d="M100.0 100.0L73.2 68.0L73.2 12.1L100.0 44.0Z" style="fill:#DCE8FF;fill-opacity:.93;stroke:#2F62D9;stroke-width:1.2;stroke-linejoin:round"/><path d="M39.7 170.2L100.0 156.0L100.0 100.0L39.7 114.2Z" style="fill:#FBE3CE;fill-opacity:.93;stroke:#B8620E;stroke-width:1.2;stroke-linejoin:round"/><path d="M100.0 100.0L160.3 85.8L160.3 29.8L100.0 44.0Z" style="fill:#FBE3CE;fill-opacity:.93;stroke:#B8620E;stroke-width:1.2;stroke-linejoin:round"/><path d="M126.8 187.9L100.0 156.0L100.0 100.0L126.8 132.0Z" style="fill:#DCE8FF;fill-opacity:.93;stroke:#2F62D9;stroke-width:1.2;stroke-linejoin:round"/><path d="M126.8 132.0L187.1 117.7L160.3 85.8L100.0 100.0Z" style="fill:#E3E8F0;fill-opacity:.93;stroke:#5B6880;stroke-width:1.2;stroke-linejoin:round"/><path d="M39.7 114.2L100.0 100.0L100.0 44.0L39.7 58.3Z" style="fill:#FBE3CE;fill-opacity:.93;stroke:#B8620E;stroke-width:1.2;stroke-linejoin:round"/><path d="M66.6 146.2L126.8 132.0L100.0 100.0L39.7 114.2Z" style="fill:#E3E8F0;fill-opacity:.93;stroke:#5B6880;stroke-width:1.2;stroke-linejoin:round"/><path d="M126.8 132.0L100.0 100.0L100.0 44.0L126.8 76.0Z" style="fill:#DCE8FF;fill-opacity:.93;stroke:#2F62D9;stroke-width:1.2;stroke-linejoin:round"/><circle cx="100" cy="100" r="7" fill="#121E35"/></svg><figcaption>Un seul point</figcaption></figure><figure><svg viewBox="0 0 200 200" role="img" aria-label="Trois plans qui contiennent la même droite"><path d="M100.0 152.6L132.6 117.1L132.6 12.0L100.0 47.4Z" style="fill:#FBE3CE;fill-opacity:.93;stroke:#B8620E;stroke-width:1.2;stroke-linejoin:round"/><path d="M100.0 152.6L58.4 119.9L58.4 14.7L100.0 47.4Z" style="fill:#E3E8F0;fill-opacity:.93;stroke:#5B6880;stroke-width:1.2;stroke-linejoin:round"/><path d="M100.0 152.6L172.2 143.0L172.2 37.9L100.0 47.4Z" style="fill:#DCE8FF;fill-opacity:.93;stroke:#2F62D9;stroke-width:1.2;stroke-linejoin:round"/><path d="M100.0 152.6L27.8 162.1L27.8 57.0L100.0 47.4Z" style="fill:#DCE8FF;fill-opacity:.93;stroke:#2F62D9;stroke-width:1.2;stroke-linejoin:round"/><path d="M100.0 152.6L141.6 185.3L141.6 80.1L100.0 47.4Z" style="fill:#E3E8F0;fill-opacity:.93;stroke:#5B6880;stroke-width:1.2;stroke-linejoin:round"/><path d="M100.0 152.6L67.4 188.0L67.4 82.9L100.0 47.4Z" style="fill:#FBE3CE;fill-opacity:.93;stroke:#B8620E;stroke-width:1.2;stroke-linejoin:round"/><path d="M100.0 160.5L100.0 39.5" style="fill:none;stroke:#121E35;stroke-width:4.5;stroke-linecap:round"/></svg><figcaption>Une droite entière</figcaption></figure><figure><svg viewBox="0 0 200 200" role="img" aria-label="Trois plans sécants deux à deux, sans point commun"><path d="M98.4 118.6L90.7 132.8L90.7 27.7L98.4 13.4Z" style="fill:#DCE8FF;fill-opacity:.93;stroke:#2F62D9;stroke-width:1.2;stroke-linejoin:round"/><path d="M90.7 132.8L71.3 122.2L71.3 17.0L90.7 27.7Z" style="fill:#E3E8F0;fill-opacity:.93;stroke:#5B6880;stroke-width:1.2;stroke-linejoin:round"/><path d="M137.0 158.2L90.7 132.8L90.7 27.7L137.0 53.0Z" style="fill:#E3E8F0;fill-opacity:.93;stroke:#5B6880;stroke-width:1.2;stroke-linejoin:round"/><path d="M90.7 132.8L72.3 166.7L72.3 61.6L90.7 27.7Z" style="fill:#DCE8FF;fill-opacity:.93;stroke:#2F62D9;stroke-width:1.2;stroke-linejoin:round"/><path d="M137.0 158.2L164.1 154.6L164.1 49.5L137.0 53.0Z" style="fill:#FBE3CE;fill-opacity:.93;stroke:#B8620E;stroke-width:1.2;stroke-linejoin:round"/><path d="M72.3 166.7L137.0 158.2L137.0 53.0L72.3 61.6Z" style="fill:#FBE3CE;fill-opacity:.93;stroke:#B8620E;stroke-width:1.2;stroke-linejoin:round"/><path d="M156.4 168.9L137.0 158.2L137.0 53.0L156.4 63.7Z" style="fill:#E3E8F0;fill-opacity:.93;stroke:#5B6880;stroke-width:1.2;stroke-linejoin:round"/><path d="M45.2 170.3L72.3 166.7L72.3 61.6L45.2 65.2Z" style="fill:#FBE3CE;fill-opacity:.93;stroke:#B8620E;stroke-width:1.2;stroke-linejoin:round"/><path d="M72.3 166.7L64.6 181.0L64.6 75.8L72.3 61.6Z" style="fill:#DCE8FF;fill-opacity:.93;stroke:#2F62D9;stroke-width:1.2;stroke-linejoin:round"/></svg><figcaption>En « toit » : aucun point commun</figcaption></figure></div>
+<p>L’intersection peut aussi être un plan entier, si les trois plans sont confondus. Elle est vide aussi quand deux des plans sont parallèles et distincts.</p>
+<p>Bilan : l’ensemble des solutions est vide, ou réduit à un point, ou infini. Il n’y a <b>jamais</b> exactement deux solutions : deux points donnent toute la droite qui les joint.</p>
+</div>
+<aside><div><b>Exemple express</b>\(x+y=3\) et \(x-y=1\) : les droites se coupent en \((2,1)\).<br>\(x+y=3\) et \(2x+2y=5\) : droites parallèles, aucune solution.</div><div><b class="is-trap">Piège</b>Deux plans distincts de \(\mathbb R^3\) ne se coupent jamais en un seul point. Il faut au moins trois équations.</div></aside>
+</section>
+
+<section data-title="11. Pivot de Gauss">
+<div>
+<h2>11. L’algorithme du pivot de Gauss</h2>
+<p>On note \(L_i\) la ligne (l’équation) numéro \(i\). On n’a droit qu’à trois <b>opérations élémentaires</b> :</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Notation</th><th>Ce que tu fais</th><th>Pour revenir en arrière</th></tr></thead><tbody>
+<tr><td>\(L_i\leftrightarrow L_j\)</td><td>échanger deux lignes</td><td>retour : \(L_i\leftrightarrow L_j\)</td></tr>
+<tr><td>\({L_i\leftarrow\alpha L_i}\), avec \(\alpha\neq0\)</td><td>multiplier une ligne par un nombre non nul</td><td>retour : \({L_i\leftarrow\frac1\alpha L_i}\)</td></tr>
+<tr><td>\({L_i\leftarrow L_i+\lambda L_j}\), avec \(\lambda\in\mathbb K\) et \(i\neq j\)</td><td>ajouter à une ligne un multiple d’une <b>autre</b> ligne</td><td>retour : \({L_i\leftarrow L_i-\lambda L_j}\)</td></tr>
+</tbody></table></div>
+<p><b>Théorème.</b> Chaque opération transforme le système en un système <b>équivalent</b>.</p>
+<p><b>Preuve.</b> Une solution du système de départ vérifie encore les nouvelles lignes. L’opération inverse est aussi une opération élémentaire. Donc une solution du nouveau système vérifie aussi l’ancien.</p>
+<h3>L’algorithme</h3>
+<ol><li>Choisis une équation où le coefficient de \(x\) n’est pas nul. Mets-la en première ligne. Ce coefficient est le <b>pivot</b>.</li><li>Avec \(L_1\), élimine \(x\) dans toutes les lignes suivantes.</li><li>Ne touche plus à \(L_1\). Recommence avec \(y\) sur les lignes du dessous. Si \(y\) n’y apparaît plus, passe à \(z\).</li><li>Le système est <b>échelonné</b> : remonte de la dernière ligne à la première.</li></ol>
+<h3>Un exemple complet</h3>
+\[\begin{cases}x+2y+z=1\\2x+y-z=-1\\3x-y+2z=8\end{cases}\]
+<p>Pivot \(1\) devant \(x\). On fait \({L_2\leftarrow L_2-2L_1}\) et \({L_3\leftarrow L_3-3L_1}\) :</p>
+\[\begin{cases}x+2y+z=1\\-3y-3z=-3\\-7y-z=5\end{cases}\]
+<p>On simplifie avec \({L_2\leftarrow-\frac13L_2}\), puis \({L_3\leftarrow L_3+7L_2}\) :</p>
+\[\begin{cases}x+2y+z=1\\y+z=1\\6z=12\end{cases}\]
+<p>On remonte : \(z=2\), puis \(y=1-2=-1\), puis \(x=1+2-2=1\). L’ensemble des solutions est \(\{(1,-1,2)\}\) : trois plans qui se coupent en un point.</p>
+<h3>Quand une ligne perd toutes ses inconnues</h3>
+<ul><li>On trouve \(0=0\) : la ligne ne dit rien de nouveau. On la supprime.</li><li>On trouve \(0=c\) avec \(c\neq0\) : il n’y a <b>aucune</b> solution.</li></ul>
+<p><b>Exemple.</b> On prend un nombre \(d\) et le système :</p>
+\[\begin{cases}x+y-z=1\\2x+y+z=4\\3x+2y=d\end{cases}\]
+<p>Avec \({L_2\leftarrow L_2-2L_1}\) et \({L_3\leftarrow L_3-3L_1}\), puis \({L_3\leftarrow L_3-L_2}\) :</p>
+\[\begin{cases}x+y-z=1\\-y+3z=2\\0=d-5\end{cases}\]
+<ul><li>Si \(d\neq5\) : l’ensemble des solutions est \(\varnothing\).</li><li>Si \(d=5\) : \(z\) est libre, \(y=3z-2\) et \({x=1-y+z=3-2z}\). L’ensemble est \({\{(3-2z,\,3z-2,\,z)\mid z\in\mathbb K\}}\). Dans \(\mathbb R^3\), c’est une droite.</li></ul>
+</div>
+<aside><div><b class="is-trap">Piège</b>Une opération à la fois sur des lignes qui se servent l’une de l’autre. Faire \({L_1\leftarrow L_1-L_2}\) <b>et</b> \({L_2\leftarrow L_2-L_1}\) avec les anciennes lignes donne deux lignes opposées : tu perds une équation.</div><div><b class="is-trap">Piège</b>Le pivot contient un paramètre \(m\) ? Il peut être nul. Sépare les cas avant de diviser.</div><div><b>Le contrôle</b>Remets ta solution dans les équations de <b>départ</b>.</div></aside>
+</section>
+
+<section data-title="La méthode">
+<div>
+<h2>La méthode pour tous les calculs</h2>
+<ol><li><b>Regarde :</b> écris les deux premiers termes et le dernier. Compte les termes.</li><li><b>Reconnais :</b> somme usuelle, suite arithmétique ou géométrique, binôme.</li><li><b>Sinon, transforme :</b> sépare la somme, change d’indice, ou cherche une différence \(u_{k+1}-u_k\).</li><li><b>Somme double :</b> dessine les points, choisis l’ordre qui rend la somme intérieure facile.</li><li><b>Système :</b> note chaque opération sur les lignes, échelonne, puis remonte.</li><li><b>Conclus :</b> donne le domaine de \(n\), les cas à part (\(q=1\), pivot nul), et l’ensemble des solutions.</li></ol>
+</div>
+<aside><div><b>Le contrôle</b>Pour une somme : teste \(n=1\) et \(n=2\). Pour un système : remplace dans les équations de départ. Cela prend trente secondes.</div></aside>
+</section>
+</div>
+
+<div data-course-panel="summary">
+<div class="co-bar"><div><h2>La fiche</h2><p>Cache les formules, dis-les de tête, puis vérifie.</p></div><button type="button" class="in-button" data-course-hide>Tout cacher</button></div>
+<div class="co-rows">
+<div><div><b>Famille vide</b><small>Somme, puis produit</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\displaystyle\sum_{i\in\varnothing}a_i=0\qquad\prod_{i\in\varnothing}a_i=1\)</span></button></div>
+<div><div><b>Télescopage</b><small>Somme ; produit si \(u_k\neq0\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\displaystyle\sum_{k=p}^{n}(u_{k+1}-u_k)=u_{n+1}-u_p\)<br>\(\displaystyle\prod_{k=p}^{n}\frac{u_{k+1}}{u_k}=\frac{u_{n+1}}{u_p}\)</span></button></div>
+<div><div><b>Terme de rang \(n\)</b><small>Arithmétique, puis géométrique</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(u_n=u_0+nr\qquad u_n=u_0\,q^n\)</span></button></div>
+<div><div><b>Termes consécutifs</b><small>Arithmétique ; géométrique, \(q\ne1\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\displaystyle\sum_{k=p}^{n}u_k=(n-p+1)\,\frac{u_p+u_n}2\)<br>\(\displaystyle\sum_{k=p}^{n}u_k=u_p\,\frac{1-q^{n-p+1}}{1-q}\)</span></button></div>
+<div><div><b>Entiers et carrés</b><small>De \(1\) à \(n\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\displaystyle\sum_{k=1}^{n}k=\frac{n(n+1)}2\)<br>\(\displaystyle\sum_{k=1}^{n}k^2=\frac{n(n+1)(2n+1)}6\)</span></button></div>
+<div><div><b>Cubes</b><small>De \(1\) à \(n\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\displaystyle\sum_{k=1}^{n}k^3=\left(\frac{n(n+1)}2\right)^2\)</span></button></div>
+<div><div><b>Puissances</b><small>De \(0\) à \(n\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\displaystyle\sum_{k=0}^{n}q^k=\frac{1-q^{n+1}}{1-q}\) si \(q\neq1\), et \(n+1\) si \(q=1\)</span></button></div>
+<div><div><b>Factoriser</b><small>\(a,b\in\mathbb C\), \(n\ge2\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\displaystyle a^n-b^n=(a-b)\sum_{k=0}^{n-1}a^k\,b^{n-k-1}\)</span></button></div>
+<div><div><b>Somme triangulaire</b><small>Deux ordres possibles</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\displaystyle\sum_{1\le i\le j\le n}x_{i,j}=\sum_{j=1}^{n}\sum_{i=1}^{j}x_{i,j}=\sum_{i=1}^{n}\sum_{j=i}^{n}x_{i,j}\)</span></button></div>
+<div><div><b>Carré d’une somme</b><small>Famille \((a_i)\), \(1\le i\le n\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\displaystyle\Bigl(\sum_{i=1}^{n}a_i\Bigr)^2=\sum_{i=1}^{n}a_i^2+2\sum_{1\le i\lt j\le n}a_ia_j\)</span></button></div>
+<div><div><b>Coefficient binomial</b><small>\(0\le p\le n\), et \(0\) sinon</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\displaystyle\binom np=\frac{n!}{p!\,(n-p)!}=\binom n{n-p}\)</span></button></div>
+<div><div><b>Relation de Pascal</b><small>\(n\in\mathbb N\), \(p\in\mathbb Z\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\displaystyle\binom{n+1}p=\binom np+\binom n{p-1}\)</span></button></div>
+<div><div><b>Binôme de Newton</b><small>\(a,b\in\mathbb C\), \(n\in\mathbb N^*\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\displaystyle(a+b)^n=\sum_{k=0}^{n}\binom nk a^k\,b^{n-k}\)</span></button></div>
+<div><div><b>Opérations de Gauss</b><small>Elles donnent un système équivalent</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(L_i\leftrightarrow L_j\)<br>\(L_i\leftarrow\alpha L_i\), avec \(\alpha\neq0\)<br>\(L_i\leftarrow L_i+\lambda L_j\), avec \(i\neq j\)</span></button></div>
+<div><div><b>Fin du pivot</b><small>Une ligne sans inconnue</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(0=0\) : on supprime la ligne.<br>\(0=c\) avec \(c\neq0\) : aucune solution.</span></button></div>
+</div>
+<p class="co-traps"><b>Les 3 pièges.</b> De \(p\) à \(n\), il y a \(n-p+1\) termes. La borne qui dépend de l’autre indice va dans la somme intérieure. On ne divise jamais par un pivot qui peut être nul.</p>
+</div>
+
+<div data-course-panel="easy">
+<h2>Exercices faciles</h2><p class="co-muted">Cherche d’abord seul. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>1. Des sommes à reconnaître</h3>
+<p>Soit \(n\in\mathbb N^*\). Simplifie :</p>
+<ol><li>\(\displaystyle A=\sum_{k=1}^{n}(3k^2-k)\)</li><li>\(\displaystyle B=\sum_{k=0}^{n}(2^k+3)\)</li><li>\(\displaystyle C=\prod_{k=1}^{n}5k^2\)</li><li>\(\displaystyle D=\sum_{k=3}^{n+2}(k-2)^3\)</li><li>\(\displaystyle E=\sum_{i\in I}i\) et \(\displaystyle F=\prod_{i\in I}i\), où \(I\) est l’ensemble des entiers pairs strictement compris entre 6 et 8.</li></ol></div>
+<div><details><summary>Indice</summary><p>Sépare chaque somme. Dans \(B\), compte les termes. Dans \(D\), pose \(j=k-2\).</p></details>
+<details><summary>Correction</summary><ol><li>Par linéarité :\[A=\frac{n(n+1)(2n+1)}{2}-\frac{n(n+1)}{2}\]Donc \({A=\dfrac{n(n+1)}{2}\times2n=n^2(n+1)}\).</li><li>Il y a \(n+1\) termes, et \(2\neq1\) :\[\begin{aligned}B&amp;=\frac{1-2^{n+1}}{1-2}+3(n+1)\\[2.5mm]&amp;=2^{n+1}+3n+2\end{aligned}\]</li><li>La constante 5 apparaît \(n\) fois : \({C=5^n\left(\prod_{k=1}^{n}k\right)^2=5^n\,(n!)^2}\).</li><li>Avec \(j=k-2\), \(j\) va de \(1\) à \(n\) : \({D=\sum_{j=1}^{n}j^3=\dfrac{n^2(n+1)^2}{4}}\).</li><li>Le seul entier entre 6 et 8 est 7, qui est impair. Donc \(I=\varnothing\), \(E=0\) et \(F=1\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>2. Trouver le télescope</h3>
+<p>Soit \(n\in\mathbb N^*\).</p>
+<ol><li>Calcule \(\displaystyle\sum_{k=1}^{n}k\times k!\), en écrivant \(k=(k+1)-1\).</li><li>Calcule \(\displaystyle\sum_{k=1}^{n}\frac{1}{\sqrt k+\sqrt{k+1}}\).</li><li>Calcule \(\displaystyle\prod_{k=1}^{n}\left(1+\frac1k\right)\).</li><li>Trouve \(a\) et \(b\) réels tels que \(\dfrac{1}{k(k+2)}=\dfrac ak+\dfrac b{k+2}\) pour tout \(k\in\mathbb N^*\). Déduis-en \(\displaystyle\sum_{k=1}^{n}\frac{1}{k(k+2)}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Question 2 : multiplie en haut et en bas par \(\sqrt{k+1}-\sqrt k\). Question 4 : la différence saute un rang, donc quatre termes survivent.</p></details>
+<details><summary>Correction</summary><ol><li>\(k\times k!=(k+1)!-k!\). La somme se télescope et vaut \((n+1)!-1\).</li><li>Comme \({(\sqrt{k+1}-\sqrt k)(\sqrt{k+1}+\sqrt k)=1}\), le terme vaut \(\sqrt{k+1}-\sqrt k\). La somme vaut \(\sqrt{n+1}-1\).</li><li>\(1+\dfrac1k=\dfrac{k+1}{k}\), avec \({k\neq0}\). Le produit vaut \(\dfrac{n+1}{1}=n+1\).</li><li>On veut \({a(k+2)+bk=1}\) pour tout \(k\in\mathbb N^*\). Il suffit que \(2a=1\) et \(a+b=0\) : \(a=\frac12\), \(b=-\frac12\). Alors :\[\begin{aligned}S&amp;=\frac12\left(\sum_{k=1}^{n}\frac1k-\sum_{k=1}^{n}\frac{1}{k+2}\right)\\[2.5mm]&amp;=\frac12\left(\sum_{k=1}^{n}\frac1k-\sum_{j=3}^{n+2}\frac1j\right)\end{aligned}\]Les termes communs s’annulent :\[S=\frac12\left(1+\frac12-\frac1{n+1}-\frac1{n+2}\right)\]\[S=\frac34-\frac{2n+3}{2(n+1)(n+2)}\]Contrôle avec \(n=1\) : \({\frac34-\frac5{12}=\frac13}\), et le seul terme vaut bien \(\frac13\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>3. Deux suites</h3>
+<ol><li>Une suite arithmétique \((u_n)\) vérifie \(u_4=11\) et \(u_{10}=29\). Trouve \(u_n\), puis calcule \({u_4+u_5+\dots+u_{10}}\).</li><li>Une suite géométrique réelle \((v_n)\) vérifie \(v_2=12\) et \(v_5=-96\). Trouve \(v_n\), puis calcule \(\displaystyle\sum_{k=0}^{n}v_k\).</li><li>Soit \(z\in\mathbb C\). Factorise \(z^4-16\) par \(z-2\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Entre deux rangs, on ajoute plusieurs fois \(r\), ou on multiplie plusieurs fois par \(q\). Pour la question 3, \(16=2^4\).</p></details>
+<details><summary>Correction</summary><ol><li>\(u_{10}-u_4=6r=18\), donc \(r=3\). Puis \({u_n=u_4+3(n-4)=3n-1}\).<br>De 4 à 10, il y a 7 termes. La somme vaut \({7\times\dfrac{11+29}{2}=140}\).</li><li>\({v_5=v_2\,q^3}\), donc \(q^3=-8\). La suite est réelle, donc \(q\) est réel et \(q=-2\). Puis \({v_0=\dfrac{v_2}{q^2}=3}\) et \({v_n=3(-2)^n}\). Comme \(q\neq1\) :\[\begin{aligned}\sum_{k=0}^{n}v_k&amp;=3\times\frac{1-(-2)^{n+1}}{1+2}\\[2.5mm]&amp;=1-(-2)^{n+1}\end{aligned}\]</li><li>On applique la formule de \(a^n-b^n\) avec \({n=4}\), \(a=z\), \(b=2\) :\[z^4-16=(z-2)(z^3+2z^2+4z+8)\]</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>4. Avec le binôme</h3>
+<ol><li>Développe \((2x-1)^5\) pour \(x\in\mathbb R\).</li><li>Soit \(x\neq0\). Quel est le coefficient de \(x^4\) dans \(\left(x^2+\dfrac1x\right)^{8}\) ?</li><li>Calcule \((1+i)^6\) avec la formule du binôme.</li><li>Calcule \(\displaystyle\sum_{k=0}^{n}\binom nk3^k\) et \(\displaystyle\sum_{k=0}^{n}\binom nk(-1)^k2^{n-k}\), pour \(n\in\mathbb N^*\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Commence par écrire la ligne du triangle de Pascal. Pour la question 2, cherche la puissance de \(x\) dans le terme numéro \(k\).</p></details>
+<details><summary>Correction</summary><ol><li>Ligne 5 : 1, 5, 10, 10, 5, 1. Avec \(a=2x\) et \(b=-1\), les signes alternent :\[\begin{aligned}(2x-1)^5={}&amp;32x^5-80x^4+80x^3\\&amp;-40x^2+10x-1\end{aligned}\]</li><li>Le terme numéro \(k\) est \({\binom8k(x^2)^k\left(\frac1x\right)^{8-k}=\binom8kx^{3k-8}}\). On veut \(3k-8=4\), donc \(k=4\). Le coefficient est \(\binom84=70\).</li><li>Ligne 6 : 1, 6, 15, 20, 15, 6, 1. Les puissances de \(i\) sont \(1,i,-1,-i,1,i,-1\) :\[\begin{aligned}&amp;(1+i)^6=(1-15+15-1)\\[2.5mm]&amp;\qquad+\,i\,(6-20+6)=-8i\end{aligned}\]</li><li>Première somme : \(a=3\) et \(b=1\), donc \(4^n\). Seconde somme : \(a=-1\) et \(b=2\), donc \({1^n=1}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>5. Trois systèmes</h3>
+<p>Résous par le pivot de Gauss. Écris tes opérations.</p>
+<ol><li>\(\begin{cases}2x-3y=7\\5x+4y=6\end{cases}\) dans \(\mathbb R^2\). Interprète le résultat.</li><li>\(\begin{cases}x+2y-z=3\\2x+3y+z=4\\3x+4y+3z=5\end{cases}\) dans \(\mathbb R^3\). Interprète le résultat.</li><li>\(\begin{cases}x+iy=1\\ix+y=2+3i\end{cases}\) dans \(\mathbb C^2\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Question 2 : après l’élimination de \(x\), compare les deux dernières lignes. Question 3 : \({L_2\leftarrow L_2-iL_1}\), et \(i^2=-1\).</p></details>
+<details><summary>Correction</summary><ol><li>\({L_2\leftarrow L_2-\frac52L_1}\) donne \({\frac{23}{2}y=-\frac{23}{2}}\), donc \(y=-1\). Puis \({2x=7-3=4}\), donc \(x=2\). L’ensemble des solutions est \(\{(2,-1)\}\). Les deux droites se coupent en un point.</li><li>\({L_2\leftarrow L_2-2L_1}\) et \({L_3\leftarrow L_3-3L_1}\) :\[\begin{cases}x+2y-z=3\\-y+3z=-2\\-2y+6z=-4\end{cases}\]\({L_3\leftarrow L_3-2L_2}\) donne \(0=0\). Il reste deux équations, et \(z\) est libre : \({y=3z+2}\), puis \({x=3-2y+z=-1-5z}\).\[S=\{(-1-5z,\ 2+3z,\ z)\mid z\in\mathbb R\}\]C’est une droite : les trois plans se coupent selon cette droite.</li><li>\({L_2\leftarrow L_2-iL_1}\) donne \({(1-i^2)y=2+3i-i}\), c’est-à-dire \({2y=2+2i}\). Donc \({y=1+i}\), puis \({x=1-i(1+i)=2-i}\). L’ensemble des solutions est \(\{(2-i,\,1+i)\}\).</li></ol></details></div></article>
+</div>
+
+<div data-course-panel="advanced">
+<h2>Exercices avancés</h2><p class="co-muted">Les mêmes idées, avec plus d’étapes. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>6. Minimum, maximum et sommes doubles</h3>
+<p>Soit \(n\in\mathbb N^*\). Toutes les sommes « sur \(i,j\) » portent sur les couples tels que \(1\le i\le n\) et \(1\le j\le n\).</p>
+<ol><li>Calcule \(\displaystyle T=\sum_{1\le i\lt j\le n}i\).</li><li>Déduis-en que \(\displaystyle\sum_{i,j}\min(i,j)=\frac{n(n+1)(2n+1)}{6}\).</li><li>Que vaut \(\min(i,j)+\max(i,j)\) ? Calcule \(\displaystyle\sum_{i,j}\max(i,j)\).</li><li>Montre que \(\displaystyle\sum_{i,j}|i-j|=\frac{n(n^2-1)}{3}\). Vérifie avec \(n=3\).</li><li>En écrivant \(k=\displaystyle\sum_{i=1}^{k}1\), calcule \(\displaystyle\sum_{k=1}^{n}k\,2^k\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Question 2 : découpe le carré en trois morceaux, \(i\lt j\), \(i=j\) et \(i\gt j\). Question 4 : \({|i-j|=\max(i,j)-\min(i,j)}\). Question 5 : échange les deux sommes.</p></details>
+<details><summary>Correction</summary><ol><li>Pour \(j\) fixé, \(i\) va de \(1\) à \(j-1\) (rien si \(j=1\)). Donc :\[\begin{aligned}T&amp;=\sum_{j=1}^{n}\frac{(j-1)j}{2}\\[2.5mm]&amp;=\frac{n(n+1)(2n+1)}{12}-\frac{n(n+1)}{4}\\[2.5mm]&amp;=\frac{n(n+1)}{12}\,(2n-2)\\[2.5mm]&amp;=\frac{(n-1)n(n+1)}{6}\end{aligned}\]</li><li>Si \(i\lt j\), le minimum est \(i\) : ce morceau donne \(T\). Par symétrie, le morceau \(i\gt j\) donne aussi \(T\). La diagonale donne \({\sum_{i=1}^{n}i=\frac{n(n+1)}{2}}\). Au total :\[\begin{aligned}&amp;\frac{(n-1)n(n+1)}{3}+\frac{n(n+1)}{2}\\[2.5mm]&amp;=\frac{n(n+1)(2n-2+3)}{6}\\[2.5mm]&amp;=\frac{n(n+1)(2n+1)}{6}\end{aligned}\]</li><li>\({\min(i,j)+\max(i,j)=i+j}\). Or \({\displaystyle\sum_{i,j}(i+j)=n^2(n+1)}\). Donc :\[\begin{aligned}&amp;\sum_{i,j}\max(i,j)\\[2.5mm]&amp;=n^2(n+1)-\frac{n(n+1)(2n+1)}{6}\\[2.5mm]&amp;=\frac{n(n+1)(4n-1)}{6}\end{aligned}\]</li><li>On fait la différence :\[\begin{aligned}&amp;\sum_{i,j}|i-j|\\[2.5mm]&amp;=\frac{n(n+1)}{6}\bigl((4n-1)-(2n+1)\bigr)\\[2.5mm]&amp;=\frac{n(n+1)(n-1)}{3}=\frac{n(n^2-1)}{3}\end{aligned}\]Pour \(n=3\) : la distance 1 apparaît 4 fois et la distance 2 apparaît 2 fois. Total : \(8\). La formule donne \({\frac{3\times8}{3}=8}\).</li><li>On échange les sommes sur le triangle \({1\le i\le k\le n}\) :\[\begin{aligned}\sum_{k=1}^{n}k\,2^k&amp;=\sum_{k=1}^{n}\sum_{i=1}^{k}2^k\\[2.5mm]&amp;=\sum_{i=1}^{n}\sum_{k=i}^{n}2^k\end{aligned}\]La somme intérieure est géométrique : \({\sum_{k=i}^{n}2^k=2^{n+1}-2^i}\). Donc :\[\begin{aligned}\sum_{k=1}^{n}k\,2^k&amp;=n\,2^{n+1}-\sum_{i=1}^{n}2^i\\[2.5mm]&amp;=n\,2^{n+1}-(2^{n+1}-2)\\[2.5mm]&amp;=(n-1)\,2^{n+1}+2\end{aligned}\]Contrôle avec \(n=2\) : \({2+8=10}\) et \({8+2=10}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>7. Cinq sommes de coefficients binomiaux</h3>
+<p>Soit \(n\in\mathbb N^*\).</p>
+<ol><li>Montre que \(\displaystyle\sum_{k=0}^{n}k\binom nk=n\,2^{n-1}\).</li><li>On suppose \(n\ge2\). Calcule \(\displaystyle\sum_{k=0}^{n}k(k-1)\binom nk\), puis \(\displaystyle\sum_{k=0}^{n}k^2\binom nk\).</li><li>Montre que \(\dfrac{1}{k+1}\dbinom nk=\dfrac{1}{n+1}\dbinom{n+1}{k+1}\) pour \(0\le k\le n\). Calcule \(\displaystyle\sum_{k=0}^{n}\frac{1}{k+1}\binom nk\).</li><li>Soit \(p\in\mathbb N\) avec \(p\le n\). À l’aide de la relation de Pascal, montre que \(\displaystyle\sum_{k=p}^{n}\binom kp=\binom{n+1}{p+1}\). Que <span class="co-nowrap">retrouve-t-on</span> pour \(p=1\) ?</li><li>On note \(S\) la somme des \((-1)^j\dbinom n{2j}\) pour les entiers \(j\) tels que \(0\le2j\le n\). Montre que \(S\) est la partie réelle de \((1+i)^n\). Déduis-en \({S=2^{n/2}\cos\dfrac{n\pi}{4}}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Questions 1 et 2 : \(k\binom nk=n\binom{n-1}{k-1}\), une ou deux fois. Question 4 : écris Pascal avec \(p+1\) et isole \(\binom kp\).</p></details>
+<details><summary>Correction</summary><ol><li>Le terme \(k=0\) est nul. Pour \(k\ge1\), \(k\binom nk=n\binom{n-1}{k-1}\). On pose \(j=k-1\) :\[\sum_{k=1}^{n}k\binom nk=n\sum_{j=0}^{n-1}\binom{n-1}{j}=n\,2^{n-1}\]</li><li>Les termes \(k=0\) et \(k=1\) sont nuls. Pour \(k\ge2\), on utilise la relation deux fois :\[\begin{aligned}k(k-1)\binom nk&amp;=n(k-1)\binom{n-1}{k-1}\\[2.5mm]&amp;=n(n-1)\binom{n-2}{k-2}\end{aligned}\]Avec \(j=k-2\), la première somme vaut \({n(n-1)\,2^{n-2}}\). Puis \({k^2=k(k-1)+k}\), donc :\[\begin{aligned}&amp;\sum_{k=0}^{n}k^2\binom nk\\[2.5mm]&amp;=n(n-1)\,2^{n-2}+n\,2^{n-1}\\[2.5mm]&amp;=n(n+1)\,2^{n-2}\end{aligned}\]</li><li>On applique la même relation à \(n+1\) et \(k+1\) : \({(k+1)\binom{n+1}{k+1}=(n+1)\binom nk}\). On divise par \((k+1)(n+1)\neq0\). Avec \(j=k+1\) :\[\begin{aligned}&amp;\sum_{k=0}^{n}\frac1{k+1}\binom nk\\[2.5mm]&amp;=\frac1{n+1}\sum_{j=1}^{n+1}\binom{n+1}{j}\\[2.5mm]&amp;=\frac{2^{n+1}-1}{n+1}\end{aligned}\]On a retiré le terme \(j=0\), qui vaut \(1\).</li><li>Pascal donne \({\binom{k+1}{p+1}=\binom k{p+1}+\binom kp}\). Donc \({\binom kp=\binom{k+1}{p+1}-\binom k{p+1}}\) : c’est un télescopage.\[\begin{aligned}\sum_{k=p}^{n}\binom kp&amp;=\binom{n+1}{p+1}-\binom p{p+1}\\[2.5mm]&amp;=\binom{n+1}{p+1}\end{aligned}\]car \(\binom p{p+1}=0\). Pour \(p=1\), on retrouve \({\sum_{k=1}^{n}k=\binom{n+1}2=\frac{n(n+1)}2}\).</li><li>Par le binôme, \({(1+i)^n=\sum_{k=0}^{n}\binom nk i^k}\). On sépare les indices. Si \(k=2j\), \({i^{2j}=(-1)^j}\) est réel. Si \(k=2j+1\), \({i^{2j+1}=(-1)^ji}\) est imaginaire pur. La partie réelle est donc \(S\).<br>De plus \({1+i=\sqrt2\,e^{i\pi/4}}\), donc \({(1+i)^n=2^{n/2}\,e^{in\pi/4}}\). Sa partie réelle est \({2^{n/2}\cos\frac{n\pi}4}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>8. Trois plans et un paramètre</h3>
+<p>Soit \(m\in\mathbb R\). On étudie dans \(\mathbb R^3\) le système :</p>
+\[(S_m)\ \begin{cases}x+y+z=1\\x+2y+mz=2\\x+my+5z=3\end{cases}\]
+<ol><li>Par des opérations sur les lignes, montre que \((S_m)\) équivaut à un système échelonné dont la dernière ligne est \({(m+1)(3-m)\,z=3-m}\).</li><li>Résous \((S_m)\) quand \({m\neq-1}\) et \({m\neq3}\).</li><li>Résous \((S_3)\) et interprète.</li><li>Résous \((S_{-1})\). Ses trois plans <span class="co-nowrap">sont-ils</span> parallèles ? Décris la figure.</li><li>Le même calcul marche si \(m\in\mathbb C\), avec des inconnues complexes. Donne la solution pour \(m=i\).</li></ol></div>
+<div><details><summary>Indice</summary><p>Après l’élimination de \(x\), la ligne 2 a pour pivot \(1\) devant \(y\). Garde ce pivot : tu ne divises jamais par \(m-1\).</p></details>
+<details><summary>Correction</summary><ol><li>\({L_2\leftarrow L_2-L_1}\) et \({L_3\leftarrow L_3-L_1}\) :\[\begin{cases}x+y+z=1\\y+(m-1)z=1\\(m-1)y+4z=2\end{cases}\]Puis \({L_3\leftarrow L_3-(m-1)L_2}\). C’est permis pour tout \(m\). Le coefficient de \(z\) devient \({4-(m-1)^2=(3-m)(1+m)}\), et le second membre \({2-(m-1)=3-m}\).\[\begin{cases}x+y+z=1\\y+(m-1)z=1\\(m+1)(3-m)z=3-m\end{cases}\]</li><li>Le coefficient de \(z\) n’est pas nul, donc \({z=\dfrac1{m+1}}\). On remonte :\[y=1-\frac{m-1}{m+1}=\frac{2}{m+1}\]\[x=1-\frac{3}{m+1}=\frac{m-2}{m+1}\]Il y a une seule solution : \({\left(\dfrac{m-2}{m+1},\dfrac2{m+1},\dfrac1{m+1}\right)}\).</li><li>Pour \(m=3\), la dernière ligne est \(0=0\). Donc \(z\) est libre, \({y=1-2z}\) et \({x=1-y-z=z}\) :\[\{(z,\ 1-2z,\ z)\mid z\in\mathbb R\}\]Les trois plans se coupent selon une droite.</li><li>Pour \(m=-1\), la dernière ligne est \(0=4\). L’ensemble des solutions est \(\varnothing\).<br>Les coefficients \((1,1,1)\), \((1,2,-1)\) et \((1,-1,5)\) ne sont pas proportionnels deux à deux. Donc les plans ne sont pas parallèles : ils se coupent deux à deux selon des droites. Mais ces trois droites n’ont aucun point commun. C’est le « toit » du cours.</li><li>\({i\neq-1}\) et \({i\neq3}\), donc la question 2 s’applique. \({\dfrac{1}{1+i}=\dfrac{1-i}{2}}\), donc \({z=\dfrac{1-i}2}\), \({y=1-i}\) et \({x=1-3z=\dfrac{-1+3i}{2}}\).</li></ol></details></div></article>
+</div>

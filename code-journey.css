@@ -1,0 +1,64 @@
+/* Activation-code journey: links to Instagram, the code field at sign-up and the
+   activation screen. Loaded after typography.css on every public page. */
+
+/* Links inside short helper lines keep the brand colour and a clear underline. */
+.price-payment a,
+.how-card p a,
+.faq-list details p a,
+.auth-code-help a,
+.auth-trial-note small a {
+  color: var(--brand);
+  font-weight: var(--font-medium);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Closing band: main button with the Instagram route beside it. */
+.final-cta-actions { display: flex; flex-direction: column; align-items: stretch; gap: 14px; flex-shrink: 0; }
+.final-cta-actions .public-button { margin: 0; text-align: center; justify-content: center; }
+.final-cta .final-cta-link {
+  align-self: center;
+  color: #fff;
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.final-cta .final-cta-link:hover { text-decoration-thickness: 2px; }
+.final-cta .final-cta-link:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 4px; }
+
+.footer-social {
+  display: inline-block;
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.footer-social:hover { color: var(--brand); }
+
+/* Demo video slot (hidden inside a <template> until a video exists). */
+
+/* Sign-up: activation code. */
+
+/* Activation screen. */
+.auth-code-help { margin: 16px 0 0; color: var(--secondary); font-size: var(--text-sm); line-height: 1.6; }
+.auth-access-note { margin: 16px 0 0; color: var(--secondary); font-size: var(--text-xs); line-height: 1.6; }
+.auth-access .auth-legal-links { margin-top: 12px; }
+
+@media (max-width: 767px) {
+  .final-cta-actions { width: 100%; }
+}
+
+/* The status line under "Active ton accès" is guidance, not an alert. */
+.auth-access > #accessStatus { color: var(--secondary); font-weight: var(--font-regular); }
+
+/* Section headlines on the public pages: large enough to be read while scrolling. */
+.public-page :is(.section-head, .studio-cnc-copy, .feature-copy) h2 {
+  font-size: clamp(26px, 2.6vw, 34px);
+  font-weight: var(--font-bold);
+  line-height: 1.15;
+  letter-spacing: -.03em;
+}
+.public-page .final-cta h2 { font-size: clamp(26px, 2.6vw, 34px); line-height: 1.15; letter-spacing: -.03em; }
+.public-page .section-head > p { font-size: var(--text-base); max-width: 56ch; }

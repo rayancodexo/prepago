@@ -1,0 +1,191 @@
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<!-- Mouvement de particules chargées. PCSI, programme officiel de physique, partie 3.4.
+     Texte, formules en LaTeX entre \( \) ou \[ \], figures en SVG. Le reste est fait par /course.js. -->
+<div data-course-panel="course">
+<p data-course-lead>Un accélérateur de particules, une aurore boréale, un appareil qui pèse les atomes un par un : dans les trois, des charges sont poussées par un champ électrique ou courbées par un champ magnétique. Une seule force, deux effets très différents.</p>
+
+<section data-title="1. La force de Lorentz">
+<div>
+<h2>1. La force de Lorentz</h2>
+<p>Une particule de charge \(q\) et de vitesse \(\vec v\), dans un champ électrique \(\vec E\) et un champ magnétique \(\vec B\), reçoit :</p>
+<div class="co-key">\[\vec F=q\left(\vec E+\vec v\wedge\vec B\right)\]</div>
+<ul><li>La partie électrique \(q\vec E\) existe même si la particule est au repos.</li><li>La partie magnétique \(q\,\vec v\wedge\vec B\) est <b>perpendiculaire</b> à \(\vec v\) et à \(\vec B\).</li></ul>
+<p>Ici, \(\vec E\) et \(\vec B\) sont uniformes et ne changent pas dans le temps.</p>
+<h3>Et le poids ?</h3>
+<p>Un électron dans un champ de \({1000\ \mathrm{V\cdot m^{-1}}}\) reçoit \({eE=1{,}6\times10^{-16}\ \mathrm N}\). Son poids vaut \({8{,}9\times10^{-30}\ \mathrm N}\) : dix mille milliards de fois moins. On le néglige toujours, mais on l’écrit.</p>
+</div>
+<aside><div><b>Les données</b>\({e=1{,}6\times10^{-19}\ \mathrm C}\). Électron : \({9{,}11\times10^{-31}\ \mathrm{kg}}\). Proton : \({1{,}67\times10^{-27}\ \mathrm{kg}}\).</div><div><b class="is-trap">Piège</b>Pour un électron, \({q=-e}\) : la force électrique est <b>opposée</b> à \(\vec E\).</div><div><b>Trois doigts</b>Main droite : pouce \(q\vec v\), index \(\vec B\), majeur \(\vec F\).</div></aside>
+</section>
+
+<section data-title="2. La puissance">
+<div>
+<h2>2. Qui donne de l’énergie ?</h2>
+<div class="co-key">\[\mathcal P=\vec F\cdot\vec v=q\,\vec E\cdot\vec v\]</div>
+<p>La force magnétique est perpendiculaire à la vitesse : sa puissance est <b>nulle</b>.</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Champ</th><th>Effet</th></tr></thead><tbody>
+<tr><td><b>\(\vec E\)</b></td><td>Peut changer la valeur de la vitesse, donc l’énergie cinétique</td></tr>
+<tr><td><b>\(\vec B\)</b></td><td>Courbe la trajectoire, sans changer la valeur de la vitesse</td></tr>
+</tbody></table></div>
+</div>
+<aside><div><b>À retenir</b>On <b>accélère</b> avec \(\vec E\), on <b>dévie</b> avec \(\vec B\).</div></aside>
+</section>
+
+<section data-title="3. Accélérer">
+<div>
+<h2>3. Accélérer avec une tension</h2>
+<p>La force électrique est conservative. Son énergie potentielle est :</p>
+<div class="co-key">\[E_p=qV\]</div>
+<p>Entre deux plaques séparées de \(d\), sous la tension \(U\), le champ est uniforme : \({E=\dfrac Ud}\). Il va des potentiels hauts vers les bas.</p>
+<p>Une charge part au repos et traverse la tension \(U\). L’énergie mécanique se conserve :</p>
+<div class="co-key">\[\frac12mv^2=|q|\,U\]\[v=\sqrt{\frac{2|q|U}{m}}\]</div>
+<p>La distance entre les plaques ne compte pas. Seule la <b>tension</b> compte.</p>
+<h3>L’électronvolt</h3>
+<p>C’est l’énergie d’un électron accéléré sous 1 V : \({1\ \mathrm{eV}=1{,}6\times10^{-19}\ \mathrm J}\). Un électron accéléré sous 100 V a donc 100 eV, et file à \({5{,}9\times10^6\ \mathrm{m\cdot s^{-1}}}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Un proton descend les potentiels, un électron les remonte. Dans les deux cas, \({E_p=qV}\) diminue.</div></aside>
+</section>
+
+<section data-title="4. Dévier avec E">
+<div>
+<h2>4. Dévier avec un champ électrique</h2>
+<p>La particule entre à la vitesse \(v_0\), perpendiculaire à \(\vec E\). L’accélération \({\vec a=\dfrac{q\vec E}{m}}\) est constante. C’est exactement une chute, avec \(\dfrac{qE}{m}\) à la place de \(g\).</p>
+<div class="co-fig"><svg viewBox="0 0 420 240" role="img" aria-label="Électron dévié entre deux plaques : parabole entre les plaques, puis ligne droite"><rect x="90" y="46" width="170" height="10" rx="3" fill="#7F8DA6"/><rect x="90" y="186" width="170" height="10" rx="3" fill="#7F8DA6"/><text class="sm" x="268" y="58" font-weight="700">+</text><text class="sm" x="268" y="198" font-weight="700">−</text><path class="dash" d="M20 121H400"/><path class="v" d="M130 64L130 176" style="stroke:#2451C6;stroke-width:1.4"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(130 176) rotate(180)" style="stroke:#2451C6;stroke-width:1.4"/><path class="v" d="M175 64L175 176" style="stroke:#2451C6;stroke-width:1.4"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(175 176) rotate(180)" style="stroke:#2451C6;stroke-width:1.4"/><path class="v" d="M220 64L220 176" style="stroke:#2451C6;stroke-width:1.4"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(220 176) rotate(180)" style="stroke:#2451C6;stroke-width:1.4"/><text class="it" x="226" y="172" font-size="20" style="fill:#2451C6">E</text><path d="M226 152h12.4m-4 -3l4 3l-4 3" fill="none" style="stroke:#2451C6;stroke-width:1.4"/><path class="curve" d="M20.0 121.0L90.0 121.0L94.2 121.0L98.5 120.9L102.8 120.7L107.0 120.5L111.2 120.3L115.5 120.0L119.8 119.6L124.0 119.2L128.2 118.7L132.5 118.1L136.8 117.5L141.0 116.9L145.2 116.1L149.5 115.4L153.8 114.5L158.0 113.6L162.2 112.7L166.5 111.7L170.8 110.6L175.0 109.5L179.2 108.3L183.5 107.1L187.8 105.8L192.0 104.4L196.2 103.0L200.5 101.6L204.8 100.0L209.0 98.5L213.2 96.8L217.5 95.1L221.8 93.4L226.0 91.6L230.2 89.7L234.5 87.8L238.8 85.8L243.0 83.7L247.2 81.6L251.5 79.5L255.8 77.3L260.0 75.0L380.0 10.1"/><path class="w" d="M24 121L76 121" style="stroke-width:2.2"/><path class="w" d="M-6 9L0 0L6 9" transform="translate(76 121) rotate(90)" style="stroke-width:2.2"/><text class="it" x="36" y="108" font-size="20">v<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">0</tspan></text><path d="M36 93.6h12.4m-4 -3l4 3l-4 3" fill="none" style="stroke:#121E35;stroke-width:1.4"/><circle cx="24" cy="121" r="5" fill="#121E35"/><path class="ax" d="M335.0 121.0L335.0 119.0L335.0 117.0L334.9 115.1L334.8 113.1L334.7 111.1L334.6 109.1L334.4 107.1L334.2 105.2L334.0 103.2L333.8 101.2L333.5 99.3L333.2 97.3L332.9 95.3L332.6 93.4L332.2 91.4L331.9 89.5L331.5 87.5L331.0 85.6L330.6 83.7L330.1 81.8L329.6 79.8L329.1 77.9L328.5 76.0L328.0 74.1L327.4 72.2L326.8 70.3L326.1 68.5L325.5 66.6L324.8 64.7L324.1 62.9L323.3 61.0L322.6 59.2L321.8 57.4L321.0 55.6L320.2 53.8L319.3 52.0L318.5 50.2L317.6 48.4L316.7 46.6L315.7 44.9" style="fill:none;"/><text class="it" x="340" y="92" font-size="20">α</text><text class="sm" x="20" y="150">électron</text><text class="it" x="168" y="226" font-size="20">L</text><path class="ax" d="M96 210H254"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(94 210) rotate(270)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(256 210) rotate(90)"/></svg></div>
+<p>\[x=v_0t\qquad y=\frac{qE}{2m}t^2\]</p>
+<div class="co-key">\[y=\frac{qE}{2mv_0^2}\,x^2\]</div>
+<p>C’est une <b>parabole</b>. Après les plaques, plus de force : la particule continue en ligne droite. L’angle de sortie vérifie \({\tan\alpha=\dfrac{qE\,L}{mv_0^2}}\), avec \(L\) la longueur des plaques.</p>
+</div>
+<aside><div><b>L’usage</b>Les anciens écrans de télévision et les oscilloscopes marchaient comme ça.</div><div><b>Dans les plaques</b>La vitesse sur \(x\) ne change pas. Seule celle sur \(y\) grandit.</div></aside>
+</section>
+
+<section data-title="5. La limite">
+<div>
+<h2>5. Quand Newton ne suffit plus</h2>
+<p>La formule \({\tfrac12mv^2=eU}\) donne une vitesse aussi grande qu’on veut. Rien ne dépasse pourtant \({c=3{,}0\times10^8\ \mathrm{m\cdot s^{-1}}}\). Les vraies expressions te seront <b>fournies</b> :</p>
+<p>\[E_c=(\gamma-1)\,mc^2\qquad p=\gamma mv\]</p>
+<p>\[\gamma=\frac{1}{\sqrt{1-v^2/c^2}}\]</p>
+<p>Pour un électron, \({mc^2=511\ \mathrm{keV}}\). On compare :</p>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th>Tension</th><th>Newton</th><th>Réalité</th></tr></thead><tbody>
+<tr><td>1 kV</td><td>\(0{,}063\,c\)</td><td>\(0{,}062\,c\)</td></tr>
+<tr><td>100 kV</td><td>\(0{,}63\,c\)</td><td>\(0{,}55\,c\)</td></tr>
+<tr><td>1 MV</td><td>\(2{,}0\,c\)</td><td>\(0{,}94\,c\)</td></tr>
+</tbody></table></div>
+</div>
+<aside><div><b>Le test</b>Compare \(E_c\) à \(mc^2\). Si \(E_c\) fait moins de 1 % de \(mc^2\), Newton suffit.</div></aside>
+</section>
+
+<section data-title="6. Dévier avec B">
+<div>
+<h2>6. Tourner dans un champ magnétique</h2>
+<p>La particule entre avec \(\vec v_0\) <b>perpendiculaire</b> à \(\vec B\). La vitesse garde la même valeur, et la force est toujours perpendiculaire : la trajectoire est un <b>cercle</b>.</p>
+<div class="co-key">\[R=\frac{mv_0}{|q|B}\]\[\omega=\frac{|q|B}{m}\]</div>
+<details><summary>Voir la démonstration</summary><p>La force reste dans le plan perpendiculaire à \(\vec B\) : le mouvement est plan.</p><p>\(\vec B\) ne travaille pas : \({v=v_0}\) à tout instant.</p><p>Dans le repère de Frenet, la deuxième loi sur \(\vec N\) donne \({m\dfrac{v_0^2}{\rho}=|q|v_0B}\), donc \({\rho=\dfrac{mv_0}{|q|B}}\).</p><p>\(\rho\) est constant : c’est un cercle, parcouru à \({\omega=\dfrac{v_0}{R}}\).</p></details>
+<p>On accélère un électron sous la tension \(U\), puis on l’envoie dans un champ de 1 mT :</p>
+<div class="co-fig co-lab" data-lab="cercle">
+<div class="co-row"><label for="coCercle"><b>Tension d’accélération :</b></label><output for="coCercle"></output></div>
+<div class="co-row"><input id="coCercle" type="range" min="50" max="500" step="50" value="150"></div>
+<div><svg data-plot="path" viewBox="0 0 420 300" role="img" aria-label="Cercle décrit par un électron dans un champ magnétique perpendiculaire à la figure"></svg><p>La trajectoire. \(\vec B\) sort de l’écran</p></div>
+<div><svg data-plot="radius" viewBox="0 0 300 300" role="img" aria-label="Rayon du cercle en fonction de la tension"></svg><p>Le rayon selon la tension</p></div>
+<div class="co-row is-picks"><button type="button" data-q="50">50 V</button><button type="button" data-q="200">200 V</button><button type="button" data-q="450">450 V</button></div>
+</div>
+<p>Quatre fois plus de tension : la vitesse double, et le rayon aussi. Mais la durée d’un tour ne change pas : 36 ns, quelle que soit la vitesse.</p>
+</div>
+<aside><div><b>À retenir</b>Plus la particule est lourde ou rapide, plus elle tourne large. Plus \(B\) est fort, plus elle tourne serré.</div><div><b>Vitesse quelconque</b>La partie de \(\vec v\) parallèle à \(\vec B\) ne change pas. Le point tourne et avance : une <b>hélice</b>. C’est l’exercice 8.</div></aside>
+</section>
+
+<section data-title="7. Trois machines">
+<div>
+<h2>7. Trois machines à connaître</h2>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Machine</th><th>Son idée</th></tr></thead><tbody>
+<tr><td><b>Spectromètre de masse</b></td><td>On accélère des ions, puis on mesure \(R\) dans \(\vec B\). On en tire \(m\)</td></tr>
+<tr><td><b>Cyclotron</b></td><td>\(\vec B\) fait tourner, une tension accélère à chaque demi-tour. La durée d’un tour ne change pas</td></tr>
+<tr><td><b>Sélecteur de vitesse</b></td><td>\(\vec E\) et \(\vec B\) croisés. Seules les particules de vitesse \({v=\dfrac EB}\) passent tout droit</td></tr>
+</tbody></table></div>
+</div>
+<aside><div><b>Pourquoi le vide ?</b>Dans l’air, une particule heurterait des molécules sans arrêt.</div></aside>
+</section>
+
+<section data-title="La méthode">
+<div>
+<h2>La méthode pour une particule chargée</h2>
+<ol><li><b>Système, référentiel</b> du laboratoire, <b>force de Lorentz</b>. Dis que le poids est négligeable.</li><li><b>Le signe de \(q\).</b> Dessine la force au point d’entrée.</li><li><b>Champ \(\vec E\)</b> : conservation de l’énergie pour une vitesse, deuxième loi pour une trajectoire.</li><li><b>Champ \(\vec B\)</b> : d’abord \(v\) constante, puis le repère de Frenet.</li><li><b>Vérifie</b> que \(v\) est bien plus petite que \(c\).</li></ol>
+</div>
+<aside><div><b>Le contrôle</b>Si ta vitesse dépasse \({3\times10^8\ \mathrm{m\cdot s^{-1}}}\), il faut les formules relativistes.</div></aside>
+</section>
+
+</div>
+
+<div data-course-panel="summary">
+<div class="co-bar"><div><h2>La fiche</h2><p>Cache les formules, <span class="co-nowrap">dis-les</span> de tête, puis vérifie.</p></div><button type="button" class="in-button" data-course-hide>Tout cacher</button></div>
+<div class="co-rows">
+<div><div><b>Force de Lorentz</b><small>Champs \(\vec E\) et \(\vec B\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\vec F=q(\vec E+\vec v\wedge\vec B)}\)</span></button></div>
+<div><div><b>Puissance</b><small>Le champ magnétique ne donne rien</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\mathcal P=q\,\vec E\cdot\vec v}\)</span></button></div>
+<div><div><b>Énergie potentielle</b><small>Potentiel \(V\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({E_p=qV}\)</span></button></div>
+<div><div><b>Champ entre deux plaques</b><small>Tension \(U\), distance \(d\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({E=\dfrac Ud}\)</span></button></div>
+<div><div><b>Accélération par une tension</b><small>Départ au repos</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\dfrac12mv^2=|q|U}\)</span></button></div>
+<div><div><b>Électronvolt</b><small>En joules</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({1\ \mathrm{eV}=1{,}6\times10^{-19}\ \mathrm J}\)</span></button></div>
+<div><div><b>Trajectoire dans \(\vec E\)</b><small>\(\vec v_0\perp\vec E\) : parabole</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({y=\dfrac{qE}{2mv_0^2}\,x^2}\)</span></button></div>
+<div><div><b>Rayon dans \(\vec B\)</b><small>\(\vec v_0\perp\vec B\) : cercle</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({R=\dfrac{mv_0}{|q|B}}\)</span></button></div>
+<div><div><b>Vitesse angulaire dans \(\vec B\)</b><small>Elle ne dépend pas de \(v\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\omega=\dfrac{|q|B}{m}}\)</span></button></div>
+<div><div><b>Sélecteur de vitesse</b><small>Tout droit si</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({v=\dfrac EB}\)</span></button></div>
+</div>
+<p class="co-traps"><b>Les 3 pièges.</b> Le champ magnétique ne change jamais la valeur de la vitesse. Pour un électron, \({q=-e}\). La tension décide de la vitesse, pas la distance entre les plaques.</p>
+</div>
+
+<div data-course-panel="easy">
+<h2>Exercices faciles</h2><p class="co-muted">Cherche d’abord seul. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>1. Le poids <span class="co-nowrap">compte-t-il</span> ?</h3>
+<p>Un proton est placé dans un champ électrique de \({100\ \mathrm{V\cdot m^{-1}}}\).</p>
+<ol><li>Calcule la force électrique.</li><li>Calcule son poids.</li><li>Conclus.</li></ol></div>
+<div><details><summary>Indice</summary><p>Fais le rapport des deux forces.</p></details>
+<details><summary>Correction</summary><ol><li>\({eE=1{,}6\times10^{-17}\ \mathrm N}\).</li><li>\({mg=1{,}64\times10^{-26}\ \mathrm N}\).</li><li>La force électrique est un milliard de fois plus grande. On néglige le poids.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>2. Un canon à électrons</h3>
+<p>Des électrons partent au repos. Ils sont accélérés par une tension de 2,0 kV.</p>
+<ol><li>Quelle est leur énergie cinétique, en eV puis en joules ?</li><li>Calcule leur vitesse.</li><li>La mécanique de Newton <span class="co-nowrap">suffit-elle</span> ?</li><li>On éloigne les deux plaques, sans changer la tension. Que devient la vitesse ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Un électron sous \(U\) volts gagne \(U\) électronvolts.</p></details>
+<details><summary>Correction</summary><ol><li>2,0 keV, soit \({3{,}2\times10^{-16}\ \mathrm J}\).</li><li>\(v=\sqrt{\dfrac{2eU}{m}}=2{,}7\times10^7\ \mathrm{m\cdot s^{-1}}\).</li><li>Oui : c’est 9 % de \(c\), et 2 keV est petit devant 511 keV.</li><li>Elle ne change pas.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>3. Entre les plaques</h3>
+<p>Ces électrons, à \(v_0=2{,}65\times10^7\ \mathrm{m\cdot s^{-1}}\), entrent entre deux plaques de longueur \({L=4{,}0\ \mathrm{cm}}\), séparées de 1,0 cm. La tension entre les plaques est 40 V.</p>
+<ol><li>Calcule le champ \(E\), puis l’accélération.</li><li>Combien de temps <span class="co-nowrap">restent-ils</span> entre les plaques ?</li><li>De combien <span class="co-nowrap">sont-ils</span> déviés à la sortie ?</li><li>Calcule l’angle de sortie.</li></ol></div>
+<div><details><summary>Indice</summary><p>\({E=U/d}\). Le mouvement sur \(x\) est uniforme.</p></details>
+<details><summary>Correction</summary><ol><li>\({E=4{,}0\times10^3\ \mathrm{V\cdot m^{-1}}}\) et \(a=\dfrac{eE}{m}=7{,}0\times10^{14}\ \mathrm{m\cdot s^{-2}}\).</li><li>\({t=\dfrac{L}{v_0}=1{,}5\ \mathrm{ns}}\).</li><li>\(y=\tfrac12at^2=0{,}80\ \mathrm{mm}\).</li><li>\({\tan\alpha=\dfrac{at}{v_0}=0{,}040}\), soit 2,3°.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>4. Un proton qui tourne</h3>
+<p>Un proton arrive à \({1{,}0\times10^6\ \mathrm{m\cdot s^{-1}}}\), perpendiculairement à un champ magnétique de 0,50 T.</p>
+<ol><li>Calcule le rayon de sa trajectoire.</li><li>Calcule la durée d’un tour.</li><li>Son énergie <span class="co-nowrap">change-t-elle</span> ?</li><li>Un électron de même vitesse <span class="co-nowrap">tournerait-il</span> dans le même sens ?</li></ol></div>
+<div><details><summary>Indice</summary><p>\({R=mv/(eB)}\) et \({T=2\pi/\omega}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({R=2{,}1\ \mathrm{cm}}\).</li><li>\({T=\dfrac{2\pi m}{eB}=0{,}13\ \mathrm{\mu s}}\).</li><li>Non, le champ magnétique ne travaille pas.</li><li>Non, en sens inverse, car sa charge est négative. Et sur un cercle 1800 fois plus petit.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>5. Le trieur de vitesses</h3>
+<p>Des ions positifs arrivent avec des vitesses différentes. Ils traversent une zone où \(\vec E\) et \(\vec B\) sont perpendiculaires entre eux et à la vitesse, avec des forces opposées. \({E=1{,}0\times10^5\ \mathrm{V\cdot m^{-1}}}\) et \({B=0{,}20\ \mathrm T}\).</p>
+<ol><li>À quelle condition un ion <span class="co-nowrap">passe-t-il</span> tout droit ?</li><li>Calcule cette vitesse.</li><li>Un ion plus rapide <span class="co-nowrap">est-il</span> dévié du côté de la force électrique ou de l’autre ?</li><li>Le résultat <span class="co-nowrap">dépend-il</span> de la charge ou de la masse ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Tout droit : les deux forces se compensent.</p></details>
+<details><summary>Correction</summary><ol><li>\({qE=qvB}\).</li><li>\(v=\dfrac EB=5{,}0\times10^5\ \mathrm{m\cdot s^{-1}}\).</li><li>De l’autre côté : la force magnétique grandit avec \(v\).</li><li>Non, ni de l’une ni de l’autre.</li></ol></details></div></article>
+
+</div>
+
+<div data-course-panel="advanced">
+<h2>Exercices avancés</h2><p class="co-muted">Les mêmes idées, avec plus d’étapes. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>6. Peser les atomes de chlore</h3>
+<p>Le chlore a deux isotopes, de masses \(35u\) et \(37u\), avec \({u=1{,}66\times10^{-27}\ \mathrm{kg}}\). Des ions \({\mathrm{Cl^-}}\) partent au repos. Ils sont accélérés sous \({U=1{,}0\ \mathrm{kV}}\), puis entrent dans un champ \({B=0{,}20\ \mathrm T}\) perpendiculaire à leur vitesse.</p>
+<div class="co-fig is-plain"><svg viewBox="0 0 420 270" role="img" aria-label="Spectromètre de masse : les ions accélérés décrivent deux demi-cercles de rayons différents"><path d="M20 110H400V20H20Z" fill="none" style="fill:var(--tone-bg);stroke:none"/><circle cx="50" cy="40" r="6" class="ax" style="fill:none"/><circle cx="50" cy="40" r="1.6" fill="#7F8DA6"/><circle cx="50" cy="84" r="6" class="ax" style="fill:none"/><circle cx="50" cy="84" r="1.6" fill="#7F8DA6"/><circle cx="105" cy="40" r="6" class="ax" style="fill:none"/><circle cx="105" cy="40" r="1.6" fill="#7F8DA6"/><circle cx="105" cy="84" r="6" class="ax" style="fill:none"/><circle cx="105" cy="84" r="1.6" fill="#7F8DA6"/><circle cx="160" cy="40" r="6" class="ax" style="fill:none"/><circle cx="160" cy="40" r="1.6" fill="#7F8DA6"/><circle cx="160" cy="84" r="6" class="ax" style="fill:none"/><circle cx="160" cy="84" r="1.6" fill="#7F8DA6"/><circle cx="215" cy="40" r="6" class="ax" style="fill:none"/><circle cx="215" cy="40" r="1.6" fill="#7F8DA6"/><circle cx="215" cy="84" r="6" class="ax" style="fill:none"/><circle cx="215" cy="84" r="1.6" fill="#7F8DA6"/><circle cx="270" cy="40" r="6" class="ax" style="fill:none"/><circle cx="270" cy="40" r="1.6" fill="#7F8DA6"/><circle cx="270" cy="84" r="6" class="ax" style="fill:none"/><circle cx="270" cy="84" r="1.6" fill="#7F8DA6"/><circle cx="325" cy="40" r="6" class="ax" style="fill:none"/><circle cx="325" cy="40" r="1.6" fill="#7F8DA6"/><circle cx="325" cy="84" r="6" class="ax" style="fill:none"/><circle cx="325" cy="84" r="1.6" fill="#7F8DA6"/><circle cx="380" cy="40" r="6" class="ax" style="fill:none"/><circle cx="380" cy="40" r="1.6" fill="#7F8DA6"/><circle cx="380" cy="84" r="6" class="ax" style="fill:none"/><circle cx="380" cy="84" r="1.6" fill="#7F8DA6"/><path class="w" d="M20 110H70M90 110H400"/><path class="w" d="M56 160H104M56 216H104"/><text class="sm" x="114" y="166">plaques</text><text class="it" x="114" y="206" font-size="20">U</text><path class="w" d="M80 214L80 166" style="stroke-width:2.2"/><path class="w" d="M-6 9L0 0L6 9" transform="translate(80 166) rotate(0)" style="stroke-width:2.2"/><path class="curve" d="M80 160V110"/><path class="curve" d="M80.0 110.0L80.2 105.1L80.9 100.3L81.9 95.5L83.4 90.8L85.3 86.3L87.6 81.9L90.3 77.6L93.4 73.6L96.8 69.7L100.5 66.2L104.5 62.9L108.9 59.8L113.4 57.1L118.2 54.8L123.2 52.7L128.4 51.0L133.7 49.7L139.0 48.8L144.5 48.2L150.0 48.0L155.5 48.2L161.0 48.8L166.3 49.7L171.6 51.0L176.8 52.7L181.8 54.8L186.6 57.1L191.1 59.8L195.5 62.9L199.5 66.2L203.2 69.7L206.6 73.6L209.7 77.6L212.4 81.9L214.7 86.3L216.6 90.8L218.1 95.5L219.1 100.3L219.8 105.1L220.0 110.0"/><path class="curve" d="M80.0 110.0L80.3 103.4L81.2 96.9L82.6 90.4L84.6 84.0L87.2 77.9L90.4 71.9L94.0 66.1L98.1 60.6L102.8 55.4L107.8 50.6L113.3 46.1L119.2 42.0L125.4 38.4L131.9 35.2L138.6 32.4L145.6 30.1L152.8 28.3L160.1 27.0L167.5 26.3L175.0 26.0L182.5 26.3L189.9 27.0L197.2 28.3L204.4 30.1L211.4 32.4L218.1 35.2L224.6 38.4L230.8 42.0L236.7 46.1L242.2 50.6L247.2 55.4L251.9 60.6L256.0 66.1L259.6 71.9L262.8 77.9L265.4 84.0L267.4 90.4L268.8 96.9L269.7 103.4L270.0 110.0" style="stroke:#2451C6"/><circle cx="80" cy="226" r="6" fill="#121E35"/><circle cx="220" cy="110" r="6" fill="var(--tone)"/><circle cx="270" cy="110" r="6" fill="#2451C6"/><text class="sm vt" x="210" y="138" font-weight="700">³⁵Cl</text><text class="sm" x="262" y="138" font-weight="700" style="fill:#2451C6">³⁷Cl</text><text class="it" x="366" y="66" font-size="20">B</text><path d="M366 46h12.4m-4 -3l4 3l-4 3" fill="none" style="stroke:#121E35;stroke-width:1.4"/><text class="sm" x="56" y="258">les ions partent d’ici</text></svg></div>
+<ol><li>Montre que \({R=\dfrac1B\sqrt{\dfrac{2mU}{e}}}\).</li><li>Calcule le rayon pour chaque isotope.</li><li>Les ions font un demi-tour, puis frappent un détecteur. Quelle distance sépare les deux impacts ?</li><li><span class="co-nowrap">Peut-on</span> les distinguer ?</li><li>On compte trois fois plus d’ions sur le premier impact. Quelle est la masse molaire du chlore ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Élimine \(v\) entre les deux étapes. L’impact est à \(2R\) de l’entrée.</p></details>
+<details><summary>Correction</summary><ol><li>\({v=\sqrt{2eU/m}}\), que l’on remplace dans \({R=\dfrac{mv}{eB}}\).</li><li>\({R_{35}=13{,}5\ \mathrm{cm}}\) et \({R_{37}=13{,}9\ \mathrm{cm}}\).</li><li>\({2(R_{37}-R_{35})=7{,}6\ \mathrm{mm}}\).</li><li>Oui, largement.</li><li>\({\dfrac{3\times35+37}{4}=35{,}5\ \mathrm{g\cdot mol^{-1}}}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>7. Le cyclotron</h3>
+<p>Des protons tournent dans deux demi-boîtes, dans un champ \({B=1{,}5\ \mathrm T}\). À chaque passage entre les boîtes, une tension \({U=50\ \mathrm{kV}}\) les accélère. Le rayon maximal est \({R=50\ \mathrm{cm}}\).</p>
+<ol><li>Montre que la durée d’un demi-tour ne dépend pas de la vitesse.</li><li>La tension doit changer de sens à chaque demi-tour. Calcule sa fréquence.</li><li>Montre que l’énergie de sortie est \({E_c=\dfrac{(eBR)^2}{2m}}\). <span class="co-nowrap">Calcule-la</span> en MeV.</li><li>Combien de tours font les protons ?</li><li>Pour un proton, \({mc^2=938\ \mathrm{MeV}}\). Newton <span class="co-nowrap">suffit-il</span> ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Un tour comprend deux passages, donc deux gains de \(eU\).</p></details>
+<details><summary>Correction</summary><ol><li>\({\dfrac{\pi R}{v}=\dfrac{\pi m}{eB}}\).</li><li>\({f=\dfrac{eB}{2\pi m}=23\ \mathrm{MHz}}\).</li><li>\({v=\dfrac{eBR}{m}}\) à la sortie, donc \(E_c=4{,}3\times10^{-12}\ \mathrm J=27\ \mathrm{MeV}\).</li><li>Chaque passage donne 50 keV : 539 passages, soit environ 270 tours.</li><li>C’est la limite : \(E_c\) fait 3 % de \(mc^2\). Au-delà, les protons se décalent et le cyclotron ne marche plus.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>8. Une hélice vers le pôle</h3>
+<p>Un électron du vent solaire arrive près de la Terre à \({1{,}0\times10^7\ \mathrm{m\cdot s^{-1}}}\). Sa vitesse fait un angle de 60° avec le champ magnétique, \({B=5{,}0\times10^{-5}\ \mathrm T}\), supposé uniforme.</p>
+<ol><li>Décompose la vitesse en une partie parallèle à \(\vec B\) et une partie perpendiculaire.</li><li>Montre que la partie parallèle ne change pas.</li><li>Calcule le rayon de l’hélice.</li><li>Calcule la durée d’un tour, puis la distance avancée en un tour.</li><li>Pourquoi les aurores se <span class="co-nowrap">voient-elles</span> surtout près des pôles ?</li></ol></div>
+<div><details><summary>Indice</summary><p>La force magnétique est perpendiculaire à \(\vec B\). Pour le rayon, seule \(v_\perp\) compte.</p></details>
+<details><summary>Correction</summary><ol><li>\({v_\parallel=5{,}0\times10^6}\) et \({v_\perp=8{,}7\times10^6\ \mathrm{m\cdot s^{-1}}}\).</li><li>La force n’a pas de composante le long de \(\vec B\).</li><li>\({R=\dfrac{mv_\perp}{eB}=0{,}99\ \mathrm m}\).</li><li>\({T=\dfrac{2\pi m}{eB}=0{,}72\ \mathrm{\mu s}}\), et l’électron avance de 3,6 m.</li><li>Les électrons s’enroulent autour des lignes de champ et les suivent. Ces lignes plongent vers le sol près des pôles.</li></ol></details></div></article>
+
+</div>

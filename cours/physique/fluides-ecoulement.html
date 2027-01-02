@@ -1,0 +1,202 @@
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<!-- Étude phénoménologique des fluides en écoulement. PSI, programme officiel de physique, partie 1.1.
+     Texte, formules en LaTeX entre \( \) ou \[ \], figures en SVG. Le reste est fait par /course.js. -->
+<div data-course-panel="course">
+<p data-course-lead>Le miel coule lentement, l’eau vite. Une bactérie qui arrête de nager s’arrête net, un bateau continue sur sa lancée. Un seul mot explique tout ça, la viscosité, et un seul nombre dit si elle compte : le nombre de Reynolds.</p>
+
+<section data-title="1. Le fluide">
+<div>
+<h2>1. <span class="co-nowrap">Qu’est-ce</span> qu’un fluide ?</h2>
+<p>Un <b>fluide</b> (liquide ou gaz) n’a pas de forme propre. Si on le pousse de côté, même tout doucement, il finit par couler.</p>
+<p>On le regarde à trois échelles :</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Échelle</th><th>Taille</th><th>Ce qu’on voit</th></tr></thead><tbody>
+<tr><td><b>Microscopique</b></td><td>Moins de 10 nm</td><td>Des molécules</td></tr>
+<tr><td><b>Mésoscopique</b></td><td>Autour de 1 µm</td><td>La <b>particule de fluide</b></td></tr>
+<tr><td><b>Macroscopique</b></td><td>Plus de 1 mm</td><td>L’écoulement entier</td></tr>
+</tbody></table></div>
+<p>La <b>particule de fluide</b> est un petit paquet de <b>masse constante</b>, qui se déplace avec l’écoulement. Elle contient des millions de molécules : on peut lui donner une vitesse, une pression, une température. Et elle est si petite qu’on la traite comme un point.</p>
+</div>
+<aside><div><b>Fluide continu</b>Le modèle marche si l’objet étudié est bien plus grand que le <b>libre parcours moyen</b> : 0,1 µm dans l’air.</div><div><b class="is-trap">Piège</b>La vitesse de la particule de fluide n’est pas celle d’une molécule. Dans l’air immobile, les molécules vont à 500 <span class="co-nowrap">m/s</span>.</div></aside>
+</section>
+
+<section data-title="2. Masse et pression">
+<div>
+<h2>2. Masse volumique et pression</h2>
+<p>La <b>masse volumique</b> \(\rho\) : 1000 \({\mathrm{kg\cdot m^{-3}}}\) pour l’eau, 1,2 \({\mathrm{kg\cdot m^{-3}}}\) pour l’air à température ordinaire.</p>
+<p>La <b>pression</b> pousse perpendiculairement à une surface. Tu connais déjà son équivalent par unité de volume :</p>
+<div class="co-key">\[\vec f_{\mathrm{pression}}=-\overrightarrow{\mathrm{grad}}\,P\]</div>
+<p>Le fluide est poussé des hautes vers les basses pressions.</p>
+</div>
+<aside><div><b>Notation</b>En première année, on notait souvent la masse volumique \(\mu\). En mécanique des fluides, c’est \(\rho\), car \(\mu\) et \(\eta\) servent à la viscosité.</div></aside>
+</section>
+
+<section data-title="3. La viscosité">
+<div>
+<h2>3. La viscosité</h2>
+<p>On prend un écoulement simple : des couches qui glissent les unes sur les autres, à des vitesses différentes, \({\vec v=v_x(y)\,\vec u_x}\).</p>
+<div class="co-fig"><svg viewBox="0 0 420 230" role="img" aria-label="Écoulement de cisaillement : les couches du haut vont plus vite et entraînent celles du bas"><path class="w" d="M40 196H390"/><path class="ax" d="M50 196l-9 9M64 196l-9 9M78 196l-9 9M92 196l-9 9M106 196l-9 9M120 196l-9 9M134 196l-9 9M148 196l-9 9M162 196l-9 9M176 196l-9 9M190 196l-9 9M204 196l-9 9M218 196l-9 9M232 196l-9 9M246 196l-9 9M260 196l-9 9M274 196l-9 9M288 196l-9 9M302 196l-9 9M316 196l-9 9M330 196l-9 9M344 196l-9 9M358 196l-9 9M372 196l-9 9M386 196l-9 9"/><path class="ax" d="M60 196V20"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(60 18) rotate(0)"/><text class="it" x="34" y="34" font-size="20">y</text><path class="v" d="M60 166L94 166" style="stroke:#2451C6;stroke-width:2.2"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(94 166) rotate(90)" style="stroke:#2451C6;stroke-width:2.2"/><path class="v" d="M60 136L128 136" style="stroke:#2451C6;stroke-width:2.2"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(128 136) rotate(90)" style="stroke:#2451C6;stroke-width:2.2"/><path class="v" d="M60 106L162 106" style="stroke:#2451C6;stroke-width:2.2"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(162 106) rotate(90)" style="stroke:#2451C6;stroke-width:2.2"/><path class="v" d="M60 76L196 76" style="stroke:#2451C6;stroke-width:2.2"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(196 76) rotate(90)" style="stroke:#2451C6;stroke-width:2.2"/><path class="v" d="M60 46L230 46" style="stroke:#2451C6;stroke-width:2.2"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(230 46) rotate(90)" style="stroke:#2451C6;stroke-width:2.2"/><path class="dash" d="M60 196L230 46"/><path class="v" d="M40 106H390"/><text class="it" x="238" y="52" font-size="20" style="fill:#2451C6">v<tspan font-size="70%" dy="5">x</tspan><tspan dy="-5" font-style="normal" font-family="KaTeX_Main">(</tspan>y<tspan font-style="normal" font-family="KaTeX_Main">)</tspan></text><path class="v" d="M270 116L350 116" style="stroke-width:3"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(350 116) rotate(90)" style="stroke-width:3"/><text class="sm" x="270" y="98" font-weight="700">couche rapide</text><text class="sm" x="270" y="142" font-weight="700">couche lente</text><text class="it vt" x="358" y="124" font-size="20">F</text></svg></div>
+<p>La couche rapide entraîne la couche lente. La lente freine la rapide. La force de la couche du dessus sur celle du dessous, à travers une surface \(S\), est :</p>
+<div class="co-key">\[\vec F=\eta\,\frac{\partial v_x}{\partial y}\,S\,\vec u_x\]</div>
+<p>\(\eta\) est la <b>viscosité dynamique</b>, en pascal-seconde (\(\mathrm{Pa\cdot s}\)).</p>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th>Fluide</th><th>\(\eta\) en \(\mathrm{Pa\cdot s}\)</th></tr></thead><tbody>
+<tr><td>Air</td><td>\({1{,}8\times10^{-5}}\)</td></tr>
+<tr><td>Eau</td><td>\({1{,}0\times10^{-3}}\)</td></tr>
+<tr><td>Huile d’olive</td><td>environ \(0{,}1\)</td></tr>
+<tr><td>Glycérine</td><td>environ \(1\)</td></tr>
+<tr><td>Miel</td><td>environ \(10\)</td></tr>
+</tbody></table></div>
+<h3>Au contact d’un solide</h3>
+<p>Un fluide visqueux <b>colle</b> à la paroi : sa vitesse y est la même que celle de la paroi. C’est la <b>condition d’adhérence</b>. Voilà pourquoi la poussière reste sur les pales d’un ventilateur.</p>
+</div>
+<aside><div><b>À savoir</b>L’expression de cette force n’est pas exigible, mais tu dois savoir t’en servir.</div><div><b class="is-trap">Piège</b>Pas de différence de vitesse, pas de force visqueuse. Un fluide qui avance en bloc ne frotte pas sur lui-même.</div></aside>
+</section>
+
+<section data-title="4. La force volumique">
+<div>
+<h2>4. La force visqueuse par unité de volume</h2>
+<p>Une tranche de fluide est tirée par la couche du dessus et freinée par celle du dessous. La différence donne, par unité de volume :</p>
+<div class="co-key">\[\vec f_{\mathrm{visc}}=\eta\,\frac{\partial^2v_x}{\partial y^2}\,\vec u_x\]</div>
+<p>On admet la généralisation pour un fluide <b>newtonien</b> en écoulement <b>incompressible</b> :</p>
+<div class="co-key">\[\vec f_{\mathrm{visc}}=\eta\,\Delta\vec v\]</div>
+<details><summary>Voir la démonstration</summary><p>Tranche entre \(y\) et \({y+dy}\), de surface \(S\).</p><p>Au-dessus : \({+\eta S\dfrac{\partial v_x}{\partial y}(y+dy)}\). En dessous : \({-\eta S\dfrac{\partial v_x}{\partial y}(y)}\).</p><p>Somme : \(\eta\dfrac{\partial^2v_x}{\partial y^2}\,S\,dy\). On divise par le volume \(S\,dy\).</p></details>
+</div>
+<aside><div><b>Hors programme</b>L’origine microscopique de la viscosité, et la « deuxième viscosité » des fluides compressibles.</div><div><b>Profil droit</b>Si \(v_x\) varie en ligne droite, \({\partial^2v_x/\partial y^2=0}\) : chaque tranche est autant tirée que freinée.</div></aside>
+</section>
+
+<section data-title="5. Une diffusion">
+<div>
+<h2>5. La viscosité fait diffuser le mouvement</h2>
+<p>De l’eau est immobile entre deux plaques. À \({t=0}\), on fait glisser celle du bas. Sans différence de pression, la deuxième loi pour une particule de fluide donne :</p>
+<div class="co-key">\[\rho\,\frac{\partial v_x}{\partial t}=\eta\,\frac{\partial^2v_x}{\partial y^2}\]</div>
+<p>C’est l’<b>équation de la diffusion</b>, comme pour la chaleur. Ce qui diffuse ici, c’est la <b>quantité de mouvement</b>. Le coefficient de diffusion est la <b>viscosité cinématique</b> :</p>
+<div class="co-key">\[\nu=\frac\eta\rho\]\[\tau_{\mathrm{diff}}\sim\frac{L^2}{\nu}\]</div>
+<p>Pour l’eau, \(\nu=1{,}0\times10^{-6}\ \mathrm{m^2\cdot s^{-1}}\). Voici 1 cm d’eau entre les deux plaques :</p>
+<div class="co-fig co-lab" data-lab="couette">
+<div class="co-row"><label for="coCouette"><b>Bouge le temps :</b></label><output for="coCouette"></output></div>
+<div class="co-row"><input id="coCouette" type="range" min="0" max="9" step="1" value="4"></div>
+<div><svg data-plot="profile" viewBox="0 0 420 300" role="img" aria-label="Profil des vitesses de l’eau entre une plaque mobile en bas et une plaque fixe en haut"></svg><p>La vitesse de l’eau, du bas vers le haut</p></div>
+<div><svg data-plot="force" viewBox="0 0 300 300" role="img" aria-label="Force reçue par la plaque du haut en fonction du temps"></svg><p>La force sur la plaque du haut, comparée à la valeur finale</p></div>
+<div class="co-row is-picks"><button type="button" data-q="2">1 s</button><button type="button" data-q="6">20 s</button><button type="button" data-q="9">2 min</button></div>
+</div>
+<p>À la fin, le profil est une droite. Il a fallu environ \({L^2/\nu=100\ \mathrm s}\).</p>
+</div>
+<aside><div><b>Surprise</b>Pour l’air, \(\nu=1{,}5\times10^{-5}\ \mathrm{m^2\cdot s^{-1}}\) : 15 fois <b>plus</b> que l’eau. L’air est peu visqueux, mais si léger que le mouvement y diffuse vite.</div></aside>
+</section>
+
+<section data-title="6. Reynolds">
+<div>
+<h2>6. Le nombre de Reynolds</h2>
+<p>Deux façons de transporter la quantité de mouvement sur une distance \(L\) :</p>
+<ul><li>la <b>convection</b> : la particule avance à la vitesse \(V\). Durée \({\tau_{\mathrm{conv}}=\dfrac LV}\) ;</li><li>la <b>diffusion</b> par viscosité. Durée \({\tau_{\mathrm{diff}}=\dfrac{L^2}{\nu}}\).</li></ul>
+<p>Leur rapport est un nombre <b>sans dimension</b> :</p>
+<div class="co-key">\[\mathrm{Re}=\frac{\tau_{\mathrm{diff}}}{\tau_{\mathrm{conv}}}=\frac{\rho VL}{\eta}\]</div>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Reynolds</th><th>Qui gagne</th><th>Écoulement</th></tr></thead><tbody>
+<tr><td><b>\({\mathrm{Re}\ll1}\)</b></td><td>La viscosité</td><td>Très régulier, <b>laminaire</b>. Tout s’arrête dès qu’on ne pousse plus</td></tr>
+<tr><td><b>\({\mathrm{Re}\gg1}\)</b></td><td>L’inertie</td><td>Souvent irrégulier, <b>turbulent</b>, avec des tourbillons</td></tr>
+</tbody></table></div>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th>Exemple</th><th>Re</th></tr></thead><tbody>
+<tr><td>Bactérie dans l’eau</td><td>\({10^{-5}}\)</td></tr>
+<tr><td>Sang dans l’aorte</td><td>\(10^3\)</td></tr>
+<tr><td>Nageur</td><td>\(10^6\)</td></tr>
+<tr><td>Voiture sur l’autoroute</td><td>\(10^7\)</td></tr>
+</tbody></table></div>
+<p>Dans un tuyau, le passage se fait vers \({\mathrm{Re}\approx2000}\), avec le diamètre pour \(L\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>\(L\) est une taille <b>typique</b> : diamètre d’un tuyau, longueur d’une aile. Dis toujours laquelle.</div><div><b class="is-trap">Piège</b>Re n’a pas d’unité. Un rapport de jury signale des copies qui lui en donnent une.</div></aside>
+</section>
+
+<section data-title="7. La similitude">
+<div>
+<h2>7. Faire des essais sur une maquette</h2>
+<p>Deux écoulements de même forme et de <b>même Reynolds</b> se ressemblent parfaitement. On peut donc étudier une petite maquette au lieu du vrai objet, à condition de garder Re.</p>
+<p>Une maquette 5 fois plus petite, dans le même air, demande une vitesse 5 fois plus grande. Ou bien on change de fluide : dans l’eau, \(\nu\) est 15 fois plus petite.</p>
+</div>
+<aside><div><b>La limite</b>Trop vite, l’air se comprime : la ressemblance est perdue. On reste loin de la vitesse du son, 340 <span class="co-nowrap">m/s</span>.</div></aside>
+</section>
+
+<section data-title="La méthode">
+<div>
+<h2>La méthode face à un écoulement</h2>
+<ol><li><b>Quel fluide ?</b> Note \(\rho\), \(\eta\), et \({\nu=\eta/\rho}\).</li><li><b>\(L\) et \(V\)</b> typiques.</li><li><b>Calcule Re.</b> Petit : garde la viscosité. Grand : elle ne compte que près des parois.</li><li><b>Aux parois</b>, le fluide visqueux colle.</li><li><b>Temps ?</b> Compare la durée de l’expérience à \(L^2/\nu\).</li></ol>
+</div>
+<aside><div><b>Le contrôle</b>\(\eta\) en \(\mathrm{Pa\cdot s}\), \(\nu\) en \({\mathrm{m^2\cdot s^{-1}}}\). Ne les échange pas.</div></aside>
+</section>
+
+</div>
+
+<div data-course-panel="summary">
+<div class="co-bar"><div><h2>La fiche</h2><p>Cache les formules, <span class="co-nowrap">dis-les</span> de tête, puis vérifie.</p></div><button type="button" class="in-button" data-course-hide>Tout cacher</button></div>
+<div class="co-rows">
+<div><div><b>Particule de fluide</b><small>Sa définition</small></div><button type="button" class="co-formula" aria-pressed="false"><span>Petit système de masse constante</span></button></div>
+<div><div><b>Force de pression</b><small>Par unité de volume</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({-\overrightarrow{\mathrm{grad}}\,P}\)</span></button></div>
+<div><div><b>Force de viscosité</b><small>Entre deux couches</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({F=\eta\,\dfrac{\partial v_x}{\partial y}\,S}\)</span></button></div>
+<div><div><b>Force de viscosité</b><small>Par unité de volume</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\eta\,\Delta\vec v\)</span></button></div>
+<div><div><b>Condition d’adhérence</b><small>Fluide visqueux sur une paroi</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\vec v_{\mathrm{fluide}}=\vec v_{\mathrm{paroi}}}\)</span></button></div>
+<div><div><b>Viscosité cinématique</b><small>En \({\mathrm{m^2\cdot s^{-1}}}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\nu=\dfrac\eta\rho}\)</span></button></div>
+<div><div><b>Temps de diffusion</b><small>Sur une distance \(L\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\tau\sim\dfrac{L^2}{\nu}\)</span></button></div>
+<div><div><b>Nombre de Reynolds</b><small>Sans dimension</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\mathrm{Re}=\dfrac{\rho VL}{\eta}}\)</span></button></div>
+<div><div><b>Reynolds</b><small>Son sens</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\mathrm{Re}=\dfrac{\tau_{\mathrm{diff}}}{\tau_{\mathrm{conv}}}}\)</span></button></div>
+<div><div><b>Viscosité de l’eau</b><small>Et de l’air</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({10^{-3}}\) et \({1{,}8\times10^{-5}\ \mathrm{Pa\cdot s}}\)</span></button></div>
+<div><div><b>Dans un tuyau</b><small>Limite du régime laminaire</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\mathrm{Re}\approx2000}\)</span></button></div>
+</div>
+<p class="co-traps"><b>Les 3 pièges.</b> Re n’a pas d’unité. \(\eta\) et \(\nu\) sont deux grandeurs différentes. La force visqueuse vient de la <b>différence</b> de vitesse, pas de la vitesse.</p>
+</div>
+
+<div data-course-panel="easy">
+<h2>Exercices faciles</h2><p class="co-muted">Cherche d’abord seul. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>1. Une plaque sur de l’huile</h3>
+<p>Une plaque de \(0{,}50\ \mathrm{m^2}\) glisse à \({0{,}50\ \mathrm{m\cdot s^{-1}}}\) sur un film d’huile de 2,0 mm. L’huile a une viscosité de \(0{,}10\ \mathrm{Pa\cdot s}\). Le fond est immobile et le profil des vitesses est une droite.</p>
+<ol><li>Quelle est la vitesse de l’huile au fond ? Contre la plaque ?</li><li>Calcule la force qu’il faut pour tirer la plaque.</li><li>Quelle puissance <span class="co-nowrap">faut-il</span> ?</li><li>Que devient cette énergie ?</li></ol></div>
+<div><details><summary>Indice</summary><p>\({\dfrac{\partial v_x}{\partial y}=\dfrac Ve}\).</p></details>
+<details><summary>Correction</summary><ol><li>0 au fond, \({0{,}50\ \mathrm{m\cdot s^{-1}}}\) contre la plaque : l’huile colle.</li><li>\({F=\eta S\dfrac Ve=13\ \mathrm N}\).</li><li>\({\mathcal P=FV=6{,}3\ \mathrm W}\).</li><li>Elle chauffe l’huile.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>2. Trois Reynolds</h3>
+<p>Calcule le nombre de Reynolds dans chaque cas, puis dis si la viscosité domine.</p>
+<ol><li>Une voiture de 4,0 m à \({30\ \mathrm{m\cdot s^{-1}}}\) dans l’air.</li><li>Une bactérie de 2,0 µm à \({30\ \mathrm{\mu m\cdot s^{-1}}}\) dans l’eau.</li><li>Le sang dans l’aorte : diamètre 2,5 cm, \({0{,}20\ \mathrm{m\cdot s^{-1}}}\), \({\rho=1060\ \mathrm{kg\cdot m^{-3}}}\), \({\eta=4{,}0\times10^{-3}\ \mathrm{Pa\cdot s}}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>\({\mathrm{Re}=\rho VL/\eta}\). Tout en unités SI.</p></details>
+<details><summary>Correction</summary><ol><li>\({8{,}0\times10^6}\) : non, sauf tout près de la carrosserie.</li><li>\({6{,}0\times10^{-5}}\) : oui, complètement. Si elle arrête de nager, elle s’arrête en moins d’une microseconde.</li><li>\({1{,}3\times10^3}\) : l’inertie domine, mais l’écoulement reste laminaire (moins de 2000).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>3. Le thé qui s’arrête</h3>
+<p>Tu remues ton thé (\(\nu=1{,}0\times10^{-6}\ \mathrm{m^2\cdot s^{-1}}\)) dans un verre de rayon 4,0 cm, puis tu retires la cuillère.</p>
+<ol><li>Combien de temps <span class="co-nowrap">faudrait-il</span> pour que la viscosité arrête tout le liquide, par simple diffusion ?</li><li>En vrai, le thé s’arrête en une minute environ. Que <span class="co-nowrap">faut-il</span> en conclure ?</li><li>Et avec du miel, \({\nu\approx7\times10^{-3}\ \mathrm{m^2\cdot s^{-1}}}\) ?</li></ol></div>
+<div><details><summary>Indice</summary><p>\(\tau\sim R^2/\nu\).</p></details>
+<details><summary>Correction</summary><ol><li>\(\dfrac{(0{,}040)^2}{1{,}0\times10^{-6}}=1{,}6\times10^3\ \mathrm s\), presque une demi-heure.</li><li>La diffusion n’est pas seule : des courants brassent le liquide entre le centre et les parois. Ils font le travail plus vite.</li><li>0,2 s : il s’arrête tout de suite.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>4. Un axe dans son palier</h3>
+<p>Un axe de rayon 2,0 cm tourne à 3000 tours par minute dans un palier long de 5,0 cm. Un film d’huile de 0,10 mm les sépare, avec \({\eta=0{,}050\ \mathrm{Pa\cdot s}}\).</p>
+<ol><li>Calcule la vitesse de la surface de l’axe.</li><li>Calcule la force de frottement totale sur l’axe.</li><li>Calcule le couple, puis la puissance dissipée.</li><li>Pourquoi l’huile <span class="co-nowrap">doit-elle</span> circuler ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Le film est très mince : on le traite comme s’il était plat, de surface \(2\pi R\ell\).</p></details>
+<details><summary>Correction</summary><ol><li>\({R\omega=6{,}3\ \mathrm{m\cdot s^{-1}}}\).</li><li>\({F=\eta\times2\pi R\ell\times\dfrac{R\omega}{e}=20\ \mathrm N}\).</li><li>\({FR=0{,}39\ \mathrm{N\cdot m}}\) et \({F\times R\omega=1{,}2\times10^2\ \mathrm W}\).</li><li>Pour emporter cette chaleur. Sinon l’huile chauffe, devient plus fluide, et le métal touche le métal.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>5. La maquette en soufflerie</h3>
+<p>On veut étudier une voiture qui roule à \({30\ \mathrm{m\cdot s^{-1}}}\) avec une maquette 5 fois plus petite. \({\nu_{\mathrm{air}}=1{,}5\times10^{-5}}\) et \(\nu_{\mathrm{eau}}=1{,}0\times10^{-6}\ \mathrm{m^2\cdot s^{-1}}\).</p>
+<ol><li>Quelle condition <span class="co-nowrap">faut-il</span> respecter ?</li><li>Quelle vitesse <span class="co-nowrap">faut-il</span> dans l’air ? <span class="co-nowrap">Est-ce</span> une bonne idée ?</li><li>Et dans l’eau ?</li></ol></div>
+<div><details><summary>Indice</summary><p>\({\mathrm{Re}=VL/\nu}\) doit être le même.</p></details>
+<details><summary>Correction</summary><ol><li>Même forme et même Re.</li><li>\({5\times30=150\ \mathrm{m\cdot s^{-1}}}\). C’est presque la moitié de la vitesse du son : l’air commence à se comprimer.</li><li>\(V=30\times5\times\dfrac{1{,}0}{15}=10\ \mathrm{m\cdot s^{-1}}\). C’est plus facile.</li></ol></details></div></article>
+
+</div>
+
+<div data-course-panel="advanced">
+<h2>Exercices avancés</h2><p class="co-muted">Les mêmes idées, avec plus d’étapes. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>6. Le miel sur la tartine</h3>
+<p>Un film de miel d’épaisseur \({e=5{,}0\ \mathrm{mm}}\) coule sur une plaque inclinée de \({\alpha=30°}\). L’écoulement ne change pas dans le temps : \({\vec v=v(y)\,\vec u_x}\), avec \(y\) la distance à la plaque. \({\rho=1400\ \mathrm{kg\cdot m^{-3}}}\) et \({\eta=10\ \mathrm{Pa\cdot s}}\). La pression ne dépend pas de \(x\).</p>
+<div class="co-fig is-plain"><svg viewBox="0 0 420 290" role="img" aria-label="Film de miel d’épaisseur e sur une plaque inclinée"><g transform="translate(46 70) rotate(24)"><rect x="0" y="0" width="340" height="66" style="fill:#F9E3B4"/><path class="w" d="M0 66H340"/><path class="ax" d="M12 66l-9 9M26 66l-9 9M40 66l-9 9M54 66l-9 9M68 66l-9 9M82 66l-9 9M96 66l-9 9M110 66l-9 9M124 66l-9 9M138 66l-9 9M152 66l-9 9M166 66l-9 9M180 66l-9 9M194 66l-9 9M208 66l-9 9M222 66l-9 9M236 66l-9 9M250 66l-9 9M264 66l-9 9M278 66l-9 9M292 66l-9 9M306 66l-9 9M320 66l-9 9M334 66l-9 9"/><path class="curve" d="M140.0 66.0L146.0 63.8L151.9 61.6L157.5 59.4L162.9 57.2L168.1 55.0L173.1 52.8L177.9 50.6L182.5 48.4L186.9 46.2L191.1 44.0L195.1 41.8L198.9 39.6L202.5 37.4L205.8 35.2L209.0 33.0L212.0 30.8L214.7 28.6L217.3 26.4L219.6 24.2L221.8 22.0L223.7 19.8L225.5 17.6L227.0 15.4L228.3 13.2L229.4 11.0L230.4 8.8L231.1 6.6L231.6 4.4L231.9 2.2L232.0 0.0"/><path class="ax" d="M140 66V0M140 44H191M140 22H222M140 0H232"/><path class="ax" d="M40 4V62"/><path class="ax" d="M-5 7L0 0L5 7" transform="translate(40 1)"/><path class="ax" d="M-5 -7L0 0L5 -7" transform="translate(40 65)"/></g><text class="it" x="48" y="124" font-size="20">e</text><path class="dash" d="M330 269H180"/><path class="ax" d="M234.0 269.0L234.0 268.0L234.0 267.0L234.0 266.0L234.1 265.0L234.1 264.0L234.2 263.0L234.3 262.0L234.3 261.0L234.4 260.0L234.5 259.0L234.6 258.0L234.8 257.0L234.9 256.0L235.0 255.0L235.2 254.0L235.3 253.0L235.5 252.0L235.7 251.0L235.9 250.0L236.1 249.0L236.3 248.1L236.5 247.1L236.8 246.1L237.0 245.1L237.3 244.2L237.5 243.2L237.8 242.2L238.1 241.3L238.4 240.3L238.7 239.3L239.0 238.4L239.3 237.4L239.7 236.5L240.0 235.5L240.4 234.6L240.7 233.7L241.1 232.7L241.5 231.8L241.9 230.9L242.3 230.0" style="fill:none;"/><text class="it vt" x="256" y="134" font-size="20">v<tspan font-style="normal" font-family="KaTeX_Main">(</tspan>y<tspan font-style="normal" font-family="KaTeX_Main">)</tspan></text><path class="v" d="M330 60L330 122" style="stroke:#2451C6;stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(330 122) rotate(180)" style="stroke:#2451C6;stroke-width:2.6"/><text class="it" x="342" y="110" font-size="20" style="fill:#2451C6">g</text><path d="M342 95.6h12.4m-4 -3l4 3l-4 3" fill="none" style="stroke:#2451C6;stroke-width:1.4"/><text class="it" x="212" y="258" font-size="20">α</text></svg></div>
+<ol><li>Écris l’équilibre des forces sur une particule de fluide, le long de \(x\).</li><li>Quelles sont les conditions en \({y=0}\) et en \({y=e}\) ? L’air ne freine pas le miel.</li><li>Trouve \(v(y)\).</li><li>Calcule la vitesse à la surface.</li><li>Refais le calcul avec de l’eau. Que <span class="co-nowrap">penses-tu</span> du résultat ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Pas d’accélération : \({\eta\,v''+\rho g\sin\alpha=0}\). En surface, pas de force visqueuse, donc \({v'(e)=0}\).</p></details>
+<details><summary>Correction</summary><ol><li>Le poids tire, la viscosité freine : \({\eta\dfrac{d^2v}{dy^2}=-\rho g\sin\alpha}\).</li><li>\({v(0)=0}\) (adhérence) et \({v'(e)=0}\).</li><li>\({v=\dfrac{\rho g\sin\alpha}{\eta}\left(ey-\dfrac{y^2}{2}\right)}\).</li><li>\(\dfrac{\rho g\sin\alpha\,e^2}{2\eta}=8{,}6\ \mathrm{mm\cdot s^{-1}}\).</li><li>\({61\ \mathrm{m\cdot s^{-1}}}\) : absurde. \(\mathrm{Re}\) serait de \({3\times10^5}\) : l’écoulement serait turbulent, et ce modèle ne marche plus.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>7. L’épaisseur de la couche limite</h3>
+<p>Un fluide arrive à la vitesse \(V\) le long d’une plaque. Contre elle, il est arrêté. Loin d’elle, il ne la sent pas. On cherche l’épaisseur \(\delta\) de la zone ralentie, à la distance \(x\) du bord.</p>
+<ol><li>Combien de temps met une particule de fluide pour aller du bord jusqu’à \(x\) ?</li><li>Pendant ce temps, sur quelle distance la viscosité <span class="co-nowrap">a-t-elle</span> diffusé le freinage ?</li><li>Montre que \(\dfrac\delta x\sim\dfrac{1}{\sqrt{\mathrm{Re}_x}}\), avec \({\mathrm{Re}_x=\dfrac{Vx}{\nu}}\).</li><li>Calcule \(\delta\) à 2,0 m du bord d’une aile, à \({70\ \mathrm{m\cdot s^{-1}}}\) dans l’air.</li><li>Même question pour la coque d’un bateau : \({x=10\ \mathrm m}\), \({V=5{,}0\ \mathrm{m\cdot s^{-1}}}\). Conclus.</li></ol></div>
+<div><details><summary>Indice</summary><p>\(\delta\sim\sqrt{\nu t}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({t=\dfrac xV}\).</li><li>\(\delta\sim\sqrt{\dfrac{\nu x}{V}}\).</li><li>On divise par \(x\).</li><li>\(\delta\sim0{,}65\ \mathrm{mm}\).</li><li>\(\delta\sim1{,}4\ \mathrm{mm}\). La viscosité ne compte que dans une couche très mince. Partout ailleurs, on peut l’oublier.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>8. Une plaque qui vibre</h3>
+<p>Une plaque horizontale (\({y=0}\)) vibre dans un liquide : \({v=V_0\cos\omega t}\). Le liquide occupe \({y>0}\).</p>
+<ol><li>Rappelle l’équation vérifiée par \(v(y,t)\).</li><li>Vérifie que \(v=V_0\,e^{-y/\delta}\cos\left(\omega t-\dfrac y\delta\right)\) est solution, avec \({\delta=\sqrt{\dfrac{2\nu}{\omega}}}\).</li><li>Que représente \(\delta\) ?</li><li><span class="co-nowrap">Calcule-la</span> pour l’eau, puis pour la glycérine (\(\nu=1{,}2\times10^{-3}\ \mathrm{m^2\cdot s^{-1}}\)), à 1,0 Hz.</li><li>Où <span class="co-nowrap">as-tu</span> déjà rencontré cette solution ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Passe en complexes : \(\underline v=V_0\,e^{j\omega t-(1+j)y/\delta}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({\dfrac{\partial v}{\partial t}=\nu\dfrac{\partial^2v}{\partial y^2}}\).</li><li>\(j\omega=\nu\dfrac{(1+j)^2}{\delta^2}=\dfrac{2j\nu}{\delta^2}\), donc \({\delta^2=\dfrac{2\nu}{\omega}}\).</li><li>La distance sur laquelle le mouvement s’éteint.</li><li>0,56 mm dans l’eau, 2,0 cm dans la glycérine.</li><li>Dans les ondes thermiques : la température du sol au fil des saisons. Même équation, même solution.</li></ol></details></div></article>
+
+</div>

@@ -1,0 +1,214 @@
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<!-- Oscillateur linéaire à un degré de liberté. PCSI, programme officiel de physique, partie 3.5.
+     Texte, formules en LaTeX entre \( \) ou \[ \], figures en SVG. Le reste est fait par /course.js. -->
+<div data-course-panel="course">
+<p data-course-lead>Une balançoire qu’on pousse au bon rythme, une voiture qui vibre à une vitesse précise, un téléphone qui sent les secousses : c’est toujours la même équation. Si tu connais le circuit RLC, tu connais déjà la moitié de ce chapitre.</p>
+
+<section data-title="1. Sans frottement">
+<div>
+<h2>1. L’oscillateur harmonique</h2>
+<p>Une masse \(m\), un ressort de raideur \(k\), aucun frottement. On mesure \(x\) depuis l’équilibre :</p>
+<div class="co-key">\[\ddot x+\omega_0^2\,x=0\]\[\omega_0=\sqrt{\frac km}\]</div>
+<p>Les solutions s’écrivent de deux façons. Choisis la plus simple pour tes conditions initiales :</p>
+<p>\[x=A\cos\omega_0t+B\sin\omega_0t=X_m\cos(\omega_0t+\varphi)\]</p>
+<p>L’énergie passe du ressort à la masse, et revient. Le total ne change pas :</p>
+<div class="co-key">\[E_m=\frac12m\dot x^2+\frac12kx^2=\frac12kX_m^2\]</div>
+</div>
+<aside><div><b>Conditions initiales</b>\({A=x(0)}\) et \({B=\dot x(0)/\omega_0}\).</div><div><b>Isochrone</b>La période \({T_0=2\pi/\omega_0}\) ne dépend pas de l’amplitude.</div></aside>
+</section>
+
+<section data-title="2. Avec frottement">
+<div>
+<h2>2. L’oscillateur amorti</h2>
+<p>On ajoute un frottement fluide \({-h\dot x}\) :</p>
+<p>\[m\ddot x+h\dot x+kx=0\]</p>
+<p>On met toujours cette équation sous sa <b>forme canonique</b> :</p>
+<div class="co-key">\[\ddot x+\frac{\omega_0}{Q}\,\dot x+\omega_0^2\,x=0\]\[Q=\frac{m\omega_0}{h}=\frac{\sqrt{km}}{h}\]</div>
+<p>\(Q\) est le <b>facteur de qualité</b>, sans unité. Beaucoup de frottement : \(Q\) petit. Peu de frottement : \(Q\) grand.</p>
+</div>
+<aside><div><b>La méthode</b>Divise par \(m\). Le terme en \(x\) donne \(\omega_0^2\), le terme en \(\dot x\) donne \(\omega_0/Q\).</div><div><b class="is-trap">Piège</b>Il manque un signe + quelque part ? Ton équation diverge. Reprends le bilan des forces.</div></aside>
+</section>
+
+<section data-title="3. Trois régimes">
+<div>
+<h2>3. Les trois régimes libres</h2>
+<p>On écarte la masse et on la lâche. Tout dépend de \(Q\) :</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Régime</th><th>Condition</th><th>Ce qu’on voit</th></tr></thead><tbody>
+<tr><td><b>Apériodique</b></td><td>\(Q&lt;\tfrac12\)</td><td>Retour lent, sans osciller</td></tr>
+<tr><td><b>Critique</b></td><td>\({Q=\tfrac12}\)</td><td>Le retour le plus rapide sans osciller</td></tr>
+<tr><td><b>Pseudo-périodique</b></td><td>\({Q>\tfrac12}\)</td><td>Des oscillations qui s’éteignent</td></tr>
+</tbody></table></div>
+<p>Dans le régime pseudo-périodique :</p>
+<div class="co-key">\[x=e^{-\frac{\omega_0t}{2Q}}\left(A\cos\omega t+B\sin\omega t\right)\]\[\omega=\omega_0\sqrt{1-\frac{1}{4Q^2}}\]</div>
+<h3>Mesurer Q sur un tracé</h3>
+<p>Le <b>décrément logarithmique</b> compare deux maximums qui se suivent :</p>
+<div class="co-key">\[\delta=\ln\frac{x(t)}{x(t+T)}=\frac{\omega_0T}{2Q}\approx\frac\pi Q\]</div>
+<p>L’approximation marche dès que \(Q\) dépasse quelques unités.</p>
+</div>
+<aside><div><b>L’astuce</b>Compte les oscillations visibles : il y en a à peu près \(Q\).</div><div><b>En énergie</b>Pour \(Q\) grand, l’oscillateur perd à chaque période la fraction \(\dfrac{2\pi}{Q}\) de son énergie.</div></aside>
+</section>
+
+<section data-title="4. Portrait de phase">
+<div>
+<h2>4. Le portrait de phase</h2>
+<p>Au lieu de tracer \(x(t)\), on trace \(\dot x\) en fonction de \(x\). Chaque départ donne une courbe.</p>
+<div class="co-fig"><svg viewBox="0 0 420 230" role="img" aria-label="Portraits de phase : courbes fermées sans frottement, spirale avec frottement"><path class="ax" d="M20 104H188M104 188V20"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(190 104) rotate(90)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(104 18) rotate(0)"/><text class="it" x="180" y="128" font-size="20">x</text><text class="it" x="112" y="32" font-size="20">x</text><circle cx="117.5" cy="16" r="1.8" fill="#121E35"/><ellipse cx="104" cy="104" rx="33.0" ry="30" class="curve" style="stroke-width:2.6"/><ellipse cx="104" cy="104" rx="66.0" ry="60" class="curve" style="stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(108 44) rotate(90)"/><circle cx="104" cy="104" r="4.5" fill="#121E35"/><text class="sm" x="104" y="216" text-anchor="middle" font-weight="700">sans frottement</text><path class="ax" d="M228 104H396M312 188V20"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(398 104) rotate(90)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(312 18) rotate(0)"/><text class="it" x="388" y="128" font-size="20">x</text><text class="it" x="320" y="32" font-size="20">x</text><circle cx="325.5" cy="16" r="1.8" fill="#121E35"/><path class="curve" d="M382.0 104.0L381.2 109.2L379.9 114.3L378.2 119.3L376.1 124.0L373.7 128.6L370.9 132.9L367.7 136.9L364.3 140.7L360.6 144.2L356.6 147.3L352.4 150.1L348.1 152.6L343.6 154.7L338.9 156.5L334.2 157.8L329.4 158.8L324.6 159.5L319.8 159.8L315.0 159.7L310.3 159.2L305.7 158.4L301.2 157.3L296.8 155.9L292.7 154.1L288.7 152.1L284.9 149.7L281.4 147.2L278.1 144.4L275.2 141.3L272.5 138.1L270.1 134.8L268.0 131.3L266.2 127.7L264.8 124.0L263.7 120.2L262.9 116.4L262.4 112.6L262.3 108.8L262.5 105.0L263.0 101.3L263.8 97.7L265.0 94.2L266.3 90.8L268.0 87.5L269.9 84.4L272.1 81.5L274.4 78.8L277.0 76.3L279.8 74.0L282.7 72.0L285.7 70.2L288.9 68.6L292.1 67.3L295.4 66.3L298.8 65.5L302.2 65.0L305.6 64.7L309.0 64.7L312.3 64.9L315.6 65.4L318.8 66.2L321.9 67.1L324.9 68.3L327.7 69.7L330.4 71.3L332.9 73.0L335.3 75.0L337.4 77.1L339.4 79.3L341.1 81.6L342.7 84.1L344.0 86.6L345.0 89.2L345.9 91.9L346.5 94.5L346.9 97.2L347.0 99.9L347.0 102.6L346.7 105.2L346.1 107.8L345.4 110.3L344.5 112.7L343.4 115.0L342.1 117.2L340.6 119.3L339.0 121.3L337.2 123.1L335.3 124.7L333.3 126.2L331.1 127.5L328.9 128.7L326.7 129.7L324.3 130.4L322.0 131.0L319.6 131.5L317.2 131.7L314.8 131.7L312.4 131.6L310.1 131.3L307.8 130.8L305.6 130.2L303.5 129.4L301.5 128.5L299.5 127.4L297.7 126.2L296.0 124.8L294.5 123.4L293.0 121.9L291.8 120.2L290.6 118.5L289.7 116.8L288.9 114.9L288.2 113.1L287.8 111.2L287.4 109.3L287.3 107.4L287.3 105.5L287.5 103.6L287.8 101.8L288.3 100.0L288.9 98.3L289.7 96.7L290.5 95.1L291.5 93.6L292.7 92.2L293.9 90.9L295.2 89.7L296.6 88.6L298.1 87.6L299.6 86.8L301.2 86.1L302.9 85.5L304.5 85.0L306.2 84.7L307.9 84.5L309.6 84.4L311.3 84.5L312.9 84.7L314.5 85.0L316.1 85.4L317.6 85.9L319.1 86.5L320.4 87.3L321.7 88.1L323.0 89.0L324.1 90.0L325.1 91.1L326.0 92.2L326.9 93.4L327.6 94.7L328.2 95.9L328.7 97.2L329.0 98.6L329.3 99.9L329.4 101.2L329.4 102.6L329.3 103.9L329.1 105.2L328.8 106.5L328.4 107.7L327.9 108.9L327.3 110.0L326.6 111.1L325.9 112.1L325.0 113.0L324.1 113.9L323.1 114.7L322.1 115.4L321.0 116.0L319.9 116.5L318.8 117.0L317.6 117.3L316.4 117.6L315.2 117.7L314.0 117.8L312.8 117.8L311.7 117.7L310.5 117.5L309.4 117.2L308.3 116.9L307.3 116.4L306.3 115.9L305.4 115.4L304.5 114.7L303.7 114.0L302.9 113.3L302.3 112.5L301.7 111.7L301.1 110.8L300.7 109.9L300.3 109.0L300.1 108.1L299.9 107.1L299.7 106.2L299.7 105.3L299.7 104.3L299.9 103.4L300.1 102.5L300.3 101.6L300.7 100.8L301.1 100.0L301.5 99.2L302.1 98.5L302.7 97.8L303.3 97.2L304.0 96.6L304.7 96.1L305.4 95.7L306.2 95.3L307.0 94.9L307.8 94.7L308.7 94.5L309.5 94.3L310.3 94.3L311.2 94.3L312.0 94.3L312.8 94.4L313.6 94.6L314.4 94.9L315.1 95.1L315.8 95.5L316.5 95.9L317.1 96.3L317.7 96.8L318.3 97.3L318.7 97.8L319.2 98.4L319.6 99.0L319.9 99.6L320.2 100.3L320.4 100.9L320.5 101.6L320.6 102.3L320.7 102.9L320.7 103.6L320.6 104.2L320.5 104.9L320.3 105.5L320.1 106.1L319.8 106.7L319.5 107.2L319.1 107.8L318.7 108.2L318.3 108.7L317.8 109.1L317.3 109.5L316.8 109.8L316.2 110.1L315.7 110.3L315.1 110.5L314.5 110.7L313.9 110.8L313.3 110.9L312.7 110.9L312.1 110.8L311.6 110.8L311.0 110.7L310.5 110.5L309.9 110.3L309.4 110.1L308.9 109.8L308.5 109.5L308.1 109.2L307.7 108.8L307.3 108.5L307.0 108.0L306.7 107.6L306.5 107.2L306.3 106.7L306.1 106.3L306.0 105.8L305.9 105.3L305.9 104.9L305.9 104.4L305.9 103.9L306.0 103.5L306.1 103.1L306.3 102.6L306.5 102.2L306.7 101.8L306.9 101.5L307.2 101.1L307.5 100.8L307.8 100.5L308.2 100.2L308.5 100.0L308.9 99.8L309.3 99.6L309.7 99.4L310.1 99.3L310.5 99.2L311.0 99.2L311.4 99.2L311.8 99.2L312.2 99.2L312.6 99.3L313.0 99.4L313.4 99.5L313.7 99.7L314.1 99.8L314.4 100.1L314.7 100.3L315.0 100.5L315.2 100.8L315.5 101.1L315.7 101.4L315.8 101.7L316.0 102.0L316.1 102.3L316.2 102.6L316.3 103.0L316.3 103.3L316.3 103.6L316.3 103.9L316.2 104.3L316.2 104.6L316.1 104.9L316.0 105.2L315.8 105.5L315.6 105.7L315.4 106.0L315.2 106.2L315.0 106.4L314.8 106.6L314.5 106.8L314.3 107.0L314.0 107.1L313.7 107.2L313.4 107.3L313.1 107.4L312.8 107.4L312.5 107.4L312.2 107.4L311.9 107.4L311.7 107.3L311.4 107.3L311.1 107.2L310.9 107.1L310.6 107.0L310.4 106.8L310.2 106.7L310.0 106.5L309.8 106.3L309.6 106.1L309.5 105.9L309.3 105.7L309.2 105.5L309.1 105.3L309.0 105.0L309.0 104.8L309.0 104.6L309.0 104.3L309.0 104.1L309.0 103.9L309.0 103.6L309.1 103.4L309.2 103.2L309.3 103.0L309.4 102.8L309.5 102.7L309.7 102.5L309.8 102.3L310.0 102.2L310.2 102.1L310.4 101.9L310.6 101.8L310.7 101.8L311.0 101.7L311.2 101.6L311.4 101.6L311.6 101.6L311.8 101.6L312.0 101.6L312.2 101.6L312.4 101.7L312.6 101.7L312.8 101.8L312.9 101.9L313.1 102.0L313.3 102.1L313.4 102.2L313.5 102.3L313.7 102.5L313.8 102.6L313.9 102.8L313.9 102.9L314.0 103.1L314.1 103.2L314.1 103.4L314.1 103.6L314.1 103.7L314.1 103.9L314.1 104.0L314.1 104.2L314.1 104.4L314.0 104.5L313.9 104.7L313.9 104.8L313.8 104.9L313.7 105.0L313.6 105.2L313.4 105.3L313.3 105.3L313.2 105.4L313.1 105.5L312.9 105.6L312.8 105.6L312.6 105.7L312.5 105.7L312.3 105.7L312.2 105.7L312.0 105.7L311.9 105.7L311.8 105.6L311.6 105.6L311.5 105.6L311.4 105.5L311.3 105.4L311.1 105.4" style="stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(315 66) rotate(92)"/><circle cx="312" cy="104" r="4.5" fill="#121E35"/><text class="sm" x="312" y="216" text-anchor="middle" font-weight="700">avec frottement</text></svg></div>
+<p>Voici comment le lire :</p>
+<ul><li>Courbe <b>fermée</b> : le mouvement est <b>périodique</b>. Pas de frottement.</li><li>Courbe qui <b>s’enroule</b> vers un point : il y a des frottements, et ce point est un équilibre <b>stable</b>.</li><li>Courbes qui <b>s’éloignent</b> d’un point : cet équilibre est <b>instable</b>.</li></ul>
+<p>On tourne toujours dans le sens des aiguilles d’une montre : <span class="co-nowrap">au-dessus</span> de l’axe, \({\dot x>0}\), donc \(x\) augmente.</p>
+</div>
+<aside><div><b>Sans frottement</b>\({\tfrac12m\dot x^2+\tfrac12kx^2}\) constant : c’est l’équation d’une ellipse.</div><div><b>À retenir</b>La courbe coupe toujours l’axe des \(x\) à angle droit.</div></aside>
+</section>
+
+<section data-title="5. Régime forcé">
+<div>
+<h2>5. On pousse l’oscillateur</h2>
+<p>Une force extérieure \(F_0\cos\omega t\) agit sur la masse :</p>
+<p>\[\ddot x+\frac{\omega_0}{Q}\dot x+\omega_0^2x=\frac{F_0}{m}\cos\omega t\]</p>
+<p>Le mouvement est la somme de deux morceaux :</p>
+<ul><li>le <b>régime transitoire</b>, à la fréquence propre, qui s’éteint en quelques \(Q/\omega_0\) ;</li><li>le <b>régime établi</b>, à la fréquence de la <b>force</b>, qui dure.</li></ul>
+<p>Pour le régime établi, on passe en complexes, comme en électricité : \({\underline x=\underline X\,e^{j\omega t}}\), et dériver revient à multiplier par \(j\omega\).</p>
+<div class="co-key">\[\underline X=\frac{F_0/m}{\omega_0^2-\omega^2+j\,\dfrac{\omega\omega_0}{Q}}\]</div>
+</div>
+<aside><div><b class="is-trap">Piège</b>En régime établi, l’oscillateur vibre à \(\omega\), la pulsation qu’on lui impose, pas à \(\omega_0\).</div></aside>
+</section>
+
+<section data-title="6. Résonance d'élongation">
+<div>
+<h2>6. La résonance en élongation</h2>
+<p>On pose \({u=\omega/\omega_0}\) et \({X_0=F_0/k}\), l’écart que donnerait la même force constante :</p>
+<div class="co-key">\[X_m=\frac{X_0}{\sqrt{(1-u^2)^2+\dfrac{u^2}{Q^2}}}\]</div>
+<div class="co-fig co-lab" data-lab="resonance">
+<div class="co-row"><label for="coResonance"><b>Bouge \(Q\) :</b></label><output for="coResonance"></output></div>
+<div class="co-row"><input id="coResonance" type="range" min="0" max="8" step="1" value="4"></div>
+<div><svg data-plot="position" viewBox="0 0 420 300" role="img" aria-label="Amplitude de l’élongation en fonction de la pulsation réduite"></svg><p>L’amplitude \(X_m/X_0\)</p></div>
+<div><svg data-plot="speed" viewBox="0 0 300 300" role="img" aria-label="Amplitude de la vitesse en fonction de la pulsation réduite"></svg><p>L’amplitude de la vitesse, comparée à son maximum</p></div>
+<div class="co-row is-picks"><button type="button" data-q="0">Q = 0,5</button><button type="button" data-q="4">Q = 2</button><button type="button" data-q="8">Q = 10</button></div>
+</div>
+<p>Il y a un pic seulement si \({Q>\dfrac{1}{\sqrt2}}\) :</p>
+<div class="co-key">\[\omega_r=\omega_0\sqrt{1-\frac{1}{2Q^2}}\]\[X_{\mathrm{max}}\approx Q\,X_0\]</div>
+<p>La seconde formule vaut pour \(Q\) assez grand. Un oscillateur de facteur 50 multiplie l’effet de la force par 50.</p>
+<details><summary>Trouver la pulsation du pic</summary><p>On cherche le minimum de \(g(u)=(1-u^2)^2+\dfrac{u^2}{Q^2}\).</p><p>\(g'(u)=2u\left[-2(1-u^2)+\dfrac{1}{Q^2}\right]\) s’annule pour \({u^2=1-\dfrac{1}{2Q^2}}\).</p><p>Ce nombre doit être positif : \({Q>\dfrac{1}{\sqrt2}}\).</p></details>
+</div>
+<aside><div><b>Basse fréquence</b>Si \({\omega\ll\omega_0}\), \({X_m\approx X_0}\) : la masse suit la force.</div><div><b>Haute fréquence</b>Si \({\omega\gg\omega_0}\), \(X_m\to0\) : la masse n’a pas le temps de bouger. C’est un filtre <b>passe-bas</b>.</div></aside>
+</section>
+
+<section data-title="7. Résonance de vitesse">
+<div>
+<h2>7. La résonance en vitesse</h2>
+<p>L’amplitude de la vitesse est \({V_m=\omega X_m}\) :</p>
+<div class="co-key">\[V_m=\frac{F_0/h}{\sqrt{1+Q^2\left(u-\dfrac1u\right)^2}}\]</div>
+<ul><li>Le pic existe <b>toujours</b>, quel que soit \(Q\).</li><li>Il est exactement à \({\omega=\omega_0}\), et sa hauteur est \(F_0/h\).</li><li>La largeur du pic, prise à \(V_{\mathrm{max}}/\sqrt2\), est la <b>bande passante</b> :</li></ul>
+<div class="co-key">\[\Delta\omega=\frac{\omega_0}{Q}\]</div>
+<p>Un grand \(Q\) donne un pic étroit : l’oscillateur ne répond qu’à une seule note.</p>
+</div>
+<aside><div><b>À la résonance</b>La vitesse est <b>en phase</b> avec la force. Elle pousse donc toujours dans le bon sens, et donne le plus de puissance.</div><div><b>Attention</b>Élongation : pic un peu avant \(\omega_0\), et parfois pas de pic. Vitesse : pic à \(\omega_0\), toujours.</div></aside>
+</section>
+
+<section data-title="8. Le RLC">
+<div>
+<h2>8. La même chose en électricité</h2>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th>Mécanique</th><th>Circuit RLC série</th></tr></thead><tbody>
+<tr><td>Position \(x\)</td><td>Charge \(q\)</td></tr>
+<tr><td>Vitesse \(\dot x\)</td><td>Intensité \(i\)</td></tr>
+<tr><td>Masse \(m\)</td><td>Inductance \(L\)</td></tr>
+<tr><td>Frottement \(h\)</td><td>Résistance \(R\)</td></tr>
+<tr><td>Raideur \(k\)</td><td>\(1/C\)</td></tr>
+<tr><td>Force \(F\)</td><td>Tension \(e\)</td></tr>
+<tr><td>\({Q=\dfrac{\sqrt{km}}{h}}\)</td><td>\({Q=\dfrac1R\sqrt{\dfrac LC}}\)</td></tr>
+</tbody></table></div>
+<p>L’énergie cinétique \(\tfrac12m\dot x^2\) correspond à \(\tfrac12Li^2\), et \(\tfrac12kx^2\) à \(\dfrac{q^2}{2C}\).</p>
+<h3>Des filtres mécaniques</h3>
+<p>Une suspension de voiture laisse passer les grosses bosses lentes, et arrête les vibrations rapides : c’est un passe-bas. Un sismomètre fait le contraire. L’accéléromètre de ton téléphone est un oscillateur minuscule. Les exercices 6 et 7 t’expliquent les trois.</p>
+</div>
+<aside><div><b>Pour t’en souvenir</b>Ce qui résiste au changement : \(m\) et \(L\). Ce qui dissipe : \(h\) et \(R\). Ce qui ramène : \(k\) et \(1/C\).</div></aside>
+</section>
+
+<section data-title="La méthode">
+<div>
+<h2>La méthode pour un oscillateur</h2>
+<ol><li><b>L’équilibre</b> d’abord. Mesure \(x\) depuis cette position.</li><li><b>La deuxième loi</b>, puis la forme canonique : lis \(\omega_0\) et \(Q\).</li><li><b>Libre ?</b> Compare \(Q\) à \(\tfrac12\), écris la solution, puis les conditions initiales à la fin.</li><li><b>Forcé ?</b> Passe en complexes. Cherche le module, puis l’argument.</li><li><b>Vérifie</b> les limites \(\omega\to0\) et \(\omega\to\infty\).</li></ol>
+</div>
+<aside><div><b>Le contrôle</b>\(\omega_0/Q\) est l’inverse d’un temps. Si \(Q\) a une unité, tu t’es trompé.</div></aside>
+</section>
+
+</div>
+
+<div data-course-panel="summary">
+<div class="co-bar"><div><h2>La fiche</h2><p>Cache les formules, <span class="co-nowrap">dis-les</span> de tête, puis vérifie.</p></div><button type="button" class="in-button" data-course-hide>Tout cacher</button></div>
+<div class="co-rows">
+<div><div><b>Oscillateur harmonique</b><small>L’équation</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\ddot x+\omega_0^2x=0}\)</span></button></div>
+<div><div><b>Pulsation propre</b><small>Masse et ressort</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\omega_0=\sqrt{\dfrac km}}\)</span></button></div>
+<div><div><b>Énergie mécanique</b><small>Sans frottement</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({E_m=\dfrac12kX_m^2}\)</span></button></div>
+<div><div><b>Forme canonique</b><small>Avec frottement</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\ddot x+\dfrac{\omega_0}{Q}\dot x+\omega_0^2x=0}\)</span></button></div>
+<div><div><b>Facteur de qualité</b><small>Frottement \({-h\dot x}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({Q=\dfrac{m\omega_0}{h}=\dfrac{\sqrt{km}}{h}}\)</span></button></div>
+<div><div><b>Régime critique</b><small>Entre les deux autres</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({Q=\dfrac12}\)</span></button></div>
+<div><div><b>Pseudo-pulsation</b><small>\({Q>\dfrac12}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\omega=\omega_0\sqrt{1-\dfrac{1}{4Q^2}}}\)</span></button></div>
+<div><div><b>Décrément logarithmique</b><small>\(Q\) assez grand</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\delta\approx\dfrac{\pi}{Q}}\)</span></button></div>
+<div><div><b>Amplitude complexe</b><small>Force \(F_0\cos\omega t\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\underline X=\dfrac{F_0/m}{\omega_0^2-\omega^2+j\omega\omega_0/Q}\)</span></button></div>
+<div><div><b>Résonance en élongation</b><small>Seulement si \({Q>1/\sqrt2}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\omega_r=\omega_0\sqrt{1-\dfrac{1}{2Q^2}}}\)</span></button></div>
+<div><div><b>Hauteur du pic</b><small>\(Q\) grand</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({X_{\mathrm{max}}\approx Q\,\dfrac{F_0}{k}}\)</span></button></div>
+<div><div><b>Résonance en vitesse</b><small>Toujours</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\omega=\omega_0}\)</span></button></div>
+<div><div><b>Bande passante</b><small>Pour la vitesse</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\Delta\omega=\dfrac{\omega_0}{Q}}\)</span></button></div>
+</div>
+<p class="co-traps"><b>Les 3 pièges.</b> En régime établi, ça vibre à la pulsation imposée. La résonance en élongation n’existe pas toujours. Mesure \(x\) depuis l’équilibre.</p>
+</div>
+
+<div data-course-panel="easy">
+<h2>Exercices faciles</h2><p class="co-muted">Cherche d’abord seul. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>1. Lire un oscillateur</h3>
+<p>Une masse de 200 g est attachée à un ressort de raideur \({50\ \mathrm{N\cdot m^{-1}}}\). On l’écarte de 3,0 cm et on la lâche sans vitesse. Pas de frottement.</p>
+<ol><li>Calcule \(\omega_0\) et la période.</li><li>Écris \(x(t)\).</li><li>Calcule la vitesse maximale.</li><li>Calcule l’énergie mécanique.</li></ol></div>
+<div><details><summary>Indice</summary><p>À \({t=0}\), \({x=X_m}\) et \({\dot x=0}\).</p></details>
+<details><summary>Correction</summary><ol><li>\(\omega_0=\sqrt{250}=15{,}8\ \mathrm{rad\cdot s^{-1}}\) et \({T_0=0{,}40\ \mathrm s}\).</li><li>\({x=X_m\cos\omega_0t}\), avec \({X_m=3{,}0\ \mathrm{cm}}\).</li><li>\({X_m\omega_0=0{,}47\ \mathrm{m\cdot s^{-1}}}\).</li><li>\({\tfrac12kX_m^2=23\ \mathrm{mJ}}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>2. Trouver Q sur une courbe</h3>
+<p>On lâche un pendule. Les maximums successifs sont 10,0 cm, puis 8,0 cm, puis 6,4 cm.</p>
+<ol><li>Vérifie que le rapport de deux maximums est constant.</li><li>Calcule le décrément logarithmique.</li><li><span class="co-nowrap">Déduis-en</span> \(Q\).</li><li>Quelle fraction de l’énergie est perdue à chaque période ?</li></ol></div>
+<div><details><summary>Indice</summary><p>\({\delta\approx\pi/Q}\). L’énergie est proportionnelle au carré de l’amplitude.</p></details>
+<details><summary>Correction</summary><ol><li>\(\dfrac{10{,}0}{8{,}0}=\dfrac{8{,}0}{6{,}4}=1{,}25\).</li><li>\({\delta=\ln1{,}25=0{,}22}\).</li><li>\({Q\approx\dfrac{\pi}{0{,}223}=14}\).</li><li>\({1-0{,}80^2=36\ \%}\). La formule \(2\pi/Q\) donne 45 % : elle n’est bonne que pour \(Q\) très grand.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>3. Les amortisseurs usés</h3>
+<p>Un quart de voiture pèse 300 kg. Sa suspension a une raideur de \({3{,}0\times10^4\ \mathrm{N\cdot m^{-1}}}\).</p>
+<ol><li>Calcule la fréquence propre.</li><li>Quel frottement \(h\) donne le régime critique ?</li><li>Avec le temps, \(h\) tombe à \({1{,}5\times10^3\ \mathrm{kg\cdot s^{-1}}}\). Calcule \(Q\).</li><li>Que <span class="co-nowrap">ressent-on</span> après une bosse ?</li></ol></div>
+<div><details><summary>Indice</summary><p>\({Q=\sqrt{km}/h}\), et le régime critique correspond à \({Q=1/2}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({\omega_0=10\ \mathrm{rad\cdot s^{-1}}}\) et \({f_0=1{,}6\ \mathrm{Hz}}\).</li><li>\(h=2\sqrt{km}=6{,}0\times10^3\ \mathrm{kg\cdot s^{-1}}\).</li><li>\({Q=\dfrac{3000}{1500}=2{,}0}\).</li><li>La voiture rebondit deux ou trois fois au lieu de revenir d’un coup. Il faut changer les amortisseurs.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>4. À la résonance</h3>
+<p>Un oscillateur a \({k=100\ \mathrm{N\cdot m^{-1}}}\), \({f_0=2{,}0\ \mathrm{Hz}}\) et \({Q=20}\). On le pousse avec une force d’amplitude 0,50 N.</p>
+<ol><li>Quel serait l’écart avec une force constante de 0,50 N ?</li><li>Quelle est l’amplitude à la résonance ?</li><li>Quelle est la largeur de la bande passante, en hertz ?</li><li>On pousse à 2,5 Hz. L’effet <span class="co-nowrap">est-il</span> encore fort ?</li></ol></div>
+<div><details><summary>Indice</summary><p>\({X_0=F_0/k}\). Pour la dernière question, prends \({u=1{,}25}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({X_0=5{,}0\ \mathrm{mm}}\).</li><li>\({QX_0=10\ \mathrm{cm}}\).</li><li>\({\dfrac{f_0}{Q}=0{,}10\ \mathrm{Hz}}\).</li><li>Non : \(X_m=\dfrac{X_0}{\sqrt{0{,}316+0{,}004}}=8{,}8\ \mathrm{mm}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>5. Trois portraits</h3>
+<p>Voici trois portraits de phase.</p>
+<div class="co-fig is-plain"><svg class="is-wide" viewBox="0 0 620 230" role="img" aria-label="Trois portraits de phase A, B et C"><path class="ax" d="M20 104H188M104 188V20"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(190 104) rotate(90)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(104 18) rotate(0)"/><text class="it" x="180" y="128" font-size="20">x</text><text class="it" x="112" y="32" font-size="20">x</text><circle cx="117.5" cy="16" r="1.8" fill="#121E35"/><ellipse cx="104" cy="104" rx="33.0" ry="30" class="curve" style="stroke-width:2.6"/><ellipse cx="104" cy="104" rx="66.0" ry="60" class="curve" style="stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(108 44) rotate(90)"/><circle cx="104" cy="104" r="4.5" fill="#121E35"/><text class="sm" x="104" y="216" text-anchor="middle" font-weight="700">A</text><path class="ax" d="M226 104H394M310 188V20"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(396 104) rotate(90)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(310 18) rotate(0)"/><text class="it" x="386" y="128" font-size="20">x</text><text class="it" x="318" y="32" font-size="20">x</text><circle cx="323.5" cy="16" r="1.8" fill="#121E35"/><path class="curve" d="M380.0 104.0L379.2 109.2L377.9 114.3L376.2 119.3L374.1 124.0L371.7 128.6L368.9 132.9L365.7 136.9L362.3 140.7L358.6 144.2L354.6 147.3L350.4 150.1L346.1 152.6L341.6 154.7L336.9 156.5L332.2 157.8L327.4 158.8L322.6 159.5L317.8 159.8L313.0 159.7L308.3 159.2L303.7 158.4L299.2 157.3L294.8 155.9L290.7 154.1L286.7 152.1L282.9 149.7L279.4 147.2L276.1 144.4L273.2 141.3L270.5 138.1L268.1 134.8L266.0 131.3L264.2 127.7L262.8 124.0L261.7 120.2L260.9 116.4L260.4 112.6L260.3 108.8L260.5 105.0L261.0 101.3L261.8 97.7L263.0 94.2L264.3 90.8L266.0 87.5L267.9 84.4L270.1 81.5L272.4 78.8L275.0 76.3L277.8 74.0L280.7 72.0L283.7 70.2L286.9 68.6L290.1 67.3L293.4 66.3L296.8 65.5L300.2 65.0L303.6 64.7L307.0 64.7L310.3 64.9L313.6 65.4L316.8 66.2L319.9 67.1L322.9 68.3L325.7 69.7L328.4 71.3L330.9 73.0L333.3 75.0L335.4 77.1L337.4 79.3L339.1 81.6L340.7 84.1L342.0 86.6L343.0 89.2L343.9 91.9L344.5 94.5L344.9 97.2L345.0 99.9L345.0 102.6L344.7 105.2L344.1 107.8L343.4 110.3L342.5 112.7L341.4 115.0L340.1 117.2L338.6 119.3L337.0 121.3L335.2 123.1L333.3 124.7L331.3 126.2L329.1 127.5L326.9 128.7L324.7 129.7L322.3 130.4L320.0 131.0L317.6 131.5L315.2 131.7L312.8 131.7L310.4 131.6L308.1 131.3L305.8 130.8L303.6 130.2L301.5 129.4L299.5 128.5L297.5 127.4L295.7 126.2L294.0 124.8L292.5 123.4L291.0 121.9L289.8 120.2L288.6 118.5L287.7 116.8L286.9 114.9L286.2 113.1L285.8 111.2L285.4 109.3L285.3 107.4L285.3 105.5L285.5 103.6L285.8 101.8L286.3 100.0L286.9 98.3L287.7 96.7L288.5 95.1L289.5 93.6L290.7 92.2L291.9 90.9L293.2 89.7L294.6 88.6L296.1 87.6L297.6 86.8L299.2 86.1L300.9 85.5L302.5 85.0L304.2 84.7L305.9 84.5L307.6 84.4L309.3 84.5L310.9 84.7L312.5 85.0L314.1 85.4L315.6 85.9L317.1 86.5L318.4 87.3L319.7 88.1L321.0 89.0L322.1 90.0L323.1 91.1L324.0 92.2L324.9 93.4L325.6 94.7L326.2 95.9L326.7 97.2L327.0 98.6L327.3 99.9L327.4 101.2L327.4 102.6L327.3 103.9L327.1 105.2L326.8 106.5L326.4 107.7L325.9 108.9L325.3 110.0L324.6 111.1L323.9 112.1L323.0 113.0L322.1 113.9L321.1 114.7L320.1 115.4L319.0 116.0L317.9 116.5L316.8 117.0L315.6 117.3L314.4 117.6L313.2 117.7L312.0 117.8L310.8 117.8L309.7 117.7L308.5 117.5L307.4 117.2L306.3 116.9L305.3 116.4L304.3 115.9L303.4 115.4L302.5 114.7L301.7 114.0L300.9 113.3L300.3 112.5L299.7 111.7L299.1 110.8L298.7 109.9L298.3 109.0L298.1 108.1L297.9 107.1L297.7 106.2L297.7 105.3L297.7 104.3L297.9 103.4L298.1 102.5L298.3 101.6L298.7 100.8L299.1 100.0L299.5 99.2L300.1 98.5L300.7 97.8L301.3 97.2L302.0 96.6L302.7 96.1L303.4 95.7L304.2 95.3L305.0 94.9L305.8 94.7L306.7 94.5L307.5 94.3L308.3 94.3L309.2 94.3L310.0 94.3L310.8 94.4L311.6 94.6L312.4 94.9L313.1 95.1L313.8 95.5L314.5 95.9L315.1 96.3L315.7 96.8L316.3 97.3L316.7 97.8L317.2 98.4L317.6 99.0L317.9 99.6L318.2 100.3L318.4 100.9L318.5 101.6L318.6 102.3L318.7 102.9L318.7 103.6L318.6 104.2L318.5 104.9L318.3 105.5L318.1 106.1L317.8 106.7L317.5 107.2L317.1 107.8L316.7 108.2L316.3 108.7L315.8 109.1L315.3 109.5L314.8 109.8L314.2 110.1L313.7 110.3L313.1 110.5L312.5 110.7L311.9 110.8L311.3 110.9L310.7 110.9L310.1 110.8L309.6 110.8L309.0 110.7L308.5 110.5L307.9 110.3L307.4 110.1L306.9 109.8L306.5 109.5L306.1 109.2L305.7 108.8L305.3 108.5L305.0 108.0L304.7 107.6L304.5 107.2L304.3 106.7L304.1 106.3L304.0 105.8L303.9 105.3L303.9 104.9L303.9 104.4L303.9 103.9L304.0 103.5L304.1 103.1L304.3 102.6L304.5 102.2L304.7 101.8L304.9 101.5L305.2 101.1L305.5 100.8L305.8 100.5L306.2 100.2L306.5 100.0L306.9 99.8L307.3 99.6L307.7 99.4L308.1 99.3L308.5 99.2L309.0 99.2L309.4 99.2L309.8 99.2L310.2 99.2L310.6 99.3L311.0 99.4L311.4 99.5L311.7 99.7L312.1 99.8L312.4 100.1L312.7 100.3L313.0 100.5L313.2 100.8L313.5 101.1L313.7 101.4L313.8 101.7L314.0 102.0L314.1 102.3L314.2 102.6L314.3 103.0L314.3 103.3L314.3 103.6L314.3 103.9L314.2 104.3L314.2 104.6L314.1 104.9L314.0 105.2L313.8 105.5L313.6 105.7L313.4 106.0L313.2 106.2L313.0 106.4L312.8 106.6L312.5 106.8L312.3 107.0L312.0 107.1L311.7 107.2L311.4 107.3L311.1 107.4L310.8 107.4L310.5 107.4L310.2 107.4L309.9 107.4L309.7 107.3L309.4 107.3L309.1 107.2L308.9 107.1L308.6 107.0L308.4 106.8L308.2 106.7L308.0 106.5L307.8 106.3L307.6 106.1L307.5 105.9L307.3 105.7L307.2 105.5L307.1 105.3L307.0 105.0L307.0 104.8L307.0 104.6L307.0 104.3L307.0 104.1L307.0 103.9L307.0 103.6L307.1 103.4L307.2 103.2L307.3 103.0L307.4 102.8L307.5 102.7L307.7 102.5L307.8 102.3L308.0 102.2L308.2 102.1L308.4 101.9L308.6 101.8L308.7 101.8L309.0 101.7L309.2 101.6L309.4 101.6L309.6 101.6L309.8 101.6L310.0 101.6L310.2 101.6L310.4 101.7L310.6 101.7L310.8 101.8L310.9 101.9L311.1 102.0L311.3 102.1L311.4 102.2L311.5 102.3L311.7 102.5L311.8 102.6L311.9 102.8L311.9 102.9L312.0 103.1L312.1 103.2L312.1 103.4L312.1 103.6L312.1 103.7L312.1 103.9L312.1 104.0L312.1 104.2L312.1 104.4L312.0 104.5L311.9 104.7L311.9 104.8L311.8 104.9L311.7 105.0L311.6 105.2L311.4 105.3L311.3 105.3L311.2 105.4L311.1 105.5L310.9 105.6L310.8 105.6L310.6 105.7L310.5 105.7L310.3 105.7L310.2 105.7L310.0 105.7L309.9 105.7L309.8 105.6L309.6 105.6L309.5 105.6L309.4 105.5L309.3 105.4L309.1 105.4" style="stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(313 66) rotate(92)"/><circle cx="310" cy="104" r="4.5" fill="#121E35"/><text class="sm" x="310" y="216" text-anchor="middle" font-weight="700">B</text><path class="ax" d="M432 104H600M516 188V20"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(602 104) rotate(90)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(516 18) rotate(0)"/><text class="it" x="592" y="128" font-size="20">x</text><text class="it" x="524" y="32" font-size="20">x</text><circle cx="529.5" cy="16" r="1.8" fill="#121E35"/><path class="curve" d="M587.1 171.0L582.6 166.2L578.4 161.6L574.5 157.4L570.9 153.4L567.6 149.7L564.5 146.2L561.7 142.9L559.1 139.8L556.7 136.9L554.5 134.1L552.5 131.5L550.6 129.0L549.0 126.6L547.5 124.4L546.1 122.2L544.9 120.1L543.9 118.2L542.9 116.2L542.1 114.4L541.5 112.6L540.9 110.8L540.5 109.1L540.2 107.4L540.1 105.7L540.0 104.0L540.1 102.3L540.2 100.6L540.5 98.9L540.9 97.2L541.5 95.4L542.1 93.6L542.9 91.8L543.9 89.8L544.9 87.9L546.1 85.8L547.5 83.6L549.0 81.4L550.6 79.0L552.5 76.5L554.5 73.9L556.7 71.1L559.1 68.2L561.7 65.1L564.5 61.8L567.6 58.3L570.9 54.6L574.5 50.6L578.4 46.4L582.6 41.8L587.1 37.0" style="stroke-width:2.6"/><path class="curve" d="M449.0 32.9L453.8 37.4L458.4 41.6L462.6 45.5L466.6 49.1L470.3 52.4L473.8 55.5L477.1 58.3L480.2 60.9L483.1 63.3L485.9 65.5L488.5 67.5L491.0 69.4L493.4 71.0L495.6 72.5L497.8 73.9L499.9 75.1L501.8 76.1L503.8 77.1L505.6 77.9L507.4 78.5L509.2 79.1L510.9 79.5L512.6 79.8L514.3 79.9L516.0 80.0L517.7 79.9L519.4 79.8L521.1 79.5L522.8 79.1L524.6 78.5L526.4 77.9L528.2 77.1L530.2 76.1L532.1 75.1L534.2 73.9L536.4 72.5L538.6 71.0L541.0 69.4L543.5 67.5L546.1 65.5L548.9 63.3L551.8 60.9L554.9 58.3L558.2 55.5L561.7 52.4L565.4 49.1L569.4 45.5L573.6 41.6L578.2 37.4L583.0 32.9" style="stroke-width:2.6"/><path class="curve" d="M444.9 37.0L449.4 41.8L453.6 46.4L457.5 50.6L461.1 54.6L464.4 58.3L467.5 61.8L470.3 65.1L472.9 68.2L475.3 71.1L477.5 73.9L479.5 76.5L481.4 79.0L483.0 81.4L484.5 83.6L485.9 85.8L487.1 87.9L488.1 89.8L489.1 91.8L489.9 93.6L490.5 95.4L491.1 97.2L491.5 98.9L491.8 100.6L491.9 102.3L492.0 104.0L491.9 105.7L491.8 107.4L491.5 109.1L491.1 110.8L490.5 112.6L489.9 114.4L489.1 116.2L488.1 118.2L487.1 120.1L485.9 122.2L484.5 124.4L483.0 126.6L481.4 129.0L479.5 131.5L477.5 134.1L475.3 136.9L472.9 139.8L470.3 142.9L467.5 146.2L464.4 149.7L461.1 153.4L457.5 157.4L453.6 161.6L449.4 166.2L444.9 171.0" style="stroke-width:2.6"/><path class="curve" d="M583.0 175.1L578.2 170.6L573.6 166.4L569.4 162.5L565.4 158.9L561.7 155.6L558.2 152.5L554.9 149.7L551.8 147.1L548.9 144.7L546.1 142.5L543.5 140.5L541.0 138.6L538.6 137.0L536.4 135.5L534.2 134.1L532.1 132.9L530.2 131.9L528.2 130.9L526.4 130.1L524.6 129.5L522.8 128.9L521.1 128.5L519.4 128.2L517.7 128.1L516.0 128.0L514.3 128.1L512.6 128.2L510.9 128.5L509.2 128.9L507.4 129.5L505.6 130.1L503.8 130.9L501.8 131.9L499.9 132.9L497.8 134.1L495.6 135.5L493.4 137.0L491.0 138.6L488.5 140.5L485.9 142.5L483.1 144.7L480.2 147.1L477.1 149.7L473.8 152.5L470.3 155.6L466.6 158.9L462.6 162.5L458.4 166.4L453.8 170.6L449.0 175.1" style="stroke-width:2.6"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(519 80) rotate(90)"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(513 128) rotate(270)"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(540 101) rotate(0)"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(492 107) rotate(180)"/><circle cx="516" cy="104" r="4.5" fill="#121E35"/><text class="sm" x="516" y="216" text-anchor="middle" font-weight="700">C</text></svg></div>
+<ol><li>Lequel est périodique ?</li><li>Dans lequel y <span class="co-nowrap">a-t-il</span> des frottements ?</li><li>Lequel montre un équilibre instable ?</li><li>Dans quel sens <span class="co-nowrap">parcourt-on</span> la courbe A ? Pourquoi ?</li></ol></div>
+<div><details><summary>Indice</summary><p><span class="co-nowrap">Demande-toi</span> : la courbe se <span class="co-nowrap">ferme-t-elle</span> ? Se <span class="co-nowrap">rapproche-t-elle</span> du point ? S’en <span class="co-nowrap">éloigne-t-elle</span> ?</p></details>
+<details><summary>Correction</summary><ol><li>A : la courbe se ferme.</li><li>B : elle s’enroule vers l’équilibre.</li><li>C : les courbes s’éloignent du point.</li><li>Dans le sens des aiguilles d’une montre : en haut, \({\dot x>0}\), donc on va vers la droite.</li></ol></details></div></article>
+
+</div>
+
+<div data-course-panel="advanced">
+<h2>Exercices avancés</h2><p class="co-muted">Les mêmes idées, avec plus d’étapes. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>6. Sismomètre ou accéléromètre ?</h3>
+<p>Un boîtier est fixé au sol. À l’intérieur, une masse est tenue par un ressort et un amortisseur. Le sol bouge de \({y(t)=Y\cos\omega t}\). On mesure \(x\), le déplacement de la masse <b>par rapport au boîtier</b>. On admet que \({\ddot x+\dfrac{\omega_0}{Q}\dot x+\omega_0^2x=-\ddot y}\).</p>
+<ol><li>Exprime \(\underline X/\underline Y\).</li><li>Que vaut \(X_m\) si \({\omega\gg\omega_0}\) ? À quoi sert alors l’appareil ?</li><li>Que vaut \(x\) si \({\omega\ll\omega_0}\) ? À quoi <span class="co-nowrap">sert-il</span> alors ?</li><li>Un sismomètre a \({f_0=0{,}50\ \mathrm{Hz}}\) et \({Q=0{,}70}\). Le sol vibre à 5,0 Hz. Quelle est l’erreur sur l’amplitude ?</li><li>L’accéléromètre d’un téléphone a \({f_0=1{,}0\ \mathrm{kHz}}\). De combien bouge sa masse sous une accélération égale à \(g\) ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Dériver deux fois, c’est multiplier par \({-\omega^2}\).</p></details>
+<details><summary>Correction</summary><ol><li>\(\dfrac{\underline X}{\underline Y}=\dfrac{\omega^2}{\omega_0^2-\omega^2+j\omega\omega_0/Q}\).</li><li>\(X_m\to Y\) : la masse reste immobile pendant que le sol bouge. L’appareil mesure un <b>déplacement</b>.</li><li>\({x\approx-\dfrac{\ddot y}{\omega_0^2}}\) : il mesure une <b>accélération</b>.</li><li>\({u=10}\) : \(\dfrac{100}{\sqrt{99^2+\left(\frac{10}{0{,}70}\right)^2}}=1{,}00\). Moins de 0,1 % d’erreur.</li><li>\({\dfrac{g}{\omega_0^2}=0{,}25\ \mathrm{\mu m}}\). On la mesure avec un condensateur.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>7. La piste en tôle ondulée</h3>
+<p>Dans le Sud, certaines pistes ont des vagues régulières, tous les 80 cm. Une voiture a \({f_0=1{,}6\ \mathrm{Hz}}\) et \({Q=1{,}5}\).</p>
+<ol><li>Quelle est la fréquence des secousses à la vitesse \(v\) ?</li><li>À quelle vitesse la voiture <span class="co-nowrap">secoue-t-elle</span> le plus ?</li><li>À 60 km/h, calcule la fréquence des secousses.</li><li>Pourquoi les habitués <span class="co-nowrap">roulent-ils</span> vite sur ces pistes ?</li><li>Sur une route avec des ondulations tous les 10 m, quelle vitesse <span class="co-nowrap">faut-il</span> éviter ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Une secousse à chaque vague : \({f=v/\lambda}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({f=\dfrac v\lambda}\).</li><li>Près de \(f_0\) : \({v=\lambda f_0=1{,}3\ \mathrm{m\cdot s^{-1}}}\), environ 5 km/h.</li><li>\({\dfrac{16{,}7}{0{,}80}=21\ \mathrm{Hz}}\).</li><li>21 Hz est bien <span class="co-nowrap">au-dessus</span> de \(f_0\) : la suspension filtre. Mais les roues touchent moins le sol, et la voiture freine mal.</li><li>\(v=10\times1{,}6=16\ \mathrm{m\cdot s^{-1}}\), environ 57 km/h.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>8. La puissance à la résonance</h3>
+<p>Un oscillateur a \({m=0{,}10\ \mathrm{kg}}\), \({k=40\ \mathrm{N\cdot m^{-1}}}\) et \({h=0{,}20\ \mathrm{kg\cdot s^{-1}}}\). Une force \(F_0\cos\omega t\) agit, avec \({F_0=1{,}0\ \mathrm N}\).</p>
+<ol><li>Calcule \(\omega_0\) et \(Q\).</li><li>Montre que, en régime établi, la puissance moyenne donnée par la force est \({\langle\mathcal P\rangle=\tfrac12hV_m^2}\).</li><li>Pour quelle pulsation <span class="co-nowrap">est-elle</span> maximale ? <span class="co-nowrap">Calcule-la</span>.</li><li>Calcule l’énergie mécanique de l’oscillateur à la résonance, puis l’énergie dissipée en une période.</li><li>Vérifie que \(Q=2\pi\,\dfrac{\text{énergie stockée}}{\text{énergie perdue par période}}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>En régime établi, l’énergie mécanique moyenne ne change plus : la force donne ce que le frottement prend.</p></details>
+<details><summary>Correction</summary><ol><li>\({\omega_0=20\ \mathrm{rad\cdot s^{-1}}}\) et \(Q=\dfrac{0{,}10\times20}{0{,}20}=10\).</li><li>La puissance dissipée est \(h\dot x^2\), et la moyenne de \(\cos^2\) est \(\tfrac12\).</li><li>En \(\omega_0\), où \({V_m=\dfrac{F_0}{h}=5{,}0\ \mathrm{m\cdot s^{-1}}}\) : 2,5 W.</li><li>\({\tfrac12mV_m^2=1{,}25\ \mathrm J}\), et \({2{,}5\times\dfrac{2\pi}{20}=0{,}79\ \mathrm J}\) par période.</li><li>\(2\pi\times\dfrac{1{,}25}{0{,}785}=10\).</li></ol></details></div></article>
+
+</div>

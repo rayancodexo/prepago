@@ -1,0 +1,230 @@
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<!-- Étude des machines thermiques. PCSI, programme officiel de physique, partie 5.6.
+     Texte, formules en LaTeX entre \( \) ou \[ \], figures en SVG. Le reste est fait par /course.js. -->
+<div data-course-panel="course">
+<p data-course-lead>Le moteur d’un taxi, le frigo de la cuisine, la centrale de Jorf Lasfar : trois machines, et la même physique. Un fluide tourne en boucle entre du chaud et du froid. Ce chapitre donne leur limite, celle qu’aucun ingénieur ne pourra dépasser.</p>
+
+<section data-title="1. Une machine cyclique">
+<div>
+<h2>1. Un fluide qui fait des cycles</h2>
+<p>Une <b>machine thermique</b> est un fluide qui décrit des cycles. À chaque tour, il échange du travail \(W\) et des transferts thermiques avec des <b>sources</b> (des thermostats). À la fin d’un cycle, le fluide est revenu à son état de départ :</p>
+<div class="co-key">\[\Delta U_{\mathrm{cycle}}=0\]\[\Delta S_{\mathrm{cycle}}=0\]</div>
+<h3>Une seule source : pas de moteur</h3>
+<p>Avec une seule source à \(T_0\) : \({W+Q=0}\) et \({\dfrac{Q}{T_0}+S_c=0}\). Comme \({S_c\ge0}\), on a \({Q\le0}\), donc \({W\ge0}\).</p>
+<p>La machine <b>reçoit</b> du travail et le rend en chaleur : c’est un radiateur électrique. <b>Un moteur monotherme cyclique est impossible.</b> Un bateau ne peut pas avancer en refroidissant seulement la mer.</p>
+</div>
+<aside><div><b>Convention</b>\(W\), \(Q_C\) et \(Q_F\) sont toujours <b>reçus par le fluide</b>. Leur signe te dit dans quel sens va l’énergie.</div><div><b class="is-trap">Piège</b>Le système est le <b>fluide</b>. Ce n’est ni la pièce, ni l’air du frigo.</div></aside>
+</section>
+
+<section data-title="2. Deux sources">
+<div>
+<h2>2. Les machines dithermes</h2>
+<p>Une source chaude à \(T_C\), une source froide à \(T_F\). Les deux principes sur un cycle :</p>
+<div class="co-key">\[W+Q_C+Q_F=0\]\[\frac{Q_C}{T_C}+\frac{Q_F}{T_F}=-S_c\le0\]</div>
+<p>La deuxième relation est l’<b>inégalité de Clausius</b>. Elle devient une égalité si le cycle est réversible.</p>
+<div class="co-trio">
+<figure><svg viewBox="0 0 180 250" role="img" aria-label="Moteur : la chaleur descend du chaud vers le froid, le travail sort"><rect x="30" y="8" width="120" height="36" rx="8" fill="#F7DCC8"/><rect x="30" y="206" width="120" height="36" rx="8" fill="#DCE6FB"/><text class="it" x="90" y="34" font-size="22" text-anchor="middle">T<tspan font-size="70%" dy="5">C</tspan></text><text class="it" x="90" y="232" font-size="22" text-anchor="middle">T<tspan font-size="70%" dy="5">F</tspan></text><circle cx="90" cy="125" r="30" class="w" style="fill:var(--tone-bg);stroke:var(--tone)"/><path class="v" d="M90 48L90 91" style="stroke-width:3"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(90 91) rotate(180)" style="stroke-width:3"/><path class="v" d="M90 158L90 202" style="stroke-width:3"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(90 202) rotate(180)" style="stroke-width:3"/><path class="v" d="M122 125L168 125" style="stroke-width:3"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(168 125) rotate(90)" style="stroke-width:3"/><text class="it" x="50" y="78" font-size="22" text-anchor="middle">Q<tspan font-size="70%" dy="5">C</tspan></text><text class="it" x="50" y="188" font-size="22" text-anchor="middle">Q<tspan font-size="70%" dy="5">F</tspan></text><text class="it" x="150" y="110" font-size="22" text-anchor="middle">W</text></svg>Moteur</figure>
+<figure><svg viewBox="0 0 180 250" role="img" aria-label="Machine frigorifique : la chaleur monte du froid vers le chaud, le travail entre"><rect x="30" y="8" width="120" height="36" rx="8" fill="#F7DCC8"/><rect x="30" y="206" width="120" height="36" rx="8" fill="#DCE6FB"/><text class="it" x="90" y="34" font-size="22" text-anchor="middle">T<tspan font-size="70%" dy="5">C</tspan></text><text class="it" x="90" y="232" font-size="22" text-anchor="middle">T<tspan font-size="70%" dy="5">F</tspan></text><circle cx="90" cy="125" r="30" class="w" style="fill:var(--tone-bg);stroke:var(--tone)"/><path class="v" d="M90 91L90 48" style="stroke-width:3"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(90 48) rotate(0)" style="stroke-width:3"/><path class="v" d="M90 202L90 158" style="stroke-width:3"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(90 158) rotate(0)" style="stroke-width:3"/><path class="v" d="M170 125L124 125" style="stroke-width:3"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(124 125) rotate(-90)" style="stroke-width:3"/><text class="it" x="50" y="78" font-size="22" text-anchor="middle">Q<tspan font-size="70%" dy="5">C</tspan></text><text class="it" x="50" y="188" font-size="22" text-anchor="middle">Q<tspan font-size="70%" dy="5">F</tspan></text><text class="it" x="150" y="110" font-size="22" text-anchor="middle">W</text></svg>Frigo</figure>
+<figure><svg viewBox="0 0 180 250" role="img" aria-label="Pompe à chaleur : la chaleur monte du froid vers le chaud, le travail entre"><rect x="30" y="8" width="120" height="36" rx="8" fill="#F7DCC8"/><rect x="30" y="206" width="120" height="36" rx="8" fill="#DCE6FB"/><text class="it" x="90" y="34" font-size="22" text-anchor="middle">T<tspan font-size="70%" dy="5">C</tspan></text><text class="it" x="90" y="232" font-size="22" text-anchor="middle">T<tspan font-size="70%" dy="5">F</tspan></text><circle cx="90" cy="125" r="30" class="w" style="fill:var(--tone-bg);stroke:var(--tone)"/><path class="v" d="M90 91L90 48" style="stroke-width:3"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(90 48) rotate(0)" style="stroke-width:3"/><path class="v" d="M90 202L90 158" style="stroke-width:3"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(90 158) rotate(0)" style="stroke-width:3"/><path class="v" d="M170 125L124 125" style="stroke-width:3"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(124 125) rotate(-90)" style="stroke-width:3"/><text class="it" x="50" y="78" font-size="22" text-anchor="middle">Q<tspan font-size="70%" dy="5">C</tspan></text><text class="it" x="50" y="188" font-size="22" text-anchor="middle">Q<tspan font-size="70%" dy="5">F</tspan></text><text class="it" x="150" y="110" font-size="22" text-anchor="middle">W</text></svg>Pompe à chaleur</figure>
+</div>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Machine</th><th>Signes</th><th>Ce qui se passe</th></tr></thead><tbody>
+<tr><td><b>Moteur</b></td><td>\({Q_C>0}\), \(Q_F&lt;0\), \(W&lt;0\)</td><td>Il prend au chaud, rejette au froid, et fournit du travail</td></tr>
+<tr><td><b>Machine frigorifique</b></td><td>\(Q_C&lt;0\), \({Q_F>0}\), \({W>0}\)</td><td>Elle prend au froid et rejette au chaud, grâce à un travail</td></tr>
+<tr><td><b>Pompe à chaleur</b></td><td>\(Q_C&lt;0\), \({Q_F>0}\), \({W>0}\)</td><td>Le même cycle, mais c’est le chaud qui nous intéresse</td></tr>
+</tbody></table></div>
+</div>
+<aside><div><b>À retenir</b>Le frigo et la pompe à chaleur sont la <b>même machine</b>. Seul le but change.</div><div><b>À vérifier</b>Derrière ton frigo, la grille est chaude : c’est \(Q_C\).</div></aside>
+</section>
+
+<section data-title="3. Le moteur">
+<div>
+<h2>3. Le rendement d’un moteur</h2>
+<p>Un rendement compare toujours ce qu’on <b>gagne</b> à ce qu’on <b>paie</b>. Pour un moteur, on gagne \({-W}\) et on paie \(Q_C\) :</p>
+<div class="co-key">\[r=\frac{-W}{Q_C}=1+\frac{Q_F}{Q_C}\]</div>
+<h3>Le théorème de Carnot</h3>
+<div class="co-key">\[r\le r_{\mathrm{Carnot}}=1-\frac{T_F}{T_C}\]</div>
+<p>L’égalité a lieu pour un cycle <b>réversible</b>. La limite ne dépend ni du fluide ni de la machine, seulement des deux températures.</p>
+<details><summary>Voir la démonstration</summary><p>Clausius : \({\dfrac{Q_F}{T_F}\le-\dfrac{Q_C}{T_C}}\).</p><p>On multiplie par \(\dfrac{T_F}{Q_C}\), qui est positif pour un moteur : \({\dfrac{Q_F}{Q_C}\le-\dfrac{T_F}{T_C}}\).</p><p>Donc \(r=1+\dfrac{Q_F}{Q_C}\le1-\dfrac{T_F}{T_C}\).</p></details>
+<h3>Le cycle de Carnot</h3>
+<p>C’est le seul cycle ditherme réversible : deux <b>isothermes</b> aux températures des sources, et deux <b>adiabatiques réversibles</b>.</p>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th>Machine réelle</th><th>Rendement</th></tr></thead><tbody>
+<tr><td>Moteur à essence</td><td>35 %</td></tr>
+<tr><td>Moteur diesel</td><td>40 à 45 %</td></tr>
+<tr><td>Centrale nucléaire</td><td>33 %</td></tr>
+<tr><td>Centrale à gaz à cycle combiné</td><td>60 %</td></tr>
+</tbody></table></div>
+</div>
+<aside><div><b class="is-trap">Piège</b>\(T\) en kelvins. Avec 300 °C et 20 °C, le rendement de Carnot est 49 %, pas 93 %.</div><div><b>Notation</b>On écrit aussi \(\eta\) pour le rendement.</div></aside>
+</section>
+
+<section data-title="4. Frigo et PAC">
+<div>
+<h2>4. L’efficacité d’un récepteur</h2>
+<p>On paie \(W\). Ce qu’on gagne dépend du but :</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Machine</th><th>Efficacité</th><th>Limite (cycle réversible)</th></tr></thead><tbody>
+<tr><td><b>Frigo</b> : on veut \(Q_F\)</td><td>\({e_F=\dfrac{Q_F}{W}}\)</td><td>Limite : \({\dfrac{T_F}{T_C-T_F}}\)</td></tr>
+<tr><td><b>Pompe à chaleur</b> : on veut \({-Q_C}\)</td><td>\({e_P=\dfrac{-Q_C}{W}}\)</td><td>Limite : \({\dfrac{T_C}{T_C-T_F}}\)</td></tr>
+</tbody></table></div>
+<p>Avec le premier principe, on trouve toujours \({e_P=e_F+1}\).</p>
+<p>Une efficacité peut dépasser 1, et ce n’est pas magique : l’énergie n’est pas créée, elle est <b>déplacée</b>. Une pompe à chaleur réelle a une efficacité de 3 à 5, un frigo de 2 à 4.</p>
+</div>
+<aside><div><b>Le bon plan</b>Avec 1 kWh d’électricité, un radiateur donne 1 kWh de chaleur. Une pompe à chaleur en donne 3 ou 4.</div><div><b>Réglage</b>Plus \({T_C-T_F}\) est petit, plus c’est efficace. Une clim réglée à 26 °C consomme moins qu’à 20 °C.</div><div><b class="is-trap">Piège</b>On dit <b>efficacité</b> (ou COP), pas rendement, pour un récepteur.</div></aside>
+</section>
+
+<section data-title="5. Un moteur réel">
+<div>
+<h2>5. Un exemple : le moteur à essence</h2>
+<p>On le modélise par le cycle <b>Beau de Rochas</b> (ou Otto), décrit par de l’air :</p>
+<ol><li>1→2 : compression adiabatique réversible.</li><li>2→3 : la combustion. Très rapide, donc isochore : le gaz reçoit \(Q_C\).</li><li>3→4 : détente adiabatique réversible. C’est elle qui pousse la voiture.</li><li>4→1 : échappement, remplacé par un refroidissement isochore : \(Q_F\).</li></ol>
+<p>On note \({a=\dfrac{V_{\mathrm{max}}}{V_{\mathrm{min}}}}\) le <b>taux de compression</b>.</p>
+<div class="co-fig co-lab" data-lab="otto">
+<div class="co-row"><label for="coOtto"><b>Bouge \(a\) :</b></label><output for="coOtto"></output></div>
+<div class="co-row"><input id="coOtto" type="range" min="2" max="20" step="1" value="8"></div>
+<div><svg data-plot="cycle" viewBox="0 0 420 300" role="img" aria-label="Cycle de Beau de Rochas dans le diagramme de Clapeyron pour le taux de compression choisi"></svg><p>Le cycle, avec la même chaleur reçue \(Q_C\)</p></div>
+<div><svg data-plot="yield" viewBox="0 0 300 300" role="img" aria-label="Rendement théorique en fonction du taux de compression"></svg><p>Le rendement théorique</p></div>
+<div class="co-row is-picks"><button type="button" data-q="4">a = 4</button><button type="button" data-q="10">a = 10</button><button type="button" data-q="18">a = 18</button></div>
+</div>
+<div class="co-key">\[r=1-a^{1-\gamma}\]</div>
+<details><summary>Voir la démonstration</summary><p>Isochores : \({Q_C=C_V(T_3-T_2)}\) et \({Q_F=C_V(T_1-T_4)}\). Donc \({r=1-\dfrac{T_4-T_1}{T_3-T_2}}\).</p><p>Laplace : \({T_2=T_1\,a^{\gamma-1}}\) et \({T_3=T_4\,a^{\gamma-1}}\).</p><p>Donc \(T_3-T_2=(T_4-T_1)\,a^{\gamma-1}\), et \({r=1-a^{1-\gamma}}\).</p></details>
+</div>
+<aside><div><b>Au programme</b>On étudie une machine réelle au choix. Tu n’as pas à connaître ce cycle par cœur : on te le décrit. Tu dois savoir <b>faire le calcul</b>.</div><div><b>La limite</b>On ne peut pas prendre \({a=20}\) avec de l’essence : elle s’enflammerait trop tôt. C’est le cliquetis.</div></aside>
+</section>
+
+<section data-title="6. Système ouvert">
+<div>
+<h2>6. Un fluide qui traverse la machine</h2>
+<p>Dans un frigo ou une centrale, le fluide <b>circule</b>. Chaque élément est traversé par un débit de masse \(D_m\), en régime permanent. On raisonne pour 1 kg de fluide, entre l’entrée (1) et la sortie (2) :</p>
+<div class="co-key">\[\Delta h+\Delta e_c+\Delta(gz)=w_u+q\]\[\Delta s=s_e+s_c\]</div>
+<ul><li>\(w_u\) est le <b>travail utile</b> massique : celui des pièces mobiles (compresseur, turbine), sans les forces de pression qui font avancer le fluide.</li><li>\(q\) est le transfert thermique massique.</li><li>\({\Delta e_c=\dfrac{c_2^2-c_1^2}{2}}\) et \({\Delta(gz)=g(z_2-z_1)}\) sont souvent négligeables.</li></ul>
+<details><summary>Voir la démonstration</summary><p>On suit un système <b>fermé</b> : le fluide de la machine, plus la masse \(\delta m\) qui va entrer. Pendant \(dt\), la masse \(\delta m\) entre et la même masse sort.</p><p>En régime permanent, ce qui est dans la machine ne change pas. La variation d’énergie du système est donc \({\delta m\left[\Delta u+\Delta e_c+\Delta(gz)\right]}\).</p><p>Travail reçu : le travail utile \(\delta m\,w_u\), plus celui de la pression. En amont, on pousse : \({+P_1v_1\,\delta m}\). En aval : \({-P_2v_2\,\delta m}\).</p><p>On passe \(\Delta(Pv)\) à gauche, et \({\Delta u+\Delta(Pv)=\Delta h}\).</p></details>
+<p>Pour des puissances, on multiplie par le débit : \({\mathcal P_u=D_m\,w_u}\) et \({\mathcal P_{\mathrm{th}}=D_m\,q}\).</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Élément</th><th>Ce qui est nul</th><th>Bilan</th></tr></thead><tbody>
+<tr><td><b>Compresseur</b>, <b>turbine</b> calorifugés</td><td>\({q=0}\)</td><td>\({\Delta h=w_u}\)</td></tr>
+<tr><td><b>Échangeur</b> (évaporateur, condenseur)</td><td>\({w_u=0}\)</td><td>\({\Delta h=q}\), à pression constante</td></tr>
+<tr><td><b>Détendeur</b></td><td>\({q=0}\) et \({w_u=0}\)</td><td>\({\Delta h=0}\)</td></tr>
+<tr><td><b>Tuyère</b></td><td>\({q=0}\) et \({w_u=0}\)</td><td>\({\Delta h+\Delta e_c=0}\)</td></tr>
+</tbody></table></div>
+</div>
+<aside><div><b class="is-trap">Piège</b>C’est \(h\), pas \(u\). Le travail des forces de pression est déjà compté dedans.</div><div><b class="is-trap">Piège</b>Les correcteurs de concours le répètent : <b>définis le système fermé</b> avant d’écrire ce bilan, et dis « régime permanent ».</div></aside>
+</section>
+
+<section data-title="7. Diagramme (P, h)">
+<div>
+<h2>7. Le diagramme des frigoristes</h2>
+<p>On trace \(\ln P\) en fonction de \(h\). Son avantage : les énergies massiques se lisent directement sur l’axe horizontal.</p>
+<div class="co-fig"><svg class="is-wide" viewBox="0 0 600 330" role="img" aria-label="Cycle frigorifique dans le diagramme enthalpique : 1 vers 2 compresseur, 2 vers 3 condenseur, 3 vers 4 détendeur, 4 vers 1 évaporateur"><path class="ax" d="M60 22V276H586"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(60 20) rotate(0)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(588 276) rotate(90)"/><text class="it" x="70" y="34" font-size="20"><tspan font-style="normal" font-family="KaTeX_Main">ln</tspan><tspan font-style="normal" font-family="KaTeX_Main"> </tspan>P</text><text class="it" x="566" y="310" font-size="20">h</text><path class="dash" d="M90 276C130 170 200 40 300 40C390 40 430 140 440 276"/><path class="curve" d="M432 210L500 100H187V210H432Z"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(468 152) rotate(32)"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(330 100) rotate(270)"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(187 160) rotate(180)"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(300 210) rotate(90)"/><circle cx="432" cy="210" r="6" fill="#121E35"/><text class="it" x="442" y="234" font-size="20"><tspan font-style="normal" font-family="KaTeX_Main">1</tspan></text><circle cx="500" cy="100" r="6" fill="#121E35"/><text class="it" x="510" y="94" font-size="20"><tspan font-style="normal" font-family="KaTeX_Main">2</tspan></text><circle cx="187" cy="100" r="6" fill="#121E35"/><text class="it" x="165" y="94" font-size="20"><tspan font-style="normal" font-family="KaTeX_Main">3</tspan></text><circle cx="187" cy="210" r="6" fill="#121E35"/><text class="it" x="165" y="234" font-size="20"><tspan font-style="normal" font-family="KaTeX_Main">4</tspan></text><text class="sm" x="340" y="88" text-anchor="middle" font-weight="700">condenseur</text><text class="sm" x="300" y="240" text-anchor="middle" font-weight="700">évaporateur</text><text class="sm" x="596" y="200" text-anchor="end" font-weight="700">compresseur</text><text class="sm" x="200" y="162" font-weight="700">détendeur</text></svg></div>
+<p>Le cycle d’un frigo :</p>
+<ol><li>1→2 : <b>compresseur</b>. \({w_u=h_2-h_1}\).</li><li>2→3 : <b>condenseur</b>, isobare. Le fluide se liquéfie et donne \({q_C=h_3-h_2&lt;0}\).</li><li>3→4 : <b>détendeur</b>, à \(h\) constante : une verticale.</li><li>4→1 : <b>évaporateur</b>, isobare. Le fluide s’évapore et prend \({q_F=h_1-h_4>0}\).</li></ol>
+<div class="co-key">\[e_F=\frac{h_1-h_4}{h_2-h_1}\]</div>
+</div>
+<aside><div><b>À retenir</b>Isobare : horizontale. Détendeur : verticale. Sous la cloche : mélange liquide-vapeur, et \(T\) est constante sur une horizontale.</div><div><b>Pourquoi changer de phase ?</b>Vaporiser 1 kg prend beaucoup d’énergie, à température constante. Il faut donc peu de fluide.</div></aside>
+</section>
+
+<section data-title="8. Cogénération">
+<div>
+<h2>8. La cogénération</h2>
+<p>Une centrale rejette la majeure partie de l’énergie du combustible dans une rivière ou dans l’air. La <b>cogénération</b> utilise cette chaleur : on produit de l’électricité <b>et</b> on chauffe des bâtiments ou une usine.</p>
+<p>Le rendement électrique baisse un peu, car il faut une source froide assez chaude, vers 80 °C. Mais on utilise au total 80 à 90 % de l’énergie du combustible.</p>
+</div>
+<aside><div><b>Au Maroc</b>Des sucreries et des usines de phosphate font de la cogénération : elles ont besoin de vapeur et d’électricité en même temps.</div></aside>
+</section>
+
+<section data-title="La méthode">
+<div>
+<h2>La méthode pour une machine</h2>
+<ol><li><b>Le sens.</b> Moteur ou récepteur ? Mets les signes de \(W\), \(Q_C\), \(Q_F\).</li><li><b>Machine fermée ou écoulement ?</b> Fermée : \(U\) et \({W+Q}\). Écoulement : \(h\) et \({w_u+q}\).</li><li><b>Chaque étape</b>, une par une, dans un tableau : ce qui est constant, le travail, la chaleur.</li><li><b>Le rendement ou l’efficacité</b> : ce qu’on gagne divisé par ce qu’on paie.</li><li><b>Compare à Carnot.</b> Tu dois être en dessous.</li></ol>
+</div>
+<aside><div><b>Le contrôle</b>La somme de tous les échanges sur un cycle est nulle : \({W+Q_C+Q_F=0}\).</div></aside>
+</section>
+
+</div>
+
+<div data-course-panel="summary">
+<div class="co-bar"><div><h2>La fiche</h2><p>Cache les formules, <span class="co-nowrap">dis-les</span> de tête, puis vérifie.</p></div><button type="button" class="in-button" data-course-hide>Tout cacher</button></div>
+<div class="co-rows">
+<div><div><b>Sur un cycle</b><small>Pour le fluide</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\Delta U=0\qquad\Delta S=0}\)</span></button></div>
+<div><div><b>Machine ditherme</b><small>Premier principe</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({W+Q_C+Q_F=0}\)</span></button></div>
+<div><div><b>Inégalité de Clausius</b><small>Égalité si réversible</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\dfrac{Q_C}{T_C}+\dfrac{Q_F}{T_F}\le0}\)</span></button></div>
+<div><div><b>Moteur : les signes</b><small>Reçus par le fluide</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(W&lt;0\qquad Q_C>0\qquad Q_F&lt;0\)</span></button></div>
+<div><div><b>Récepteur : les signes</b><small>Reçus par le fluide</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({W>0\qquad Q_C&lt;0\qquad Q_F>0}\)</span></button></div>
+<div><div><b>Rendement d’un moteur</b><small>Gagné sur payé</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({r=\dfrac{-W}{Q_C}}\)</span></button></div>
+<div><div><b>Rendement de Carnot</b><small>La limite</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({r=1-\dfrac{T_F}{T_C}}\)</span></button></div>
+<div><div><b>Efficacité d’un frigo</b><small>Puis sa limite</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({e_F=\dfrac{Q_F}{W}\le\dfrac{T_F}{T_C-T_F}}\)</span></button></div>
+<div><div><b>Efficacité d’une pompe à chaleur</b><small>Puis sa limite</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({e_P=\dfrac{-Q_C}{W}\le\dfrac{T_C}{T_C-T_F}}\)</span></button></div>
+<div><div><b>Cycle de Carnot</b><small>Quatre étapes</small></div><button type="button" class="co-formula" aria-pressed="false"><span>Deux isothermes, deux adiabatiques réversibles</span></button></div>
+<div><div><b>Système ouvert</b><small>Premier principe, pour 1 kg</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\Delta h+\Delta e_c+\Delta(gz)=w_u+q}\)</span></button></div>
+<div><div><b>Système ouvert</b><small>Deuxième principe, pour 1 kg</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\Delta s=s_e+s_c}\)</span></button></div>
+<div><div><b>Détendeur</b><small>Ni travail, ni chaleur</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\Delta h=0}\)</span></button></div>
+<div><div><b>Frigo dans \((P,h)\)</b><small>1 : entrée du compresseur</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({e_F=\dfrac{h_1-h_4}{h_2-h_1}}\)</span></button></div>
+</div>
+<p class="co-traps"><b>Les 3 pièges.</b> Des kelvins dans Carnot. Le système est le fluide, pas la source. En écoulement, on utilise \(h\) et le travail utile, pas \(U\).</p>
+</div>
+
+<div data-course-panel="easy">
+<h2>Exercices faciles</h2><p class="co-muted">Cherche d’abord seul. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>1. Le moteur d’une voiture</h3>
+<p>Un moteur ditherme reçoit \(100\ \mathrm{kJ}\) de la source chaude (1100 K) et fournit \(35\ \mathrm{kJ}\) de travail par seconde. La source froide est l’air, à 300 K.</p>
+<ol><li>Donne \(Q_C\), \(W\) et \(Q_F\), avec leurs signes, pour une seconde.</li><li>Calcule le rendement réel et le rendement de Carnot.</li><li>Calcule l’entropie créée par seconde.</li><li>Quelle est la puissance du moteur en chevaux ? (\({1\ \mathrm{ch}=736\ \mathrm W}\))</li></ol></div>
+<div><details><summary>Indice</summary><p>\({S_c=-\dfrac{Q_C}{T_C}-\dfrac{Q_F}{T_F}}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({Q_C=+100\ \mathrm{kJ}}\), \({W=-35\ \mathrm{kJ}}\), donc \({Q_F=-65\ \mathrm{kJ}}\).</li><li>\({r=0{,}35}\) et \(r_{\mathrm{Carnot}}=1-\dfrac{300}{1100}=0{,}73\).</li><li>\(S_c=-\dfrac{100}{1100}+\dfrac{65}{300}=0{,}126\ \mathrm{kJ\cdot K^{-1}}\), soit \({126\ \mathrm{J\cdot K^{-1}}}\) par seconde.</li><li>\(35\ \mathrm{kW}\), soit 48 ch.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>2. Le congélateur</h3>
+<p>Un congélateur est à −18 °C dans une cuisine à 22 °C. Son moteur consomme 80 W en moyenne. Son efficacité réelle est 2,0.</p>
+<ol><li>Calcule son efficacité maximale théorique.</li><li>Quelle puissance thermique <span class="co-nowrap">prend-il</span> à l’intérieur ?</li><li>Quelle puissance <span class="co-nowrap">donne-t-il</span> à la cuisine ?</li><li>On laisse la porte ouverte pour rafraîchir la cuisine. Bonne idée ?</li></ol></div>
+<div><details><summary>Indice</summary><p>\({e_F=Q_F/W}\). Pour la dernière question, prends toute la cuisine comme système.</p></details>
+<details><summary>Correction</summary><ol><li>\(\dfrac{T_F}{T_C-T_F}=\dfrac{255}{40}=6{,}4\).</li><li>\({2{,}0\times80=160\ \mathrm W}\).</li><li>\({80+160=240\ \mathrm W}\).</li><li>Non. Il prend 160 W à la cuisine et lui en rend 240 : elle se réchauffe de 80 W, la puissance électrique consommée.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>3. Chauffer une maison</h3>
+<p>Une maison a besoin de 8,0 kW pour rester à 20 °C quand il fait 5 °C dehors. Une pompe à chaleur prend la chaleur dehors, à 5 °C, et chauffe l’eau des radiateurs à 35 °C.</p>
+<ol><li>Calcule l’efficacité maximale.</li><li>L’efficacité réelle est 3,5. Quelle puissance électrique <span class="co-nowrap">faut-il</span> ?</li><li>Compare avec des radiateurs électriques.</li><li>Quelle puissance vient de l’air extérieur ?</li><li>Pourquoi l’efficacité <span class="co-nowrap">baisse-t-elle</span> quand il gèle ?</li></ol></div>
+<div><details><summary>Indice</summary><p>La source chaude est l’eau des radiateurs, à 308 K.</p></details>
+<details><summary>Correction</summary><ol><li>\(\dfrac{T_C}{T_C-T_F}=\dfrac{308}{30}=10{,}3\).</li><li>\({\dfrac{8{,}0}{3{,}5}=2{,}3\ \mathrm{kW}}\).</li><li>Des radiateurs électriques consommeraient 8,0 kW : 3,5 fois plus.</li><li>\({8{,}0-2{,}3=5{,}7\ \mathrm{kW}}\).</li><li>\({T_C-T_F}\) augmente, donc la limite \({\dfrac{T_C}{T_C-T_F}}\) diminue.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>4. Le cycle à essence</h3>
+<p>Un moteur à quatre cylindres suit le cycle Beau de Rochas, avec \({a=10}\) et \({\gamma=1{,}4}\). Chaque cylindre reçoit \({Q_C=800\ \mathrm J}\) par cycle. Le moteur tourne à 3000 tours par minute, et un cycle dure 2 tours.</p>
+<ol><li>Calcule le rendement théorique.</li><li>Quel travail fournit un cylindre par cycle ?</li><li>Combien de cycles par seconde fait un cylindre ?</li><li>Calcule la puissance théorique du moteur.</li><li>En vrai, il fournit 28 kW. Cite deux raisons.</li></ol></div>
+<div><details><summary>Indice</summary><p>\({r=1-a^{1-\gamma}}\). 3000 tours par minute, c’est 50 tours par seconde.</p></details>
+<details><summary>Correction</summary><ol><li>\(r=1-10^{-0{,}4}=0{,}60\).</li><li>\({0{,}60\times800=0{,}48\ \mathrm{kJ}}\).</li><li>\({\dfrac{50}{2}=25}\) cycles par seconde.</li><li>\({4\times25\times482=48\ \mathrm{kW}}\).</li><li>Les parois ne sont pas calorifugées, il y a des frottements, et la combustion n’est pas instantanée.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>5. Un compresseur, puis une tuyère</h3>
+<p>De l’air (\({c_P=1{,}0\ \mathrm{kJ\cdot K^{-1}\cdot kg^{-1}}}\)) traverse un compresseur calorifugé, avec un débit de \({0{,}10\ \mathrm{kg\cdot s^{-1}}}\). Il entre à 300 K et sort à 450 K.</p>
+<ol><li>Écris le bilan pour 1 kg, en négligeant \(\Delta e_c\) et \(\Delta(gz)\). Calcule \(w_u\).</li><li>Calcule la puissance du compresseur.</li><li>L’air passe ensuite dans une tuyère calorifugée. Il y entre très lentement à 450 K et en sort à 400 K. Quelle est sa vitesse de sortie ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Gaz parfait : \({\Delta h=c_P\,\Delta T}\). Dans une tuyère, aucune pièce ne bouge.</p></details>
+<details><summary>Correction</summary><ol><li>\({\Delta h=w_u}\), donc \(w_u=1{,}0\times150=150\ \mathrm{kJ\cdot kg^{-1}}\).</li><li>\(\mathcal P=0{,}10\times150=15\ \mathrm{kW}\).</li><li>\({\Delta h+\dfrac{c_2^2}{2}=0}\), donc \(c_2=\sqrt{2c_P(T_1-T_2)}=\sqrt{2\times10^3\times50}=3{,}2\times10^2\ \mathrm{m\cdot s^{-1}}\).</li></ol></details></div></article>
+
+</div>
+
+<div data-course-panel="advanced">
+<h2>Exercices avancés</h2><p class="co-muted">Les mêmes idées, avec plus d’étapes. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>6. Un frigo dans le diagramme (P, h)</h3>
+<p>Un fluide frigorigène décrit le cycle de la partie 7. L’évaporateur est à −10 °C, le condenseur à 40 °C. Au point 1, c’est de la vapeur saturante à −10 °C. Au point 3, du liquide saturant à 40 °C. La compression est adiabatique et réversible.</p>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th>Point</th><th>\(h\) (\({\mathrm{kJ\cdot kg^{-1}}}\))</th><th>\(s\) (\({\mathrm{kJ\cdot K^{-1}\cdot kg^{-1}}}\))</th></tr></thead><tbody>
+<tr><td>1</td><td>393</td><td>1,733</td></tr>
+<tr><td>2</td><td>426</td><td>1,733</td></tr>
+<tr><td>3</td><td>256</td><td>1,190</td></tr>
+</tbody></table></div>
+<p>À −10 °C, le liquide saturant a \({h_l=187\ \mathrm{kJ\cdot kg^{-1}}}\).</p>
+<ol><li>Calcule \(w_u\), \(q_F\), \(q_C\). Vérifie le premier principe.</li><li>Calcule l’efficacité et <span class="co-nowrap">compare-la</span> à celle de Carnot entre −10 °C et 40 °C.</li><li>Calcule le titre en vapeur à la sortie du détendeur.</li><li>Calcule l’entropie massique au point 4, puis l’entropie créée dans le détendeur.</li><li>L’intérieur du frigo doit perdre 150 W. Quel débit de fluide <span class="co-nowrap">faut-il</span> ?</li></ol></div>
+<div><details><summary>Indice</summary><p>\({h_4=h_3}\). Entre 4 et 1, le fluide s’évapore à \(T\) constante : \({s_1-s_4=\dfrac{h_1-h_4}{T}}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({w_u=h_2-h_1=33}\), \({q_F=h_1-h_4=137}\), \({q_C=h_3-h_2=-170}\), en \({\mathrm{kJ\cdot kg^{-1}}}\). La somme est nulle.</li><li>\({e_F=\dfrac{137}{33}=4{,}2}\). Carnot : \({\dfrac{263}{50}=5{,}3}\).</li><li>\(x_4=\dfrac{h_4-h_l}{h_1-h_l}=\dfrac{69}{206}=0{,}33\).</li><li>\(s_4=1{,}733-\dfrac{137}{263}=1{,}212\). Le détendeur est adiabatique : \(s_c=s_4-s_3=0{,}022\ \mathrm{kJ\cdot K^{-1}\cdot kg^{-1}}\).</li><li>\(D_m=\dfrac{0{,}150}{137}=1{,}1\times10^{-3}\ \mathrm{kg\cdot s^{-1}}\) : à peine 1 gramme par seconde.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>7. Une centrale à vapeur</h3>
+<p>De l’eau décrit un cycle : une pompe, une chaudière (60 bar), une turbine calorifugée et réversible, un condenseur (0,05 bar, 33 °C). On néglige le travail de la pompe : \({h_2\approx h_1}\).</p>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th>État</th><th>\(h\) (\({\mathrm{kJ\cdot kg^{-1}}}\))</th><th>\(s\) (\({\mathrm{kJ\cdot K^{-1}\cdot kg^{-1}}}\))</th></tr></thead><tbody>
+<tr><td>1 : liquide saturant, 33 °C</td><td>138</td><td>0,476</td></tr>
+<tr><td>Vapeur saturante, 33 °C</td><td>2561</td><td>8,394</td></tr>
+<tr><td>3 : vapeur saturante, 276 °C</td><td>2785</td><td>5,890</td></tr>
+</tbody></table></div>
+<ol><li>La vapeur sort de la turbine à 0,05 bar (état 4). Calcule son titre \(x_4\), puis \(h_4\).</li><li>Calcule le travail fourni par la turbine pour 1 kg de vapeur.</li><li>Calcule la chaleur reçue dans la chaudière, puis le rendement.</li><li>Compare avec le rendement de Carnot entre 276 °C et 33 °C. Pourquoi <span class="co-nowrap">est-on</span> en dessous, alors que la turbine est réversible ?</li><li>La centrale fournit 300 MW. Quelle puissance rejette le condenseur ? Que <span class="co-nowrap">ferait-on</span> en cogénération ?</li></ol></div>
+<div><details><summary>Indice</summary><p>La turbine est isentropique : \({s_4=s_3}\). Utilise le théorème des moments avec \(s\).</p></details>
+<details><summary>Correction</summary><ol><li>\(x_4=\dfrac{5{,}890-0{,}476}{8{,}394-0{,}476}=0{,}684\). Donc \(h_4=138+0{,}684\times2423=1795\ \mathrm{kJ\cdot kg^{-1}}\).</li><li>\({h_3-h_4=990\ \mathrm{kJ\cdot kg^{-1}}}\).</li><li>\(q_C=h_3-h_2=2647\ \mathrm{kJ\cdot kg^{-1}}\), et \({r=\dfrac{990}{2647}=0{,}37}\).</li><li>\({1-\dfrac{306}{549}=0{,}44}\). Dans la chaudière, l’eau entre à 33 °C et reçoit de la chaleur d’une source beaucoup plus chaude : c’est irréversible.</li><li>\(300\times\dfrac{1-0{,}374}{0{,}374}=5{,}0\times10^2\ \mathrm{MW}\). On l’utiliserait pour chauffer des bâtiments, avec un condenseur plus chaud.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>8. Pourquoi la climatisation coûte si cher</h3>
+<p>Une pièce est maintenue à \(T_i\) par un climatiseur. Il fait \({T_e=35}\) °C dehors. À travers les murs, la pièce reçoit la puissance \({\mathcal P=K(T_e-T_i)}\), avec \({K=200\ \mathrm{W\cdot K^{-1}}}\).</p>
+<ol><li>Quelle puissance thermique le climatiseur <span class="co-nowrap">doit-il</span> extraire ?</li><li>Montre que la puissance électrique minimale est\[\mathcal P_{\mathrm{min}}=\frac{K\,(T_e-T_i)^2}{T_i}\]</li><li><span class="co-nowrap">Calcule-la</span> pour \({T_i=25}\) °C, puis pour \({T_i=20}\) °C.</li><li>L’efficacité réelle est 3,0 dans les deux cas. Calcule les deux puissances électriques réelles.</li><li>On chauffe la même pièce en hiver avec la même machine. Que <span class="co-nowrap">faut-il</span> inverser ?</li></ol></div>
+<div><details><summary>Indice</summary><p>En régime permanent, la pièce ne gagne rien : le climatiseur retire exactement ce qui entre. Utilise l’efficacité de Carnot d’un frigo.</p></details>
+<details><summary>Correction</summary><ol><li>Celle qui entre : \({K(T_e-T_i)}\).</li><li>\({\mathcal P_{\mathrm{elec}}=\dfrac{K(T_e-T_i)}{e_F}}\), et au mieux \({e_F=\dfrac{T_i}{T_e-T_i}}\). On remplace.</li><li>25 °C : \({\dfrac{200\times10^2}{298}=67\ \mathrm W}\). 20 °C : \({\dfrac{200\times15^2}{293}=154\ \mathrm W}\), plus du double.</li><li>\({\dfrac{2000}{3{,}0}=0{,}67\ \mathrm{kW}}\) et \({\dfrac{3000}{3{,}0}=1{,}0\ \mathrm{kW}}\) : 50 % de plus pour 5 °C.</li><li>Le rôle des deux échangeurs : l’évaporateur va dehors et le condenseur dedans. C’est une clim réversible.</li></ol></details></div></article>
+
+</div>

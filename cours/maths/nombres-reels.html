@@ -1,0 +1,286 @@
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<!-- Nombres réels. PCSI, programme officiel de mathématiques, partie 2.5.
+     Texte, formules en LaTeX entre \( \) ou \[ \], figures en SVG. Le reste est fait par /course.js. -->
+<div data-course-panel="course">
+<p data-course-lead>Entre 1,4 et 1,5, il y a une infinité de fractions. Aucune ne vaut racine de 2. Les réels bouchent tous ces trous. Ce chapitre t’apprend à les encadrer, à les approcher, et à manier l’outil qui fait marcher toute l’analyse : la <b>borne supérieure</b>.</p>
+
+<section data-title="1. Q et R">
+<div>
+<h2>1. Rationnels, réels, irrationnels</h2>
+<ul><li>Un <b>rationnel</b> s’écrit \(\dfrac pq\), avec \({p\in\mathbb Z}\) et \({q\in\mathbb N^*}\). Leur ensemble est \(\mathbb Q\).</li><li>Un réel qui n’est pas rationnel est <b>irrationnel</b>. Leur ensemble est \({\mathbb R\setminus\mathbb Q}\).</li></ul>
+<p>On admet que \(\mathbb R\) existe. On dit que c’est un <b>corps commutatif totalement ordonné</b>. En clair :</p>
+<ul><li><b>corps commutatif</b> : \(+\) et \(\times\) suivent les règles habituelles, et tout réel non nul a un inverse ;</li><li><b>totalement ordonné</b> : deux réels se comparent toujours, \({x\le y}\) ou \({y\le x}\) ;</li><li><b>l’ordre respecte les calculs</b> : on peut ajouter un même réel des deux côtés, ou multiplier par un même réel <b>positif</b>.</li></ul>
+<h3>Exemple : \(\sqrt2\) est irrationnel</h3>
+<p>Supposons \({\sqrt2=\dfrac pq}\), fraction irréductible. Alors \({p^2=2q^2}\), donc \(p^2\) est pair, donc \(p\) est pair. On écrit \({p=2k}\). Il reste \({q^2=2k^2}\), donc \(q\) est pair aussi. La fraction n’était pas irréductible : contradiction.</p>
+<p>La somme d’un rationnel \(r\) et d’un irrationnel \(x\) est irrationnelle. Sinon \({x=(r+x)-r}\) serait rationnel.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>La somme de deux irrationnels peut être rationnelle : \({\sqrt2+(-\sqrt2)=0}\). Même piège pour le produit : \({\sqrt2\times\sqrt2=2}\).</div><div><b>Hors programme</b>La construction de \(\mathbb R\).</div></aside>
+</section>
+
+<section data-title="2. Inégalités">
+<div>
+<h2>2. Majorer, minorer, résoudre</h2>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th>Opération</th><th>Hypothèse</th><th>Conclusion</th></tr></thead><tbody>
+<tr><td>Somme</td><td>\({a\le b}\) et \({c\le d}\)</td><td>\({a+c\le b+d}\)</td></tr>
+<tr><td>Opposé</td><td>\({a\le b}\)</td><td>\({-b\le -a}\)</td></tr>
+<tr><td>Produit</td><td>\({0\le a\le b}\) et \({0\le c\le d}\)</td><td>\({ac\le bd}\)</td></tr>
+<tr><td>Inverse</td><td>\({0&lt;a\le b}\)</td><td>\({\dfrac1b\le\dfrac1a}\)</td></tr>
+<tr><td>Quotient</td><td>\({0\le a\le b}\) et \({0&lt;c\le d}\)</td><td>\({\dfrac ad\le\dfrac bc}\)</td></tr>
+<tr><td>Carré</td><td>\({a\ge0}\) et \({b\ge0}\)</td><td>\({a\le b\iff a^2\le b^2}\)</td></tr>
+</tbody></table></div>
+<p><b>Exemple.</b> Si \({1\le x\le2}\) et \({3\le y\le5}\), alors \({-5\le-y\le-3}\), donc \({-4\le x-y\le-1}\). De même, \({\dfrac15\le\dfrac xy\le\dfrac23}\).</p>
+<h3>Encadrer une somme de \(n\) termes</h3>
+<p>Encadre chaque terme, puis compte les termes. Pour \({n\in\mathbb N^*}\), soit \({S_n=\displaystyle\sum_{k=1}^{n}\frac1{n+k}}\). Pour \({1\le k\le n}\), on a \({\dfrac1{2n}\le\dfrac1{n+k}\le\dfrac1{n+1}}\). Il y a \(n\) termes :\[\frac12\le S_n\le\frac n{n+1}&lt;1\]</p>
+<p>Pour un produit de facteurs positifs, même idée : \({n!=1\times2\times\cdots\times n\le n^n}\).</p>
+<h3>Résoudre une inéquation</h3>
+<p>Mets tout d’un côté, <b>factorise</b>, puis fais un tableau de signes. Pour \({\dfrac1x\le x}\), avec \({x\neq0}\) :\[x-\frac1x=\frac{(x-1)(x+1)}{x}\ge0\]</p>
+<div class="co-scroll"><table class="co-tight"><thead><tr><th>\(x\)</th><th>\(]{-\infty},-1[\)</th><th>\(]{-1},0[\)</th><th>\(]0,1[\)</th><th>\(]1,+\infty[\)</th></tr></thead><tbody>
+<tr><td>\(x-1\)</td><td>−</td><td>−</td><td>−</td><td>+</td></tr>
+<tr><td>\(x+1\)</td><td>−</td><td>+</td><td>+</td><td>+</td></tr>
+<tr><td>\(x\)</td><td>−</td><td>−</td><td>+</td><td>+</td></tr>
+<tr><td>Quotient</td><td>−</td><td><b>+</b></td><td>−</td><td><b>+</b></td></tr>
+</tbody></table></div>
+<p>Le quotient est nul en \(-1\) et en \(1\). L’ensemble des solutions est \({[-1,0[\,\cup\,[1,+\infty[}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>On ne soustrait pas et on ne divise pas deux inégalités membre à membre. Passe par l’opposé ou par l’inverse.</div><div><b class="is-trap">Piège</b>Ne multiplie pas \({\frac1x\le x}\) par \(x\) : tu ne connais pas son signe.</div><div><b>À retenir</b>Un carré est positif. De \({(a-b)^2\ge0}\), on tire \({2ab\le a^2+b^2}\).</div></aside>
+</section>
+
+<section data-title="3. Valeur absolue">
+<div>
+<h2>3. La valeur absolue : une distance</h2>
+<p>\({|x|=\max(x,-x)}\) : c’est \(x\) si \({x\ge0}\), et \(-x\) sinon. Le nombre \({|x-a|}\) est la <b>distance</b> de \(x\) à \(a\) sur la droite.</p>
+<div class="co-fig"><svg viewBox="0 0 440 220" style="max-width:480px" role="img" aria-label="Sur la droite réelle, les x à distance au plus epsilon de a forment le segment de a moins epsilon à a plus epsilon ; avec une inégalité stricte, les crochets sont ouverts"><text class="sm" x="220" y="30" style="font-size:17px" text-anchor="middle">|x − a| <tspan font-family="KaTeX_Main">≤</tspan> <tspan font-family="KaTeX_Math" font-style="italic">ε</tspan></text><path class="ax" d="M20 62H420"/><path class="curve" style="stroke-width:5" d="M110 62H330"/><path class="w" style="stroke:var(--tone);stroke-width:3" d="M117 49H110V75H117"/><path class="w" style="stroke:var(--tone);stroke-width:3" d="M323 49H330V75H323"/><circle cx="220" cy="62" r="4" fill="#121E35"/><text class="sm" x="110" y="98" style="font-size:16px" text-anchor="middle">a − <tspan font-family="KaTeX_Math" font-style="italic">ε</tspan></text><text class="sm" x="220" y="98" style="font-size:16px" text-anchor="middle">a</text><text class="sm" x="330" y="98" style="font-size:16px" text-anchor="middle">a + <tspan font-family="KaTeX_Math" font-style="italic">ε</tspan></text><text class="sm" x="220" y="140" style="font-size:17px" text-anchor="middle">|x − a| &lt; <tspan font-family="KaTeX_Math" font-style="italic">ε</tspan></text><path class="ax" d="M20 172H420"/><path class="curve" style="stroke-width:5" d="M110 172H330"/><path class="w" style="stroke:var(--tone);stroke-width:3" d="M103 159H110V185H103"/><path class="w" style="stroke:var(--tone);stroke-width:3" d="M337 159H330V185H337"/><circle cx="220" cy="172" r="4" fill="#121E35"/><text class="sm" x="110" y="208" style="font-size:16px" text-anchor="middle">a − <tspan font-family="KaTeX_Math" font-style="italic">ε</tspan></text><text class="sm" x="220" y="208" style="font-size:16px" text-anchor="middle">a</text><text class="sm" x="330" y="208" style="font-size:16px" text-anchor="middle">a + <tspan font-family="KaTeX_Math" font-style="italic">ε</tspan></text></svg></div>
+<p>Pour \({\varepsilon&gt;0}\) :</p>
+<div class="co-key">\[|x-a|\le\varepsilon\iff a-\varepsilon\le x\le a+\varepsilon\]\[|x-a|&lt;\varepsilon\iff a-\varepsilon&lt;x&lt;a+\varepsilon\]</div>
+<p><b>Exemple.</b> \({|x-3|\le2}\) veut dire \({x\in[1,5]}\).</p>
+<h3>Les inégalités triangulaires</h3>
+<p>Pour tous réels \(x\) et \(y\), on a \({|xy|=|x|\,|y|}\) et :</p>
+<div class="co-key">\[|x+y|\le|x|+|y|\]\[\bigl||x|-|y|\bigr|\le|x-y|\]</div>
+<details><summary>Voir la démonstration</summary><p>On a \({-|x|\le x\le|x|}\) et \({-|y|\le y\le|y|}\). On ajoute : \({-(|x|+|y|)\le x+y\le|x|+|y|}\). C’est la première inégalité.</p><p>Ensuite, \({x=(x-y)+y}\) donne \({|x|\le|x-y|+|y|}\), donc \({|x|-|y|\le|x-y|}\). On échange \(x\) et \(y\) : \({|y|-|x|\le|x-y|}\). Les deux ensemble donnent la seconde.</p></details>
+<p>Par récurrence : \({\left|\displaystyle\sum_{k=1}^nx_k\right|\le\displaystyle\sum_{k=1}^n|x_k|}\).</p>
+</div>
+<aside><div><b>Exemple express</b>Si \({|x|\le2}\), alors \({|x^2-3x+1|\le4+6+1=11}\).</div><div><b class="is-trap">Piège</b>\({\sqrt{x^2}=|x|}\), et pas \(x\).</div><div><b>Au concours</b>Si \({|x-a|\le\varepsilon}\) pour <b>tout</b> \({\varepsilon&gt;0}\), alors \({x=a}\). Sinon, prends \({\varepsilon=\frac{|x-a|}2}\).</div></aside>
+</section>
+
+<section data-title="4. Partie entière">
+<div>
+<h2>4. Archimède et la partie entière</h2>
+<p><b>Propriété d’Archimède.</b> Avec un pas \({a&gt;0}\), même très petit, on finit par dépasser n’importe quel réel \(b\) :</p>
+<div class="co-key">\[\forall a&gt;0,\ \forall b\in\mathbb R,\ \exists n\in\mathbb N,\quad na&gt;b\]</div>
+<p>On la démontre dans la partie 7. Elle sert souvent ainsi : pour tout \({\varepsilon&gt;0}\), il existe \({n\in\mathbb N^*}\) tel que \({\dfrac1n&lt;\varepsilon}\).</p>
+<h3>La partie entière</h3>
+<p>Pour tout réel \(x\), il existe un <b>unique</b> entier relatif \(n\) tel que \({n\le x&lt;n+1}\). C’est la <b>partie entière</b> de \(x\), notée \(\lfloor x\rfloor\). C’est le plus grand entier inférieur ou égal à \(x\).</p>
+<div class="co-key">\[\lfloor x\rfloor\le x&lt;\lfloor x\rfloor+1\]\[x-1&lt;\lfloor x\rfloor\le x\]</div>
+<div class="co-fig"><svg viewBox="0 0 420 300" style="max-width:460px" role="img" aria-label="Graphe de la partie entière : un escalier, sous la droite y égale x. Chaque marche contient son extrémité gauche et pas son extrémité droite"><path class="ax" d="M20 158H400M200 292V14"/><path class="dash" d="M44 284L371.6 19.4"/><path class="curve" d="M44 284H91"/><circle cx="96" cy="284" r="5" fill="#fff" stroke="var(--tone)" stroke-width="2"/><path class="ax" d="M44 154v8M196 284h8"/><path class="curve" d="M96 242H143"/><circle cx="148" cy="242" r="5" fill="#fff" stroke="var(--tone)" stroke-width="2"/><path class="ax" d="M96 154v8M196 242h8"/><path class="curve" d="M148 200H195"/><circle cx="200" cy="200" r="5" fill="#fff" stroke="var(--tone)" stroke-width="2"/><path class="ax" d="M148 154v8M196 200h8"/><path class="curve" d="M200 158H247"/><circle cx="252" cy="158" r="5" fill="#fff" stroke="var(--tone)" stroke-width="2"/><path class="curve" d="M252 116H299"/><circle cx="304" cy="116" r="5" fill="#fff" stroke="var(--tone)" stroke-width="2"/><path class="ax" d="M252 154v8M196 116h8"/><path class="curve" d="M304 74H351"/><circle cx="356" cy="74" r="5" fill="#fff" stroke="var(--tone)" stroke-width="2"/><path class="ax" d="M304 154v8M196 74h8"/><path class="curve" d="M356 32H392.4"/><path class="ax" d="M356 154v8M196 32h8"/><circle cx="44" cy="284" r="5" fill="var(--tone)"/><circle cx="96" cy="242" r="5" fill="var(--tone)"/><circle cx="148" cy="200" r="5" fill="var(--tone)"/><circle cx="200" cy="158" r="5" fill="var(--tone)"/><circle cx="252" cy="116" r="5" fill="var(--tone)"/><circle cx="304" cy="74" r="5" fill="var(--tone)"/><circle cx="356" cy="32" r="5" fill="var(--tone)"/><text class="sm" x="252" y="180" style="font-size:16px" text-anchor="middle">1</text><text class="sm" x="190" y="121" style="font-size:16px" text-anchor="end">1</text><text class="sm" x="304" y="180" style="font-size:16px" text-anchor="middle">2</text><text class="sm" x="190" y="79" style="font-size:16px" text-anchor="end">2</text><text class="sm" x="356" y="180" style="font-size:16px" text-anchor="middle">3</text><text class="sm" x="190" y="37" style="font-size:16px" text-anchor="end">3</text><text class="sm" x="148" y="146" style="font-size:16px" text-anchor="middle">−1</text><text class="sm" x="210" y="205" style="font-size:16px" >−1</text><text class="sm" x="96" y="146" style="font-size:16px" text-anchor="middle">−2</text><text class="sm" x="210" y="247" style="font-size:16px" >−2</text><text class="sm" x="44" y="146" style="font-size:16px" text-anchor="middle">−3</text><text class="sm" x="210" y="289" style="font-size:16px" >−3</text><text class="it" x="396" y="180" style="font-size:19px" text-anchor="middle">x</text><text class="sm" x="290" y="38" style="font-size:16px" text-anchor="end">y = x</text></svg></div>
+<details><summary>Voir la démonstration</summary><p><b>Existence.</b> Archimède donne des entiers \(N\) et \(N'\) tels que \({N&gt;x}\) et \({N'&gt;-x}\), donc \({-N'&lt;x&lt;N}\). L’ensemble des entiers \({k\le x}\) contient \(-N'\) et il est majoré par \(N\). Il a donc un plus grand élément \(n\). Alors \({n\le x}\), et \({n+1}\) n’est pas dans l’ensemble : \({n+1&gt;x}\).</p><p><b>Unicité.</b> Si \(n\) et \(m\) conviennent, alors \({n\le x&lt;m+1}\), donc \({n\le m}\). De même \({m\le n}\).</p></details>
+<p><b>Règle utile.</b> Pour \({k\in\mathbb Z}\) : \({\lfloor x+k\rfloor=\lfloor x\rfloor+k}\). La fonction \({x\mapsto\lfloor x\rfloor}\) est croissante.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>\({\lfloor-2{,}3\rfloor=-3}\), et pas \(-2\). La partie entière va toujours vers la gauche.</div><div><b class="is-trap">Piège</b>En général \({\lfloor x+y\rfloor\neq\lfloor x\rfloor+\lfloor y\rfloor}\). Essaie \({x=y=0{,}5}\).</div><div><b>Le réflexe</b>Pour montrer que \({\lfloor x\rfloor=n}\), vérifie deux choses : \({n\in\mathbb Z}\) et \({n\le x&lt;n+1}\).</div></aside>
+</section>
+
+<section data-title="5. Décimales">
+<div>
+<h2>5. Approcher un réel par des décimaux</h2>
+<p>Soit \({x\in\mathbb R}\) et \({n\in\mathbb N}\). On applique la partie entière à \({10^nx}\), puis on divise par \(10^n\) :</p>
+<div class="co-key">\[d_n=\frac{\lfloor10^nx\rfloor}{10^n}\]\[d_n\le x&lt;d_n+10^{-n}\]</div>
+<ul><li>\(d_n\) est la valeur décimale approchée à la précision \(10^{-n}\) <b>par défaut</b>.</li><li>\({d_n+10^{-n}}\) est la valeur décimale approchée à la précision \(10^{-n}\) <b>par excès</b>.</li></ul>
+<div class="co-fig"><svg viewBox="0 0 440 225" style="max-width:500px" role="img" aria-label="Racine de 2 est entre 1,4 et 1,5 ; en zoomant dix fois, entre 1,41 et 1,42"><path class="ax" d="M20 50H420"/><path class="ax" d="M40 43v14"/><path class="ax" d="M76 43v14"/><path class="ax" d="M112 43v14"/><path class="ax" d="M148 43v14"/><path class="ax" d="M184 43v14"/><path class="ax" d="M220 43v14"/><path class="ax" d="M256 43v14"/><path class="ax" d="M292 43v14"/><path class="ax" d="M328 43v14"/><path class="ax" d="M364 43v14"/><path class="ax" d="M400 43v14"/><path class="curve" style="stroke-width:6" d="M184 50h36"/><circle cx="189.1" cy="50" r="5" fill="#B8620E"/><text class="sm" x="184" y="78" style="font-size:16px" text-anchor="end" dx="8">1,4</text><text class="sm" x="220" y="78" style="font-size:16px" dx="-4">1,5</text><path class="ax" d="M20 185H420"/><path class="ax" d="M40 178v14"/><path class="ax" d="M76 178v14"/><path class="ax" d="M112 178v14"/><path class="ax" d="M148 178v14"/><path class="ax" d="M184 178v14"/><path class="ax" d="M220 178v14"/><path class="ax" d="M256 178v14"/><path class="ax" d="M292 178v14"/><path class="ax" d="M328 178v14"/><path class="ax" d="M364 178v14"/><path class="ax" d="M400 178v14"/><path class="curve" style="stroke-width:6" d="M76 185h36"/><circle cx="91.2" cy="185" r="5" fill="#B8620E"/><text class="sm" x="76" y="213" style="font-size:16px" text-anchor="end" dx="8">1,41</text><text class="sm" x="112" y="213" style="font-size:16px" dx="-4">1,42</text><path class="dash" d="M184 84L40 172M220 84L400 172"/><text class="sm" style="font-size:18px;fill:#B8620E" x="189" y="30" text-anchor="middle">√2</text><text class="sm" style="font-size:18px;fill:#B8620E" x="91" y="163" text-anchor="middle">√2</text><text class="sm" x="420" y="78" style="font-size:16px" text-anchor="end">pas 0,1</text><text class="sm" x="420" y="213" style="font-size:16px" text-anchor="end">pas 0,01</text></svg></div>
+<p><b>Exemple.</b> \({1{,}41^2=1{,}9881}\) et \({1{,}42^2=2{,}0164}\), donc \({1{,}41\le\sqrt2&lt;1{,}42}\). À \(10^{-2}\) près, \(1{,}41\) est la valeur par défaut et \(1{,}42\) la valeur par excès.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Pour un négatif, fais attention au sens. Pour \(-\sqrt2\) à \(10^{-2}\) près, la valeur par défaut est \(-1{,}42\) et la valeur par excès est \(-1{,}41\).</div><div><b class="is-trap">Piège</b>« Par défaut » n’est pas « arrondi ». \(\frac23\) vaut \(0{,}66\) par défaut à \(10^{-2}\) près, mais s’arrondit à \(0{,}67\).</div></aside>
+</section>
+
+<section data-title="6. Majorants">
+<div>
+<h2>6. Majorant, plus grand élément</h2>
+<p>Soit \(X\) une partie <b>non vide</b> de \(\mathbb R\).</p>
+<ul><li>\(M\) est un <b>majorant</b> de \(X\) si \({\forall x\in X,\ x\le M}\). \(X\) est <b>majorée</b> si elle a un majorant.</li><li>\(m\) est un <b>minorant</b> de \(X\) si \({\forall x\in X,\ m\le x}\). \(X\) est <b>minorée</b> si elle en a un.</li><li>\(X\) est <b>bornée</b> si elle est majorée et minorée, c’est-à-dire si \({\exists K\ge0,\ \forall x\in X,\ |x|\le K}\).</li><li>Le <b>plus grand élément</b> \(\max X\) est un majorant de \(X\) <b>qui appartient à \(X\)</b>. S’il existe, il est unique. Même idée pour \(\min X\).</li></ul>
+<div class="co-fig"><svg viewBox="0 0 440 140" style="max-width:500px" role="img" aria-label="Une partie X formée de deux morceaux, et la demi-droite de ses majorants, qui commence à la borne supérieure de X"><path class="ax" d="M15 70H425"/><path style="stroke:#B8620E;stroke-width:5" fill="none" d="M270 70H425"/><path class="curve" style="stroke-width:6" d="M70 70H150M205 70H266"/><path class="w" style="stroke:var(--tone);stroke-width:3" d="M77 57H70V83H77"/><path class="w" style="stroke:var(--tone);stroke-width:3" d="M143 57H150V83H143"/><path class="w" style="stroke:var(--tone);stroke-width:3" d="M212 57H205V83H212"/><path class="w" style="stroke:var(--tone);stroke-width:3" d="M277 57H270V83H277"/><text class="sm" x="160" y="34" style="font-size:17px" text-anchor="middle">la partie X</text><text class="sm" style="font-size:17px;fill:#B8620E" x="352" y="34" text-anchor="middle">les majorants</text><text class="sm" x="270" y="106" style="font-size:17px" text-anchor="middle">sup X</text><text class="sm" x="70" y="106" style="font-size:17px" text-anchor="middle">min X</text><text class="sm" x="270" y="128" style="font-size:16px" text-anchor="middle">le plus petit majorant, ici hors de X</text></svg></div>
+<h3>Écrire la négation</h3>
+<p>On échange \(\forall\) et \(\exists\), puis on nie l’inégalité.</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Phrase</th><th>Quantificateurs</th><th>Négation</th></tr></thead><tbody>
+<tr><td>\(M\) majore \(X\)</td><td>\(\forall x\in X,\ x\le M\)</td><td>Contraire : \(\exists x\in X,\ x&gt;M\)</td></tr>
+<tr><td>\(X\) est majorée</td><td>\(\exists M\in\mathbb R,\ \forall x\in X,\ x\le M\)</td><td>Contraire : \(\forall M\in\mathbb R,\ \exists x\in X,\ x&gt;M\)</td></tr>
+</tbody></table></div>
+<p><b>Exemple.</b> \({X=[0,1[}\) est majorée par \(1\), par \(2\), par \(100\). Elle n’a pas de plus grand élément : si \({x\in X}\), alors \({\dfrac{x+1}2}\) est dans \(X\) et il est plus grand que \(x\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>On dit <b>un</b> majorant : s’il y en a un, il y en a une infinité. On dit <b>le</b> plus grand élément.</div><div><b class="is-trap">Piège</b>Une partie majorée n’a pas toujours de plus grand élément. Prouve qu’il existe avant d’écrire \(\max X\).</div></aside>
+</section>
+
+<section data-title="7. Borne supérieure">
+<div>
+<h2>7. La borne supérieure</h2>
+<p>\([0,1[\) n’a pas de plus grand élément. Mais un nombre joue presque ce rôle : \(1\), le plus petit de ses majorants.</p>
+<ul><li>La <b>borne supérieure</b> \(\sup X\) est le <b>plus petit des majorants</b> de \(X\).</li><li>La <b>borne inférieure</b> \(\inf X\) est le <b>plus grand des minorants</b> de \(X\).</li></ul>
+<p><b>Axiome de la borne supérieure</b> (admis). Toute partie de \(\mathbb R\) <b>non vide et majorée</b> a une borne supérieure dans \(\mathbb R\).</p>
+<p>De même, toute partie <b>non vide et minorée</b> a une borne inférieure : l’ensemble \({-X=\{-x,\ x\in X\}}\) est non vide et majoré, et \({\inf X=-\sup(-X)}\).</p>
+<h3>La caractérisation avec \(\varepsilon\)</h3>
+<p>Soit \(X\) non vide et majorée, et \({S\in\mathbb R}\). Alors \({S=\sup X}\) si, et seulement si :</p>
+<div class="co-key">\[\forall x\in X,\ x\le S\]\[\forall\varepsilon&gt;0,\ \exists x\in X,\ S-\varepsilon&lt;x\]</div>
+<p>La première ligne dit que \(S\) est un majorant. La seconde dit que rien de plus petit n’en est un : un nombre plus petit que \(S\) s’écrit \({S-\varepsilon}\), et un élément de \(X\) le dépasse.</p>
+<p>Pour \({s=\inf X}\) : \({\forall x\in X,\ s\le x}\), et \({\forall\varepsilon&gt;0,\ \exists x\in X,\ x&lt;s+\varepsilon}\).</p>
+<div class="co-fig co-lab" data-lab="reelsSup">
+<div class="co-row"><label for="coReelsSup"><b>Diminue \(\varepsilon\) :</b></label><output for="coReelsSup"></output></div>
+<div class="co-row"><input id="coReelsSup" type="range" min="0" max="8" step="1" value="3"></div>
+<div><svg data-plot="set" viewBox="0 0 420 300" role="img" aria-label="Les nombres n sur n plus 1 en fonction de n, et la bande entre 1 moins epsilon et 1"></svg><p>Les nombres \({\frac n{n+1}}\), et la bande entre \({1-\varepsilon}\) et \(1\)</p></div>
+<div><svg data-plot="zoom" viewBox="0 0 300 300" role="img" aria-label="La droite réelle vue à la loupe près de 1"></svg><p>La droite réelle, à la loupe près de \(1\)</p></div>
+<div class="co-row is-picks"><button type="button" data-q="1">0,5</button><button type="button" data-q="4">0,2</button><button type="button" data-q="6">0,1</button><button type="button" data-q="8">0,05</button></div>
+</div>
+<p>Ici \({X=\left\{\dfrac n{n+1},\ n\in\mathbb N\right\}}\). Même avec un \(\varepsilon\) tout petit, il reste des points de \(X\) dans la bande. Donc \({\sup X=1}\).</p>
+<h3>Application : la preuve d’Archimède</h3>
+<p>Supposons \(\mathbb N\) majoré. Il est non vide, donc \({S=\sup\mathbb N}\) existe. Avec \({\varepsilon=1}\), il existe \({n\in\mathbb N}\) tel que \({S-1&lt;n}\). Alors \({n+1&gt;S}\), et \({n+1\in\mathbb N}\) : contradiction. Donc \(\mathbb N\) n’est pas majoré. Si \({a&gt;0}\), il existe un entier \({n&gt;\dfrac ba}\), donc \({na&gt;b}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Les deux hypothèses comptent. \(\mathbb N\) est non vide mais non majoré : il n’a pas de borne supérieure dans \(\mathbb R\).</div><div><b>À retenir</b>\(\sup X\) n’est pas forcément dans \(X\). S’il y est, c’est \(\max X\). Si \(\max X\) existe, alors \({\sup X=\max X}\).</div><div><b>Pourquoi pas dans \(\mathbb Q\) ?</b>\({\{x\in\mathbb Q,\ x^2&lt;2\}}\) n’a pas de borne supérieure dans \(\mathbb Q\). Dans \(\mathbb R\), c’est \(\sqrt2\).</div></aside>
+</section>
+
+<section data-title="8. Trouver un sup">
+<div>
+<h2>8. Trouver une borne supérieure</h2>
+<p><b>Exemple.</b> Soit \({X=\left\{\dfrac n{n+1},\ n\in\mathbb N\right\}}\).</p>
+<ol><li><b>Existence.</b> \(X\) est non vide. Pour tout \({n\in\mathbb N}\), \({0\le\dfrac n{n+1}&lt;1}\). Donc \(X\) est bornée : \(\sup X\) et \(\inf X\) existent.</li><li><b>Borne inférieure.</b> \(0\) est un minorant et \({0\in X}\) (pour \({n=0}\)). Donc \({\inf X=\min X=0}\).</li><li><b>Borne supérieure.</b> \(1\) est un majorant. Soit \({\varepsilon&gt;0}\). On cherche \(n\) tel que \({\dfrac n{n+1}&gt;1-\varepsilon}\), c’est-à-dire \({\dfrac1{n+1}&lt;\varepsilon}\). Archimède donne \({n\in\mathbb N}\) tel que \({n&gt;\dfrac1\varepsilon}\) : il convient. Donc \({\sup X=1}\).</li><li><b>Plus grand élément ?</b> \({\dfrac n{n+1}&lt;1}\) pour tout \(n\), donc \({1\notin X}\). Pas de plus grand élément.</li></ol>
+<h3>Passer à la borne supérieure</h3>
+<p>Pour montrer \({\sup X\le M}\), pas besoin de \(\varepsilon\). Il suffit de montrer que \(M\) est un majorant :</p>
+<div class="co-key">\[\bigl(\forall x\in X,\ x\le M\bigr)\implies\sup X\le M\]</div>
+<p><b>Exemple.</b> Soit \({A\subset B}\), avec \(A\) non vide et \(B\) majorée. Tout \({x\in A}\) est dans \(B\), donc \({x\le\sup B}\). Ainsi \(\sup B\) majore \(A\), donc \({\sup A\le\sup B}\).</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>Une inégalité stricte devient large. \({x&lt;1}\) pour tout \({x\in X}\) donne seulement \({\sup X\le1}\).</div><div><b>Au concours</b>Écris toujours « \(X\) est non vide et majorée » avant d’écrire \(\sup X\). Cette phrase rapporte des points.</div></aside>
+</section>
+
+<section data-title="9. Intervalles">
+<div>
+<h2>9. Reconnaître un intervalle</h2>
+<p>Pour \({a\le b}\), \({[a,b]=\{x\in\mathbb R,\ a\le x\le b\}}\). Les intervalles sont :</p>
+<ul><li>bornés : \([a,b]\), \([a,b[\), \(]a,b]\), \(]a,b[\) ;</li><li>non bornés : \([a,+\infty[\), \(]a,+\infty[\), \(]{-\infty},b]\), \(]{-\infty},b[\), \(\mathbb R\) ;</li><li>et l’ensemble vide.</li></ul>
+<p>Un <b>segment</b> est un intervalle qui a un plus petit et un plus grand élément : c’est \([a,b]\), avec \({a\le b}\).</p>
+<p><b>Théorème.</b> Une partie \(X\) de \(\mathbb R\) est un intervalle si, et seulement si :</p>
+<div class="co-key">\[\forall a,b\in X,\quad a\le b\implies[a,b]\subset X\]</div>
+<p>En clair : un intervalle n’a pas de trou. Si deux points sont dans \(X\), tout ce qui est entre eux y est aussi.</p>
+<details><summary>Voir la démonstration</summary><p><b>Sens direct.</b> Si \({a\le x\le b}\) et si \(a\) et \(b\) vérifient les inégalités qui définissent l’intervalle, alors \(x\) les vérifie aussi.</p><p><b>Réciproque.</b> Soit \(X\) non vide avec cette propriété. On pose \({\beta=\sup X}\) si \(X\) est majorée, \({\beta=+\infty}\) sinon. On pose \({\alpha=\inf X}\) si \(X\) est minorée, \({\alpha=-\infty}\) sinon.</p><p>Soit \(x\) un réel tel que \({\alpha&lt;x&lt;\beta}\). Alors \(x\) n’est pas un majorant de \(X\) : il existe \({b\in X}\) tel que \({x&lt;b}\). Il n’est pas non plus un minorant : il existe \({a\in X}\) tel que \({a&lt;x}\). Donc \({x\in[a,b]\subset X}\).</p><p>Ainsi \(X\) contient \(]\alpha,\beta[\). Un élément de \(X\) est toujours entre \(\alpha\) et \(\beta\). Les seuls autres éléments possibles de \(X\) sont donc \(\alpha\) et \(\beta\), s’ils sont réels. \(X\) est bien d’une des formes de la liste.</p></details>
+<p><b>Exemple.</b> \(\mathbb R^*\) n’est pas un intervalle. Il contient \(-1\) et \(1\), mais pas \(0\), qui est entre les deux.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>\([0,1[\) est borné, mais ce n’est pas un segment : il n’a pas de plus grand élément.</div><div><b>Exemple express</b>\({[2,2]=\{2\}}\) est un segment réduit à un point.</div></aside>
+</section>
+
+<section data-title="10. Densité">
+<div>
+<h2>10. \(\mathbb Q\) et \({\mathbb R\setminus\mathbb Q}\) sont denses</h2>
+<p>Une partie \(D\) de \(\mathbb R\) est <b>dense</b> dans \(\mathbb R\) si elle rencontre tout intervalle ouvert non vide :</p>
+<div class="co-key">\[\forall a,b\in\mathbb R,\quad a&lt;b\implies D\,\cap\,]a,b[\ \neq\varnothing\]</div>
+<p><b>Théorème.</b> \(\mathbb Q\) et \({\mathbb R\setminus\mathbb Q}\) sont denses dans \(\mathbb R\).</p>
+<h3>Preuve pour \(\mathbb Q\)</h3>
+<p>Soit \({a&lt;b}\). L’idée : avancer avec un pas plus petit que \({b-a}\). On ne peut pas sauter par-dessus l’intervalle.</p>
+<div class="co-fig"><svg viewBox="0 0 440 130" style="max-width:500px" role="img" aria-label="Des points régulièrement espacés de 1 sur q ; l’intervalle ouvert de a à b est plus large que le pas, donc il contient un de ces points"><path class="ax" d="M15 80H425"/><path class="curve" style="stroke:#B8620E;stroke-width:6" d="M214 80H284"/><path class="w" style="stroke:#B8620E;stroke-width:3" d="M207 67H214V93H207"/><path class="w" style="stroke:#B8620E;stroke-width:3" d="M291 67H284V93H291"/><circle cx="40" cy="80" r="5" fill="var(--tone)"/><circle cx="92" cy="80" r="5" fill="var(--tone)"/><circle cx="144" cy="80" r="5" fill="var(--tone)"/><circle cx="196" cy="80" r="5" fill="var(--tone)"/><circle cx="248" cy="80" r="5" fill="var(--tone)"/><circle cx="300" cy="80" r="5" fill="var(--tone)"/><circle cx="352" cy="80" r="5" fill="var(--tone)"/><circle cx="404" cy="80" r="5" fill="var(--tone)"/><text class="it" x="212" y="114" style="font-size:20px" text-anchor="middle">a</text><text class="it" x="286" y="114" style="font-size:20px" text-anchor="middle">b</text><text class="sm" x="248" y="114" style="font-size:17px" text-anchor="middle">p/q</text><path class="v" d="M92 46H144M98 42L92 46L98 50M138 42L144 46L138 50"/><text class="sm" x="118" y="34" style="font-size:16px" text-anchor="middle">pas 1/q</text><text class="sm" x="249" y="34" style="font-size:16px" text-anchor="middle">largeur b − a</text></svg></div>
+<ol><li>Archimède donne \({q\in\mathbb N^*}\) tel que \({\dfrac1q&lt;b-a}\).</li><li>On pose \({p=\lfloor qa\rfloor+1}\). Alors \({p-1\le qa&lt;p}\).</li><li>On divise par \({q&gt;0}\) : \({a&lt;\dfrac pq\le a+\dfrac1q&lt;b}\).</li></ol>
+<h3>Preuve pour les irrationnels</h3>
+<p>\(\mathbb Q\) rencontre \({]a-\sqrt2,\,b-\sqrt2[}\) en un rationnel \(r\). Alors \({r+\sqrt2}\) est dans \(]a,b[\), et il est irrationnel (partie 1).</p>
+<p><b>Exemple.</b> Entre \({a=0{,}7}\) et \({b=0{,}8}\) : \({b-a=0{,}1}\), on prend \({q=11}\). Alors \({p=\lfloor7{,}7\rfloor+1=8}\), et \({\dfrac8{11}\approx0{,}727}\) convient.</p>
+</div>
+<aside><div><b>À retenir</b>Tout intervalle ouvert non vide contient même une <b>infinité</b> de rationnels et d’irrationnels : on recommence entre \(a\) et le nombre trouvé.</div><div><b class="is-trap">Piège</b>Dense ne veut pas dire « tout \(\mathbb R\) ». \(\mathbb Q\) est dense, et pourtant \({\sqrt2\notin\mathbb Q}\). À l’opposé, \(\mathbb Z\) n’est pas dense : il ne rencontre pas \(]0,1[\).</div></aside>
+</section>
+
+<section data-title="11. Droite achevée">
+<div>
+<h2>11. La droite achevée \(\overline{\mathbb R}\)</h2>
+<p>On ajoute à \(\mathbb R\) deux éléments, qui ne sont pas des réels :</p>
+<div class="co-key">\[\overline{\mathbb R}=\mathbb R\cup\{-\infty,+\infty\}\]\[\forall x\in\mathbb R,\quad-\infty&lt;x&lt;+\infty\]</div>
+<p>On convient que \({\sup X=+\infty}\) si \(X\) est non vide et non majorée, et que \({\inf X=-\infty}\) si \(X\) est non vide et non minorée. Par exemple, \({\sup\mathbb N=+\infty}\).</p>
+<p>On étend aussi une partie des opérations :</p>
+<ul><li>\({x+(+\infty)=+\infty}\) pour tout réel \(x\), et \({(+\infty)+(+\infty)=+\infty}\) ;</li><li>\({x\times(+\infty)=+\infty}\) si \({x&gt;0}\), et \(-\infty\) si \({x&lt;0}\).</li></ul>
+</div>
+<aside><div><b class="is-trap">Piège</b>\({(+\infty)+(-\infty)}\) et \({0\times(+\infty)}\) n’ont pas de sens. Tu les retrouveras avec les limites : ce sont des formes indéterminées.</div></aside>
+</section>
+
+<section data-title="La méthode">
+<div>
+<h2>La méthode pour une borne supérieure</h2>
+<ol><li><b>Exister :</b> vérifie que \(X\) est non vide et majorée.</li><li><b>Deviner :</b> calcule quelques éléments de \(X\), ou fais un dessin. Tu obtiens un candidat \(S\).</li><li><b>Majorer :</b> montre que \({x\le S}\) pour tout \({x\in X}\).</li><li><b>Tester :</b> si \({S\in X}\), c’est fini : \({S=\max X=\sup X}\).</li><li><b>Approcher :</b> sinon, prends \({\varepsilon&gt;0}\) et trouve \({x\in X}\) tel que \({x&gt;S-\varepsilon}\). Archimède aide souvent.</li><li><b>Conclure :</b> donne \(\sup X\), puis dis si \(\max X\) existe.</li></ol>
+</div>
+<aside><div><b>Le réflexe</b>Partie entière : écris \({n\le x&lt;n+1}\). Intervalle : prends deux points de \(X\) et un réel entre eux. Densité : prends \({a&lt;b}\) et cherche un élément dans \(]a,b[\).</div></aside>
+</section>
+</div>
+
+<div data-course-panel="summary">
+<div class="co-bar"><div><h2>La fiche</h2><p>Cache les formules, <span class="co-nowrap">dis-les</span> de tête, puis vérifie.</p></div><button type="button" class="in-button" data-course-hide>Tout cacher</button></div>
+<div class="co-rows">
+<div><div><b>Produit et quotient d’inégalités</b><small>\({0\le a\le b}\) et \({0&lt;c\le d}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(ac\le bd\qquad\dfrac ad\le\dfrac bc\)</span></button></div>
+<div><div><b>Distance à \(a\)</b><small>\({\varepsilon&gt;0}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(|x-a|\le\varepsilon\)<br>\(\iff x\in[a-\varepsilon,a+\varepsilon]\)</span></button></div>
+<div><div><b>Inégalités triangulaires</b><small>Pour tous réels \(x\) et \(y\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(|x+y|\le|x|+|y|\)<br>\(\bigl||x|-|y|\bigr|\le|x-y|\)</span></button></div>
+<div><div><b>Archimède</b><small>\({a&gt;0}\) et \({b\in\mathbb R}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\exists n\in\mathbb N,\ na&gt;b\)</span></button></div>
+<div><div><b>Partie entière</b><small>\({\lfloor x\rfloor\in\mathbb Z}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\lfloor x\rfloor\le x&lt;\lfloor x\rfloor+1\)</span></button></div>
+<div><div><b>Valeurs décimales approchées</b><small>À la précision \(10^{-n}\) : par défaut, par excès</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(d_n=\dfrac{\lfloor10^nx\rfloor}{10^n}\) et \(d_n+10^{-n}\)</span></button></div>
+<div><div><b>\(X\) n’est pas majorée</b><small>Avec des quantificateurs</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\forall M\in\mathbb R,\ \exists x\in X,\ x&gt;M\)</span></button></div>
+<div><div><b>Axiome de la borne supérieure</b><small>Dans \(\mathbb R\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>Toute partie non vide et majorée a une borne supérieure.</span></button></div>
+<div><div><b>\(S=\sup X\)</b><small>Caractérisation, \(X\) non vide et majorée</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\forall x\in X,\ x\le S\)<br>\(\forall\varepsilon&gt;0,\ \exists x\in X,\ S-\varepsilon&lt;x\)</span></button></div>
+<div><div><b>\(s=\inf X\)</b><small>Caractérisation, \(X\) non vide et minorée</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\forall x\in X,\ s\le x\)<br>\(\forall\varepsilon&gt;0,\ \exists x\in X,\ x&lt;s+\varepsilon\)</span></button></div>
+<div><div><b>\(X\) est un intervalle</b><small>Pour tous \(a\) et \(b\) dans \(X\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(a\le b\implies[a,b]\subset X\)</span></button></div>
+<div><div><b>\(D\) est dense dans \(\mathbb R\)</b><small>Exemples : \(\mathbb Q\) et \({\mathbb R\setminus\mathbb Q}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(a&lt;b\implies D\,\cap\,]a,b[\ \neq\varnothing\)</span></button></div>
+<div><div><b>Droite achevée</b><small>Et \(\sup X\) si \(X\) est non vide, non majorée</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(\overline{\mathbb R}=\mathbb R\cup\{-\infty,+\infty\}\)<br>\(\sup X=+\infty\)</span></button></div>
+</div>
+<p class="co-traps"><b>Les 3 pièges.</b> La borne supérieure n’est pas toujours un élément de la partie. On ne soustrait jamais deux inégalités membre à membre. La partie entière d’un négatif va vers la gauche.</p>
+</div>
+
+<div data-course-panel="easy">
+<h2>Exercices faciles</h2><p class="co-muted">Cherche d’abord seul. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>1. Deux inéquations</h3>
+<p>Résous dans \(\mathbb R\) :</p>
+<ol><li>\(\dfrac{3x-1}{x+2}\le2\)</li><li>\(\sqrt{x+2}\le x\)</li></ol></div>
+<div><details><summary>Indice</summary><p>1. Ne multiplie pas par \({x+2}\) : passe le \(2\) à gauche. 2. Pour quels \(x\) les deux membres sont-ils positifs ?</p></details>
+<details><summary>Correction</summary><ol><li>Il faut \({x\neq-2}\). On calcule \({\dfrac{3x-1}{x+2}-2=\dfrac{x-5}{x+2}}\). On veut ce quotient négatif ou nul. Il est positif sur \(]{-\infty},-2[\), négatif sur \(]{-2},5[\), nul en \(5\), positif ensuite. L’ensemble des solutions est \(]{-2},5]\).</li><li>Il faut \({x\ge-2}\) pour que la racine existe. Une racine est positive, donc une solution vérifie \({x\ge0}\).<br>Pour \({x\ge0}\), les deux membres sont positifs, donc on peut élever au carré : \({x+2\le x^2}\), soit \({(x-2)(x+1)\ge0}\). Comme \({x+1&gt;0}\), cela équivaut à \({x\ge2}\). L’ensemble des solutions est \([2,+\infty[\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>2. Encadrer sans se tromper</h3>
+<p>On suppose \({1\le x\le3}\) et \({-2\le y\le-1}\).</p>
+<ol><li>Encadre \({x-y}\).</li><li>Encadre \(xy\).</li><li>Encadre \(\dfrac xy\).</li><li>Montre que, si \({|t|\le2}\), alors \({\left|\dfrac{2t^2-3t+\sin t}{t^2+1}\right|\le15}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>\(y\) est négatif : travaille avec \({-y}\), qui est entre \(1\) et \(2\). Pour la question 4, majore le numérateur et minore le dénominateur.</p></details>
+<details><summary>Correction</summary><p>On a \({1\le-y\le2}\).</p><ol><li>On ajoute : \({2\le x-y\le5}\).</li><li>Tout est positif, donc \({1\le x(-y)\le6}\). On prend l’opposé : \({-6\le xy\le-1}\).</li><li>\({\dfrac12\le\dfrac1{-y}\le1}\), donc \({\dfrac12\le\dfrac x{-y}\le3}\). On prend l’opposé : \({-3\le\dfrac xy\le-\dfrac12}\).</li><li>Inégalité triangulaire : \(|2t^2-3t+\sin t|\le2|t|^2+3|t|+|\sin t|\), donc \({\le8+6+1=15}\). De plus \({t^2+1\ge1}\), donc \({0&lt;\dfrac1{t^2+1}\le1}\). On multiplie ces deux majorations de nombres positifs : le quotient est majoré par \(15\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>3. La partie entière</h3>
+<ol><li>Résous \({\lfloor2x-1\rfloor=3}\).</li><li>On donne \({3{,}1415&lt;\pi&lt;3{,}1416}\). Donne les valeurs décimales approchées de \(\pi\) par défaut et par excès à \(10^{-2}\) près, puis celles de \(-\pi\).</li><li>Montre que \({\lfloor x\rfloor+\lfloor-x\rfloor}\) vaut \(0\) si \({x\in\mathbb Z}\), et \(-1\) sinon.</li></ol></div>
+<div><details><summary>Indice</summary><p>Reviens toujours à \({n\le x&lt;n+1}\), avec \(n\) entier.</p></details>
+<details><summary>Correction</summary><ol><li>\({3\le2x-1&lt;4\iff4\le2x&lt;5}\). L’ensemble des solutions est \({\left[2,\dfrac52\right[}\).</li><li>\({314\le100\pi&lt;315}\), donc \({\lfloor100\pi\rfloor=314}\). Pour \(\pi\) : \(3{,}14\) par défaut et \(3{,}15\) par excès.<br>\(100\pi\) est strictement compris entre \(314\) et \(315\), donc \({-315\le-100\pi&lt;-314}\) et \({\lfloor-100\pi\rfloor=-315}\). Pour \(-\pi\) : \(-3{,}15\) par défaut et \(-3{,}14\) par excès.</li><li>Si \({x\in\mathbb Z}\), la somme vaut \({x+(-x)=0}\).<br>Sinon, on pose \({n=\lfloor x\rfloor}\). Comme \({x\neq n}\), on a \({n&lt;x&lt;n+1}\), donc \({-n-1&lt;-x&lt;-n}\). Ainsi \({\lfloor-x\rfloor=-n-1}\), et la somme vaut \(-1\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>4. Quatre bornes à trouver</h3>
+<p>Pour chaque partie, justifie que les bornes supérieure et inférieure existent et calcule-les. Y <span class="co-nowrap">a-t-il</span> un plus grand élément ? Un plus petit ?</p>
+<ol><li>\(A=\left\{2-\dfrac3n,\ n\in\mathbb N^*\right\}\)</li><li>\(B=\left\{(-1)^n+\dfrac1n,\ n\in\mathbb N^*\right\}\)</li></ol></div>
+<div><details><summary>Indice</summary><p>Calcule les cinq premiers éléments. Pour \(B\), sépare \(n\) pair et \(n\) impair.</p></details>
+<details><summary>Correction</summary><ol><li>\(A\) est non vide. Pour \({n\ge1}\), \({0&lt;\dfrac3n\le3}\), donc \({-1\le2-\dfrac3n&lt;2}\). \(A\) est bornée : les deux bornes existent.<br>\(-1\) est un minorant, atteint pour \({n=1}\) : \({\inf A=\min A=-1}\).<br>\(2\) est un majorant. Soit \({\varepsilon&gt;0}\). Archimède donne \({n\in\mathbb N^*}\) tel que \({n&gt;\dfrac3\varepsilon}\), donc \({2-\dfrac3n&gt;2-\varepsilon}\). Ainsi \({\sup A=2}\). Comme \({2\notin A}\), il n’y a pas de plus grand élément.</li><li>\(B\) est non vide. Si \(n\) est pair, alors \({n\ge2}\) et \({1&lt;1+\dfrac1n\le\dfrac32}\). Si \(n\) est impair, \({-1&lt;-1+\dfrac1n\le0}\). Donc tout élément de \(B\) est dans \({\left]{-1},\dfrac32\right]}\) : les deux bornes existent.<br>\(\dfrac32\) est un majorant, atteint pour \({n=2}\) : \({\sup B=\max B=\dfrac32}\).<br>\(-1\) est un minorant. Soit \({\varepsilon&gt;0}\). On choisit \(n\) impair tel que \({n&gt;\dfrac1\varepsilon}\) : c’est possible, car si un entier convient, le suivant convient aussi. Alors \({-1+\dfrac1n&lt;-1+\varepsilon}\). Ainsi \({\inf B=-1}\). Comme \({-1\notin B}\), il n’y a pas de plus petit élément.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>5. Intervalle ou pas ?</h3>
+<ol><li>Écris avec des quantificateurs : « \(X\) n’est pas un intervalle ».</li><li>\({E=\{x\in\mathbb R,\ x^2\ge1\}}\) <span class="co-nowrap">est-il</span> un intervalle ? Et \(\mathbb Q\) ?</li><li>Montre que l’intersection de deux intervalles \(I\) et \(J\) est un intervalle.</li><li>Et leur réunion ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Pars de la caractérisation : pour tous \(a\) et \(b\) dans \(X\) tels que \({a\le b}\), \({[a,b]\subset X}\).</p></details>
+<details><summary>Correction</summary><ol><li>\(\exists a,b\in X,\ \exists c\in\mathbb R,\ a\le c\le b\) et \({c\notin X}\).</li><li>Non pour \(E\) : \(-1\) et \(1\) sont dans \(E\), mais \(0\) n’y est pas. Non pour \(\mathbb Q\) : \(1\) et \(2\) sont dans \(\mathbb Q\), mais \(\sqrt2\), qui est entre les deux, n’y est pas.</li><li>Soit \(a\) et \(b\) dans \({I\cap J}\), avec \({a\le b}\). Ils sont dans \(I\), qui est un intervalle, donc \({[a,b]\subset I}\). De même \({[a,b]\subset J}\). Donc \({[a,b]\subset I\cap J}\) : c’est un intervalle.</li><li>Pas toujours. \({[0,1]\cup[2,3]}\) contient \(1\) et \(2\), mais pas \(\dfrac32\).</li></ol></details></div></article>
+</div>
+
+<div data-course-panel="advanced">
+<h2>Exercices avancés</h2><p class="co-muted">Niveau concours. Prends une feuille et rédige chaque étape.</p>
+
+<article class="co-exo"><div><h3>6. Bornes d’une somme de parties</h3>
+<p>\(A\) et \(B\) sont deux parties non vides et bornées de \(\mathbb R\). On pose \({A+B=\{a+b,\ a\in A,\ b\in B\}}\).</p>
+<ol><li>Montre que \(\sup(A+B)\) existe et que \({\sup(A+B)=\sup A+\sup B}\).</li><li>Que vaut \(\inf(A+B)\) ? Déduis ta réponse de la question 1.</li><li>Trouve les bornes de \({C=\left\{\dfrac1n-\dfrac1m,\ n,m\in\mathbb N^*\right\}}\). <span class="co-nowrap">Sont-elles</span> atteintes ?</li><li><span class="co-nowrap">A-t-on</span> toujours \({\sup\{ab,\ a\in A,\ b\in B\}=\sup A\times\sup B}\) ?</li></ol></div>
+<div><details><summary>Indice</summary><p>1. Pour approcher à \(\varepsilon\) près, approche chaque borne à \(\frac\varepsilon2\) près. 2. Regarde \(-A\) et \(-B\). 4. Pense à des nombres négatifs.</p></details>
+<details><summary>Correction</summary><ol>
+<li>\(A\) et \(B\) sont non vides et majorées, donc \({\alpha=\sup A}\) et \({\beta=\sup B}\) existent. \({A+B}\) est non vide. Pour \({a\in A}\) et \({b\in B}\), \({a+b\le\alpha+\beta}\). Donc \({A+B}\) est majorée par \({\alpha+\beta}\) et sa borne supérieure existe.<br>Soit \({\varepsilon&gt;0}\). Il existe \({a\in A}\) et \({b\in B}\) tels que \({a&gt;\alpha-\dfrac\varepsilon2}\) et \({b&gt;\beta-\dfrac\varepsilon2}\). Alors \({a+b&gt;\alpha+\beta-\varepsilon}\). Par caractérisation, \({\sup(A+B)=\alpha+\beta}\).</li>
+<li>\({A+B}\) est non vide et minorée par \({\inf A+\inf B}\). On sait que \({\inf X=-\sup(-X)}\), et \({-(A+B)=(-A)+(-B)}\). La question 1 donne \(\inf(A+B)=-\sup(-A)-\sup(-B)=\inf A+\inf B\).</li>
+<li>Soit \({U=\left\{\dfrac1n,\ n\in\mathbb N^*\right\}}\). Alors \({C=U+(-U)}\). On a \({\sup U=1}\), atteint pour \({n=1}\). On a \({\inf U=0}\) : \(0\) est un minorant et, pour \({\varepsilon&gt;0}\), Archimède donne \(n\) tel que \({\dfrac1n&lt;\varepsilon}\).<br>Donc \({\sup C=\sup U-\inf U=1}\) et \({\inf C=\inf U-\sup U=-1}\).<br>Elles ne sont pas atteintes : \({\dfrac1n\le1}\) et \({\dfrac1m&gt;0}\) donnent \({\dfrac1n-\dfrac1m&lt;1}\). En échangeant \(n\) et \(m\), \({\dfrac1n-\dfrac1m&gt;-1}\).</li>
+<li>Non. Avec \({A=B=[-2,1]}\), \({\sup A\times\sup B=1}\), mais \({(-2)\times(-2)=4}\) est un des produits.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>7. Un réel et ses décimales</h3>
+<p>Soit \({x\in\mathbb R}\). Pour \({n\in\mathbb N}\), on pose \({d_n=\dfrac{\lfloor10^nx\rfloor}{10^n}}\) et \({e_n=d_n+10^{-n}}\).</p>
+<ol><li>Calcule \(d_n\) et \(e_n\) pour \({x=\sqrt3}\) et \({n=0,1,2}\).</li><li>Montre que \({10\lfloor10^nx\rfloor\le\lfloor10^{n+1}x\rfloor}\). <span class="co-nowrap">Déduis-en</span> \({d_n\le d_{n+1}}\).</li><li>Montre que \({e_{n+1}\le e_n}\).</li><li>Montre que \({\sup\{d_n,\ n\in\mathbb N\}=x}\) et \({\inf\{e_n,\ n\in\mathbb N\}=x}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>\(\lfloor y\rfloor\) est le plus grand entier inférieur ou égal à \(y\) : un entier \({k\le y}\) vérifie donc \({k\le\lfloor y\rfloor}\). Pour la question 4, utilise \({10^n&gt;n}\).</p></details>
+<details><summary>Correction</summary><ol>
+<li>\({1\le\sqrt3&lt;2}\) ; \({1{,}7^2=2{,}89}\) et \({1{,}8^2=3{,}24}\) ; \({1{,}73^2=2{,}9929}\) et \({1{,}74^2=3{,}0276}\). Donc \({d_0=1}\), \({e_0=2}\), puis \({d_1=1{,}7}\), \({e_1=1{,}8}\), puis \({d_2=1{,}73}\), \({e_2=1{,}74}\).</li>
+<li>Soit \({N=\lfloor10^nx\rfloor}\). On a \({N\le10^nx}\), donc \({10N\le10^{n+1}x}\). Or \(10N\) est un entier, donc \({10N\le\lfloor10^{n+1}x\rfloor}\). On divise par \(10^{n+1}\) : \({d_n\le d_{n+1}}\).</li>
+<li>On a \({10^nx&lt;N+1}\), donc \({10^{n+1}x&lt;10(N+1)}\). Comme \({\lfloor10^{n+1}x\rfloor\le10^{n+1}x}\), on a \({\lfloor10^{n+1}x\rfloor&lt;10(N+1)}\). Ce sont deux entiers, donc \({\lfloor10^{n+1}x\rfloor+1\le10(N+1)}\). On divise par \(10^{n+1}\) : \({e_{n+1}\le e_n}\).</li>
+<li>Pour tout \(n\), \({d_n\le x&lt;d_n+10^{-n}=e_n}\). Donc \(\{d_n\}\) est non vide et majorée par \(x\), et \(\{e_n\}\) est non vide et minorée par \(x\).<br>Soit \({\varepsilon&gt;0}\). Archimède donne \({n\in\mathbb N^*}\) tel que \({\dfrac1n&lt;\varepsilon}\). Comme \({10^n&gt;n}\) (récurrence immédiate), \({10^{-n}&lt;\varepsilon}\). Alors \({d_n&gt;x-10^{-n}&gt;x-\varepsilon}\) et \({e_n\le x+10^{-n}&lt;x+\varepsilon}\). Les deux caractérisations donnent le résultat.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>8. Les nombres \({a+b\sqrt2}\)</h3>
+<p>On pose \({G=\{a+b\sqrt2,\ a,b\in\mathbb Z\}}\) et \({u=\sqrt2-1}\).</p>
+<ol><li>Montre que la somme et le produit de deux éléments de \(G\) sont dans \(G\). <span class="co-nowrap">Déduis-en</span> que \({u^n\in G}\) pour tout \({n\in\mathbb N^*}\).</li><li>Montre que \({0&lt;u&lt;\dfrac12}\). <span class="co-nowrap">Déduis-en</span> que, pour tout \({\varepsilon&gt;0}\), \(G\) a un élément dans \(]0,\varepsilon[\).</li><li>Montre que \(G\) est dense dans \(\mathbb R\).</li><li>Quelle est la borne inférieure de \({G\,\cap\,]0,+\infty[}\) ? <span class="co-nowrap">Est-elle</span> atteinte ?</li></ol></div>
+<div><details><summary>Indice</summary><p>2. On a \({2^n&gt;n}\). 3. Reprends la preuve de la densité de \(\mathbb Q\), avec un pas \({g\in G}\) à la place de \(\frac1q\).</p></details>
+<details><summary>Correction</summary><ol>
+<li>Pour \(a,b,c,d\) entiers : \((a+b\sqrt2)+(c+d\sqrt2)=(a+c)+(b+d)\sqrt2\), qui est dans \(G\).<br>De plus \((a+b\sqrt2)(c+d\sqrt2)=(ac+2bd)+(ad+bc)\sqrt2\), qui est aussi dans \(G\).<br>Enfin \({u=-1+1\times\sqrt2\in G}\). Si \({u^n\in G}\), alors \({u^{n+1}=u^n\times u\in G}\). Par récurrence, \({u^n\in G}\) pour tout \({n\ge1}\).</li>
+<li>\({1&lt;2&lt;\dfrac94}\), donc \({1&lt;\sqrt2&lt;\dfrac32}\) et \({0&lt;u&lt;\dfrac12}\).<br>Soit \({\varepsilon&gt;0}\). Archimède donne \({n\in\mathbb N^*}\) tel que \({\dfrac1n&lt;\varepsilon}\). Alors \({0&lt;u^n&lt;\dfrac1{2^n}&lt;\dfrac1n&lt;\varepsilon}\), et \({u^n\in G}\).</li>
+<li>Soit \({a&lt;b}\) deux réels. D’après la question 2, il existe \({g\in G}\) tel que \({0&lt;g&lt;b-a}\). On pose \({p=\left\lfloor\dfrac ag\right\rfloor+1}\). Alors \({p-1\le\dfrac ag&lt;p}\). On multiplie par \({g&gt;0}\) : \({a&lt;pg\le a+g&lt;b}\).<br>Comme \({p\in\mathbb Z}\), \({p=p+0\sqrt2}\) est dans \(G\), donc \({pg\in G}\) par produit. Ainsi \({pg\in G\,\cap\,]a,b[}\) : \(G\) est dense.</li>
+<li>Soit \({P=G\,\cap\,]0,+\infty[}\). \(P\) contient \(u\) et il est minoré par \(0\), donc \(\inf P\) existe. D’après la question 2, pour tout \({\varepsilon&gt;0}\), il existe \({g\in P}\) tel que \({g&lt;0+\varepsilon}\). Donc \({\inf P=0}\). Elle n’est pas atteinte, car \({0\notin P}\).</li></ol></details></div></article>
+</div>

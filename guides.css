@@ -1,0 +1,12 @@
+.public-page .guide{width:min(850px,90%);margin:48px auto 80px;line-height:1.65;color:#344561;overflow-wrap:anywhere}
+.guide header{margin:28px 0;background:#eef5ff;padding:clamp(20px,5vw,50px);border-radius:24px}
+.guide :is(small,section span){color:#1451c9;font-weight:700;letter-spacing:.08em}
+.guide h1,.guide h2{color:#0a2146;letter-spacing:-.035em;line-height:1.15;text-wrap:balance}
+.guide h1{font-size:clamp(30px,5vw,54px);margin:16px 0}
+.guide h2{font-size:clamp(21px,3vw,28px);margin:0 0 12px}
+.guide p{font-size:clamp(16px,2vw,19px);margin:0}
+.guide section{display:grid;grid-template-columns:auto 1fr;gap:clamp(12px,3vw,32px);border-top:1px solid #dbe5f5;padding:30px 0}
+.guide aside{margin:50px 0 0}
+.guide aside a{display:block;border-bottom:1px solid #dbe5f5;padding:14px 0;color:#164eb8}
+.guide aside a:hover{text-decoration:underline}
+.guide .public-button{max-width:100%;white-space:normal;text-align:center;height:auto;min-height:48px}

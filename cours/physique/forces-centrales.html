@@ -1,0 +1,230 @@
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<!-- Mouvements dans un champ de forces centrales conservatives. PCSI, programme officiel de physique, partie 3.7.
+     Texte, formules en LaTeX entre \( \) ou \[ \], figures en SVG. Le reste est fait par /course.js. -->
+<div data-course-panel="course">
+<p data-course-lead>Pourquoi la Lune ne <span class="co-nowrap">tombe-t-elle</span> pas ? Elle tombe, mais elle rate toujours la Terre. Ce chapitre explique les orbites des planètes et des satellites avec deux quantités qui ne changent jamais : le moment cinétique et l’énergie.</p>
+
+<section data-title="1. Force centrale">
+<div>
+<h2>1. Une force qui vise toujours le même point</h2>
+<p>Une force est <b>centrale</b> si sa droite passe toujours par un point fixe \(O\) : \({\vec F=F(r)\,\vec u_r}\). Son moment en \(O\) est nul, donc :</p>
+<div class="co-key">\[\vec L_O=mr^2\dot\theta\,\vec u_z=\text{constante}\]</div>
+<p>Deux conséquences :</p>
+<ul><li>Le mouvement est <b>plan</b> : M reste dans le plan qui contient \(O\) et la vitesse initiale.</li><li>La <b>constante des aires</b> \({C=r^2\dot\theta}\) ne change pas.</li></ul>
+<div class="co-fig"><svg viewBox="0 0 420 240" role="img" aria-label="Loi des aires : le rayon balaie la même aire pendant la même durée, près et loin du centre"><path d="M337.5 118.0L313.8 207.0L319.1 204.2L324.5 201.1L330.0 197.7L335.4 193.9L340.9 189.7L346.4 185.1L351.8 180.0L357.0 174.4L362.1 168.2L366.9 161.4L371.1 153.8L374.8 145.6L377.6 136.8L379.4 127.5L380.0 118.0L379.4 108.5L377.6 99.2L374.8 90.4L371.1 82.2L366.9 74.6L362.1 67.8L357.0 61.6L351.8 56.0L346.4 50.9L340.9 46.3L335.4 42.1L330.0 38.3L324.5 34.9L319.1 31.8L313.8 29.0Z" style="fill:var(--tone-bg);stroke:#7F8DA6;stroke-width:1.4"/><path d="M337.5 118.0L42.8 97.5L42.5 98.9L42.1 100.2L41.8 101.6L41.5 102.9L41.3 104.3L41.0 105.7L40.8 107.0L40.6 108.4L40.5 109.8L40.3 111.1L40.2 112.5L40.1 113.9L40.1 115.3L40.0 116.6L40.0 118.0L40.0 119.4L40.1 120.7L40.1 122.1L40.2 123.5L40.3 124.9L40.5 126.2L40.6 127.6L40.8 129.0L41.0 130.3L41.3 131.7L41.5 133.1L41.8 134.4L42.1 135.8L42.5 137.1L42.8 138.5Z" style="fill:#DCE6FB;stroke:#7F8DA6;stroke-width:1.4"/><ellipse cx="210" cy="118" rx="170" ry="112.4" class="curve"/><circle cx="337.5" cy="118" r="7" fill="#121E35"/><text class="it" x="327.5" y="148" font-size="20">O</text><text class="sm" x="96" y="124" font-weight="700">lent</text><text class="sm vt" x="268" y="60" font-weight="700">rapide</text></svg></div>
+<p>C’est la <b>loi des aires</b> : le rayon \(OM\) balaie des aires égales en des durées égales.</p>
+<div class="co-key">\[\frac{d\mathcal A}{dt}=\frac C2\]</div>
+</div>
+<aside><div><b>Ce que ça veut dire</b>Près du centre, le point va vite. Loin, il va lentement.</div><div><b class="is-trap">Piège</b>Une orbite ne passe pas « autour de l’axe des pôles ». Son plan contient toujours le <b>centre</b> de la Terre.</div></aside>
+</section>
+
+<section data-title="2. L'énergie effective">
+<div>
+<h2>2. Ramener le problème à une dimension</h2>
+<p>La force est conservative. L’énergie mécanique est donc constante :</p>
+<p>\[E_m=\tfrac12m\left(\dot r^2+r^2\dot\theta^2\right)+E_p(r)\]</p>
+<p>On remplace \(\dot\theta\) par \(\dfrac{C}{r^2}\) :</p>
+<div class="co-key">\[E_m=\frac12m\dot r^2+E_{p,eff}(r)\]\[E_{p,eff}(r)=\frac{mC^2}{2r^2}+E_p(r)\]</div>
+<p>Il ne reste que \(r\). On lit alors le mouvement sur la courbe de l’<b>énergie potentielle effective</b>, comme pour une bille dans un creux : le point ne va que là où \({E_{p,eff}\le E_m}\).</p>
+</div>
+<aside><div><b>Le terme en \(1/r^2\)</b>C’est la <b>barrière centrifuge</b>. Elle empêche de tomber au centre, dès que \(C\ne0\).</div><div><b>Pourquoi « effective » ?</b>Elle contient un morceau d’énergie cinétique, celui de la rotation.</div></aside>
+</section>
+
+<section data-title="3. Le cas de Newton">
+<div>
+<h2>3. La gravitation</h2>
+<p>Un astre à symétrie sphérique attire comme si toute sa masse \(M\) était en son centre :</p>
+<div class="co-key">\[\vec F=-G\frac{Mm}{r^2}\,\vec u_r\]\[E_p=-G\frac{Mm}{r}\]</div>
+<p>On lance un satellite à la distance \(r_0\), perpendiculairement au rayon. \(v_0\) est la vitesse qui donne un cercle. On change la vitesse de départ :</p>
+<div class="co-fig co-lab" data-lab="orbite">
+<div class="co-row"><label for="coOrbite"><b>Vitesse de départ :</b></label><output for="coOrbite"></output></div>
+<div class="co-row"><input id="coOrbite" type="range" min="0" max="10" step="1" value="6"></div>
+<div><svg data-plot="orbit" viewBox="0 0 420 300" role="img" aria-label="Trajectoire autour de l’astre selon la vitesse de départ"></svg><p>La trajectoire. Le départ est à droite</p></div>
+<div><svg data-plot="energy" viewBox="0 0 300 300" role="img" aria-label="Énergie potentielle effective et niveau de l’énergie mécanique"></svg><p>\(E_{p,eff}(r)\), et \(E_m\) en pointillés</p></div>
+<div class="co-row is-picks"><button type="button" data-q="4">Cercle</button><button type="button" data-q="6">Ellipse</button><button type="button" data-q="9">Évasion</button></div>
+</div>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Énergie</th><th>État</th><th>Trajectoire</th></tr></thead><tbody>
+<tr><td><b>\(E_m\) minimale</b></td><td>Lié</td><td>Cercle</td></tr>
+<tr><td><b>\(E_m&lt;0\)</b></td><td>Lié</td><td>Ellipse</td></tr>
+<tr><td><b>\({E_m=0}\)</b></td><td>De diffusion, tout juste</td><td>Parabole</td></tr>
+<tr><td><b>\({E_m>0}\)</b></td><td>De diffusion</td><td>Hyperbole</td></tr>
+</tbody></table></div>
+</div>
+<aside><div><b>À savoir</b>Ces formes sont <b>affirmées</b>. Les formules de Binet ne sont pas exigibles.</div><div><b>Deux masses</b>La masse qui résiste (\(ma\)) et celle qui attire (\(GMm/r^2\)) sont la même. C’est pour ça que \(m\) disparaît toujours.</div></aside>
+</section>
+
+<section data-title="4. Les lois de Kepler">
+<div>
+<h2>4. Les trois lois de Kepler</h2>
+<div class="co-fig"><svg viewBox="0 0 420 266" role="img" aria-label="Ellipse de Kepler : le Soleil à un foyer, demi-grand axe a"><ellipse cx="210" cy="112" rx="170" ry="112.4" class="curve"/><path class="dash" d="M40 118H380"/><circle cx="337" cy="118" r="11" fill="#E9A23B"/><circle cx="83" cy="118" r="3.5" fill="#121E35"/><circle cx="210" cy="118" r="3" fill="#121E35"/><text class="sm" x="330" y="152" text-anchor="middle" font-weight="700">Soleil</text><text class="sm mu" x="100" y="144" text-anchor="middle">autre foyer</text><path class="w" d="M337 118L139.3 15.8"/><circle cx="139.3" cy="15.8" r="9" fill="#2451C6"/><text class="it" x="246" y="62" font-size="20">r</text><text class="sm" x="123.3" y="47.8" text-anchor="middle">planète</text><path class="dash" d="M210 254V118M380 254V118"/><path class="ax" d="M214 248H376"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(212 248) rotate(270)"/><path class="ax" d="M-6 9L0 0L6 9" transform="translate(378 248) rotate(90)"/><text class="it" x="330" y="240" font-size="20">a</text></svg></div>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Loi</th><th>Énoncé</th></tr></thead><tbody>
+<tr><td><b>1. Orbites</b></td><td>Chaque planète décrit une ellipse. Le Soleil est à l’un des foyers</td></tr>
+<tr><td><b>2. Aires</b></td><td>Le rayon Soleil-planète balaie des aires égales en des durées égales</td></tr>
+<tr><td><b>3. Périodes</b></td><td>\(\dfrac{T^2}{a^3}\) est le même pour toutes les planètes</td></tr>
+</tbody></table></div>
+<div class="co-key">\[\frac{T^2}{a^3}=\frac{4\pi^2}{GM}\]</div>
+<p>\(a\) est le <b>demi-grand axe</b>. Pour un cercle, c’est le rayon.</p>
+</div>
+<aside><div><b class="is-trap">Piège</b>\(M\) est la masse de l’astre <b>au centre</b>. Le rapport n’est pas le même autour de la Terre et autour du Soleil.</div><div><b>L’usage</b>On observe une lune, on mesure \(T\) et \(a\) : on pèse la planète.</div></aside>
+</section>
+
+<section data-title="5. L'orbite circulaire">
+<div>
+<h2>5. L’orbite circulaire, à savoir refaire</h2>
+<p>La deuxième loi, sur \(\vec u_r\) : \({m\dfrac{v^2}{r}=G\dfrac{Mm}{r^2}}\).</p>
+<div class="co-key">\[v=\sqrt{\frac{GM}{r}}\]\[T=2\pi\sqrt{\frac{r^3}{GM}}\]</div>
+<p>Plus le satellite est haut, plus il va <b>lentement</b>. Côté énergie :</p>
+<div class="co-key">\[E_c=-\frac12E_p\]\[E_m=-G\frac{Mm}{2r}\]</div>
+<p>Pour une ellipse, on admet la même formule avec le demi-grand axe :</p>
+<div class="co-key">\[E_m=-G\frac{Mm}{2a}\]</div>
+</div>
+<aside><div><b>Paradoxe</b>Un satellite freiné par l’air perd de l’énergie, donc il descend… et il <b>accélère</b>.</div><div><b>Vérifie</b>\(E_m&lt;0\) pour toute orbite fermée.</div></aside>
+</section>
+
+<section data-title="6. Les satellites">
+<div>
+<h2>6. Les satellites de la Terre</h2>
+<p>On prend \(GM=3{,}99\times10^{14}\ \mathrm{m^3\cdot s^{-2}}\) et un rayon terrestre de 6370 km.</p>
+<div class="co-scroll"><table class="co-stack"><thead><tr><th>Orbite</th><th>Altitude et période</th><th>Mission</th></tr></thead><tbody>
+<tr><td><b>Basse</b></td><td>400 km, 92 min</td><td>Station spatiale, photos, météo</td></tr>
+<tr><td><b>Moyenne</b></td><td>20 200 km, 12 h</td><td>GPS et navigation</td></tr>
+<tr><td><b>Géostationnaire</b></td><td>35 800 km, 23 h 56 min</td><td>Télévision, météo</td></tr>
+</tbody></table></div>
+<p>Un satellite <b>géostationnaire</b> reste <span class="co-nowrap">au-dessus</span> du même point du sol. Il lui faut :</p>
+<ul><li>la même période que la Terre : cela fixe l’altitude ;</li><li>un cercle, parcouru dans le même sens que la Terre ;</li><li>une orbite dans le <b>plan de l’équateur</b> : ce plan doit contenir le centre de la Terre et être perpendiculaire à l’axe des pôles.</li></ul>
+</div>
+<aside><div><b class="is-trap">Piège</b>Il n’y a pas de satellite géostationnaire <span class="co-nowrap">au-dessus</span> de Rabat. Ta parabole vise le sud, vers l’équateur.</div><div><b>23 h 56</b>C’est la durée d’un tour de la Terre par rapport aux étoiles.</div></aside>
+</section>
+
+<section data-title="7. Vitesses cosmiques">
+<div>
+<h2>7. Les deux vitesses cosmiques</h2>
+<p>La <b>première</b> est la vitesse d’un satellite au ras du sol. La <b>seconde</b> est celle qu’il faut pour partir sans jamais revenir : \({E_m=0}\).</p>
+<div class="co-key">\[v_1=\sqrt{\frac{GM}{R_T}}=7{,}9\ \mathrm{km\cdot s^{-1}}\]\[v_2=\sqrt{\frac{2GM}{R_T}}=11{,}2\ \mathrm{km\cdot s^{-1}}\]</div>
+<p>La seconde est \(\sqrt2\) fois la première. Elle s’appelle aussi <b>vitesse de libération</b>. Elle ne dépend pas de la masse de la fusée, ni de la direction du tir.</p>
+</div>
+<aside><div><b>Avec \(g\)</b>Au sol, \({g=\dfrac{GM}{R_T^2}}\), donc \({v_1=\sqrt{gR_T}}\).</div></aside>
+</section>
+
+<section data-title="8. Force répulsive">
+<div>
+<h2>8. Quand la force repousse</h2>
+<p>Deux charges de même signe se repoussent : \({E_p=\dfrac{q_1q_2}{4\pi\varepsilon_0r}>0}\). Alors \(E_{p,eff}\) diminue sans jamais avoir de creux. Il n’y a <b>aucun état lié</b> : la particule arrive, s’approche jusqu’à une distance minimale, et repart sur une hyperbole.</p>
+<p>En 1911, Rutherford a envoyé des particules \(\alpha\) sur une feuille d’or. Certaines revenaient en arrière. Il en a déduit que la charge positive tient dans un <b>noyau</b> minuscule. C’est l’exercice 7.</p>
+</div>
+<aside><div><b>Au plus près</b>\({\dot r=0}\), donc toute l’énergie est dans \(E_{p,eff}\).</div></aside>
+</section>
+
+<section data-title="9. Avec Python">
+<div>
+<h2>9. Tracer une orbite, en Python</h2>
+<p>On choisit des unités où \({GM=1}\). On avance pas à pas, en calculant la vitesse avant la position :</p>
+<pre><code>import numpy as np
+import matplotlib.pyplot as plt
+
+dt, N = 0.001, 20000
+x, y = np.zeros(N+1), np.zeros(N+1)
+x[0], vx, vy = 1, 0, 1.2
+for i in range(N):
+    r3 = (x[i]**2 + y[i]**2)**1.5
+    vx = vx - x[i]/r3 * dt
+    vy = vy - y[i]/r3 * dt
+    x[i+1] = x[i] + vx*dt
+    y[i+1] = y[i] + vy*dt
+
+plt.plot(x, y)
+plt.plot(0, 0, "o")
+plt.axis("equal")
+plt.show()</code></pre>
+<p>Avec 1, tu obtiens un cercle. Avec 1,2, une ellipse. Au-dessus de 1,42, la courbe ne se referme plus.</p>
+</div>
+<aside><div><b>Pour vérifier</b>Trace aussi l’énergie : elle doit rester presque constante.</div></aside>
+</section>
+
+<section data-title="La méthode">
+<div>
+<h2>La méthode pour une force centrale</h2>
+<ol><li><b>Référentiel</b> géocentrique ou héliocentrique, supposé galiléen.</li><li><b>Moment cinétique</b> : mouvement plan, \({r^2\dot\theta=C}\).</li><li><b>Énergie</b> : \(E_m=\tfrac12m\dot r^2+E_{p,eff}(r)\).</li><li><b>Aux points extrêmes</b>, \({\dot r=0}\) et \(\vec v\perp\overrightarrow{OM}\) : écris \(C\) et \(E_m\) en ces deux points.</li><li><b>Un cercle ?</b> Une ligne de deuxième loi suffit.</li></ol>
+</div>
+<aside><div><b>Le contrôle</b>\(r\) se mesure depuis le <b>centre</b>. Ajoute le rayon de la Terre à l’altitude.</div></aside>
+</section>
+
+</div>
+
+<div data-course-panel="summary">
+<div class="co-bar"><div><h2>La fiche</h2><p>Cache les formules, <span class="co-nowrap">dis-les</span> de tête, puis vérifie.</p></div><button type="button" class="in-button" data-course-hide>Tout cacher</button></div>
+<div class="co-rows">
+<div><div><b>Force centrale</b><small>Ce qui se conserve</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\vec L_O=mr^2\dot\theta\,\vec u_z}\)</span></button></div>
+<div><div><b>Loi des aires</b><small>Avec \({C=r^2\dot\theta}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\dfrac{d\mathcal A}{dt}=\dfrac C2}\)</span></button></div>
+<div><div><b>Énergie effective</b><small>Force centrale</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(E_{p,eff}=\dfrac{mC^2}{2r^2}+E_p(r)\)</span></button></div>
+<div><div><b>Gravitation</b><small>Énergie potentielle</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({E_p=-G\dfrac{Mm}{r}}\)</span></button></div>
+<div><div><b>État lié</b><small>Signe de l’énergie</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(E_m&lt;0\)</span></button></div>
+<div><div><b>Troisième loi de Kepler</b><small>Astre central de masse \(M\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({\dfrac{T^2}{a^3}=\dfrac{4\pi^2}{GM}}\)</span></button></div>
+<div><div><b>Vitesse sur un cercle</b><small>Rayon \(r\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({v=\sqrt{\dfrac{GM}{r}}}\)</span></button></div>
+<div><div><b>Énergie sur un cercle</b><small>Rayon \(r\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({E_m=-G\dfrac{Mm}{2r}}\)</span></button></div>
+<div><div><b>Énergie sur une ellipse</b><small>Demi-grand axe \(a\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({E_m=-G\dfrac{Mm}{2a}}\)</span></button></div>
+<div><div><b>Première vitesse cosmique</b><small>Au ras du sol</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\({v_1=\sqrt{\dfrac{GM}{R_T}}\approx7{,}9\ \mathrm{km\cdot s^{-1}}}\)</span></button></div>
+<div><div><b>Vitesse de libération</b><small>\({E_m=0}\)</small></div><button type="button" class="co-formula" aria-pressed="false"><span>\(v_2=\sqrt{\dfrac{2GM}{R_T}}\approx11{,}2\ \mathrm{km\cdot s^{-1}}\)</span></button></div>
+<div><div><b>Géostationnaire</b><small>Altitude et plan</small></div><button type="button" class="co-formula" aria-pressed="false"><span>35 800 km, dans le plan de l’équateur</span></button></div>
+</div>
+<p class="co-traps"><b>Les 3 pièges.</b> \(r\) part du centre, pas du sol. Plus haut veut dire plus lent. \(M\) est la masse de l’astre central, pas celle du satellite.</p>
+</div>
+
+<div data-course-panel="easy">
+<h2>Exercices faciles</h2><p class="co-muted">Cherche d’abord seul. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>1. La Station spatiale</h3>
+<p>La Station spatiale internationale tourne à 400 km d’altitude. \(GM=3{,}99\times10^{14}\ \mathrm{m^3\cdot s^{-2}}\) et \({R_T=6370\ \mathrm{km}}\).</p>
+<ol><li>Calcule sa vitesse.</li><li>Calcule sa période.</li><li>Combien de levers de soleil voient les astronautes en 24 h ?</li></ol></div>
+<div><details><summary>Indice</summary><p>\({r=R_T+h}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({r=6{,}77\times10^6\ \mathrm m}\), donc \({v=7{,}7\ \mathrm{km\cdot s^{-1}}}\).</li><li>\(T=\dfrac{2\pi r}{v}=5{,}5\times10^3\ \mathrm s=92\ \mathrm{min}\).</li><li>Entre 15 et 16.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>2. Peser le Soleil</h3>
+<p>La Terre tourne à \({1{,}50\times10^{11}\ \mathrm m}\) du Soleil, en 365,25 jours. \({G=6{,}67\times10^{-11}}\) en unités SI.</p>
+<ol><li>Écris la troisième loi de Kepler.</li><li>Calcule la masse du Soleil.</li><li><span class="co-nowrap">Peut-on</span> calculer la masse de la Terre avec ces données ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Convertis la période en secondes.</p></details>
+<details><summary>Correction</summary><ol><li>\({\dfrac{T^2}{r^3}=\dfrac{4\pi^2}{GM_S}}\).</li><li>\({T=3{,}16\times10^7\ \mathrm s}\) et \(M_S=\dfrac{4\pi^2r^3}{GT^2}=2{,}0\times10^{30}\ \mathrm{kg}\).</li><li>Non : elle s’est simplifiée. Il faut regarder la Lune ou un satellite.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>3. L’année de Jupiter</h3>
+<p>Jupiter fait le tour du Soleil en 11,9 ans.</p>
+<ol><li>Écris la troisième loi pour Jupiter et pour la Terre.</li><li>À combien de fois la distance Terre-Soleil se trouve Jupiter ?</li><li>Laquelle des deux planètes va le plus vite ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Fais le rapport des deux : le Soleil est le même.</p></details>
+<details><summary>Correction</summary><ol><li>\(\left(\dfrac{T_J}{T_T}\right)^2=\left(\dfrac{a_J}{a_T}\right)^3\).</li><li>\({11{,}9^{2/3}=5{,}2}\).</li><li>La Terre : \(v\) diminue comme \(\dfrac{1}{\sqrt r}\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>4. Le prix d’une mise en orbite</h3>
+<p>On veut mettre un satellite de 1,0 tonne sur une orbite circulaire à 400 km. On néglige la rotation de la Terre et l’air.</p>
+<ol><li>Quelle est son énergie mécanique au sol, au repos ?</li><li>Et sur l’orbite ?</li><li>Quelle énergie <span class="co-nowrap">faut-il</span> lui donner ?</li><li>Convertis en kilowattheures. Pourquoi une fusée en <span class="co-nowrap">brûle-t-elle</span> beaucoup plus ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Au sol : \({-GMm/R_T}\). Sur l’orbite : \({-GMm/(2r)}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({-6{,}26\times10^{10}\ \mathrm J}\).</li><li>\({-2{,}95\times10^{10}\ \mathrm J}\).</li><li>\({3{,}3\times10^{10}\ \mathrm J}\).</li><li>Environ 9200 kWh. La fusée doit aussi soulever son carburant et ses étages.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>5. S’échapper de la Lune</h3>
+<p>La Lune a une masse de \({7{,}35\times10^{22}\ \mathrm{kg}}\) et un rayon de 1740 km.</p>
+<ol><li>Retrouve l’expression de la vitesse de libération.</li><li><span class="co-nowrap">Calcule-la</span> pour la Lune.</li><li>Les molécules d’un gaz à 400 K vont à quelques centaines de mètres par seconde, mais quelques-unes vont bien plus vite. Pourquoi la Lune <span class="co-nowrap">n’a-t-elle</span> pas d’atmosphère ?</li><li>Quel rayon devrait avoir la Terre pour que cette vitesse soit \(c\) ?</li></ol></div>
+<div><details><summary>Indice</summary><p>Écris \({E_m=0}\) au départ.</p></details>
+<details><summary>Correction</summary><ol><li>\({\tfrac12mv^2-G\dfrac{Mm}{R}=0}\).</li><li>\({2{,}4\ \mathrm{km\cdot s^{-1}}}\).</li><li>Les plus rapides dépassent cette vitesse et partent. Petit à petit, tout le gaz s’en va.</li><li>\({R=\dfrac{2GM}{c^2}=9\ \mathrm{mm}}\).</li></ol></details></div></article>
+
+</div>
+
+<div data-course-panel="advanced">
+<h2>Exercices avancés</h2><p class="co-muted">Les mêmes idées, avec plus d’étapes. Ouvre l’indice si tu bloques, puis la correction.</p>
+
+<article class="co-exo"><div><h3>6. Monter à l’orbite géostationnaire</h3>
+<p>Un satellite est sur un cercle de rayon \({r_1=6770\ \mathrm{km}}\). On veut l’amener sur un cercle de rayon \({r_2=42\ 200\ \mathrm{km}}\). On passe par une demi-ellipse qui touche les deux cercles.</p>
+<div class="co-fig is-plain"><svg viewBox="0 0 360 330" style="max-width:330px" role="img" aria-label="Demi-ellipse de transfert entre une orbite basse et une orbite haute"><circle cx="170" cy="165" r="42" class="v" style="fill:none;stroke:#2451C6"/><circle cx="170" cy="165" r="140" class="v" style="fill:none;stroke:#2451C6"/><path class="curve" d="M212.0 165.0L211.9 161.0L211.5 157.0L210.9 153.0L210.0 149.1L208.9 145.2L207.5 141.3L206.0 137.5L204.1 133.8L202.1 130.2L199.8 126.7L197.3 123.2L194.6 119.9L191.7 116.7L188.6 113.7L185.3 110.8L181.9 108.0L178.3 105.4L174.5 103.0L170.6 100.7L166.5 98.6L162.3 96.7L158.0 94.9L153.6 93.4L149.1 92.1L144.6 90.9L139.9 90.0L135.2 89.3L130.5 88.7L125.8 88.4L121.0 88.3L116.2 88.4L111.5 88.7L106.8 89.3L102.1 90.0L97.4 90.9L92.9 92.1L88.4 93.4L84.0 94.9L79.7 96.7L75.5 98.6L71.4 100.7L67.5 103.0L63.7 105.4L60.1 108.0L56.7 110.8L53.4 113.7L50.3 116.7L47.4 119.9L44.7 123.2L42.2 126.7L39.9 130.2L37.9 133.8L36.0 137.5L34.5 141.3L33.1 145.2L32.0 149.1L31.1 153.0L30.5 157.0L30.1 161.0L30.0 165.0"/><path class="v" d="M-6 9L0 0L6 9" transform="translate(119.2 88.3) rotate(270)"/><circle cx="170" cy="165" r="8" fill="#121E35"/><circle cx="212" cy="165" r="6" fill="var(--tone)"/><circle cx="30" cy="165" r="6" fill="var(--tone)"/><text class="it vt" x="222" y="171" font-size="20">P</text><text class="it vt" x="42" y="189" font-size="20">A</text><path class="ax" d="M170 165L195.2 198.6M170 165L219 296.2"/><text class="it" x="200" y="223" font-size="20">r<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">1</tspan></text><text class="it" x="216" y="269" font-size="20">r<tspan font-size="70%" dy="5" font-style="normal" font-family="KaTeX_Main">2</tspan></text></svg></div>
+<ol><li>Quel est le demi-grand axe de l’ellipse ?</li><li>Calcule la vitesse \(v_1\) sur le premier cercle.</li><li>Calcule la vitesse \(v_P\) qu’il faut au départ de l’ellipse. Quelle augmentation de vitesse <span class="co-nowrap">faut-il</span> ?</li><li>Quelle est la vitesse \(v_A\) à l’arrivée ? Que <span class="co-nowrap">faut-il</span> faire là-haut ?</li><li>Combien de temps dure le voyage ?</li></ol></div>
+<div><details><summary>Indice</summary><p>\(\tfrac12v^2-\dfrac{GM}{r}=-\dfrac{GM}{2a}\), et \({r_1v_P=r_2v_A}\).</p></details>
+<details><summary>Correction</summary><ol><li>\(a=\dfrac{r_1+r_2}{2}=24\ 500\ \mathrm{km}\).</li><li>\({v_1=7{,}7\ \mathrm{km\cdot s^{-1}}}\).</li><li>\(v_P=\sqrt{GM\left(\dfrac{2}{r_1}-\dfrac1a\right)}=10{,}1\ \mathrm{km\cdot s^{-1}}\) : il faut \({2{,}4\ \mathrm{km\cdot s^{-1}}}\) de plus.</li><li>\(v_A=v_P\dfrac{r_1}{r_2}=1{,}6\ \mathrm{km\cdot s^{-1}}\). Le cercle demande \({\sqrt{GM/r_2}=3{,}1\ \mathrm{km\cdot s^{-1}}}\) : il faut encore accélérer de \({1{,}5\ \mathrm{km\cdot s^{-1}}}\).</li><li>Une demi-période : \({\pi\sqrt{\dfrac{a^3}{GM}}=1{,}9\times10^4\ \mathrm s}\), soit 5 h 18 min.</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>7. L’expérience de Rutherford</h3>
+<p>Une particule \(\alpha\) (charge \(2e\)) d’énergie 5,0 MeV arrive de très loin vers un noyau d’or (charge \(79e\)), supposé fixe. \({\dfrac{1}{4\pi\varepsilon_0}=9{,}0\times10^9}\) en unités SI.</p>
+<ol><li>Elle arrive droit sur le noyau. Écris la conservation de l’énergie entre l’infini et le point le plus proche.</li><li>Calcule cette distance minimale \(d\).</li><li>Que <span class="co-nowrap">peut-on</span> dire du rayon du noyau ?</li><li>Maintenant, sa droite de départ passe à la distance \(b\) du noyau. Exprime \(C\) avec \(b\) et \(v_0\).</li><li>Montre que la distance minimale vérifie \({r^2-d\,r-b^2=0}\). <span class="co-nowrap">Calcule-la</span> pour \({b=d}\).</li></ol></div>
+<div><details><summary>Indice</summary><p>À l’infini, \({E_m=\tfrac12mv_0^2=E}\) et \({L=mv_0b}\). Au plus près, \({\dot r=0}\).</p></details>
+<details><summary>Correction</summary><ol><li>\({E=\dfrac{2\times79\,e^2}{4\pi\varepsilon_0\,d}}\).</li><li>\({d=4{,}6\times10^{-14}\ \mathrm m}\).</li><li>Il est plus petit que ça : dix mille fois plus petit que l’atome, au moins.</li><li>\({C=v_0b}\).</li><li>\({E=E\,\dfrac{b^2}{r^2}+E\,\dfrac dr}\). Pour \({b=d}\) : \(r=\dfrac{1+\sqrt5}{2}\,d=7{,}4\times10^{-14}\ \mathrm m\).</li></ol></details></div></article>
+
+<article class="co-exo"><div><h3>8. Le voyage de Halley</h3>
+<p>La comète de Halley repasse tous les 75 ans. Sa distance minimale au Soleil est 0,59 fois la distance Terre-Soleil, \({d_T=1{,}50\times10^{11}\ \mathrm m}\). \(GM_S=1{,}33\times10^{20}\ \mathrm{m^3\cdot s^{-2}}\).</p>
+<ol><li>Calcule son demi-grand axe, en unités de \(d_T\).</li><li>À quelle distance maximale <span class="co-nowrap">va-t-elle</span> ?</li><li>Calcule sa vitesse au plus près du Soleil.</li><li>Et au plus loin ?</li><li>Montre que son énergie mécanique est négative. Conclus.</li></ol></div>
+<div><details><summary>Indice</summary><p>Compare à la Terre avec la troisième loi. Le grand axe est la somme des deux distances extrêmes.</p></details>
+<details><summary>Correction</summary><ol><li>\({a=75^{2/3}=17{,}8}\).</li><li>\({2\times17{,}8-0{,}59=35{,}0}\).</li><li>\(v=\sqrt{GM_S\left(\dfrac2r-\dfrac1a\right)}=54\ \mathrm{km\cdot s^{-1}}\).</li><li>\({54\times\dfrac{0{,}59}{35{,}0}=0{,}92\ \mathrm{km\cdot s^{-1}}}\).</li><li>\(E_m=-\dfrac{GM_Sm}{2a}&lt;0\) : elle est liée au Soleil, elle reviendra. Prochain passage : 2061.</li></ol></details></div></article>
+
+</div>

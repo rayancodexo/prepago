@@ -47,7 +47,7 @@ with Site() as site:
 
     page, problems = site.open('/', 'wide', {'mode': 'signed-out'}, wait=1000)
     xp = page.evaluate("[...document.querySelectorAll('.xp-table li')].map(li => li.innerText.replace(/\\s+/g, ' ').trim())")
-    check('XP section lists the real rewards', xp == ['Cours +10 XP', 'Résumé +15 XP', 'Exercices faciles +20 XP', 'Exercices avancés +30 XP', 'Chapitre maîtrisé +25 XP', 'Tâche terminée +25 XP', 'Épreuve CNC terminée +150 XP', 'Concentration 2 XP / minute'], xp)
+    check('XP section lists the real rewards', xp == ['Cours +10 XP', 'Résumé +15 XP', 'Exercices faciles +20 XP', 'Exercices avancés +30 XP', 'Chapitre terminé +25 XP', 'Tâche terminée +25 XP', 'Épreuve CNC terminée +150 XP', 'Concentration 2 XP / minute'], xp)
     check('the example leaderboard is labelled as an example', 'Exemple' in page.inner_text('.home-xp-visual'))
     check('one laptop video and one phone video on the page', page.evaluate("document.querySelectorAll('#prepagoLanding video').length") == 2)
     page.context.close()

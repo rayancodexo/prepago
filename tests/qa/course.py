@@ -144,6 +144,20 @@ with Site() as site:
     click(page, '.co-end [data-course-part=summary]')
     check('the next step opens at its first line', text(page, '[data-course-panel=summary] h2') == 'La fiche' and count(page, '.co-toc') == 0 and page.evaluate('scrollY') == 0)
     formulas = count(page, '.co-formula>span')
+    click(page, '[data-recall-start]')
+    check('the sheet stays out of sight during recall', count(page, '.co-formula') == 0)
+    for turn in range(3):
+        click(page, '[data-recall-show]')
+        correct = page.evaluate("""() => {
+          const cue = document.querySelector('.co-cue').textContent;
+          const row = [...document.querySelectorAll('.co-rows > div')].find(r => r.firstElementChild.textContent === cue);
+          return [...document.querySelectorAll('.co-choice')].findIndex(c => c.textContent === row.querySelector('.co-formula').textContent);
+        }""")
+        check('choice comes from the matching sheet row', correct >= 0)
+        page.locator('.co-choice').nth(correct if turn else (correct + 1) % 3).press('Enter')
+        check('one answer per prompt with corrective feedback', ('Bonne réponse' if turn else 'À revoir') in text(page, '.co-recall') and count(page, '.co-choice') == 0)
+        click(page, '[data-recall-next]')
+    check('recall is scored separately from steps and XP', '2/3' in text(page, '.co-recall') and chapter(page, 'steps') == ['course'] and page.evaluate('state.xp') == before + 10)
     click(page, '[data-course-hide]')
     check('the formulas hide together', formulas >= 8 and count(page, '.co-formula>span') == 0 and text(page, '[data-course-hide]') == 'Tout montrer', formulas)
     click(page, '.co-formula')
@@ -164,6 +178,7 @@ with Site() as site:
     # ---- Leaving -----------------------------------------------------------------------------------
     click(page, '[data-course-close]', 600)
     check('the link at the top returns to the chapter, ticked', count(page, '.co') == 0 and count(page, ROW + ' .in-step.is-done') == 5 and page.evaluate("document.activeElement?.dataset.courseOpen") == CHAPTER)
+    check('declared completion and recall are distinct', 'Fin déclarée' in text(page, ROW) and '2/3' in text(page, ROW))
     click(page, ROW + ' [data-course-open]', 700)
     page.go_back()
     page.wait_for_timeout(500)

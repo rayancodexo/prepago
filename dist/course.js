@@ -2522,6 +2522,113 @@ mpNormeOperateur(lab) {
     };
   }
 
+  // One local result per sheet. Neither completion nor XP counts as a correct answer.
+  function recallKey(chapter, piece) {
+    const user = window.PrepagoAccount?.userId;
+    return user && 'prepago.recall.v1.' + user + '.' + chapter.curriculumId + '.' + piece.file;
+  }
+  function recallResult(chapter, piece) {
+    const key = recallKey(chapter, piece);
+    if (!key) return null;
+    try {
+      const result = JSON.parse(localStorage.getItem(key));
+      if ([0, 1, 2, 3].includes(result?.score) && Number.isFinite(result.time)) return result;
+    } catch {}
+    return null;
+  }
+  function recallLabel(chapter) {
+    if (!courseOf(chapter)) return '';
+    const pieces = piecesOf(chapter);
+    const last = pieces.map((piece, i) => ({ ...recallResult(chapter, piece), part: i + 1 }))
+      .filter(item => item.time).sort((a, b) => b.time - a.time)[0];
+    return last ? `Dernier QCM${pieces.length > 1 ? ' (partie ' + last.part + ')' : ''} · ${last.score}/3` : '';
+  }
+
+  // Pair each prompt with the answer printed on this sheet. Take the alternatives
+  // from other rows of the same sheet, before KaTeX has typeset the formulas.
+  function mountRecall(sheet, chapter, piece) {
+    const cards = [], prompts = new Set(), answers = new Set();
+    for (const row of sheet.querySelectorAll('.co-rows > div, details')) {
+      const cue = row.querySelector('summary') || row.querySelector('.co-formula')?.previousElementSibling;
+      const answer = row.querySelector('.co-formula, p');
+      if (!cue || !answer || prompts.has(cue.textContent) || answers.has(answer.textContent)) continue;
+      prompts.add(cue.textContent);
+      answers.add(answer.textContent);
+      cards.push({ cue: cue.innerHTML, answer: answer.innerHTML });
+    }
+    if (cards.length < 3) return;
+    const key = recallKey(chapter, piece), box = document.createElement('div');
+    box.className = 'co-recall';
+    sheet.prepend(box);
+    function draw(html, move = true) {
+      box.innerHTML = html;
+      if (move) {
+        typeset(box.firstElementChild);
+        box.querySelector('[tabindex], button').focus();
+      }
+    }
+    function intro(move) {
+      const result = recallResult(chapter, piece);
+      sheet.classList.remove('is-testing');
+      draw(`<div><strong tabindex="-1">Rappel · 3 questions</strong>
+        <p>Les étapes et les XP reflètent ton travail déclaré. Ce QCM vérifie trois points de la fiche.</p>
+        ${result ? `<p>Dernier QCM sur cet appareil · ${result.score}/3</p>` : ''}
+        <button type="button" class="in-button" data-recall-start>Tester ma mémoire</button></div>`, move);
+      box.querySelector('[data-recall-start]').onclick = start;
+    }
+    function shuffle(list) {
+      for (let i = list.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [list[i], list[j]] = [list[j], list[i]];
+      }
+      return list;
+    }
+    function start() {
+      sheet.classList.add('is-testing');
+      const questions = shuffle(cards.slice()).slice(0, 3);
+      let score = 0;
+      function question(index) {
+        const card = questions[index];
+        const choices = shuffle([card, ...shuffle(cards.filter(c => c !== card)).slice(0, 2)]);
+        draw(`<div><div tabindex="-1">Question ${index + 1}/3 · Retrouve la réponse de tête, puis choisis-la.</div>
+          <div class="co-cue">${card.cue}</div>
+          <button type="button" class="in-button" data-recall-show>Voir les choix</button>
+          <div hidden>${choices.map(c => `<button type="button" class="co-choice">${c.answer}</button>`).join('')}</div>
+          <button type="button" class="co-link" data-recall-exit>Retour à la fiche</button></div>`);
+        box.querySelector('[data-recall-exit]').onclick = () => intro(true);
+        const show = box.querySelector('[data-recall-show]');
+        show.onclick = () => {
+          show.hidden = true;
+          show.nextElementSibling.hidden = false;
+          box.querySelector('.co-choice').focus();
+        };
+        box.querySelectorAll('.co-choice').forEach((button, i) => {
+          button.onclick = () => {
+            const correct = choices[i] === card;
+            if (correct) score++;
+            let result = '';
+            if (index === 2) {
+              let saved = false;
+              if (key && key === recallKey(chapter, piece)) {
+                try {
+                  localStorage.setItem(key, JSON.stringify({score, time: Date.now()}));
+                  saved = true;
+                } catch {}
+              }
+              result = `<p>Résultat du QCM · ${score}/3 · ${saved ? 'Enregistré sur cet appareil' : 'Non enregistré'}</p>`;
+            }
+            draw(`<div><strong tabindex="-1">${correct ? 'Bonne réponse' : 'À revoir'} · ${score}/${index + 1}</strong>
+              <div class="co-cue">${card.cue}</div><p>Réponse de la fiche<br>${card.answer}</p>${result}
+              <button type="button" class="in-button" data-recall-next>${index === 2 ? 'Retour à la fiche' : 'Question suivante'}</button></div>`);
+            box.querySelector('[data-recall-next]').onclick = () => index === 2 ? intro(true) : question(index + 1);
+          };
+        });
+      }
+      question(0);
+    }
+    intro(false);
+  }
+
   async function load() {
     const opened = view, body = $('.co-body'), { chapter } = find(view.subjectId, view.chapterId), pieces = piecesOf(chapter), number = view.piece;
     const current = () => view === opened && opened.piece === number;
@@ -2588,6 +2695,7 @@ mpNormeOperateur(lab) {
         <button type="button" class="co-link is-quiet" data-course-report>Signaler une erreur</button></footer>`);
     });
     const user = window.PrepagoAccount?.userId;
+    mountRecall($('[data-course-panel="summary"]'), chapter, pieces[number]);
     if (pieces[number].computing) {
       window.PrepagoITReview?.(body, user && 'prepago.cards.v1.' + user + '.' + slug);
       if (!$('.co-step[data-course-part="methods"]')) {
@@ -2688,7 +2796,7 @@ mpNormeOperateur(lab) {
     if (last) {
       last.hidden = !LEARNING_STEPS.every(step => chapter.steps?.[step.key]);
       last.setAttribute('aria-pressed', String(Boolean(chapter.done)));
-      last.innerHTML = chapter.done ? `${icon('check', 18)}Chapitre maîtrisé` : 'Terminer le chapitre · 25 XP';
+      last.innerHTML = chapter.done ? `${icon('check', 18)}Chapitre terminé` : 'Terminer le chapitre · 25 XP';
     }
   }
 
@@ -2775,5 +2883,5 @@ mpNormeOperateur(lab) {
     $('[data-course-hide]').textContent = formulas.some(hidden) ? 'Tout montrer' : 'Tout cacher';
   });
 
-  window.PrepagoCourse = Object.freeze({ files: chapter => piecesOf(chapter).map(p => p?.file?.split('?')[0]), hasTutor: chapter => Boolean(courseOf(chapter)?.tutor && courseOf(chapter)?.computing), has: chapter => Boolean(courseOf(chapter)), extra: chapter => courseOf(chapter)?.extra || '', open, show });
+  window.PrepagoCourse = Object.freeze({ recallLabel, files: chapter => piecesOf(chapter).map(p => p?.file?.split('?')[0]), hasTutor: chapter => Boolean(courseOf(chapter)?.tutor && courseOf(chapter)?.computing), has: chapter => Boolean(courseOf(chapter)), extra: chapter => courseOf(chapter)?.extra || '', open, show });
 })();

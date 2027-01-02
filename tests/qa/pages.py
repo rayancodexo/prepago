@@ -337,7 +337,7 @@ with Site() as site:
     click(page, '[data-cnc-home]')
     click(page, '.in-own .in-exam')
     years = page.evaluate("[...document.querySelectorAll('.in-paper')].slice(0, 4).map(r => r.innerText.replace(/\\s+/g, ' ').trim())")
-    check('a subject lists its years and says what is ready', count(page, '.in-paper') == 10 and years[2].endswith('Sujet et corrigé') and years[3].endswith('Sujet') and 'à ajouter' in years[0], years)
+    check('a subject lists its years and says what is ready', count(page, '.in-paper') == 10 and years[2].endswith('Sujet et corrigé') and years[3].endswith('Sujet sans corrigé') and 'à ajouter' in years[0], years)
     frame(page, 'Concours (années)')
     click(page, '.in-paper:nth-child(3)')
     frame(page, 'Concours (sujet)')

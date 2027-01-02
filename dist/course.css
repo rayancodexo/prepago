@@ -3,7 +3,7 @@
    The base is one column, for phones and older browsers. The page then widens with its own width (container queries),
    because the menu takes part of the screen. */
 
-#page .co{--co-line:#E2E7EF;--co-grey:#55637A;--co-amber:#9A4F06;--co-green:#1E7A52;--co-ink:#6B3FBB;container:course/inline-size;display:block;max-width:none;margin:0;color:var(--ag-text)}
+#page .co{--co-line:#E2E7EF;--co-grey:#44536B;--co-amber:#9A4F06;--co-green:#1E7A52;--co-ink:#6B3FBB;container:course/inline-size;display:block;max-width:none;margin:0;color:var(--ag-text)}
 #page .co.tone-blue{--co-ink:var(--tone)}
 
 /* A course fills the screen: no menu, no search, only its own bar. */
@@ -125,7 +125,7 @@ body:has(#page>.co) #page{max-width:none!important;margin:0!important;padding:0!
 #page .co-toc{display:flex;gap:18px;min-width:0;overflow-x:auto;scrollbar-width:none}
 #page .co-toc[hidden]{display:none}
 #page .co-toc strong{display:none}
-#page .co-toc button{flex:none;min-height:44px;padding:11px 0;border:0;background:none;color:var(--co-grey);font-size:14px;font-weight:500;line-height:1.4;text-align:left}
+#page .co-toc button{flex:none;min-height:44px;padding:11px 0;border:0;background:none;color:var(--co-grey);font-size:16px;font-weight:500;line-height:1.45;text-align:left}
 #page .co-toc button:hover{color:var(--co-ink)}
 #page .co-toc button[aria-current]{color:var(--ag-text);font-weight:700}
 #page .co-body section{display:grid;grid-template-columns:minmax(0,1fr);gap:20px 40px;align-items:start;margin-bottom:48px}
@@ -140,6 +140,13 @@ body:has(#page>.co) #page{max-width:none!important;margin:0!important;padding:0!
 #page .co-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin:6px 0 20px}
 #page .co-bar h2{margin:0}
 #page .co-bar p{margin:6px 0 0;color:var(--ag-muted)}
+#page [data-course-panel="summary"].is-testing>:not(.co-recall),#page .co-recall [hidden]{display:none!important}
+#page .co-recall{padding:16px;margin-bottom:20px;border:1px solid var(--co-line);border-radius:16px;background:#fff;font-size:16px;line-height:1.6;overflow-wrap:anywhere}
+#page .co-recall :is([tabindex],.co-cue,.co-choice,p){display:block;overflow-x:auto;margin:0 0 12px;scroll-margin-top:120px}
+#page .co-cue small{display:block;font-size:1em}
+#page .co-choice{width:100%;min-height:48px;text-align:left;background:var(--tone-bg);color:var(--ag-text);border:1px solid var(--co-line);border-radius:10px;padding:12px;font:inherit}
+#page .co-choice:hover{border-color:var(--co-ink)}
+#page .co-recall :focus-visible{outline:3px solid #2451C6;outline-offset:2px}
 #page .co-rows{overflow:hidden;margin:0 0 20px;border:1px solid var(--co-line);border-radius:16px;background:#fff}
 #page .co-rows>div{display:grid;grid-template-columns:minmax(0,1fr);gap:6px 28px;align-items:center;padding:12px 14px}
 #page .co-rows>div+div{border-top:1px solid var(--co-line)}
@@ -152,7 +159,10 @@ body:has(#page>.co) #page{max-width:none!important;margin:0!important;padding:0!
 #page .co-traps b:first-child{color:var(--co-amber)}
 
 /* ---- Exercices ---------------------------------------------------------------------------------- */
-#page .co-exo{margin:0 0 18px;padding:20px 16px;border:1px solid var(--co-line);border-radius:18px;background:#fff}
+#page .co-exo{font-size:clamp(17px,1.4vw,19px);line-height:1.75;overflow-wrap:anywhere;margin:0 0 18px;padding:20px 16px;border:1px solid var(--co-line);border-radius:18px;background:#fff}
+#page .co :is(button,a,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid #2451c6;outline-offset:2px;scroll-margin-block:100px 24px}
+#page .co :is(.co-toc,.co-steps,.ct-tabs) button:focus-visible{outline-offset:-3px}
+#page .co-exo summary{font-size:16px;color:#203d80}
 #page .co-exo h3{margin:0 0 10px;font-size:20px}
 #page .co-exo details{background:var(--ag-bg)}
 #page .co-exo details:last-child{margin-bottom:0}

@@ -24,7 +24,7 @@
     const total = subject.chapters.length, done = subject.chapters.filter(chapter => chapter.done).length, next = chapterToContinue(subject);
     const follow = next
       ? `<button type="button" class="in-next" data-in-study="${esc(subject.id)}|${esc(next.id)}" aria-label="Démarrer une session : ${esc(next.name)}"><span><small>À suivre</small><b>${esc(next.name)}</b></span><i>${icon('play', 16, true)}</i></button>`
-      : `<p class="in-next is-quiet">${total ? 'Tous les chapitres sont maîtrisés.' : 'Ajoute un premier chapitre pour commencer.'}</p>`;
+      : `<p class="in-next is-quiet">${total ? 'Tous les chapitres sont terminés.' : 'Ajoute un premier chapitre pour commencer.'}</p>`;
     return `<article class="in-subject tone-${tone}">
       <button type="button" class="in-subject-open" data-open-learning-subject="${esc(subject.id)}" aria-label="Ouvrir ${esc(subject.name)}">
         <span class="in-subject-icon">${icon(symbol, 28)}</span>
@@ -49,15 +49,15 @@
     const tab = (id, label) => `<button type="button" data-subject-filter="${id}" aria-pressed="${subjectOverviewFilter === id}">${label}</button>`;
     const sort = (id, label) => `<option value="${id}" ${subjectOverviewSort === id ? 'selected' : ''}>${label}</option>`;
     const view = (id, label, symbol) => `<button type="button" data-subject-view="${id}" aria-label="${label}" title="${label}" aria-pressed="${subjectOverviewView === id}">${icon(symbol, 18)}</button>`;
-    const none = { all: 'Aucune matière pour le moment. Ajoute ta première matière.', mastered: 'Aucune matière maîtrisée pour le moment.', 'in-progress': 'Aucune matière en cours.' }[subjectOverviewFilter];
+    const none = { all: 'Aucune matière pour le moment. Ajoute ta première matière.', mastered: 'Aucune matière terminée pour le moment.', 'in-progress': 'Aucune matière en cours.' }[subjectOverviewFilter];
     const official = programme
       ? `<p class="in-foot">Programme officiel <a href="${esc(programme.sources.sup.url)}" target="_blank" rel="noopener">Sup · ${esc(programme.supName)}</a><a href="${esc(programme.sources.spe.url)}" target="_blank" rel="noopener">Spé · ${esc(programme.speName)}</a><button type="button" data-go="account">Changer de filière</button></p>`
       : window.PrepagoAccount ? `<div class="in-notice"><div><strong>Choisis ta filière</strong><p>Retrouve les matières et les chapitres de tes deux années de prépa.</p></div><button type="button" class="in-button" data-go="account">Mon compte</button></div>` : '';
     return `<div class="in-page">
-      ${head({ title: 'Mes matières', meta: [track && esc(track.label), chapters.length && `${done} sur ${plural(chapters.length, 'chapitre maîtrisé', 'chapitres maîtrisés')}`], actions: `<button type="button" class="in-primary" id="addSubject">${icon('plus', 18)}Ajouter une matière</button>` })}
+      ${head({ title: 'Mes matières', meta: [track && esc(track.label), chapters.length && `${done} sur ${plural(chapters.length, 'chapitre terminé', 'chapitres terminés')}`], actions: `<button type="button" class="in-primary" id="addSubject">${icon('plus', 18)}Ajouter une matière</button>` })}
       ${programme ? '' : official}
       <div class="in-bar-row">
-        <div class="in-tabs" role="group" aria-label="Filtrer les matières">${tab('all', 'Toutes')}${tab('in-progress', 'En cours')}${tab('mastered', 'Maîtrisées')}</div>
+        <div class="in-tabs" role="group" aria-label="Filtrer les matières">${tab('all', 'Toutes')}${tab('in-progress', 'En cours')}${tab('mastered', 'Terminées')}</div>
         <div class="in-tools"><select data-subject-sort aria-label="Trier les matières">${sort('name', 'Par nom')}${sort('progress', 'Par progression')}${sort('chapters', 'Par nombre de chapitres')}</select>
           <div class="in-view" role="group" aria-label="Affichage des matières">${view('grid', 'Vue en grille', 'grid')}${view('list', 'Vue en liste', 'list')}</div></div>
       </div>
@@ -81,7 +81,7 @@
       const done = Boolean(chapter.steps?.[step.key]), short = SHORT_STEPS[step.key];
       return `<button type="button" class="in-step${done ? ' is-done' : step === next && working ? ' is-next' : ''}${fresh(step.key)}" data-learning-step="${step.key}" ${ids} aria-pressed="${done}" aria-label="${step.label}" title="${step.label} · ${step.xp} XP">${done ? icon('check', 14) : ''}<span>${short ? `<em>${short[0]}</em>${short[1]}` : step.label}</span></button>`;
     }).join('');
-    return `<div class="in-steps${chapter.done ? ' is-mastered' : ''}" role="group" aria-label="Étapes · ${esc(chapter.name)}">${steps}<button type="button" class="in-step is-last${chapter.done ? ' is-done' : ready ? ' is-next' : ''}${fresh('done')}" data-chapter-finish ${ids} aria-pressed="${Boolean(chapter.done)}" title="${ready || chapter.done ? 'Chapitre maîtrisé · 25 XP' : 'Valide d’abord les quatre étapes'}" ${!ready && !chapter.done ? 'disabled' : ''}>${chapter.done ? icon('check', 14) : ''}<span>${chapter.done ? 'Maîtrisé' : 'Terminer'}</span></button></div>`;
+    return `<div class="in-steps${chapter.done ? ' is-mastered' : ''}" role="group" aria-label="Étapes · ${esc(chapter.name)}">${steps}<button type="button" class="in-step is-last${chapter.done ? ' is-done' : ready ? ' is-next' : ''}${fresh('done')}" data-chapter-finish ${ids} aria-pressed="${Boolean(chapter.done)}" title="${ready || chapter.done ? 'Fin déclarée · 25 XP' : 'Valide d’abord les quatre étapes'}" ${!ready && !chapter.done ? 'disabled' : ''}>${chapter.done ? icon('check', 14) : ''}<span>${chapter.done ? 'Terminé' : 'Terminer'}</span></button></div>`;
   }
 
   function chapterDetails(subject, chapter) {
@@ -113,7 +113,7 @@
     const open = openChapter === chapter.id, level = subjectOrganization.isLevel(chapter.studyLevel);
     const unsorted = !level || (subjectOrganization.isPhysics(subject) && !subjectOrganization.isTheme(chapter.physicsTheme));
     const started = chapterUnits(chapter) > 0;
-    const line = [chapter.done ? `Maîtrisé${chapter.completedAt ? ` le ${formatShort(chapter.completedAt)}` : ''}` : started ? `Prochaine étape : <b>${stepLeft(chapter)}</b>` : '', chapter.notes ? 'Notes enregistrées' : ''].filter(Boolean).join(' · ');
+    const line = [chapter.done ? `Fin déclarée${chapter.completedAt ? ` le ${formatShort(chapter.completedAt)}` : ''}` : started ? `Prochaine étape : <b>${stepLeft(chapter)}</b>` : '', window.PrepagoCourse?.recallLabel?.(chapter), chapter.notes ? 'Notes enregistrées' : ''].filter(Boolean).join(' · ');
     return `<article class="in-chapter${open ? ' is-open' : ''}${chapter.done ? ' is-done' : ''}" data-chapter-card="${esc(chapter.id)}">
       <div class="in-chapter-main">
         <div class="in-chapter-name"><button type="button" class="in-chapter-title" data-in-chapter="${esc(chapter.id)}" aria-expanded="${open}"><strong>${esc(chapter.name)}</strong>${line ? `<small>${line}</small>` : ''}</button>${courseLink(subject, chapter)}</div>
@@ -188,14 +188,14 @@
       ${head({
         crumbs: `<button type="button" data-back-to-subjects>${icon('left', 16)}Matières</button>`,
         title: `<span class="in-title-icon">${icon(symbol, 28)}</span>${esc(subject.name)}`,
-        meta: [`${done} sur ${plural(subject.chapters.length, 'chapitre maîtrisé', 'chapitres maîtrisés')}`, `${xp.toLocaleString('fr-FR')} XP gagnés`],
+        meta: [`${done} sur ${plural(subject.chapters.length, 'chapitre terminé', 'chapitres terminés')}`, `${xp.toLocaleString('fr-FR')} XP gagnés`],
         actions: `${menu(`Actions pour ${subject.name}`, `<button type="button" data-rename-subject="${esc(subject.id)}">Renommer la matière</button>`)}${add}`
       })}
       <div class="in-years" role="group" aria-label="Année">${subjectOrganization.levels.map(year).join('')}${unsorted.length ? `<button type="button" class="in-year is-unsorted" data-learning-level="unclassified" aria-pressed="${learningSubjectLevel === 'unclassified'}"><span><strong>À classer</strong><b>${unsorted.length}</b></span><small>Choisis Sup ou Spé pour chaque chapitre.</small></button>` : ''}</div>
       ${programmeSubjectNote(subject)}
       ${englishWorksheets(subject)}
       ${subject.chapters.some(c => Number.isInteger(window.PrepagoIT?.[c.curriculumId])) ? `<div class="it-banner"><div><strong>Préparation CNC · Informatique</strong><small>3 sujets blancs chronométrés avec indices, corrigés et barème sur 20</small></div><div class="it-actions"><button type="button" class="it-btn" data-it-archive="${esc(state.curriculum.activeTrack)}">Annales CNC</button><button type="button" class="it-btn" data-it-exams>Sujets blancs</button></div></div>` : ''}
-      <div class="in-bar-row">${chips}<div class="in-tools"><label class="in-search">${icon('search', 18)}<input type="search" id="chapterQuery" value="${esc(chapterQuery)}" placeholder="Rechercher un chapitre" aria-label="Rechercher un chapitre"></label><select id="chapterFilter" aria-label="Filtrer les chapitres">${option('all', 'Tous les chapitres')}${option('open', 'À travailler')}${option('done', 'Maîtrisés')}</select></div></div>
+      <div class="in-bar-row">${chips}<div class="in-tools"><label class="in-search">${icon('search', 18)}<input type="search" id="chapterQuery" value="${esc(chapterQuery)}" placeholder="Rechercher un chapitre" aria-label="Rechercher un chapitre"></label><select id="chapterFilter" aria-label="Filtrer les chapitres">${option('all', 'Tous les chapitres')}${option('open', 'À travailler')}${option('done', 'Terminés')}</select></div></div>
       <p class="in-sr" id="chapterCount" role="status"></p>
       <div class="in-chapters">${rows.length ? list : `<div class="in-empty"><strong>Aucun chapitre ici pour le moment</strong><p>Ajoute ton premier chapitre pour suivre ton cours et tes exercices.</p>${add}</div>`}<p id="chapterNoResults" class="in-empty" hidden>Aucun chapitre dans cette vue. Essaie un autre nom ou un autre filtre.</p></div>
     </div>`;
@@ -425,7 +425,7 @@
   function activity() {
     const recent = [...state.focusSessions.map(session => ({ date: session.date, name: session.subject, title: session.subject || 'Étude libre', meta: `${minutesText(session.minutes)} de concentration`, symbol: 'timer' })),
       ...state.tasks.filter(task => task.done && task.completedAt).map(task => ({ date: task.completedAt, name: task.subject, title: task.title, meta: 'Tâche terminée', symbol: 'check' })),
-      ...state.subjects.flatMap(subject => subject.chapters.filter(chapter => chapter.completedAt).map(chapter => ({ date: chapter.completedAt, name: subject.name, title: chapter.name, meta: 'Chapitre maîtrisé', symbol: 'trophy' })))]
+      ...state.subjects.flatMap(subject => subject.chapters.filter(chapter => chapter.completedAt).map(chapter => ({ date: chapter.completedAt, name: subject.name, title: chapter.name, meta: 'Chapitre terminé', symbol: 'trophy' })))]
       .sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
     return `<section class="in-card in-activity"><header class="in-card-head"><h2>Activité récente</h2></header>${recent.length ? `<ul>${recent.map(item => `<li class="tone-${subjectStyle(item.name).tone}"><i>${icon(item.symbol, 18)}</i><div><strong>${esc(item.title)}</strong><small>${esc(item.meta)}</small></div><time>${item.date === todayISO() ? 'Aujourd’hui' : formatShort(item.date)}</time></li>`).join('')}</ul>` : '<p class="in-muted">Tes sessions, tes tâches et tes chapitres terminés apparaîtront ici.</p>'}</section>`;
   }
@@ -437,7 +437,7 @@
     $('#page').innerHTML = `<div class="in-page in-progress">
       ${head({ title: 'Progression', meta: [month, `Semaine ${weekNumber()}`] })}
       <section class="in-level" aria-label="Ton niveau"><div class="in-level-main"><span class="in-level-badge" aria-hidden="true">${level()}</span><div><h2>Niveau ${level()}</h2><p>${xp.toLocaleString('fr-FR')} XP · encore ${500 - xp % 500} avant le niveau ${level() + 1}</p>${bar(Math.round(xp % 500 / 5), 'XP vers le niveau suivant')}</div></div>
-        <div class="in-level-facts">${fact(streak, streak > 1 ? 'jours de suite' : 'jour de suite')}${fact(minutesText(total), 'étudiées au total')}${fact(`${chapters.filter(chapter => chapter.done).length}<em>/${chapters.length}</em>`, 'chapitres maîtrisés')}${fact(completedTasks(), completedTasks() > 1 ? 'tâches terminées' : 'tâche terminée')}</div></section>
+        <div class="in-level-facts">${fact(streak, streak > 1 ? 'jours de suite' : 'jour de suite')}${fact(minutesText(total), 'étudiées au total')}${fact(`${chapters.filter(chapter => chapter.done).length}<em>/${chapters.length}</em>`, 'chapitres terminés')}${fact(completedTasks(), completedTasks() > 1 ? 'tâches terminées' : 'tâche terminée')}</div></section>
       <div class="in-cols"><div class="in-main">${studyChart()}${subjectRows()}${rhythm()}</div><aside class="in-side"><div data-ranking-slot></div>${activity()}</aside></div>
       ${history ? `<details class="in-card in-history" ${historyOpen ? 'open' : ''}><summary><span><strong>Historique des sessions</strong><small>Filtre par période, matière ou chapitre</small></span>${icon('down', 20)}</summary>${history}</details>` : ''}
     </div>`;

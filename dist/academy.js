@@ -60,7 +60,7 @@ function cncPapers(filiere,subject){
 function cncHasDocument(paper){return Boolean(window.PrepagoCncLibrary?.find(paper)||paper.url)}
 function openPaper(filiere,subject,year){settleCncTimer();const paper=getPaper(filiere,subject,year);if(cncTimer.paperId!==paper.id){const d=cncDuration(paper);cncTimer={paperId:paper.id,duration:d,left:Number.isFinite(Number(paper.timerLeft))?Math.min(d,Math.max(0,Number(paper.timerLeft))):d,running:false,stamp:0}}cncView={screen:'paper',filiere,subject,year};persistCnc();render()}
 function persistCnc(){state.cnc.timer=cncTimer;save()}
-// French concours have a place on the Concours page; their annales come later.
+// These competitions are not part of the shared CNC/CNAEM catalogue.
 const FRENCH_CONCOURS=['X-ENS','Mines-Ponts','Centrale-Supélec','CCINP','e3a-Polytech'];
 function cncOwnFiliere(){const id=window.PrepagoCurriculum?.normalizeTrack?.(window.PrepagoAccount?.profile?.filiere);return CNC_SUBJECTS[id]?id:null}
 function cncCrumbs(){
@@ -71,7 +71,12 @@ function cncCrumbs(){
 }
 function cncSubjectCards(filiere){
  const {icon,subjectStyle,plural}=window.PrepagoInside;
- return `<div class="in-exams">${CNC_SUBJECTS[filiere].map(subject=>{const {tone,icon:symbol}=subjectStyle(subject),papers=cncPapers(filiere,subject),done=papers.filter(p=>p.done).length,ready=papers.filter(p=>cncHasDocument(p)).length;return `<button type="button" class="in-exam tone-${tone}" data-cnc-open-subject="${filiere}|${esc(subject)}"><i>${icon(symbol,24)}</i><span><strong>${esc(subject)}</strong><small>${ready?plural(ready,'sujet'):'Sujets à venir'}${done?` · ${plural(done,'fait')}`:''}</small></span>${icon('right',20)}</button>`}).join('')}</div>`;
+ return `<div class="in-exams">${CNC_SUBJECTS[filiere].map(subject=>{
+  const {tone,icon:symbol}=subjectStyle(subject),papers=cncPapers(filiere,subject),done=papers.filter(p=>p.done).length;
+  const published=papers.filter(p=>window.PrepagoCncLibrary?.find(p)).length,personal=papers.filter(p=>p.url&&!window.PrepagoCncLibrary?.find(p)).length;
+  const status=published?plural(published,'sujet'):window.PrepagoCncLibrary?.availability?.()||'Catalogue en attente';
+  return `<button type="button" class="in-exam tone-${tone}" data-cnc-open-subject="${filiere}|${esc(subject)}"><i>${icon(symbol,24)}</i><span><strong>${esc(subject)}</strong><small>${status}${personal?` · ${plural(personal,'lien privé','liens privés')}`:''}${done?` · ${plural(done,'fait')}`:''}</small></span>${icon('right',20)}</button>`;
+ }).join('')}</div>`;
 }
 function cncFiliereCards(list){
  return `<div class="in-tracks">${list.map(f=>`<button type="button" class="in-track tone-${CNC_FILIERE_TONES[f]||'blue'}" data-cnc-filiere="${f}"><b>${f}</b><span><strong>${FILIERE_NAMES[f]}</strong><small>${cncContest(f)} · ${CNC_SUBJECTS[f].length} matières</small></span></button>`).join('')}</div>`;
@@ -82,7 +87,7 @@ function cncHomeScreen(){
  <div data-cnc-filters></div>
  <div class="in-cnc-home">${own?`<section class="in-own"><h2>Ta filière, ${own}</h2><p>${cncContest(own)} · ${FILIERE_NAMES[own]}</p>${cncSubjectCards(own)}</section>`:''}
  <section class="in-others"><h2>${own?'Les autres filières':'Choisis ta filière'}</h2>${cncFiliereCards(others)}</section>
- <section class="in-french"><h2>Concours français <span>Bientôt</span></h2><ul>${FRENCH_CONCOURS.map(name=>`<li>${name}</li>`).join('')}</ul></section></div>
+ <section class="in-french"><h2>Concours français</h2><p>Aucun sujet ni corrigé disponible ici pour ces concours.</p><ul>${FRENCH_CONCOURS.map(name=>`<li>${name}</li>`).join('')}</ul></section></div>
  <div data-cnc-note></div>`;
 }
 function cncSubjectsScreen(){
@@ -91,9 +96,11 @@ function cncSubjectsScreen(){
 }
 function cncYearsScreen(){
  const {icon,head,subjectStyle,plural}=window.PrepagoInside,{filiere,subject}=cncView,{tone,icon:symbol}=subjectStyle(subject),papers=cncPapers(filiere,subject),done=papers.filter(p=>p.done).length;
+ const published=papers.filter(p=>window.PrepagoCncLibrary?.find(p)).length;
+ const availability=published?plural(published,'sujet publié','sujets publiés'):window.PrepagoCncLibrary?.availability?.()||'Catalogue en attente';
  const row=p=>{const record=window.PrepagoCncLibrary?.find(p),ready=cncHasDocument(p),corrected=!!(record?.correction_path||record?.correction_url);
-  return `<button type="button" class="in-paper${ready?'':' is-empty'}" data-cnc-year="${p.year}"><b>${p.year}</b><span><strong>${ready?corrected?'Sujet et corrigé':'Sujet':'Sujet à ajouter'}</strong><small>${ready?'':'Ajoute le lien de ton PDF'}</small></span>${p.score!==''?`<em>${esc(p.score)}/20</em>`:''}${p.done?`<span class="in-state is-done">${icon('check',14)}Terminé</span>`:''}${icon('right',20)}</button>`};
- return `<div class="in-tone tone-${tone}">${head({title:`<span class="in-title-icon">${icon(symbol,28)}</span>${esc(subject)}`,meta:[`${cncContest(filiere)} ${filiere}`,plural(papers.filter(p=>cncHasDocument(p)).length,'sujet disponible','sujets disponibles'),done?plural(done,'terminé'):''],crumbs:cncCrumbs()})}<div data-cnc-note></div><section class="in-card in-papers">${papers.map(row).join('')}</section></div>`;
+  return `<button type="button" class="in-paper${ready?'':' is-empty'}" data-cnc-year="${p.year}"><b>${p.year}</b><span><strong>${record?corrected?'Sujet et corrigé':'Sujet sans corrigé':ready?'Lien privé':'Sujet à ajouter'}</strong><small>${ready?'':'Ajoute le lien de ton PDF'}</small></span>${p.score!==''?`<em>${esc(p.score)}/20</em>`:''}${p.done?`<span class="in-state is-done">${icon('check',14)}Terminé</span>`:''}${icon('right',20)}</button>`};
+ return `<div class="in-tone tone-${tone}">${head({title:`<span class="in-title-icon">${icon(symbol,28)}</span>${esc(subject)}`,meta:[`${cncContest(filiere)} ${filiere}`,availability,done?plural(done,'terminé'):''],crumbs:cncCrumbs()})}<div data-cnc-note></div>${!published?'<p class="in-muted">Choisis une année pour ajouter ton lien privé, utiliser le chrono ou retrouver tes notes.</p>':''}<section class="in-card in-papers">${papers.map(row).join('')}</section></div>`;
 }
 function renderCnc(){
  const screen={filieres:cncHomeScreen,subjects:cncSubjectsScreen,years:cncYearsScreen,paper:renderPaperWorkspace}[cncView.screen];
@@ -126,7 +133,7 @@ render=function(){if(currentPage==='cnc')renderCnc();else renderWithProductivity
 document.addEventListener('click',e=>{
  const toggle=e.target.closest('[data-toggle-subject]');if(toggle){state.openSubject=state.openSubject===toggle.dataset.toggleSubject?'none':toggle.dataset.toggleSubject;save();render()}
  const stepButton=e.target.closest('[data-learning-step]');if(stepButton){const subject=state.subjects.find(s=>s.id===stepButton.dataset.subjectId),chapter=subject?.chapters.find(c=>c.id===stepButton.dataset.chapterId);if(chapter){const step=LEARNING_STEPS.find(s=>s.key===stepButton.dataset.learningStep),next=!chapter.steps[step.key];chapter.steps[step.key]=next;if(!next&&chapter.done){chapter.done=false;chapter.completedAt=null;state.xp=Math.max(0,state.xp-25)}state.xp=Math.max(0,state.xp+(next?step.xp:-step.xp));save();render();showToast(next?`+${step.xp} XP · ${step.label}`:'Étape rouverte')}}
- const finish=e.target.closest('[data-chapter-finish]');if(finish&&!finish.disabled){const subject=state.subjects.find(s=>s.id===finish.dataset.subjectId),chapter=subject?.chapters.find(c=>c.id===finish.dataset.chapterId);if(chapter){chapter.done=!chapter.done;state.xp=Math.max(0,state.xp+(chapter.done?25:-25));save();render();showToast(chapter.done?`Chapitre maîtrisé · ${FULL_CHAPTER_XP} XP au total`:'Chapitre rouvert')}}
+ const finish=e.target.closest('[data-chapter-finish]');if(finish&&!finish.disabled){const subject=state.subjects.find(s=>s.id===finish.dataset.subjectId),chapter=subject?.chapters.find(c=>c.id===finish.dataset.chapterId);if(chapter){chapter.done=!chapter.done;state.xp=Math.max(0,state.xp+(chapter.done?25:-25));save();render();showToast(chapter.done?`Chapitre terminé · ${FULL_CHAPTER_XP} XP au total`:'Chapitre rouvert')}}
  if(e.target.closest('[data-cnc-home]')){cncView={screen:'filieres',filiere:null,subject:null,year:null};render()}
  const filiere=e.target.closest('[data-cnc-filiere]');if(filiere){cncView={screen:'subjects',filiere:filiere.dataset.cncFiliere,subject:null,year:null};render()}
  const subject=e.target.closest('[data-cnc-open-subject]');if(subject){const [f,name]=subject.dataset.cncOpenSubject.split('|');cncView={screen:'years',filiere:f,subject:name,year:null};render();window.scrollTo(0,0)}

@@ -120,6 +120,9 @@
       get(_, key) {
         if (key === 'then') return (resolve, reject) => {
           calls.push({ table: name, ops: ops.map(([op]) => op), shape });
+          if (name === 'study_sessions' && cfg.waitForSessions) {
+            return cfg.waitForSessions().then(() => resolve(ok(sessions)), () => resolve({ data: null, error: {message:'Offline'} }));
+          }
           const list = DB_TABLES.includes(name) ? dbRows(name, ops) : rows(name, ops);
           const data = shape === 'many' ? list : (list && list[0]) || null;
           const error = shape === 'single' && !data && list !== null ? { code: 'PGRST116', message: 'no rows' } : null;
@@ -134,7 +137,7 @@
   const monday = (() => { const d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d; })();
   const iso = d => d.toISOString().slice(0, 10);
   const rpc = {
-    save_student_state: a => { workspace = { data: a.next_data, updated_at: stamp() }; return [{ saved: true, server_updated_at: workspace.updated_at }]; },
+    save_student_state: a => { workspace = { data: a.next_data, updated_at: stamp() }; cfg.onSave?.(a.next_data); return [{ saved: true, server_updated_at: workspace.updated_at }]; },
     redeem_promo_code: a => {
       window.__QA_REDEEMED = a.input_code;
       if (!cfg.promoOk) return [{ success: false, message: 'Ce code promo est invalide.', access_ends_at: null }];

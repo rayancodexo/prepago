@@ -15,8 +15,10 @@ def paper(n, filiere, subject, year, correction=False):
     return p
 
 
-EXAMS = [paper(1, 'MP', 'Mathématiques I', 2024, True), paper(2, 'MP', 'Physique I', 2023), paper(3, 'PSI', 'Physique', 2024),
-         paper(4, 'ECS', 'Mathématiques', 2022), {**paper(5, 'PSI', 'Chimie', 2021), 'published': False}]
+EXAMS = [{**paper(1, 'MP', 'Mathématiques I', 2024, True), 'chapters': ['Suites', 'Limites'], 'difficulty': 'Avancé'},
+         paper(2, 'MP', 'Physique I', 2023), paper(3, 'PSI', 'Physique II', 2024),
+         paper(4, 'ECS', 'Mathématiques', 2022), {**paper(5, 'PSI', 'Chimie', 2021), 'published': False, 'topic': 'Brouillon'},
+         {**paper(6, 'MP', 'Chimie', 2025), 'archived': True, 'difficulty': 'Archivé'}]
 
 
 def check(name, ok, detail=''):
@@ -40,11 +42,22 @@ with Site() as site:
     page, problems = site.workspace('desktop', exams=EXAMS)
     goto_page(page, 'cnc')
     page.wait_for_timeout(600)
-    check('filter bar has Concours, Filière, Matière, Année',
-          page.evaluate('[...document.querySelectorAll("[data-cnc-filter]")].map(n => n.getAttribute("aria-label")).join(",")') == 'Concours,Filière,Matière,Année')
+    check('six labelled filters',
+          page.evaluate('[...document.querySelectorAll("[data-cnc-filter]")].map(n => n.getAttribute("aria-label")).join(",")') == 'Concours,Filière,Matière,Année,Chapitre ou thème,Difficulté')
     check('filter bar sits above the filière cards',
           page.evaluate('!!document.querySelector(".in-cnc-filters") && !!(document.querySelector(".in-cnc-filters").compareDocumentPosition(document.querySelector(".in-own")) & Node.DOCUMENT_POSITION_FOLLOWING)'))
     check('no filter: the cards are shown, no list', page.locator('.in-track').count() >= 4 and page.locator('.in-papers').count() == 0)
+    check('gaps shown without a promise', 'Aucun sujet publié' in text(page, '[data-cnc-open-subject="MP|Sciences industrielles"]')
+          and 'Aucun sujet ni corrigé' in text(page, '.in-french'))
+    check('draft and archived metadata excluded', 'Brouillon' not in page.locator('[data-cnc-filter=topic]').text_content()
+          and 'Archivé' not in page.locator('[data-cnc-filter=difficulty]').text_content())
+    choose(page, 'topic', 'Filtrage d’un signal périodique')
+    check('lesson citation matches exact edition', rows(page) == ['Physique II'])
+    choose(page, 'difficulty', 'Avancé')
+    check('empty intersection', not rows(page) and 'Aucun sujet' in text(page, '.in-papers'))
+    choose(page, 'topic', 'Limites')
+    check('combined filters', rows(page) == ['Mathématiques I'])
+    check('filtering does not create attempts', page.evaluate('Object.keys(state.cnc.papers).length') == 0)
 
     choose(page, 'filiere', 'MP')
     check('Filière MP lists its 2 published sujets, newest first', rows(page) == ['Mathématiques I', 'Physique I'], rows(page))
@@ -54,6 +67,7 @@ with Site() as site:
     check('corrigé is mentioned when available', 'corrigé disponible' in (text(page, '[data-cnc-open]') or ''))
     choose(page, 'year', '2023')
     check('Année narrows to one sujet', rows(page) == ['Physique I'], rows(page))
+    check('untagged subjects remain accessible', page.is_disabled('[data-cnc-filter=topic]') and page.is_disabled('[data-cnc-filter=difficulty]'))
     choose(page, 'contest', 'CNAEM')
     check('Concours CNAEM resets the MP filière and shows ECS', rows(page) == ['Mathématiques'] and page.input_value('[data-cnc-filter="filiere"]') == '', rows(page))
     check('unpublished sujets never show', 'Chimie' not in (text(page, '#page') or ''))
@@ -64,7 +78,7 @@ with Site() as site:
     choose(page, 'filiere', 'PSI')
     page.locator('[data-cnc-open]').first.click()
     page.wait_for_timeout(400)
-    check('a sujet opens like before', page.evaluate('cncView.screen') == 'paper' and page.evaluate('cncView.subject') == 'Physique')
+    check('a sujet opens like before', page.evaluate('cncView.screen') == 'paper' and page.evaluate('cncView.subject') == 'Physique II')
 
     # Mode Épreuve is hidden everywhere.
     check('Épreuve is not in the sidebar', not page.locator('#mainNav [data-page="epreuve"]').is_visible())

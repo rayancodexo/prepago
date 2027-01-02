@@ -12,7 +12,7 @@
   #page .ct-ready .co-wrap:has(.co-toc:not([hidden])){grid-template-columns:clamp(205px,18vw,295px) minmax(0,1fr) var(--rail)}
   #page .ct-ready .co-toc {position:sticky;top:75px;align-self:start;flex-direction:column;gap:3px;overflow:auto;scrollbar-width:thin;background:#f8faff;border-right:1px solid #e4eaf4;height:calc(100vh - 75px);padding:34px 15px}
   #page .ct-ready .co-toc strong{display:block;margin:0 12px 10px;font-weight:800;font-size:16px}
-  #page .ct-ready .co-toc button{border-radius:9px;min-height:40px;padding:10px 12px;font-size:14px}
+  #page .ct-ready .co-toc button{border-radius:9px;min-height:40px;padding:10px 12px;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
   #page .ct-ready .co-toc button:hover{background:#f0f4fe}
   #page .ct-ready .co-toc button[aria-current]{color:#214ed5;background:#e8efff}
   #page .ct-ready .co-main{width:100%;max-width:895px;margin:34px auto 0;container:reading/inline-size}
@@ -28,10 +28,10 @@
   @container reading (max-width:760px){
     #page .ct-ready :is(.co-lab,.co-exo,.co-rows>div,.co-cards){grid-template-columns:minmax(0,1fr)}
   }
-  #page .ct-panel {display:flex;flex-direction:column;min-width:0;position:sticky;top:99px;height:calc(100vh - 120px);font-size:14px;line-height:1.55;color:#142446;overflow-wrap:anywhere}
+  #page .ct-panel {display:flex;flex-direction:column;min-width:0;position:sticky;top:99px;height:calc(100vh - 120px);font-size:16px;line-height:1.55;color:#142446;overflow-wrap:anywhere}
   #page .ct-panel [hidden]{display:none!important}
   #page .ct-panel :is(button,select,textarea){font:inherit;color:inherit;background:white;border:1px solid #dce5f4;border-radius:9px;padding:8px 11px;max-width:100%}
-  #page .ct-panel button {cursor:pointer;color:var(--blue);font-weight:700;font-size:13px}
+  #page .ct-panel button {cursor:pointer;color:var(--blue);font-weight:700;font-size:14px}
   #page .ct-panel button:hover{background:#edf3ff}
   #page .ct-panel button:disabled{opacity:.52;cursor:default}
   #page .ct-panel .ct-primary{color:white;background:var(--blue);border-color:transparent}
@@ -43,8 +43,8 @@
   #page .ct-row,#page .ct-selection{flex-wrap:wrap;margin:8px 0}
   #page .ct-head strong{margin-right:auto;font-size:18px;letter-spacing:-.5px}
   #page .ct-head button{font-size:18px;line-height:1;padding:8px 10px}
-  #page .ct-tabs{margin:15px 0 8px;border-bottom:1px solid #dfe7f6;gap:0}
-  #page .ct-tabs button{display:grid;justify-items:center;gap:6px;flex:1;padding:8px 1px 10px;font-size:12px;border:0;border-radius:8px 8px 0 0;color:#536583;border-bottom:2px solid transparent}
+  #page .ct-tabs{flex-wrap:wrap;margin:15px 0 8px;border-bottom:1px solid #dfe7f6;gap:0}
+  #page .ct-tabs button{display:grid;justify-items:center;gap:6px;flex:1 0 auto;padding:8px 3px 10px;font-size:14px;border:0;border-radius:8px 8px 0 0;color:#536583;border-bottom:2px solid transparent}
   #page .ct-tabs svg{width:19px;height:19px}
   #page .ct-tabs button[aria-pressed=true]{color:var(--blue);background:#eff4ff;border-color:var(--blue)}
   #page .ct-content{overflow:auto;scrollbar-width:thin;padding:6px 4px 16px}
@@ -53,7 +53,7 @@
   #page .ct-panel textarea{resize:vertical;min-height:96px;width:100%;padding:12px;font-size:15px}
   #page .ct-card{padding:15px 0;border-bottom:1px solid #dfe6f3}
   #page .ct-volt{background:url(/tarifs/volt.png) left top/200% 200%;mix-blend-mode:multiply;display:block;width:68px;height:68px;float:right}
-  #page .ct-muted,#page .ct-panel small,#page .ct-status{font-size:12px;color:#526486}
+  #page .ct-muted,#page .ct-panel small,#page .ct-status{font-size:14px;color:#435474}
   #page .ct-feed{max-height:35vh;overflow:auto;scrollbar-width:thin}
   #page .ct-me,#page .ct-bot{padding:12px 14px;margin:8px 0;background:#eff4ff;max-width:94%;white-space:pre-wrap;border-radius:14px 14px 14px 3px}
   #page .ct-me{background:#2451c6;color:white;margin-left:auto;border-radius:14px 14px 3px 14px}

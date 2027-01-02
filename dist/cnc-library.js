@@ -25,8 +25,8 @@
    if(g===generation){loading=false;controls();if(dialog.open)renderList();if(currentPage==='cnc')renderCnc()}
   }
  }
- function connect(c,id){generation++;filters={contest:'',filiere:'',subject:'',year:''};client=c;userId=id;admin=false;rows=[];loaded=false;loading=false;error='';controls();void load()}
- function clear(){generation++;documentRequest++;filters={contest:'',filiere:'',subject:'',year:''};client=null;userId=null;admin=false;rows=[];loaded=false;loading=false;error='';editing=null;dialog.close();controls()}
+ function connect(c,id){generation++;filters=emptyFilters();client=c;userId=id;admin=false;rows=[];loaded=false;loading=false;error='';controls();void load()}
+ function clear(){generation++;documentRequest++;filters=emptyFilters();client=null;userId=null;admin=false;rows=[];loaded=false;loading=false;error='';editing=null;dialog.close();controls()}
  async function pdfUrl(path){const result=await client.storage.from(bucket).createSignedUrl(path,900);if(result.error)throw result.error;return result.data.signedUrl}
  async function validatePdf(file){
   if(!file||file.size===0||file.size>20*1024*1024||!file.name.toLowerCase().endsWith('.pdf'))throw new Error('pdf');
@@ -94,26 +94,73 @@
   try{await updateRow(row,values);if(g!==generation)return;await load();if(editing?.id===id)editor();status('Bibliothèque mise à jour.')}catch(err){if(g===generation)status(message(err))}finally{busy=false;if(g===generation)setBusy(false)}
  });
  document.addEventListener('click',e=>{if(e.target.closest('[data-cnc-manage]'))open();if(e.target.closest('[data-cnc-refresh]'))void load()});
- /* Filter row under the title: Concours / Filière / Matière / Année over the published annales.
-    With any filter set, the matching sujets replace the cards; each opens like a year in a filière. */
- let filters={contest:'',filiere:'',subject:'',year:''};
- const published=()=>rows.filter(r=>!r.archived&&r.published);
- function matches(r,keys){return keys.every(k=>!filters[k]||(k==='contest'?cncContest(r.filiere)===filters.contest:String(r[k])===String(filters[k])))}
+
+ // Only exact editions cited in the lessons. These are topics in individual
+ // questions, not ratings or exhaustive descriptions of the papers.
+ const lessonTopics=new Map([
+  ['MP:Informatique:2022','Les listes'], // cours/informatique/listes.json, CNC Q2 and Q5
+  ['PSI:Physique II:2015','Condensateur'], // cours/physique/condensateur.html, Au concours
+  ['PSI:Physique II:2022','Filtre RC'], // cours/physique/modulation-amplitude.html, Au CNC
+  // cours/physique/stabilite-systeme-lineaire.html, Au CNC (série de Fourier)
+  ['PSI:Physique II:2023','Filtrage d’un signal périodique'],
+  ['PSI:Physique II:2024','Filtrage d’un signal périodique']
+ ]);
+ const labels=values=>[...new Set(values.filter(v=>typeof v==='string').map(v=>v.trim()).filter(Boolean))];
+ function metadata(r){
+  // Optional editorial fields only. Missing values never default to a difficulty.
+  const topic=labels([r.chapter,r.chapters,r.topic,r.topics,lessonTopics.get(paperId(r.filiere,r.subject,r.year))].flat());
+  const difficulty=labels([r.difficulty]);
+  return {topic,difficulty};
+ }
+ function availability(){return error?'Catalogue indisponible':loading?'Chargement…':loaded?'Aucun sujet publié':'Catalogue en attente'}
+ const emptyFilters=()=>({contest:'',filiere:'',subject:'',year:'',topic:'',difficulty:''});
+ let filters=emptyFilters();
  function filterBar(shell){
-  const {icon}=window.PrepagoInside,all=published(),scope=all.filter(r=>matches(r,['contest','filiere'])),active=Object.values(filters).some(Boolean);
-  const select=(key,label,every,short,values)=>`<select data-cnc-filter="${key}" aria-label="${label}"><option value="" data-short="${short}">${every}</option>${values.map(v=>`<option value="${esc(v)}" ${String(filters[key])===String(v)?'selected':''}>${esc(v)}</option>`).join('')}</select>`;
-  shell.querySelector('[data-cnc-filters]').outerHTML=`<div class="in-filters in-cnc-filters" role="group" aria-label="Filtrer les annales">${select('contest','Concours','Tous les concours','Concours',['CNC','CNAEM'])}${select('filiere','Filière','Toutes les filières','Filières',[...new Set([...Object.keys(CNC_SUBJECTS),...all.map(r=>r.filiere)])].filter(f=>!filters.contest||cncContest(f)===filters.contest))}${select('subject','Matière','Toutes les matières','Matières',[...new Set(scope.map(r=>r.subject))].sort((a,b)=>a.localeCompare(b,'fr')))}${select('year','Année','Toutes les années','Années',[...new Set(scope.map(r=>String(r.year)))].sort().reverse())}${active?'<button type="button" class="in-clear" data-cnc-filter-clear>Effacer les filtres</button>':''}</div>`;
+  const {icon}=window.PrepagoInside;
+  const scope=rows.filter(r=>r.published&&!r.archived&&(!filters.contest||cncContest(r.filiere)===filters.contest)&&(!filters.filiere||r.filiere===filters.filiere));
+  const editions=scope.filter(r=>(!filters.subject||r.subject===filters.subject)&&(!filters.year||String(r.year)===filters.year)).map(r=>({r,...metadata(r)}));
+  const sort=values=>labels(values).sort((a,b)=>a.localeCompare(b,'fr'));
+  const topics=sort(editions.flatMap(e=>e.topic)),difficulties=sort(editions.flatMap(e=>e.difficulty));
+  const active=Object.values(filters).some(Boolean);
+  const select=(key,label,every,short,values)=>{
+   // Preserve a stale selection across a catalogue refresh so it can be cleared.
+   if(filters[key]&&!values.includes(filters[key]))values.push(filters[key]);
+   return `<select data-cnc-filter="${key}" aria-label="${label}" ${values.length?'':'disabled'}><option value="" data-short="${short}">${every}</option>${values.map(v=>`<option value="${esc(v)}" ${filters[key]===v?'selected':''}>${esc(v)}</option>`).join('')}</select>`;
+  };
+  const tracks=labels([...Object.keys(CNC_SUBJECTS),...scope.map(r=>r.filiere)]).filter(f=>!filters.contest||cncContest(f)===filters.contest);
+  const coverage=(key,label)=>{
+   const n=editions.filter(e=>e[key].length).length;
+   return `${label} : ${n?n+' sur '+editions.length:'non renseigné'+(key==='difficulty'?'e':'')}`;
+  };
+  const summary=error||loading||!loaded?availability():!editions.length?'Aucun sujet publié pour cette sélection.':
+   `${coverage('topic','Thème')} · ${coverage('difficulty','Difficulté')}. Les filtres par thème et difficulté ne retiennent que les sujets renseignés.`;
+  shell.querySelector('[data-cnc-filters]').outerHTML=`<div class="in-filters in-cnc-filters" role="group" aria-label="Filtrer les annales">
+   ${select('contest','Concours','Tous les concours','Concours',['CNC','CNAEM'])}
+   ${select('filiere','Filière','Toutes les filières','Filières',tracks)}
+   ${select('subject','Matière','Toutes les matières','Matières',sort(scope.map(r=>r.subject)))}
+   ${select('year','Année','Toutes les années','Années',labels(scope.map(r=>String(r.year))).sort().reverse())}
+   ${select('topic','Chapitre ou thème','Tous les chapitres et thèmes','Thèmes',topics)}
+   ${select('difficulty','Difficulté','Toutes les difficultés','Difficulté',difficulties)}
+   ${active?'<button type="button" class="in-clear" data-cnc-filter-clear>Effacer les filtres</button>':''}
+  </div><p class="in-muted" role="status">${summary}</p>`;
   if(!active)return;
-  const list=all.filter(r=>matches(r,['contest','filiere','subject','year'])).sort((a,b)=>b.year-a.year||a.filiere.localeCompare(b.filiere)||a.subject.localeCompare(b.subject,'fr'));
-  const row=r=>{const p=getPaper(r.filiere,r.subject,r.year);return `<button type="button" class="in-paper" data-cnc-open="${esc(r.filiere)}|${esc(r.subject)}|${r.year}"><b>${r.year}</b><span><strong>${esc(r.subject)}</strong><small>${cncContest(r.filiere)} ${esc(r.filiere)}${r.correction_path||r.correction_url?' · corrigé disponible':''}</small></span>${p.done?`<span class="in-state is-done">${icon('check',14)}Terminé</span>`:''}${icon('right',20)}</button>`};
-  shell.querySelector('.in-cnc-home').outerHTML=`<section class="in-card in-papers"><h2>${list.length} sujet${list.length>1?'s':''}</h2>${list.length?list.slice(0,200).map(row).join(''):`<p class="in-muted">${loading?'Chargement…':'Aucun sujet pour ces filtres.'}</p>`}</section>`;
+  const list=editions.filter(e=>(!filters.topic||e.topic.includes(filters.topic))&&(!filters.difficulty||e.difficulty.includes(filters.difficulty)))
+   .sort(({r:a},{r:b})=>b.year-a.year||a.filiere.localeCompare(b.filiere)||a.subject.localeCompare(b.subject,'fr'));
+  const row=({r,topic,difficulty})=>{
+   const p=state.cnc.papers[paperId(r.filiere,r.subject,r.year)];
+   const details=[cncContest(r.filiere)+' '+r.filiere,...topic,...difficulty,r.correction_path||r.correction_url?'corrigé disponible':'sans corrigé'].join(' · ');
+   return `<button type="button" class="in-paper" data-cnc-open="${esc(r.filiere)}|${esc(r.subject)}|${r.year}"><b>${r.year}</b><span><strong>${esc(r.subject)}</strong><small>${esc(details)}</small></span>${p?.done?`<span class="in-state is-done">${icon('check',14)}Terminé</span>`:''}${icon('right',20)}</button>`;
+  };
+  const title=list.length?`${list.length} sujet${list.length>1?'s':''}`:!loaded||loading||error?availability():'Aucun sujet pour ces filtres.';
+  shell.querySelector('.in-cnc-home').outerHTML=`<section class="in-card in-papers"><h2 role="status">${title}</h2>${list.map(row).join('')}</section>`;
  }
  document.addEventListener('change',e=>{const f=e.target.closest('[data-cnc-filter]');if(!f||currentPage!=='cnc')return;const key=f.dataset.cncFilter;filters[key]=f.value;
   // Narrower choices reset the ones that depend on them.
   if(key==='contest'||key==='filiere'){filters.subject='';filters.year=''}if(key==='contest'&&filters.filiere&&cncContest(filters.filiere)!==filters.contest)filters.filiere='';
+  if(['contest','filiere','subject','year'].includes(key)){filters.topic='';filters.difficulty=''}
   render();document.querySelector(`[data-cnc-filter="${key}"]`)?.focus()});
  document.addEventListener('click',e=>{if(currentPage!=='cnc')return;
-  if(e.target.closest('[data-cnc-filter-clear]')){filters={contest:'',filiere:'',subject:'',year:''};render();document.querySelector('[data-cnc-filter="contest"]')?.focus();return}
+  if(e.target.closest('[data-cnc-filter-clear]')){filters=emptyFilters();render();document.querySelector('[data-cnc-filter="contest"]')?.focus();return}
   const open=e.target.closest('[data-cnc-open]');if(open){const [f,subject,year]=open.dataset.cncOpen.split('|');openPaper(f,subject,Number(year))}});
  const renderCncBase=renderCnc;
  renderCnc=function(){
@@ -135,5 +182,5 @@
  };
  const renderAccountBase=renderAccount;
  renderAccount=function(){renderAccountBase();controls()};
- window.PrepagoCncLibrary={connect,clear,find,open,refresh:load,years:(f,s)=>rows.filter(r=>!r.archived&&r.published&&r.filiere===f&&(!s||r.subject===s)).map(r=>r.year)};
+ window.PrepagoCncLibrary={connect,clear,find,open,availability,refresh:load,years:(f,s)=>rows.filter(r=>!r.archived&&r.published&&r.filiere===f&&(!s||r.subject===s)).map(r=>r.year)};
 })();
